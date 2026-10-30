@@ -169,6 +169,8 @@ export default {
       runProgress: { done: 0, total: 0 },
       runStage: "",
       splitGuitars: false,
+      /** Stems the song does not have (src/stemEngine/stemMoves.js). */
+      stemMoves: {},
       /** The guitar split of a finished stem split is running; a Cancel then stops only it. */
       guitarStage: false,
       guitarsStopped: false,
@@ -309,10 +311,11 @@ export default {
       return key ? this.$t(`stemEngine.variants.${key}`) : fallback || "";
     },
     /**
-     * @param {{ mixFile: File, songKey: string, title: string, splitGuitars?: boolean }} params
+     * @param {{ mixFile: File, songKey: string, title: string, splitGuitars?: boolean, stemMoves?: Record<string, string> }} params
      *   splitGuitars: after the stems, split the guitar stem by the project's guitar parts
+     *   stemMoves: stems the song does not have -> the stem that takes their sound
      */
-    async start({ mixFile, songKey, title, splitGuitars = false }) {
+    async start({ mixFile, songKey, title, splitGuitars = false, stemMoves = {} }) {
       const bridge = getStemBridge();
       if (!bridge || !(mixFile instanceof Blob)) return;
       if (this.isBusy()) {
@@ -325,7 +328,9 @@ export default {
       this.songKey = songKey || "song";
       // Empty: shown as "this song" in the current language (songTitle).
       this.title = title || "";
-      this.splitGuitars = Boolean(splitGuitars);
+      this.stemMoves = stemMoves;
+      // No Guitar stem, nothing to split by part.
+      this.splitGuitars = Boolean(splitGuitars) && !stemMoves.guitar;
       this.error = "";
       this.errorRaw = "";
       this.listen(bridge);
@@ -441,7 +446,9 @@ export default {
         this.now = Date.now();
       }, 1000);
       const jobId = this.jobId;
-      const result = await bridge.separate(jobId, model);
+      // A plain copy: IPC cannot clone Vue's reactive proxy.
+      const stemMoves = { ...this.stemMoves };
+      const result = await bridge.separate(jobId, model, stemMoves);
       clearInterval(this.clock);
       this.clock = null;
       if (jobId !== this.jobId) return;
@@ -467,7 +474,7 @@ export default {
       }
       let applied = false;
       try {
-        applied = applyStemsToProject({ stems: result.stems, mixFile: this.mixFile, songKey: this.songKey, guitars });
+        applied = applyStemsToProject({ stems: result.stems, mixFile: this.mixFile, songKey: this.songKey, guitars, stemMoves });
       } catch (e) {
         return this.fail(e instanceof Error ? e : String(e));
       }
@@ -528,11 +535,11 @@ export default {
       }
       this.finish();
     },
-    /** "Try again" in the error dialog: the same mix, title and guitar choice from the start. */
+    /** "Try again" in the error dialog: the same mix, title, guitar choice and moves from the start. */
     retry() {
-      const { mixFile, songKey, title, splitGuitars } = this;
+      const { mixFile, songKey, title, splitGuitars, stemMoves } = this;
       // Not busy in the error phase, so start() keeps these and moves on to setup or probing.
-      this.start({ mixFile, songKey, title, splitGuitars });
+      this.start({ mixFile, songKey, title, splitGuitars, stemMoves });
     },
     /** @param {Error|{ code?: string, params?: object, error?: string }|string} source  a failure, coded or not */
     fail(source) {

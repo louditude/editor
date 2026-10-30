@@ -22,7 +22,7 @@ export function isElectronStemSplitAvailable() {
  *   onInstallProgress: (callback: (progress: { phase: string, label: string, done: number, total: number }) => void) => () => void,
  *   openJob: (mixAb: ArrayBuffer, extension?: string) => Promise<{ ok: boolean, jobId?: string, error?: string }>,
  *   probe: (jobId: string) => Promise<{ ok: boolean, probe?: object, previews?: Record<string, Uint8Array>, cancelled?: boolean, error?: string }>,
- *   separate: (jobId: string, model: string) => Promise<{ ok: boolean, manifest?: object, stems?: Record<string, Uint8Array>, cancelled?: boolean, error?: string }>,
+ *   separate: (jobId: string, model: string, stemMoves?: Record<string, string>) => Promise<{ ok: boolean, manifest?: object, stems?: Record<string, Uint8Array>, cancelled?: boolean, error?: string }>,
  *   cancel: (jobId: string) => Promise<{ ok: boolean }>,
  *   closeJob: (jobId: string) => Promise<{ ok: boolean }>,
  *   onJobEvent: (callback: (event: object) => void) => () => void,

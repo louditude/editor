@@ -6,6 +6,10 @@
       "openSong": "¿Detenerla y abrir otra canción?",
       "saveWithMix": "¿Guardar ahora con la mezcla completa? Vuelve a guardar cuando se añadan los stems."
     },
+    "closeSong": {
+      "newSong": "¿Crear una canción nueva? Se cerrará «{title}» y se perderá todo lo que no hayas guardado.",
+      "openSong": "¿Abrir otra canción? Se cerrará «{title}» y se perderá todo lo que no hayas guardado."
+    },
     "confirmImportClearsSync": "¿Seguro? Se quitarán todos los puntos de sincronización. Las notas y las posiciones de los tiempos volverán a sus valores predeterminados.",
     "savedWithWarnings": "La canción se guardó. Revisa:\n\n{warnings}",
     "errors": {

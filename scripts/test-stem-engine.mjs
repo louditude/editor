@@ -84,5 +84,13 @@ for (const model of [STEM_MODEL_FAST, STEM_MODEL_BEST]) {
   console.log(`split ${model}: ${manifest.device}, ${((Date.now() - started) / 1000).toFixed(1)} s, stems ${Object.keys(manifest.stems).join(', ')}`);
 }
 
+// "This song has no guitar: move its sound to Bass": five stems, a chain of moves refused.
+const moved = await separateSong(sidecarDir, { input, outDir: path.join(work, 'moved'), model: STEM_MODEL_FAST, moves: { guitar: 'bass' }, ffmpeg });
+if (moved.stems.guitar || !moved.stems.bass || Object.keys(moved.stems).length !== 5) fail(`move: stems ${Object.keys(moved.stems).join(', ')}`);
+if (moved.moves?.guitar !== 'bass') fail('move: the manifest does not report it');
+const chainRefused = await separateSong(sidecarDir, { input, outDir: path.join(work, 'chain'), model: STEM_MODEL_FAST, moves: { guitar: 'bass', bass: 'other' }, ffmpeg }).then(() => false, () => true);
+if (!chainRefused) fail('move: a chain of moves must be refused');
+console.log(`move guitar=bass: stems ${Object.keys(moved.stems).join(', ')}`);
+
 fs.rmSync(work, { recursive: true, force: true });
 console.log('test:stems OK');

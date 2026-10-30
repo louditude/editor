@@ -18,6 +18,13 @@ export const STEM_PIANO = 4
 /** Everything else (strings, winds, pads, percussion): no part plays it. */
 export const STEM_OTHER = 5
 
+/**
+ * Stems a song can say it does not have (owner, 2026-10-30): the model hears one instrument as another
+ * (Feeling Good's fuzz bass comes out as Guitar). Their sound goes into a stem of STEM_MOVE_TARGETS.
+ */
+export const STEM_MOVE_SOURCES = Object.freeze(['Guitar', 'Bass', 'Piano'])
+export const STEM_MOVE_TARGETS = Object.freeze(['Bass', 'Guitar', 'Piano', 'Other'])
+
 /** Audio tracks a song may hold in the game (its stem mixer). */
 export const MAX_GAME_AUDIO_TRACKS = 8
 /** Guitar tracks of a guitar split at most (owner, 2026-10-23); more parts fold into the closest. */

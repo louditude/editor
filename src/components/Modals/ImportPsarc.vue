@@ -82,12 +82,18 @@
             density="compact"
             hide-details
             class="mt-n2 ml-8"
-            :disabled="loading || (!splitStems && !stemSplitLocked)"
+            :disabled="loading || (!splitStems && !stemSplitLocked) || Boolean(stemMoves.guitar)"
           >
             <template #label>
               {{ $t("importPsarc.splitGuitars", { parts: guitarPartNames }) }}
             </template>
           </v-checkbox>
+          <StemMoveOptions
+            v-if="stemSplitAvailable"
+            v-model="stemMoves"
+            class="ml-8 mt-2"
+            :disabled="loading || !splitStems"
+          />
           <AdvancedSection>
             <v-checkbox
               v-model="cutSilence"
@@ -142,6 +148,7 @@ import { isElectronStemSplitAvailable } from '@/platform/electronShell';
 import { FULL_FEATURES, isFullFeatureLocked, requireFullVersion } from '@/platform/fullVersionGate';
 import { guitarArrangementCount } from '@/stemEngine/guitarParts';
 import AdvancedSection from '@/components/AdvancedSection.vue';
+import StemMoveOptions from '@/components/StemMoveOptions.vue';
 import { errorText } from '@/i18n/errors';
 
 function defaultSplitStemsForPlatform() {
@@ -149,7 +156,7 @@ function defaultSplitStemsForPlatform() {
 }
 
 export default {
-  components: { AdvancedSection },
+  components: { AdvancedSection, StemMoveOptions },
   props: {
     visible: {
       type: Boolean,
@@ -179,6 +186,7 @@ export default {
       cutSilence: true,
       splitStems: defaultSplitStemsForPlatform(),
       splitGuitars: defaultSplitStemsForPlatform(),
+      stemMoves: {},
       startBeatShift: 0,
     };
   },
@@ -246,6 +254,7 @@ export default {
       this.cutSilence = true;
       this.splitStems = defaultSplitStemsForPlatform();
       this.splitGuitars = defaultSplitStemsForPlatform();
+      this.stemMoves = {};
       this.startBeatShift = 0;
     },
     async onFileSelected(files) {
@@ -340,6 +349,7 @@ export default {
           cutSilence: this.cutSilence,
           splitStems: this.stemSplitAvailable ? this.splitStems : false,
           splitGuitars: this.stemSplitAvailable && this.splitStems && this.guitarPartCount >= 2 ? this.splitGuitars : false,
+          stemMoves: this.stemSplitAvailable && this.splitStems ? this.stemMoves : {},
           startBeatShift: Math.trunc(Number(this.startBeatShift) || 0),
           twoFilesMode: this.isTwoFilesMode,
           audioPsarc: this.isTwoFilesMode ? this.songsPsarc : null,

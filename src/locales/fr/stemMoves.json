@@ -1,0 +1,11 @@
+{
+  "stemMoves": {
+    "hint": "La séparation peut confondre un instrument avec un autre. Cochez ce que le morceau n’a pas : il n’aura pas de piste et son son ira là où vous le choisissez.",
+    "no": {
+      "guitar": "Ce morceau n’a pas de guitare",
+      "bass": "Ce morceau n’a pas de basse",
+      "piano": "Ce morceau n’a pas de piano"
+    },
+    "moveTo": "Déplacer son son vers"
+  }
+}

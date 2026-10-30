@@ -6,6 +6,10 @@
       "openSong": "Trennung abbrechen und einen anderen Song öffnen?",
       "saveWithMix": "Jetzt mit dem vollen Mix speichern? Speichere erneut, sobald die Stems da sind."
     },
+    "closeSong": {
+      "newSong": "Neuen Song beginnen? „{title}“ wird geschlossen, alles nicht Gespeicherte geht verloren.",
+      "openSong": "Anderen Song öffnen? „{title}“ wird geschlossen, alles nicht Gespeicherte geht verloren."
+    },
     "confirmImportClearsSync": "Bist du sicher? Alle Sync-Punkte werden entfernt. Noten und Schlagpositionen werden auf ihre Standardwerte zurückgesetzt.",
     "savedWithWarnings": "Der Song wurde gespeichert. Bitte prüfe:\n\n{warnings}",
     "errors": {

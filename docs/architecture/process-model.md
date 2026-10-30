@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - architecture/project-store.md
   - getting-started.md
-last_verified: 2026-10-29 @ b93c446
+last_verified: 2026-10-30 @ 1d86d6c
 ---
 
 # Process Model, Editions & Platform Adapters
@@ -103,6 +103,7 @@ Since 2026-10-29 (owner) a locked control looks like any other: **no lock icon, 
 Packaged, `electron/main.cjs` runs from the app pack the shell picked (`resources/app-pack` or a downloaded one in the user's app data), never from `app.asar`; every path in `electron/*.cjs` is relative to `__dirname`, so it works the same in all three places. Window: 1280×800 (min 960×600), `contextIsolation: true`, `nodeIntegration: false`, `sandbox: false`, preload `electron/preload.cjs`. Loads `ELECTRON_DEV_SERVER_URL` (dev, opens detached DevTools) when not packaged and the env var is set; otherwise `dist/index.html`. `attachContextMenu` adds a right-click menu (Electron has none by default): undo / redo / cut / copy / paste / select all in editable fields, Copy over selected text elsewhere. `setApplicationMenu` replaces Electron's default menu bar (owner, 2026-10-29): Edit (Cut / Copy / Paste / Select All), View (zoom, full screen, DevTools), Window, plus the app menu on macOS. No Undo / Redo there (they only undid typing, never a song edit, and looked like the editor's undo), no Reload (it dropped the open project), no Help (Electron's links).
 
 `guardWindow` (since 2026-10-23; before, closing lost unsaved work without a word):
+- **New / Open** ask first while a song is open (`App.confirmCloseSong`, a native `confirm` naming the song): they replace it and there is no undo. The project has no "saved" state, so the question comes after a save too. Imports need no question: they start only from the start page, shown with an empty project.
 - **Close** asks "Close the editor?" (native dialog) while a project is open. The renderer reports that through `setHasProject` (`App.vue` watches the audio track count).
 - **Navigation** away from the editor page is blocked; an `http(s)` link opens in the browser instead (a file dropped outside the drop zones used to replace the editor with the file).
 - **Renderer crash** (`render-process-gone`, e.g. out of memory on a huge PSARC) shows Reload / Quit instead of a dead window.

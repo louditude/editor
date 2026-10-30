@@ -609,9 +609,13 @@ export function probeSong(sidecarDir, { input, outDir, ffmpeg, onEvent, signal }
   return runSidecar(sidecarDir, ['probe', ...modelArgs(input, outDir, ffmpeg)], { onEvent, signal });
 }
 
-/** Split a song into six MP3 stems; resolves the manifest (stems: name -> path). */
-export function separateSong(sidecarDir, { input, outDir, model, ffmpeg, onEvent, signal }) {
-  return runSidecar(sidecarDir, ['separate', ...modelArgs(input, outDir, ffmpeg), '--model', model], { onEvent, signal });
+/**
+ * Split a song into six MP3 stems; resolves the manifest (stems: name -> path). `moves` { guitar: 'bass' }:
+ * stems the song does not have, added to another stem instead of getting a file (src/stemEngine/stemMoves.js).
+ */
+export function separateSong(sidecarDir, { input, outDir, model, moves = {}, ffmpeg, onEvent, signal }) {
+  const moveArgs = Object.entries(moves).flatMap(([source, target]) => ['--move', `${source}=${target}`]);
+  return runSidecar(sidecarDir, ['separate', ...modelArgs(input, outDir, ffmpeg), '--model', model, ...moveArgs], { onEvent, signal });
 }
 
 /**

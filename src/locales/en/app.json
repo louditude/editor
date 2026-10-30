@@ -6,6 +6,10 @@
       "openSong": "Stop it and open another song?",
       "saveWithMix": "Save now with the full mix? Save again once the stems are added."
     },
+    "closeSong": {
+      "newSong": "Start a new song? “{title}” will be closed and anything you have not saved will be lost.",
+      "openSong": "Open another song? “{title}” will be closed and anything you have not saved will be lost."
+    },
     "confirmImportClearsSync": "Are you sure? All sync points will be removed. Notes and beat positions will be reset to their default values.",
     "savedWithWarnings": "The song was saved. Please check:\n\n{warnings}",
     "errors": {

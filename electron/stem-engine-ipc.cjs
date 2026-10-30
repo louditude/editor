@@ -245,6 +245,7 @@ function registerStemEngineIpc(ipcMain) {
         input: job.input,
         outDir: path.join(job.dir, 'stems'),
         model: payload.model,
+        moves: payload.stemMoves || {},
         ffmpeg: await ffmpegPath(audio),
         signal: controller.signal,
         onEvent: send,

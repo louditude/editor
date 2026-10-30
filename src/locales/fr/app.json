@@ -6,6 +6,10 @@
       "openSong": "L’arrêter et ouvrir un autre morceau ?",
       "saveWithMix": "Enregistrer maintenant avec le mix complet ? Enregistrez à nouveau une fois les stems ajoutés."
     },
+    "closeSong": {
+      "newSong": "Commencer un nouveau morceau ? « {title} » sera fermé et tout ce qui n’a pas été enregistré sera perdu.",
+      "openSong": "Ouvrir un autre morceau ? « {title} » sera fermé et tout ce qui n’a pas été enregistré sera perdu."
+    },
     "confirmImportClearsSync": "Continuer ? Tous les points de synchro seront supprimés. Les notes et les positions des temps reprendront leurs valeurs par défaut.",
     "savedWithWarnings": "Le morceau a été enregistré. Vérifiez les points suivants :\n\n{warnings}",
     "errors": {

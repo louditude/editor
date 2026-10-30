@@ -1,7 +1,8 @@
 """Stem engine CLI, run by the editor with the engine's own Python (`python -m demucs_sidecar ...`).
 
 Commands
-  separate INPUT -o DIR --model sw|htdemucs_6s --models-dir DIR   six MP3 stems + stems-manifest.json
+  separate INPUT -o DIR --model sw|htdemucs_6s --models-dir DIR [--move FROM=TO ...]
+                                                                  six MP3 stems (fewer with --move) + stems-manifest.json
   probe    INPUT -o DIR --models-dir DIR                          times both models on one window of the song,
                                                                   estimates the whole song, writes guitar previews
   guitar-split GUITAR -o DIR --parts PARTS.json [--max-tracks 3] [--other OTHER]
@@ -21,6 +22,9 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+
+STEM_NAMES = ("drums", "bass", "vocals", "guitar", "piano", "other")
 
 
 def _event(**payload: object) -> None:
@@ -47,6 +51,8 @@ def _parser() -> argparse.ArgumentParser:
     common(sep)
     sep.add_argument("--model", required=True, choices=["sw", "htdemucs_6s"])
     sep.add_argument("--bitrate", default="320k")
+    sep.add_argument("--move", action="append", default=[], metavar="FROM=TO",
+                     help="the song has no FROM: its stem is added to TO and gets no file (guitar=bass); repeatable")
 
     probe = sub.add_parser("probe", help="time both models on one window and estimate the whole song")
     common(probe)
@@ -109,12 +115,31 @@ def cmd_info() -> int:
     return 0
 
 
+def _parse_moves(pairs: list[str]) -> dict[str, str]:
+    """`["guitar=bass"]` -> {"guitar": "bass"}. A stem that gives its sound away cannot take any, so no chains."""
+    moves = dict(pair.split("=", 1) if "=" in pair else (pair, "") for pair in pairs)
+    for source, target in moves.items():
+        if source not in STEM_NAMES or target not in STEM_NAMES or source == target or target in moves:
+            raise ValueError(f"bad stem move {source}={target}")
+    return moves
+
+
+def _apply_moves(stems: dict, moves: dict[str, str]) -> None:
+    """Add each moved stem to its target and drop it: stems are float, so their sum stays the mix."""
+    for source, target in moves.items():
+        audio = stems.pop(source)
+        n = min(stems[target].shape[1], audio.shape[1])
+        stems[target] = stems[target].copy()
+        stems[target][:, :n] += audio[:, :n]
+
+
 def cmd_separate(opts: argparse.Namespace) -> int:
     from .audio_io import SAMPLE_RATE, read_audio, write_mp3
     from .models import pick_device
 
     device = pick_device(opts.device)
     try:
+        moves = _parse_moves(opts.move)
         mix = read_audio(opts.ffmpeg, str(opts.input))
     except Exception as e:  # noqa: BLE001 - reported to the editor as is
         return _fail(2, str(e))
@@ -136,6 +161,8 @@ def cmd_separate(opts: argparse.Namespace) -> int:
     device_type = model.device.type
     del model
     _free_model_memory()
+
+    _apply_moves(stems, moves)
 
     _event(event="stage", stage="write")
     opts.output.mkdir(parents=True, exist_ok=True)
@@ -159,6 +186,7 @@ def cmd_separate(opts: argparse.Namespace) -> int:
         "loadSeconds": round(load_s, 2),
         "separateSeconds": round(separate_s, 2),
         "stems": paths,
+        "moves": moves,
     }
     manifest_path = opts.output / "stems-manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

@@ -9,9 +9,11 @@ code:
   - electron/preload.cjs
   - src/platform/electronShell.js
   - src/components/StemSplit.vue
+  - src/components/StemMoveOptions.vue
   - src/components/Modals/EditAudio.vue
   - src/services/StemApplyService.js
   - src/stemEngine/guitarParts.js
+  - src/stemEngine/stemMoves.js
   - src/constants/stemAudio.js
   - src/songsterr/audio.js
   - scripts/test-stem-engine.mjs
@@ -24,12 +26,12 @@ related:
   - flows/import-songsterr.md
   - integration/game-contract.md
   - getting-started.md
-last_verified: 2026-10-29 @ b93c446
+last_verified: 2026-10-30 @ 1d86d6c
 ---
 
 # Stem Engine (stem separation)
 
-Full edition only. Splits a song into six stems (Drums, Bass, Vocals, Guitar, Piano, Other) with one of two models: **BS-RoFormer SW** (best quality) or **Demucs `htdemucs_6s`** (fast). Nothing heavy ships with the app: the first split downloads uv, a managed Python, the pinned packages and the weights into `~/.cache/music-editor/stem-engine/`. The split runs in the background after an import with "Split mix into stems", or from **Edit Audio → Split…** on a project's single full-mix track; the stems then replace that track. With **Split guitars by part** the Guitar stem is then split into one track per guitar part, from the parts' notes (§ Guitar split by part). Owner decisions and model comparison: game repo `Docs/Decisions/0048-stem-engine-on-demand.md`, guitar split `Docs/Decisions/0049-guitar-tracks-per-part.md`.
+Full edition only. Splits a song into six stems (Drums, Bass, Vocals, Guitar, Piano, Other) with one of two models: **BS-RoFormer SW** (best quality) or **Demucs `htdemucs_6s`** (fast). Nothing heavy ships with the app: the first split downloads uv, a managed Python, the pinned packages and the weights into `~/.cache/music-editor/stem-engine/`. The split runs in the background after an import with "Split mix into stems", or from **Edit Audio → Split…** on a project's single full-mix track; the stems then replace that track. With **Split guitars by part** the Guitar stem is then split into one track per guitar part, from the parts' notes (§ Guitar split by part). A stem the song does not have can go into another one (§ Stems the song does not have). Owner decisions and model comparison: game repo `Docs/Decisions/0048-stem-engine-on-demand.md`, guitar split `Docs/Decisions/0049-guitar-tracks-per-part.md`.
 
 ## Responsibilities
 
@@ -38,6 +40,7 @@ Full edition only. Splits a song into six stems (Drums, Bass, Vocals, Guitar, Pi
 - Pick the model: best quality without asking when it finishes within 20 minutes, else the user chooses (`src/stemEngine/choice.js`, `src/components/StemSplit.vue`).
 - Separate on the best device (CUDA, Apple GPU, CPU) and fall back to the CPU when the GPU fails (`demucs-sidecar/demucs_sidecar/`).
 - Split the guitar stem by the song's guitar parts when asked (`demucs_sidecar/guitar_parts.py`).
+- Add a stem the song does not have to the stem the user picked (`--move`, `demucs_sidecar/cli.py`).
 - Replace the mix with the stems and point every part and lyrics track at its stems (`src/services/StemApplyService.js`).
 
 **Not responsible for:** which audio the game mutes during a part (game side, `audioIds` → `integration/game-contract.md`); the import flows themselves (`flows/import-psarc.md`, `flows/import-songsterr.md`).
@@ -53,8 +56,11 @@ Full edition only. Splits a song into six stems (Drums, Bass, Vocals, Guitar, Pi
 | `StemSplit` | `src/components/StemSplit.vue` | Setup / probe / choice dialog and the bottom-right progress card (stems, then guitars); mounted once in `App.vue` |
 | `guitarPartsForSplit`, `guitarArrangementCount` | `src/stemEngine/guitarParts.js` | Pure: the project's guitar parts with notes (cut to the fields the split reads); guitar arrangements of a PSARC song |
 | `guitarTrackBudget`, `MAX_GAME_AUDIO_TRACKS`, `MAX_GUITAR_TRACKS` | `src/constants/stemAudio.js` | Room for guitar tracks: 8 audio tracks a song in the game, at most 3 guitar tracks |
+| `STEM_MOVE_SOURCES`, `STEM_MOVE_TARGETS` | `src/constants/stemAudio.js` | Stems a song can say it lacks, and the stems that can take their sound |
+| `stemMoveTargets`, `setStemAbsent` | `src/stemEngine/stemMoves.js` | Pure: the rules of the "This song has no guitar" rows |
+| `StemMoveOptions` | `src/components/StemMoveOptions.vue` | Those rows; `v-model` is `{ guitar: "bass" }`. In the Split into stems, PSARC and Songsterr dialogs |
 | `applyStemsToProject` | `src/services/StemApplyService.js` | Mix → stem tracks (Guitar or the guitar tracks), `audioIds`, active audio, `audioRevision` |
-| Split dialog | `src/components/Modals/SplitStems.vue` | "Split into stems" on the audio lane of a song's single track (`AppContent` emits `split-audio`, `App.openSplitStems` checks the edition); Start → `App.splitAudioTrack` starts `StemSplit` |
+| Split dialog | `src/components/Modals/SplitStems.vue` | "Split into stems" on the audio lane of a song's single track (`AppContent` emits `split-audio`, `App.openSplitStems` checks the edition); guitar split, `StemMoveOptions`; Start → `App.splitAudioTrack` starts `StemSplit` |
 | `demucs_sidecar` (`cli.py`, `models.py`, `roformer.py`, `audio_io.py`, `guitar_parts.py`) | `demucs-sidecar/` | Python side, run with the engine's venv Python |
 | Locks | `demucs-sidecar/locks/` | `win-x64-cuda`, `win-x64-cpu`, `mac-arm64`, `mac-x64` (`locks/README.md`) |
 
@@ -90,10 +96,20 @@ sequenceDiagram
 - **Run screen** (owner, 2026-10-29: nothing else may be done while it splits): a full-screen, persistent modal over the dimmed, blurred editor (before: a card in the bottom-right corner while editing went on): "Splitting into stems", the song title, percent and time left (the probe estimate until a quarter is done, then the measured pace), the progress bar in the paint, "The stems replace the full mix when they are ready.", **Stop splitting** (in the guitar stage **Stop the guitar split**). Space does not reach the player under it (`AppContent.onKeyDown` skips while an overlay is open). Stopped during "Splitting the guitars by part", only the guitar split stops: the six stems are added and the snackbar says the guitars stay in one track (before 2026-10-23 all stems were lost).
 - **One run at a time:** every start, cancel and finish bumps `StemSplit.run`; a step of an older run that resumes afterwards (the job was still opening, the engine status came back late) closes its job and stops. A new split stops the running one entirely, its guitar stage included.
 - **Project changes while it runs:** the mix is found by `File` identity. If the "Full song" track leaves the project (deleted, new project, another project opened), the card stops the job (`mixInProject` watcher). A result that arrives anyway is dropped with a notice.
-- **Save / New / Open project, a dropped package while it runs:** the run screen covers them now; `App.vue` still asks first (`confirmStemSplitStop`) should one get through (a menu shortcut, a drop). Saving keeps the full mix; save again after the stems are added.
+- **Save / New / Open project, a dropped package while it runs:** the run screen covers them now; `App.vue` still asks first (`confirmStemSplitStop` for Save, `confirmCloseSong` for the others) should one get through (a menu shortcut, a drop). Saving keeps the full mix; save again after the stems are added.
 - **Failure dialog:** "Stem separation failed", the error, "The project keeps the full mix.", Close. When the error reads like a lack of memory (`LOW_MEMORY_ERROR` in `StemSplit.vue`: torch's "not enough memory" / "CUDA out of memory", ffmpeg's "Cannot allocate memory", `MemoryError`, Windows' silent crash 0xC0000005 = exit code 3221225477) it says "Most likely the computer ran out of memory. Close other programs … and try again." with the raw error in small print (owner, 2026-10-29). **Try again** (while the mix is still in the project) starts the same split over: same mix, title and guitar choice, probe included.
 
 - **Start from the audio lane:** a **Split into stems** button under the track's name, shown only when the song has exactly one audio track (owner: "only the full mix", and 2026-10-29: on the lane, only then); it opens the Split into stems dialog. Until 2026-10-29 it was Edit Audio → Split…, disabled with more tracks. The dialog offers "Split guitars by part (parts)" when the project has two or more guitar parts with notes, else shows it disabled with "import them first (Import part)". Light edition: the button looks enabled and opens "Full version only".
+
+## Stems the song does not have
+
+Owner, 2026-10-30: the model hears one instrument as another (Muse, Feeling Good has no guitar, and its fuzz bass came out as Guitar). Where the split is offered (the Split into stems dialog, step 2 of both imports, under "Split mix into stems") `StemMoveOptions` shows a hint and one row per stem of `STEM_MOVE_SOURCES` (Guitar, Bass, Piano): the checkbox **This song has no guitar** and, once ticked, the dropdown **Move its sound to**.
+
+- **Rules** (`stemMoves.js`): a stem starts on Other (no part plays it); the dropdown lists `STEM_MOVE_TARGETS` (Bass, Guitar, Piano, Other, in English like the tracks) without the stem itself and without stems ticked as gone. Ticking a stem that another one was moved to sends that one back to Other, so there are no chains. Drums and Vocals are neither sources nor targets.
+- **Audio:** `demucs_sidecar/cli.py` `--move guitar=bass` adds the float stems before the MP3s are written, so nothing is encoded twice and the stems still sum to the mix. The moved stem gets no file and is missing from `manifest.stems`; `manifest.moves` repeats the moves. A bad or chained move fails with exit code 2 (the dialog cannot produce one).
+- **Project:** `applyStemsToProject({ stemMoves })` makes no track for a moved stem and points its parts at the target (a guitar part in a "no guitar" song plays Bass), so the game mutes the sound the part really is.
+- **Guitar split:** no Guitar stem, nothing to split: "Split guitars by part" is disabled while Guitar is ticked, `StemSplit.start` drops it. Try again keeps the moves.
+- The probe's previews still play the Guitar stem: the moves apply only to the split itself. The Songsterr CLI does not offer them.
 
 ## Guitar split by part
 
@@ -132,7 +148,7 @@ The probe runs `htdemucs_6s` on a ~13 s window from 40 % into the song, then one
 | `info` | `{ device, name, torch, vramMiB? }` |
 | `guitar-split GUITAR -o DIR --parts PARTS.json [--max-tracks 3] [--other OTHER] [--device auto] [--ffmpeg F] [--bitrate 320k]` | `{ version: 1, device, seconds, splitSeconds, parts, tracks: [{ name, file, share, leftCenterRight }], partTracks: [[track index]] per part, shared: [{ track, from, to }], remainder: { mode: track|other|shared, share, variation, whileNoPartPlays, file? }, other: path|null, modelFit }`; also `DIR/guitar-split.json`. `PARTS.json` = `[{ name, notes: [{ time, duration, midi, fret?, harmonic?, bend?, maxBend?, slide?, slideTarget? }] }]` in audio time |
 | `probe INPUT -o DIR --models-dir D [--device auto] [--ffmpeg F]` | `{ device, seconds, excerpt: { start, seconds }, models: { htdemucs_6s|sw: { device, fallbackReason, loadSeconds, probeSeconds, estimateSeconds, guitarPreview } }, failed: { sw?: reason } }` (SW may fail alone; Demucs failing fails the command) |
-| `separate INPUT -o DIR --model sw|htdemucs_6s --models-dir D [--device auto] [--ffmpeg F] [--bitrate 320k]` | manifest `{ version: 2, model, device, fallbackReason, sampleRate, seconds, loadSeconds, separateSeconds, stems: { drums..other: path }, manifest }`; also written to `DIR/stems-manifest.json` |
+| `separate INPUT -o DIR --model sw|htdemucs_6s --models-dir D [--device auto] [--ffmpeg F] [--bitrate 320k] [--move FROM=TO ...]` | manifest `{ version: 2, model, device, fallbackReason, sampleRate, seconds, loadSeconds, separateSeconds, stems: { drums..other: path }, moves: { from: to }, manifest }` (`stems` without the moved ones); also written to `DIR/stems-manifest.json` |
 
 Stderr: progress lines `STEM_EVENT {"event":"stage"|"progress"|"fallback",...}` and `stem-engine: <message>` on failure. Exit codes: `0`, `2` bad input, `3` torch import, `4` weights missing, `5` separation, `6` output. Audio in and out goes through ffmpeg (`audio_io.py`): 44.1 kHz stereo float, stems as 320 kbps MP3 written in parallel, each streamed to its ffmpeg 10 s at a time; `separate` frees the model before writing. Stems are not normalized: their sum reconstructs the mix (≈ 30 dB SNR for SW).
 
@@ -169,7 +185,7 @@ Stderr: progress lines `STEM_EVENT {"event":"stage"|"progress"|"fallback",...}` 
 | `stems:install` / `stems:cancel-install` | → `{ ok, status }` or `{ ok: false, cancelled?, error }`; progress events `stems:install-progress` `{ phase, label, step, params, done, total }` (`label` English for the CLI; the dialog shows `stemEngine.install.<step>` in the editor's language); failures carry `code` / `params` (`architecture/localization.md`) |
 | `stems:open-job` | `{ mixAb, extension }` → `{ ok, jobId }` (writes the mix to `<tmp>/me-stems-<jobId>/`; `extension` letters and digits only, else `mp3`) |
 | `stems:probe` | `{ jobId }` → `{ ok, probe, previews: { sw, htdemucs_6s: Uint8Array } }` |
-| `stems:separate` | `{ jobId, model }` → `{ ok, manifest, stems: { name: Uint8Array } }`; queued behind a running split (`stage: "queued"` event) |
+| `stems:separate` | `{ jobId, model, stemMoves? }` → `{ ok, manifest, stems: { name: Uint8Array } }`; `stemMoves` `{ guitar: "bass" }` (a plain object: IPC cannot clone a Vue proxy); queued behind a running split (`stage: "queued"` event) |
 | `stems:split-guitars` | `{ jobId, parts: [{ name, notes }], maxTracks }` after `stems:separate` of the same job → `{ ok, manifest, tracks: [{ name, bytes }], guitarOther: bytes|null, other: bytes|null }` |
 | `stems:cancel` / `stems:close-job` | `{ jobId }`; close deletes the job folder (also on app quit, and when the window that opened the job reloads, crashes or closes: its Python split had run on to the end and held the queue, before 2026-10-23). Folders of other runs (`me-stems-<other pid>-*`) are removed when the IPC registers |
 | event `stems:job-event` | `{ jobId, event, stage?, done?, total?, reason?, model? }` (`event`: `stage`, `progress`, `fallback` = GPU failed, CPU used; `model-failed` = a model failed in the probe) |
@@ -178,12 +194,12 @@ FFmpeg is resolved with `resolveFfmpeg` from `src/songsterr/audio.js`: explicit 
 
 ## Project changes (`applyStemsToProject`)
 
-Removes the mix track (`remapInstrumentAudioIdsAfterAudioDeleted`), appends the six stems as `<songKey>_<Role>.mp3` in `STEM_AUDIO_ROLE_ORDER`, sets every instrument's `audioIds` to `resolveStemAudioIndexForInstrument` (drums → Drums, bass → Bass, piano type or keys/organ/synth names → Piano, every other part → Guitar), every lyrics track to Vocals. When the mix was the active audio, the waveform switches to the stem of the active part (else Drums) and `projectStore.audioRevision` makes `AppContent` reload it. Afterwards `StemSplit` calls `refreshLinkedLoudnessCurves()` (`PresetLoudnessService`): each part's loudness curve, measured on the mix, is measured again on its own stems (before 2026-10-23 it stayed on the mix, or pointed at whatever track took the mix's index).
+Removes the mix track (`remapInstrumentAudioIdsAfterAudioDeleted`), appends the six stems (fewer with moves) as `<songKey>_<Role>.mp3` in `STEM_AUDIO_ROLE_ORDER`, sets every instrument's `audioIds` to `resolveStemAudioIndexForInstrument` (drums → Drums, bass → Bass, piano type or keys/organ/synth names → Piano, every other part → Guitar), every lyrics track to Vocals. When the mix was the active audio, the waveform switches to the stem of the active part (else Drums) and `projectStore.audioRevision` makes `AppContent` reload it. Afterwards `StemSplit` calls `refreshLinkedLoudnessCurves()` (`PresetLoudnessService`): each part's loudness curve, measured on the mix, is measured again on its own stems (before 2026-10-23 it stayed on the mix, or pointed at whatever track took the mix's index).
 
 ## Packaging and dev
 
 - The app pack (`architecture/updates.md`) carries `demucs-sidecar/{demucs_sidecar/*.py, locks/*.txt, THIRD_PARTY_NOTICES.md}` and `src/stemEngine/*` next to `electron/`; `sidecarDir()` in `stem-engine-ipc.cjs` is `<pack>/demucs-sidecar` (built-in, downloaded or the repo in dev). No Python is bundled. The lock files are pinned to LF (`.gitattributes`): `lockDigest` hashes their bytes, so other line endings would reinstall every user's engine.
 - Dev (`npm run electron:dev`) uses the same engine folder and the repo's `demucs-sidecar/`.
-- `npm run test:stems` installs (if needed), checks that the engine's ffmpeg writes MP3, then probes and splits a synthesized signal with both models, all on that ffmpeg; `npm run test:guitar-split` splits a synthesized two-guitar stem (Lead left, Rhythm right, 10 s in unison) and checks the three tracks, the part mapping and the sides; `npm run test:stem-apply` covers `applyStemsToProject` and the choice rule (`testing/test-scripts.md`).
+- `npm run test:stems` installs (if needed), checks that the engine's ffmpeg writes MP3, then probes and splits a synthesized signal with both models and once with a move, all on that ffmpeg; `npm run test:guitar-split` splits a synthesized two-guitar stem (Lead left, Rhythm right, 10 s in unison) and checks the three tracks, the part mapping and the sides; `npm run test:stem-apply` covers `applyStemsToProject` and the choice rule (`testing/test-scripts.md`).
 
 - **macOS** (2026-10-23, no FFmpeg or Python installed on either Mac): `mac-x64` on mac2019 (MacBook Pro 2019, macOS 15.6.1) and `mac-arm64` on macm1 (M1 Pro, macOS 15.2): install from scratch, `npm run test:stems`, the MPS-vs-CPU check (worst stem 96–99 dB on the Radeon, 104–111 dB on the M1), a 3:08 song probed and split with both models on the GPU. The packaged universal app (`npm run electron:pack:mac`) was driven on both Macs: PSARC import → download dialog (1.1 GB on the Intel Mac) → probe → six stems.

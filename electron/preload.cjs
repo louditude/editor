@@ -26,7 +26,7 @@ contextBridge.exposeInMainWorld('musicEditorShell', {
     /** @param {ArrayBuffer} mixAb song mix bytes; @param {string} [extension] e.g. 'mp3' */
     openJob: (mixAb, extension) => ipcRenderer.invoke('stems:open-job', { mixAb, extension }),
     probe: (jobId) => ipcRenderer.invoke('stems:probe', { jobId }),
-    separate: (jobId, model) => ipcRenderer.invoke('stems:separate', { jobId, model }),
+    separate: (jobId, model, stemMoves) => ipcRenderer.invoke('stems:separate', { jobId, model, stemMoves }),
     splitGuitars: (jobId, parts, maxTracks) => ipcRenderer.invoke('stems:split-guitars', { jobId, parts, maxTracks }),
     cancel: (jobId) => ipcRenderer.invoke('stems:cancel', { jobId }),
     closeJob: (jobId) => ipcRenderer.invoke('stems:close-job', { jobId }),

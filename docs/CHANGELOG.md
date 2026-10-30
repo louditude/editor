@@ -2,10 +2,14 @@
 title: Changelog
 type: meta
 status: stable
-last_verified: 2026-10-30 @ 6f01875
+last_verified: 2026-10-30 @ 1d86d6c
 ---
 
 # Changelog
+
+- 2026-10-30 [Editor] **New and Open ask before they replace the open song** (owner: New dropped the whole project): a `confirm` naming the song, after a save too (the project has no "saved" state). Import only starts from the empty start page, closing the window already asked — process-model.md
+- 2026-10-30 [Stems] **"This song has no guitar: move its sound to…"** (owner: Feeling Good has only a bass, and the split calls it guitar): rows for Guitar, Bass and Piano in the Split into stems dialog and both imports; the stem gets no track, its sound is added to the chosen one before the MP3s are written and its parts point there; the guitar split is off without a Guitar stem — stem-engine.md
+- 2026-10-30 [Import] **Piano hands without brackets** (owner: the bass staff went on top in Feeling Good): `Piano LH` / `Piano RH` are read like `Piano (LH)`, so the hands import as one part, and a two-track piano part is drawn with the highest track on top whatever the names (`sheetTrackOrder`) — import-songsterr.md, sheet-render.md
 
 - 2026-10-30 [Licences] **Where the format code came from** (owner, game `T-267`): `js-converter` is the owner's own code. Measured against the upstream sources: RocksmithToTab ports keep its BSD notice (headers added to `score-model.js`, `rs-to-score.js`, `score-to-gp5.js`, `rhythm-detector.js`), `src/sng/` matches the unlicensed RocksmithToolkitLib only in the field list of the format, so no rewrite — reference/third-party-licences.md, reference/formats-ported-code.md
 - 2026-10-30 [Licences] **Third-party notices in every build** (owner, game `T-267`): `third-party-notices.txt` is generated from the npm packages really in the bundle plus the RocksmithToTab port, ww2ogg, the Songsterr converter, the encoders and the fonts, with the GPL text the LGPL needs; a bundled package with no licence, or one outside the allowed list, fails the build; a small link at the bottom of the start page opens the file (six languages). README: no PSARC mention, the stem models are not under MIT. Checked: Full, Light and the installer carry the file, the link opens it in the packaged app, `tests/third-party-notices.js` — reference/third-party-licences.md (new), reference/formats-ported-code.md, testing/test-scripts.md, README.md

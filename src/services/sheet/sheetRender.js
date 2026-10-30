@@ -18,6 +18,7 @@
 import * as at from '@coderline/alphatab';
 import { INSTRUMENT_TYPE } from '../../constants/instrumentTypes.js';
 import { isPercussionTrack } from '../drums/drumHits.js';
+import { sheetTrackOrder } from './sheetLayout.js';
 
 /** Page width in layout units at scale 1 (the editor's display width). */
 export const SHEET_LAYOUT_WIDTH = 1024;
@@ -132,7 +133,7 @@ export function createSheetSettings(engine, musicFontFamily) {
  * The staff display of the tracks is changed in place (applySheetStaffDisplay).
  *
  * @param {object} score - alphaTab score
- * @param {number[]} trackIndexes - score track indices, in display order
+ * @param {number[]} trackIndexes - score track indices (a piano part: put in staff order, sheetTrackOrder)
  * @param {number} instrumentType
  * @param {'html5'|'skia'} engine
  * @param {string} [musicFontFamily] - see createSheetSettings
@@ -159,7 +160,7 @@ export function renderSheetPartials(score, trackIndexes, instrumentType, engine,
     error = e;
   });
   // Rendering is synchronous without workers and lazy loading.
-  renderer.renderScore(score, trackIndexes);
+  renderer.renderScore(score, sheetTrackOrder(score, trackIndexes, instrumentType));
   if (error) {
     throw error;
   }

@@ -12,6 +12,11 @@ function fileSafe(name) {
   return String(name).replace(/[^\w-]+/g, "_").replace(/^_+|_+$/g, "") || "Guitar";
 }
 
+/** "guitar" -> "Guitar". */
+function stemRole(name) {
+  return STEM_AUDIO_ROLE_ORDER[STEM_ENGINE_NAMES.indexOf(name)];
+}
+
 /**
  * Replace the project's mix track with the stems of a stem split and point every part and lyrics
  * track at its stems (the game mutes a part's stems while the part is played).
@@ -21,6 +26,9 @@ function fileSafe(name) {
  * other" (a guitar no part plays); a guitar part points at every track it plays, a guitar part
  * left out of the split at all of them. `guitars.other` replaces the Other stem (the guitar
  * remainder was mixed into it).
+ *
+ * `stemMoves` ({ guitar: "bass" }, src/stemEngine/stemMoves.js) names stems the song does not have: the
+ * split added them to another stem and gave no file, and the parts of such a stem point at that one.
  *
  * The mix is found by identity (`mixFile` is the File the import added). When it is gone (the
  * track was deleted, another project was opened or the project was reloaded), nothing changes.
@@ -32,10 +40,11 @@ function fileSafe(name) {
  * @param {{ tracks: { name: string, data: Uint8Array|Blob }[], partTracks: number[][], guitarParts: number[],
  *   guitarOther?: Uint8Array|Blob|null, other?: Uint8Array|Blob|null }|null} [params.guitars]
  *   guitar split: tracks; per entry of `guitarParts` (instrument indices) the indices of its tracks
+ * @param {Record<string, string>} [params.stemMoves] stem engine names: the moved stem -> its target
  * @returns {boolean} whether the stems were applied
  */
-export function applyStemsToProject({ stems, mixFile, songKey, guitars = null }) {
-  const missing = STEM_ENGINE_NAMES.filter((name) => !stems?.[name]);
+export function applyStemsToProject({ stems, mixFile, songKey, guitars = null, stemMoves = {} }) {
+  const missing = STEM_ENGINE_NAMES.filter((name) => !stems?.[name] && !stemMoves[name]);
   if (missing.length) {
     throw new Error(t("stems.errors.missingStems", { stems: missing.join(", ") }, missing.length));
   }
@@ -59,6 +68,7 @@ export function applyStemsToProject({ stems, mixFile, songKey, guitars = null })
     return projectStore.getAudioCount() - 1;
   };
   STEM_AUDIO_ROLE_ORDER.forEach((role, i) => {
+    if (stemMoves[STEM_ENGINE_NAMES[i]]) return;
     if (role === "Guitar" && guitars) {
       roleTracks.Guitar = guitars.tracks.map((track) => add(track.data, track.name, `Guitar_${fileSafe(track.name)}`));
       if (guitars.guitarOther) add(guitars.guitarOther, "Guitar other", "Guitar_other");
@@ -67,6 +77,10 @@ export function applyStemsToProject({ stems, mixFile, songKey, guitars = null })
       roleTracks[role] = [add(data, role, role)];
     }
   });
+
+  for (const [source, target] of Object.entries(stemMoves)) {
+    roleTracks[stemRole(source)] = roleTracks[stemRole(target)];
+  }
 
   projectStore.getInstruments().forEach((instrument, index) => {
     const splitPart = guitars ? guitars.guitarParts.indexOf(index) : -1;

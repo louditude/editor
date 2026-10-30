@@ -247,11 +247,22 @@ export default {
       this.showIntroModal = true;
     },
     newProject() {
-      if (!this.confirmStemSplitStop(this.$t("app.stopSplit.newSong"))) return;
+      if (!this.confirmCloseSong("newSong")) return;
       this.showIntroModal = true;
       editorService.clear();
     },
-    /** A stem split still running for the open song: ask before an action that drops or skips it. */
+    /**
+     * New / Open replace the open song and nothing can bring it back: always ask while one is open (the
+     * project keeps no "saved" state to skip the question by). action: newSong | openSong.
+     */
+    confirmCloseSong(action) {
+      const stemSplit = this.$refs.stemSplit;
+      if (stemSplit?.isBusy()) return confirm(`${stemSplit.busyText()} ${this.$t(`app.stopSplit.${action}`)}`);
+      if (!this.audioCount) return true;
+      const title = projectStore.getMetaSnapshot().title || this.$t("header.untitledSong");
+      return confirm(this.$t(`app.closeSong.${action}`, { title }));
+    },
+    /** A stem split still running for the open song: ask before an action that skips it. */
     confirmStemSplitStop(question) {
       const stemSplit = this.$refs.stemSplit;
       if (!stemSplit?.isBusy()) return true;
@@ -259,15 +270,17 @@ export default {
     },
     /**
      * After an import with "Split mix into stems", or "Split…" in Edit Audio: split the mix in the
-     * background; with splitGuitars the guitar stem is then split by the guitar parts.
+     * background; with splitGuitars the guitar stem is then split by the guitar parts, with stemMoves
+     * the stems the song does not have go into others (src/stemEngine/stemMoves.js).
      */
-    startStemSplit(imported, { splitGuitars = false } = {}) {
+    startStemSplit(imported, { splitGuitars = false, stemMoves = {} } = {}) {
       if (!imported?.mixFile) return;
       this.$refs.stemSplit?.start({
         mixFile: imported.mixFile,
         songKey: imported.songKey,
         title: projectStore.getMetaSnapshot().title,
         splitGuitars,
+        stemMoves,
       });
     },
     /**
@@ -287,7 +300,7 @@ export default {
       }
     },
     openProject() {
-      if (!this.confirmStemSplitStop(this.$t("app.stopSplit.openSong"))) return;
+      if (!this.confirmCloseSong("openSong")) return;
       editorService.openFile((file)=>{
             this.loadProjectFile(file);
           },
@@ -335,12 +348,12 @@ export default {
       this.splitStemsIndex = index;
     },
     /** The split dialog's Start: the project's single full-mix track, split like after an import. */
-    splitAudioTrack({ audioIndex, splitGuitars }) {
+    splitAudioTrack({ audioIndex, splitGuitars, stemMoves }) {
       const audio = projectStore.getAudios()[audioIndex];
       if (!audio?.file) return;
       const meta = projectStore.getMetaSnapshot();
       const songKey = String(meta.title || audio.description || "song").replace(/[^\w-]+/g, "_").replace(/^_+|_+$/g, "") || "song";
-      this.startStemSplit({ mixFile: audio.file, songKey }, { splitGuitars });
+      this.startStemSplit({ mixFile: audio.file, songKey }, { splitGuitars, stemMoves });
     },
     closeIntroModal() {
       this.showIntroModal = false;
@@ -383,7 +396,7 @@ export default {
       this.psarcInitialFile = null;
     },
     onDropSngzip(file) {
-      if (!this.confirmStemSplitStop(this.$t("app.stopSplit.openSong"))) return;
+      if (!this.confirmCloseSong("openSong")) return;
       this.showIntroModal = false;
       this.loadProjectFile(file);
     },
@@ -401,7 +414,7 @@ export default {
     closeImportSongsterr() {
       this.showImportSongsterr = false;
     },
-    async handleSongsterrImport({ prepared, parts, splitStems, splitGuitars = false }) {
+    async handleSongsterrImport({ prepared, parts, splitStems, splitGuitars = false, stemMoves = {} }) {
       this.closeImportSongsterr();
       this.loadingMessage = '';
       this.showLoading = true;
@@ -419,7 +432,7 @@ export default {
         if (prepared?.warnings?.length) {
           console.warn('[songsterr-import] converter warnings', prepared.warnings);
         }
-        if (splitStems) this.startStemSplit(imported, { splitGuitars });
+        if (splitStems) this.startStemSplit(imported, { splitGuitars, stemMoves });
       } catch (error) {
         console.error('Songsterr import error:', error);
         this.dropFailedImport();
@@ -446,6 +459,7 @@ export default {
       cutSilence = true,
       splitStems = false,
       splitGuitars = false,
+      stemMoves = {},
       twoFilesMode = false,
       audioPsarc = null,
       startBeatShift = 0
@@ -474,7 +488,7 @@ export default {
             this.loadingMessage = message;
           },
         });
-        if (splitStems) this.startStemSplit(imported, { splitGuitars });
+        if (splitStems) this.startStemSplit(imported, { splitGuitars, stemMoves });
       } catch (error) {
         console.error('PSARC import error:', error);
         this.dropFailedImport();

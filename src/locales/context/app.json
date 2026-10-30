@@ -6,6 +6,10 @@
       "openSong": "Browser confirm. Follows a sentence saying stems are still being split for the open song (\"it\" = that split).",
       "saveWithMix": "Browser confirm. Follows a sentence saying stems are still being split; saving now keeps the full mix instead of the stems."
     },
+    "closeSong": {
+      "newSong": "Browser confirm before New replaces the open song. {title} is the song's title (song data).",
+      "openSong": "Browser confirm before Open replaces the open song. {title} is the song's title (song data)."
+    },
     "confirmImportClearsSync": "Browser confirm before importing a new part. A sync point ties a bar of the score to a moment in the audio.",
     "savedWithWarnings": "Browser alert after saving; {warnings} is a bulleted list of problems (already translated).",
     "errors": {

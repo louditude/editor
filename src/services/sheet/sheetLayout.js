@@ -157,6 +157,38 @@ function matchesByPitch(instrumentType) {
   return instrumentType === INSTRUMENT_TYPE.PIANO || instrumentType === INSTRUMENT_TYPE.DRUMS;
 }
 
+/**
+ * A piano part's score tracks in staff order, the highest on top like a grand staff, whatever their order
+ * in the score and however they are named (Songsterr keeps the left hand first). Other parts stay as given.
+ *
+ * @param {object} score
+ * @param {number[]} trackIndexes
+ * @param {number} instrumentType
+ * @returns {number[]}
+ */
+export function sheetTrackOrder(score, trackIndexes, instrumentType) {
+  if (instrumentType !== INSTRUMENT_TYPE.PIANO || trackIndexes.length < 2) return trackIndexes;
+  const meanPitch = (index) => {
+    let sum = 0;
+    let count = 0;
+    for (const staff of score?.tracks?.[index]?.staves || []) {
+      for (const bar of staff?.bars || []) {
+        for (const voice of bar?.voices || []) {
+          for (const beat of voice?.beats || []) {
+            for (const note of beat?.notes || []) {
+              sum += Number(note.realValue);
+              count++;
+            }
+          }
+        }
+      }
+    }
+    return count ? sum / count : -Infinity;
+  };
+  const pitches = new Map(trackIndexes.map((index) => [index, meanPitch(index)]));
+  return trackIndexes.slice().sort((a, b) => pitches.get(b) - pitches.get(a));
+}
+
 /** Rendered beat at a score time (exact within TIME_EPSILON), or null. */
 export function findBeatAt(beats, time) {
   let lo = 0;

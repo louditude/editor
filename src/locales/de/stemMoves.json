@@ -1,0 +1,11 @@
+{
+  "stemMoves": {
+    "hint": "Die Trennung kann Instrumente verwechseln. Hake an, was der Song nicht hat: Es bekommt keine eigene Spur, und sein Klang landet, wo du willst.",
+    "no": {
+      "guitar": "Dieser Song hat keine Gitarre",
+      "bass": "Dieser Song hat keinen Bass",
+      "piano": "Dieser Song hat kein Piano"
+    },
+    "moveTo": "Klang verschieben nach"
+  }
+}

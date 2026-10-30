@@ -5,7 +5,7 @@
       <v-card-title>{{ $t("splitStems.title") }}</v-card-title>
       <v-card-text>
         <p>{{ $t("splitStems.intro", { track: trackName }) }}</p>
-        <v-checkbox v-model="splitGuitars" :disabled="guitarParts.length < 2" density="compact" hide-details class="mt-2">
+        <v-checkbox v-model="splitGuitars" :disabled="guitarParts.length < 2 || guitarGone" density="compact" hide-details class="mt-2">
           <template #label>
             <template v-if="guitarParts.length >= 2">
               {{ $t("splitStems.splitGuitarsParts", { parts: guitarParts.map((part) => part.name).join(", ") }) }}
@@ -16,6 +16,7 @@
         <p v-if="guitarParts.length < 2" class="text-caption text-medium-emphasis ml-8">
           {{ $t("splitStems.needsTwoGuitars", { action: $t("lanes.importPart") }) }}
         </p>
+        <StemMoveOptions v-model="stemMoves" class="mt-3" />
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -29,8 +30,10 @@
 <script>
 import { projectStore } from "@/store/project";
 import { guitarPartsForSplit } from "@/stemEngine/guitarParts";
+import StemMoveOptions from "@/components/StemMoveOptions.vue";
 
 export default {
+  components: { StemMoveOptions },
   props: {
     visible: { type: Boolean, default: false },
     audioIndex: { type: Number, default: -1 },
@@ -39,6 +42,7 @@ export default {
   data() {
     return {
       splitGuitars: true,
+      stemMoves: {},
     };
   },
   computed: {
@@ -48,17 +52,24 @@ export default {
     guitarParts() {
       return this.visible ? guitarPartsForSplit(projectStore.getInstruments()) : [];
     },
+    /** "This song has no guitar": no Guitar stem to split by part. */
+    guitarGone() {
+      return Boolean(this.stemMoves.guitar);
+    },
   },
   watch: {
     visible(open) {
-      if (open) this.splitGuitars = true;
+      if (open) {
+        this.splitGuitars = true;
+        this.stemMoves = {};
+      }
     },
   },
   methods: {
     start() {
       // Read the guitar parts before closing: the list is only computed while the dialog is open.
-      const splitGuitars = this.splitGuitars && this.guitarParts.length >= 2;
-      this.$emit("split", { audioIndex: this.audioIndex, splitGuitars });
+      const splitGuitars = this.splitGuitars && this.guitarParts.length >= 2 && !this.guitarGone;
+      this.$emit("split", { audioIndex: this.audioIndex, splitGuitars, stemMoves: this.stemMoves });
       this.$emit("close");
     },
   },

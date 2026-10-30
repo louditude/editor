@@ -6,6 +6,7 @@ import { projectStore } from '../src/store/project.js';
 import { applyStemsToProject } from '../src/services/StemApplyService.js';
 import { STEM_AUDIO_ROLE_ORDER, STEM_BASS, STEM_DRUMS, STEM_GUITAR, STEM_PIANO, STEM_VOCALS, guitarTrackBudget } from '../src/constants/stemAudio.js';
 import { guitarArrangementCount, guitarPartsForSplit } from '../src/stemEngine/guitarParts.js';
+import { setStemAbsent, stemMoveTargets } from '../src/stemEngine/stemMoves.js';
 import { INSTRUMENT_TYPE } from '../src/constants/instrumentTypes.js';
 import { BEST_QUALITY_AUTO_LIMIT_SECONDS, STEM_MODEL_BEST, STEM_MODEL_FAST, autoStemModel, formatDuration } from '../src/stemEngine/choice.js';
 
@@ -76,6 +77,29 @@ function testMissingStem() {
   }
   assert(threw, 'a missing stem must throw');
   assert(projectStore.getAudioCount() === 1, 'a failed apply must not touch the project');
+}
+
+// "This song has no guitar: move its sound to Bass": no Guitar track, the guitar parts point at Bass.
+function testStemMoves() {
+  const mix = setUpImportedSong();
+  const stems = fakeStems();
+  delete stems.guitar;
+  assert(applyStemsToProject({ stems, mixFile: mix, songKey: 'song', stemMoves: { guitar: 'bass' } }) === true, 'moved stems must apply');
+  const names = projectStore.getAudios().map((a) => a.description);
+  assert(sameArray(names, ['Drums', 'Bass', 'Vocals', 'Piano', 'Other']), `tracks: ${names}`);
+  const ids = projectStore.getInstruments().map((inst) => inst.audioIds);
+  assert(sameArray(ids, [[1], [1], [1], [3], [0]]), `audioIds: ${JSON.stringify(ids)}`);
+  assert(projectStore.getActiveAudioId() === 1, 'the waveform shows the stem of the part being edited');
+
+  let moves = setStemAbsent({}, 'guitar', true);
+  assert(sameArray(moves, { guitar: 'other' }), 'a ticked stem starts on Other');
+  assert(sameArray(stemMoveTargets('guitar', moves), ['Bass', 'Piano', 'Other']), 'not to itself');
+  moves = { guitar: 'bass' };
+  assert(sameArray(stemMoveTargets('piano', moves), ['Bass', 'Other']), 'not to a stem that is gone');
+  moves = setStemAbsent(moves, 'bass', true);
+  assert(sameArray(moves, { guitar: 'other', bass: 'other' }), 'a stem that goes away gives up what it took');
+  assert(!stemMoveTargets('guitar', moves).includes('Bass'), 'gone stems are no target');
+  assert(sameArray(setStemAbsent(moves, 'bass', false), { guitar: 'other' }), 'unticking drops the move');
 }
 
 function testChoice() {
@@ -155,6 +179,7 @@ testGuitarOtherTrack();
 testGuitarHelpers();
 testDroppedWhenSongClosed();
 testMissingStem();
+testStemMoves();
 testChoice();
 projectStore.clear();
 console.log('stem-apply: all checks passed');

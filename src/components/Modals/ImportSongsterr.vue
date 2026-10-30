@@ -166,8 +166,14 @@
             density="compact"
             hide-details
             class="mt-n2 ml-8"
-            :disabled="loading || !splitStems"
+            :disabled="loading || !splitStems || Boolean(stemMoves.guitar)"
           ></v-checkbox>
+          <StemMoveOptions
+            v-if="showStemSplitOption"
+            v-model="stemMoves"
+            class="ml-8 mt-2"
+            :disabled="loading || !splitStems"
+          />
         </template>
 
         <v-alert v-if="error" type="error" density="compact" class="mt-3">{{ error }}</v-alert>
@@ -209,6 +215,7 @@
 import { getSongsterrBridge, isElectronStemSplitAvailable } from '@/platform/electronShell';
 import { INSTRUMENT_TYPE } from '@/constants/instrumentTypes';
 import AdvancedSection from '@/components/AdvancedSection.vue';
+import StemMoveOptions from '@/components/StemMoveOptions.vue';
 import { errorText, resultError } from '@/i18n/errors';
 
 /** Manifest instrument codes, shared by the editor and the game (src/constants/instrumentTypes.js). */
@@ -261,7 +268,7 @@ function saveCookiesChoice(value) {
 const FEATURE_RANK = { official: 0, alternative: 1, backing: 2, solo: 3, playthrough: 4 };
 
 export default {
-  components: { AdvancedSection },
+  components: { AdvancedSection, StemMoveOptions },
   props: {
     visible: {
       type: Boolean,
@@ -284,6 +291,7 @@ export default {
       videoId: null,
       splitStems: isElectronStemSplitAvailable(),
       splitGuitars: isElectronStemSplitAvailable(),
+      stemMoves: {},
       audioSource: 'youtube',
       audioFile: null,
       audioFileName: '',
@@ -532,6 +540,7 @@ export default {
           parts,
           splitStems: this.showStemSplitOption && this.splitStems,
           splitGuitars: this.showStemSplitOption && this.splitStems && this.guitarParts.length >= 2 && this.splitGuitars,
+          stemMoves: this.showStemSplitOption && this.splitStems ? this.stemMoves : {},
         });
       } catch (error) {
         this.error = errorText(error);
@@ -558,6 +567,7 @@ export default {
       this.videoId = null;
       this.splitStems = isElectronStemSplitAvailable();
       this.splitGuitars = isElectronStemSplitAvailable();
+      this.stemMoves = {};
       this.audioSource = 'youtube';
       this.audioFile = null;
       this.audioFileName = '';
