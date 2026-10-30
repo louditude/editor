@@ -19,6 +19,7 @@
       "text": "Tablatures et audio depuis un lien"
     },
     "dropHint": "ou déposez un fichier .sngzip ou .psarc n’importe où",
-    "dropOverlay": "Déposez un fichier .sngzip ou .psarc"
+    "dropOverlay": "Déposez un fichier .sngzip ou .psarc",
+    "licences": "Licences tierces"
   }
 }

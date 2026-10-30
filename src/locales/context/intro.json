@@ -19,6 +19,7 @@
       "text": "Card subtitle: imports tabs and audio from a Songsterr link."
     },
     "dropHint": "Line under the cards, lowercase start (continues the cards: \"…or drop a file\"). File extensions stay as they are.",
-    "dropOverlay": "Big overlay text while a file is dragged over the page, in capitals."
+    "dropOverlay": "Big overlay text while a file is dragged over the page, in capitals.",
+    "licences": "Small link at the bottom of the start page, opens the list of third-party components and their licences."
   }
 }

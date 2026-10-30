@@ -46,6 +46,7 @@
           <v-icon icon="mdi-tray-arrow-down" size="18"></v-icon>
           {{ $t("intro.dropHint") }}
         </div>
+        <a class="intro__licences" :href="noticesUrl" target="_blank" rel="noopener">{{ $t("intro.licences") }}</a>
       </div>
 
       <div v-if="dragging" class="drop-overlay">
@@ -85,6 +86,10 @@ export default {
   computed: {
     version() {
       return process.env.VUE_APP_VERSION;
+    },
+    /** Written into every production build (scripts/third-party-notices.cjs). */
+    noticesUrl() {
+      return `${process.env.BASE_URL}third-party-notices.txt`;
     },
   },
   watch: {
@@ -247,6 +252,13 @@ export default {
   gap: 8px;
   margin-top: 28px;
   font-size: 14px;
+  color: var(--lt-text-faint);
+}
+.intro__licences {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
   color: var(--lt-text-faint);
 }
 .drop-overlay {

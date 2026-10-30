@@ -1,5 +1,6 @@
 const { defineConfig } = require('@vue/cli-service')
 const { AlphaTabWebPackPlugin } = require('@coderline/alphatab-webpack')
+const { ThirdPartyNoticesPlugin } = require('./scripts/third-party-notices.cjs')
 
 // Electron loads `dist/index.html` via file:// — asset URLs must be relative.
 // `serve --mode full` must keep `/` so the dev server resolves chunks correctly.
@@ -32,6 +33,7 @@ module.exports = defineConfig({
       audioWorklets: false,
       webWorkers: false,
     }))
+    if (process.argv.includes('build')) config.plugins.push(new ThirdPartyNoticesPlugin())
 
     config.resolve = config.resolve || {}
     config.resolve.fallback = {

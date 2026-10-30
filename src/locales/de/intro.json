@@ -19,6 +19,7 @@
       "text": "Tabs und Audio über einen Link"
     },
     "dropHint": "oder leg irgendwo hier eine .sngzip- oder .psarc-Datei ab",
-    "dropOverlay": ".sngzip- oder .psarc-Datei ablegen"
+    "dropOverlay": ".sngzip- oder .psarc-Datei ablegen",
+    "licences": "Lizenzen von Drittanbietern"
   }
 }

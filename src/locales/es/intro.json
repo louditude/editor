@@ -19,6 +19,7 @@
       "text": "Tablaturas y audio desde un enlace"
     },
     "dropHint": "o suelta un archivo .sngzip o .psarc en cualquier lugar",
-    "dropOverlay": "Suelta el archivo .sngzip o .psarc"
+    "dropOverlay": "Suelta el archivo .sngzip o .psarc",
+    "licences": "Licencias de terceros"
   }
 }

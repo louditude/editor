@@ -2,7 +2,7 @@
 title: Music Editor Documentation
 type: meta
 status: stable
-last_verified: 2026-10-29 @ b93c446
+last_verified: 2026-10-30 @ 9da401d
 ---
 
 # Music Editor Documentation
@@ -41,6 +41,7 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `flows/lighting-authoring.md` | workflow | Lights dialog, cover colors |
 | `flows/export.md` | workflow | Save/open `.sngzip`, preview, song length, `fix-mods-previews`, `song-length-refresh` |
 | `integration/game-contract.md` | reference | Field-by-field map of what the game consumes |
+| `reference/third-party-licences.md` | reference | `third-party-notices.txt` built from the bundle, the licence rule of the build, LGPL and stem models, open licence questions |
 | `testing/psarc-verify.md` | workflow | Headless PSARC regression harness |
 | `testing/technique-test.md` | workflow | Test song with every technique (`.gp` + game `.sngzip` + survival report) |
 | `testing/detection-test.md` | workflow | One song per technique × five synthesized guitar sounds, for the game's detection tests (`DetectTest`) |

@@ -19,6 +19,7 @@
       "text": "Таби й аудіо за посиланням"
     },
     "dropHint": "або перетягніть файл .sngzip чи .psarc будь-куди",
-    "dropOverlay": "Відпустіть файл .sngzip або .psarc"
+    "dropOverlay": "Відпустіть файл .sngzip або .psarc",
+    "licences": "Ліцензії сторонніх компонентів"
   }
 }
