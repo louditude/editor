@@ -1,0 +1,8 @@
+{
+  "editTrack": {
+    "title": "Audiospur",
+    "trackName": "Spurname",
+    "download": "Herunterladen",
+    "fallbackName": "Audio {n}"
+  }
+}

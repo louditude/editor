@@ -1,0 +1,10 @@
+{
+  "startBeatShift": {
+    "title": "La première mesure est décalée",
+    "explanation": "La première mesure du morceau semble décalée par rapport à la musique (elle est compressée, ratio {ratio}). Les notes sonnent juste, mais la grille de mesures et le métronome dérivent.",
+    "question": "Décaler la grille ? De combien de temps entiers :",
+    "beats": "Décalage (temps)",
+    "leave": "Laisser tel quel",
+    "shift": "Décaler"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "content": {
+    "clearSync": {
+      "title": "Confirm dialog title. A sync point ties a bar of the score to a moment in the audio.",
+      "text": "Confirm dialog body; {count} = number of sync points.",
+      "keep": "Dialog button that cancels clearing; \"it/them\" = the sync points. Keep short.",
+      "confirm": "Dialog button that removes all sync points. Keep short."
+    },
+    "notices": {
+      "pickPartFirst": "Snackbar after Add sync with no part picked. {section} = the PARTS lane caption (lanes.sections.parts, in capitals). \"Part\" = a playable instrument part.",
+      "syncPointBlocked": "Snackbar after dragging a sync point marker past another one; the marker jumped back."
+    }
+  }
+}

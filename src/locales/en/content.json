@@ -1,0 +1,14 @@
+{
+  "content": {
+    "clearSync": {
+      "title": "Clear all sync points?",
+      "text": "The sync point goes, and the notes, beats and score-timed lyrics move back to where the score put them. This cannot be undone. | All {count} sync points go, and the notes, beats and score-timed lyrics move back to where the score put them. This cannot be undone.",
+      "keep": "Keep it | Keep them",
+      "confirm": "Clear sync"
+    },
+    "notices": {
+      "pickPartFirst": "Pick a part first: click it in {section}. Sync lines its notes up with the audio, so play the song and listen to both.",
+      "syncPointBlocked": "A sync point cannot move past its neighbours: it went back."
+    }
+  }
+}

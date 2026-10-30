@@ -1,0 +1,863 @@
+import { reactive } from "vue";
+import { DEFAULT_PROJECT_VERSION } from "@/constants/project";
+import { INSTRUMENT_TYPE_NAME } from "@/constants/instrumentTypes";
+import { LYRICS_FILENAME, normalizeLyrics, normalizeLyricsTrack, resetLyricsToOriginal } from "@/services/LyricsService";
+
+function slugifyPresetCode(value, fallback) {
+    if (typeof value === "string") {
+        const trimmed = value.trim();
+        if (trimmed) {
+            const slug = trimmed
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "");
+            if (slug) {
+                return slug;
+            }
+        }
+    }
+    return fallback;
+}
+
+function toNumberTimeline(list) {
+    if (!Array.isArray(list)) {
+        return [];
+    }
+    const numbers = list
+        .map((value) => {
+            const parsed = Number(value);
+            return Number.isFinite(parsed) ? parsed : null;
+        })
+        .filter((value) => value !== null)
+        .sort((a, b) => a - b);
+
+    const unique = [];
+    numbers.forEach((value) => {
+        if (!unique.length || unique[unique.length - 1] !== value) {
+            unique.push(value);
+        }
+    });
+    return unique;
+}
+
+/** Template link of a preset made from a template (src/songsterr/tones.js), kept through saves; empty otherwise. */
+function templateLink(entry) {
+    if (!entry || typeof entry.template !== "string" || !entry.template) {
+        return {};
+    }
+    return {
+        template: entry.template,
+        templateVersion: Number(entry.templateVersion) || 0,
+        templatePedals: Array.isArray(entry.templatePedals) ? entry.templatePedals.map(String) : [],
+        templateHash: typeof entry.templateHash === "string" ? entry.templateHash : "",
+    };
+}
+
+/** Integrated loudness of the preset's zones (LUFS, src/utils/presetLoudness.js), written at save; empty when unknown. */
+function presetLoudnessField(entry) {
+    return entry && typeof entry.loudness === "number" && Number.isFinite(entry.loudness)
+        ? { loudness: entry.loudness }
+        : {};
+}
+
+function normalizePresetEntry(entry, index) {
+    const fallbackName = `Preset ${index + 1}`;
+
+    if (typeof entry === "string") {
+        const trimmed = entry.trim();
+        const name = trimmed || fallbackName;
+        return { name, code: "", timestamps: [] };
+    }
+
+    if (entry && typeof entry === "object") {
+        const rawName = typeof entry.name === "string" ? entry.name : "";
+        const name = rawName.trim() || fallbackName;
+        const code = typeof entry.code === "string" ? entry.code : "";
+        const timestamps = toNumberTimeline(entry.timestamps);
+        return { name, code, timestamps, ...templateLink(entry), ...presetLoudnessField(entry) };
+    }
+
+    return { name: fallbackName, code: "", timestamps: [] };
+}
+
+function normalizePresetList(presets) {
+    if (!Array.isArray(presets) || !presets.length) {
+        return [];
+    }
+
+    const normalized = presets.map((entry, index) => normalizePresetEntry(entry, index));
+    return normalized.map((preset) => ({
+        name: preset.name,
+        code: typeof preset.code === "string" ? preset.code : "",
+        timestamps: [...preset.timestamps],
+        ...templateLink(preset),
+        ...presetLoudnessField(preset),
+    }));
+}
+
+function clonePresetList(presets) {
+    return normalizePresetList(presets);
+}
+
+const DEFAULT_LIGHT_BRIGHTNESS = 0.75;
+
+function normalizeBrightness(value) {
+    const parsed = Number(value);
+    if (!Number.isFinite(parsed)) {
+        return DEFAULT_LIGHT_BRIGHTNESS;
+    }
+    if (parsed < 0) {
+        return 0;
+    }
+    if (parsed > 1) {
+        return 1;
+    }
+    return parsed;
+}
+
+function createDefaultLightTrack(color = "#FFFFFF", timeline = []) {
+    return {
+        color: typeof color === "string" ? color.trim() : "#FFFFFF",
+        color_timeline: normalizeColorTimeline(timeline),
+    };
+}
+
+function normalizeColorTimeline(list) {
+    if (!Array.isArray(list)) {
+        return [];
+    }
+    const normalized = [];
+    list.forEach((item) => {
+        if (!item || typeof item !== "object") {
+            return;
+        }
+        const timeCandidate = Number(item.time);
+        if (!Number.isFinite(timeCandidate)) {
+            return;
+        }
+        const source = typeof item.source === "string" ? item.source.trim() : "";
+        const sourceParam = typeof item.source_param === "string" ? item.source_param.trim() : "";
+        normalized.push({
+            time: timeCandidate,
+            source: source || "disabled",
+            source_param: sourceParam,
+            brightness: normalizeBrightness(item.brightness),
+        });
+    });
+    normalized.sort((a, b) => a.time - b.time);
+    return normalized;
+}
+
+function normalizeLightTrack(value) {
+    const defaults = createDefaultLightTrack();
+    if (!value || typeof value !== "object") {
+        return { ...defaults };
+    }
+    const color = typeof value.color === "string" ? value.color.trim() : "#FFFFFF";
+    return {
+        color: color || "#FFFFFF",
+        color_timeline: normalizeColorTimeline(value.color_timeline),
+    };
+}
+
+function createDefaultLights() {
+    return {
+        primary: createDefaultLightTrack("#F6C68D", [
+            { time: 0, source: "puls", source_param: "0", brightness: DEFAULT_LIGHT_BRIGHTNESS },
+        ]),
+        secondary: createDefaultLightTrack("#FFFFFF", [
+            { time: 0, source: "puls", source_param: "3", brightness: DEFAULT_LIGHT_BRIGHTNESS },
+        ]),
+        accent: createDefaultLightTrack("#FFFFFF", [
+            { time: 0, source: "audio_channel", source_param: "0", brightness: DEFAULT_LIGHT_BRIGHTNESS },
+        ]),
+    };
+}
+
+function normalizeLights(value) {
+    const defaults = createDefaultLights();
+    if (!value || typeof value !== "object") {
+        return defaults;
+    }
+    return {
+        primary: normalizeLightTrack(value.primary),
+        secondary: normalizeLightTrack(value.secondary),
+        accent: normalizeLightTrack(value.accent),
+    };
+}
+
+/** @param {unknown[]} arr */
+function normalizeAudioIdArray(arr) {
+    if (!Array.isArray(arr)) {
+        return [];
+    }
+    const out = [];
+    const seen = new Set();
+    arr.forEach((raw) => {
+        const n = Number(raw);
+        if (!Number.isInteger(n) || n < 0 || seen.has(n)) {
+            return;
+        }
+        seen.add(n);
+        out.push(n);
+    });
+    out.sort((a, b) => a - b);
+    return out;
+}
+
+/**
+ * Normalize instrument → audio track links from manifest or runtime object.
+ * Supports legacy single `audioId` (-1 = none, else index).
+ * If `audioIds` is present on the object (even empty), it wins over `audioId`.
+ * @param {{ audioIds?: unknown, audioId?: unknown }} source
+ * @returns {number[]}
+ */
+export function normalizeInstrumentAudioIds(source = {}) {
+    if (!source || typeof source !== "object") {
+        return [];
+    }
+    if (Object.prototype.hasOwnProperty.call(source, "audioIds") && Array.isArray(source.audioIds)) {
+        return normalizeAudioIdArray(source.audioIds);
+    }
+    const legacy = Number(source.audioId);
+    if (Number.isInteger(legacy) && legacy >= 0) {
+        return [legacy];
+    }
+    return [];
+}
+
+export const projectStore =
+        reactive({
+            _manifestMeta: reactive({
+                artist: "",
+                title: "",
+                album: "",
+                year: "",
+                seconds: "",
+                credits: "",
+                version: DEFAULT_PROJECT_VERSION,
+                lights: createDefaultLights(),
+            }),
+            //_version: 1,
+            _audios: [],
+            _instruments: [],
+            _beats: [],
+            _beatsOriginal: [],
+            _cover: null,
+            _previewAudio: null,
+            _musicXml: null, // Deprecated: use _scoreFile instead
+            _scoreFile: null, // Score file (GP5, GPX, GP3, GP4, MusicXML)
+            _scoreFileName: null, // Score file name (e.g., 'score.gp5')
+
+            _volumes: [],
+
+            _multiSyncPoints: [],
+
+            _lyrics: { tracks: [] }, // lyrics.json, see services/LyricsService.js
+
+            //components
+            waveformComponent: null, // Waveform
+            regionsComponent: null, // Waveform regions
+            watchLoopComponent: null, // Waveform watchLoop
+
+
+            activeAudioID: null,
+            activeInstrumentID: null,
+            /** Bumped when audio files are replaced in place (stems for the mix): the waveform reloads. */
+            audioRevision: 0,
+
+            // functions
+            getVolumes() {
+                return this._volumes;
+            },
+            setVolumes(volumes) {
+                this._volumes = Array.isArray(volumes) ? volumes : [];
+            },
+            clearVolumes() {
+                this._volumes = [];
+            },
+            addAudio(file, description) {
+                this._audios.push({file: file, description: description});
+                this.clearVolumes();
+            },
+            getAudios() {
+                return this._audios;
+            },
+            getAudioCount() {
+                return this._audios.length;
+            },
+            getActiveAudioId() {
+                return Number.isInteger(this.activeAudioID) ? this.activeAudioID : -1;
+            },
+            setActiveAudioId(index) {
+                if (Number.isInteger(index) && index >= 0 && index < this._audios.length) {
+                    this.activeAudioID = index;
+                } else {
+                    this.activeAudioID = null;
+                }
+            },
+            /**
+             * @param {object} [sheetInfo] - from ScoreService: `sheetLayout` (sheet{i}.json), `scoreTracks`
+             */
+            addInstrument(type, notes, sheets, tuning = [], measures = [], hz = 440, capo = 0, name="", presets = [], audioIds = [], sheetInfo = {}) {
+                if(!name) {
+                    name = INSTRUMENT_TYPE_NAME[type] || "Piano";
+                }
+                this._instruments.push({
+                    name,
+                    type,
+                    notes: JSON.parse(JSON.stringify(notes)),
+                    notesOriginal: JSON.parse(JSON.stringify(notes)),
+                    sheets,
+                    tuning,
+                    hz,
+                    capo,
+                    difficulty: 0,
+                    audioIds: normalizeAudioIdArray(Array.isArray(audioIds) ? audioIds : []),
+                    loudnessCurve: null,
+                    loudnessCurveSource: [],
+                    presets: normalizePresetList(presets),
+//                    syncPoints: [],
+                    measures,
+                    sheetLayout: sheetInfo.sheetLayout || null,
+                    scoreTracks: Array.isArray(sheetInfo.scoreTracks) ? sheetInfo.scoreTracks : []
+                });
+                this.setMultiSyncPoints([]);
+            },
+
+            getMetaSnapshot() {
+                const meta = this._manifestMeta || {};
+                return {
+                    artist: meta.artist || "",
+                    title: meta.title || "",
+                    album: meta.album || "",
+                    year: meta.year || "",
+                    seconds: meta.seconds || "",
+                    credits: meta.credits || "",
+                    version: meta.version || DEFAULT_PROJECT_VERSION,
+                    lights: normalizeLights(meta.lights),
+                };
+            },
+            updateMeta(metaPatch = {}) {
+                if (!metaPatch || typeof metaPatch !== "object") {
+                    return;
+                }
+                const target = this._manifestMeta;
+                if (!target) {
+                    return;
+                }
+                const fields = ["artist", "title", "album", "year", "seconds", "credits", "version"];
+                fields.forEach((field) => {
+                    if (Object.prototype.hasOwnProperty.call(metaPatch, field)) {
+                        target[field] = metaPatch[field] ?? "";
+                    }
+                });
+                if (Object.prototype.hasOwnProperty.call(metaPatch, "lights")) {
+                    target.lights = normalizeLights(metaPatch.lights);
+                }
+            },
+            setCoverImage(image) {
+                this._cover = image || null;
+            },
+            getCoverImage() {
+                return this._cover || null;
+            },
+            setPreviewAudio(blob) {
+                if (!(blob instanceof Blob)) {
+                    this._previewAudio = null;
+                    return;
+                }
+                const previewFile = blob instanceof File ? blob : new File([blob], "preview.mp3", { type: "audio/mpeg" });
+                this._previewAudio = previewFile;
+            },
+            getPreviewAudio() {
+                return this._previewAudio || null;
+            },
+            getMusicXml() {
+                return this._musicXml || null;
+            },
+            setMusicXml(file) {
+                this._musicXml = file || null;
+            },
+            getScoreFile() {
+                return this._scoreFile || this._musicXml || null;
+            },
+            setScoreFile(file, fileName = null) {
+                this._scoreFile = file || null;
+                this._scoreFileName = fileName || (file ? file.name : null);
+                // Keep _musicXml for backward compatibility
+                if (file && (file.name.endsWith('.xml') || file.name.endsWith('.musicxml'))) {
+                    this._musicXml = file;
+                }
+            },
+            getScoreFileName() {
+                return this._scoreFileName || (this._scoreFile ? this._scoreFile.name : null) || 'music.xml';
+            },
+            resetMeta() {
+                this.updateMeta({
+                    artist: "",
+                    title: "",
+                    album: "",
+                    year: "",
+                    seconds: "",
+                    credits: "",
+                    version: DEFAULT_PROJECT_VERSION,
+                    lights: createDefaultLights(),
+                });
+            },
+            clearAllSyncPoints() {
+                this._instruments.forEach((value, index) => {
+                    this._instruments[index].notes = JSON.parse(JSON.stringify(this._instruments[index].notesOriginal));
+                });
+                this.setBeats(JSON.parse(JSON.stringify(this._beatsOriginal)));
+                resetLyricsToOriginal(this._lyrics);
+                this.setMultiSyncPoints([]);
+            },
+            getLyrics() {
+                return this._lyrics;
+            },
+            getLyricsTracks() {
+                return this._lyrics.tracks;
+            },
+            setLyrics(lyrics) {
+                this._lyrics = normalizeLyrics(lyrics);
+            },
+            addLyricsTrack(track) {
+                const normalized = normalizeLyricsTrack(track, this._lyrics.tracks.length);
+                if (normalized.lines.length) {
+                    this._lyrics.tracks.push(normalized);
+                }
+                return this._lyrics.tracks.length - 1;
+            },
+            deleteLyricsTrack(index) {
+                if (index >= 0 && index < this._lyrics.tracks.length) {
+                    this._lyrics.tracks.splice(index, 1);
+                }
+            },
+            /** Audio track removed: drop/shift lyrics track links like instrument links. */
+            remapLyricsAudioIdsAfterAudioDeleted(deletedIndex) {
+                this._lyrics.tracks.forEach((track) => {
+                    track.audioIds = track.audioIds
+                        .filter((id) => id !== deletedIndex)
+                        .map((id) => (id > deletedIndex ? id - 1 : id));
+                });
+            },
+            updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets = [], loudnessCurve = undefined, loudnessCurveSource = undefined) {
+                this._instruments[index].name = name;
+                this._instruments[index].difficulty = difficulty;
+                this._instruments[index].audioIds = normalizeAudioIdArray(
+                    Array.isArray(audioIds) ? audioIds : []
+                );
+                this._instruments[index].tuning = tuning;
+                this._instruments[index].hz = hz;
+                this._instruments[index].capo = capo;
+                this._instruments[index].presets = normalizePresetList(presets);
+                if (loudnessCurve !== undefined) {
+                    this._instruments[index].loudnessCurve = loudnessCurve || null;
+                }
+                if (loudnessCurveSource !== undefined) {
+                    this._instruments[index].loudnessCurveSource = Array.isArray(loudnessCurveSource) ? [...loudnessCurveSource] : [];
+                }
+            },
+            /**
+             * Sets (finite number) or removes (anything else) `loudness` of every preset of an instrument.
+             * @param {number} index  instrument index
+             * @param {Array<number|null>} values  one per preset (src/services/PresetLoudnessService.js)
+             */
+            setPresetLoudness(index, values) {
+                const presets = this._instruments[index]?.presets;
+                if (!Array.isArray(presets)) {
+                    return;
+                }
+                presets.forEach((preset, presetIndex) => {
+                    const value = Array.isArray(values) ? values[presetIndex] : null;
+                    if (typeof value === "number" && Number.isFinite(value)) {
+                        preset.loudness = value;
+                    } else {
+                        delete preset.loudness;
+                    }
+                });
+            },
+            /**
+             * After removing an audio track at `deletedIndex`, fix all instrument references.
+             * @param {number} deletedIndex
+             */
+            remapInstrumentAudioIdsAfterAudioDeleted(deletedIndex) {
+                if (!Number.isInteger(deletedIndex) || deletedIndex < 0) {
+                    return;
+                }
+                this._instruments.forEach((inst) => {
+                    const ids = normalizeInstrumentAudioIds(inst);
+                    const next = [];
+                    const seen = new Set();
+                    ids.forEach((id) => {
+                        if (id === deletedIndex) {
+                            return;
+                        }
+                        const shifted = id > deletedIndex ? id - 1 : id;
+                        if (shifted >= 0 && !seen.has(shifted)) {
+                            seen.add(shifted);
+                            next.push(shifted);
+                        }
+                    });
+                    next.sort((a, b) => a - b);
+                    inst.audioIds = next;
+                    // The curve's analysed tracks move the same way (a deleted one is dropped).
+                    if (Array.isArray(inst.loudnessCurveSource)) {
+                        inst.loudnessCurveSource = inst.loudnessCurveSource
+                            .filter((id) => id !== deletedIndex)
+                            .map((id) => (id > deletedIndex ? id - 1 : id));
+                    }
+                });
+                this.remapLyricsAudioIdsAfterAudioDeleted(deletedIndex);
+                // Light cues that follow an audio track keep its index as text: shift them the same way;
+                // one that followed the deleted track falls back to track 0.
+                const lights = this._manifestMeta?.lights || {};
+                Object.values(lights).forEach((track) => {
+                    (track?.color_timeline || []).forEach((entry) => {
+                        if (entry?.source !== "audio_channel") return;
+                        const id = Number(entry.source_param);
+                        if (!Number.isInteger(id)) return;
+                        if (id === deletedIndex) entry.source_param = "0";
+                        else if (id > deletedIndex) entry.source_param = String(id - 1);
+                    });
+                });
+                const active = this.activeAudioID;
+                if (Number.isInteger(active)) {
+                    if (active === deletedIndex) {
+                        this.activeAudioID = this._audios.length
+                            ? Math.min(deletedIndex, this._audios.length - 1)
+                            : null;
+                    } else if (active > deletedIndex) {
+                        this.activeAudioID = active - 1;
+                    }
+                }
+            },
+            deleteInstrument(index) {
+                this._instruments.splice(index,1);
+                this.activeInstrumentID = -1;
+            },
+            getInstruments() {
+                return this._instruments;
+            },
+            getInstrumentByIndex(index) {
+                return this._instruments[index] || null;
+            },
+            getActiveInstrumentId() {
+                return Number.isInteger(this.activeInstrumentID) ? this.activeInstrumentID : -1;
+            },
+            setActiveInstrumentId(index) {
+                if (Number.isInteger(index) && index >= 0 && index < this._instruments.length) {
+                    this.activeInstrumentID = index;
+                } else {
+                    this.activeInstrumentID = null;
+                }
+            },
+            setDuration(seconds) {
+                this._manifestMeta.seconds = seconds;
+            },
+            getWaveformComponent() {
+                return this.waveformComponent;
+            },
+            setWaveformComponent(component) {
+                this.waveformComponent = component || null;
+            },
+            getRegionsComponent() {
+                return this.regionsComponent;
+            },
+            setRegionsComponent(component) {
+                this.regionsComponent = component || null;
+            },
+            getWatchLoopComponent() {
+                return this.watchLoopComponent;
+            },
+            setWatchLoopComponent(component) {
+                this.watchLoopComponent = component || null;
+            },
+            getMultiSyncPoints() {
+                return this._multiSyncPoints;
+            },
+            setMultiSyncPoints(points) {
+                this._multiSyncPoints = Array.isArray(points) ? points : [];
+            },
+            getBeats() {
+                return this._beats;
+            },
+            setBeats(beats) {
+                this._beats = Array.isArray(beats) ? beats : [];
+            },
+            getBeatsOriginal() {
+                return this._beatsOriginal;
+            },
+            setBeatsOriginal(beats) {
+                this._beatsOriginal = Array.isArray(beats) ? beats : [];
+            },
+            initializeBeatsIfEmpty(beats) {
+                if (this._beats.length) {
+                    return false;
+                }
+                if (!Array.isArray(beats) || !beats.length) {
+                    return false;
+                }
+                this._beats = JSON.parse(JSON.stringify(beats));
+                this._beatsOriginal = JSON.parse(JSON.stringify(beats));
+                return true;
+            },
+            getSaveObject: function() {
+                let audios = [];
+                this._audios.forEach(function(audio){
+                    audios.push(audio.description);
+                });
+                let instruments = [];
+                this._instruments.forEach(function(instrument){
+                    /// sheets
+                    let sheets = [];
+                    if(instrument.sheets) {
+                        instrument.sheets.forEach((sheet)=>{
+                            sheets.push({width:sheet.width, height:sheet.height});
+                        });
+                    }
+
+                    let data = {
+                            name: instrument.name,
+                            type: instrument.type,
+                            sheets: sheets,
+                            tuning: instrument.tuning,
+                            hz: instrument.hz,
+                            capo: instrument.capo,
+                            difficulty: instrument.difficulty,
+                            audioIds: normalizeInstrumentAudioIds(instrument),
+                            loudnessCurve: instrument.loudnessCurve || null,
+                            loudnessCurveSource: Array.isArray(instrument.loudnessCurveSource) ? instrument.loudnessCurveSource : [],
+                            presets: clonePresetList(instrument.presets),
+                            // Editor-only: score tracks the part was made from (tools/sheet-render re-renders from them).
+                            ...(Array.isArray(instrument.scoreTracks) && instrument.scoreTracks.length
+                                ? { scoreTracks: instrument.scoreTracks.slice() } : {}),
+                            //measures: instrument.measures,
+                           // syncPoints: instrument.syncPoints?instrument.syncPoints:[]
+                    };
+                    instruments.push(data);
+                });
+                return {
+                    manifestMeta: this.getMetaSnapshot(),
+                    // Time of this save, written on every save even without changes (owner 2026-10-02, game T-155)
+                    updatedAt: new Date().toISOString(),
+                    audios,
+                    instruments,
+                    volumes: this._volumes.length ? JSON.parse(JSON.stringify(this._volumes)) : [],
+                    _beats: JSON.parse(JSON.stringify(this._beats)),
+                    _beatsOriginal: JSON.parse(JSON.stringify(this._beatsOriginal)),
+                    _multiSyncPoints: JSON.parse(JSON.stringify(this._multiSyncPoints)),
+                    scoreFileName: this.getScoreFileName(),
+                }
+            },
+            applyProjectObject: async function (content) {
+                this.clear();
+                // Nothing selected while loading. The track / part list fills in step by step and can be clicked
+                // before the files are in: that pick is kept (it was reset when loading ended, leaving the main
+                // area empty) and reloaded below.
+                this.activeAudioID = -1;
+                this.activeInstrumentID = -1;
+                const settingsData = await content.files["manifest.json"].async("string");
+                const zipManifest = JSON.parse(settingsData);
+                this.resetMeta();
+                this.updateMeta(zipManifest.manifestMeta || {});
+
+                this.setMultiSyncPoints(zipManifest._multiSyncPoints?zipManifest._multiSyncPoints:[]);
+                this.setBeatsOriginal(zipManifest._beatsOriginal?zipManifest._beatsOriginal:[]);
+                this.setBeats(zipManifest._beats?zipManifest._beats:[]);
+                this.setVolumes(zipManifest.volumes || []);
+                zipManifest.audios.forEach((value, index) => {
+                    this._audios.push({description:value,file:null});
+                });
+                for (let i = 0; i < this._audios.length; i++) {
+                    // Ogg Vorbis since 2026-09-29, MP3 in older projects
+                    const filename = ["audio"+i+".ogg", "audio"+i+".mp3"].find((name) => content.files[name]);
+                    if(filename) {
+                        const audioBlob = await content.files[filename].async("blob");
+                        const type = filename.endsWith(".ogg") ? "audio/ogg" : "audio/mpeg";
+                        this._audios[i].file = new File([audioBlob], content.files[filename].name, { type });
+                    }
+                }
+
+                // instrument tracks
+                for (let i = 0; i < zipManifest.instruments.length; i++) {
+                    // A part whose notes file is missing still opens (empty, a warning): one broken entry
+                    // used to make the whole package impossible to open.
+                    const notesFile = content.files["notes"+i+".json"];
+                    let trackJson = {};
+                    if (notesFile) {
+                        trackJson = JSON.parse(await notesFile.async("string"));
+                    } else {
+                        console.warn(`notes${i}.json is missing: part ${i} opens without notes.`);
+                    }
+                    const value = zipManifest.instruments[i];
+                    this._instruments.push({
+                        name:value.name,
+                        type:value.type,
+                        sheets:Array.isArray(value.sheets) ? value.sheets : [],
+                        tuning:value.tuning,
+                        hz:value.hz,
+                        capo:value.capo,
+                        difficulty:value.difficulty,
+                        audioIds: normalizeInstrumentAudioIds(value),
+                        loudnessCurve: value.loudnessCurve || null,
+                        loudnessCurveSource: Array.isArray(value.loudnessCurveSource) ? value.loudnessCurveSource : [],
+                        presets: normalizePresetList(value.presets),
+                        //sheet: sheetBlob,
+                        notes: trackJson.notes || [],
+                        notesOriginal: trackJson.notesOriginal || [],
+                        measures: trackJson.measures || [],
+                        sheetLayout: null,
+                        scoreTracks: Array.isArray(value.scoreTracks) ? value.scoreTracks : []
+                    });
+                    let pushedIndex = this._instruments.length - 1;
+                    // Sheet layout v2 (architecture/sheet-render.md)
+                    if (content.files["sheet" + i + ".json"]) {
+                        try {
+                            this._instruments[pushedIndex].sheetLayout = JSON.parse(await content.files["sheet" + i + ".json"].async("string"));
+                        } catch (error) {
+                            console.warn("Cannot parse sheet" + i + ".json, sheet layout skipped:", error);
+                        }
+                    }
+                    const sheets = this._instruments[pushedIndex].sheets;
+                    for (let ii = 0; ii < sheets.length; ii++) {
+                        const sheetFile = content.files["sheet"+i+"_"+ii+".png"];
+                        if (!sheetFile) {
+                            console.warn(`sheet${i}_${ii}.png is missing: that sheet page has no image.`);
+                            continue;
+                        }
+                        sheets[ii].image = await sheetFile.async("blob");
+                    }
+                }
+                if (content.files[LYRICS_FILENAME]) {
+                    try {
+                        this.setLyrics(JSON.parse(await content.files[LYRICS_FILENAME].async("string")));
+                    } catch (error) {
+                        console.warn("Cannot parse lyrics.json, lyrics skipped:", error);
+                        this.setLyrics(null);
+                    }
+                } else {
+                    this.setLyrics(null);
+                }
+                //cover
+                if(content.files['cover.png']) {
+                    const file = await content.files['cover.png'].async("base64");
+                    this.setCoverImage(`data:image/png;base64,${file}`);
+                } else {
+                    this.setCoverImage(null);
+                }
+                if(content.files["preview.mp3"]) {
+                    const previewBlob = await content.files["preview.mp3"].async("blob");
+                    this.setPreviewAudio(new File([previewBlob], "preview.mp3", { type: "audio/mpeg" }));
+                } else {
+                    this.setPreviewAudio(null);
+                }
+                // Score file (GP5, GPX, GP3, GP4, MusicXML)
+                const scoreFileName = zipManifest.scoreFileName || 'music.xml';
+                if (content.files[scoreFileName]) {
+                    const scoreBlob = await content.files[scoreFileName].async("blob");
+                    const scoreFile = new File([scoreBlob], scoreFileName);
+                    this.setScoreFile(scoreFile, scoreFileName);
+                } else if (content.files['music.xml']) {
+                    // Backward compatibility: load music.xml if score file not found
+                    const musicxml = await content.files['music.xml'].async("blob");
+                    this.setScoreFile(new File([musicxml], 'music.xml'), 'music.xml');
+                }
+                if (this.activeAudioID > -1) {
+                    this.audioRevision++;
+                }
+/*
+
+                if(content.files["cover.png"]) {
+                    const coverBlob = await content.files["cover.png"].async("blob");
+                    projectStore.coverImage = new File([coverBlob], content.files["cover.png"].name);
+                } else {
+                    projectStore.coverImage = null;
+                }
+                if(projectStore.manifest.audios.length) {
+                    projectStore.activeAudio = 0;
+                }
+                if(projectStore.manifest.instruments.length) {
+                    projectStore.activeInstrument = 0;
+                }*/
+
+                console.log(this);
+            },
+            clear: function() {
+                this.resetMeta();
+
+                this.activeAudioID = null;
+                this.activeInstrumentID = null;
+                this._musicXml = null;
+                this._scoreFile = null;
+                this._scoreFileName = null;
+                this._previewAudio = null;
+
+                if(this.watchLoopComponent) {
+                    clearInterval(this.watchLoopComponent);
+                    this.watchLoopComponent = null;
+                }
+                this.regionsComponent = null;
+                if(this.waveformComponent) {
+                    this.waveformComponent.destroy();
+                    this.waveformComponent = null;
+                }
+
+                this._audios = [];
+                this._instruments =[];
+
+
+
+                this.setCoverImage(null);
+
+                this.setBeats([]);
+                this.setBeatsOriginal([]);
+                this.setMultiSyncPoints([]);
+                this.setLyrics(null);
+                this.clearVolumes();
+
+            },
+
+            allGuitarTunings: {
+                EADGBE: [64, 59, 55, 50, 45, 40], // Guitar Standard (E2 to E4)
+                DADGBE: [64, 59, 55, 50, 45, 38], // Guitar Drop D (D2 to E4)
+                "Drop D": [64, 59, 55, 50, 45, 38], // Alias of DADGBE
+                "Open G": [62, 59, 55, 50, 43, 38], // Open G (D2 to D4)
+                "Open D": [62, 57, 54, 50, 45, 38], // Open D (D2 to D4)
+                "Open C": [64, 60, 55, 50, 43, 36], // Open C (C2 to E4)
+                "D Standard": [62, 57, 53, 48, 43, 38], // Whole Step Down (D2 to D4)
+                "C Standard": [60, 55, 51, 46, 41, 36], // Two Steps Down (C2 to C4)
+                "Half Step Down": [63, 58, 54, 49, 44, 39], // Half Step Down (Eb2 to Eb4)
+                "Full Step Down": [62, 57, 53, 48, 43, 38]
+            },
+            allBassTunings: {
+                EADG: [43, 38, 33, 28], // Bass Standard (E1 to G2)
+                DADG: [43, 38, 33, 26], // Drop D Bass (D1 to G2)
+                "Open A": [50, 45, 38, 33], // Open A Bass (A1 to A3)
+                "Open D Bass": [43, 38, 33, 26], // Open D Bass (D1 to G2)
+            }
+        })
+
+
+    /*reactive({
+    manifest: {
+        meta: {
+
+        },
+        audios: [],
+        instruments: [],
+        version: 1
+    },
+    audioFiles: [], // Array of File objects
+    musicXmlFiles: [], // Array of File objects
+    coverImage: null, // Cover image file
+    sheets:  [],
+    notes: [],
+    activeAudio: -1,
+    activeInstrument: -1,
+    waveform: null, // Waveform
+    regions: null, // Waveform regions
+    watchLoop: null, // Waveform watchLoop
+    syncPoints: [],
+})*/;

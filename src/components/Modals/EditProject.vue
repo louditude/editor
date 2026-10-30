@@ -1,0 +1,640 @@
+<template>
+  <v-dialog v-model="dialogVisible" max-width="800px">
+    <v-card>
+      <v-card-title>{{ $t("songInfo.title") }}</v-card-title>
+      <v-card-text>
+        <v-text-field :label="$t('songInfo.artist')" v-model="artist" outlined></v-text-field>
+        <v-text-field :label="$t('songInfo.songTitle')" v-model="title" outlined></v-text-field>
+        <v-text-field :label="$t('songInfo.album')" v-model="album" outlined></v-text-field>
+        <v-text-field
+            :label="$t('songInfo.year')"
+            type="number"
+            v-model="year"
+            outlined
+        ></v-text-field>
+        <v-text-field
+            :label="$t('songInfo.length')"
+            :model-value="lengthText"
+            :hint="$t('songInfo.lengthHint')"
+            persistent-hint
+            readonly
+            outlined
+        ></v-text-field>
+        <v-textarea
+            :label="$t('songInfo.credits')"
+            v-model="credits"
+            outlined
+            rows="3"
+        ></v-textarea>
+        <v-file-input
+            :label="$t('songInfo.coverImage')"
+            accept="image/*"
+            v-model="coverImage"
+            outlined
+            @change="uploadImage"
+        ></v-file-input>
+        <v-img
+            v-if="image"
+            :src="image"
+            max-width="128"
+            max-height="128"
+            class="mt-3"
+        ></v-img>
+        <v-divider class="my-4"></v-divider>
+        <h3 class="text-h6 mb-2">{{ $t("songInfo.preview.heading") }}</h3>
+        <p class="text-body-2 mb-3">{{ $t("songInfo.preview.help") }}</p>
+        <v-select
+            v-model="previewSourceChoice"
+            :items="previewSourceItems"
+            item-title="title"
+            item-value="value"
+            :label="$t('songInfo.preview.source')"
+            density="compact"
+            :disabled="isGeneratingPreview || isPreparingSource"
+            :loading="isPreparingSource"
+        ></v-select>
+        <v-file-input
+            v-if="previewSourceChoice === 'upload'"
+            :label="$t('songInfo.preview.uploadSource')"
+            accept="audio/mpeg"
+            v-model="previewUploadFile"
+            outlined
+            :disabled="isGeneratingPreview"
+            @change="handlePreviewUpload"
+        ></v-file-input>
+        <v-slider
+            v-if="previewSourceDuration"
+            class="mt-4"
+            v-model="previewStart"
+            :min="0"
+            :max="previewStartMax()"
+            :step="0.01"
+            thumb-label="always"
+            color="primary"
+            @update:modelValue="onPreviewSliderChange"
+        ></v-slider>
+        <audio
+            v-if="previewSourceUrl"
+            ref="previewSourcePlayer"
+            class="mt-3"
+            :src="previewSourceUrl"
+            controls
+            @timeupdate="onPreviewAudioTimeUpdate"
+            @loadedmetadata="onPreviewAudioLoadedMetadata"
+        ></audio>
+        <div
+            v-if="previewSourceUrl"
+            class="d-flex align-center mt-2"
+        >
+          <v-btn
+              size="small"
+              variant="text"
+              @click="setPreviewStartFromCurrent"
+          >
+            {{ $t("songInfo.preview.useCurrentTime") }}
+          </v-btn>
+        </div>
+        <div v-if="previewSourceDuration" class="text-caption">
+          {{ $t("songInfo.preview.startInfo", { start: formatNumber(previewStart, 2), length: previewClipSeconds }) }}
+        </div>
+        <div class="d-flex align-center mt-3">
+          <v-btn
+              color="primary"
+              :loading="isGeneratingPreview"
+              :disabled="!previewSourceDuration"
+              @click="generatePreview"
+          >
+            {{ $t("songInfo.preview.generate") }}
+          </v-btn>
+          <v-btn
+              class="ml-2"
+              variant="text"
+              :disabled="!previewAudioUrl"
+              @click="clearPreview"
+          >
+            {{ $t("songInfo.preview.remove") }}
+          </v-btn>
+        </div>
+        <div v-if="previewStatus" class="text-caption mt-2">
+          {{ previewStatus }}
+        </div>
+        <audio
+            v-if="previewAudioUrl"
+            class="mt-3"
+            :src="previewAudioUrl"
+            controls
+        ></audio>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn @click="cancel">{{ $t("common.cancel") }}</v-btn>
+        <v-btn color="primary" @click="saveProject">{{ $t("common.save") }}</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+</template>
+
+<script>
+import { projectStore } from "@/store/project";
+import { resizeImageToPng } from "@/utils/image";
+import { refreshSongLength } from "@/services/SongLengthService";
+import { formatSongLength } from "@/utils/songLength";
+import { decimalSeparator, formatNumber } from "@/i18n";
+import {
+  generatePreviewMp3,
+  getPreviewDurationSeconds,
+  mixAudioFilesToWav,
+  suggestPreviewStartSeconds,
+} from "@/utils/previewAudio";
+
+// Mixing stems back into one track is slow; reuse it while the audio files are unchanged.
+let projectMixCache = { files: [], promise: null };
+
+function getProjectMix(files) {
+  const same =
+    projectMixCache.promise &&
+    projectMixCache.files.length === files.length &&
+    projectMixCache.files.every((file, index) => file === files[index]);
+  if (!same) {
+    const promise = mixAudioFilesToWav(files);
+    projectMixCache = { files: [...files], promise };
+    promise.catch(() => {
+      if (projectMixCache.promise === promise) projectMixCache = { files: [], promise: null };
+    });
+  }
+  return projectMixCache.promise;
+}
+
+export default {
+  props: {
+    visible: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  emits: ["update:visible", "close"],
+  data() {
+    return {
+      artist: "",
+      title: "",
+      album: "",
+      year: "",
+      seconds: "",
+      credits: "",
+      coverImage: null,
+      image: null,
+      hasMounted: false,
+      previewSource: null,
+      previewSourceChoice: null,
+      previewUploadFile: null,
+      isPreparingSource: false,
+      previewSourceToken: 0,
+      pendingPreviewStart: null,
+      previewSourceDuration: 0,
+      previewStart: 0,
+      previewSourceUrl: null,
+      previewAudioUrl: null,
+      previewStatus: "",
+      // The preview Generate / Remove made in this dialog: written on Save, dropped on Cancel.
+      // undefined = unchanged, null = removed, a Blob = the new preview.
+      pendingPreview: undefined,
+      isGeneratingPreview: false,
+      previewClipSeconds: getPreviewDurationSeconds(),
+      isUpdatingFromSlider: false,
+      isUpdatingFromAudio: false,
+    };
+  },
+  computed: {
+    /** manifestMeta.seconds, read-only (game T-259): "3:44.5 (224.514 s)". */
+    lengthText() {
+      const seconds = Number(this.seconds);
+      if (!(Number.isFinite(seconds) && seconds > 0)) return this.$t("songInfo.noAudioYet");
+      const separator = decimalSeparator();
+      return this.$t("songInfo.lengthValue", {
+        length: formatSongLength(seconds, separator),
+        seconds: String(seconds).replace(".", separator),
+      });
+    },
+    dialogVisible: {
+      get() {
+        return this.visible;
+      },
+      set(value) {
+        this.$emit("update:visible", value);
+      },
+    },
+    /** The project's own audio first (a mix when there are stems), then an upload. */
+    previewSourceItems() {
+      const withFiles = (projectStore.getAudios() || [])
+        .map((audio, index) => ({ audio, index }))
+        .filter(({ audio }) => audio?.file instanceof Blob);
+
+      const items = [];
+      if (withFiles.length > 1) {
+        items.push({ title: this.$t("songInfo.preview.mixOfAllTracks", withFiles.length), value: "mix" });
+      }
+      withFiles.forEach(({ audio, index }) => {
+        items.push({ title: audio.description || this.$t("editTrack.fallbackName", { n: index + 1 }), value: `audio:${index}` });
+      });
+      items.push({ title: this.$t("songInfo.preview.uploadMp3"), value: "upload" });
+      return items;
+    },
+  },
+  watch: {
+    previewSourceChoice(value) {
+      if (this.visible) {
+        this.preparePreviewSource(value);
+      }
+    },
+    visible(value) {
+      if (value) {
+        this.populateFromStore();
+        return;
+      }
+
+      if (this.hasMounted) {
+        this.resetFileInput();
+        this.revokePreviewUrl();
+        this.revokePreviewSourceUrl();
+        this.$emit("close");
+      }
+    },
+  },
+  mounted() {
+    this.hasMounted = true;
+
+    if (this.visible) {
+      this.populateFromStore();
+    }
+  },
+  beforeUnmount() {
+    this.revokePreviewUrl();
+    this.revokePreviewSourceUrl();
+  },
+  methods: {
+    formatNumber,
+    /** The stored length may predate an audio change: measure it again (cached per file, so cheap). */
+    async measureLength() {
+      const { seconds } = await refreshSongLength();
+      if (this.visible && seconds !== null) {
+        this.seconds = seconds;
+      }
+    },
+    populateFromStore() {
+      const meta = projectStore.getMetaSnapshot();
+
+      this.artist = meta.artist;
+      this.album = meta.album;
+      this.title = meta.title;
+      this.year = meta.year;
+      this.seconds = meta.seconds;
+      this.measureLength();
+      this.credits = meta.credits;
+      this.image = projectStore.getCoverImage();
+      this.resetFileInput();
+      this.revokePreviewSourceUrl();
+      this.previewSource = null;
+      this.previewUploadFile = null;
+      this.previewSourceDuration = 0;
+      this.previewStart = 0;
+      this.previewStatus = "";
+      this.pendingPreview = undefined;
+      this.isUpdatingFromSlider = false;
+      this.isUpdatingFromAudio = false;
+      this.loadPreviewFromStore();
+
+      // The watcher prepares the source on change; reopening with the same choice does it here.
+      const choice = this.defaultPreviewSourceChoice();
+      if (choice === this.previewSourceChoice) {
+        this.preparePreviewSource(choice);
+      } else {
+        this.previewSourceChoice = choice;
+      }
+    },
+    /** "Full song" when the project has it, else a mix of the stems, else upload. */
+    defaultPreviewSourceChoice() {
+      const audios = projectStore.getAudios() || [];
+      const fullMix = audios.findIndex(
+        (audio) => audio?.file instanceof Blob && /full song|full mix/i.test(audio.description || "")
+      );
+      if (fullMix >= 0) return `audio:${fullMix}`;
+      if (this.previewSourceItems.some((item) => item.value === "mix")) return "mix";
+      const firstAudio = this.previewSourceItems.find((item) => item.value.startsWith("audio:"));
+      return firstAudio ? firstAudio.value : "upload";
+    },
+    async preparePreviewSource(choice) {
+      const token = ++this.previewSourceToken;
+      this.pendingPreviewStart = null;
+      this.revokePreviewSourceUrl();
+      this.previewSource = null;
+      this.previewSourceDuration = 0;
+      this.isUpdatingFromSlider = false;
+      this.isUpdatingFromAudio = false;
+
+      if (!choice || choice === "upload") {
+        this.isPreparingSource = false;
+        this.previewStatus = this.$t("songInfo.preview.status.uploadToCreate");
+        return;
+      }
+
+      this.isPreparingSource = true;
+      try {
+        let blob = null;
+        if (choice === "mix") {
+          this.previewStatus = this.$t("songInfo.preview.status.mixing");
+          const files = (projectStore.getAudios() || [])
+            .map((audio) => audio?.file)
+            .filter((file) => file instanceof Blob);
+          blob = await getProjectMix(files);
+        } else {
+          const index = Number(String(choice).split(":")[1]);
+          blob = projectStore.getAudios()?.[index]?.file ?? null;
+        }
+        if (token !== this.previewSourceToken) return;
+        if (!(blob instanceof Blob)) throw new Error("The song's audio is not loaded.");
+
+        const chorus = suggestPreviewStartSeconds(projectStore.getInstruments());
+        // Applied once the player knows the duration (onPreviewAudioLoadedMetadata).
+        this.pendingPreviewStart = { seconds: chorus };
+        this.previewSource = blob;
+        this.previewSourceUrl = URL.createObjectURL(blob);
+        this.previewStatus =
+          chorus === null
+            ? this.$t("songInfo.preview.status.noChorus")
+            : this.$t("songInfo.preview.status.startAtChorus");
+      } catch (error) {
+        console.warn(error);
+        if (token === this.previewSourceToken) {
+          this.previewStatus = this.$t("songInfo.preview.status.prepareFailed");
+        }
+      } finally {
+        if (token === this.previewSourceToken) {
+          this.isPreparingSource = false;
+        }
+      }
+    },
+    resetFileInput() {
+      this.coverImage = null;
+    },
+    async loadPreviewFromStore() {
+      this.revokePreviewUrl();
+      const previewBlob = projectStore.getPreviewAudio();
+      if (!(previewBlob instanceof Blob)) {
+        this.previewAudioUrl = null;
+        return;
+      }
+
+      this.previewAudioUrl = URL.createObjectURL(previewBlob);
+      this.previewStatus = this.$t("songInfo.preview.status.existing");
+      this.previewSource = null;
+      this.previewSourceDuration = 0;
+      this.previewStart = 0;
+    },
+    revokePreviewUrl() {
+      if (this.previewAudioUrl) {
+        URL.revokeObjectURL(this.previewAudioUrl);
+        this.previewAudioUrl = null;
+      }
+    },
+    revokePreviewSourceUrl() {
+      if (this.previewSourceUrl) {
+        URL.revokeObjectURL(this.previewSourceUrl);
+        this.previewSourceUrl = null;
+      }
+    },
+    cancel() {
+      this.populateFromStore();
+      this.dialogVisible = false;
+    },
+    saveProject() {
+      this.writeToStore();
+      this.dialogVisible = false;
+    },
+    writeToStore() {
+      projectStore.updateMeta({
+        artist: this.artist || "",
+        album: this.album || "",
+        title: this.title || "",
+        year: this.year || "",
+        credits: this.credits || "",
+      });
+
+      if (this.image) {
+        projectStore.setCoverImage(this.image);
+      } else {
+        projectStore.setCoverImage(null);
+      }
+
+      if (this.pendingPreview !== undefined) {
+        projectStore.setPreviewAudio(this.pendingPreview);
+        this.pendingPreview = undefined;
+      }
+    },
+    async uploadImage(newValue) {
+      const file = this.extractFile(newValue);
+
+      if (!file) {
+        console.warn("Invalid file for preview.");
+        this.image = null;
+        return;
+      }
+
+      try {
+        const { dataUrl } = await resizeImageToPng(file);
+        this.coverImage = file;
+        this.image = dataUrl;
+      } catch (error) {
+        console.warn(error.message);
+        this.image = null;
+      }
+    },
+    extractFile(input) {
+      if (input instanceof Blob) {
+        return input;
+      }
+
+      if (Array.isArray(input) && input[0] instanceof Blob) {
+        return input[0];
+      }
+
+      const candidate = input && input.target && input.target.files ? input.target.files[0] : null;
+
+      if (candidate instanceof Blob) {
+        return candidate;
+      }
+
+      if (input instanceof FileList && input[0] instanceof Blob) {
+        return input[0];
+      }
+
+      return null;
+    },
+    async handlePreviewUpload(newValue) {
+      const file = this.extractFile(newValue);
+      this.previewSourceDuration = 0;
+      this.previewStart = 0;
+      this.previewSource = null;
+
+      if (!(file instanceof Blob)) {
+        this.previewStatus = this.$t("songInfo.preview.status.chooseMp3");
+        return;
+      }
+
+      if (file.type !== "audio/mpeg") {
+        this.previewStatus = this.$t("songInfo.preview.status.mustBeMp3");
+        return;
+      }
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        this.previewStatus = this.$t("songInfo.preview.status.needsWebAudio");
+        return;
+      }
+
+      this.revokePreviewSourceUrl();
+      this.previewSourceUrl = null;
+      this.isUpdatingFromSlider = false;
+      this.isUpdatingFromAudio = false;
+      this.previewStatus = this.$t("songInfo.preview.status.processing");
+
+      let audioContext;
+      try {
+        const buffer = await file.arrayBuffer();
+        audioContext = new AudioContextClass();
+        const decoded = await audioContext.decodeAudioData(buffer);
+
+        if (!decoded || decoded.duration === 0) {
+          this.previewStatus = this.$t("songInfo.preview.status.empty");
+          return;
+        }
+
+        this.previewSource = file;
+        this.previewSourceDuration = decoded.duration;
+        this.previewStart = 0;
+        this.previewStatus = this.$t("songInfo.preview.status.playToChoose");
+        this.previewSourceUrl = URL.createObjectURL(file);
+      } catch (error) {
+        console.warn(error);
+        this.previewSource = null;
+        this.previewSourceDuration = 0;
+        this.previewStatus = this.$t("songInfo.preview.status.readFailed");
+        this.revokePreviewSourceUrl();
+      } finally {
+        if (audioContext) {
+          await audioContext.close().catch(() => {});
+        }
+      }
+    },
+    previewStartMax() {
+      if (!this.previewSourceDuration) {
+        return 0;
+      }
+      const maxStart = this.previewSourceDuration - this.previewClipSeconds;
+      return maxStart > 0 ? maxStart : 0;
+    },
+    seekSourceAudio(targetSeconds) {
+      const player = this.$refs.previewSourcePlayer;
+      if (!player) {
+        return;
+      }
+      const clamped = Math.max(0, Math.min(targetSeconds, this.previewStartMax()));
+      if (!Number.isFinite(clamped)) {
+        return;
+      }
+      player.currentTime = clamped;
+    },
+    onPreviewSliderChange(value) {
+      if (this.isUpdatingFromAudio) {
+        this.isUpdatingFromAudio = false;
+        return;
+      }
+      const clamped = Math.max(0, Math.min(value, this.previewStartMax()));
+      this.previewStart = clamped;
+      this.isUpdatingFromSlider = true;
+      this.seekSourceAudio(clamped);
+      this.previewStatus = this.$t("songInfo.preview.status.startSet", { start: formatNumber(clamped, 2) });
+    },
+    onPreviewAudioTimeUpdate(event) {
+      const player = event?.target;
+      if (!player) {
+        return;
+      }
+      if (this.isUpdatingFromSlider) {
+        this.isUpdatingFromSlider = false;
+        return;
+      }
+      const current = Math.max(0, Math.min(player.currentTime, this.previewStartMax()));
+      this.isUpdatingFromAudio = true;
+      this.previewStart = Number(current.toFixed(2));
+    },
+    onPreviewAudioLoadedMetadata(event) {
+      const duration = event?.target?.duration;
+      if (!Number.isFinite(duration)) {
+        return;
+      }
+      this.previewSourceDuration = duration;
+
+      if (this.pendingPreviewStart) {
+        const suggested = this.pendingPreviewStart.seconds ?? duration / 3;
+        this.pendingPreviewStart = null;
+        this.previewStart = Number(Math.max(0, Math.min(suggested, this.previewStartMax())).toFixed(2));
+        this.isUpdatingFromSlider = true;
+        this.seekSourceAudio(this.previewStart);
+        return;
+      }
+
+      if (this.previewStart > this.previewStartMax()) {
+        this.previewStart = this.previewStartMax();
+      }
+    },
+    setPreviewStartFromCurrent() {
+      const player = this.$refs.previewSourcePlayer;
+      if (!player) {
+        return;
+      }
+      const current = Math.max(0, Math.min(player.currentTime, this.previewStartMax()));
+      this.isUpdatingFromAudio = true;
+      this.previewStart = Number(current.toFixed(2));
+      this.previewStatus = this.$t("songInfo.preview.status.startSet", { start: formatNumber(this.previewStart, 2) });
+    },
+    async generatePreview() {
+      if (this.isGeneratingPreview) {
+        return;
+      }
+      if (!(this.previewSource instanceof Blob)) {
+        this.previewStatus = this.$t("songInfo.preview.status.pickSourceFirst");
+        return;
+      }
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        this.previewStatus = this.$t("songInfo.preview.status.needsWebAudio");
+        return;
+      }
+
+      this.isGeneratingPreview = true;
+      this.previewStatus = this.$t("songInfo.preview.status.generating");
+
+      try {
+        const previewStart = Math.min(this.previewStart, this.previewStartMax());
+        const previewBlob = await generatePreviewMp3(this.previewSource, previewStart);
+        this.pendingPreview = previewBlob;
+        this.revokePreviewUrl();
+        this.previewAudioUrl = URL.createObjectURL(previewBlob);
+        this.previewStatus = this.$t("songInfo.preview.status.ready");
+      } catch (error) {
+        console.warn(error);
+        this.previewStatus = this.$t("songInfo.preview.status.generateFailed");
+      } finally {
+        this.isGeneratingPreview = false;
+      }
+    },
+    clearPreview() {
+      // Keeps the source loaded so a new preview can be generated right away.
+      this.pendingPreview = null;
+      this.revokePreviewUrl();
+      this.previewStatus = this.$t("songInfo.preview.status.removed");
+    },
+  },
+};
+</script>

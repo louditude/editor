@@ -1,0 +1,19 @@
+{
+  "app": {
+    "processing": "Processing...",
+    "stopSplit": {
+      "newSong": "Stop it and start a new song?",
+      "openSong": "Stop it and open another song?",
+      "saveWithMix": "Save now with the full mix? Save again once the stems are added."
+    },
+    "confirmImportClearsSync": "Are you sure? All sync points will be removed. Notes and beat positions will be reset to their default values.",
+    "savedWithWarnings": "The song was saved. Please check:\n\n{warnings}",
+    "errors": {
+      "openFailed": "Could not open the song: {error}",
+      "saveFailed": "The song was not saved: {error}",
+      "songsterrImportFailed": "Failed to import from Songsterr: {error}",
+      "psarcImportFailed": "Failed to import PSARC: {error}",
+      "unknown": "Unknown error"
+    }
+  }
+}

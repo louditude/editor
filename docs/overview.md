@@ -1,0 +1,81 @@
+---
+title: Music Editor Overview
+type: overview
+status: stable
+code:
+  - src/
+  - electron/
+  - package.json
+related:
+  - getting-started.md
+  - architecture/process-model.md
+  - formats/sngzip.md
+  - integration/game-contract.md
+last_verified: 2026-10-29 @ b93c446
+---
+
+# Music Editor Overview
+
+Louditude Editor is the content tool for the UE rhythm/instrument game in the parent folder. It builds one song package — the **`.sngzip`** — from audio and notation: notes timed to the audio, sheet images, a 30 s preview, cover, per-arrangement effect presets, loudness targets, and stage-lighting cues. The game loads these files from its `Mods/` folder. Separate git repo, nested inside the game checkout (`music-editor/`).
+
+## Features
+
+| Feature | Where | Page |
+|---|---|---|
+| Audio tracks (MP3), duration detection | `ImportAudio.vue`, `EditAudio.vue` | `formats/sngzip.md` |
+| Instrument import from GP3/4/5, GPX, MusicXML via AlphaTab (notes, measures, beats, tuning, sheet PNGs) | `ImportInstrument.vue`, `src/services/Score*` | `flows/import-notation.md` |
+| Rocksmith PSARC import (audio, preview, cover, metadata, all arrangements, tone → presets, auto-sync, intro cut, start-beat fix) | `ImportPsarc.vue`, `PsarcImportService.js` | `flows/import-psarc.md` |
+| Songsterr import (Full edition only): tracks → parts (split piano hands merged), YouTube audio, per-bar sync, album / cover lookup; plus a CLI | `ImportSongsterr.vue`, `SongsterrImportService.js`, `src/songsterr/`, `electron/songsterr-ipc.cjs`, `tools/songsterr-import/` | `flows/import-songsterr.md` |
+| Stem separation into six stems with BS-RoFormer SW or Demucs `htdemucs_6s`, engine installed on first use, runs in the background after PSARC and Songsterr imports (Full edition) | `src/stemEngine/`, `demucs-sidecar/`, `electron/stem-engine-ipc.cjs`, `StemSplit.vue` | `architecture/stem-engine.md` |
+| Waveform + sheet + note cursor playback, metronome, piano preview | `AppContent.vue`, `src/composables/`, `src/utils/playbackScheduler.js` (clicks and notes scheduled ahead in time with the song) | `flows/sync-points.md` |
+| Manual sync points (stretch notes/beats onto audio) | `AppContent.vue`, `src/utils/timeScaling.js` | `flows/sync-points.md` |
+| Instrument settings: audio links, difficulty, tuning/Hz/capo, presets with activation times, loudness curve | `EditInstrument.vue`, `PresetChainEditor.vue` | `formats/preset-chain.md` |
+| Lighting (primary/secondary/accent cues), auto colors from cover | `EditLights.vue`, `colorExtractor.js` | `flows/lighting-authoring.md` |
+| Project info, cover, 30 s preview generation (from project audio, a mix of all tracks, or an upload) | `EditProject.vue`, `previewAudio.js` | `flows/export.md` |
+| Save/open `.sngzip` | `EditorService.js` | `flows/export.md` |
+| Debug panels (score timing, color extraction) | `DebugScoreTiming.vue`, `DebugColorExtractor.vue` | — |
+
+There is no undo / redo (removed 2026-10-29; it was never switched on, `architecture/project-store.md`).
+
+## Tech stack
+
+- Vue 3 (Options API, SFCs) + Vuetify 3, Vue CLI 5 / webpack, Babel, ESLint.
+- `@coderline/alphatab` — score parsing, tick timing, rendering (+ `@coderline/alphatab-webpack`).
+- `peaks.js` / `waveform-data` + `konva` — waveform and points.
+- `jszip` — `.sngzip` I/O. `@breezystack/lamejs` — MP3 encoding. `pako`, `node-forge` — PSARC/SNG decoding. `parse-dds` / `decode-dxt` — cover DDS. `colorthief` — cover palette. `html2canvas`, `dom-to-image` — sheet PNG capture. `fast-xml-parser` — RS2014 XML.
+- Electron 34 + electron-builder (Full edition). Stem engine: uv + Python 3.12 + PyTorch + demucs, downloaded on first use (not bundled).
+
+## Repository map
+
+| Path | Content |
+|---|---|
+| `src/main.js`, `src/App.vue` | Bootstrap, root layout, modal orchestration |
+| `src/components/` | `AppHeader`, `AppContent` (transport, track lanes, sheet), `lanes/*`, `SongChecklist`, `PresetChainEditor`, `GuitarTuningSelector`, debug panels, `Modals/*` (10 dialogs) |
+| `src/store/project.js` | The reactive project store |
+| `src/EditorService.js` | Save / open |
+| `src/services/` | Score (AlphaTab) services, PSARC import, sync points, start-beat shift |
+| `src/psarc/`, `src/sng/`, `src/wem/` | Ported Rocksmith/Wwise decoders |
+| `src/utils/` | Audio analysis (loudness, volume, preview), playback scheduling, time scaling, pitch automation, tuning, color extraction, DDS, effect registry, gear mapper |
+| `src/platform/` | Light/Full edition adapters |
+| `src/types/project.d.ts` | Types of the saved project |
+| `electron/` | Main process + preload |
+| `demucs-sidecar/` | Python side of the stem engine (`demucs_sidecar/`) and its package locks (`locks/`) |
+| `src/stemEngine/` | Stem engine install and run (Node only), model choice rule |
+| `scripts/` | Stem engine smoke test (`test-stem-engine.mjs`) |
+| `tools/` | `psarc-verify/` regression harness, `fix-mods-previews.mjs` |
+| `tests/`, `test/`, `test-*.js` | Node test scripts and fixtures |
+| `docs/` | This documentation; `docs/effects.json` + `docs/rocksmith_effects_mapping.json` are **code data** imported by `src/utils/` |
+| `public/` | AlphaTab worker/core, Bravura font, WEM codebook |
+| `examples/` | Local sample PSARCs (git-ignored) |
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| Arrangement / instrument | One playable part (Lead, Rhythm, Bass, Piano); one `instruments[]` entry + one `notesN.json` |
+| Note group | All notes starting at the same time (`notes[]` element, notes in `g`) |
+| Beat grid | `_beats`: per-bar beat times; `data[0]` = downbeat |
+| Sync point | Anchor that stretches the timeline between neighbors |
+| Edition | `light` (browser) or `full` (Electron + stem engine) build |
+| PSARC / SNG / WEM / BNK | Rocksmith archive / binary arrangement / Wwise audio / Wwise sound bank |
+| Preset chain | JSON effect chain for the game's DSP (`code` of a preset) |

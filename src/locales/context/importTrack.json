@@ -1,0 +1,8 @@
+{
+  "importTrack": {
+    "title": "Title of the dialog that adds an audio track (a recording or a stem) to the song.",
+    "upload": "Big button: choose an audio file. Replaced by the file name once chosen.",
+    "trackName": "Field label with examples of track names (full mix, bass, guitar, piano); examples may be translated.",
+    "import": "Button: add the chosen audio file. Short."
+  }
+}

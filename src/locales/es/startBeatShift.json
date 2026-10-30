@@ -1,0 +1,10 @@
+{
+  "startBeatShift": {
+    "title": "El compás inicial está desplazado",
+    "explanation": "El compás inicial de la canción parece desplazado respecto a la música (el primer compás está comprimido, proporción {ratio}). Las notas suenan bien, pero la cuadrícula de compases y el metrónomo se desfasan.",
+    "question": "¿Desplazar la cuadrícula? Número de tiempos enteros:",
+    "beats": "Desplazar (tiempos)",
+    "leave": "Dejar así",
+    "shift": "Desplazar"
+  }
+}

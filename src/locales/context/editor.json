@@ -1,0 +1,11 @@
+{
+  "editor": {
+    "errors": {
+      "notAProject": "The opened file is not a Louditude song package (.sngzip). Shown after 'Could not open the song:'.",
+      "titleRequired": "Shown after 'The song was not saved:'. 'Project' = the song being edited.",
+      "manifestMissing": "Shown after 'Could not open the song:'. The manifest is the song package's main data file.",
+      "manifestInvalid": "Shown after 'Could not open the song:'. JSON is a file format; keep it.",
+      "manifestNoMeta": "Shown after 'Could not open the song:'. Metadata = title, artist, length and similar."
+    }
+  }
+}

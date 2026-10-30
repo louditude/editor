@@ -1,0 +1,17 @@
+{
+  "transport": {
+    "play": "Reproducir (Space)",
+    "pause": "Pausa (Space)",
+    "addSync": "Sincronizar",
+    "addSyncHint": "Marca dónde empieza en el audio un compás de la parte elegida",
+    "volume": {
+      "audio": "Audio",
+      "audioHint": "Volumen de la pista de audio",
+      "part": "Parte",
+      "partHint": "Volumen de la parte",
+      "click": "Clic",
+      "clickHint": "Volumen del metrónomo"
+    },
+    "clearSync": "Borrar sincro ({count})"
+  }
+}

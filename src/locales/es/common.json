@@ -1,0 +1,17 @@
+{
+  "common": {
+    "language": "Idioma",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "ok": "OK",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "apply": "Aplicar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "done": "Hecho",
+    "retry": "Reintentar",
+    "yes": "Sí",
+    "no": "No"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "lyrics": {
+    "title": "Lyrics",
+    "import": {
+      "button": "Import",
+      "fromProjectScore": "From project score file",
+      "fromScoreFile": "From score file (GP, GPX, MusicXML)…",
+      "fromPsarc": "From Rocksmith PSARC…"
+    },
+    "empty": "No lyrics yet. Import them from a PSARC (vocals arrangement) or from a score file with lyrics (Guitar Pro, MusicXML, Songsterr GP export).",
+    "track": "Track",
+    "trackItem": "{n}. {name}",
+    "trackItemWithLanguage": "{n}. {name} ({lang})",
+    "name": "Name",
+    "language": "Language (en, ja-Latn)",
+    "vocalAudio": "Vocal audio",
+    "audioFallback": "Audio {n}",
+    "timing": {
+      "score": "Score time (follows sync points)",
+      "audio": "Audio time (sync points do not move it)"
+    },
+    "lineCount": "{n} line | {n} lines",
+    "syllableCount": "{n} syllable | {n} syllables",
+    "shiftSeconds": "Shift (s)",
+    "shiftTrack": "Shift track",
+    "deleteTrack": "Delete track",
+    "playPause": "Play / pause",
+    "syntaxHelp": "Syllables are separated by spaces. A trailing {dash} joins a syllable to the next one ({example} reads as “{joined}”). A standalone {slash} splits the line. Changing the syllable count spreads the line’s time evenly.",
+    "syntaxExample": "nine- teen",
+    "syntaxExampleJoined": "nineteen",
+    "mergeNext": "Merge with next line",
+    "deleteLine": "Delete line",
+    "confirmDeleteTrack": "Delete lyrics track \"{name}\"?",
+    "noLyricsFound": "No lyrics were found.",
+    "confirmScoreTiming": "Score lyrics use score timing. All sync points will be removed first. Continue?",
+    "psarcTimingNotice": "PSARC lyrics use the original Rocksmith audio timing. If this song's audio was cut or differs, use “{shiftTrack}”.",
+    "chooser": {
+      "chooseLine": "Choose a lyrics line",
+      "chooseSong": "Choose a song",
+      "scoreLine": "{track} — line {line} ({count} syllable) | {track} — line {line} ({count} syllables)",
+      "nothingFound": "Nothing with lyrics was found."
+    },
+    "errors": {
+      "scoreRead": "Cannot read lyrics from the score: {error}",
+      "psarcRead": "Cannot read lyrics from the PSARC: {error}"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "intro": {
+    "product": "Song-Editor",
+    "tagline": "Audio, Parts, Songtext und Bühnenlicht in einer Songdatei für das Spiel.",
+    "open": {
+      "title": "Song öffnen",
+      "text": "Eine .sngzip, die du gespeichert hast"
+    },
+    "new": {
+      "title": "Neuer Song",
+      "text": "Beginne mit deiner eigenen Aufnahme"
+    },
+    "psarc": {
+      "title": "PSARC-Import",
+      "text": "Ein Song aus Rocksmith 2014"
+    },
+    "songsterr": {
+      "title": "Songsterr-Import",
+      "text": "Tabs und Audio über einen Link"
+    },
+    "dropHint": "oder leg irgendwo hier eine .sngzip- oder .psarc-Datei ab",
+    "dropOverlay": ".sngzip- oder .psarc-Datei ablegen"
+  }
+}

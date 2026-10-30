@@ -1,0 +1,56 @@
+{
+  "editPart": {
+    "title": "Parte",
+    "type": "Tipo",
+    "name": "Nombre",
+    "difficulty": "Dificultad",
+    "types": {
+      "piano": "Piano",
+      "guitar": "Guitarra",
+      "bass": "Bajo",
+      "drums": "Batería"
+    },
+    "difficultyLevels": {
+      "veryEasy": "Muy fácil",
+      "easy": "Fácil",
+      "medium": "Normal",
+      "hard": "Difícil",
+      "expert": "Experto"
+    },
+    "presetTiming": "Momentos de los presets",
+    "presetTimingHelp": "Elige una pista de audio cargada para escucharla y marca los momentos en que se activa cada preset.",
+    "previewTrack": "Pista de audio para escuchar",
+    "noPreviewTracks": "No hay pistas de audio",
+    "loadTrackForCapture": "Carga una pista de audio con archivo para poder marcar momentos.",
+    "presets": "Presets",
+    "presetHeading": "Preset {n}",
+    "presetName": "Nombre",
+    "timestamps": "Momentos de activación (segundos)",
+    "noTimestamps": "Aún no hay momentos.",
+    "addTimestampManually": "Añadir un momento a mano",
+    "addTimestamp": "Añadir",
+    "captureFromPlayer": "Tomar del reproductor",
+    "addPreset": "Añadir preset",
+    "audioReferences": "Pistas de audio de referencia",
+    "audioReferencesHint": "Una o varias pistas de audio del proyecto (se guardan como una lista de ids en el archivo del proyecto).",
+    "loudnessCurve": "Curva de sonoridad",
+    "generateCurve": "Generar curva",
+    "regenerateCurve": "Regenerar curva",
+    "curveNoSignal": "sin señal",
+    "curveAverage": "media {value} LUFS",
+    "curveFallback": "No hay referencias de audio elegidas — la curva se toma de la primera pista de audio (la mezcla) y se ajusta a ~{lufs} LUFS.",
+    "curveNeedsAudio": "Carga una pista de audio para generar la curva de sonoridad.",
+    "curveExplained": "Curva = sonoridad combinada de las referencias de audio elegidas. Se regenera al guardar si cambió la selección.",
+    "curveDashed": "Discontinua = objetivo mantenido en los silencios del original (allí se sigue oyendo al jugador).",
+    "confirmDelete": "¿Seguro que quieres eliminar este instrumento?",
+    "confirmRemoveScore": "¿Quitar también el archivo de partitura cargado?",
+    "errors": {
+      "noAudioToAnalyze": "No hay ningún archivo de audio para analizar.",
+      "analysisFailed": "Falló el análisis de sonoridad.",
+      "invalidSeconds": "Introduce un número de segundos válido.",
+      "timestampExists": "Ese momento ya existe.",
+      "selectTrackToCapture": "Elige una pista de audio para marcar momentos.",
+      "playerNotReady": "El reproductor de audio no está listo."
+    }
+  }
+}

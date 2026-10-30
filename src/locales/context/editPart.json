@@ -1,0 +1,38 @@
+{
+  "editPart": {
+    "title": "Title of the Part dialog. \"Part\" = one playable instrument part of the song (guitar, bass, piano or drums arrangement). Short.",
+    "type": "Field label: the instrument kind of the part (Piano, Guitar, Bass, Drums).",
+    "name": "Field label: the name of the part (e.g. Lead, Rhythm).",
+    "difficulty": "Field label: how hard the part is to play.",
+    "types": {
+      "piano": "Instrument kind in a dropdown.",
+      "guitar": "Instrument kind in a dropdown.",
+      "bass": "Instrument kind in a dropdown (bass guitar).",
+      "drums": "Instrument kind in a dropdown."
+    },
+    "difficultyLevels": {
+      "veryEasy": "Difficulty level 1 of 5 in a dropdown.",
+      "easy": "Difficulty level 2 of 5 in a dropdown.",
+      "medium": "Difficulty level 3 of 5 in a dropdown.",
+      "hard": "Difficulty level 4 of 5 in a dropdown.",
+      "expert": "Difficulty level 5 of 5 in a dropdown."
+    },
+    "presetTiming": "Section heading: when each tone preset (amp / effects sound) switches on during the song.",
+    "previewTrack": "Select label: the audio track played in the small player used to capture preset switch times.",
+    "presets": "Section heading: the part's tone presets (amp and effect chains the game switches between).",
+    "presetHeading": "Heading of one preset card with its number (display only; the saved name is the Name field).",
+    "presetName": "Field label: the preset's name.",
+    "timestamps": "Label over the list of times (in seconds) when this preset switches on.",
+    "addTimestampManually": "Field label: type a time in seconds to add.",
+    "addTimestamp": "Button next to the field: adds the typed time. Very short.",
+    "captureFromPlayer": "Button: adds the audio player's current position as a time.",
+    "addPreset": "Button: adds another tone preset.",
+    "audioReferences": "Select label: the song's audio tracks this part is measured against (its own stem).",
+    "loudnessCurve": "Label: graph of how loud the original instrument is over the song (the game uses it to level the player's sound).",
+    "generateCurve": "Small button: measure the audio and draw the loudness curve.",
+    "regenerateCurve": "Small button: measure the loudness curve again.",
+    "curveNoSignal": "Short caption next to the curve: the audio is silent. Lower case, tight space.",
+    "curveAverage": "Short caption next to the curve: average loudness; LUFS is a unit, keep it.",
+    "curveFallback": "LUFS is a loudness unit, keep it."
+  }
+}

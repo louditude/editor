@@ -1,0 +1,20 @@
+{
+  "importPart": {
+    "title": "Імпорт партії",
+    "scoreFile": "Файл партитури (GP, GP5, GPX, GP3, GP4, MusicXML)",
+    "scoreTrack": "Доріжка в партитурі",
+    "type": "Тип",
+    "trackFallback": "Доріжка {n}",
+    "noAudioReference": "Без прив’язки до аудіо",
+    "hideDynamics": "Сховати позначки динаміки в нотному записі (p, mf, f…)",
+    "continue": "Далі",
+    "import": "Імпортувати",
+    "errors": {
+      "wrongMusicXml": "Неправильний файл MusicXML",
+      "readMusicXmlFailed": "Не вдалося прочитати файл MusicXML",
+      "noTracks": "У файлі не знайдено доріжок",
+      "parseFailed": "Не вдалося розібрати файл: {error}",
+      "importFailed": "Не вдалося імпортувати партію: {error}"
+    }
+  }
+}

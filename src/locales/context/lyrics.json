@@ -1,0 +1,36 @@
+{
+  "lyrics": {
+    "title": "Title of the Lyrics dialog (the song's sung words, timed to the music).",
+    "import": {
+      "button": "Button that opens the menu of lyrics import sources. Short.",
+      "fromProjectScore": "Menu item: take lyrics from the score file already loaded in the project. GP / MusicXML scores.",
+      "fromScoreFile": "Menu item: pick a score file to take lyrics from. GP, GPX, MusicXML are file formats; keep them.",
+      "fromPsarc": "Menu item: pick a Rocksmith PSARC file to take lyrics from. Keep Rocksmith and PSARC."
+    },
+    "track": "Select label: which lyrics track is being edited (a song can have several, e.g. lead and backing vocals).",
+    "trackItem": "Item in the lyrics track list: number and track name.",
+    "trackItemWithLanguage": "Item in the lyrics track list: number, track name and language code.",
+    "name": "Field label: the name of the lyrics track.",
+    "language": "Field label: language code of the lyrics; the examples en, ja-Latn are codes and stay as is.",
+    "vocalAudio": "Select label: the audio track(s) with the singing that these lyrics belong to.",
+    "audioFallback": "Name for an audio track that has no description, with its number.",
+    "timing": {
+      "score": "Timing mode of the lyrics: times follow the score, so moving sync points (note-to-audio alignment marks) moves them too.",
+      "audio": "Timing mode of the lyrics: times are fixed to the audio; sync points (note-to-audio alignment marks) do not affect them."
+    },
+    "lineCount": "Count of lyrics lines, shown in a short summary row.",
+    "syllableCount": "Count of syllables, shown in a short summary row.",
+    "shiftSeconds": "Field label: how many seconds to move the whole lyrics track by. Short.",
+    "shiftTrack": "Button: move the whole lyrics track by the seconds entered. Also quoted in another message.",
+    "deleteTrack": "Button: delete the whole lyrics track.",
+    "playPause": "Tooltip of the play / pause button of the lyrics preview.",
+    "syntaxHelp": "Help text. {dash} is a literal '-', {slash} a literal '/', {example} and {joined} are the example below.",
+    "syntaxExample": "Example of two syllables joined by a trailing '-'. Translate with a word of your language split into syllables; keep '- ' (dash then space) after the first syllable.",
+    "syntaxExampleJoined": "The joined word of the example above, without dash or space.",
+    "mergeNext": "Tooltip of the button that joins this lyrics line with the next one.",
+    "deleteLine": "Tooltip of the button that deletes this lyrics line.",
+    "chooser": {
+      "scoreLine": "Item in the list of score lyrics: the score track name, the lyrics line number in that track and its syllable count."
+    }
+  }
+}

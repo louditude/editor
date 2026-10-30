@@ -1,0 +1,17 @@
+{
+  "transport": {
+    "play": "Play (Space)",
+    "pause": "Pause (Space)",
+    "addSync": "Add sync",
+    "addSyncHint": "Mark where a bar of the picked part starts in the audio",
+    "volume": {
+      "audio": "Audio",
+      "audioHint": "Audio track volume",
+      "part": "Part",
+      "partHint": "Part preview volume",
+      "click": "Click",
+      "clickHint": "Metronome volume"
+    },
+    "clearSync": "Clear sync ({count})"
+  }
+}

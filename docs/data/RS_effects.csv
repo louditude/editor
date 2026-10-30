@@ -1,0 +1,410 @@
+Amp_AT120	Amps	Amp_AT120_Bass (1-100); Amp_AT120_Gain (10-100); Amp_AT120_Mid (18-100); Amp_AT120_Treble (15-100)
+Amp_AT20	Amps	Amp_AT20_Bass (32-100); Amp_AT20_Gain (1-100); Amp_AT20_Treble (40-100)
+Amp_BT15	Amps	Amp_BT15_Bass (19-90); Amp_BT15_Gain (15-100); Amp_BT15_Mid (1-100); Amp_BT15_Treble (65-99)
+Amp_BT30	Amps	Amp_BT30_Bass (42-100); Amp_BT30_Gain (20-100); Amp_BT30_Pres (31-100); Amp_BT30_Treble (50-99)
+Amp_BT45	Amps	Amp_BT45_Bass (36-100); Amp_BT45_Gain (22-100); Amp_BT45_Mid (1-100); Amp_BT45_Treble (17-100)
+Amp_CA100	Amps	Amp_CA100_Bass (1-100); Amp_CA100_Gain (1-100); Amp_CA100_Mid (1-100); Amp_CA100_Pres (1-100); Amp_CA100_Treble (1-100)
+Amp_CA38	Amps	Amp_CA38_Bass (1-100); Amp_CA38_Gain (1-100); Amp_CA38_Mid (17-100); Amp_CA38_Treble (40-100)
+Amp_CA85	Amps	Amp_CA85_Bass (3-100); Amp_CA85_Gain (1-100); Amp_CA85_Mid (1-100); Amp_CA85_Treble (20-100)
+Amp_CS100	Amps	Amp_CS100_Bass (21-100); Amp_CS100_Gain (1-82); Amp_CS100_Mid (5-100); Amp_CS100_Treble (28-100)
+Amp_CS120	Amps	Amp_CS120_Bass (28-100); Amp_CS120_Gain (4-100); Amp_CS120_Mid (40-100); Amp_CS120_Treble (35-100)
+Amp_CS90	Amps	Amp_CS90_Bass (1-100); Amp_CS90_Gain (1-99); Amp_CS90_Mid (1-100); Amp_CS90_Treble (1-100)
+Amp_EN30	Amps	Amp_EN30_Bass (1-77); Amp_EN30_Bright (0-1); Amp_EN30_Gain (1-100); Amp_EN30_Mid (1-100); Amp_EN30_Pres (1-100); Amp_EN30_Treble (22-100)
+Amp_EN50	Amps	Amp_EN50_Bass (30-100); Amp_EN50_Bright (0-1); Amp_EN50_Gain (10-100); Amp_EN50_Mid (1-100); Amp_EN50_Treble (40-100)
+Amp_GB100	Amps	Amp_GB100_Bass (30-100); Amp_GB100_Gain (1-100); Amp_GB100_Mid (1-100); Amp_GB100_Pres (1-100); Amp_GB100_Treble (1-100)
+Amp_GB38	Amps	Amp_GB38_Bass (1-90); Amp_GB38_Gain (1-83); Amp_GB38_Mid (15-90); Amp_GB38_Pres (1-90); Amp_GB38_Treble (6-97)
+Amp_GB50	Amps	Amp_GB50_Bass (5-100); Amp_GB50_Gain (1-100); Amp_GB50_Mid (1-100); Amp_GB50_Pres (1-100); Amp_GB50_Treble (12-100)
+Amp_GibsonGA8	Amps	Amp_GibsonGA8_Bass (85-85); Amp_GibsonGA8_Gain (48-48); Amp_GibsonGA8_Treble (63-63)
+Amp_GibsonGA88	Amps	Amp_GibsonGA88_Bass (66-66); Amp_GibsonGA88_Gain (28-28); Amp_GibsonGA88_Treble (96-96)
+Amp_HG100	Amps	Amp_HG100_Bass (1-100); Amp_HG100_Gain (1-100); Amp_HG100_Mid (26-100); Amp_HG100_Treble (1-100)
+Amp_HG180	Amps	Amp_HG180_Bass (40-100); Amp_HG180_Gain (1-100); Amp_HG180_Mid (1-100); Amp_HG180_Treble (1-100)
+Amp_HG500	Amps	Amp_HG500_Bass (3-100); Amp_HG500_Gain (1-100); Amp_HG500_Mid (1-86); Amp_HG500_MidFreq (11-88); Amp_HG500_Treble (1-100)
+Amp_Marshall1962Bluesbreaker	Amps	Amp_Marshall1962Bluesbreaker_Bass (1-100); Amp_Marshall1962Bluesbreaker_Gain (1-96); Amp_Marshall1962Bluesbreaker_Mid (28-100); Amp_Marshall1962Bluesbreaker_Pres (1-76); Amp_Marshall1962Bluesbreaker_Treble (1-100)
+Amp_MarshallDSL100H	Amps	Amp_MarshallDSL100H_Bass (31-100); Amp_MarshallDSL100H_Gain (1-100); Amp_MarshallDSL100H_Mid (8-100); Amp_MarshallDSL100H_Pres (0-96); Amp_MarshallDSL100H_Res (0-100); Amp_MarshallDSL100H_Treble (47-100)
+Amp_MarshallDSL15H	Amps	Amp_MarshallDSL15H_Bass (38-100); Amp_MarshallDSL15H_Gain (1-99); Amp_MarshallDSL15H_Mid (43-100); Amp_MarshallDSL15H_Pres (1-60); Amp_MarshallDSL15H_Treble (64-100)
+Amp_MarshallJCM800	Amps	Amp_MarshallJCM800_Bass (21-100); Amp_MarshallJCM800_Gain (1-100); Amp_MarshallJCM800_Mid (18-100); Amp_MarshallJCM800_Pres (0-96); Amp_MarshallJCM800_Treble (66-100)
+Amp_MarshallJTM45	Amps	Amp_MarshallJTM45_Bass (17-100); Amp_MarshallJTM45_Gain (13-99); Amp_MarshallJTM45_Mid (53-100); Amp_MarshallJTM45_Pres (1-67); Amp_MarshallJTM45_Treble (34-100)
+Amp_MarshallJVM410H	Amps	Amp_MarshallJVM410H_Bass (59-100); Amp_MarshallJVM410H_Gain (1-92); Amp_MarshallJVM410H_Mid (50-100); Amp_MarshallJVM410H_Pres (30-89); Amp_MarshallJVM410H_Treble (66-100)
+Amp_MarshallPlexi	Amps	Amp_MarshallPlexi_Bass (1-100); Amp_MarshallPlexi_Loudness1 (1-100); Amp_MarshallPlexi_Loudness2 (1-100); Amp_MarshallPlexi_Mid (14-100); Amp_MarshallPlexi_Pres (1-100); Amp_MarshallPlexi_Treble (58-100)
+Amp_OrangeAD50	Amps	Amp_OrangeAD50_Bass (1-94); Amp_OrangeAD50_Gain (1-95); Amp_OrangeAD50_Mid (1-76); Amp_OrangeAD50_Treble (44-96)
+Amp_OrangeJimmyBean	Amps	Amp_OrangeJimmyBean_Bass (44-75); Amp_OrangeJimmyBean_Gain (4-88); Amp_OrangeJimmyBean_Mid (40-75); Amp_OrangeJimmyBean_Treble (40-89)
+Amp_OrangeOR100	Amps	Amp_OrangeOR100_Bass (26-66); Amp_OrangeOR100_Gain (65-74); Amp_OrangeOR100_Mid (34-88); Amp_OrangeOR100_Treble (66-77)
+Amp_OrangeRockerverb	Amps	Amp_OrangeRockerverb_Bass (41-44); Amp_OrangeRockerverb_Gain (68-77); Amp_OrangeRockerverb_Mid (85-100); Amp_OrangeRockerverb_Treble (89-94)
+Amp_OrangeTinyTerror	Amps	Amp_OrangeTinyTerror_Gain (2-95); Amp_OrangeTinyTerror_Tone (22-100)
+Amp_TW22	Amps	Amp_TW22_Bass (11-100); Amp_TW22_Gain (13-100); Amp_TW22_Mid (5-100); Amp_TW22_Treble (50-100)
+Amp_TW26	Amps	Amp_TW26_Bass (25-100); Amp_TW26_Gain (1-100); Amp_TW26_Mid (1-100); Amp_TW26_Pres (1-100); Amp_TW26_Treble (1-100)
+Amp_TW40	Amps	Amp_TW40_Bass (1-100); Amp_TW40_Gain (1-100); Amp_TW40_Mid (6-100); Amp_TW40_Pres (1-100); Amp_TW40_Treble (40-100)
+Bass_Amp_BT600B	Amps	Bass_Amp_BT600B_1200 (-6-8); Bass_Amp_BT600B_180 (-9-6); Bass_Amp_BT600B_2600 (-10-2); Bass_Amp_BT600B_320 (-3-2); Bass_Amp_BT600B_340 (-10-3); Bass_Amp_BT600B_Bass (39-89); Bass_Amp_BT600B_Compression (0-77); Bass_Amp_BT600B_Gain (1-38); Bass_Amp_BT600B_Mid (28-95); Bass_Amp_BT600B_Treble (36-98)
+Bass_Amp_BT880B	Amps	Bass_Amp_BT880B_Bass (-5-8); Bass_Amp_BT880B_Gain (1-67); Bass_Amp_BT880B_Hi (-8-6); Bass_Amp_BT880B_HiFreq (1.1-7.6); Bass_Amp_BT880B_Lo (-9-7); Bass_Amp_BT880B_LoFreq (130-253); Bass_Amp_BT880B_Mid (-4-8); Bass_Amp_BT880B_MidFreq (580-1202); Bass_Amp_BT880B_Treble (-12-10)
+Bass_Amp_BT975B	Amps	Bass_Amp_BT975B_Bass (3.5-12); Bass_Amp_BT975B_Gain (1-87); Bass_Amp_BT975B_HiShift (0-1); Bass_Amp_BT975B_LoShift (0-1); Bass_Amp_BT975B_Mid (-12-10); Bass_Amp_BT975B_Treble (-12-7.5)
+Bass_Amp_CH300B	Amps	Bass_Amp_CH300B_Bass (-1-10); Bass_Amp_CH300B_Enhance (1-85); Bass_Amp_CH300B_Gain (1-80); Bass_Amp_CH300B_Mid (-8.5-7); Bass_Amp_CH300B_MidFreq (200-2000); Bass_Amp_CH300B_Treble (1-12)
+Bass_Amp_CH350B	Amps	Bass_Amp_CH350B_15000 (-12-12); Bass_Amp_CH350B_250 (-11.5-3.5); Bass_Amp_CH350B_2500 (-10-7); Bass_Amp_CH350B_30 (-2-6); Bass_Amp_CH350B_7500 (-10-8); Bass_Amp_CH350B_800 (-7-9); Bass_Amp_CH350B_90 (-7.5-6); Bass_Amp_CH350B_Bass (33-99); Bass_Amp_CH350B_Gain (1-65); Bass_Amp_CH350B_Treble (35-100)
+Bass_Amp_CH600B	Amps	Bass_Amp_CH600B_250 (-10-2); Bass_Amp_CH600B_2500 (-4.5-4.5); Bass_Amp_CH600B_30 (-4-6); Bass_Amp_CH600B_7500 (-9-8.5); Bass_Amp_CH600B_800 (-6-3); Bass_Amp_CH600B_90 (-7.5-2); Bass_Amp_CH600B_Bass (1-9.5); Bass_Amp_CH600B_Compression (1-55); Bass_Amp_CH600B_Gain (1-50); Bass_Amp_CH600B_Treble (1-10)
+Bass_Amp_CS240B	Amps	Bass_Amp_CS240B_Bass (33-92); Bass_Amp_CS240B_Gain (1-65); Bass_Amp_CS240B_Treble (36-99)
+Bass_Amp_CS300B	Amps	Bass_Amp_CS300B_Bass (17-96); Bass_Amp_CS300B_Gain (2-52); Bass_Amp_CS300B_HiMid (1-93); Bass_Amp_CS300B_LoMid (10-99); Bass_Amp_CS300B_Treble (33-95)
+Bass_Amp_CS75B	Amps	Bass_Amp_CS75B_Bass (-1.5-12); Bass_Amp_CS75B_Gain (1-88); Bass_Amp_CS75B_Mid (-10-9.5); Bass_Amp_CS75B_Treble (-4-10)
+Bass_Amp_EdenE300	Amps	Bass_Amp_EdenE300_Bass (4-10); Bass_Amp_EdenE300_Enhance (30-55); Bass_Amp_EdenE300_Gain (12-25); Bass_Amp_EdenE300_Mid (2-5); Bass_Amp_EdenE300_Treble (-5-5.5)
+Bass_Amp_EdenWT550	Amps	Bass_Amp_EdenWT550_Bass (2-8); Bass_Amp_EdenWT550_Enhance (16-53); Bass_Amp_EdenWT550_Gain (6-40); Bass_Amp_EdenWT550_Hi (-5-2); Bass_Amp_EdenWT550_HiFreq (1.4-3.7); Bass_Amp_EdenWT550_Lo (-6.5--3); Bass_Amp_EdenWT550_LoFreq (180-340); Bass_Amp_EdenWT550_Mid (1.5-9); Bass_Amp_EdenWT550_MidFreq (640-1600); Bass_Amp_EdenWT550_Treble (3-9)
+Bass_Amp_EdenWT800	Amps	Bass_Amp_EdenWT800_Bass (-5.5-6.5); Bass_Amp_EdenWT800_Enhance (11-36); Bass_Amp_EdenWT800_Gain (3-12); Bass_Amp_EdenWT800_Hi (-4--1); Bass_Amp_EdenWT800_HiFreq (1.6-4.8); Bass_Amp_EdenWT800_Lo (-9--2); Bass_Amp_EdenWT800_LoFreq (120-220); Bass_Amp_EdenWT800_Mid (2-4); Bass_Amp_EdenWT800_MidFreq (880-1200); Bass_Amp_EdenWT800_Treble (1-6)
+Bass_Amp_HT100B	Amps	Bass_Amp_HT100B_Bass (8-100); Bass_Amp_HT100B_Gain (1-92); Bass_Amp_HT100B_HiShift (1-1); Bass_Amp_HT100B_LoShift (0-0); Bass_Amp_HT100B_Mid (1-100); Bass_Amp_HT100B_Pres (1-90); Bass_Amp_HT100B_Treble (4-100)
+Bass_Amp_HT300B	Amps	Bass_Amp_HT300B_Bass (1-100); Bass_Amp_HT300B_Gain (1-93); Bass_Amp_HT300B_HiShift (0-1); Bass_Amp_HT300B_LoShift (0-3); Bass_Amp_HT300B_Mid (1-100); Bass_Amp_HT300B_MidFreq (0-4); Bass_Amp_HT300B_Treble (8-100)
+Bass_Amp_HT400B	Amps	Bass_Amp_HT400B_Bass (-6-12); Bass_Amp_HT400B_Gain (1-100); Bass_Amp_HT400B_HiShift (0-1); Bass_Amp_HT400B_LoShift (0-1); Bass_Amp_HT400B_Mid (-12-12); Bass_Amp_HT400B_Treble (-6-12)
+Bass_Amp_LT25B	Amps	Bass_Amp_LT25B_Bass (18-100); Bass_Amp_LT25B_Gain (1-55); Bass_Amp_LT25B_HiShift (0-1); Bass_Amp_LT25B_LoShift (0-1); Bass_Amp_LT25B_Mid (10-100); Bass_Amp_LT25B_MidFreq (0-2); Bass_Amp_LT25B_Treble (22-100)
+Bass_Amp_LT85B	Amps	Bass_Amp_LT85B_Bass (2-100); Bass_Amp_LT85B_Gain (3-72); Bass_Amp_LT85B_HiShift (0-1); Bass_Amp_LT85B_Mid (48-100); Bass_Amp_LT85B_Treble (30-100)
+Bass_Amp_OrangeAD200B	Amps	Bass_Amp_OrangeAD200B_Bass (12-88); Bass_Amp_OrangeAD200B_Gain (4-80); Bass_Amp_OrangeAD200B_Mid (48-90); Bass_Amp_OrangeAD200B_Treble (53-76)
+Bass_Cab_AT1150BC_57_Cone	Cabinets	
+Bass_Cab_AT1150BC_57_Edge	Cabinets	
+Bass_Cab_AT1150BC_Condenser_Cone	Cabinets	
+Bass_Cab_AT1150BC_Condenser_Edge	Cabinets	
+Bass_Cab_AT1150BC_Tube_Cone	Cabinets	
+Bass_Cab_AT1150BC_Tube_Edge	Cabinets	
+Bass_Cab_AT1150BC_Tube_OffAxis	Cabinets	
+Bass_Cab_AT810BC_57_Cone	Cabinets	
+Bass_Cab_AT810BC_57_Edge	Cabinets	
+Bass_Cab_AT810BC_Condenser_Cone	Cabinets	
+Bass_Cab_AT810BC_Condenser_Edge	Cabinets	
+Bass_Cab_AT810BC_Condenser_OffAxis	Cabinets	
+Bass_Cab_AT810BC_Tube_Cone	Cabinets	
+Bass_Cab_AT810BC_Tube_Edge	Cabinets	
+Bass_Cab_BT115BC_Condenser_Cone	Cabinets	
+Bass_Cab_BT115BC_Condenser_Edge	Cabinets	
+Bass_Cab_BT115BC_Tube_Cone	Cabinets	
+Bass_Cab_BT115BC_Tube_Edge	Cabinets	
+Bass_Cab_BT212BC_57_Cone	Cabinets	
+Bass_Cab_BT212BC_57_Edge	Cabinets	
+Bass_Cab_BT212BC_57_OffAxis	Cabinets	
+Bass_Cab_BT212BC_Condenser_Cone	Cabinets	
+Bass_Cab_BT212BC_Condenser_Edge	Cabinets	
+Bass_Cab_BT212BC_Tube_Cone	Cabinets	
+Bass_Cab_BT212BC_Tube_Edge	Cabinets	
+Bass_Cab_BT410BC_57_Cone	Cabinets	
+Bass_Cab_BT410BC_57_Edge	Cabinets	
+Bass_Cab_BT410BC_57_OffAxis	Cabinets	
+Bass_Cab_BT410BC_Condenser_Cone	Cabinets	
+Bass_Cab_BT410BC_Tube_Cone	Cabinets	
+Bass_Cab_BT410BC_Tube_Edge	Cabinets	
+Bass_Cab_BT410BC_Tube_OffAxis	Cabinets	
+Bass_Cab_CA1510BC_57_Cone	Cabinets	
+Bass_Cab_CA1510BC_57_Edge	Cabinets	
+Bass_Cab_CA1510BC_57_OffAxis	Cabinets	
+Bass_Cab_CA1510BC_Condenser_Edge	Cabinets	
+Bass_Cab_CA1510BC_Tube_Cone	Cabinets	
+Bass_Cab_CA1510BC_Tube_Edge	Cabinets	
+Bass_Cab_CA1510BC_Tube_OffAxis	Cabinets	
+Bass_Cab_CH210BC_57_Cone	Cabinets	
+Bass_Cab_CH210BC_Condenser_Cone	Cabinets	
+Bass_Cab_CH210BC_Tube_Cone	Cabinets	
+Bass_Cab_CH210BC_Tube_Edge	Cabinets	
+Bass_Cab_CH310BC_57_Cone	Cabinets	
+Bass_Cab_CH310BC_57_Edge	Cabinets	
+Bass_Cab_CH310BC_Condenser_Cone	Cabinets	
+Bass_Cab_CH310BC_Tube_Cone	Cabinets	
+Bass_Cab_CH410BC_57_Cone	Cabinets	
+Bass_Cab_CH410BC_57_Edge	Cabinets	
+Bass_Cab_CH410BC_Condenser_Cone	Cabinets	
+Bass_Cab_CH410BC_Condenser_Edge	Cabinets	
+Bass_Cab_CH410BC_Tube_Cone	Cabinets	
+Bass_Cab_CH410BC_Tube_Edge	Cabinets	
+Bass_Cab_CS112BC_Condenser_Cone	Cabinets	
+Bass_Cab_CS112BC_Tube_Cone	Cabinets	
+Bass_Cab_CS15BC_57_Cone	Cabinets	
+Bass_Cab_CS15BC_57_Edge	Cabinets	
+Bass_Cab_CS15BC_Tube_Cone	Cabinets	
+Bass_Cab_CS15BC_Tube_Edge	Cabinets	
+Bass_Cab_CS15BC_Tube_OffAxis	Cabinets	
+Bass_Cab_CS410BC_57_Cone	Cabinets	
+Bass_Cab_CS410BC_57_Edge	Cabinets	
+Bass_Cab_CS410BC_Condenser_Edge	Cabinets	
+Bass_Cab_CS410BC_Tube_Cone	Cabinets	
+Bass_Cab_CS410BC_Tube_Edge	Cabinets	
+Bass_Cab_EdenD212XLT_57_Cone	Cabinets	
+Bass_Cab_EdenD212XLT_Condenser_Cone	Cabinets	
+Bass_Cab_EdenD212XLT_Tube_Cone	Cabinets	
+Bass_Cab_EdenD410XST_Condenser_Cone	Cabinets	
+Bass_Cab_EdenD610XST_57_Edge	Cabinets	
+Bass_Cab_EdenD610XST_Condenser_Cone	Cabinets	
+Bass_Cab_EdenD610XST_Condenser_Edge	Cabinets	
+Bass_Cab_EdenD610XST_Tube_Cone	Cabinets	
+Bass_Cab_EdenD610XST_Tube_Edge	Cabinets	
+Bass_Cab_GB415BC_57_Cone	Cabinets	
+Bass_Cab_GB415BC_57_Edge	Cabinets	
+Bass_Cab_GB415BC_57_OffAxis	Cabinets	
+Bass_Cab_GB415BC_Condenser_OffAxis	Cabinets	
+Bass_Cab_GB415BC_Tube_Cone	Cabinets	
+Bass_Cab_GB415BC_Tube_Edge	Cabinets	
+Bass_Cab_GB415BC_Tube_OffAxis	Cabinets	
+Bass_Cab_OrangeOBC115_57_Cone	Cabinets	
+Bass_Cab_OrangeOBC810_57_Cone	Cabinets	
+Bass_Cab_OrangeOBC810_Condenser_Cone	Cabinets	
+Bass_Cab_OrangeOBC810_Tube_Edge	Cabinets	
+Bass_Cab_TW215BC_57_Cone	Cabinets	
+Bass_Cab_TW215BC_57_Edge	Cabinets	
+Bass_Cab_TW215BC_Condenser_Cone	Cabinets	
+Bass_Cab_TW215BC_Condenser_Edge	Cabinets	
+Bass_Cab_TW215BC_Tube_Cone	Cabinets	
+Bass_Cab_TW215BC_Tube_Edge	Cabinets	
+Bass_Pedal_BassAutoFilter	Pedals	Bass_Pedal_BassAutoFilter_Attack (9-55); Bass_Pedal_BassAutoFilter_FilterType (0-1); Bass_Pedal_BassAutoFilter_Release (30-320); Bass_Pedal_BassAutoFilter_Res (22-66); Bass_Pedal_BassAutoFilter_Sens (10-54)
+Bass_Pedal_BassChorus	Pedals	Bass_Pedal_BassChorus_Depth (18-88); Bass_Pedal_BassChorus_LoFilter (5-95); Bass_Pedal_BassChorus_Mix (11-85); Bass_Pedal_BassChorus_Rate (0.4-7.6)
+Bass_Pedal_BassDistortion	Pedals	Bass_Pedal_BassDistortion_Filter (4-100); Bass_Pedal_BassDistortion_Gain (1-100); Bass_Pedal_BassDistortion_Tone (1-74)
+Bass_Pedal_BassEnbig	Pedals	Bass_Pedal_BassEnbig_Depth (89-89); Bass_Pedal_BassEnbig_Filter (26-26); Bass_Pedal_BassEnbig_Mix (28-28); Bass_Pedal_BassEnbig_Rate (1-1)
+Bass_Pedal_BassEQ8	Pedals	Bass_Pedal_BassEQ8_1100 (-9-6); Bass_Pedal_BassEQ8_16000 (-15-6); Bass_Pedal_BassEQ8_185 (-13-9); Bass_Pedal_BassEQ8_2700 (-11-9); Bass_Pedal_BassEQ8_30 (-15-9); Bass_Pedal_BassEQ8_460 (-10-7); Bass_Pedal_BassEQ8_6800 (-12-7); Bass_Pedal_BassEQ8_75 (-14-8)
+Bass_Pedal_BassFilterDelay	Pedals	Bass_Pedal_BassFilterDelay_Feedback (35-63); Bass_Pedal_BassFilterDelay_Filter (65-90); Bass_Pedal_BassFilterDelay_Mix (48-50); Bass_Pedal_BassFilterDelay_Time (150-440)
+Bass_Pedal_BassFlanger	Pedals	Bass_Pedal_BassFlanger_Depth (42-100); Bass_Pedal_BassFlanger_Filter (5-74); Bass_Pedal_BassFlanger_Mix (22-87); Bass_Pedal_BassFlanger_Rate (0.5-61)
+Bass_Pedal_BassFuzz	Pedals	Bass_Pedal_BassFuzz_Filter (15-100); Bass_Pedal_BassFuzz_Gain (1-100); Bass_Pedal_BassFuzz_Tone (10-100)
+Bass_Pedal_BassOverdrive	Pedals	Bass_Pedal_BassOverdrive_Blend (2-96); Bass_Pedal_BassOverdrive_Filter (1-100); Bass_Pedal_BassOverdrive_Gain (2-100); Bass_Pedal_BassOverdrive_Tone (1-100)
+Bass_Pedal_BassPhase	Pedals	Bass_Pedal_BassPhase_Depth (90-90); Bass_Pedal_BassPhase_Filter (24-24); Bass_Pedal_BassPhase_Mix (28-28); Bass_Pedal_BassPhase_Rate (2-2)
+Bass_Pedal_BassSubOctave	Pedals	Bass_Pedal_BassSubOctave_Mix (9-100); Bass_Pedal_BassSubOctave_Tone (11-83)
+Bass_Pedal_BassWah	Pedals	Bass_Pedal_BassWah_Auto (1-1); Bass_Pedal_BassWah_Pedal (50-100); Bass_Pedal_BassWah_Sens (1-100); Bass_Pedal_BassWah_Speed (30-100)
+Bass_Pedal_EdenWTDI	Pedals	Bass_Pedal_EdenWTDI_Bass (-7.5-5); Bass_Pedal_EdenWTDI_Compression (0-30); Bass_Pedal_EdenWTDI_Enhance (1-32); Bass_Pedal_EdenWTDI_Gain (8-30); Bass_Pedal_EdenWTDI_LoShift (0-1); Bass_Pedal_EdenWTDI_Mid (0-4.5); Bass_Pedal_EdenWTDI_MidShift (0-0); Bass_Pedal_EdenWTDI_Treble (0-3.5)
+Bass_Pedal_MBComp	Pedals	Bass_Pedal_MBComp_Compress (8-100); Bass_Pedal_MBComp_Filter (110-1000); Bass_Pedal_MBComp_Rate (8-100)
+Cab_AT0112C_57_Cone	Cabinets	
+Cab_AT0112C_57_Edge	Cabinets	
+Cab_AT0112C_57_OffAxis	Cabinets	
+Cab_AT0112C_Condenser_Cone	Cabinets	
+Cab_AT0112C_Condenser_Edge	Cabinets	
+Cab_AT0112C_Condenser_OffAxis	Cabinets	
+Cab_AT0112C_Ribbon_Cone	Cabinets	
+Cab_AT0112C_Ribbon_Edge	Cabinets	
+Cab_AT0112C_Ribbon_OffAxis	Cabinets	
+Cab_AT1121C_57_Cone	Cabinets	
+Cab_AT1121C_57_Edge	Cabinets	
+Cab_AT1121C_Condenser_Cone	Cabinets	
+Cab_AT1121C_Ribbon_Cone	Cabinets	
+Cab_BT1120C_57_Cone	Cabinets	
+Cab_BT1120C_57_Edge	Cabinets	
+Cab_BT1120C_57_OffAxis	Cabinets	
+Cab_BT1120C_Condenser_Cone	Cabinets	
+Cab_BT1120C_Condenser_OffAxis	Cabinets	
+Cab_BT1120C_Ribbon_Edge	Cabinets	
+Cab_BT1121C_57_Edge	Cabinets	
+Cab_BT410C_57_Cone	Cabinets	
+Cab_BT410C_57_Edge	Cabinets	
+Cab_BT410C_57_OffAxis	Cabinets	
+Cab_BT410C_Condenser_Cone	Cabinets	
+Cab_BT410C_Ribbon_Cone	Cabinets	
+Cab_BT410C_Ribbon_Edge	Cabinets	
+Cab_CA112C_57_Cone	Cabinets	
+Cab_CA112C_57_Edge	Cabinets	
+Cab_CA112C_57_OffAxis	Cabinets	
+Cab_CA112C_Condenser_Cone	Cabinets	
+Cab_CA112C_Ribbon_Cone	Cabinets	
+Cab_CA112C_Ribbon_Edge	Cabinets	
+Cab_CA112C_Ribbon_OffAxis	Cabinets	
+Cab_CA215C_57_Cone	Cabinets	
+Cab_CA215C_57_Edge	Cabinets	
+Cab_CA215C_Condenser_Cone	Cabinets	
+Cab_CA215C_Condenser_Edge	Cabinets	
+Cab_CA215C_Ribbon_Cone	Cabinets	
+Cab_CA215C_Ribbon_Edge	Cabinets	
+Cab_CA215C_Ribbon_OffAxis	Cabinets	
+Cab_CA412C_57_Cone	Cabinets	
+Cab_CA412C_57_Edge	Cabinets	
+Cab_CA412C_57_OffAxis	Cabinets	
+Cab_CA412C_Condenser_Cone	Cabinets	
+Cab_CA412C_Condenser_Edge	Cabinets	
+Cab_CA412C_Ribbon_Cone	Cabinets	
+Cab_CA412C_Ribbon_Edge	Cabinets	
+Cab_CS1120C_57_Cone	Cabinets	
+Cab_CS1120C_57_Edge	Cabinets	
+Cab_CS1120C_57_OffAxis	Cabinets	
+Cab_CS1120C_Ribbon_Cone	Cabinets	
+Cab_CS1120C_Ribbon_Edge	Cabinets	
+Cab_CS1515C_57_Cone	Cabinets	
+Cab_CS1515C_57_Edge	Cabinets	
+Cab_CS1515C_57_OffAxis	Cabinets	
+Cab_CS1515C_Condenser_Edge	Cabinets	
+Cab_CS1515C_Ribbon_Cone	Cabinets	
+Cab_CS1515C_Ribbon_Edge	Cabinets	
+Cab_CS1515C_Ribbon_OffAxis	Cabinets	
+Cab_CS212C_57_Cone	Cabinets	
+Cab_CS212C_57_Edge	Cabinets	
+Cab_CS212C_Condenser_Cone	Cabinets	
+Cab_CS212C_Condenser_Edge	Cabinets	
+Cab_CS212C_Ribbon_Cone	Cabinets	
+Cab_CS212C_Ribbon_Edge	Cabinets	
+Cab_EN212C_57_Cone	Cabinets	
+Cab_EN212C_57_Edge	Cabinets	
+Cab_EN212C_57_OffAxis	Cabinets	
+Cab_EN212C_Condenser_Cone	Cabinets	
+Cab_EN212C_Condenser_Edge	Cabinets	
+Cab_EN212C_Ribbon_Cone	Cabinets	
+Cab_EN212C_Ribbon_Edge	Cabinets	
+Cab_EN212C_Ribbon_OffAxis	Cabinets	
+Cab_EN4120C_57_Cone	Cabinets	
+Cab_EN4120C_57_Edge	Cabinets	
+Cab_EN4120C_57_OffAxis	Cabinets	
+Cab_EN4120C_Condenser_Cone	Cabinets	
+Cab_EN4120C_Condenser_Edge	Cabinets	
+Cab_EN4120C_Ribbon_Cone	Cabinets	
+Cab_EN4120C_Ribbon_OffAxis	Cabinets	
+Cab_GB412CMKI_57_Cone	Cabinets	
+Cab_GB412CMKI_57_Edge	Cabinets	
+Cab_GB412CMKI_57_OffAxis	Cabinets	
+Cab_GB412CMKI_Condenser_Cone	Cabinets	
+Cab_GB412CMKI_Condenser_Edge	Cabinets	
+Cab_GB412CMKI_Condenser_OffAxis	Cabinets	
+Cab_GB412CMKI_Ribbon_Cone	Cabinets	
+Cab_GB412CMKI_Ribbon_Edge	Cabinets	
+Cab_GB412CMKII_57_Cone	Cabinets	
+Cab_GB412CMKII_57_Edge	Cabinets	
+Cab_GB412CMKII_57_OffAxis	Cabinets	
+Cab_GB412CMKII_Condenser_Cone	Cabinets	
+Cab_GB412CMKII_Condenser_Edge	Cabinets	
+Cab_GB412CMKII_Ribbon_Cone	Cabinets	
+Cab_GB412CMKII_Ribbon_Edge	Cabinets	
+Cab_GB412CMKIII_57_Cone	Cabinets	
+Cab_GB412CMKIII_57_Edge	Cabinets	0 (0-0)
+Cab_GB412CMKIII_57_OffAxis	Cabinets	
+Cab_GB412CMKIII_Condenser_Cone	Cabinets	
+Cab_GB412CMKIII_Condenser_Edge	Cabinets	
+Cab_GB412CMKIII_Ribbon_Cone	Cabinets	
+Cab_GB412CMKIII_Ribbon_Edge	Cabinets	
+Cab_HG2120C_57_Cone	Cabinets	
+Cab_HG2120C_57_Edge	Cabinets	
+Cab_HG2120C_57_OffAxis	Cabinets	
+Cab_HG2120C_Condenser_Cone	Cabinets	
+Cab_HG2120C_Ribbon_Cone	Cabinets	
+Cab_HG212C_57_Cone	Cabinets	
+Cab_HG212C_Ribbon_Cone	Cabinets	
+Cab_HG215C_57_Cone	Cabinets	
+Cab_HG215C_Ribbon_Cone	Cabinets	
+Cab_Marshall1936_57_Cone	Cabinets	
+Cab_Marshall1936_57_Edge	Cabinets	
+Cab_Marshall1936_Condenser_Cone	Cabinets	
+Cab_Marshall1936_Ribbon_Cone	Cabinets	
+Cab_Marshall1960a_57_Cone	Cabinets	
+Cab_Marshall1960a_57_Edge	Cabinets	
+Cab_Marshall1960a_57_OffAxis	Cabinets	
+Cab_Marshall1960a_Condenser_Cone	Cabinets	
+Cab_Marshall1960a_Condenser_OffAxis	Cabinets	
+Cab_Marshall1960a_Ribbon_Cone	Cabinets	
+Cab_Marshall1960a_Ribbon_Edge	Cabinets	
+Cab_Marshall1960AX_57_Cone	Cabinets	
+Cab_Marshall1960AX_57_Edge	Cabinets	
+Cab_Marshall1960AX_Condenser_Edge	Cabinets	
+Cab_Marshall1960AX_Ribbon_Cone	Cabinets	
+Cab_Marshall1960TV_57_Cone	Cabinets	
+Cab_Marshall1960TV_57_Edge	Cabinets	
+Cab_Marshall1960TV_57_OffAxis	Cabinets	
+Cab_Marshall1960TV_Condenser_Cone	Cabinets	
+Cab_Marshall1960TV_Condenser_Edge	Cabinets	
+Cab_Marshall1960TV_Ribbon_Cone	Cabinets	
+Cab_Marshall1960TV_Ribbon_Edge	Cabinets	
+Cab_OrangeJimmyBean_57_Cone	Cabinets	
+Cab_OrangePPC212OB_57_Cone	Cabinets	
+Cab_OrangePPC212OB_Ribbon_Cone	Cabinets	
+Cab_OrangePPC412_57_Cone	Cabinets	
+Cab_OrangePPC412_Ribbon_Cone	Cabinets	
+Cab_PA1152C	Cabinets	
+Cab_PA600C	Cabinets	
+Cab_PA999C	Cabinets	
+Cab_TW110C_57_Cone	Cabinets	
+Cab_TW110C_57_Edge	Cabinets	
+Cab_TW110C_57_OffAxis	Cabinets	
+Cab_TW110C_Condenser_Cone	Cabinets	
+Cab_TW110C_Condenser_Edge	Cabinets	
+Cab_TW110C_Ribbon_Cone	Cabinets	
+Cab_TW110C_Ribbon_Edge	Cabinets	
+Cab_TW112C_57_Cone	Cabinets	
+Cab_TW112C_57_Edge	Cabinets	
+Cab_TW112C_57_OffAxis	Cabinets	
+Cab_TW112C_Condenser_Cone	Cabinets	
+Cab_TW112C_Condenser_Edge	Cabinets	
+Cab_TW112C_Condenser_OffAxis	Cabinets	
+Cab_TW112C_Ribbon_Cone	Cabinets	
+Cab_TW112C_Ribbon_Edge	Cabinets	
+Cab_TW112C_Ribbon_OffAxis	Cabinets	
+Cab_TW410C_57_Cone	Cabinets	
+Cab_TW410C_57_Edge	Cabinets	
+Cab_TW410C_57_OffAxis	Cabinets	
+Cab_TW410C_Condenser_Cone	Cabinets	
+Cab_TW410C_Condenser_Edge	Cabinets	
+Cab_TW410C_Condenser_OffAxis	Cabinets	
+Cab_TW410C_Ribbon_Cone	Cabinets	
+Cab_TW410C_Ribbon_Edge	Cabinets	
+Cab_TW410C_Ribbon_OffAxis	Cabinets	
+Device	Type	Knobs
+DI_Amp_BassDriver	Amps	DI_Amp_BassDriver_Bass (60-82); DI_Amp_BassDriver_Blend (5-71); DI_Amp_BassDriver_Gain (1-51); DI_Amp_BassDriver_Pres (1-77); DI_Amp_BassDriver_Treble (52-85)
+DI_Amp_MixerPre	Amps	DI_Amp_MixerPre_Bass (20-75); DI_Amp_MixerPre_Gain (1-52); DI_Amp_MixerPre_Mid (13-100); DI_Amp_MixerPre_Tone (24-100); DI_Amp_MixerPre_Treble (50-89)
+DI_Amp_TubePre	Amps	DI_Amp_TubePre_Bass (1-100); DI_Amp_TubePre_Gain (1-100); DI_Amp_TubePre_Mid (1-96); DI_Amp_TubePre_MidFreq (0-2); DI_Amp_TubePre_Treble (3-88)
+Pedal_80sFlanger	Pedals	Pedal_80sFlanger_Depth (1-66); Pedal_80sFlanger_Mix (2-35); Pedal_80sFlanger_Rate (7-36)
+Pedal_AcousticEmulator	Pedals	Pedal_AcousticEmulator_Body (0-100); Pedal_AcousticEmulator_Mid (1-100); Pedal_AcousticEmulator_MidShift (275-2975); Pedal_AcousticEmulator_Tone (1-100)
+Pedal_AmpEQ	Pedals	Pedal_AmpEQ_Bass (40-43); Pedal_AmpEQ_BassFreq (1-1); Pedal_AmpEQ_Mid (77-80); Pedal_AmpEQ_MidShift (0-1); Pedal_AmpEQ_Treble (40-45); Pedal_AmpEQ_TrebleFreq (1-1)
+Pedal_AmpTrem	Pedals	Pedal_AmpTrem_Depth (11-90); Pedal_AmpTrem_Speed (30-93)
+Pedal_AmpVibe	Pedals	Pedal_AmpVibe_Mix (29-48); Pedal_AmpVibe_Speed (33-57)
+Pedal_AnalogueDelay	Pedals	Pedal_AnalogueDelay_Feedback (1-85); Pedal_AnalogueDelay_Mix (1-90); Pedal_AnalogueDelay_Time (81-490)
+Pedal_AutoFilter	Pedals	Pedal_AutoFilter_Attack (12-128); Pedal_AutoFilter_FilterType (0-1); Pedal_AutoFilter_Release (26-111); Pedal_AutoFilter_Res (22-82); Pedal_AutoFilter_Sens (9-91)
+Pedal_AutoVibe	Pedals	Pedal_AutoVibe_Attack (24-24); Pedal_AutoVibe_Mix (17-47); Pedal_AutoVibe_Release (260-260); Pedal_AutoVibe_Sens (50-67)
+Pedal_BakedRotatoe	Pedals	Pedal_BakedRotatoe_Balance (8-100); Pedal_BakedRotatoe_Depth (24-100); Pedal_BakedRotatoe_Mix (21-100); Pedal_BakedRotatoe_Rate (1-100)
+Pedal_BassEmulator	Pedals	Pedal_BassEmulator_Body (55-65); Pedal_BassEmulator_Tone (55-60)
+Pedal_BitCruncher	Pedals	Pedal_BitCruncher_Attack (28-84); Pedal_BitCruncher_FilterType (4-8); Pedal_BitCruncher_Mix (63-85); Pedal_BitCruncher_Release (10-20); Pedal_BitCruncher_Sens (1-80)
+Pedal_BobFilter	Pedals	Pedal_BobFilter_Attack (1-250); Pedal_BobFilter_Filter (0-1); Pedal_BobFilter_Mix (22-100); Pedal_BobFilter_Release (10-1000); Pedal_BobFilter_Sens (12-100)
+Pedal_BuzzOne	Pedals	Pedal_BuzzOne_Gain (15-100); Pedal_BuzzOne_Tone (1-100)
+Pedal_BuzzToo	Pedals	Pedal_BuzzToo_Gain (7-97); Pedal_BuzzToo_Tone (7-81)
+Pedal_CaptFuzzle	Pedals	Pedal_CaptFuzzle_Gain (17-146); Pedal_CaptFuzzle_Tone (1-100)
+Pedal_Chorus	Pedals	Pedal_Chorus_Depth (26-84); Pedal_Chorus_Mix (12-100); Pedal_Chorus_Rate (0-6)
+Pedal_Chorus20	Pedals	Pedal_Chorus20_Depth (13-96); Pedal_Chorus20_Mix (3-100); Pedal_Chorus20_Rate (0-10)
+Pedal_ClassicFlanger	Pedals	Pedal_ClassicFlanger_Depth (18-53); Pedal_ClassicFlanger_Mix (11-50); Pedal_ClassicFlanger_Rate (1-95)
+Pedal_Compression	Pedals	Pedal_Compression_Attack (5-72); Pedal_Compression_Comp (12-94); Pedal_Compression_Release (20-540)
+Pedal_CosmicEcho	Pedals	Pedal_CosmicEcho_Feedback (0-88); Pedal_CosmicEcho_Mix (1-39); Pedal_CosmicEcho_Time (66-700)
+Pedal_CustomDrive	Pedals	Pedal_CustomDrive_Gain (0-100); Pedal_CustomDrive_Tone (1-100); Pedal_CustomDrive_Voice (0-1)
+Pedal_DigitalChorus	Pedals	Pedal_DigitalChorus_Depth (36-67); Pedal_DigitalChorus_HiFilter (1-26); Pedal_DigitalChorus_LoFilter (6-30); Pedal_DigitalChorus_Mix (16-100); Pedal_DigitalChorus_Rate (0.2-4.4)
+Pedal_DigitalVerb	Pedals	Pedal_DigitalVerb_Depth (1-97); Pedal_DigitalVerb_Mix (1-68); Pedal_DigitalVerb_Time (1-76); Pedal_DigitalVerb_Tone (10-86)
+Pedal_Distortion	Pedals	Pedal_Distortion_Gain (1-100); Pedal_Distortion_Tone (35-84)
+Pedal_Enbiggenator	Pedals	Pedal_Enbiggenator_Depth (50-50); Pedal_Enbiggenator_Mix (50-50); Pedal_Enbiggenator_Rate (25-25)
+Pedal_EQ5	Pedals	Pedal_EQ5_2200 (-15-15); Pedal_EQ5_250 (-15-12); Pedal_EQ5_5700 (-15-15); Pedal_EQ5_63 (-15-12); Pedal_EQ5_750 (-15-15)
+Pedal_EQ8	Pedals	Pedal_EQ8_100 (-15-8); Pedal_EQ8_1600 (-12-12); Pedal_EQ8_200 (-15-8); Pedal_EQ8_3200 (-12-10); Pedal_EQ8_400 (-10-15); Pedal_EQ8_50 (-15-9); Pedal_EQ8_6400 (-12-12); Pedal_EQ8_800 (-12-15)
+Pedal_FuzzWasHe	Pedals	Pedal_FuzzWasHe_Gain (1-100); Pedal_FuzzWasHe_Tone (11-100)
+Pedal_GermaniumDrive	Pedals	Pedal_GermaniumDrive_Gain (1-100); Pedal_GermaniumDrive_Tone (1-100)
+Pedal_Limiter	Pedals	Pedal_Limiter_Limit (20-49); Pedal_Limiter_Rate (1-87)
+Pedal_LineDrive	Pedals	Pedal_LineDrive_Gain (1-80); Pedal_LineDrive_Tone (12-92)
+Pedal_LoFiFilter	Pedals	Pedal_LoFiFilter_FilterType (1-100); Pedal_LoFiFilter_Mix (1-100)
+Pedal_MarshallGuvnorPlus	Pedals	Pedal_MarshallGuvnorPlus_Bass (58-58); Pedal_MarshallGuvnorPlus_Deep (50-50); Pedal_MarshallGuvnorPlus_Gain (1-1); Pedal_MarshallGuvnorPlus_Mid (46-46); Pedal_MarshallGuvnorPlus_Treble (26-26)
+Pedal_MarshallSupervibe	Pedals	Pedal_MarshallSupervibe_Depth (30-49); Pedal_MarshallSupervibe_Mix (35-88); Pedal_MarshallSupervibe_Rate (11-60); Pedal_MarshallSupervibe_Wave (5-71)
+Pedal_MetalDistortion	Pedals	Pedal_MetalDistortion_Gain (1-100); Pedal_MetalDistortion_Tone (44-100)
+Pedal_ModDelay	Pedals	Pedal_ModDelay_Depth (1-62); Pedal_ModDelay_Feedback (0-60); Pedal_ModDelay_Mix (5-80); Pedal_ModDelay_Rate (0.1-3.5); Pedal_ModDelay_Time (20-805)
+Pedal_ModernFlanger	Pedals	Pedal_ModernWah_Auto (0-1); Pedal_ModernWah_Pedal (24-81); Pedal_ModernWah_Sens (2-98); Pedal_ModernWah_Speed (22-100)
+Pedal_ModernFlanger	Pedals	Pedal_ModernFlanger_Depth (1-75); Pedal_ModernFlanger_Mix (8-88); Pedal_ModernFlanger_Rate (1-52); Pedal_ModernFlanger_Regen (1-69)
+Pedal_MultiPitch	Pedals	0 (50-50); Pedal_MultiPitch_Mix (18-100); Pedal_MultiPitch_Pitch1 (-12-24); Pedal_MultiPitch_Tone (8-100)
+Pedal_MultiTrem	Pedals	Pedal_MultiTrem_Mix (47-100); Pedal_MultiTrem_Speed (48-79); Pedal_MultiTrem_Waveform (0-2)
+Pedal_MultiVibe	Pedals	Pedal_MultiVibe_Mix (60-60); Pedal_MultiVibe_Speed (52-52); Pedal_MultiVibe_Waveform (1-1)
+Pedal_NoFiEcho	Pedals	Pedal_NoFiEcho_Feedback (0-44); Pedal_NoFiEcho_Mix (3-56); Pedal_NoFiEcho_Time (110-360)
+Pedal_NoiseGate	Pedals	Pedal_NoiseGate_Rate (1-100); Pedal_NoiseGate_Thresh (-77--51.5)
+Pedal_NPNDelay	Pedals	Pedal_NPNDelay_Feedback (25-30); Pedal_NPNDelay_Mix (6-50); Pedal_NPNDelay_Time (250-520)
+Pedal_OctaveUp	Pedals	Pedal_OctaveUp_Mix (2-100); Pedal_OctaveUp_Tone (1-100)
+Pedal_Octavius	Pedals	Pedal_Octavius_Mix (5-96); Pedal_Octavius_Tone (12-100)
+Pedal_OilCanEcho	Pedals	Pedal_OilCanEcho_Feedback (36-91); Pedal_OilCanEcho_Mix (26-61); Pedal_OilCanEcho_Time (170-360)
+Pedal_OmniMod	Pedals	Pedal_OmniMod_Depth (4-72); Pedal_OmniMod_Mix (10-94); Pedal_OmniMod_Rate (4-100)
+Pedal_Phaser	Pedals	0 (25-25); Pedal_Phaser_Rate (1-96)
+Pedal_PlanePhase	Pedals	Pedal_PlanePhase_Depth (9-22); Pedal_PlanePhase_Mix (10-42); Pedal_PlanePhase_Rate (30-74)
+Pedal_PlateVerb	Pedals	Pedal_PlateVerb_Depth (10-77); Pedal_PlateVerb_Mix (1-80); Pedal_PlateVerb_Time (30-96); Pedal_PlateVerb_Voice (0-1)
+Pedal_RangeBooster	Pedals	Pedal_RangeBooster_Boost (1-100)
+Pedal_RingMod	Pedals	Pedal_RingMod_Attack (20-100); Pedal_RingMod_Depth (12-43); Pedal_RingMod_Sensitivity (5-84); Pedal_RingMod_Waveform (0-1)
+Pedal_SendInTheClones	Pedals	Pedal_SendInTheClones_Clones (11-11); Pedal_SendInTheClones_Depth (13-13); Pedal_SendInTheClones_Mix (33-33)
+Pedal_ShaverPhaser	Pedals	Pedal_ShaverPhaser_Depth (20-47); Pedal_ShaverPhaser_Rate (26-43)
+Pedal_ShredZone	Pedals	Pedal_ShredZone_Bass (-7-3.5); Pedal_ShredZone_Gain (16-100); Pedal_ShredZone_Mid (-2.5-7); Pedal_ShredZone_Treble (-2-3)
+Pedal_SpringReverb	Pedals	Pedal_SpringReverb_Depth (22-100); Pedal_SpringReverb_Mix (1-67); Pedal_SpringReverb_Time (20-98)
+Pedal_SuperDrive	Pedals	Pedal_SuperDrive_Gain (1-80); Pedal_SuperDrive_Tone (20-99)
+Pedal_Swole	Pedals	Pedal_Swole_Rate (1-100); Pedal_Swole_Smash (2-100)
+Pedal_Tremolo	Pedals	Pedal_Tremolo_Mix (11-96); Pedal_Tremolo_Speed (35-82)
+Pedal_TubeSpring	Pedals	Pedal_TubeSpring_Depth (23-77); Pedal_TubeSpring_Mix (14-60)
+Pedal_UKWah	Pedals	Pedal_UKWah_Auto (0-1); Pedal_UKWah_Pedal (6-100); Pedal_UKWah_Sens (9-83); Pedal_UKWah_Speed (9-90)
+Pedal_USWah	Pedals	Pedal_USWah_Auto (0-1); Pedal_USWah_Pedal (22-100); Pedal_USWah_Sens (2-100); Pedal_USWah_Speed (1-100)
+Pedal_ValveEcho	Pedals	Pedal_ValveEcho_Feedback (0-61); Pedal_ValveEcho_Mix (9-64); Pedal_ValveEcho_Time (170-595)
+Pedal_VintageChorus	Pedals	Pedal_VintageChorus_Depth (35-93); Pedal_VintageChorus_Mix (18-65); Pedal_VintageChorus_Rate (0.5-1.9)
+Pedal_VintageDistortion	Pedals	Pedal_VintageDistortion_Gain (11-80); Pedal_VintageDistortion_Tone (25-60)
+Pedal_VintageFlanger	Pedals	Pedal_VintageFlanger_Depth (1-71); Pedal_VintageFlanger_Mix (1-51); Pedal_VintageFlanger_Rate (1-56)
+Rack_RotaVibe	Racks	Rack_RotaVibe_Balance (20-40); Rack_RotaVibe_Depth (43-70); Rack_RotaVibe_Mix (5-70); Rack_RotaVibe_Rate (22-100)
+Rack_StereoAnalogVibe	Racks	Rack_StereoAnalogVibe_Mix (35-60); Rack_StereoAnalogVibe_Speed (30-60); Rack_StereoAnalogVibe_Waveform (0-1)
+Rack_StereoPhaser	Racks	Rack_StereoPhaser_Depth (39-55); Rack_StereoPhaser_Mix (18-43); Rack_StereoPhaser_Rate (0.5-4.3)
+Rack_StereoTubeTrem	Racks	Rack_StereoTubeTrem_Mix (21-88); Rack_StereoTubeTrem_Speed (66-81); Rack_StereoTubeTrem_Waveform (0-2)
+Rack_StudioChamber	Racks	Rack_StudioChamber_Depth (1-100); Rack_StudioChamber_Mix (5-80); Rack_StudioChamber_Time (1-88); Rack_StudioChamber_Tone (1-100)
+Rack_StudioChorus	Racks	Rack_StudioChorus_Delay (1-100); Rack_StudioChorus_Depth (1-100); Rack_StudioChorus_HiFilter (1-100); Rack_StudioChorus_LoFilter (1-100); Rack_StudioChorus_Mix (0-100); Rack_StudioChorus_Rate (0-5.5); Rack_StudioChorus_Stereo (1-100)
+Rack_StudioCompressor	Racks	Rack_StudioCompressor_Attack (0-110); Rack_StudioCompressor_Ratio (0-4); Rack_StudioCompressor_Release (10-1000); Rack_StudioCompressor_Threshold (-50-0.5)
+Rack_StudioDelay	Racks	Rack_StudioDelay_Feedback (0-63); Rack_StudioDelay_Filter (1-79); Rack_StudioDelay_Mix (2-60); Rack_StudioDelay_TimeL (20-1000); Rack_StudioDelay_TimeR (20-1000)
+Rack_StudioEQ	Racks	Rack_StudioEQ_Bass (-12-12); Rack_StudioEQ_BassFreq (50-500); Rack_StudioEQ_HiMid (-12-12); Rack_StudioEQ_HiMidFreq (0-9); Rack_StudioEQ_HiMidQ (0-2.5); Rack_StudioEQ_LoMid (-12-10); Rack_StudioEQ_LoMidFreq (100-2000); Rack_StudioEQ_LoMidQ (-2.5-5); Rack_StudioEQ_Treble (-12-12); Rack_StudioEQ_TrebleFreq (1-20)
+Rack_StudioFlanger	Racks	Rack_StudioFlanger_Depth (30-100); Rack_StudioFlanger_Mix (11-100); Rack_StudioFlanger_Rate (0.3-4.300002); Rack_StudioFlanger_Regen (22-96); Rack_StudioFlanger_Tone (40-100)
+Rack_StudioGraphicEQ	Racks	Rack_StudioGraphicEQ_Bass (-5-8); Rack_StudioGraphicEQ_BassFreq (65-440); Rack_StudioGraphicEQ_HiMid (-12-10); Rack_StudioGraphicEQ_HiMidFreq (1.5-9.8); Rack_StudioGraphicEQ_LoMid (-7-9); Rack_StudioGraphicEQ_LoMidFreq (200-1401); Rack_StudioGraphicEQ_Mid (-12-6); Rack_StudioGraphicEQ_MidFreq (0.35-4.6); Rack_StudioGraphicEQ_Treble (-12-7); Rack_StudioGraphicEQ_TrebleFreq (2.2-16.6)
+Rack_StudioPlate	Racks	Rack_StudioPlate_Depth (3-100); Rack_StudioPlate_Mix (1-98); Rack_StudioPlate_Time (13-99); Rack_StudioPlate_Tone (5-90)
+Rack_StudioVerb	Racks	Rack_StudioVerb_Depth (1-100); Rack_StudioVerb_Mix (4-90); Rack_StudioVerb_Time (1-99); Rack_StudioVerb_Tone (5-86)
+Rack_TapeEcho	Racks	Rack_TapeEcho_Feedback (0-81); Rack_TapeEcho_Filter (0-2); Rack_TapeEcho_Mix (12-53); Rack_TapeEcho_Stereo (11-100); Rack_TapeEcho_Time (100-940)

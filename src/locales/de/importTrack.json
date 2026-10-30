@@ -1,0 +1,12 @@
+{
+  "importTrack": {
+    "title": "Audiospur hinzufügen",
+    "upload": "Audiodatei wählen",
+    "trackName": "Spurname (Mix, Bass, Gitarre, Klavier…)",
+    "import": "Hinzufügen",
+    "errors": {
+      "notAudio": "Wähle eine Audiodatei: MP3, WAV, OGG, FLAC oder M4A.",
+      "unreadable": "Diese Audiodatei kann nicht gelesen werden: {error}"
+    }
+  }
+}

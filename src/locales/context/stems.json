@@ -1,0 +1,34 @@
+{
+  "stems": {
+    "setupDownload": "{size} is like \"2.9 GB\"; {variant} is the kind of engine (e.g. \"NVIDIA GPU acceleration\").",
+    "installAmount": "Under the download progress bar: \"1.2 GB of 2.9 GB\".",
+    "probeStep": "While the computer is measured: which of the two separation models is being timed.",
+    "bestQuality": "Name of the slower, cleaner separation model; bold, at the start of a radio option. Keep short.",
+    "etaOnThisComputer": "{eta} is a duration like \"about 15 min\".",
+    "fast": "Name of the quicker separation model; bold, at the start of a radio option. Keep short.",
+    "previewLabel": "Before two small play buttons that play the guitar stem as each model separates it; {seconds} is a number.",
+    "previewBest": "Small play button: the guitar as the best-quality model separates it. One short word, lower case in English.",
+    "previewFast": "Small play button: the guitar as the fast model separates it. One short word, lower case in English.",
+    "download": "Button that starts the one-time engine download. Keep short.",
+    "start": "Button that starts the split. Keep short.",
+    "running": "Small caption above the song title on the full-screen progress view.",
+    "stopGuitarSplit": "Button on the progress view while the guitar stem is being split by part.",
+    "stopSplitting": "Button on the progress view.",
+    "thisSong": "Stands in for the song's title when it has none.",
+    "splittingGuitars": "Progress line; {percent} is a number.",
+    "progress": "Progress line: {percent} is a number, {remaining} a duration like \"about 15 min\".",
+    "busyRunning": "Start of a confirmation (a question follows it in the same box); {remaining} is a duration like \"about 15 min\".",
+    "busySetup": "Start of a confirmation (a question follows it in the same box).",
+    "guitarNotes": {
+      "failed": "{error} is the reason the guitar split failed.",
+      "tracks": "{names} lists the new guitar audio tracks (song data, not translated)."
+    },
+    "duration": {
+      "minutes": "A rough duration; \"min\" = minutes.",
+      "hours": "A rough duration; \"h\" = hours.",
+      "hoursMinutes": "A rough duration; \"h\" = hours, \"min\" = minutes."
+    },
+    "megabytes": "A download size; {value} is a number.",
+    "gigabytes": "A download size; {value} is a number with one decimal."
+  }
+}

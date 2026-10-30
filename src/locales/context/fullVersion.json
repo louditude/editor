@@ -1,0 +1,14 @@
+{
+  "fullVersion": {
+    "title": "Dialog title, shown in the free browser (Light) edition when a desktop-only feature is used.",
+    "notInLight": "{feature} = one of fullVersion.features (in bold), or thisFeature. \"Light\" is the name of the free browser edition: keep it as a name.",
+    "thisFeature": "Used as {feature} when the feature is not named.",
+    "download": "{discord} = a link with the brand name \"Discord\".",
+    "openDiscord": "Dialog button; Discord is a brand name.",
+    "features": {
+      "songsterrImport": "Feature name used inside fullVersion.notInLight. Songsterr = a tabs website.",
+      "psarcImport": "Feature name used inside fullVersion.notInLight. Rocksmith = a game, PSARC = its song file format.",
+      "stemSplit": "Feature name used inside fullVersion.notInLight. Stems = separate audio tracks per instrument."
+    }
+  }
+}

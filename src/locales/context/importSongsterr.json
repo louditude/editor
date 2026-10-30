@@ -1,0 +1,44 @@
+{
+  "importSongsterr": {
+    "title": "Title of the dialog that imports a song from Songsterr (a tab website; brand, do not translate).",
+    "stepLink": "Step chip at the top of the dialog: step 1, paste the song's link. Keep short.",
+    "stepParts": "Step chip: step 2, choose which tracks become playable parts. \"Part\" = a playable instrument part of the song. Keep short.",
+    "install": "Small button inside a warning that downloads a missing helper tool (FFmpeg / yt-dlp). Keep short.",
+    "songIds": "Technical ids of the Songsterr song and its revision, shown small under the title. \"songId\" is a technical name; it may stay as is.",
+    "columnTrack": "Table column: a Songsterr track (one instrument's notation). Keep short.",
+    "columnType": "Table column: the instrument kind of the track (Guitar, Bass, ...). Keep short.",
+    "columnPart": "Table column: the number of the part the track goes into (several tracks with the same number become one part). Keep short.",
+    "leftHand": "Tiny chip next to a piano track: left hand. Two or three letters.",
+    "rightHand": "Tiny chip next to a piano track: right hand. Two or three letters.",
+    "skippedKind": "Type column for a track the game cannot play; {kind} is the instrument kind.",
+    "partsHeading": "Heading of the list of parts that will be created; {count} is how many.",
+    "mergedTracks": "After a part in the list: the part merges several tracks; {tracks} is like \"#1 + #2\".",
+    "singleTrack": "After a part in the list: the part comes from one track; {track} is its number.",
+    "syncSource": "Dropdown: which Songsterr YouTube clip gives the bar timing (\"bar grid\" = the time of every bar).",
+    "audioSyncSource": "Dropdown: which Songsterr YouTube clip gives the audio and the bar timing.",
+    "choose": "Button that opens a file picker. Keep short.",
+    "cookies": "Advanced setting: which web browser's YouTube cookies the download tool may use.",
+    "cookiesNone": "Option of the YouTube cookies list: use no browser's cookies.",
+    "splitStems": "Checkbox. The names in brackets are the stems (separate audio tracks) the mix is split into; the tracks themselves keep these English names.",
+    "splitGuitars": "Checkbox under \"Split mix into stems\": one guitar track per guitar part; {parts} lists the part names (song data, not translated).",
+    "import": "Main button of the dialog. Keep short.",
+    "kinds": {
+      "guitar": "Instrument kind in the tracks table (shown only). Keep short.",
+      "bass": "Instrument kind in the tracks table (shown only). Keep short.",
+      "piano": "Instrument kind in the tracks table (shown only). Keep short.",
+      "drums": "Instrument kind in the tracks table (shown only). Keep short.",
+      "vocals": "Instrument kind in the tracks table (shown only). Keep short.",
+      "other": "Instrument kind in the tracks table (shown only). Keep short."
+    },
+    "clipFeatures": {
+      "official": "Kind of a YouTube clip linked to the song on Songsterr: the original recording.",
+      "alternative": "Kind of a YouTube clip: someone else's upload of the original recording.",
+      "backing": "Kind of a YouTube clip: a backing track (the song without one instrument).",
+      "solo": "Kind of a YouTube clip: one instrument alone.",
+      "playthrough": "Kind of a YouTube clip: a musician playing along on video."
+    },
+    "clipItem": "Entry of the clip dropdown: {feature} = the kind of clip, {count} = how many bars it has timings for, {video} = the YouTube video id.",
+    "mixedKinds": "Warning: several tracks of different instruments were given the same part number; {kinds} is a list like \"Guitar and Bass\".",
+    "cancelling": "Shown under the progress bar after Cancel was pressed."
+  }
+}

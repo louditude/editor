@@ -1,0 +1,11 @@
+{
+  "splitStems": {
+    "title": "Title of the dialog that splits a song's mix into stems (separate audio tracks per instrument).",
+    "intro": "{track} is the audio track's name (song data). The stem names are the tracks the split creates; those tracks keep English names.",
+    "splitGuitars": "Checkbox: one guitar track per guitar part (disabled when the song has fewer than two).",
+    "splitGuitarsParts": "Checkbox: one guitar track per guitar part; {parts} lists the part names (song data).",
+    "needsTwoGuitars": "{action} is the name of the \"Import part\" button on the lanes.",
+    "start": "Button that starts the split. Keep short.",
+    "thisTrack": "Stands in for the track's name in the dialog's text when the track has none."
+  }
+}

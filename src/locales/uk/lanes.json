@@ -1,0 +1,29 @@
+{
+  "lanes": {
+    "sections": {
+      "audio": "Аудіо",
+      "parts": "Партії",
+      "lyrics": "Текст"
+    },
+    "addTrack": "Додати",
+    "importPart": "Імпорт",
+    "edit": "Змінити",
+    "add": "Додати",
+    "trackFallback": "Доріжка {n}",
+    "editTrack": "Редагувати доріжку",
+    "splitIntoStems": "Розділити на стеми",
+    "pickAudio": "Виберіть аудіодоріжку для роботи.",
+    "partFallback": "Партія {n}",
+    "partType": "Партія",
+    "partSubtitle": "{type} · {count} нота | {type} · {count} ноти | {type} · {count} нот",
+    "instrumentTypes": {
+      "piano": "Піаніно",
+      "guitar": "Гітара",
+      "bass": "Бас",
+      "drums": "Барабани"
+    },
+    "editPart": "Редагувати партію",
+    "lyricsSubtitle": "{count} рядок | {count} рядки | {count} рядків",
+    "editLyrics": "Редагувати текст"
+  }
+}

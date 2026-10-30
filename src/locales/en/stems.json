@@ -1,0 +1,60 @@
+{
+  "stems": {
+    "title": "Split into stems",
+    "titleInstalling": "Setting up stem separation",
+    "titleProbing": "Measuring this computer",
+    "titleFailed": "Stem separation failed",
+    "setupDownload": "Splitting into stems needs a one-time download of {size} ({variant}). It is kept in your user folder and used for every song.",
+    "installAmount": "{done} of {total}",
+    "probeIntro": "Timing both separation models on a few seconds of the song.",
+    "startingEngine": "Starting the engine",
+    "probeStep": "Model {step} of {steps}",
+    "bestQuality": "Best quality",
+    "etaOnThisComputer": "{eta} on this computer",
+    "bestQualityHint": "Clean guitar and piano. When the guitarist plays, the keys and the rest of the band stay in the mix.",
+    "fast": "Fast",
+    "fastHint": "The same 6 stems, rougher: guitar, piano and the rest bleed into each other, quiet piano can get lost.",
+    "previewLabel": "Hear {seconds} s of the guitar:",
+    "previewBest": "best",
+    "previewFast": "fast",
+    "editorWaits": "The editor waits until the stems are ready (you can stop it).",
+    "lowMemory": "Most likely the computer ran out of memory.",
+    "lowMemoryAdvice": "Close other programs (games, Unreal Editor, browser tabs, DAWs) to free memory and try again.",
+    "keepsFullMix": "The song keeps the full mix.",
+    "download": "Download",
+    "start": "Start",
+    "running": "Splitting into stems",
+    "runningHint": "The stems replace the full mix when they are ready. Keep the editor open.",
+    "stopGuitarSplit": "Stop the guitar split",
+    "stopSplitting": "Stop splitting",
+    "thisSong": "this song",
+    "queued": "Waiting for the previous split to finish",
+    "saving": "Saving the stems",
+    "splittingGuitars": "Splitting the guitars by part · {percent} %",
+    "progress": "{percent} % · {remaining} left",
+    "busyRunning": "Stems for “{title}” are still being made ({remaining} left).",
+    "busySetup": "Stems for “{title}” are being set up.",
+    "added": "Stems added to “{title}”.",
+    "dropped": "Stems for “{title}” were dropped: the song is no longer open.",
+    "guitarNotes": {
+      "stopped": "The guitar split was stopped: the guitars stay in one track.",
+      "fewParts": "The guitars stay in one track: the song has fewer than two guitar parts with notes.",
+      "noRoom": "The guitars stay in one track: the song has no room for more audio tracks.",
+      "failed": "The guitars stay in one track: {error}",
+      "tracks": "Guitar track: {names}. | Guitar tracks: {names}."
+    },
+    "unknownError": "Unknown error",
+    "duration": {
+      "underMinute": "under a minute",
+      "minutes": "about {minutes} min",
+      "hours": "about {hours} h",
+      "hoursMinutes": "about {hours} h {minutes} min"
+    },
+    "megabytes": "{value} MB",
+    "gigabytes": "{value} GB",
+    "errors": {
+      "missingStems": "Stem split returned no {stems} stem | Stem split returned no {stems} stems",
+      "noGuitarTracks": "Guitar split returned no tracks"
+    }
+  }
+}

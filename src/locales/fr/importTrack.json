@@ -1,0 +1,12 @@
+{
+  "importTrack": {
+    "title": "Ajouter une piste audio",
+    "upload": "Charger une piste",
+    "trackName": "Nom de la piste (mix complet, basse, guitare, piano…)",
+    "import": "Importer",
+    "errors": {
+      "notAudio": "Choisissez un fichier audio : MP3, WAV, OGG, FLAC ou M4A.",
+      "unreadable": "Impossible de lire ce fichier audio : {error}"
+    }
+  }
+}

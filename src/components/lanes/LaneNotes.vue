@@ -1,0 +1,107 @@
+<template>
+  <canvas ref="canvas" class="lane-notes"></canvas>
+</template>
+
+<script>
+import { DRUM_PIECES } from "@/services/drums/drumHits";
+import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { hasWindow, observeLaneSize, prepareLaneCanvas } from "./laneCanvas";
+
+/**
+ * A part's lane: its notes over the window on screen as a small piano roll, the pitch range fitted to
+ * the part (drums: one row per kit piece, the kick at the bottom).
+ */
+export default {
+  props: {
+    instrument: { type: Object, default: null },
+    start: { type: Number, default: 0 },
+    end: { type: Number, default: 0 },
+    active: { type: Boolean, default: false },
+    /** Bumped by the parent when notes move (sync points): the notes array is changed in place. */
+    revision: { type: Number, default: 0 },
+  },
+  watch: {
+    start() {
+      this.queueDraw();
+    },
+    end() {
+      this.queueDraw();
+    },
+    active() {
+      this.queueDraw();
+    },
+    revision() {
+      this.range = null;
+      this.queueDraw();
+    },
+    instrument() {
+      this.range = null;
+      this.queueDraw();
+    },
+  },
+  mounted() {
+    this.stopObserving = observeLaneSize(this.$refs.canvas, () => this.draw());
+  },
+  beforeUnmount() {
+    this.stopObserving?.();
+    if (this.frame) cancelAnimationFrame(this.frame);
+  },
+  methods: {
+    queueDraw() {
+      if (this.frame) return;
+      this.frame = requestAnimationFrame(() => {
+        this.frame = 0;
+        this.draw();
+      });
+    },
+    pitchRange(groups) {
+      let low = Infinity;
+      let high = -Infinity;
+      groups.forEach((group) => {
+        (group?.g || []).forEach((note) => {
+          if (!Number.isFinite(note.midi)) return;
+          if (note.midi < low) low = note.midi;
+          if (note.midi > high) high = note.midi;
+        });
+      });
+      if (!Number.isFinite(low)) return { low: 40, high: 80 };
+      return { low: low - 1, high: high + 1 };
+    },
+    draw() {
+      const surface = prepareLaneCanvas(this.$refs.canvas);
+      const groups = this.instrument?.notes;
+      if (!surface || !Array.isArray(groups) || !hasWindow(this.start, this.end)) return;
+      const { ctx, width, height } = surface;
+      const isDrums = this.instrument.type === INSTRUMENT_TYPE.DRUMS;
+      if (!isDrums && !this.range) this.range = this.pitchRange(groups);
+      const pixelsPerSecond = width / (this.end - this.start);
+      const pad = 4;
+      const usable = height - pad * 2;
+      const rows = isDrums ? DRUM_PIECES.length : this.range.high - this.range.low + 1;
+      const rowHeight = usable / rows;
+      const noteHeight = Math.max(1.5, Math.min(6, rowHeight));
+      ctx.fillStyle = this.active ? "rgba(255, 92, 134, 0.95)" : "rgba(222, 210, 200, 0.6)";
+      groups.forEach((group) => {
+        (group?.g || []).forEach((note) => {
+          const time = Number(note.time);
+          const length = isDrums ? 0 : Number(note.duration) || 0;
+          if (time + length < this.start || time > this.end) return;
+          const row = isDrums ? DRUM_PIECES.length - 1 - Math.max(0, DRUM_PIECES.indexOf(note.piece)) : this.range.high - note.midi;
+          const x = (time - this.start) * pixelsPerSecond;
+          const w = isDrums ? Math.max(2, Math.min(6, 0.04 * pixelsPerSecond)) : Math.max(1.5, length * pixelsPerSecond);
+          const y = pad + row * rowHeight + (rowHeight - noteHeight) / 2;
+          ctx.fillRect(x, y, w, noteHeight);
+        });
+      });
+    },
+  },
+};
+</script>
+
+<style scoped>
+.lane-notes {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+</style>

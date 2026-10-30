@@ -1,0 +1,26 @@
+{
+  "importPsarc": {
+    "title": "Import PSARC",
+    "stepFile": "1. Fichier",
+    "stepSong": "2. Morceau",
+    "chooseFile": "Choisir un fichier .psarc",
+    "chooseSongsFile": "Choisir le fichier songs.psarc",
+    "loadedEntries": "{n} entrée chargée. | {n} entrées chargées.",
+    "twoFilesLoaded": "Mode deux fichiers activé. PSARC principal et songs.psarc chargés.",
+    "twoFilesNeedSongs": "Mode deux fichiers activé. Chargez songs.psarc pour continuer.",
+    "selectSong": "Choisissez un morceau de l’archive.",
+    "noSongs": "Aucun morceau trouvé.",
+    "splitStems": "Séparer le mix en stems (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "Séparer les guitares par partie ({parts})",
+    "cutSilence": "Couper le silence avant la musique (recommandé)",
+    "startBeatShift": "Décalage du premier temps (en temps, 0 = auto)",
+    "import": "Importer",
+    "errors": {
+      "loadFile": "Impossible de charger le fichier PSARC",
+      "secondFileName": "En mode deux fichiers, le second fichier doit s’appeler exactement songs.psarc",
+      "loadSongsFile": "Impossible de charger le fichier songs.psarc",
+      "readSongList": "Impossible de lire la liste des morceaux",
+      "loadSongData": "Impossible de charger les données du morceau"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "lyrics": {
+    "title": "Текст пісні",
+    "import": {
+      "button": "Імпорт",
+      "fromProjectScore": "З партитури проєкту",
+      "fromScoreFile": "З файлу партитури (GP, GPX, MusicXML)…",
+      "fromPsarc": "З Rocksmith PSARC…"
+    },
+    "empty": "Тексту ще немає. Імпортуйте його з PSARC (партія вокалу) або з файлу партитури з текстом (Guitar Pro, MusicXML, експорт GP із Songsterr).",
+    "track": "Доріжка",
+    "trackItem": "{n}. {name}",
+    "trackItemWithLanguage": "{n}. {name} ({lang})",
+    "name": "Назва",
+    "language": "Мова (en, ja-Latn)",
+    "vocalAudio": "Аудіо вокалу",
+    "audioFallback": "Аудіо {n}",
+    "timing": {
+      "score": "Час партитури (рухається разом із точками синхронізації)",
+      "audio": "Час аудіо (точки синхронізації його не зсувають)"
+    },
+    "lineCount": "{n} рядок | {n} рядки | {n} рядків",
+    "syllableCount": "{n} склад | {n} склади | {n} складів",
+    "shiftSeconds": "Зсув (с)",
+    "shiftTrack": "Зсунути доріжку",
+    "deleteTrack": "Видалити доріжку",
+    "playPause": "Відтворити / пауза",
+    "syntaxHelp": "Склади розділяються пробілами. {dash} у кінці складу з’єднує його з наступним ({example} читається як «{joined}»). Окремий {slash} розбиває рядок. Якщо змінити кількість складів, час рядка розподіляється рівномірно.",
+    "syntaxExample": "дев’ят- надцять",
+    "syntaxExampleJoined": "дев’ятнадцять",
+    "mergeNext": "Об’єднати з наступним рядком",
+    "deleteLine": "Видалити рядок",
+    "confirmDeleteTrack": "Видалити доріжку тексту «{name}»?",
+    "noLyricsFound": "Текст не знайдено.",
+    "confirmScoreTiming": "Текст із партитури використовує час партитури. Спершу буде видалено всі точки синхронізації. Продовжити?",
+    "psarcTimingNotice": "Текст із PSARC використовує час оригінального аудіо Rocksmith. Якщо аудіо цієї пісні обрізано або воно інше, скористайтеся кнопкою «{shiftTrack}».",
+    "chooser": {
+      "chooseLine": "Виберіть рядок тексту",
+      "chooseSong": "Виберіть пісню",
+      "scoreLine": "{track} — рядок {line} ({count} склад) | {track} — рядок {line} ({count} склади) | {track} — рядок {line} ({count} складів)",
+      "nothingFound": "Нічого з текстом не знайдено."
+    },
+    "errors": {
+      "scoreRead": "Не вдається прочитати текст із партитури: {error}",
+      "psarcRead": "Не вдається прочитати текст із PSARC: {error}"
+    }
+  }
+}

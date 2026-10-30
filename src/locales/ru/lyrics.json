@@ -1,0 +1,48 @@
+{
+  "lyrics": {
+    "title": "Текст песни",
+    "import": {
+      "button": "Импорт",
+      "fromProjectScore": "Из партитуры проекта",
+      "fromScoreFile": "Из файла партитуры (GP, GPX, MusicXML)…",
+      "fromPsarc": "Из Rocksmith PSARC…"
+    },
+    "empty": "Текста пока нет. Импортируйте его из PSARC (партия вокала) или из файла партитуры с текстом (Guitar Pro, MusicXML, экспорт GP из Songsterr).",
+    "track": "Дорожка",
+    "trackItem": "{n}. {name}",
+    "trackItemWithLanguage": "{n}. {name} ({lang})",
+    "name": "Название",
+    "language": "Язык (en, ja-Latn)",
+    "vocalAudio": "Аудио вокала",
+    "audioFallback": "Аудио {n}",
+    "timing": {
+      "score": "Время партитуры (следует за точками синхронизации)",
+      "audio": "Время аудио (точки синхронизации его не сдвигают)"
+    },
+    "lineCount": "{n} строка | {n} строки | {n} строк",
+    "syllableCount": "{n} слог | {n} слога | {n} слогов",
+    "shiftSeconds": "Сдвиг (с)",
+    "shiftTrack": "Сдвинуть дорожку",
+    "deleteTrack": "Удалить дорожку",
+    "playPause": "Воспроизведение / пауза",
+    "syntaxHelp": "Слоги разделяются пробелами. {dash} в конце слога присоединяет его к следующему ({example} читается как «{joined}»). Отдельный {slash} разбивает строку. При изменении числа слогов время строки распределяется равномерно.",
+    "syntaxExample": "девят- надцать",
+    "syntaxExampleJoined": "девятнадцать",
+    "mergeNext": "Объединить со следующей строкой",
+    "deleteLine": "Удалить строку",
+    "confirmDeleteTrack": "Удалить дорожку текста «{name}»?",
+    "noLyricsFound": "Текст не найден.",
+    "confirmScoreTiming": "Текст из партитуры использует время партитуры. Сначала будут удалены все точки синхронизации. Продолжить?",
+    "psarcTimingNotice": "Текст из PSARC использует время оригинального аудио Rocksmith. Если аудио этой песни обрезано или отличается, используйте «{shiftTrack}».",
+    "chooser": {
+      "chooseLine": "Выберите строку текста",
+      "chooseSong": "Выберите песню",
+      "scoreLine": "{track} — строка {line} ({count} слог) | {track} — строка {line} ({count} слога) | {track} — строка {line} ({count} слогов)",
+      "nothingFound": "Ничего с текстом не найдено."
+    },
+    "errors": {
+      "scoreRead": "Не удаётся прочитать текст из партитуры: {error}",
+      "psarcRead": "Не удаётся прочитать текст из PSARC: {error}"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+/**
+ * Smoke test of the stem engine without the app: install on demand, probe, split with both models.
+ *
+ *   npm run test:stems                    a 40 s synthesized test signal
+ *   npm run test:stems -- path/to/song.mp3
+ *
+ * Installs into ~/.cache/music-editor/stem-engine (MUSIC_EDITOR_STEM_ENGINE_DIR overrides;
+ * MUSIC_EDITOR_STEM_ENGINE_VARIANT forces a package set, e.g. win-x64-cpu).
+ * Docs: docs/architecture/stem-engine.md, docs/testing/test-scripts.md.
+ */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+import { engineFfmpeg, engineStatus, installEngine, probeSong, separateSong } from '../src/stemEngine/engine.js';
+import { autoStemModel, formatBytes, formatDuration, STEM_MODEL_BEST, STEM_MODEL_FAST } from '../src/stemEngine/choice.js';
+import { STEM_ENGINE_NAMES } from '../src/constants/stemAudio.js';
+
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const sidecarDir = path.join(repo, 'demucs-sidecar');
+
+function fail(message) {
+  console.error(`test:stems FAILED: ${message}`);
+  process.exit(1);
+}
+
+const status = await engineStatus(sidecarDir);
+if (!status.supported) fail(status.note);
+console.log(`engine: ${status.variant} (${status.variantLabel}), ${status.ready ? 'installed' : `installing ${formatBytes(status.downloadBytes)}`}`);
+if (!status.ready) {
+  let shown = -20;
+  await installEngine(sidecarDir, {
+    onProgress: (p) => {
+      const percent = Math.floor((p.done / Math.max(p.total, 1)) * 100);
+      if (percent >= shown + 20) {
+        shown = percent;
+        console.log(`  ${p.label} ${percent} %`);
+      }
+    },
+  });
+}
+
+// The engine brings its own ffmpeg; the whole test runs on it, so a machine without one passes too.
+const ffmpeg = engineFfmpeg();
+if (!ffmpeg) fail('the engine has no ffmpeg');
+const encoders = spawnSync(ffmpeg, ['-hide_banner', '-encoders'], { encoding: 'utf8' });
+if (encoders.status !== 0 || !/libmp3lame/.test(encoders.stdout)) fail(`engine ffmpeg cannot write MP3 (${ffmpeg})`);
+console.log(`ffmpeg: ${ffmpeg}`);
+
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'stem-engine-test-'));
+let input = process.argv[2];
+if (!input) {
+  // Chord-like tones over a click: enough for every stem to get some signal.
+  input = path.join(work, 'test.wav');
+  const synth = spawnSync(ffmpeg, [
+    '-v', 'error', '-y',
+    '-f', 'lavfi', '-i', 'sine=frequency=110:duration=40',
+    '-f', 'lavfi', '-i', 'sine=frequency=330:duration=40',
+    '-f', 'lavfi', '-i', 'anoisesrc=d=40:a=0.02:c=pink',
+    '-filter_complex', 'amix=inputs=3:normalize=0,volume=0.4,aformat=channel_layouts=stereo',
+    '-ar', '44100', input,
+  ]);
+  if (synth.status !== 0) fail(`could not synthesize the test signal: ${synth.stderr}`);
+}
+
+const probe = await probeSong(sidecarDir, { input, outDir: path.join(work, 'probe'), ffmpeg });
+for (const model of [STEM_MODEL_BEST, STEM_MODEL_FAST]) {
+  const info = probe.models[model];
+  if (!info || !fs.existsSync(info.guitarPreview)) fail(`probe gave no ${model} preview`);
+  console.log(`probe ${model}: ${info.device}, whole song ${formatDuration(info.estimateSeconds)}`);
+}
+console.log(`auto choice: ${autoStemModel(probe) ?? 'ask the user'}`);
+
+for (const model of [STEM_MODEL_FAST, STEM_MODEL_BEST]) {
+  const started = Date.now();
+  const manifest = await separateSong(sidecarDir, { input, outDir: path.join(work, model), model, ffmpeg });
+  for (const name of STEM_ENGINE_NAMES) {
+    const file = manifest.stems[name];
+    if (!file || fs.statSync(file).size < 1000) fail(`${model}: stem ${name} missing or empty`);
+  }
+  if (Math.abs(manifest.seconds - probe.seconds) > 0.1) fail(`${model}: ${manifest.seconds} s of stems for ${probe.seconds} s of audio`);
+  console.log(`split ${model}: ${manifest.device}, ${((Date.now() - started) / 1000).toFixed(1)} s, stems ${Object.keys(manifest.stems).join(', ')}`);
+}
+
+fs.rmSync(work, { recursive: true, force: true });
+console.log('test:stems OK');

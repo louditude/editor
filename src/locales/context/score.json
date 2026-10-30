@@ -1,0 +1,10 @@
+{
+  "score": {
+    "errors": {
+      "unavailable": "Error inside an import message. tickCache is an internal name; keep it.",
+      "trackNotFound": "Error: {n} = track number in the score file.",
+      "tracksNotFound": "Error: {list} = track numbers in the score file.",
+      "loadFailed": "Error: {error} = the score reader's own message (English)."
+    }
+  }
+}

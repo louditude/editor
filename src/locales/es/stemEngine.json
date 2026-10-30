@@ -1,0 +1,20 @@
+{
+  "stemEngine": {
+    "install": {
+      "starting": "Iniciando",
+      "installer": "Descargando el instalador",
+      "python": "Instalando Python",
+      "engine": "Descargando el motor de separación ({variant})",
+      "verify": "Comprobando el motor",
+      "bestModel": "Descargando el modelo de mejor calidad",
+      "fastModel": "Descargando el modelo rápido",
+      "ready": "Todo listo"
+    },
+    "variants": {
+      "nvidiaGpu": "Aceleración por GPU NVIDIA",
+      "cpu": "CPU",
+      "appleSilicon": "GPU de Apple silicon",
+      "intelMac": "Mac con Intel"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "score": {
+    "errors": {
+      "notLoaded": "Score is not loaded",
+      "unavailable": "Failed to load score or tickCache is not available",
+      "trackNotFound": "Track {n} not found",
+      "tracksNotFound": "Tracks {list} not found",
+      "loadTimeout": "Timeout loading score (30s)",
+      "loadFailed": "Failed to load score: {error}"
+    }
+  }
+}

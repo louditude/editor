@@ -1,0 +1,8 @@
+{
+  "editTrack": {
+    "title": "Аудіодоріжка",
+    "trackName": "Назва доріжки",
+    "download": "Завантажити",
+    "fallbackName": "Аудіо {n}"
+  }
+}

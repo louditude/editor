@@ -1,0 +1,24 @@
+{
+  "intro": {
+    "product": "Under the big LOUDITUDE logo on the start page, in spaced capitals, followed by the version number.",
+    "tagline": "Start page subtitle. \"Parts\" = playable instrument parts.",
+    "open": {
+      "title": "Start page card title, in capitals, card ~200 px wide. Opens a saved song file.",
+      "text": "Card subtitle. .sngzip = the editor's song file format, do not translate."
+    },
+    "new": {
+      "title": "Start page card title, in capitals, card ~200 px wide.",
+      "text": "Card subtitle: a new song starts from the user's own audio recording."
+    },
+    "psarc": {
+      "title": "Start page card title, in capitals. PSARC = Rocksmith's song file format, do not translate.",
+      "text": "Card subtitle. Rocksmith 2014 = a game, do not translate."
+    },
+    "songsterr": {
+      "title": "Start page card title, in capitals. Songsterr = a tabs website, do not translate.",
+      "text": "Card subtitle: imports tabs and audio from a Songsterr link."
+    },
+    "dropHint": "Line under the cards, lowercase start (continues the cards: \"…or drop a file\"). File extensions stay as they are.",
+    "dropOverlay": "Big overlay text while a file is dragged over the page, in capitals."
+  }
+}

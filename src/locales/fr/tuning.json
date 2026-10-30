@@ -1,0 +1,9 @@
+{
+  "tuning": {
+    "preset": "Accordage prédéfini",
+    "custom": "Personnalisé",
+    "string": "Corde {n}",
+    "baseFrequency": "Fréquence de base (Hz)",
+    "capo": "Capodastre"
+  }
+}

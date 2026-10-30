@@ -1,0 +1,70 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr: 404 {url}",
+      "httpError": "Songsterr: HTTP {status} {url}",
+      "requestFailed": "Songsterr: request failed {url}",
+      "emptyLink": "Empty Songsterr link",
+      "badLink": "Could not parse the Songsterr link: {link}",
+      "noNotation": "Songsterr: no notation for track {track}",
+      "noTracks": "No tracks selected",
+      "clipNotFound": "Clip not found in this song",
+      "chooseFileAgain": "Choose the audio file again",
+      "noBarGrid": "The clip has no usable bar grid"
+    },
+    "ffmpeg": {
+      "notZip": "ffmpeg: the download is not a zip",
+      "zipCompression": "ffmpeg: unsupported zip compression {method}",
+      "noBinary": "ffmpeg: no ffmpeg binary in the download",
+      "noBuild": "ffmpeg: no build for {platform}",
+      "httpError": "ffmpeg: HTTP {status}",
+      "checksum": "ffmpeg: the download does not match its checksum",
+      "missing": "FFmpeg is not installed (Import Songsterr > Install, or ffmpeg on PATH)",
+      "failed": "ffmpeg exited with code {code}: {detail}"
+    },
+    "ytDlp": {
+      "noBuild": "yt-dlp: no build for platform {platform}",
+      "httpError": "yt-dlp: HTTP {status}",
+      "missing": "yt-dlp not found. Install it: node tools/songsterr-import/cli.mjs setup",
+      "noFfmpeg": "FFmpeg is not installed: yt-dlp cannot produce an mp3 without it (Import Songsterr > Install, or ffmpeg on PATH)",
+      "failed": "yt-dlp exited with code {code}. {detail}",
+      "failedNoDetail": "yt-dlp exited with code {code}.",
+      "forbidden": "yt-dlp exited with code {code}. {detail} Looks like a 403; retry with browser cookies (import dialog: YouTube cookies; CLI: --cookies firefox).",
+      "forbiddenNoDetail": "yt-dlp exited with code {code}. Looks like a 403; retry with browser cookies (import dialog: YouTube cookies; CLI: --cookies firefox)."
+    },
+    "stemEngine": {
+      "gpuTooOld": "{gpu} is too old for GPU separation; the CPU is used.",
+      "oldDriver": "Update the NVIDIA driver ({driver} is older than {minDriver}) to separate on {gpu}; the CPU is used for now.",
+      "unsupported": "Stem separation is not available on {platform}.",
+      "downloadFailed": "Could not download {file}:\n{details}",
+      "noUvBuild": "No uv build for {platform}",
+      "uvUnpackFailed": "Could not unpack uv: {detail}",
+      "uvMissing": "uv binary missing from its archive",
+      "ffmpegMissing": "ffmpeg is missing from the engine packages",
+      "uvFailed": "{command} failed:\n{detail}",
+      "notInstalled": "The stem engine is not installed.",
+      "crashed": "stem engine crashed (0xC0000005, often out of memory)",
+      "exited": "stem engine exited with code {code}",
+      "noFfmpeg": "FFmpeg was not found. Install it and make sure `ffmpeg` is on PATH.",
+      "alreadyInstalling": "The stem engine is already being installed.",
+      "invalidAudio": "Invalid audio buffer",
+      "unknownJob": "Unknown stem job",
+      "stemsFirst": "Split the song into stems first",
+      "twoGuitarParts": "Splitting the guitar needs at least two guitar parts"
+    },
+    "psarc": {
+      "invalidMagic": "Invalid PSARC magic: expected {expected}, got {got}",
+      "compression": "Unsupported compression: {method}",
+      "tocDecryption": "PSARC TOC decryption failed.",
+      "noSng": "No SNG entry in PSARC",
+      "noManifestForSong": "No manifest entries for songKey {songKey}",
+      "noManifestForIdentifier": "No manifest entries for identifier {identifier}",
+      "noTracksProduced": "No tracks produced for PSARC",
+      "invalidXml": "Invalid Rocksmith XML: no song root"
+    },
+    "sng": {
+      "tooSmall": "SNG file too small: must be at least 8 bytes",
+      "invalidMagic": "Invalid SNG file: expected magic number {expected}, got {got}"
+    }
+  }
+}

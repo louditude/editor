@@ -1,0 +1,78 @@
+---
+title: Project Store
+type: system
+status: stable
+code:
+  - src/store/project.js
+  - src/types/project.d.ts
+  - src/constants/project.js
+  - src/EditorService.js
+related:
+  - formats/sngzip.md
+  - flows/sync-points.md
+  - flows/export.md
+last_verified: 2026-10-29 @ b93c446
+---
+
+# Project Store & History
+
+`projectStore` (`src/store/project.js`) is a single module-level `reactive()` object holding the one open project. Every component and service imports it directly; there is no Vuex/Pinia and no per-component copy. Its shape mirrors the `.sngzip` archive (see `formats/sngzip.md`), plus UI handles (waveform, regions) and history state.
+
+## Responsibilities
+
+- Hold project data: meta + lights, audio tracks, instruments (notes, sheets, presets, loudness curve), beat grid, sync points, cover, preview, score file, volume envelope.
+- Normalize on every write: presets (`normalizePresetList`: `name`, `code`, `timestamps`, the template link of Songsterr template presets, `templateLink`, and a numeric `loudness`, `presetLoudnessField`), lights (`normalizeLights`), audio links (`normalizeInstrumentAudioIds`).
+- Serialize (`getSaveObject`) and deserialize (`applyProjectObject`) the manifest.
+- Reset everything (`clear`).
+
+**Not responsible for:** ZIP I/O and file dialogs (→ `src/EditorService.js`), score parsing (→ `flows/import-notation.md`), time scaling (→ `src/utils/timeScaling.js`).
+
+## State
+
+| Key | Type | Notes |
+|---|---|---|
+| `_manifestMeta` | `ProjectMeta` | `artist, title, album, year, seconds, credits, version, lights`. `seconds` is only written by `setDuration` from `refreshSongLength` (`src/services/SongLengthService.js`): the measured length of the audio, game `T-259` |
+| `_audios` | `{ file: File\|null, description }[]` | Index = `audioN` in the archive |
+| `_instruments` | object[] | `name, type, notes, notesOriginal, sheets[{image,width,height}], tuning, hz, capo, difficulty, audioIds, loudnessCurve, loudnessCurveSource, presets, measures, sheetLayout, scoreTracks` (`architecture/sheet-render.md`: `sheetLayout` is `sheet{i}.json`, `scoreTracks` a manifest field; loaded by `applyProjectObject`, saved by `buildProjectZipFromStore` / `getSaveObject`) |
+| `_beats` / `_beatsOriginal` | `{ data: number[] }[]` | Bar grid (synced / as imported) |
+| `_multiSyncPoints` | `{ start, reg? }[]` | Sync anchors |
+| `_lyrics` | `{ tracks: LyricsTrack[] }` | `lyrics.json` model, always normalized (`formats/lyrics.md`) |
+| `_volumes` | `{ time, volume }[]` | Mix envelope; cleared by `addAudio` |
+| `_cover` | data-URL string \| null | |
+| `_previewAudio` | `File` \| null | Always wrapped as `preview.mp3` |
+| `_scoreFile`, `_scoreFileName` | `File`, string | Last imported score (GP3/4/5, GPX, MusicXML) |
+| `_musicXml` | `File` | Deprecated mirror of `_scoreFile` for `.xml`/`.musicxml` |
+| `activeAudioID`, `activeInstrumentID` | int \| null | UI selection. `applyProjectObject` sets `-1` when it starts; a track or part picked while the files are still loading is kept and reloaded at the end (`audioRevision`). Until 2026-10-23 loading reset the pick when it ended, leaving the main area empty and a failed waveform |
+| `audioRevision` | int | Bumped when audio files are replaced in place (`applyStemsToProject`), when the active track is deleted (`EditAudio.deleteAudio`: its index may now hold another file) and after a load with a track picked; `AppContent` reloads the waveform on change |
+| `waveformComponent`, `regionsComponent`, `watchLoopComponent` | handles | Destroyed/cleared by `clear()` |
+| `allGuitarTunings`, `allBassTunings` | maps | Named tunings, thin → thick MIDI |
+
+## Public API (most used)
+
+| Method | Effect |
+|---|---|
+| `addAudio(file, description)` | Append track; clears `_volumes` |
+| `addInstrument(type, notes, sheets, tuning, measures, hz, capo, name, presets, audioIds, sheetInfo)` | Append; deep-copies `notes` into `notes` and `notesOriginal`; `sheetInfo` = `{ sheetLayout, scoreTracks }` from `ScoreService`; **resets sync points** |
+| `updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets, loudnessCurve?, loudnessCurveSource?)` | Edit dialog save |
+| `setPresetLoudness(index, values)` | Sets each preset's `loudness` (finite number) or removes it; called at save by `refreshPresetLoudness` (`formats/sngzip.md`) |
+| `remapInstrumentAudioIdsAfterAudioDeleted(i)` | Drop/shift instrument `audioIds` and `loudnessCurveSource`, and light cues that follow a track (`color_timeline` `source: "audio_channel"`: the deleted track → `"0"`, later ones − 1), after a track delete |
+| `initializeBeatsIfEmpty(beats)` | Sets `_beats` + `_beatsOriginal` only if `_beats` is empty (first import wins) |
+| `clearAllSyncPoints()` | `notes ← notesOriginal`, `_beats ← _beatsOriginal`, score-timed lyrics ← `originalTime`, sync points `[]` (measures are **not** restored) |
+| `getLyrics()`, `getLyricsTracks()`, `setLyrics(obj)`, `addLyricsTrack(track)`, `deleteLyricsTrack(i)` | Lyrics model; `setLyrics` normalizes. `remapInstrumentAudioIdsAfterAudioDeleted` also remaps lyrics `audioIds` |
+| `updateMeta(patch)` | Copies known fields; `lights` normalized |
+| `setScoreFile(file, name)` | Replaces the single score file |
+| `getSaveObject()` | Manifest object (see `formats/sngzip.md`), with `updatedAt` = now on every call |
+| `applyProjectObject(jszip)` | Loads a parsed archive (called by `editorService.loadProject`, which returns `{ ok, error }` like `save()`; `App.vue` shows the error). Missing `notes{i}.json` → the part opens without notes, a missing `sheet{i}_{n}.png` → that page is skipped, both with a console warning (a package that saved fine could not be reopened before 2026-10-23) |
+| `clear()` | Resets meta, tracks, instruments, beats, sync points, volumes, cover, preview, score; destroys the waveform |
+
+## No undo
+
+The editor has no undo / redo (owner, 2026-10-29: removed). `HistoryService` snapshotted notes, measures and sync points but was never switched on (`historyActive` stayed `false`), so the transport's Undo / Redo did nothing; it was deleted with the store's `historyStates`, `currentHistoryRecord`, `clearHistory()` and `applyInstrumentSnapshot()`. The one destructive sync action, Clear sync, asks first (`flows/sync-points.md`).
+
+## Gotchas
+
+> [!GOTCHA] `addInstrument` clears `_multiSyncPoints` but does not rescale anything. `App.openImportInstrument` therefore asks the user first and calls `clearAllSyncPoints()` so the old notes return to their original times before a new instrument is added.
+
+> [!GOTCHA] `applyProjectObject` calls `console.log(this)` — the whole store is dumped to the console on every load.
+
+- `tests/project-store-clear.js` guards that `clear()` empties beats, sync points and instruments (a second import in one session used to reuse the previous song's `_beats`).

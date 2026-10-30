@@ -1,0 +1,20 @@
+{
+  "stemEngine": {
+    "install": {
+      "starting": "Wird gestartet",
+      "installer": "Installer wird heruntergeladen",
+      "python": "Python wird installiert",
+      "engine": "Trenn-Engine wird heruntergeladen ({variant})",
+      "verify": "Engine wird geprüft",
+      "bestModel": "Modell für beste Qualität wird heruntergeladen",
+      "fastModel": "Schnelles Modell wird heruntergeladen",
+      "ready": "Bereit"
+    },
+    "variants": {
+      "nvidiaGpu": "NVIDIA-GPU-Beschleunigung",
+      "cpu": "CPU",
+      "appleSilicon": "Apple-Silicon-GPU",
+      "intelMac": "Intel-Mac"
+    }
+  }
+}

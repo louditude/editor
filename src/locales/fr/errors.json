@@ -1,0 +1,70 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr : 404 {url}",
+      "httpError": "Songsterr : HTTP {status} {url}",
+      "requestFailed": "Songsterr : échec de la requête {url}",
+      "emptyLink": "Lien Songsterr vide",
+      "badLink": "Lien Songsterr illisible : {link}",
+      "noNotation": "Songsterr : pas de notation pour la piste {track}",
+      "noTracks": "Aucune piste choisie",
+      "clipNotFound": "Clip introuvable dans ce morceau",
+      "chooseFileAgain": "Choisissez de nouveau le fichier audio",
+      "noBarGrid": "Le clip n’a pas de grille de mesures utilisable"
+    },
+    "ffmpeg": {
+      "notZip": "ffmpeg : le téléchargement n’est pas un zip",
+      "zipCompression": "ffmpeg : compression zip non prise en charge {method}",
+      "noBinary": "ffmpeg : aucun binaire ffmpeg dans le téléchargement",
+      "noBuild": "ffmpeg : aucune version pour {platform}",
+      "httpError": "ffmpeg : HTTP {status}",
+      "checksum": "ffmpeg : le téléchargement ne correspond pas à sa somme de contrôle",
+      "missing": "FFmpeg n’est pas installé (Import Songsterr > Installer, ou ffmpeg dans le PATH)",
+      "failed": "ffmpeg s’est arrêté avec le code {code} : {detail}"
+    },
+    "ytDlp": {
+      "noBuild": "yt-dlp : aucune version pour la plateforme {platform}",
+      "httpError": "yt-dlp : HTTP {status}",
+      "missing": "yt-dlp introuvable. Installez-le : node tools/songsterr-import/cli.mjs setup",
+      "noFfmpeg": "FFmpeg n’est pas installé : yt-dlp ne peut pas produire de mp3 sans lui (Import Songsterr > Installer, ou ffmpeg dans le PATH)",
+      "failed": "yt-dlp s’est arrêté avec le code {code}. {detail}",
+      "failedNoDetail": "yt-dlp s’est arrêté avec le code {code}.",
+      "forbidden": "yt-dlp s’est arrêté avec le code {code}. {detail} Probablement une erreur 403 ; réessayez avec les cookies du navigateur (fenêtre d’import : Cookies YouTube ; CLI : --cookies firefox).",
+      "forbiddenNoDetail": "yt-dlp s’est arrêté avec le code {code}. Probablement une erreur 403 ; réessayez avec les cookies du navigateur (fenêtre d’import : Cookies YouTube ; CLI : --cookies firefox)."
+    },
+    "stemEngine": {
+      "gpuTooOld": "{gpu} est trop ancien pour la séparation sur GPU ; le CPU est utilisé.",
+      "oldDriver": "Mettez à jour le pilote NVIDIA ({driver} est antérieur à {minDriver}) pour séparer sur {gpu} ; le CPU est utilisé en attendant.",
+      "unsupported": "La séparation en stems n’est pas disponible sur {platform}.",
+      "downloadFailed": "Impossible de télécharger {file} :\n{details}",
+      "noUvBuild": "Aucune version de uv pour {platform}",
+      "uvUnpackFailed": "Impossible de décompresser uv : {detail}",
+      "uvMissing": "Binaire uv absent de son archive",
+      "ffmpegMissing": "ffmpeg est absent des paquets du moteur",
+      "uvFailed": "Échec de {command} :\n{detail}",
+      "notInstalled": "Le moteur de stems n’est pas installé.",
+      "crashed": "le moteur de stems a planté (0xC0000005, souvent un manque de mémoire)",
+      "exited": "le moteur de stems s’est arrêté avec le code {code}",
+      "noFfmpeg": "FFmpeg est introuvable. Installez-le et vérifiez que `ffmpeg` est dans le PATH.",
+      "alreadyInstalling": "Le moteur de stems est déjà en cours d’installation.",
+      "invalidAudio": "Buffer audio invalide",
+      "unknownJob": "Tâche de stems inconnue",
+      "stemsFirst": "Séparez d’abord le morceau en stems",
+      "twoGuitarParts": "Séparer la guitare demande au moins deux parties de guitare"
+    },
+    "psarc": {
+      "invalidMagic": "Signature PSARC invalide : {expected} attendu, {got} reçu",
+      "compression": "Compression non prise en charge : {method}",
+      "tocDecryption": "Échec du déchiffrement de la table des matières du PSARC.",
+      "noSng": "Aucune entrée SNG dans le PSARC",
+      "noManifestForSong": "Aucune entrée de manifeste pour le songKey {songKey}",
+      "noManifestForIdentifier": "Aucune entrée de manifeste pour l’identifiant {identifier}",
+      "noTracksProduced": "Aucune piste produite pour le PSARC",
+      "invalidXml": "XML Rocksmith invalide : pas de racine song"
+    },
+    "sng": {
+      "tooSmall": "Fichier SNG trop petit : 8 octets minimum",
+      "invalidMagic": "Fichier SNG invalide : nombre magique {expected} attendu, {got} reçu"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+Class;References;Params (name: min-max);Description;How it works
+UDspEffect_AcousticEmulator;;Body (0-100), Mid (1-100), MidShift (275-2975 Hz), Tone (1-100);Эмуляция акустического тела гитары (резонанс корпуса, середина, тон).;Цепочка биквадов: low-shelf на 150 Hz (body), peaking на MidShift Hz (mid), LPF с регулируемой частотой среза (tone). In-place стерео обработка.
+UDspEffect_AmpBritishDrive;Amp_MarshallJCM800 Amp_MarshallDSL100H Amp_MarshallDSL15H Amp_MarshallJVM410H Amp_EN30 Amp_EN50;Gain (0-100), Bass (0-100), Mid (0-100), Treble (0-100), Presence (0-100), Bright (0-1);Британский драйв-усилитель с переключателем яркости.;Наследует AmpBase: тонстек + преамп по конфигу. Bright — дополнительный ВЧ фильтр. Обработка через загружаемый конфиг преампа и кабинета.
+UDspEffect_AmpVintageClean;Amp_TW22 Amp_TW26 Amp_TW40 Amp_GibsonGA8 Amp_GibsonGA88;Gain (0-100), Bass (0-100), Mid (0-100), Treble (0-100), Presence (0-100);Чистый винтажный усилитель.;AmpBase с конфигом «clean». Тонстек + преамп без жёсткого клиппинга.
+UDspEffect_AmpClassicCrunch;Amp_MarshallPlexi Amp_MarshallJTM45 Amp_Marshall1962Bluesbreaker Amp_GB38 Amp_GB50 Amp_GB100;Gain (0-100), Bass (0-100), Mid (0-100), Treble (0-100), Presence (0-100);Кранч-звук классического усилителя.;AmpBase с конфигом лёгкого перегруза.
+UDspEffect_AmpHighGain;Amp_CA38 Amp_CA85 Amp_CA100 Amp_CS90 Amp_CS100 Amp_CS120 Amp_HG100 Amp_HG180 Amp_HG500;Gain (0-100), Bass (0-100), Mid (0-100), Treble (0-100), Presence (0-100);Хай-гейн метал-усилитель.;AmpBase с агрессивным преампом и высоким усилением.
+UDspEffect_AmpBassRig;Amp_AT20 Amp_AT120;Gain (0-100), Bass (0-100), Mid (0-100), Treble (0-100), Presence (0-100);Бас-усилитель.;AmpBase с конфигом под бас.
+UDspEffect_AmpBoutiqueOverdrive;Amp_OrangeAD50 Amp_OrangeOR100 Amp_OrangeRockerverb Amp_OrangeTinyTerror Amp_OrangeJimmyBean Amp_BT15 Amp_BT30 Amp_BT45;Gain (0-100), Bass (0-100), Mid (0-100), Treble (0-100), Presence (0-100);Бутиковый овердрайв-усилитель.;AmpBase с мягким овердрайвом.
+UDspEffect_Balance;;Pan (-1 to 1);Стереобаланс (панорама).;Линейная интерполяция между левым и правым каналом по значению Pan. -1 = влево, 1 = вправо.
+UDspEffect_BassCompressor;;Compress (8-100), Filter (110-1000 Hz), Rate (8-100);Многополосный компрессор для баса.;Компрессия с фильтром (частота среза) и скоростью срабатывания. Обработка в реальном времени с envelope follower.
+UDspEffect_CabinetBase;;MicType (choice), MicPosition (0-100), LowCut (20-500 Hz), HighCut (1000-20000 Hz);Базовые параметры кабинета (микрофон, позиция, фильтры).;Выбор типа микрофона и позиции, HPF и LPF для имитации АЧХ кабинета и микрофона.
+UDspEffect_ClassicDelay;;Time (10-1000 ms), Feedback (0-100), Mix (0-100);Классический цифровой задерж с тёплым окрашиванием.;Delay line с LPF ~1.8 kHz и HPF 80 Hz в тракте обратной связи. Ограниченная полоса как у BBD/транзисторных задержек.
+UDspEffect_AnalogDelay;;Time (15-2000 ms), Feedback (0-100), Mix (0-100);Аналоговая (BBD) стилизация задержки.;Delay line с LPF ~3 kHz и лёгкой LFO-модуляцией времени задержки (хорус-эффект повторений).
+UDspEffect_LoFiDelay;;Time (10-1000 ms), Feedback (0-100), Mix (0-100);Ло-фай задержка (деградация повторений).;Delay с LPF в обратной связи, бит-редукцией (8 bit) и лёгким sample-and-hold для «грязных» повторений.
+UDspEffect_ModulationDelay;;Time (10-1000 ms), Feedback (0-100), Mix (0-100), Depth (0-100), Rate (0.1-10 Hz);Задержка с модуляцией (chorus/flange на повторениях).;Базовый delay + LFO модулирует время задержки (глубина и частота). Даёт хорус/фленджер на эхо.
+UDspEffect_PingPongDelay;;Time (10-1000 ms), Feedback (0-100), Mix (0-100), Spread (0-100);Стерео пинг-понг задержка.;Повторения перебрасываются между L и R в зависимости от Spread. Стерео буфер задержки.
+UDspEffect_StudioDelay;;Feedback (0-100), Filter (1-100), Mix (0-100), TimeL (20-1000 ms), TimeR (20-1000 ms);Студийная задержка с раздельными L/R временами.;Два независимых времени задержки для левого и правого канала, фильтр в обратной связи.
+UDspEffect_ClassicFlanger;;Depth (0-100), Mix (0-100), Rate (1-100);Классический фленджер.;Короткая задержка с LFO по времени задержки, смешивание с сухим сигналом. Типичный «летающий» фленджер.
+UDspEffect_Phaser;;Rate (0.1-10 Hz), Depth (0-100), Mix (0-100), Stages (4/6/8);Фейзер.;Каскад all-pass фильтров с LFO модуляцией частоты. MXR Phase 90-стиль.
+UDspEffect_BitCrusher;;BitDepth (4-16), SampleRateReduce (1-100%), Mix (0-100);Бит-крашер.;Квантизация по битам + sample-and-hold децимация. Lo-fi эффект.
+UDspEffect_EnvelopeFilter;;Attack (1-200 ms), Release (10-1000 ms), Sensitivity (1-100), FilterType (LPF/HPF), Resonance (0.5-10), Mix (0-100);Энvelope-фильтр (auto-wah).;Envelope follower управляет частотой среза SVF. Auto-wah / квакушка.
+UDspEffect_RingModulator;;CarrierFreq (50-2000 Hz), Depth (0-100), Waveform (Sine/Square), Mix (0-100);Ринг-модулятор.;Умножение входного сигнала на несущую (синус или меандр). Металлический тон.
+UDspEffect_PedalChorus;;Depth (1-100), Mix (0-100), Rate (1-100);Педальный хорус.;Короткая задержка + LFO по времени/фазе, смесь с dry. Классический педальный хорус.
+UDspEffect_StudioChorus;;Delay (1-100), Depth (1-100), Rate (0-10 Hz), LoFilter (1-100), HiFilter (1-100), Mix (0-100), Stereo (0-100);Студийный хорус с фильтрами и стерео.;Расширенный хорус: задержка, глубина, скорость LFO, низко- и высокочастотные фильтры, микс и стерео-ширина.
+UDspEffect_CustomPitch;;Mix (0-100), Pitch (-24..+24 semitones), Tone (0-100);Сдвиг высоты тона (питч-шифтер).;Pitch shifting с настройкой полутонов, микс обработанного сигнала и тон (фильтрация).
+UDspEffect_OctavePlus;;Mix (0-100), Tone (0-100);Добавление октавы выше.;Генерация октавы выше (удвоение частоты или октавный питч-шифт), микс и тон.
+UDspEffect_OctaveMinus;;Mix (0-100), Tone (0-100);Добавление октавы ниже.;Октава ниже (суб-октава), микс и тон.
+UDspEffect_EQ5;;Gain63 (-15..+15 dB), Gain250 (-15..+15 dB), Gain750 (-15..+15 dB), Gain2200 (-15..+15 dB), Gain5700 (-15..+15 dB);5-полосный графический эквалайзер (фиксированные частоты).;Пять полос на 63, 250, 750, 2200, 5700 Hz. Каждая полоса — gain в dB. Банды — peaking/shelving биквады.
+UDspEffect_EQ8;;Gain50, Gain100, Gain200, Gain400, Gain800, Gain1600, Gain3200, Gain6400 (все -15..+15 dB);8-полосный графический эквалайзер.;Восемь полос на фиксированных частотах, регулировка усиления в dB.
+UDspEffect_FourBandEQ;;BassGain (-12..+12 dB), BassFreq (50-500 Hz), LoMidGain/LoMidFreq/LoMidQ, HiMidGain/HiMidFreq/HiMidQ, TrebleGain/TrebleFreq;4-полосный параметрический EQ.;Низы (shelf), два средних (peaking с Q и частотой), высокие (shelf). Полный контроль частоты и Q для средних.
+UDspEffect_FinalCompressor;;Threshold (-70..+0.5 dB), Ratio (0-4), Attack (0-150 ms), Release (10-1000 ms);Финальный компрессор (лимитер/компрессия).;Envelope follower, порог в dB, ratio, время атаки и релиза. Сжатие динамического диапазона.
+UDspEffect_StudioCompressor;;Ratio (0-4), Attack (0-150 ms), Release (10-1000 ms), Threshold (-50..+0.5 dB);Студийный компрессор.;Компрессия с настраиваемыми Ratio, Attack, Release, Threshold.
+UDspEffect_OpticalCompressor;;Drive (0-100), Volume (0-100);Оптический компрессор (упрощённый).;Стилизация opto-компрессии: Drive — степень сжатия, Volume — выходной уровень.
+UDspEffect_Limiter;;Limit (1-100), Speed (1-100);Лимитер (ограничитель пиков).;Ограничение амплитуды с порогом (Limit) и скоростью срабатывания (Speed).
+UDspEffect_NoiseGate;;Threshold (-90..-40 dB), Rate (1-100);Шумовой гейт.;При уровне ниже порога сигнал ослабляется. Rate — скорость открытия/закрытия гейта.
+UDspEffect_PedalDistortionBase;;Boost (1-100), Gain (0-100), Tone (0-100), StereoSpread (-1..1);Базовые параметры педалей перегруза (Drive/Tone/Mix).;Общая схема: усиление (Boost/Gain), тон (фильтр), стерео-спред. Дочерние классы (OverDrive, Fuzzy, HiBoost и т.д.) задают тип клиппинга и тонстек по конфигу.
+UDspEffect_OverDrive;;Gain, Tone, StereoSpread (см. PedalDistortionBase);Классический овердрайв.;PedalDistortionBase с мягким клиппингом (диоды/транзисторы).
+UDspEffect_Fuzzy;;Gain, Tone (через конфиг Big Muff);Фузз в стиле Big Muff.;Каскадный фузз с mid-scoop тоном, два каскада клиппинга.
+UDspEffect_HiBoost;;Boost (Rangemaster);Требл-бустер (Dallas Rangemaster).;HPF по высоким, усиление и лёгкая насыщенность, сложение с оригиналом.
+UDspEffect_HeavyDistortion;;Gain, Tone, StereoSpread;Тяжёлый дисторшн.;PedalDistortionBase с жёстким клиппингом.
+UDspEffect_ClassicDistortion;;Gain, Tone, StereoSpread;Классический дисторшн.;PedalDistortionBase с классической кривой перегруза.
+UDspEffect_FirstStandardDistortion;;Gain, Tone, StereoSpread;Стандартный дисторшн №1.;Вариант педального дисторшна.
+UDspEffect_CustomOverdrive;;Gain, Tone, StereoSpread;Кастомный овердрайв.;Пользовательский овердрайв на базе PedalDistortionBase.
+UDspEffect_ArsenicDrive;;Gain, Tone, StereoSpread;Дисторшн Arsenic.;Конкретная модель педали на базе PedalDistortionBase.
+UDspEffect_MonoPlateReverb;;Depth (1-100), Mix (0-100), Time (1-100), Tone (0-100);Моно пластинчатый реверб.;Пластинчатая реверберация (алгоритм plate), один канал.
+UDspEffect_MonoReverb;;Depth (1-100), Mix (0-100), Time (1-100), Tone (0-100);Моно ревербератор.;Универсальный моно реверб (room/plate-подобный).
+UDspEffect_ReverbSpring;;Depth (10-100), Mix (0-100), Time (20-100);Пружинный реверб.;Имитация пружинного реверба (характерные «звоны»).
+UDspEffect_StereoStudioHallReverb;;Depth (1-100), Mix (0-100), Time (1-100), Tone (0-100);Стерео зальный реверб.;Стерео реверб в стиле большого зала.
+UDspEffect_StereoStudioPlateReverb;;Depth (1-100), Mix (0-100), Time (1-100), Tone (0-100);Стерео пластинчатый реверб.;Стерео пластина.
+UDspEffect_Rotary;;Balance (1-100), Depth (1-100), Mix (0-100), Rate (1-100);Ротари-спикер (Leslie).;Имитация вращающегося спикера: доплер, фазовые сдвиги, LFO по скорости и глубине.
+UDspEffect_StereoWidth;;Width (0-200%);Стерео-ширина (M/S или ширина образа).;Управление шириной стерео-образа (0% — моно, 100% — норма, 200% — шире).
+UDspEffect_Tremolo;;Mix (0-100), Speed (1-100), Waveform (0-2);Тремоло (амплитудная модуляция).;Периодическое изменение громкости. Waveform — форма LFO (синус, треугольник, квадрат и т.п.).
+UDspEffect_Wah;;IsAuto (0/1), Pedal (1-100), Speed (1-100), Sens (2-100);Вах-эффект (педаль или авто).;Полосовой фильтр с движущейся частотой. Ручной (Pedal) или авто (Speed, Sens) режим.

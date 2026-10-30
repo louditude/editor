@@ -1,0 +1,22 @@
+{
+  "presetChain": {
+    "pianoComingSoon": "Editor de presets para piano — próximamente. Por ahora, usa el JSON en bruto.",
+    "presetJson": "JSON del preset",
+    "presetJsonHint": "JSON serializado de la cadena del preset",
+    "rawJson": "JSON en bruto",
+    "invalidJson": "JSON no válido: {error}",
+    "fixJson": "Corrige el JSON o pega un preset válido",
+    "bypass": "Bypass",
+    "synthNotEditable": "Sintetizador: {id} (parámetros no editables)",
+    "unknownEffect": "Efecto desconocido: {id}",
+    "synthName": "Sintetizador: {id}",
+    "unknownName": "Desconocido: {id}",
+    "addEffect": "Añadir efecto",
+    "units": {
+      "percent": "{value} %",
+      "decibel": "{value} dB",
+      "hertz": "{value} Hz",
+      "milliseconds": "{value} ms"
+    }
+  }
+}

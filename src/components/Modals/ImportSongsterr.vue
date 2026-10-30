@@ -1,0 +1,574 @@
+<template>
+  <v-dialog persistent v-model="isVisible" max-width="820px">
+    <v-card>
+      <v-card-title>{{ $t("importSongsterr.title") }}</v-card-title>
+      <v-card-text>
+        <v-chip-group class="mb-3">
+          <v-chip :color="step >= 1 ? 'primary' : undefined" size="small">{{ $t("importSongsterr.stepLink") }}</v-chip>
+          <v-chip :color="step >= 2 ? 'primary' : undefined" size="small">{{ $t("importSongsterr.stepParts") }}</v-chip>
+        </v-chip-group>
+
+        <!-- Step 1: link -->
+        <template v-if="step === 1">
+          <v-text-field
+            v-model="url"
+            :label="$t('importSongsterr.linkLabel')"
+            placeholder="https://www.songsterr.com/a/wsa/queen-bohemian-rhapsody-tab-s270"
+            prepend-inner-icon="mdi-link-variant"
+            :disabled="loading"
+            autofocus
+            @keyup.enter="loadOverview"
+          ></v-text-field>
+
+          <v-alert v-if="tools && !tools.ffmpeg" type="warning" density="compact" class="mt-2">
+            {{ $t("importSongsterr.ffmpegMissing") }}
+            <template #append>
+              <v-btn size="small" variant="tonal" :loading="installing" @click="installFfmpeg">{{ $t("importSongsterr.install") }}</v-btn>
+            </template>
+          </v-alert>
+          <v-alert v-if="tools && !tools.ytDlp" type="warning" density="compact" class="mt-2">
+            {{ $t("importSongsterr.ytDlpMissing") }}
+            <template #append>
+              <v-btn size="small" variant="tonal" :loading="installing" @click="installYtDlp">{{ $t("importSongsterr.install") }}</v-btn>
+            </template>
+          </v-alert>
+        </template>
+
+        <!-- Step 2: tracks -> parts -->
+        <template v-else-if="step === 2 && overview">
+          <div class="text-subtitle-1 mb-1">{{ overview.artist }} — {{ overview.title }}</div>
+          <div class="text-caption text-medium-emphasis mb-3">
+            {{ $t("importSongsterr.songIds", { songId: overview.songId, revision: overview.revisionId }) }}
+          </div>
+
+          <p class="text-body-2 text-medium-emphasis mb-2">
+            {{ $t("importSongsterr.tracksHint") }}
+          </p>
+
+          <v-table density="compact" class="songsterr-tracks">
+            <thead>
+              <tr>
+                <th style="width: 48px"></th>
+                <th>{{ $t("importSongsterr.columnTrack") }}</th>
+                <th style="width: 110px">{{ $t("importSongsterr.columnType") }}</th>
+                <th style="width: 120px">{{ $t("importSongsterr.columnPart") }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in rows" :key="row.partId" :class="{ 'text-disabled': !row.supported }">
+                <td>
+                  <v-checkbox-btn
+                    v-model="row.checked"
+                    :disabled="!row.supported || loading"
+                    density="compact"
+                  ></v-checkbox-btn>
+                </td>
+                <td>
+                  <span class="text-medium-emphasis mr-1">#{{ row.partId }}</span>
+                  {{ row.role || row.instrument }}
+                  <v-chip v-if="row.hand" size="x-small" class="ml-1">{{ row.hand === 'left' ? $t("importSongsterr.leftHand") : $t("importSongsterr.rightHand") }}</v-chip>
+                </td>
+                <td>
+                  <span v-if="row.supported">{{ kindLabel(row.kind) }}</span>
+                  <span v-else class="text-caption">{{ $t("importSongsterr.skippedKind", { kind: kindLabel(row.kind) }) }}</span>
+                </td>
+                <td>
+                  <v-select
+                    v-if="row.supported"
+                    v-model="row.part"
+                    :items="partNumbers"
+                    :disabled="!row.checked || loading"
+                    density="compact"
+                    variant="underlined"
+                    hide-details
+                  ></v-select>
+                </td>
+              </tr>
+            </tbody>
+          </v-table>
+
+          <div class="mt-4">
+            <div class="text-subtitle-2 mb-1">{{ $t("importSongsterr.partsHeading", { count: parts.length }) }}</div>
+            <p v-if="!parts.length" class="text-body-2 text-medium-emphasis">{{ $t("importSongsterr.nothingSelected") }}</p>
+            <div v-for="(part, index) in parts" :key="index" class="text-body-2">
+              {{ index + 1 }}. {{ part.label }}
+              <span class="text-medium-emphasis">
+                · {{ kindLabel(part.kind) }}
+                · {{ part.partIds.length > 1
+                  ? $t("importSongsterr.mergedTracks", { tracks: part.partIds.map((id) => `#${id}`).join(" + ") })
+                  : $t("importSongsterr.singleTrack", { track: part.partIds[0] }) }}
+              </span>
+            </div>
+          </div>
+
+          <v-select
+            v-model="videoId"
+            :items="clipItems"
+            item-title="title"
+            item-value="value"
+            :label="audioSource === 'file' ? $t('importSongsterr.syncSource') : $t('importSongsterr.audioSyncSource')"
+            density="compact"
+            class="mt-4"
+            :disabled="loading"
+          ></v-select>
+
+          <v-radio-group v-model="audioSource" inline density="compact" hide-details :disabled="loading">
+            <v-radio :label="$t('importSongsterr.audioFromYoutube')" value="youtube" class="mr-4"></v-radio>
+            <v-radio :label="$t('importSongsterr.audioFromFile')" value="file"></v-radio>
+          </v-radio-group>
+
+          <template v-if="audioSource === 'file'">
+            <div class="d-flex align-center mt-2">
+              <v-text-field
+                :model-value="audioFileName"
+                :label="$t('importSongsterr.audioFile')"
+                :placeholder="$t('importSongsterr.notChosen')"
+                prepend-inner-icon="mdi-file-music-outline"
+                density="compact"
+                readonly
+                hide-details
+                :disabled="loading"
+              ></v-text-field>
+              <v-btn class="ml-2" variant="tonal" :disabled="loading" @click="pickAudioFile">{{ $t("importSongsterr.choose") }}</v-btn>
+            </div>
+            <p class="text-caption text-medium-emphasis mt-1">
+              {{ $t("importSongsterr.audioFileHint") }}
+            </p>
+          </template>
+
+          <AdvancedSection v-else>
+            <v-select
+              v-model="cookiesFromBrowser"
+              :items="cookieItems"
+              item-title="title"
+              item-value="value"
+              :label="$t('importSongsterr.cookies')"
+              density="compact"
+              class="mt-2"
+              :hint="$t('importSongsterr.cookiesHint')"
+              persistent-hint
+              :disabled="loading"
+            ></v-select>
+          </AdvancedSection>
+
+          <v-checkbox
+            v-if="showStemSplitOption"
+            v-model="splitStems"
+            :label="$t('importSongsterr.splitStems')"
+            density="compact"
+            hide-details
+            :disabled="loading"
+          ></v-checkbox>
+          <v-checkbox
+            v-if="showStemSplitOption && guitarParts.length >= 2"
+            v-model="splitGuitars"
+            :label="$t('importSongsterr.splitGuitars', { parts: guitarParts.map((part) => part.label).join(', ') })"
+            density="compact"
+            hide-details
+            class="mt-n2 ml-8"
+            :disabled="loading || !splitStems"
+          ></v-checkbox>
+        </template>
+
+        <v-alert v-if="error" type="error" density="compact" class="mt-3">{{ error }}</v-alert>
+        <v-alert v-if="partsError && step === 2" type="warning" density="compact" class="mt-3">{{ partsError }}</v-alert>
+
+        <template v-if="loading">
+          <v-progress-linear indeterminate class="mt-3"></v-progress-linear>
+          <div v-if="progress" class="text-caption text-medium-emphasis mt-1">{{ progress }}</div>
+        </template>
+      </v-card-text>
+
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn v-if="step === 2" :disabled="loading" @click="step = 1">{{ $t("common.back") }}</v-btn>
+        <!-- While preparing, Cancel stops the download / conversion (it stayed locked until they gave up). -->
+        <v-btn @click="loading ? cancelPrepare() : close()">{{ $t("common.cancel") }}</v-btn>
+        <v-btn
+          v-if="step === 1"
+          color="primary"
+          :disabled="!url.trim() || loading"
+          @click="loadOverview"
+        >
+          {{ $t("common.next") }}
+        </v-btn>
+        <v-btn
+          v-if="step === 2"
+          color="primary"
+          :disabled="!canImport || loading"
+          @click="onConfirm"
+        >
+          {{ $t("importSongsterr.import") }}
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+</template>
+
+<script>
+import { getSongsterrBridge, isElectronStemSplitAvailable } from '@/platform/electronShell';
+import { INSTRUMENT_TYPE } from '@/constants/instrumentTypes';
+import AdvancedSection from '@/components/AdvancedSection.vue';
+import { errorText, resultError } from '@/i18n/errors';
+
+/** Manifest instrument codes, shared by the editor and the game (src/constants/instrumentTypes.js). */
+const TYPE_BY_KIND = {
+  piano: INSTRUMENT_TYPE.PIANO,
+  guitar: INSTRUMENT_TYPE.GUITAR,
+  bass: INSTRUMENT_TYPE.BASS,
+  drums: INSTRUMENT_TYPE.DRUMS,
+};
+
+/** Track kinds with a label (importSongsterr.kinds.*); shown only, the part keeps Songsterr's own name. */
+const KNOWN_KINDS = ['guitar', 'bass', 'piano', 'drums', 'vocals', 'other'];
+
+/** Songsterr clip features with a label (importSongsterr.clipFeatures.*). */
+const KNOWN_FEATURES = ['official', 'alternative', 'backing', 'solo', 'playthrough'];
+
+/** yt-dlp --cookies-from-browser values; Firefox first (Chromium cookies on Windows often fail to decrypt). */
+const COOKIE_ITEMS = [
+  { value: '', title: '' },
+  { value: 'firefox', title: 'Firefox' },
+  { value: 'chrome', title: 'Chrome' },
+  { value: 'edge', title: 'Edge' },
+  { value: 'brave', title: 'Brave' },
+  { value: 'opera', title: 'Opera' },
+  { value: 'vivaldi', title: 'Vivaldi' },
+  { value: 'chromium', title: 'Chromium' },
+  { value: 'safari', title: 'Safari' },
+];
+
+const COOKIES_STORAGE_KEY = 'songsterrImport.cookiesFromBrowser';
+
+function loadCookiesChoice() {
+  try {
+    const value = window.localStorage.getItem(COOKIES_STORAGE_KEY) || '';
+    return COOKIE_ITEMS.some((item) => item.value === value) ? value : '';
+  } catch {
+    return '';
+  }
+}
+
+function saveCookiesChoice(value) {
+  try {
+    window.localStorage.setItem(COOKIES_STORAGE_KEY, value || '');
+  } catch {
+    // Storage blocked: the choice is simply not remembered.
+  }
+}
+
+/** Original first, then re-uploads; backing/solo are different performances. */
+const FEATURE_RANK = { official: 0, alternative: 1, backing: 2, solo: 3, playthrough: 4 };
+
+export default {
+  components: { AdvancedSection },
+  props: {
+    visible: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  emits: ['close', 'confirm'],
+  data() {
+    return {
+      isVisible: this.visible,
+      step: 1,
+      url: '',
+      loading: false,
+      installing: false,
+      error: null,
+      progress: '',
+      tools: null,
+      overview: null,
+      rows: [],
+      videoId: null,
+      splitStems: isElectronStemSplitAvailable(),
+      splitGuitars: isElectronStemSplitAvailable(),
+      audioSource: 'youtube',
+      audioFile: null,
+      audioFileName: '',
+      cookiesFromBrowser: loadCookiesChoice(),
+      unsubscribeProgress: null,
+    };
+  },
+  computed: {
+    /** Browser names are brands; only "None" is translated. */
+    cookieItems() {
+      return COOKIE_ITEMS.map((item) => (item.value ? item : { ...item, title: this.$t('importSongsterr.cookiesNone') }));
+    },
+    showStemSplitOption() {
+      return isElectronStemSplitAvailable();
+    },
+    /** Guitar parts being imported: "Split guitars by part" needs two or more. */
+    guitarParts() {
+      return this.parts.filter((part) => part.type === INSTRUMENT_TYPE.GUITAR);
+    },
+    partNumbers() {
+      const count = Math.max(1, this.rows.filter((row) => row.supported).length);
+      return Array.from({ length: count }, (_, index) => index + 1);
+    },
+    /** Checked rows grouped by part number, in part-number order. */
+    parts() {
+      const byPart = new Map();
+      for (const row of this.rows) {
+        if (!row.checked || !row.supported) continue;
+        if (!byPart.has(row.part)) byPart.set(row.part, []);
+        byPart.get(row.part).push(row);
+      }
+
+      return [...byPart.keys()]
+        .sort((a, b) => a - b)
+        .map((number) => {
+          // Right hand on top, like a grand staff.
+          const members = byPart
+            .get(number)
+            .slice()
+            .sort((a, b) => (a.hand === 'right' ? -1 : 0) - (b.hand === 'right' ? -1 : 0));
+          const head = members[0];
+          const kinds = [...new Set(members.map((member) => member.kind))];
+          const label =
+            members.length > 1
+              ? head.base || head.role || head.instrument
+              : head.role || head.instrument;
+
+          return {
+            number,
+            label,
+            kind: head.kind,
+            kinds,
+            type: TYPE_BY_KIND[head.kind],
+            partIds: members.map((member) => member.partId),
+          };
+        });
+    },
+    partsError() {
+      const mixed = this.parts.find((part) => part.kinds.length > 1);
+      if (mixed) {
+        // "Guitar and Bass" in the editor's language.
+        const kinds = new Intl.ListFormat(this.$i18n.locale, { type: 'conjunction' }).format(
+          mixed.kinds.map((kind) => this.kindLabel(kind))
+        );
+        return this.$t('importSongsterr.mixedKinds', { part: mixed.number, kinds });
+      }
+      return null;
+    },
+    clipItems() {
+      const clips = (this.overview?.clips || [])
+        .slice()
+        .sort((a, b) => (FEATURE_RANK[a.feature] ?? 9) - (FEATURE_RANK[b.feature] ?? 9));
+      return clips.map((clip) => ({
+        value: clip.videoId,
+        title: this.$t(
+          'importSongsterr.clipItem',
+          {
+            feature: KNOWN_FEATURES.includes(clip.feature) ? this.$t(`importSongsterr.clipFeatures.${clip.feature}`) : clip.feature,
+            count: clip.barCount,
+            video: clip.videoId,
+          },
+          clip.barCount
+        ),
+      }));
+    },
+    canImport() {
+      if (this.audioSource === 'file' && !this.audioFile) return false;
+      return this.parts.length > 0 && !this.partsError && Boolean(this.videoId);
+    },
+  },
+  watch: {
+    visible(val) {
+      this.isVisible = val;
+      if (val) {
+        this.checkTools();
+      } else {
+        this.reset();
+      }
+    },
+    isVisible(val) {
+      if (!val) this.$emit('close');
+    },
+  },
+  mounted() {
+    if (this.visible) this.checkTools();
+  },
+  beforeUnmount() {
+    this.stopProgress();
+  },
+  methods: {
+    kindLabel(kind) {
+      return KNOWN_KINDS.includes(kind) ? this.$t(`importSongsterr.kinds.${kind}`) : kind;
+    },
+    bridge() {
+      const bridge = getSongsterrBridge();
+      if (!bridge) throw new Error(this.$t('importSongsterr.desktopOnly'));
+      return bridge;
+    },
+    startProgress() {
+      this.stopProgress();
+      this.progress = '';
+      this.unsubscribeProgress = this.bridge().onProgress((message) => {
+        // Already in the editor's language: the main process words it (electron/songsterr-ipc.cjs).
+        if (message) this.progress = message;
+      });
+    },
+    stopProgress() {
+      if (this.unsubscribeProgress) {
+        this.unsubscribeProgress();
+        this.unsubscribeProgress = null;
+      }
+    },
+    async checkTools() {
+      try {
+        const result = await this.bridge().tools();
+        this.tools = result?.ok ? result : null;
+      } catch (error) {
+        this.error = errorText(error);
+      }
+    },
+    async installYtDlp() {
+      this.installing = true;
+      this.error = null;
+      try {
+        const result = await this.bridge().installYtDlp();
+        if (!result?.ok) throw resultError(result, this.$t('importSongsterr.ytDlpInstallFailed'));
+        await this.checkTools();
+      } catch (error) {
+        this.error = errorText(error);
+      } finally {
+        this.installing = false;
+      }
+    },
+    async installFfmpeg() {
+      this.installing = true;
+      this.error = null;
+      try {
+        const result = await this.bridge().installFfmpeg();
+        if (!result?.ok) throw resultError(result, this.$t('importSongsterr.ffmpegInstallFailed'));
+        await this.checkTools();
+      } catch (error) {
+        this.error = errorText(error);
+      } finally {
+        this.installing = false;
+      }
+    },
+    async pickAudioFile() {
+      this.error = null;
+      try {
+        const result = await this.bridge().pickAudioFile();
+        if (!result?.ok) throw resultError(result, this.$t('importSongsterr.fileDialogFailed'));
+        if (result.file) {
+          this.audioFile = result.file;
+          this.audioFileName = result.name || result.file;
+        }
+      } catch (error) {
+        this.error = errorText(error);
+      }
+    },
+    async loadOverview() {
+      if (!this.url.trim() || this.loading) return;
+      this.loading = true;
+      this.error = null;
+      try {
+        const result = await this.bridge().overview(this.url.trim());
+        if (!result?.ok) throw resultError(result, this.$t('importSongsterr.readFailed'));
+        this.overview = result.overview;
+        this.rows = this.buildRows(result.overview);
+        this.videoId = this.clipItems[0]?.value ?? null;
+        if (!this.overview.clips?.length) {
+          this.error = this.$t('importSongsterr.noClip');
+        }
+        this.step = 2;
+      } catch (error) {
+        this.error = errorText(error);
+      } finally {
+        this.loading = false;
+      }
+    },
+    /**
+     * One row per Songsterr track. Part numbers follow the suggested grouping
+     * (split piano hands share a number); only Songsterr's most-played guitar
+     * and bass are ticked by default.
+     */
+    buildRows(overview) {
+      const partByTrack = new Map();
+      (overview.groups || []).forEach((group, index) => {
+        group.partIds.forEach((partId) => partByTrack.set(partId, index + 1));
+      });
+
+      const preselected = new Set(
+        [overview.popular?.guitar, overview.popular?.bass].filter((value) => Number.isInteger(value))
+      );
+
+      return (overview.tracks || []).map((track) => ({
+        ...track,
+        checked: track.supported && preselected.has(track.partId),
+        part: partByTrack.get(track.partId) ?? 1,
+      }));
+    },
+    async onConfirm() {
+      if (!this.canImport || this.loading) return;
+      if (this.audioSource === 'youtube') saveCookiesChoice(this.cookiesFromBrowser);
+      this.loading = true;
+      this.error = null;
+      this.startProgress();
+
+      const parts = this.parts.map(({ label, kind, type, partIds }) => ({ label, kind, type, partIds }));
+      const partIds = [...new Set(parts.flatMap((part) => part.partIds))];
+
+      try {
+        const prepared = await this.bridge().prepare({
+          songId: this.overview.songId,
+          partIds,
+          videoId: this.videoId,
+          audio:
+            this.audioSource === 'file'
+              ? { source: 'file', file: this.audioFile }
+              : { source: 'youtube', cookiesFromBrowser: this.cookiesFromBrowser || undefined },
+        });
+        if (prepared?.cancelled) return;
+        if (!prepared?.ok) throw resultError(prepared, this.$t('importSongsterr.importFailed'));
+
+        this.$emit('confirm', {
+          prepared,
+          parts,
+          splitStems: this.showStemSplitOption && this.splitStems,
+          splitGuitars: this.showStemSplitOption && this.splitStems && this.guitarParts.length >= 2 && this.splitGuitars,
+        });
+      } catch (error) {
+        this.error = errorText(error);
+      } finally {
+        this.stopProgress();
+        this.loading = false;
+      }
+    },
+    close() {
+      this.isVisible = false;
+    },
+    async cancelPrepare() {
+      this.progress = this.$t('importSongsterr.cancelling');
+      await this.bridge().cancelPrepare?.();
+    },
+    reset() {
+      this.stopProgress();
+      this.step = 1;
+      this.loading = false;
+      this.error = null;
+      this.progress = '';
+      this.overview = null;
+      this.rows = [];
+      this.videoId = null;
+      this.splitStems = isElectronStemSplitAvailable();
+      this.splitGuitars = isElectronStemSplitAvailable();
+      this.audioSource = 'youtube';
+      this.audioFile = null;
+      this.audioFileName = '';
+      this.cookiesFromBrowser = loadCookiesChoice();
+    },
+  },
+};
+</script>
+
+<style scoped>
+.songsterr-tracks td {
+  vertical-align: middle;
+}
+</style>

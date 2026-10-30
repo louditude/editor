@@ -1,0 +1,20 @@
+{
+  "importPart": {
+    "title": "Part importieren",
+    "scoreFile": "Notendatei (GP, GP5, GPX, GP3, GP4, MusicXML)",
+    "scoreTrack": "Spur in der Notendatei",
+    "type": "Typ",
+    "trackFallback": "Spur {n}",
+    "noAudioReference": "Keine Audio-Referenz",
+    "hideDynamics": "Dynamikzeichen in den Noten ausblenden (p, mf, f…)",
+    "continue": "Weiter",
+    "import": "Importieren",
+    "errors": {
+      "wrongMusicXml": "Falsche MusicXML-Datei",
+      "readMusicXmlFailed": "MusicXML-Datei konnte nicht gelesen werden",
+      "noTracks": "Keine Spuren in der Datei gefunden",
+      "parseFailed": "Datei konnte nicht gelesen werden: {error}",
+      "importFailed": "Der Part konnte nicht importiert werden: {error}"
+    }
+  }
+}

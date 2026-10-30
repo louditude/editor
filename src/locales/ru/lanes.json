@@ -1,0 +1,29 @@
+{
+  "lanes": {
+    "sections": {
+      "audio": "Аудио",
+      "parts": "Партии",
+      "lyrics": "Текст"
+    },
+    "addTrack": "Добавить",
+    "importPart": "Импорт",
+    "edit": "Изменить",
+    "add": "Добавить",
+    "trackFallback": "Дорожка {n}",
+    "editTrack": "Изменить дорожку",
+    "splitIntoStems": "Разделить на стемы",
+    "pickAudio": "Выберите аудиодорожку для работы.",
+    "partFallback": "Партия {n}",
+    "partType": "Партия",
+    "partSubtitle": "{type} · {count} нота | {type} · {count} ноты | {type} · {count} нот",
+    "instrumentTypes": {
+      "piano": "Пианино",
+      "guitar": "Гитара",
+      "bass": "Бас",
+      "drums": "Барабаны"
+    },
+    "editPart": "Изменить партию",
+    "lyricsSubtitle": "{count} строка | {count} строки | {count} строк",
+    "editLyrics": "Изменить текст"
+  }
+}

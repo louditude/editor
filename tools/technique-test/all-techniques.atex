@@ -1,0 +1,117 @@
+// Test song with every playing technique (TODO T-102 in the game repo).
+// One technique per section: each technique starts with a \section named after it
+// (shown in the score, written to notes.json groups as `section`).
+// String numbers in alphaTex: 1 = high e, 6 = low E. Build: tools/technique-test/build.mjs
+\title "All Techniques"
+\artist "Louditude Test"
+\album "Technique Test"
+\tempo 80
+\track "Guitar"
+\staff {tabs}
+\tuning (E4 B3 G3 D3 A2 E2)
+\instrument 27
+\chord ("Em" 0 0 0 2 2 0)
+\chord ("C" 0 1 0 2 3 x)
+\chord ("G" 3 0 0 0 2 3)
+\chord ("D" 2 3 2 0 x x)
+\chord ("E5" x x x 2 2 0)
+\chord ("A5" x x 2 2 0 x)
+\chord ("X" x x x x x x)
+
+// ---- Count-in (two empty bars) ----
+\section "Count-in" r.1 |
+r.1 |
+
+// ---- Single notes ----
+\section "Single notes" :4 3.6 5.5 5.4 7.3 |
+8.2 7.1 10.1 12.2 |
+
+\section "Open strings" :4 0.6 0.5 0.4 0.3 |
+:8 0.2 0.2 0.1 0.1 :4 0.6 0.1 |
+
+\section "High frets" :4 17.1 19.1 20.2 22.1 |
+
+// ---- Sustains and ties ----
+\section "Sustain" :1 5.3 |
+:2 7.4 :4 5.4 -.4 |
+-.4.1 |
+
+// ---- Chords ----
+\section "Chords" :2 (0.1 0.2 0.3 2.4 2.5 0.6){ch "Em"} (0.1 1.2 0.3 2.4 3.5){ch "C"} |
+:4 (3.1 0.2 0.3 0.4 2.5 3.6){ch "G"} (3.1 0.2 0.3 0.4 2.5 3.6) (2.1 3.2 2.3 0.4){ch "D"} (2.1 3.2 2.3 0.4) |
+
+\section "Power chords" :8 (2.4 2.5 0.6){ch "E5"} (2.4 2.5 0.6) (2.4 2.5 0.6) (2.4 2.5 0.6) (2.3 2.4 0.5){ch "A5"} (2.3 2.4 0.5) (2.3 2.4 0.5) (2.3 2.4 0.5) |
+
+\section "Double stops" :4 (5.2 5.1) (7.2 7.1) (8.3 7.2) (10.3 10.2) |
+
+\section "Repeated chord" :8 (0.1 0.2 0.3 2.4 2.5 0.6){ch "Em"} (0.1 0.2 0.3 2.4 2.5 0.6) (0.1 0.2 0.3 2.4 2.5 0.6) (0.1 0.2 0.3 2.4 2.5 0.6) (0.1 0.2 0.3 2.4 2.5 0.6) (0.1 0.2 0.3 2.4 2.5 0.6) (0.1 0.2 0.3 2.4 2.5 0.6) (0.1 0.2 0.3 2.4 2.5 0.6) |
+
+\section "Arpeggio / brush" :2 (0.1 0.2 0.3 2.4 2.5 0.6){ch "Em" au} (0.1 1.2 0.3 2.4 3.5){ch "C" ad} |
+:4 (0.1 0.2 0.3 2.4 2.5 0.6){bd} (0.1 0.2 0.3 2.4 2.5 0.6){bu} (0.1 0.2 0.3 2.4 2.5 0.6){bd} (0.1 0.2 0.3 2.4 2.5 0.6){bu} |
+
+// ---- Bends ----
+\section "Bend 1/2" :2 7.3{b (0 2)} 7.3{b (0 2)} |
+\section "Bend full" :2 7.3{b (0 4)} 8.2{b (0 4)} |
+\section "Bend 1 1/2 / 2" :2 7.3{b (0 6)} 7.3{b (0 8)} |
+\section "Bend release" :2 7.3{b (0 4 4 0)} 8.2{b (0 4 0)} |
+\section "Pre-bend" :2 7.3{b (4 4)} 7.3{b (4 0)} |
+// GP7 stores at most origin / middle / destination per note (AlphaTab drops "custom" bends
+// on export), so multi-step bends are written the Guitar Pro way: prebend-bend, and
+// bend -> tie -> hold -> tie -> release.
+\section "Prebend + bend" :2 7.3{b (2 4)} 7.3{b (2 4)} |
+\section "Bend, tie, release" :2 7.3{b (0 4)} -.3{b (4 4)} |
+:2 -.3{b (4 0)} 5.3 |
+\section "Bend + vibrato" :1 8.2{b (0 4 4) v} |
+\section "Bend chord" :2 (7.3{b (0 4)} 5.2) (7.3{b (0 4)} 5.2) |
+
+// ---- Vibrato ----
+\section "Vibrato" :2 7.2{v} 9.3{v} |
+\section "Wide vibrato" :2 7.2{vw} 9.3{vw} |
+
+// ---- Slides ----
+\section "Legato slide" :4 5.3{sl} 7.3 7.2{sl} 5.2 |
+\section "Shift slide" :4 5.3{ss} 7.3 7.2{ss} 5.2 |
+\section "Multi-step slide" :4 3.4{sl} 5.4{sl} 7.4{sl} 9.4 |
+\section "Slide in" :2 7.3{sib} 7.2{sia} |
+\section "Slide out" :2 12.3{sou} 12.2{sod} |
+\section "Chord slide" :4 (5.3{sl} 5.4{sl} 3.5{sl}) (7.3 7.4 5.5) (7.3{sl} 7.4{sl} 5.5{sl}) (5.3 5.4 3.5) |
+\section "Pick slide" :2 (5.5{psd} 5.6{psd}) (5.5{psu} 5.6{psu}) |
+
+// ---- Legato ----
+\section "Hammer-on" :4 5.3{h} 7.3 5.2{h} 8.2 |
+\section "Pull-off" :4 7.3{h} 5.3 8.2{h} 5.2 |
+\section "Hammer / pull chain" :8 5.2{h} 7.2{h} 8.2{h} 7.2{h} 5.2 5.2{h} 7.2{h} 5.2 |
+\section "Tapping" :4 12.1{lht} 8.1{h} 5.1 12.1.4{tt} |
+\section "Trill" :1 7.2{tr (9 16)} |
+
+// ---- Mutes ----
+\section "Palm mute" :8 0.6{pm} 0.6{pm} 0.6{pm} 0.6{pm} 2.5{pm} 2.5{pm} 3.5{pm} 3.5{pm} |
+\section "Dead note" :8 x.6 x.6 x.5 x.5 x.4 x.4 x.3 x.3 |
+\section "Dead chord" :4 (x.1 x.2 x.3 x.4 x.5 x.6){ch "X"} (0.1 0.2 0.3 2.4 2.5 0.6){ch "Em"} (x.1 x.2 x.3 x.4 x.5 x.6) (0.1 0.2 0.3 2.4 2.5 0.6) |
+\section "Ghost note" :4 5.3 5.3{g} 7.3 7.3{g} |
+
+// ---- Harmonics ----
+\section "Natural harmonic" :4 12.1{nh} 12.2{nh} 7.3{nh} 5.4{nh} |
+\section "Artificial harmonic" :2 5.3{ah 12} 7.2{ah 12} |
+\section "Pinch harmonic" :2 5.3{ph} 7.4{ph} |
+\section "Tap harmonic" :2 5.3{th 12} 5.2{th 12} |
+\section "Semi harmonic" :2 5.3{sh} 7.2{sh} |
+
+// ---- Picking and articulation ----
+\section "Tremolo picking" :1 7.2{tp 16} |
+\section "Pick direction" :8 5.2{sd} 5.2{su} 5.2{sd} 5.2{su} 7.2{sd} 7.2{su} 7.2{sd} 7.2{su} |
+\section "Accent" :4 5.3{ac} 7.3{hac} 5.2{ac} 7.2{ten} |
+\section "Staccato" :4 5.3{st} 7.3{st} 5.2{st} 7.2{st} |
+\section "Let ring" :4 0.1{lr} 0.2{lr} 0.3{lr} 2.4{lr} |
+\section "Slap / pop" :4 0.6{s} 2.4{p} 0.6{s} 2.4{p} |
+// alphaTex fingers: 1 = thumb, 2 = index, 3 = middle, 4 = ring, 5 = little.
+\section "Fingering" :4 3.6{lf 1} 5.3{lf 2} 7.3{lf 4} 8.3{lf 5} |
+:4 5.2{rf 2} 5.2{rf 3} 5.2{rf 4} 5.2{rf 5} |
+\section "Grace note" :4 5.3{gr} 7.3 7.2{gr} 9.2 |
+\section "Triplets" :8 {tu 3} 5.3 7.3 8.3 5.2 7.2 8.2 7.2 5.2 8.3 7.3 5.3 7.3 |
+\section "Whammy bar" :2 0.6{tb (0 -8 0)} (0.1 0.2 0.3){v} |
+\section "Volume swell" :1 (7.3 8.2 7.1){f} |
+
+// ---- Outro ----
+\section "End" :1 (0.1 0.2 0.3 2.4 2.5 0.6){ch "Em"} |
+r.1

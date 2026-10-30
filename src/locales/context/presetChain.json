@@ -1,0 +1,22 @@
+{
+  "presetChain": {
+    "pianoComingSoon": "In the part settings of a piano part. A preset = the chain of sound effects (amp, pedals) the game applies to the part.",
+    "presetJson": "Label of a text box holding the preset as JSON (a data format, do not translate JSON).",
+    "presetJsonHint": "Hint under the preset JSON box.",
+    "rawJson": "Fold-out panel title: the preset as raw JSON text.",
+    "invalidJson": "Warning; {error} is the parser's message (English).",
+    "fixJson": "Label of the text box shown when the preset JSON cannot be read.",
+    "bypass": "Chip and switch on an effect card: the effect is switched off (signal passes through). Keep short; guitarists often keep the English word.",
+    "synthNotEditable": "On a synth element of the chain; {id} = its code name.",
+    "unknownEffect": "On an element the editor does not know; {id} = its code name.",
+    "synthName": "Card title of a synth element; {id} = its code name.",
+    "unknownName": "Card title of an unknown element; {id} = its code name.",
+    "addEffect": "Button that opens the list of effects to add to the chain.",
+    "units": {
+      "percent": "Value of an effect knob in percent; {value} is already formatted.",
+      "decibel": "Value of an effect knob in decibels.",
+      "hertz": "Value of an effect knob in hertz.",
+      "milliseconds": "Value of an effect knob in milliseconds."
+    }
+  }
+}

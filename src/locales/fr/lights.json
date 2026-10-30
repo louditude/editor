@@ -1,0 +1,62 @@
+{
+  "lights": {
+    "title": "Lumières",
+    "intro": "Réglez les lumières principale, secondaire et d’accent. Choisissez comment chaque groupe réagit et ajoutez des repères de couleur dans le temps.",
+    "tracks": {
+      "primary": "Principale",
+      "secondary": "Secondaire",
+      "accent": "Accent"
+    },
+    "color": "Couleur",
+    "colorHint": "Seule la teinte compte : le jeu l’allume en pleine couleur. Réglez l’intensité avec la luminosité de chaque repère.",
+    "timeline": "Chronologie des couleurs",
+    "timelineHint": "Ajoutez des entrées avec un moment en secondes et choisissez une couleur. Les entrées s’enchaînent par ordre croissant.",
+    "timeSeconds": "Moment (secondes)",
+    "newTimeSeconds": "Nouveau moment (secondes)",
+    "source": "Source",
+    "sourceOption": "Option de source",
+    "sourceOptionHint": "Choisissez une valeur proposée ou saisissez la vôtre.",
+    "brightness": "Luminosité",
+    "percent": "{value} %",
+    "removeCue": "Supprimer le repère",
+    "noCues": "Aucun repère de couleur pour l’instant.",
+    "addCue": "Ajouter un repère de couleur",
+    "usePlaybackTime": "Utiliser le moment de lecture actuel",
+    "audioFallback": "Audio {n}",
+    "sources": {
+      "disabled": "Désactivée",
+      "constant": "Constante",
+      "pulsating": "Pulsée",
+      "pulsatingBpm": "Pulsée selon le BPM",
+      "audioChannel": "Volume d’une piste audio",
+      "outputVolume": "Volume de sortie audio"
+    },
+    "speeds": {
+      "verySlow": "Très lente",
+      "slower": "Plus lente",
+      "slow": "Lente",
+      "medium": "Moyenne",
+      "fast": "Rapide",
+      "faster": "Plus rapide",
+      "veryFast": "Très rapide"
+    },
+    "beats": {
+      "every": "Chaque temps",
+      "odd": "Temps impairs (1,3)",
+      "even": "Temps pairs (2,4)"
+    },
+    "preview": {
+      "title": "Écoute audio",
+      "hint": "Choisissez une piste audio et lancez-la pour capturer des moments précis pour vos repères lumière.",
+      "track": "Piste audio d’écoute",
+      "noTracks": "Aucune piste audio disponible",
+      "noTracksHint": "Chargez des pistes audio dans le projet pour activer l’écoute."
+    },
+    "errors": {
+      "negativeTime": "Saisissez un nombre positif ou nul pour le moment.",
+      "pastSongEnd": "Le morceau dure {seconds} s : choisissez un moment plus tôt.",
+      "noTrackForCapture": "Choisissez une piste audio pour capturer le moment.",
+      "playerNotReady": "Le lecteur audio n’est pas prêt."
+    }
+  }
+}

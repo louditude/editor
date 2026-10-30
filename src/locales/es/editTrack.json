@@ -1,0 +1,8 @@
+{
+  "editTrack": {
+    "title": "Pista de audio",
+    "trackName": "Nombre de la pista",
+    "download": "Descargar",
+    "fallbackName": "Audio {n}"
+  }
+}

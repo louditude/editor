@@ -1,0 +1,20 @@
+{
+  "stemEngine": {
+    "install": {
+      "starting": "Запуск",
+      "installer": "Завантаження інсталятора",
+      "python": "Встановлення Python",
+      "engine": "Завантаження рушія розділення ({variant})",
+      "verify": "Перевірка рушія",
+      "bestModel": "Завантаження моделі найкращої якості",
+      "fastModel": "Завантаження швидкої моделі",
+      "ready": "Готово"
+    },
+    "variants": {
+      "nvidiaGpu": "Прискорення на GPU NVIDIA",
+      "cpu": "CPU",
+      "appleSilicon": "GPU Apple silicon",
+      "intelMac": "Mac з Intel"
+    }
+  }
+}

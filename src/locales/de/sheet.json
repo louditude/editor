@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "Notenschrift „{family}“ ist nicht geladen; die Noten würden leere Kästchen zeigen",
+      "pageEncoding": "Kodierung der Notenseite fehlgeschlagen"
+    }
+  }
+}

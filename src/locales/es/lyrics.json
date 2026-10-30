@@ -1,0 +1,48 @@
+{
+  "lyrics": {
+    "title": "Letra",
+    "import": {
+      "button": "Importar",
+      "fromProjectScore": "Del archivo de partitura del proyecto",
+      "fromScoreFile": "De un archivo de partitura (GP, GPX, MusicXML)…",
+      "fromPsarc": "De un PSARC de Rocksmith…"
+    },
+    "empty": "Aún no hay letra. Impórtala de un PSARC (arreglo de voz) o de un archivo de partitura con letra (Guitar Pro, MusicXML, exportación GP de Songsterr).",
+    "track": "Pista",
+    "trackItem": "{n}. {name}",
+    "trackItemWithLanguage": "{n}. {name} ({lang})",
+    "name": "Nombre",
+    "language": "Idioma (en, ja-Latn)",
+    "vocalAudio": "Audio de la voz",
+    "audioFallback": "Audio {n}",
+    "timing": {
+      "score": "Tiempo de partitura (sigue los puntos de sincronización)",
+      "audio": "Tiempo de audio (los puntos de sincronización no lo mueven)"
+    },
+    "lineCount": "{n} línea | {n} líneas",
+    "syllableCount": "{n} sílaba | {n} sílabas",
+    "shiftSeconds": "Desplazar (s)",
+    "shiftTrack": "Desplazar pista",
+    "deleteTrack": "Eliminar pista",
+    "playPause": "Reproducir / pausa",
+    "syntaxHelp": "Las sílabas se separan con espacios. Un {dash} al final une una sílaba con la siguiente ({example} se lee «{joined}»). Un {slash} suelto divide la línea. Si cambias el número de sílabas, el tiempo de la línea se reparte por igual.",
+    "syntaxExample": "can- ción",
+    "syntaxExampleJoined": "canción",
+    "mergeNext": "Unir con la línea siguiente",
+    "deleteLine": "Eliminar línea",
+    "confirmDeleteTrack": "¿Eliminar la pista de letra «{name}»?",
+    "noLyricsFound": "No se encontró ninguna letra.",
+    "confirmScoreTiming": "La letra de la partitura usa el tiempo de la partitura. Antes se quitarán todos los puntos de sincronización. ¿Continuar?",
+    "psarcTimingNotice": "La letra de un PSARC usa el tiempo del audio original de Rocksmith. Si el audio de esta canción está recortado o es distinto, usa «{shiftTrack}».",
+    "chooser": {
+      "chooseLine": "Elige una línea de letra",
+      "chooseSong": "Elige una canción",
+      "scoreLine": "{track} — línea {line} ({count} sílaba) | {track} — línea {line} ({count} sílabas)",
+      "nothingFound": "No se encontró nada con letra."
+    },
+    "errors": {
+      "scoreRead": "No se puede leer la letra de la partitura: {error}",
+      "psarcRead": "No se puede leer la letra del PSARC: {error}"
+    }
+  }
+}

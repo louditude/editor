@@ -1,0 +1,12 @@
+{
+  "importTrack": {
+    "title": "Añadir pista de audio",
+    "upload": "Elegir pista",
+    "trackName": "Nombre de la pista (mezcla completa, bajo, guitarra, piano…)",
+    "import": "Importar",
+    "errors": {
+      "notAudio": "Elige un archivo de audio: MP3, WAV, OGG, FLAC o M4A.",
+      "unreadable": "No se puede leer este archivo de audio: {error}"
+    }
+  }
+}

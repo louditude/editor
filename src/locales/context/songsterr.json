@@ -1,0 +1,7 @@
+{
+  "songsterr": {
+    "progress": {
+      "part": "Progress of the import: {index} of {count} parts; {name} is the part's name (song data)."
+    }
+  }
+}

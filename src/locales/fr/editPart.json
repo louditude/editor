@@ -1,0 +1,56 @@
+{
+  "editPart": {
+    "title": "Partie",
+    "type": "Type",
+    "name": "Nom",
+    "difficulty": "Difficulté",
+    "types": {
+      "piano": "Piano",
+      "guitar": "Guitare",
+      "bass": "Basse",
+      "drums": "Batterie"
+    },
+    "difficultyLevels": {
+      "veryEasy": "Très facile",
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Difficile",
+      "expert": "Expert"
+    },
+    "presetTiming": "Timing des presets",
+    "presetTimingHelp": "Choisissez une piste audio chargée pour l’écoute, écoutez-la et capturez les moments d’activation de chaque preset.",
+    "previewTrack": "Piste audio pour l’écoute",
+    "noPreviewTracks": "Aucune piste audio disponible",
+    "loadTrackForCapture": "Chargez une piste audio avec un fichier pour capturer des moments.",
+    "presets": "Presets",
+    "presetHeading": "Preset {n}",
+    "presetName": "Nom",
+    "timestamps": "Moments d’activation (secondes)",
+    "noTimestamps": "Aucun moment pour l’instant.",
+    "addTimestampManually": "Ajouter un moment à la main",
+    "addTimestamp": "Ajouter",
+    "captureFromPlayer": "Capturer depuis le lecteur",
+    "addPreset": "Ajouter un preset",
+    "audioReferences": "Pistes audio de référence",
+    "audioReferencesHint": "Une ou plusieurs pistes audio du projet (enregistrées comme tableau d’id dans le fichier du projet).",
+    "loudnessCurve": "Courbe de loudness",
+    "generateCurve": "Générer la courbe",
+    "regenerateCurve": "Régénérer la courbe",
+    "curveNoSignal": "pas de signal",
+    "curveAverage": "moy. {value} LUFS",
+    "curveFallback": "Aucune référence audio choisie — la courbe vient de la première piste audio (mix), décalée à env. {lufs} LUFS.",
+    "curveNeedsAudio": "Chargez une piste audio pour générer la courbe de loudness.",
+    "curveExplained": "Courbe = loudness combinée des références audio choisies. Régénérée automatiquement à l’enregistrement si le choix a changé.",
+    "curveDashed": "Pointillés = cible maintenue pendant les silences de l’original (votre jeu y reste audible).",
+    "confirmDelete": "Supprimer cet instrument ?",
+    "confirmRemoveScore": "Supprimer aussi le fichier de partition chargé ?",
+    "errors": {
+      "noAudioToAnalyze": "Aucun fichier audio à analyser.",
+      "analysisFailed": "Échec de l’analyse de loudness.",
+      "invalidSeconds": "Saisissez un nombre de secondes valide.",
+      "timestampExists": "Ce moment existe déjà.",
+      "selectTrackToCapture": "Choisissez une piste audio pour capturer des moments.",
+      "playerNotReady": "Le lecteur audio n’est pas prêt."
+    }
+  }
+}

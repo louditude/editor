@@ -1,0 +1,14 @@
+{
+  "editor": {
+    "errors": {
+      "noFileSelected": "No file selected.",
+      "notAFile": "Not a file.",
+      "notAProject": "Not a Louditude project.",
+      "titleRequired": "Project title is required before saving.",
+      "audioRequired": "At least one audio track with a loaded file is required to save the project.",
+      "manifestMissing": "Manifest file is missing.",
+      "manifestInvalid": "Manifest file is invalid JSON.",
+      "manifestNoMeta": "Manifest is missing required metadata."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+import { reactive } from 'vue'
+import { isLightEdition } from './edition'
+
+/**
+ * Full-edition features stay visible in the Light (browser) build and look like any other control
+ * (no lock, not disabled — owner, 2026-10-29): using one opens
+ * the "Full version only" dialog (`FullVersionOnly.vue`, rendered once by App.vue) that
+ * points to the Discord download. Only the control is shown — the feature's code stays
+ * out of the Light bundle.
+ */
+
+/**
+ * The locked features. Each value is the feature's message key under `fullVersion.features`: the
+ * dialog names it in the current language (src/locales/en/fullVersion.json).
+ */
+export const FULL_FEATURES = {
+  songsterrImport: 'songsterrImport',
+  psarcImport: 'psarcImport',
+  stemSplit: 'stemSplit',
+}
+
+/** Dialog state; App.vue binds `FullVersionOnly` to it. */
+export const fullVersionPrompt = reactive({
+  visible: false,
+  feature: '',
+})
+
+/** Discord invite: the main site redirects `/discord` to the server (the editor lives on its own subdomain). */
+export const DISCORD_URL = 'https://louditude.com/discord'
+
+/**
+ * Light edition: the feature is locked there (the control still looks normal; a click asks).
+ *
+ * @returns {boolean}
+ */
+export function isFullFeatureLocked() {
+  return isLightEdition()
+}
+
+/**
+ * Call when the user tries to use a Full-edition feature. Light edition: opens the dialog and
+ * returns `false` (the caller must stop). Full edition: returns `true`.
+ *
+ * @param {string} feature One of `FULL_FEATURES`.
+ * @returns {boolean}
+ */
+export function requireFullVersion(feature) {
+  if (!isFullFeatureLocked()) return true
+  fullVersionPrompt.feature = feature
+  fullVersionPrompt.visible = true
+  return false
+}

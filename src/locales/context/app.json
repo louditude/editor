@@ -1,0 +1,19 @@
+{
+  "app": {
+    "processing": "Title of the busy dialog shown while a song is saved or imported.",
+    "stopSplit": {
+      "newSong": "Browser confirm. Follows a sentence saying stems are still being split for the open song (\"it\" = that split).",
+      "openSong": "Browser confirm. Follows a sentence saying stems are still being split for the open song (\"it\" = that split).",
+      "saveWithMix": "Browser confirm. Follows a sentence saying stems are still being split; saving now keeps the full mix instead of the stems."
+    },
+    "confirmImportClearsSync": "Browser confirm before importing a new part. A sync point ties a bar of the score to a moment in the audio.",
+    "savedWithWarnings": "Browser alert after saving; {warnings} is a bulleted list of problems (already translated).",
+    "errors": {
+      "openFailed": "{error} is a reason from the song loader.",
+      "saveFailed": "{error} is a reason from the save code.",
+      "songsterrImportFailed": "{error} is a reason from the importer.",
+      "psarcImportFailed": "PSARC = Rocksmith song file format, do not translate. {error} is a reason from the importer.",
+      "unknown": "Used as {error} when the importer gave no reason."
+    }
+  }
+}

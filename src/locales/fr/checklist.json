@@ -1,0 +1,47 @@
+{
+  "checklist": {
+    "title": "Check-list du morceau",
+    "requiredDone": "Étapes obligatoires : {count}",
+    "hide": "Masquer la check-list",
+    "optional": "optionnel",
+    "save": "Enregistrer le morceau",
+    "saveHint": "Crée un fichier .sngzip ; placez-le dans le dossier Mods du jeu.",
+    "items": {
+      "info": {
+        "title": "Titre et artiste",
+        "hint": "La liste des morceaux du jeu les affiche, et le fichier porte leur nom.",
+        "action": "Modifier les infos du morceau"
+      },
+      "audio": {
+        "title": "Audio",
+        "hint": "L’enregistrement du morceau. Avec une piste par instrument (stems), le jeu peut couper la partie que vous jouez.",
+        "hintSeveral": "Chaque partie peut jouer sur sa propre piste. Choisissez à gauche la piste que vous entendez.",
+        "action": "Ajouter une piste audio"
+      },
+      "parts": {
+        "title": "Parties jouables",
+        "hint": "Guitare, basse, claviers ou batterie depuis un fichier Guitar Pro / MusicXML. Chaque partie devient un arrangement dans le jeu.",
+        "action": "Importer une partie"
+      },
+      "sync": {
+        "title": "Notes calées sur les temps",
+        "hint": "Jouez avec le métronome. Là où les notes s’écartent de l’enregistrement, arrêtez-vous sur le temps et appuyez sur « {addSync} », puis faites glisser le repère vert sur l’attaque. Passez cette étape si tout correspond déjà."
+      },
+      "cover": {
+        "title": "Pochette et extrait",
+        "hint": "La liste des morceaux affiche la pochette et joue l’extrait quand le morceau est sélectionné.",
+        "action": "Ajouter pochette et extrait"
+      },
+      "lyrics": {
+        "title": "Paroles",
+        "hint": "Lignes affichées pendant le morceau. Importez-les depuis la partition, un PSARC ou du texte brut.",
+        "action": "Modifier les paroles"
+      },
+      "lights": {
+        "title": "Éclairage de scène",
+        "hint": "Par défaut, les lumières pulsent sur le temps. Ajoutez des repères pour changer les couleurs au refrain ou au solo.",
+        "action": "Modifier l’éclairage"
+      }
+    }
+  }
+}

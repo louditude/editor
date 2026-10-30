@@ -1,0 +1,13 @@
+{
+  "importPart": {
+    "title": "Title of the dialog that imports a playable part from a score file (Guitar Pro or MusicXML).",
+    "scoreFile": "File field label. GP, GP5, GPX, GP3, GP4, MusicXML are file formats; keep them.",
+    "scoreTrack": "Select label: which track (instrument) of the score file to import.",
+    "type": "Select label: the instrument kind of the new part.",
+    "trackFallback": "Name for a score track that has no name, with its number.",
+    "noAudioReference": "List item: the part is not linked to any audio track.",
+    "hideDynamics": "Checkbox: hide loudness marks (p, mf, f are music notation symbols; keep them) on the sheet music.",
+    "continue": "Button: go to the next step of the import. Short.",
+    "import": "Button: finish the import. Short."
+  }
+}

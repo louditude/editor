@@ -1,0 +1,16 @@
+{
+  "stemEngine": {
+    "install": {
+      "starting": "First step of the stem engine setup, shown above the progress bar.",
+      "installer": "Setup step: downloading uv, the tool that installs the engine.",
+      "engine": "Setup step; {variant} is the kind of engine (e.g. \"NVIDIA GPU acceleration\").",
+      "ready": "Last setup step: the engine is installed."
+    },
+    "variants": {
+      "nvidiaGpu": "Kind of stem engine: separates on an NVIDIA graphics card.",
+      "cpu": "Kind of stem engine: separates on the processor (CPU).",
+      "appleSilicon": "Kind of stem engine: separates on an Apple silicon Mac's GPU.",
+      "intelMac": "Kind of stem engine: an Intel Mac."
+    }
+  }
+}

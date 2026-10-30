@@ -1,0 +1,14 @@
+{
+  "fullVersion": {
+    "title": "Лише в повній версії",
+    "notInLight": "На жаль, у версії Light недоступно: {feature}.",
+    "thisFeature": "ця функція",
+    "download": "Повну версію можна завантажити в нашому {discord}.",
+    "openDiscord": "Відкрити Discord",
+    "features": {
+      "songsterrImport": "імпорт із Songsterr",
+      "psarcImport": "імпорт із Rocksmith PSARC",
+      "stemSplit": "розділення міксу на стеми"
+    }
+  }
+}

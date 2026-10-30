@@ -1,0 +1,8 @@
+{
+  "editTrack": {
+    "title": "Title of the dialog that edits one audio track of the song (a recording or a stem). Short.",
+    "trackName": "Field label: the audio track's name.",
+    "download": "Button: save the audio file to the computer. Short.",
+    "fallbackName": "Name shown for an audio track that has no name, with its number (display only)."
+  }
+}

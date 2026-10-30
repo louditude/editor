@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "Error while drawing the sheet music pages of an imported part. {family} is a font name.",
+      "pageEncoding": "Error while saving a sheet music page as an image during part import."
+    }
+  }
+}

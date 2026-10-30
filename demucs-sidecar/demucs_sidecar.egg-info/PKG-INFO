@@ -1,0 +1,131 @@
+Metadata-Version: 2.4
+Name: demucs-sidecar
+Version: 0.1.0
+Summary: CLI sidecar: audio file path → stem WAVs in an output folder (Demucs)
+Requires-Python: <3.13,>=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: numpy<2,>=1.23
+Requires-Dist: demucs<5,>=4.0.1
+Requires-Dist: torch>=2.2.0
+Requires-Dist: torchaudio>=2.2.0
+
+# Demucs sidecar
+
+Small **CLI wrapper** around [Demucs](https://github.com/adefossez/demucs) for the Full (desktop) edition of the music editor: the host app (e.g. Electron) runs this binary next to the UI and passes filesystem paths over IPC.
+
+## Contract
+
+| Item | Behavior |
+|------|------------|
+| **Arguments** | `INPUT_PATH` — one audio file; **`-o` / `--output DIR`** — directory that will contain stems (created if needed). |
+| **Stdout** | Absolute path to `stems-manifest.json` written under the output directory. |
+| **Stderr** | Human-readable errors. With **`--json-progress`**, also machine-readable JSON lines (`event`: `demucs_start`, `demucs_progress`, `demucs_done`). |
+| **Exit code** | `0` success; non-zero on failure (`2` bad input, `3` import error, `4` model load, `5` audio load, `130` interrupt). |
+
+**Output files**
+
+- One **`.wav` per stem** in `DIR`, named after the model’s sources (e.g. `htdemucs`: `drums.wav`, `bass.wav`, `other.wav`, `vocals.wav`).
+- **`stems-manifest.json`** in the same directory — machine-readable index (paths, sample rate, model, device).
+
+**Environment**
+
+- **FFmpeg** should be installed and on `PATH` for many formats (MP3, etc.); WAV may work without it depending on the loader.
+- **First run** may download pretrained weights into the Hugging Face / Torch cache (large download); plan UX in the host app accordingly.
+- Default device is **`cpu`** for predictable behavior; use `--device cuda` when GPU and drivers are available.
+
+### Example
+
+```bash
+demucs-sidecar "/path/to/song.mp3" -o "/path/to/stems_out" --device cpu
+# stdout: /path/to/stems_out/stems-manifest.json
+```
+
+```bash
+python -m demucs_sidecar "/path/to/song.mp3" -o "/path/to/stems_out"
+```
+
+---
+
+## Development install (venv)
+
+From this directory:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+```
+
+Install **CPU** PyTorch (smaller wheels; adjust for your platform — see [PyTorch Get Started](https://pytorch.org/get-started/locally/)):
+
+```bash
+pip install --upgrade pip
+pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+pip install -e .
+```
+
+Run:
+
+```bash
+demucs-sidecar --help
+```
+
+---
+
+## PyPI `demucs` vs `demucs.api`
+
+The official PyPI package **demucs** (Meta / facebookresearch) **does not include** a `demucs.api` module (that exists only in some forks). This sidecar calls **`demucs.separate` / `apply_model`** paths instead. Pin **`numpy<2`** with CPU PyTorch on macOS to avoid `Numpy is not available` / `_ARRAY_API` runtime errors.
+
+---
+
+## Electron (dev)
+
+The app’s main process prefers **`demucs-sidecar/.venv`** and runs `python -m demucs_sidecar` when **`app.isPackaged` is false**, so you do **not** have to rebuild the PyInstaller bundle after every dependency change. Create the venv under `demucs-sidecar/` (not only the repo root):
+
+```bash
+cd demucs-sidecar
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+pip install -e .
+```
+
+Then restart `npm run electron:dev`.
+
+---
+
+## PyInstaller bundle (onedir)
+
+Install build deps:
+
+```bash
+pip install -r requirements-build.txt
+```
+
+Build (run from **`demucs-sidecar/`** so paths in the spec resolve):
+
+```bash
+cd demucs-sidecar
+pyinstaller demucs-sidecar.spec
+```
+
+Artifacts: **`dist/demucs-sidecar/`** — ship the whole folder with the desktop app (e.g. Electron `extraResources`). The executable is `demucs-sidecar` (`demucs-sidecar.exe` on Windows).
+
+Notes:
+
+- Build on **Windows** for Windows and **macOS** for macOS; do not cross-compile PyTorch bundles.
+- Bundle size is large (PyTorch + models not included until first download).
+- If imports fail at runtime, add missing packages to `collect_all(...)` in `demucs-sidecar.spec`.
+
+---
+
+## Alternative: venv “folder” sidecar without PyInstaller
+
+Instead of PyInstaller, you can ship **`python`** + **`.venv`** + this package and invoke:
+
+```bash
+/path/to/.venv/bin/python -m demucs_sidecar INPUT -o OUTPUT
+```
+
+Same CLI contract applies.

@@ -1,0 +1,22 @@
+{
+  "presetChain": {
+    "pianoComingSoon": "Редактор пресетов для пианино — скоро. Пока используйте JSON.",
+    "presetJson": "JSON пресета",
+    "presetJsonHint": "Цепочка эффектов пресета в формате JSON",
+    "rawJson": "Исходный JSON",
+    "invalidJson": "Некорректный JSON: {error}",
+    "fixJson": "Исправьте JSON или вставьте корректный пресет",
+    "bypass": "Байпас",
+    "synthNotEditable": "Синт: {id} (параметры не редактируются)",
+    "unknownEffect": "Неизвестный эффект: {id}",
+    "synthName": "Синт: {id}",
+    "unknownName": "Неизвестно: {id}",
+    "addEffect": "Добавить эффект",
+    "units": {
+      "percent": "{value}%",
+      "decibel": "{value} дБ",
+      "hertz": "{value} Гц",
+      "milliseconds": "{value} мс"
+    }
+  }
+}

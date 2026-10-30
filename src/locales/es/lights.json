@@ -1,0 +1,62 @@
+{
+  "lights": {
+    "title": "Luces",
+    "intro": "Configura las luces principales, secundarias y de acento. Elige cómo reacciona cada grupo y añade cambios de color por tiempo.",
+    "tracks": {
+      "primary": "Principal",
+      "secondary": "Secundaria",
+      "accent": "Acento"
+    },
+    "color": "Color",
+    "colorHint": "Solo cuenta el tono: el juego enciende la luz con el color pleno. La intensidad se ajusta con el Brillo de cada cambio.",
+    "timeline": "Línea de tiempo de colores",
+    "timelineHint": "Añade entradas con el tiempo en segundos y elige un color. Las entradas van en orden ascendente.",
+    "timeSeconds": "Tiempo (segundos)",
+    "newTimeSeconds": "Nuevo tiempo (segundos)",
+    "source": "Fuente",
+    "sourceOption": "Opción de la fuente",
+    "sourceOptionHint": "Elige un valor sugerido o escribe el tuyo.",
+    "brightness": "Brillo",
+    "percent": "{value} %",
+    "removeCue": "Quitar cambio",
+    "noCues": "Aún no hay cambios de color.",
+    "addCue": "Añadir cambio de color",
+    "usePlaybackTime": "Usar el tiempo de reproducción actual",
+    "audioFallback": "Audio {n}",
+    "sources": {
+      "disabled": "Apagada",
+      "constant": "Fija",
+      "pulsating": "Pulsante",
+      "pulsatingBpm": "Pulsante según el BPM",
+      "audioChannel": "Volumen del canal de audio",
+      "outputVolume": "Volumen de salida del audio"
+    },
+    "speeds": {
+      "verySlow": "Muy lenta",
+      "slower": "Más lenta",
+      "slow": "Lenta",
+      "medium": "Media",
+      "fast": "Rápida",
+      "faster": "Más rápida",
+      "veryFast": "Muy rápida"
+    },
+    "beats": {
+      "every": "Cada tiempo",
+      "odd": "Cada tiempo impar (1,3)",
+      "even": "Cada tiempo par (2,4)"
+    },
+    "preview": {
+      "title": "Escuchar audio",
+      "hint": "Elige una pista de audio y reprodúcela para marcar tiempos exactos para tus cambios de luz.",
+      "track": "Pista de audio para escuchar",
+      "noTracks": "No hay pistas de audio",
+      "noTracksHint": "Carga pistas de audio en el proyecto para poder reproducirlas aquí."
+    },
+    "errors": {
+      "negativeTime": "Introduce un número no negativo para el tiempo.",
+      "pastSongEnd": "La canción dura {seconds} s: elige un tiempo anterior.",
+      "noTrackForCapture": "Elige una pista de audio para marcar el tiempo.",
+      "playerNotReady": "El reproductor de audio no está listo."
+    }
+  }
+}

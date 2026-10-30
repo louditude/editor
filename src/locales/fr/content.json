@@ -1,0 +1,14 @@
+{
+  "content": {
+    "clearSync": {
+      "title": "Effacer tous les points de synchro ?",
+      "text": "Le point de synchro est supprimé, et les notes, les temps et les paroles calées sur la partition reviennent là où la partition les plaçait. Action irréversible. | Les {count} points de synchro sont supprimés, et les notes, les temps et les paroles calées sur la partition reviennent là où la partition les plaçait. Action irréversible.",
+      "keep": "Le garder | Les garder",
+      "confirm": "Effacer la synchro"
+    },
+    "notices": {
+      "pickPartFirst": "Choisissez d’abord une partie : cliquez dessus dans {section}. La synchro aligne ses notes sur l’audio, alors lancez le morceau et écoutez les deux.",
+      "syncPointBlocked": "Un point de synchro ne peut pas dépasser ses voisins : il est revenu en place."
+    }
+  }
+}

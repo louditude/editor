@@ -1,0 +1,11 @@
+{
+  "splitStems": {
+    "title": "In Stems aufteilen",
+    "intro": "Teilt „{track}“ in Drums, Bass, Vocals, Guitar, Piano und Other auf. Die Stems ersetzen diese Spur, und jeder Part wird seinem Stem zugeordnet. Der Editor wartet, bis sie fertig sind (du kannst abbrechen).",
+    "splitGuitars": "Gitarren nach Part aufteilen",
+    "splitGuitarsParts": "Gitarren nach Part aufteilen ({parts})",
+    "needsTwoGuitars": "Braucht zwei oder mehr Gitarren-Parts mit Noten: Importiere sie zuerst ({action}).",
+    "start": "Starten",
+    "thisTrack": "Unbenannte Spur"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "score": {
+    "errors": {
+      "notLoaded": "La partitura no está cargada",
+      "unavailable": "No se pudo cargar la partitura o tickCache no está disponible",
+      "trackNotFound": "No se encontró la pista {n}",
+      "tracksNotFound": "No se encontraron las pistas {list}",
+      "loadTimeout": "Tiempo de espera agotado al cargar la partitura (30 s)",
+      "loadFailed": "No se pudo cargar la partitura: {error}"
+    }
+  }
+}

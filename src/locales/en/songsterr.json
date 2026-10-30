@@ -1,0 +1,16 @@
+{
+  "songsterr": {
+    "progress": {
+      "coverAndAlbum": "Cover and album",
+      "loadingScore": "Loading the score",
+      "part": "Part {index}/{count}: {name}",
+      "fittingBars": "Fitting bars onto the recording",
+      "cuttingPreview": "Cutting the preview"
+    },
+    "errors": {
+      "nothingPrepared": "Songsterr import: nothing prepared",
+      "noParts": "Songsterr import: no parts selected",
+      "trackNotInScore": "Part \"{name}\": track not found in the score"
+    }
+  }
+}

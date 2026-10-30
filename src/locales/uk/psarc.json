@@ -1,0 +1,17 @@
+{
+  "psarc": {
+    "progress": {
+      "readingSong": "Читання пісні",
+      "convertingAudio": "Конвертація аудіо",
+      "readingTones": "Читання пресетів",
+      "buildingNotation": "Побудова нотного запису",
+      "importingTrack": "Імпорт {name} ({index} з {count})",
+      "readingLyrics": "Читання тексту"
+    },
+    "errors": {
+      "twoFilesNeedsSongs": "Режим двох файлів потребує songs.psarc як джерела аудіо",
+      "noRawBytes": "Сирі байти PSARC недоступні",
+      "noTracksInGp5": "У файлі GP5 не знайдено доріжок"
+    }
+  }
+}

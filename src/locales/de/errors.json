@@ -1,0 +1,70 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr: 404 {url}",
+      "httpError": "Songsterr: HTTP {status} {url}",
+      "requestFailed": "Songsterr: Anfrage fehlgeschlagen {url}",
+      "emptyLink": "Leerer Songsterr-Link",
+      "badLink": "Der Songsterr-Link konnte nicht gelesen werden: {link}",
+      "noNotation": "Songsterr: keine Noten für Spur {track}",
+      "noTracks": "Keine Spuren ausgewählt",
+      "clipNotFound": "Clip in diesem Song nicht gefunden",
+      "chooseFileAgain": "Wähle die Audiodatei erneut",
+      "noBarGrid": "Der Clip hat kein brauchbares Taktraster"
+    },
+    "ffmpeg": {
+      "notZip": "ffmpeg: der Download ist kein ZIP-Archiv",
+      "zipCompression": "ffmpeg: nicht unterstützte ZIP-Kompression {method}",
+      "noBinary": "ffmpeg: keine ffmpeg-Programmdatei im Download",
+      "noBuild": "ffmpeg: kein Build für {platform}",
+      "httpError": "ffmpeg: HTTP {status}",
+      "checksum": "ffmpeg: der Download passt nicht zu seiner Prüfsumme",
+      "missing": "FFmpeg ist nicht installiert (Songsterr-Import > Installieren, oder ffmpeg im PATH)",
+      "failed": "ffmpeg wurde mit Code {code} beendet: {detail}"
+    },
+    "ytDlp": {
+      "noBuild": "yt-dlp: kein Build für die Plattform {platform}",
+      "httpError": "yt-dlp: HTTP {status}",
+      "missing": "yt-dlp nicht gefunden. Installiere es: node tools/songsterr-import/cli.mjs setup",
+      "noFfmpeg": "FFmpeg ist nicht installiert: Ohne FFmpeg kann yt-dlp kein MP3 erzeugen (Songsterr-Import > Installieren, oder ffmpeg im PATH)",
+      "failed": "yt-dlp wurde mit Code {code} beendet. {detail}",
+      "failedNoDetail": "yt-dlp wurde mit Code {code} beendet.",
+      "forbidden": "yt-dlp wurde mit Code {code} beendet. {detail} Sieht nach einem 403 aus; versuch es erneut mit Browser-Cookies (Import-Dialog: YouTube-Cookies; CLI: --cookies firefox).",
+      "forbiddenNoDetail": "yt-dlp wurde mit Code {code} beendet. Sieht nach einem 403 aus; versuch es erneut mit Browser-Cookies (Import-Dialog: YouTube-Cookies; CLI: --cookies firefox)."
+    },
+    "stemEngine": {
+      "gpuTooOld": "{gpu} ist zu alt für die Trennung auf der GPU; die CPU wird verwendet.",
+      "oldDriver": "Aktualisiere den NVIDIA-Treiber ({driver} ist älter als {minDriver}), um auf {gpu} zu trennen; vorerst wird die CPU verwendet.",
+      "unsupported": "Die Stem-Trennung ist auf {platform} nicht verfügbar.",
+      "downloadFailed": "{file} konnte nicht heruntergeladen werden:\n{details}",
+      "noUvBuild": "Kein uv-Build für {platform}",
+      "uvUnpackFailed": "uv konnte nicht entpackt werden: {detail}",
+      "uvMissing": "uv-Programmdatei fehlt im Archiv",
+      "ffmpegMissing": "ffmpeg fehlt in den Paketen der Engine",
+      "uvFailed": "{command} fehlgeschlagen:\n{detail}",
+      "notInstalled": "Die Stem-Engine ist nicht installiert.",
+      "crashed": "Stem-Engine abgestürzt (0xC0000005, oft zu wenig Arbeitsspeicher)",
+      "exited": "Stem-Engine wurde mit Code {code} beendet",
+      "noFfmpeg": "FFmpeg wurde nicht gefunden. Installiere es und sorge dafür, dass `ffmpeg` im PATH liegt.",
+      "alreadyInstalling": "Die Stem-Engine wird bereits installiert.",
+      "invalidAudio": "Ungültiger Audiopuffer",
+      "unknownJob": "Unbekannter Stem-Auftrag",
+      "stemsFirst": "Teile den Song zuerst in Stems auf",
+      "twoGuitarParts": "Zum Aufteilen der Gitarre braucht es mindestens zwei Gitarren-Parts"
+    },
+    "psarc": {
+      "invalidMagic": "Ungültige PSARC-Magic: erwartet {expected}, erhalten {got}",
+      "compression": "Nicht unterstützte Kompression: {method}",
+      "tocDecryption": "Entschlüsselung des PSARC-Inhaltsverzeichnisses fehlgeschlagen.",
+      "noSng": "Kein SNG-Eintrag im PSARC",
+      "noManifestForSong": "Keine Manifest-Einträge für songKey {songKey}",
+      "noManifestForIdentifier": "Keine Manifest-Einträge für die Kennung {identifier}",
+      "noTracksProduced": "Aus dem PSARC wurden keine Spuren erzeugt",
+      "invalidXml": "Ungültiges Rocksmith-XML: kein song-Element"
+    },
+    "sng": {
+      "tooSmall": "SNG-Datei zu klein: mindestens 8 Bytes erforderlich",
+      "invalidMagic": "Ungültige SNG-Datei: Magic Number {expected} erwartet, {got} erhalten"
+    }
+  }
+}

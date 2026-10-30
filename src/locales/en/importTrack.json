@@ -1,0 +1,12 @@
+{
+  "importTrack": {
+    "title": "Add audio track",
+    "upload": "Upload track",
+    "trackName": "Track name (Full mix, Bass, Guitar, Piano…)",
+    "import": "Import",
+    "errors": {
+      "notAudio": "Choose an audio file: MP3, WAV, OGG, FLAC or M4A.",
+      "unreadable": "Cannot read this audio file: {error}"
+    }
+  }
+}

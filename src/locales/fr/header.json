@@ -1,0 +1,13 @@
+{
+  "header": {
+    "product": "Éditeur",
+    "editSongInfo": "Modifier les infos du morceau",
+    "new": "Nouveau",
+    "open": "Ouvrir",
+    "songInfo": "Infos du morceau",
+    "lights": "Lumières",
+    "checklist": "Check-list",
+    "save": "Enregistrer",
+    "untitledSong": "Morceau sans titre"
+  }
+}

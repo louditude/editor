@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>Louditude Editor</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: #1e1e1e;
+      color: #eeeeee;
+      font: 14px/1.4 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      user-select: none;
+    }
+    h1 { font-size: 16px; font-weight: 600; margin: 0; }
+    .notes { color: #b0b0b0; font-size: 13px; max-height: 38px; overflow: hidden; }
+    .bar { height: 6px; background: #3a3a3a; border-radius: 3px; overflow: hidden; }
+    .fill { height: 100%; width: 0; background: #4f8cff; transition: width 0.15s; }
+    .status { color: #b0b0b0; font-size: 13px; min-height: 18px; }
+    .status.error { color: #ff8a80; }
+    .actions { margin-top: auto; display: flex; justify-content: flex-end; gap: 8px; }
+    button {
+      background: transparent; color: #eeeeee; border: 1px solid #5a5a5a; border-radius: 4px;
+      padding: 6px 14px; font: inherit; cursor: pointer;
+    }
+    button.primary { background: #4f8cff; border-color: #4f8cff; color: #ffffff; }
+    button:hover { filter: brightness(1.15); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <h1 id="title"></h1>
+  <div class="notes" id="notes"></div>
+  <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+  <div class="status" id="status"></div>
+  <div class="actions">
+    <button id="skip"></button>
+    <button id="download" class="primary" hidden></button>
+    <button id="continue" hidden></button>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const mode = params.get('mode');
+    const version = params.get('version') || '';
+    const $ = (id) => document.getElementById(id);
+    // The shell's texts in the editor's language (shell/main.cjs, shell/locales/*.json); English as a fallback.
+    let texts = {};
+    try {
+      texts = JSON.parse(params.get('texts') || '{}') || {};
+    } catch {
+      texts = {};
+    }
+    const language = texts.language || 'en';
+    document.documentElement.lang = language;
+    const t = (key, values = {}) =>
+      String(texts[key] || key).replace(/\{(\w+)\}/g, (match, name) => (name in values ? String(values[name]) : match));
+    const megabytes = new Intl.NumberFormat(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const mb = (bytes) => megabytes.format(bytes / 1048576);
+
+    $('skip').textContent = t('skip');
+    $('download').textContent = t('downloadInstaller');
+    $('continue').textContent = t('continue');
+
+    $('notes').textContent = params.get('notes') || '';
+    if (mode === 'installer') {
+      $('title').textContent = t('installerTitle', { version });
+      $('status').textContent = t('installerStatus');
+      $('bar').hidden = true;
+      $('skip').hidden = true;
+      $('download').hidden = !params.get('link');
+      $('continue').hidden = false;
+    } else {
+      $('title').textContent = t('updateTitle', { version });
+      $('status').textContent = t('checkingFiles');
+    }
+
+    $('skip').addEventListener('click', () => {
+      $('skip').disabled = true;
+      $('status').textContent = t('startingCurrent');
+      window.updater.skip();
+    });
+    $('download').addEventListener('click', () => window.updater.openInstaller());
+    $('continue').addEventListener('click', () => window.updater.continue());
+
+    window.updater.on('updater:progress', ({ done, total }) => {
+      const share = total > 0 ? done / total : 1;
+      $('fill').style.width = `${Math.round(share * 100)}%`;
+      $('status').textContent = total > 0 ? t('progress', { done: mb(done), total: mb(total) }) : t('copyingFiles');
+    });
+    window.updater.on('updater:done', () => {
+      $('fill').style.width = '100%';
+      $('status').textContent = t('starting');
+      $('skip').hidden = true;
+    });
+    window.updater.on('updater:failed', (message) => {
+      $('status').textContent = t('failed', { message });
+      $('status').classList.add('error');
+      $('skip').hidden = true;
+    });
+  </script>
+</body>
+</html>

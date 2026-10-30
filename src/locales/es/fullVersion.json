@@ -1,0 +1,14 @@
+{
+  "fullVersion": {
+    "title": "Solo en la versión Full",
+    "notInLight": "Lo sentimos, {feature} no está disponible en la versión Light.",
+    "thisFeature": "esta función",
+    "download": "Puedes descargar la versión Full en nuestro {discord}.",
+    "openDiscord": "Abrir Discord",
+    "features": {
+      "songsterrImport": "la importación desde Songsterr",
+      "psarcImport": "la importación de PSARC de Rocksmith",
+      "stemSplit": "la separación de la mezcla en stems"
+    }
+  }
+}

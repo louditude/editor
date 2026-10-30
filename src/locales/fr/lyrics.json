@@ -1,0 +1,48 @@
+{
+  "lyrics": {
+    "title": "Paroles",
+    "import": {
+      "button": "Importer",
+      "fromProjectScore": "Depuis la partition du projet",
+      "fromScoreFile": "Depuis un fichier de partition (GP, GPX, MusicXML)…",
+      "fromPsarc": "Depuis un PSARC Rocksmith…"
+    },
+    "empty": "Pas encore de paroles. Importez-les depuis un PSARC (arrangement de chant) ou un fichier de partition avec paroles (Guitar Pro, MusicXML, export GP de Songsterr).",
+    "track": "Piste",
+    "trackItem": "{n}. {name}",
+    "trackItemWithLanguage": "{n}. {name} ({lang})",
+    "name": "Nom",
+    "language": "Langue (en, ja-Latn)",
+    "vocalAudio": "Audio du chant",
+    "audioFallback": "Audio {n}",
+    "timing": {
+      "score": "Temps de la partition (suit les points de synchro)",
+      "audio": "Temps de l’audio (les points de synchro ne le déplacent pas)"
+    },
+    "lineCount": "{n} ligne | {n} lignes",
+    "syllableCount": "{n} syllabe | {n} syllabes",
+    "shiftSeconds": "Décalage (s)",
+    "shiftTrack": "Décaler la piste",
+    "deleteTrack": "Supprimer la piste",
+    "playPause": "Lecture / pause",
+    "syntaxHelp": "Les syllabes sont séparées par des espaces. Un {dash} final lie une syllabe à la suivante ({example} se lit « {joined} »). Un {slash} isolé coupe la ligne. Changer le nombre de syllabes répartit le temps de la ligne de façon égale.",
+    "syntaxExample": "chan- son",
+    "syntaxExampleJoined": "chanson",
+    "mergeNext": "Fusionner avec la ligne suivante",
+    "deleteLine": "Supprimer la ligne",
+    "confirmDeleteTrack": "Supprimer la piste de paroles « {name} » ?",
+    "noLyricsFound": "Aucune parole trouvée.",
+    "confirmScoreTiming": "Les paroles de la partition suivent le temps de la partition. Tous les points de synchro seront d’abord supprimés. Continuer ?",
+    "psarcTimingNotice": "Les paroles PSARC suivent le temps de l’audio Rocksmith d’origine. Si l’audio de ce morceau a été coupé ou diffère, utilisez « {shiftTrack} ».",
+    "chooser": {
+      "chooseLine": "Choisissez une ligne de paroles",
+      "chooseSong": "Choisissez un morceau",
+      "scoreLine": "{track} — ligne {line} ({count} syllabe) | {track} — ligne {line} ({count} syllabes)",
+      "nothingFound": "Aucun élément avec des paroles n’a été trouvé."
+    },
+    "errors": {
+      "scoreRead": "Impossible de lire les paroles de la partition : {error}",
+      "psarcRead": "Impossible de lire les paroles du PSARC : {error}"
+    }
+  }
+}

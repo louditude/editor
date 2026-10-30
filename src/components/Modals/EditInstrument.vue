@@ -1,0 +1,727 @@
+<template>
+  <v-dialog v-model="isVisible" max-width="800px" :persistent="saving">
+    <v-card>
+      <v-card-title>{{ $t("editPart.title") }}</v-card-title>
+      <v-card-text>
+        <v-select
+            :label="$t('editPart.type')"
+            :items="instrumentTypes"
+            v-model="type"
+            item-title="text"
+            item-value="value"
+            outlined
+            disabled
+        ></v-select>
+        <v-text-field
+            :label="$t('editPart.name')"
+            v-model="name"
+            outlined
+        ></v-text-field>
+
+        <v-select
+            :label="$t('editPart.difficulty')"
+            :items="difficultyLevels"
+            v-model="difficulty"
+            item-title="text"
+            item-value="value"
+            outlined
+        ></v-select>
+        <GuitarTuningSelector v-if="type === 2 || type === 1"
+                              :type="type"
+                              :tuning="tuning"
+                              :currentCapo="capo"
+                              :currentBaseFrequency="hz"
+                              @update="tuningUpdate"
+        ></GuitarTuningSelector>
+
+        <!-- Presets Section (drum parts have no tone presets) -->
+        <template v-if="hasPresets">
+        <v-divider class="my-4"></v-divider>
+        <h3 class="text-h6">{{ $t("editPart.presetTiming") }}</h3>
+        <p class="text-body-2 mb-3">
+          {{ $t("editPart.presetTimingHelp") }}
+        </p>
+        <v-select
+            v-model="audioPreviewSelection"
+            :items="previewAudioItems"
+            item-title="text"
+            item-value="value"
+            :label="$t('editPart.previewTrack')"
+            outlined
+            :disabled="previewAudioItems.length === 1 && previewAudioItems[0].value === -1"
+        ></v-select>
+        <audio
+            v-if="audioPreviewUrl"
+            ref="audioPreviewPlayer"
+            class="mt-2 w-100"
+            :src="audioPreviewUrl"
+            controls
+        ></audio>
+        <div v-else class="text-caption mt-2">
+          {{ $t("editPart.loadTrackForCapture") }}
+        </div>
+
+        <v-divider class="my-4"></v-divider>
+        <h3 class="text-h6">{{ $t("editPart.presets") }}</h3>
+        <div
+            v-for="(preset, index) in presets"
+            :key="index"
+            class="mb-4"
+        >
+          <v-card outlined class="pa-4">
+            <div class="d-flex justify-space-between align-center mb-2">
+              <span class="text-subtitle-1">{{ $t("editPart.presetHeading", { n: index + 1 }) }}</span>
+              <v-btn
+                  icon
+                  size="small"
+                  color="red"
+                  @click="removePreset(index)"
+              >
+                <v-icon icon="mdi-delete"></v-icon>
+              </v-btn>
+            </div>
+            <v-text-field
+                :label="$t('editPart.presetName')"
+                v-model="preset.name"
+                outlined
+                class="mb-3"
+            ></v-text-field>
+            <PresetChainEditor
+                v-model="preset.code"
+                :instrument-type="type"
+                class="mb-3"
+            />
+            <div class="mb-3">
+              <div class="text-body-2 font-weight-medium mb-2">{{ $t("editPart.timestamps") }}</div>
+              <div v-if="preset.timestamps.length" class="d-flex flex-wrap">
+                <v-chip
+                    v-for="(timestamp, tsIndex) in preset.timestamps"
+                    :key="`${index}-${tsIndex}`"
+                    class="mr-2 mb-2"
+                    closable
+                    @close="removeTimestamp(index, timestamp)"
+                >
+                  {{ formatTimestamp(timestamp) }}
+                </v-chip>
+              </div>
+              <div v-else class="text-caption">{{ $t("editPart.noTimestamps") }}</div>
+            </div>
+            <div class="d-flex flex-wrap align-center">
+              <v-text-field
+                  v-model="preset.newTimestamp"
+                  :label="$t('editPart.addTimestampManually')"
+                  outlined
+                  type="number"
+                  step="0.01"
+                  class="mr-2 mb-2 flex-grow-1"
+              ></v-text-field>
+              <v-btn
+                  color="primary"
+                  variant="outlined"
+                  class="mb-2 mr-2"
+                  @click="addTimestampFromInput(index)"
+              >
+                {{ $t("editPart.addTimestamp") }}
+              </v-btn>
+              <v-btn
+                  class="mb-2"
+                  variant="text"
+                  :disabled="!audioPreviewUrl"
+                  @click="captureTimestamp(index)"
+              >
+                {{ $t("editPart.captureFromPlayer") }}
+              </v-btn>
+            </div>
+            <div v-if="preset.newTimestampError" class="text-caption text-error">
+              {{ preset.newTimestampError }}
+            </div>
+          </v-card>
+        </div>
+        <v-btn
+            color="primary"
+            variant="outlined"
+            @click="addPreset"
+            class="mt-2"
+        >
+          <v-icon left icon="mdi-plus"></v-icon>
+          {{ $t("editPart.addPreset") }}
+        </v-btn>
+        </template>
+        <AdvancedSection>
+          <v-select
+              :label="$t('editPart.audioReferences')"
+              :items="audioOptions"
+              item-title="text"
+              item-value="value"
+              v-model="audioIds"
+              multiple
+              chips
+              closable-chips
+              clearable
+              :hint="$t('editPart.audioReferencesHint')"
+              persistent-hint
+              outlined
+          ></v-select>
+
+          <!-- Loudness curve (instrument target for the game's auto-leveling) -->
+          <div class="mt-2 mb-2">
+            <div class="d-flex align-center mb-1">
+              <span class="text-body-2 font-weight-medium">{{ $t("editPart.loudnessCurve") }}</span>
+              <v-spacer></v-spacer>
+              <span v-if="loudnessCurveInfo" class="text-caption mr-3">{{ loudnessCurveInfo }}</span>
+              <v-btn
+                  size="small"
+                  variant="outlined"
+                  :loading="loudnessBusy"
+                  :disabled="loudnessBusy || !hasAnalyzableAudio"
+                  @click="generateLoudnessCurve"
+              >
+                <v-icon start icon="mdi-chart-bell-curve-cumulative"></v-icon>
+                {{ loudnessCurve ? $t("editPart.regenerateCurve") : $t("editPart.generateCurve") }}
+              </v-btn>
+            </div>
+            <canvas
+                ref="loudnessCanvas"
+                width="752"
+                height="140"
+                style="width:100%;height:140px;background:#1e1e1e;border-radius:4px;display:block;"
+            ></canvas>
+            <div v-if="loudnessError" class="text-caption text-error mt-1">{{ loudnessError }}</div>
+            <div v-else-if="isFallbackAnalysis" class="text-caption mt-1">
+              {{ $t("editPart.curveFallback", { lufs: FALLBACK_TARGET_LUFS }) }}
+            </div>
+            <div v-else-if="!hasAnalyzableAudio" class="text-caption mt-1">
+              {{ $t("editPart.curveNeedsAudio") }}
+            </div>
+            <div v-else class="text-caption mt-1">
+              {{ $t("editPart.curveExplained") }}
+            </div>
+            <div v-if="loudnessCurve" class="text-caption mt-1" style="opacity:0.7">
+              {{ $t("editPart.curveDashed") }}
+            </div>
+          </div>
+        </AdvancedSection>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn :disabled="saving" @click="cancel">{{ $t("common.cancel") }}</v-btn>
+        <v-btn color="red" :disabled="saving" @click="deleteInstrument">{{ $t("common.delete") }}</v-btn>
+        <v-btn color="primary" :loading="saving" @click="saveInstrument">{{ $t("common.save") }}</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+</template>
+
+<script>
+import { projectStore, normalizeInstrumentAudioIds } from "@/store/project";
+import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { decimalSeparator, formatNumber } from "@/i18n";
+import GuitarTuningSelector from "@/components/GuitarTuningSelector.vue";
+import PresetChainEditor from "@/components/PresetChainEditor.vue";
+import AdvancedSection from "@/components/AdvancedSection.vue";
+import {
+  FALLBACK_TARGET_LUFS,
+  generateInstrumentLoudnessCurve,
+  resolveAnalysisAudioIds,
+} from "@/utils/loudnessAnalysis";
+
+function slugifyPresetCode(value, fallback) {
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (trimmed) {
+      const slug = trimmed
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      if (slug) {
+        return slug;
+      }
+    }
+  }
+  return fallback;
+}
+
+export default {
+  components: { GuitarTuningSelector, PresetChainEditor, AdvancedSection },
+  props: {
+    instrumentIndex: Number,
+    visible: Boolean,
+  },
+  data() {
+    return {
+      isVisible: this.visible,
+      type: null,
+      audioIds: [],
+      difficulty: 0,
+      name: "",
+      hz: [],
+      tuning: [],
+      capo: 0,
+      presets: [],
+      audioPreviewSelection: -1,
+      audioPreviewUrl: null,
+      loudnessCurve: null,
+      loudnessCurveSource: [],
+      loudnessBusy: false,
+      saving: false,
+      loudnessError: "",
+      FALLBACK_TARGET_LUFS,
+    };
+  },
+  computed: {
+    instrumentTypes() {
+      return [
+        { text: this.$t("editPart.types.piano"), value: INSTRUMENT_TYPE.PIANO },
+        { text: this.$t("editPart.types.guitar"), value: INSTRUMENT_TYPE.GUITAR },
+        { text: this.$t("editPart.types.bass"), value: INSTRUMENT_TYPE.BASS },
+        { text: this.$t("editPart.types.drums"), value: INSTRUMENT_TYPE.DRUMS },
+      ];
+    },
+    /** The manifest's `difficulty` 0-4 (editPart.difficulty names them). */
+    difficultyLevels() {
+      return [
+        { text: this.$t("editPart.difficultyLevels.veryEasy"), value: 0 },
+        { text: this.$t("editPart.difficultyLevels.easy"), value: 1 },
+        { text: this.$t("editPart.difficultyLevels.medium"), value: 2 },
+        { text: this.$t("editPart.difficultyLevels.hard"), value: 3 },
+        { text: this.$t("editPart.difficultyLevels.expert"), value: 4 },
+      ];
+    },
+    /** Drum parts play no tone preset chain. */
+    hasPresets() {
+      return this.type !== INSTRUMENT_TYPE.DRUMS;
+    },
+    audioOptions() {
+      const out = [];
+      projectStore._audios.forEach((audio, index) => {
+        out.push({
+          text: audio.description || this.$t("editTrack.fallbackName", { n: index + 1 }),
+          value: index,
+        });
+      });
+      return out;
+    },
+    previewAudioItems() {
+      const items = [];
+      projectStore._audios.forEach((audio, index) => {
+        if (audio?.file instanceof Blob) {
+          items.push({ text: audio.description || this.$t("editTrack.fallbackName", { n: index + 1 }), value: index });
+        }
+      });
+      if (!items.length) {
+        return [{ text: this.$t("editPart.noPreviewTracks"), value: -1 }];
+      }
+      return items;
+    },
+    isFallbackAnalysis() {
+      return this.audioIds.length === 0 && projectStore._audios.some((a) => a?.file instanceof Blob);
+    },
+    hasAnalyzableAudio() {
+      return this.analysisAudioIds().some((id) => projectStore._audios[id]?.file instanceof Blob);
+    },
+    loudnessCurveInfo() {
+      const c = this.loudnessCurve;
+      if (!c || !Array.isArray(c.lufs) || !c.lufs.length) {
+        return "";
+      }
+      const valid = c.lufs.filter((v) => v != null);
+      if (!valid.length) {
+        return this.$t("editPart.curveNoSignal");
+      }
+      const avg = valid.reduce((sum, v) => sum + v, 0) / valid.length;
+      const dur = c.durationSec || c.lufs.length * (c.step || 0.5);
+      const mm = Math.floor(dur / 60);
+      const ss = String(Math.round(dur % 60)).padStart(2, "0");
+      return `${this.$t("editPart.curveAverage", { value: formatNumber(avg, 1) })} · ${mm}:${ss}`;
+    },
+  },
+  watch: {
+    visible(val) {
+      this.isVisible = val;
+      if (val) {
+        const instrument = projectStore._instruments[this.instrumentIndex];
+        if (!instrument) {
+          return;
+        }
+        this.audioIds = [...normalizeInstrumentAudioIds(instrument)];
+        this.name = instrument.name;
+        this.difficulty = instrument.difficulty;
+        this.type = instrument.type;
+        this.hz = instrument.hz;
+        // A copy: the tuning selector edits it in place, and Cancel must leave the project alone.
+        this.tuning = Array.isArray(instrument.tuning) ? [...instrument.tuning] : instrument.tuning;
+        this.capo = instrument.capo;
+        this.preparePresetsForEditing(instrument.presets);
+        this.pickInitialAudioPreview();
+        this.loudnessCurve = instrument.loudnessCurve || null;
+        this.loudnessCurveSource = Array.isArray(instrument.loudnessCurveSource)
+          ? [...instrument.loudnessCurveSource]
+          : [];
+        this.loudnessError = "";
+        this.$nextTick(() => this.drawLoudnessCurve());
+      } else {
+        this.revokeAudioPreviewUrl();
+      }
+    },
+    isVisible(val) {
+      if (!val) {
+        this.revokeAudioPreviewUrl();
+        this.$emit("close");
+      }
+    },
+    audioPreviewSelection() {
+      this.updateAudioPreviewUrl();
+    },
+  },
+  methods: {
+    cancel() {
+      this.$emit("close");
+    },
+    analysisAudioIds() {
+      return resolveAnalysisAudioIds(this.audioIds, projectStore._audios);
+    },
+    gatherAnalysisBlobs() {
+      return this.analysisAudioIds()
+        .map((id) => projectStore._audios[id]?.file)
+        .filter((file) => file instanceof Blob);
+    },
+    curveSourceStale() {
+      const cur = this.analysisAudioIds();
+      const src = Array.isArray(this.loudnessCurveSource) ? this.loudnessCurveSource : [];
+      if (!this.loudnessCurve) {
+        return cur.length > 0;
+      }
+      if (cur.length !== src.length) {
+        return true;
+      }
+      return cur.some((id, i) => id !== src[i]);
+    },
+    async generateLoudnessCurve() {
+      this.loudnessError = "";
+      if (!this.gatherAnalysisBlobs().length) {
+        this.loudnessError = this.$t("editPart.errors.noAudioToAnalyze");
+        return;
+      }
+      this.loudnessBusy = true;
+      try {
+        const { loudnessCurve, loudnessCurveSource } = await generateInstrumentLoudnessCurve(
+          this.audioIds,
+          projectStore._audios
+        );
+        this.loudnessCurve = loudnessCurve;
+        this.loudnessCurveSource = loudnessCurveSource;
+        this.$nextTick(() => this.drawLoudnessCurve());
+      } catch (error) {
+        this.loudnessError = error?.message || this.$t("editPart.errors.analysisFailed");
+        console.error("Loudness analysis failed:", error);
+      } finally {
+        this.loudnessBusy = false;
+      }
+    },
+    drawLoudnessCurve() {
+      const canvas = this.$refs.loudnessCanvas;
+      if (!canvas) {
+        return;
+      }
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const PAD_L = 28;
+      ctx.clearRect(0, 0, W, H);
+
+      const TOP = -6;
+      const BOT = -40;
+      const yFor = (l) => H - ((l - BOT) / (TOP - BOT)) * H;
+
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.fillStyle = "rgba(255,255,255,0.5)";
+      ctx.lineWidth = 1;
+      ctx.font = "10px sans-serif";
+      for (let l = TOP; l >= BOT; l -= 6) {
+        const y = yFor(l);
+        ctx.beginPath();
+        ctx.moveTo(PAD_L, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+        ctx.fillText(String(l), 2, y + 3);
+      }
+
+      const c = this.loudnessCurve;
+      if (!c || !Array.isArray(c.lufs) || !c.lufs.length) {
+        return;
+      }
+      const n = c.lufs.length;
+      const held = Array.isArray(c.held) ? c.held : null;
+      const xFor = (i) => PAD_L + (W - PAD_L) * (n > 1 ? i / (n - 1) : 0);
+      const clampL = (v) => Math.max(BOT, Math.min(TOP, v));
+
+      ctx.lineWidth = 2;
+      for (let i = 1; i < n; i++) {
+        const v0 = c.lufs[i - 1];
+        const v1 = c.lufs[i];
+        if (v0 == null || v1 == null) {
+          continue;
+        }
+        // Held (filled-over-silence) segments are drawn dimmer/dashed.
+        const isHeld = held ? held[i - 1] && held[i] : false;
+        ctx.strokeStyle = isHeld ? "rgba(79,195,247,0.35)" : "#4fc3f7";
+        ctx.setLineDash(isHeld ? [4, 4] : []);
+        ctx.beginPath();
+        ctx.moveTo(xFor(i - 1), yFor(clampL(v0)));
+        ctx.lineTo(xFor(i), yFor(clampL(v1)));
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    },
+    tuningUpdate(value) {
+      this.tuning = value.tuning;
+      // An emptied field gave NaN (saved as null); Hz is kept in the selector's 400-480 range.
+      const hz = parseInt(value.hz, 10);
+      const capo = parseInt(value.capo, 10);
+      this.hz = Number.isFinite(hz) && hz >= 400 && hz <= 480 ? hz : 440;
+      this.capo = Number.isFinite(capo) && capo >= 0 && capo <= 24 ? capo : 0;
+    },
+    deleteInstrument() {
+      if (!confirm(this.$t("editPart.confirmDelete"))) {
+        return;
+      }
+
+      const isLastInstrument = projectStore.getInstruments().length === 1;
+      const hasScoreFile = Boolean(projectStore.getScoreFile());
+
+      projectStore.deleteInstrument(this.instrumentIndex);
+      projectStore.activeInstrument = -1;
+
+      // Ask the user about removing the associated score file when the last instrument is gone.
+      if (isLastInstrument && hasScoreFile) {
+        const shouldRemoveFile = confirm(this.$t("editPart.confirmRemoveScore"));
+        if (shouldRemoveFile) {
+          projectStore.setScoreFile(null);
+        }
+      }
+
+      this.revokeAudioPreviewUrl();
+      this.$emit("close");
+    },
+    addPreset() {
+      this.presets.push(this.buildDefaultPreset(this.presets.length));
+    },
+    removePreset(index) {
+      this.presets.splice(index, 1);
+      if (!this.presets.length && this.hasPresets) {
+        this.addPreset();
+      }
+    },
+    addTimestampFromInput(index) {
+      const preset = this.presets[index];
+      if (!preset) {
+        return;
+      }
+
+      preset.newTimestampError = "";
+      const parsed = Number(preset.newTimestamp);
+      if (!Number.isFinite(parsed)) {
+        preset.newTimestampError = this.$t("editPart.errors.invalidSeconds");
+        return;
+      }
+
+      const changed = this.appendTimestamp(preset, parsed);
+      if (!changed) {
+        preset.newTimestampError = this.$t("editPart.errors.timestampExists");
+        return;
+      }
+
+      preset.newTimestamp = "";
+    },
+    captureTimestamp(index) {
+      const preset = this.presets[index];
+      if (!preset) {
+        return;
+      }
+      preset.newTimestampError = "";
+
+      if (!this.audioPreviewUrl) {
+        preset.newTimestampError = this.$t("editPart.errors.selectTrackToCapture");
+        return;
+      }
+
+      const player = this.$refs.audioPreviewPlayer;
+      if (!player || !Number.isFinite(player.currentTime)) {
+        preset.newTimestampError = this.$t("editPart.errors.playerNotReady");
+        return;
+      }
+
+      const changed = this.appendTimestamp(preset, player.currentTime);
+      if (!changed) {
+        preset.newTimestampError = this.$t("editPart.errors.timestampExists");
+      }
+    },
+    removeTimestamp(presetIndex, timestampValue) {
+      const preset = this.presets[presetIndex];
+      if (!preset) {
+        return;
+      }
+      const targetIndex = preset.timestamps.findIndex((value) => value === timestampValue);
+      if (targetIndex === -1) {
+        return;
+      }
+      preset.timestamps.splice(targetIndex, 1);
+    },
+    formatTimestamp(value) {
+      if (!Number.isFinite(value)) {
+        return String(value);
+      }
+      const rounded = Math.round(value * 1000) / 1000;
+      return rounded.toFixed(3).replace(/\.0+$/, "").replace(/\.([1-9]+)0+$/, ".$1").replace(".", decimalSeparator());
+    },
+    async saveInstrument() {
+      if (this.saving) return;
+      // The part being edited: the dialog may be closed (Esc) while the curve below is measured.
+      const instrumentIndex = this.instrumentIndex;
+      this.saving = true;
+      try {
+        // Refresh the loudness curve if the audio selection changed since it was generated.
+        if (this.curveSourceStale() && this.gatherAnalysisBlobs().length) {
+          await this.generateLoudnessCurve();
+        }
+      } finally {
+        this.saving = false;
+      }
+      if (!this.isVisible || instrumentIndex !== this.instrumentIndex) return;
+      const sanitizedPresets = this.preparePresetsForSaving();
+      projectStore.updateInstrument(
+        instrumentIndex,
+        this.name,
+        this.difficulty,
+        this.audioIds,
+        this.tuning,
+        this.hz,
+        this.capo,
+        sanitizedPresets,
+        this.loudnessCurve,
+        this.loudnessCurveSource
+      );
+      this.$emit("close");
+    },
+    preparePresetsForEditing(rawPresets) {
+      const list = Array.isArray(rawPresets) ? rawPresets : [];
+      const mapped = list.map((preset, index) => {
+        const name = typeof preset?.name === "string" && preset.name.trim() ? preset.name.trim() : `Preset ${index + 1}`;
+        const code = typeof preset?.code === "string" ? preset.code : "";
+        // Fields this dialog does not edit (the template link `template*`, `loudness`) go back unchanged
+        // on Save: dropped, tools/preset-refresh could no longer update the preset from its template.
+        // eslint-disable-next-line no-unused-vars
+        const { name: _name, timestamps: _timestamps, code: _code, ...kept } = preset && typeof preset === "object" ? preset : {};
+        return {
+          name,
+          timestamps: this.sanitizeTimestamps(preset?.timestamps),
+          code,
+          kept,
+          newTimestamp: "",
+          newTimestampError: "",
+        };
+      });
+
+      if (!mapped.length && this.hasPresets) {
+        mapped.push(this.buildDefaultPreset(0));
+      }
+
+      this.presets = mapped;
+    },
+    preparePresetsForSaving() {
+      if (!this.hasPresets) {
+        return [];
+      }
+      return this.presets.map((preset, index) => {
+        const name = preset.name && preset.name.trim() ? preset.name.trim() : `Preset ${index + 1}`;
+        const code = typeof preset.code === "string" && preset.code.trim() ? preset.code.trim() : "";
+        return {
+          ...(preset.kept || {}),
+          name,
+          timestamps: this.sanitizeTimestamps(preset.timestamps),
+          code,
+        };
+      });
+    },
+    buildDefaultPreset(index) {
+      const baseName = `Preset ${index + 1}`;
+      return {
+        name: baseName,
+        timestamps: [],
+        code: "",
+        newTimestamp: "",
+        newTimestampError: "",
+      };
+    },
+    sanitizeTimestamps(list) {
+      if (!Array.isArray(list)) {
+        return [];
+      }
+      const numbers = list
+        .map((value) => Number(value))
+        .filter((value) => Number.isFinite(value) && value >= 0)
+        .map((value) => Math.round(value * 1000) / 1000)
+        .sort((a, b) => a - b);
+      const unique = [];
+      numbers.forEach((value) => {
+        if (!unique.length || unique[unique.length - 1] !== value) {
+          unique.push(value);
+        }
+      });
+      return unique;
+    },
+    appendTimestamp(preset, value) {
+      const next = this.sanitizeTimestamps([...preset.timestamps, value]);
+      const changed = next.length !== preset.timestamps.length;
+      preset.timestamps = next;
+      return changed;
+    },
+    pickInitialAudioPreview() {
+      const selectable = this.previewAudioItems.filter((item) => item.value !== -1);
+      if (!selectable.length) {
+        this.audioPreviewSelection = -1;
+        this.updateAudioPreviewUrl();
+        return;
+      }
+      let preferred = null;
+      for (const id of this.audioIds) {
+        const found = selectable.find((item) => item.value === id);
+        if (found) {
+          preferred = found;
+          break;
+        }
+      }
+      this.audioPreviewSelection = preferred ? preferred.value : selectable[0].value;
+      this.updateAudioPreviewUrl();
+    },
+    updateAudioPreviewUrl() {
+      this.revokeAudioPreviewUrl();
+      if (this.audioPreviewSelection < 0) {
+        this.audioPreviewUrl = null;
+        return;
+      }
+      const audio = projectStore._audios[this.audioPreviewSelection];
+      if (!audio || !(audio.file instanceof Blob)) {
+        this.audioPreviewUrl = null;
+        return;
+      }
+      this.audioPreviewUrl = URL.createObjectURL(audio.file);
+      this.$nextTick(() => {
+        const player = this.$refs.audioPreviewPlayer;
+        if (player) {
+          player.currentTime = 0;
+        }
+      });
+    },
+    revokeAudioPreviewUrl() {
+      if (this.audioPreviewUrl) {
+        URL.revokeObjectURL(this.audioPreviewUrl);
+        this.audioPreviewUrl = null;
+      }
+    },
+  },
+  beforeUnmount() {
+    this.revokeAudioPreviewUrl();
+  },
+};
+</script>

@@ -1,0 +1,188 @@
+{
+  "name": "editor",
+  "version": "0.2.3",
+  "private": true,
+  "type": "module",
+  "description": "Louditude song editor (audio, notation, lighting)",
+  "author": "The Louditude authors",
+  "main": "shell/main.cjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "serve:full": "vue-cli-service serve --mode full --host 127.0.0.1 --port 8080",
+    "build": "vue-cli-service build",
+    "build:light": "vue-cli-service build",
+    "build:full": "cross-env NODE_ENV=production vue-cli-service build --mode full",
+    "electron:dev": "concurrently -k \"npm run serve:full\" \"wait-on http-get://127.0.0.1:8080 && cross-env ELECTRON_DEV_SERVER_URL=http://127.0.0.1:8080 electron .\"",
+    "electron:start": "electron .",
+    "pack:stage": "npm run build:full && node scripts/make-pack.mjs",
+    "electron:pack:mac": "npm run pack:stage && node scripts/pack-mac.mjs",
+    "electron:pack:win": "npm run pack:stage && electron-builder --win nsis --publish never",
+    "publish:editor": "node scripts/publish-editor.mjs",
+    "lint": "vue-cli-service lint",
+    "check:i18n": "node tools/i18n/check-locales.mjs",
+    "test:updater": "node scripts/test-updater.mjs",
+    "test:stems": "node scripts/test-stem-engine.mjs",
+    "test:guitar-split": "node scripts/test-guitar-split.mjs",
+    "test:stem-apply": "node --import ./tests/alias-register.mjs tests/stem-apply.js",
+    "test:project-clear": "node --import ./tests/alias-register.mjs tests/project-store-clear.js",
+    "test:lyrics": "node --import ./tests/alias-register.mjs tests/lyrics.js"
+  },
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.2",
+    "@coderline/alphatab": "^1.3.0",
+    "@mdi/font": "5.9.55",
+    "colorthief": "^2.6.0",
+    "core-js": "^3.8.3",
+    "decode-dxt": "^1.0.1",
+    "dom-to-image": "^2.6.0",
+    "fast-xml-parser": "^5.3.4",
+    "html2canvas": "^1.4.1",
+    "jszip": "^3.10.1",
+    "konva": "^9.3.22",
+    "node-forge": "^1.3.3",
+    "pako": "^2.1.0",
+    "parse-dds": "^1.2.1",
+    "peaks.js": "^4.0.0",
+    "roboto-fontface": "*",
+    "vue": "^3.2.13",
+    "vue-i18n": "^11.4.13",
+    "vuetify": "^3.0.0-beta.0",
+    "wasm-media-encoders": "^0.7.0",
+    "waveform-data": "^4.5.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.16",
+    "@babel/eslint-parser": "^7.12.16",
+    "@coderline/alphaskia": "^3.5.147",
+    "@coderline/alphaskia-windows": "^3.5.147",
+    "@coderline/alphatab-webpack": "^1.8.1",
+    "@intlify/eslint-plugin-vue-i18n": "^2.0.0",
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-plugin-eslint": "~5.0.0",
+    "@vue/cli-service": "~5.0.0",
+    "canvas": "^2.11.2",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "eslint": "^7.32.0",
+    "eslint-plugin-vue": "^8.0.3",
+    "jsdom": "^23.0.1",
+    "vue-cli-plugin-vuetify": "~2.5.8",
+    "wait-on": "^8.0.1",
+    "webpack-plugin-vuetify": "^2.0.0-alpha.0"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "node": true
+    },
+    "extends": [
+      "plugin:vue/vue3-essential",
+      "eslint:recommended"
+    ],
+    "parserOptions": {
+      "parser": "@babel/eslint-parser"
+    },
+    "rules": {
+      "no-unused-vars": "off",
+      "no-unreachable": "off",
+      "vue/no-unused-components": "off",
+      "vue/multi-word-component-names": "off",
+      "@intlify/vue-i18n/no-missing-keys": "error",
+      "@intlify/vue-i18n/no-raw-text": [
+        "error",
+        {
+          "ignorePattern": "^[\\-–—·•:/|+×%#()\\[\\].,…0-9\\s]+$",
+          "ignoreText": [
+            "Louditude",
+            "EQ",
+            "BPM",
+            "PSARC",
+            "Songsterr",
+            "Rocksmith",
+            "MIDI"
+          ]
+        }
+      ]
+    },
+    "plugins": [
+      "@intlify/vue-i18n"
+    ],
+    "settings": {
+      "vue-i18n": {
+        "localeDir": {
+          "pattern": "./src/locales/*/*.json",
+          "localeKey": "path",
+          "localePattern": "^.*[\\/](?<locale>[a-z]{2})[\\/][\\w-]+\\.json$"
+        },
+        "messageSyntaxVersion": "^11.0.0"
+      }
+    },
+    "overrides": [
+      {
+        "files": [
+          "src/components/DebugScoreTiming.vue",
+          "src/components/DebugColorExtractor.vue"
+        ],
+        "rules": {
+          "@intlify/vue-i18n/no-raw-text": "off"
+        }
+      }
+    ]
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "build": {
+    "appId": "com.louditude.editor",
+    "productName": "Louditude Editor",
+    "copyright": "Copyright © 2025-2026 The Louditude authors",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "shell/**/*",
+      "package.json",
+      "!**/node_modules/**/*"
+    ],
+    "npmRebuild": false,
+    "extraResources": [
+      {
+        "from": ".pack/app-pack",
+        "to": "app-pack"
+      }
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.music",
+      "identity": null,
+      "hardenedRuntime": false,
+      "artifactName": "Louditude-Editor-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "sign": false
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "Louditude-Editor-${version}-win-${arch}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "guid": "2246198c-a5d1-5737-ac41-9b1b31d20a23"
+    }
+  }
+}

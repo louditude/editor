@@ -1,0 +1,16 @@
+{
+  "updateTitle": "Actualizando Louditude Editor a la versión {version}",
+  "installerTitle": "Louditude Editor {version} necesita un instalador nuevo",
+  "installerStatus": "Descárgalo e instálalo, y luego vuelve a abrir el editor. Mientras tanto, la versión actual sigue funcionando.",
+  "checkingFiles": "Comprobando archivos…",
+  "copyingFiles": "Copiando archivos…",
+  "progress": "{done} de {total} MB",
+  "starting": "Iniciando…",
+  "startingCurrent": "Iniciando la versión actual…",
+  "failed": "Falló la actualización ({message}). Iniciando la versión actual…",
+  "skip": "Omitir",
+  "downloadInstaller": "Descargar instalador",
+  "continue": "Continuar",
+  "couldNotStart": "No se pudo iniciar el editor.\n\n{message}",
+  "filesMissing": "Faltan los archivos del editor. Vuelve a instalar Louditude Editor."
+}

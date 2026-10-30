@@ -1,0 +1,16 @@
+{
+  "songsterr": {
+    "progress": {
+      "coverAndAlbum": "Обкладинка й альбом",
+      "loadingScore": "Завантаження партитури",
+      "part": "Партія {index}/{count}: {name}",
+      "fittingBars": "Підгонка тактів під запис",
+      "cuttingPreview": "Вирізання прев’ю"
+    },
+    "errors": {
+      "nothingPrepared": "Імпорт Songsterr: нічого не підготовлено",
+      "noParts": "Імпорт Songsterr: партії не вибрано",
+      "trackNotInScore": "Партія «{name}»: доріжку не знайдено в партитурі"
+    }
+  }
+}

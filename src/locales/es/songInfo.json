@@ -1,0 +1,55 @@
+{
+  "songInfo": {
+    "title": "Datos de la canción",
+    "artist": "Artista",
+    "songTitle": "Título",
+    "album": "Álbum",
+    "year": "Año",
+    "length": "Duración",
+    "lengthHint": "Medida a partir de las pistas de audio: el juego termina la canción aquí",
+    "lengthValue": "{length} ({seconds} s)",
+    "noAudioYet": "Aún no hay audio",
+    "credits": "Créditos",
+    "coverImage": "Imagen de portada",
+    "preview": {
+      "heading": "Fragmento de audio",
+      "help": "Corta un fragmento de 30 segundos del audio del proyecto o de un MP3 subido. Por defecto empieza en el primer estribillo; ajústalo con el deslizador o el reproductor.",
+      "source": "Fuente del fragmento",
+      "uploadSource": "Fuente del fragmento (MP3)",
+      "mixOfAllTracks": "Mezcla de todas las pistas ({count}) | Mezcla de todas las pistas ({count})",
+      "uploadMp3": "Subir MP3…",
+      "useCurrentTime": "Usar el tiempo actual",
+      "startInfo": "Inicio del fragmento: {start} s (duración {length} s)",
+      "generate": "Generar fragmento",
+      "remove": "Quitar fragmento",
+      "status": {
+        "uploadToCreate": "Sube un MP3 para crear un fragmento.",
+        "mixing": "Mezclando las pistas de la canción…",
+        "noChorus": "No hay estribillo marcado — empieza a un tercio de la canción.",
+        "startAtChorus": "Inicio fijado en el primer estribillo.",
+        "prepareFailed": "No se pudo preparar el audio de la canción.",
+        "existing": "Ya hay un fragmento. Vuelve a generarlo para reemplazarlo.",
+        "chooseMp3": "Elige un archivo MP3.",
+        "mustBeMp3": "La fuente del fragmento debe ser un archivo MP3.",
+        "needsWebAudio": "El fragmento necesita Web Audio.",
+        "processing": "Procesando el audio de origen…",
+        "empty": "El archivo de audio parece estar vacío.",
+        "playToChoose": "Reproduce el audio subido para elegir el inicio del fragmento.",
+        "readFailed": "No se pudo leer el archivo de audio.",
+        "startSet": "Inicio del fragmento fijado en {start} s.",
+        "pickSourceFirst": "Primero elige una fuente para el fragmento.",
+        "generating": "Generando el fragmento…",
+        "ready": "Fragmento creado. Puedes escucharlo abajo; Guardar lo conserva.",
+        "generateFailed": "No se pudo generar el fragmento.",
+        "removed": "Fragmento quitado. Guarda para conservar el cambio."
+      }
+    },
+    "lengthWarnings": {
+      "unreadable": "No se pudo leer el audio «{name}» ({error}).",
+      "unknownError": "error desconocido",
+      "notMeasured": "No se pudo medir la duración de la canción a partir del audio: se dejó como estaba.",
+      "tracksDiffer": "Las pistas de audio tienen duraciones distintas ({list}): la canción termina con la más larga.",
+      "notesAfterEnd": "Parte «{part}»: {count} nota desde {from} empieza después del final del audio ({end}); el juego detiene la canción antes. Revisa los puntos de sincronización. | Parte «{part}»: {count} notas desde {from} empiezan después del final del audio ({end}); el juego detiene la canción antes. Revisa los puntos de sincronización."
+    }
+  }
+}

@@ -1,0 +1,255 @@
+import { editorService } from "@/EditorService";
+import { projectStore } from "@/store/project";
+import { scoreService } from "@/services/ScoreService";
+import { importTrackToProject } from "@/services/ScoreImportService";
+import { applyPsarcSyncPoints as computeSyncPoints } from "@/services/psarc-sync-points";
+import { extractAndAssignColors } from "@/utils/colorExtractor";
+import { COVER_SIZE } from "@/constants/project";
+import { generatePreviewMp3, suggestPreviewStartSeconds } from "@/utils/previewAudio";
+import { buildSongsterrPresets } from "@/songsterr/tones";
+import { refreshSongLength } from "@/services/SongLengthService";
+import { songsterrLyricsTrack } from "@/songsterr/lyrics";
+import { INSTRUMENT_TYPE, isStringInstrumentType } from "@/constants/instrumentTypes";
+import { t } from "@/i18n/t";
+
+/** Manifest instrument codes the editor and the game share (src/constants/instrumentTypes.js). */
+const KIND_BY_TYPE = {
+  [INSTRUMENT_TYPE.PIANO]: "piano",
+  [INSTRUMENT_TYPE.GUITAR]: "guitar",
+  [INSTRUMENT_TYPE.BASS]: "bass",
+  [INSTRUMENT_TYPE.DRUMS]: "drums",
+};
+
+/**
+ * Library preview (preview.mp3) cut from the recording at the first chorus, or a
+ * third into the song when no chorus is marked. Songsterr ships no preview, and
+ * the song selector plays nothing without one. Never fails the import.
+ *
+ * @param {Blob} audioFile - the full recording (project timeline = recording time)
+ * @param {number} durationSeconds
+ */
+async function applyAutoPreview(audioFile, durationSeconds) {
+  try {
+    const chorus = suggestPreviewStartSeconds(projectStore.getInstruments());
+    const start = chorus ?? Math.max(0, (Number(durationSeconds) || 0) / 3);
+    const blob = await generatePreviewMp3(audioFile, start);
+    projectStore.setPreviewAudio(new File([blob], "preview.mp3", { type: "audio/mpeg" }));
+    console.log("[songsterr-import] preview generated", { start, fromChorus: chorus !== null });
+  } catch (error) {
+    console.warn("[songsterr-import] preview skipped:", error);
+  }
+}
+
+/**
+ * Lyrics track from the syllables the main process read off the vocal track
+ * (src/songsterr/lyrics.js). Never fails the import.
+ *
+ * @param {object|null} lyrics - prepared.lyrics
+ * @param {number[]} scoreBarStarts - bar starts before sync
+ * @param {number[]} recordingBarStarts - prepared.measureStarts
+ * @param {number[]} audioIds
+ */
+function addSongsterrLyrics(lyrics, scoreBarStarts, recordingBarStarts, audioIds) {
+  if (!lyrics?.syllables?.length) return;
+  try {
+    const track = songsterrLyricsTrack({
+      name: lyrics.name,
+      syllables: lyrics.syllables,
+      scoreBarStarts,
+      recordingBarStarts,
+      audioIds,
+    });
+    projectStore.addLyricsTrack(track);
+    console.log("[songsterr-import] lyrics", { track: lyrics.name, lines: track.lines.length });
+  } catch (error) {
+    console.warn("[songsterr-import] lyrics skipped:", error);
+  }
+}
+
+/**
+ * Service artwork (usually JPEG) -> COVER_SIZE PNG data URL, stretched (no crop) and
+ * without smoothing, like every cover the editor stores. The editor saves it as cover.png.
+ *
+ * @param {Uint8Array} bytes
+ * @param {string} mime
+ */
+async function coverToPngDataUrl(bytes, mime) {
+  const bitmap = await createImageBitmap(new Blob([bytes], { type: mime || "image/jpeg" }));
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = COVER_SIZE;
+    canvas.height = COVER_SIZE;
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(bitmap, 0, 0, COVER_SIZE, COVER_SIZE);
+    return canvas.toDataURL("image/png");
+  } finally {
+    bitmap.close?.();
+  }
+}
+
+/**
+ * Album name/year and cover found by the main process (album-lookup.js), plus
+ * stage light colours from the cover — same as the PSARC import does.
+ * Nothing here may fail the import.
+ */
+async function applyAlbumAndCover(prepared) {
+  if (prepared.album?.name) {
+    projectStore.updateMeta({
+      album: String(prepared.album.name),
+      year: prepared.album.year ? String(prepared.album.year) : "",
+    });
+  }
+
+  if (!prepared.cover?.bytes) return;
+
+  try {
+    const dataUrl = await coverToPngDataUrl(prepared.cover.bytes, prepared.cover.mime);
+    projectStore.setCoverImage(dataUrl);
+
+    const colors = await extractAndAssignColors(dataUrl);
+    const currentLights = projectStore.getMetaSnapshot().lights;
+    projectStore.updateMeta({
+      lights: {
+        primary: { ...currentLights.primary, color: colors.primary },
+        secondary: { ...currentLights.secondary, color: colors.secondary },
+        accent: { ...currentLights.accent, color: colors.accent },
+      },
+    });
+  } catch (error) {
+    console.warn("[songsterr-import] cover skipped:", error);
+  }
+}
+
+/**
+ * Import a Songsterr song into the editor (Full edition).
+ *
+ * This half is source-neutral: everything Songsterr/YouTube-specific already
+ * happened in the Electron main process (electron/songsterr-ipc.cjs), which hands
+ * over a GP file, the recording and one audio time per bar. From here on it is
+ * the same flow as the PSARC import — the recording as one "Full song" track,
+ * parts through importTrackToProject, bars warped onto the recording by the
+ * shared sync-points core. Stems are made afterwards, in the background
+ * (src/components/StemSplit.vue replaces the mix with them).
+ *
+ * @param {object} params
+ * @param {object} params.prepared - result of musicEditorShell.songsterr.prepare()
+ * @param {Array<{ label: string, type: number, partIds: number[] }>} params.parts
+ *   one entry per part; several partIds = tracks merged into one part
+ * @param {import('@/platform/types.js').PsarcImportHooks} [params.hooks] - `$platform.psarcImport`
+ * @param {(message: string) => void} [params.onProgress]
+ * @returns {Promise<{ mixFile: File, songKey: string }>} the "Full song" track (input of a stem split)
+ */
+export async function importSongsterr({
+  prepared,
+  parts,
+  hooks = {},
+  onProgress = () => {},
+}) {
+  if (!prepared?.gpBytes || !prepared?.mp3Bytes) {
+    throw new Error(t("songsterr.errors.nothingPrepared"));
+  }
+  if (!Array.isArray(parts) || parts.length === 0) {
+    throw new Error(t("songsterr.errors.noParts"));
+  }
+
+  editorService.clear();
+  projectStore.setBeats([]);
+  projectStore.setBeatsOriginal([]);
+  projectStore.setMultiSyncPoints([]);
+
+  const { song, clip } = prepared;
+  // No `seconds` from the clip: its last bar point is not the end of the recording (It's My Life: 274 s on a
+  // 224.5 s recording, game T-259). The recording is measured below.
+  projectStore.updateMeta({
+    title: String(song?.title || ""),
+    artist: String(song?.artist || ""),
+  });
+  onProgress(t("songsterr.progress.coverAndAlbum"));
+  await applyAlbumAndCover(prepared);
+
+  const songKey = `songsterr_${song?.songId ?? "song"}`;
+  const mp3Blob = new Blob([prepared.mp3Bytes], { type: "audio/mpeg" });
+  const audioFile = new File([mp3Blob], `${songKey}_full.mp3`, { type: "audio/mpeg" });
+
+  // Saved into the song: stays English (docs/architecture/localization.md).
+  projectStore.addAudio(audioFile, "Full song");
+  const { seconds: songSeconds } = await refreshSongLength();
+  if (hooks.onAfterMainAudioImported) {
+    await hooks.onAfterMainAudioImported({
+      songKey,
+      audioFile,
+      mp3Blob,
+      cutSilence: false,
+      twoFilesMode: false,
+    });
+  }
+
+  const gpBytes = prepared.gpBytes instanceof Uint8Array ? prepared.gpBytes : new Uint8Array(prepared.gpBytes);
+  const gpFile = new File([gpBytes], "score.gp", { type: "application/octet-stream" });
+  projectStore.setScoreFile(gpFile, "score.gp");
+  const gpArrayBuffer = gpBytes.buffer.slice(gpBytes.byteOffset, gpBytes.byteOffset + gpBytes.byteLength);
+
+  const scoreIndexByPartId = new Map((prepared.tracks || []).map((track) => [track.partId, track.scoreIndex]));
+  const trackByPartId = new Map((prepared.tracks || []).map((track) => [track.partId, track]));
+
+  try {
+    // Load once with every track, so merged parts can render several at a time.
+    onProgress(t("songsterr.progress.loadingScore"));
+    await scoreService.loader.loadScore(gpArrayBuffer, [-1]);
+
+    for (const [index, part] of parts.entries()) {
+      onProgress(t("songsterr.progress.part", { index: index + 1, count: parts.length, name: part.label }));
+
+      const trackIndexes = part.partIds.map((partId) => scoreIndexByPartId.get(partId));
+      if (trackIndexes.some((value) => !Number.isInteger(value))) {
+        throw new Error(t("songsterr.errors.trackNotInScore", { name: part.label }));
+      }
+
+      // Merged parts take the sounds of their first track.
+      const headTrack = trackByPartId.get(part.partIds[0]);
+      const presets = buildSongsterrPresets({
+        schedule: headTrack?.sounds,
+        kind: KIND_BY_TYPE[part.type],
+        trackName: headTrack?.name || part.label,
+      });
+
+      const { instrumentIndex } = await importTrackToProject({
+        source: gpArrayBuffer,
+        trackIndex: trackIndexes[0],
+        trackIndexes: trackIndexes.length > 1 ? trackIndexes : null,
+        instrumentType: part.type,
+        capo: headTrack?.capo || 0,
+        trackName: part.label,
+        presets,
+        audioIds: [],
+        useLoadedScore: true,
+      });
+
+      // Keyboards and drums have no strings; alphaTab reports a made-up guitar tuning.
+      if (!isStringInstrumentType(part.type) && projectStore._instruments[instrumentIndex]) {
+        projectStore._instruments[instrumentIndex].tuning = [];
+      }
+    }
+  } finally {
+    scoreService.loader.clear();
+  }
+
+  // Bar starts on the score's own tempo, before the bars are warped.
+  const scoreBarStarts = (projectStore.getBeats() || []).map((bar) => Number(bar?.data?.[0]));
+
+  onProgress(t("songsterr.progress.fittingBars"));
+  const { beats: nextBeats, syncPoints } = computeSyncPoints({
+    beats: projectStore.getBeats(),
+    instruments: projectStore.getInstruments(),
+    originalMeasureStarts: prepared.measureStarts,
+  });
+  projectStore.setBeats(nextBeats);
+  projectStore.setMultiSyncPoints(syncPoints);
+
+  addSongsterrLyrics(prepared.lyrics, scoreBarStarts, prepared.measureStarts, []);
+
+  onProgress(t("songsterr.progress.cuttingPreview"));
+  await applyAutoPreview(audioFile, songSeconds ?? clip?.endsAt);
+  return { mixFile: audioFile, songKey };
+}

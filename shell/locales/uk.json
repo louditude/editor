@@ -1,0 +1,16 @@
+{
+  "updateTitle": "Оновлення Louditude Editor до {version}",
+  "installerTitle": "Louditude Editor {version} потребує нового інсталятора",
+  "installerStatus": "Завантажте й установіть його, а потім знову запустіть редактор. Доти працюватиме поточна версія.",
+  "checkingFiles": "Перевірка файлів…",
+  "copyingFiles": "Копіювання файлів…",
+  "progress": "{done} з {total} МБ",
+  "starting": "Запуск…",
+  "startingCurrent": "Запуск поточної версії…",
+  "failed": "Оновлення не вдалося ({message}). Запуск поточної версії…",
+  "skip": "Пропустити",
+  "downloadInstaller": "Завантажити інсталятор",
+  "continue": "Продовжити",
+  "couldNotStart": "Не вдалося запустити редактор.\n\n{message}",
+  "filesMissing": "Файли редактора відсутні. Перевстановіть Louditude Editor."
+}

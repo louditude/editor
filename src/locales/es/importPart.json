@@ -1,0 +1,20 @@
+{
+  "importPart": {
+    "title": "Importar parte",
+    "scoreFile": "Archivo de partitura (GP, GP5, GPX, GP3, GP4, MusicXML)",
+    "scoreTrack": "Pista de la partitura",
+    "type": "Tipo",
+    "trackFallback": "Pista {n}",
+    "noAudioReference": "Sin referencia de audio",
+    "hideDynamics": "Ocultar las dinámicas en la partitura (p, mf, f…)",
+    "continue": "Continuar",
+    "import": "Importar",
+    "errors": {
+      "wrongMusicXml": "Archivo MusicXML incorrecto",
+      "readMusicXmlFailed": "No se pudo leer el archivo MusicXML",
+      "noTracks": "No se encontraron pistas en el archivo",
+      "parseFailed": "No se pudo analizar el archivo: {error}",
+      "importFailed": "No se pudo importar la parte: {error}"
+    }
+  }
+}

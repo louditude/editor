@@ -1,0 +1,47 @@
+{
+  "checklist": {
+    "title": "Pasos de la canción",
+    "requiredDone": "Obligatorios: {count}",
+    "hide": "Ocultar la lista de pasos",
+    "optional": "opcional",
+    "save": "Guardar canción",
+    "saveHint": "Crea un .sngzip; ponlo en la carpeta Mods del juego.",
+    "items": {
+      "info": {
+        "title": "Título y artista",
+        "hint": "La lista de canciones del juego los muestra, y el archivo lleva su nombre.",
+        "action": "Editar datos de la canción"
+      },
+      "audio": {
+        "title": "Audio",
+        "hint": "La grabación de la canción. Con pistas separadas por instrumento (stems), el juego puede silenciar la parte que tocas.",
+        "hintSeveral": "Cada parte puede sonar sobre su propia pista. Elige la pista que oyes en las filas de la izquierda.",
+        "action": "Añadir pista de audio"
+      },
+      "parts": {
+        "title": "Partes para tocar",
+        "hint": "Guitarra, bajo, teclado o batería desde un archivo Guitar Pro / MusicXML. Cada parte se convierte en un arreglo en el juego.",
+        "action": "Importar parte"
+      },
+      "sync": {
+        "title": "Notas a tiempo",
+        "hint": "Reproduce la canción con el metrónomo. Donde las notas se separen de la grabación, detente en un tiempo y pulsa {addSync}; luego arrastra el marcador verde hasta el golpe. Si todo coincide ya, omite este paso."
+      },
+      "cover": {
+        "title": "Portada y fragmento",
+        "hint": "La lista de canciones muestra la portada y reproduce el fragmento mientras la canción está seleccionada.",
+        "action": "Añadir portada y fragmento"
+      },
+      "lyrics": {
+        "title": "Letra",
+        "hint": "Líneas que se muestran durante la canción. Impórtalas de la partitura, de un PSARC o de texto plano.",
+        "action": "Editar letra"
+      },
+      "lights": {
+        "title": "Luces del escenario",
+        "hint": "Por defecto, las luces laten con el pulso. Añade cambios de luz para variar los colores en el estribillo o en el solo.",
+        "action": "Editar luces"
+      }
+    }
+  }
+}

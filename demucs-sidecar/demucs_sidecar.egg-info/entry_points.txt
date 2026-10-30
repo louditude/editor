@@ -1,0 +1,2 @@
+[console_scripts]
+demucs-sidecar = demucs_sidecar.cli:entry_main

@@ -1,0 +1,24 @@
+{
+  "intro": {
+    "product": "Éditeur de morceaux",
+    "tagline": "Audio, parties, paroles et éclairage de scène dans un seul fichier de morceau pour le jeu.",
+    "open": {
+      "title": "Ouvrir un morceau",
+      "text": "Un .sngzip enregistré auparavant"
+    },
+    "new": {
+      "title": "Nouveau morceau",
+      "text": "À partir de votre propre enregistrement"
+    },
+    "psarc": {
+      "title": "Import PSARC",
+      "text": "Un morceau de Rocksmith 2014"
+    },
+    "songsterr": {
+      "title": "Import Songsterr",
+      "text": "Tablatures et audio depuis un lien"
+    },
+    "dropHint": "ou déposez un fichier .sngzip ou .psarc n’importe où",
+    "dropOverlay": "Déposez un fichier .sngzip ou .psarc"
+  }
+}

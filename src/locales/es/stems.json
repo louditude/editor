@@ -1,0 +1,60 @@
+{
+  "stems": {
+    "title": "Separar en stems",
+    "titleInstalling": "Preparando la separación en stems",
+    "titleProbing": "Midiendo este PC",
+    "titleFailed": "Falló la separación en stems",
+    "setupDownload": "Separar en stems requiere una descarga única de {size} ({variant}). Se guarda en tu carpeta de usuario y sirve para todas las canciones.",
+    "installAmount": "{done} de {total}",
+    "probeIntro": "Cronometrando ambos modelos de separación con unos segundos de la canción.",
+    "startingEngine": "Iniciando el motor",
+    "probeStep": "Modelo {step} de {steps}",
+    "bestQuality": "Mejor calidad",
+    "etaOnThisComputer": "{eta} en este PC",
+    "bestQualityHint": "Guitarra y piano limpios. Cuando toca el guitarrista, el teclado y el resto de la banda se quedan en la mezcla.",
+    "fast": "Rápido",
+    "fastHint": "Los mismos 6 stems, más toscos: la guitarra, el piano y el resto se mezclan entre sí, y el piano suave puede perderse.",
+    "previewLabel": "Escucha {seconds} s de la guitarra:",
+    "previewBest": "mejor",
+    "previewFast": "rápido",
+    "editorWaits": "El editor espera hasta que los stems estén listos (puedes detenerlo).",
+    "lowMemory": "Lo más probable es que el PC se quedara sin memoria.",
+    "lowMemoryAdvice": "Cierra otros programas (juegos, Unreal Editor, pestañas del navegador, DAW) para liberar memoria y vuelve a intentarlo.",
+    "keepsFullMix": "La canción conserva la mezcla completa.",
+    "download": "Descargar",
+    "start": "Empezar",
+    "running": "Separando en stems",
+    "runningHint": "Los stems reemplazan la mezcla completa cuando estén listos. Mantén el editor abierto.",
+    "stopGuitarSplit": "Detener la separación de guitarras",
+    "stopSplitting": "Detener la separación",
+    "thisSong": "esta canción",
+    "queued": "Esperando a que termine la separación anterior",
+    "saving": "Guardando los stems",
+    "splittingGuitars": "Separando las guitarras por parte · {percent} %",
+    "progress": "{percent} % · quedan {remaining}",
+    "busyRunning": "Los stems de «{title}» aún se están creando (quedan {remaining}).",
+    "busySetup": "Se están preparando los stems de «{title}».",
+    "added": "Stems añadidos a «{title}».",
+    "dropped": "Se descartaron los stems de «{title}»: la canción ya no está abierta.",
+    "guitarNotes": {
+      "stopped": "Se detuvo la separación de guitarras: las guitarras quedan en una sola pista.",
+      "fewParts": "Las guitarras quedan en una sola pista: la canción tiene menos de dos partes de guitarra con notas.",
+      "noRoom": "Las guitarras quedan en una sola pista: la canción no tiene sitio para más pistas de audio.",
+      "failed": "Las guitarras quedan en una sola pista: {error}",
+      "tracks": "Pista de guitarra: {names}. | Pistas de guitarra: {names}."
+    },
+    "unknownError": "Error desconocido",
+    "duration": {
+      "underMinute": "menos de un minuto",
+      "minutes": "unos {minutes} min",
+      "hours": "unas {hours} h",
+      "hoursMinutes": "unas {hours} h {minutes} min"
+    },
+    "megabytes": "{value} MB",
+    "gigabytes": "{value} GB",
+    "errors": {
+      "missingStems": "La separación en stems no devolvió el stem {stems} | La separación en stems no devolvió los stems {stems}",
+      "noGuitarTracks": "La separación de guitarras no devolvió ninguna pista"
+    }
+  }
+}

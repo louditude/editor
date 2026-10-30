@@ -1,0 +1,19 @@
+{
+  "app": {
+    "processing": "Traitement…",
+    "stopSplit": {
+      "newSong": "L’arrêter et commencer un nouveau morceau ?",
+      "openSong": "L’arrêter et ouvrir un autre morceau ?",
+      "saveWithMix": "Enregistrer maintenant avec le mix complet ? Enregistrez à nouveau une fois les stems ajoutés."
+    },
+    "confirmImportClearsSync": "Continuer ? Tous les points de synchro seront supprimés. Les notes et les positions des temps reprendront leurs valeurs par défaut.",
+    "savedWithWarnings": "Le morceau a été enregistré. Vérifiez les points suivants :\n\n{warnings}",
+    "errors": {
+      "openFailed": "Impossible d’ouvrir le morceau : {error}",
+      "saveFailed": "Le morceau n’a pas été enregistré : {error}",
+      "songsterrImportFailed": "Échec de l’import depuis Songsterr : {error}",
+      "psarcImportFailed": "Échec de l’import du PSARC : {error}",
+      "unknown": "Erreur inconnue"
+    }
+  }
+}

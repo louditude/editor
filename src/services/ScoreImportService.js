@@ -1,0 +1,102 @@
+import { scoreService } from "@/services/ScoreService";
+import { projectStore } from "@/store/project";
+import { generateInstrumentLoudnessCurve } from "@/utils/loudnessAnalysis";
+import { suggestDifficultyLevel } from "@/services/difficulty/DifficultyEstimator";
+import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { isPercussionTrack } from "@/services/drums/drumHits";
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+export function resolveInstrumentTypeFromTrack(track, fallbackName = "") {
+  if (isPercussionTrack(track)) return INSTRUMENT_TYPE.DRUMS;
+  const trackName = String(track?.name || fallbackName || "").toLowerCase();
+  const hasFourStringTuning = track?.staves?.[0]?.tuning?.length === 4;
+  return hasFourStringTuning || trackName.includes("bass") ? 2 : 1;
+}
+
+/**
+ * Adds one part to the project from a score track.
+ *
+ * `trackIndexes` (2+ entries) builds a single part out of several tracks, e.g.
+ * a piano written as separate left-hand and right-hand tracks; their notes are
+ * merged and the sheets show them together. It needs the score already loaded
+ * with all tracks (`useLoadedScore: true`).
+ */
+export async function importTrackToProject({
+  source,
+  trackIndex,
+  trackIndexes = null,
+  instrumentType,
+  capo = 0,
+  trackName = "",
+  presets = [],
+  hz = 440,
+  audioIds = [],
+  useLoadedScore = false,
+}) {
+  const isMerged = Array.isArray(trackIndexes) && trackIndexes.length > 1;
+  if (isMerged && !useLoadedScore) {
+    throw new Error("Merging tracks needs the score loaded with all tracks (useLoadedScore).");
+  }
+
+  const result = isMerged
+    ? await scoreService.calculateMergedData(trackIndexes, instrumentType)
+    : await scoreService.calculateData(source, trackIndex, instrumentType, {
+        useLoadedScore,
+      });
+  // A drum staff may still carry a default string tuning; drums have none.
+  let tuning = Array.isArray(result?.tuning) && instrumentType !== INSTRUMENT_TYPE.DRUMS ? result.tuning : [];
+
+  if (capo > 0 && tuning.length > 0) {
+    tuning = tuning.map((value) => Math.max(0, Number(value) - capo));
+  }
+
+  projectStore.addInstrument(
+    instrumentType,
+    result.notes,
+    result.sheets,
+    tuning,
+    result.measures,
+    hz,
+    capo,
+    trackName,
+    presets,
+    audioIds,
+    {
+      sheetLayout: result.sheetLayout,
+      scoreTracks: result.scoreTracks,
+    }
+  );
+
+  const instrumentIndex = projectStore._instruments.length - 1;
+
+  // Preselect the difficulty from the notes (the author can change it in Edit Instrument).
+  // The track's own score beats, not the project's: those may already be synced to audio.
+  projectStore._instruments[instrumentIndex].difficulty = suggestDifficultyLevel({
+    type: instrumentType,
+    notes: result.notes,
+    beats: result?.beats,
+  });
+
+  projectStore.initializeBeatsIfEmpty(clone(result?.beats));
+
+  try {
+    const { loudnessCurve, loudnessCurveSource } = await generateInstrumentLoudnessCurve(
+      audioIds,
+      projectStore._audios
+    );
+    if (loudnessCurve) {
+      projectStore._instruments[instrumentIndex].loudnessCurve = loudnessCurve;
+      projectStore._instruments[instrumentIndex].loudnessCurveSource = loudnessCurveSource;
+    }
+  } catch (error) {
+    console.warn("Loudness curve generation failed during import:", error);
+  }
+
+  return {
+    instrumentIndex,
+    result,
+  };
+}

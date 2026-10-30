@@ -1,0 +1,13 @@
+{
+  "header": {
+    "product": "Editor",
+    "editSongInfo": "Edit song info",
+    "new": "New",
+    "open": "Open",
+    "songInfo": "Song info",
+    "lights": "Lights",
+    "checklist": "Checklist",
+    "save": "Save",
+    "untitledSong": "Untitled song"
+  }
+}

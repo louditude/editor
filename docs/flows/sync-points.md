@@ -1,0 +1,96 @@
+---
+title: Sync Points & Start-Beat Shift
+type: workflow
+status: stable
+code:
+  - src/components/AppContent.vue
+  - src/composables/useWaveform.js
+  - src/utils/timeScaling.js
+  - src/services/psarc-sync-points.js
+  - src/services/start-beat-shift.js
+  - src/components/Modals/StartBeatShift.vue
+  - src/store/project.js
+related:
+  - flows/import-psarc.md
+  - formats/notes-json.md
+  - formats/sngzip.md
+  - testing/psarc-verify.md
+last_verified: 2026-10-29 @ b93c446
+---
+
+# Sync Points & Start-Beat Shift
+
+Imported notes are timed by the score's tempo map; the audio rarely matches it exactly. **Sync points** are anchors on the waveform: moving one stretches all note times, note durations, measures and beats between its neighbors so the notation lands on the audio. PSARC import places them automatically; manual projects place them by hand.
+
+**When:** notes drift from the audio (manual imports), or after a PSARC import to fine-tune.
+
+## Core math (`src/utils/timeScaling.js`)
+
+`rescaleTime(value, { leftBorder, rightBorder, oldStart, newStart })`:
+
+- `value == oldStart` → `newStart`.
+- Outside `(leftBorder, rightBorder)` → unchanged.
+- In `[leftBorder, oldStart)` → linearly mapped to `[leftBorder, newStart)`; in `(oldStart, rightBorder]` → to `(newStart, rightBorder]`.
+- Edge mode: when a border equals the global min/max note time, that side is shifted instead of stretched.
+
+`scaleAllInstrumentNotes` applies it to every instrument's group `time`, note `time`/`duration` (via start and end), and `measures`. `scaleBeats` applies it to every `_beats[].data` value. Both mutate in place. Manual sync (`AppContent.moveNotes`) also calls `scaleLyrics` (`src/services/LyricsService.js`), which moves only lyrics tracks with `timing: "score"`; PSARC lyrics are already in audio time and stay put (`formats/lyrics.md`).
+
+## Manual workflow (`AppContent.vue`)
+
+1. Pick a part (its lane in PARTS) and play: the part's preview sounds with the audio, so the notes are heard against the recording. Seek to the moment a bar/note should start; **Add sync** in the transport (`placeSyncPoint`, always shown since 2026-10-29; before it appeared only with a part picked) adds a Peaks.js point `sync-<n>` (green handle and line, no label) at the current time and appends `{ start }`.
+   With no part picked it adds nothing and says "Pick a part first: click it in PARTS. Sync lines its notes up with the audio, so play the song and listen to both." (owner: without the original notes there is nothing to sync by).
+2. Drag the point. `pointMoved` computes borders = nearest other sync points (or the min/max note times) and puts a move outside them back ("A sync point cannot move past its neighbours", a snackbar; a bare "Wrong action" alert before 2026-10-29).
+3. Notes, measures and beats in both neighboring segments are rescaled; `start` is updated.
+4. **Remove sync points** drops the anchors but keeps the current timing. **Clear all sync points** restores `notes ← notesOriginal` and `_beats ← _beatsOriginal`.
+
+The first point therefore shifts everything before/after it; each additional point divides the timeline into independently stretched segments.
+
+## Automatic workflow (PSARC, `applyPsarcSyncPoints`)
+
+Pure function in `src/services/psarc-sync-points.js`, shared verbatim with `tools/psarc-verify` (do not fork it). Input: current `beats`, `instruments`, and `originalMeasureStarts` (true audio time of each bar, from RS2014 ebeats, already trimmed/shifted by the import).
+
+1. For bar `i` in `0 … min(importedBars, sourceBars) − 1`: add a sync point at the current bar start, then move it to `originalMeasureStarts[i]`, clamped between its neighbors.
+2. Skip the move if any segment would be scaled by more than **3×** (**10×** in the last 8 bars).
+3. Add an end point after the last bar and move it to the source end (limit 20×) so the tail is stretched too.
+4. Return `{ beats, instruments, syncPoints }`; the store adapter saves beats and sync points (`reg: null`).
+
+## Start-beat shift (`src/services/start-beat-shift.js`)
+
+Some charts put bar lines a whole beat off the real downbeat; notes are still at the right audio time, but bars, metronome accents and the partitura are wrong. Fingerprint: the first (count-in) bar is **squeezed**.
+
+| Function | Purpose |
+|---|---|
+| `detectStartBeatShiftFromStarts(starts)` | `ratio = firstBarDuration / median(bar 2–33 durations)`; `squeezed` when `ratio < 0.9`. Needs ≥ 5 starts. |
+| `guessStartBeatShiftFromStarts(starts, firstNoteTime, 4)` | Beat phase of the first note inside its bar, rounded — a suggestion only (wrong for pickup starts). |
+| `shiftSongEbeats(ebeats, n)` | Rotate which ebeats are bar starts (`Measure ≥ 0`) by `n` beats; bar lengths kept; the first `n` orphan beats become non-bar beats. |
+
+The integer is not recoverable from the file, so it is a human decision: the modal field (`startBeatShift`) or the `StartBeatShift.vue` dialog ("Start bar is shifted"). The same shift must be applied to the GP5 conversion and to the sync grid — see `flows/import-psarc.md`.
+
+## Verify
+
+- Metronome accents fall on the downbeats; the cursor on the sheet reaches each bar line as the audio does.
+
+## Playback: metronome and part preview
+
+While the song plays (`AppContent.initWatchLoop`, a 30 ms loop), the metronome (`useMetronome`) and the selected part's preview (`usePiano`: sines, the synthesized kit for drums) are scheduled up to 150 ms ahead on their Web Audio clock (`createSongScheduler`, `src/utils/playbackScheduler.js`): each sound at the context time that leaves the speakers together with its song time (`getOutputTimestamp`, so the two output paths' latencies cancel out). A sound found more than 50 ms late (the page stalled) is skipped. A pause or a seek (the element's `pause` / `seeking` events) silences what is already scheduled.
+
+Measured 2026-10-23 on Windows (loopback recording of a click track against the metronome, Guns For Hands): **+72 ms late, 56–90 ms, before; +1.4 ms, spread 0.4 ms, after**; the drum preview against the kicks −1.4 ms, spread 1.5 ms. Before, a 30 ms timer played a sound once the song had passed it (0–30 ms late plus timer jitter) and on top of that the Web Audio output latency, while the waveform showed everything on the beat. Test: `tests/playback-scheduler.js`.
+
+> [!GOTCHA] Sync points moved by ear against the metronome before 2026-10-23 may sit early (to meet the late clicks); the waveform was always right. Check such projects against the waveform peaks.
+- For PSARC: `node tools/psarc-verify/verify.mjs` → the "sync (abs)" metric ≈ 0 ms.
+
+## Waveform view and note overlay
+
+The waveform (`createWaveform` in `src/composables/useWaveform.js`) is a Peaks.js zoomview plus its built-in scrollbar; the notes of the selected instrument and the beat lines (`AppContent.drawBeatsOnCanvas`, the first beat of each group darker) are drawn by `AppContent.drawNotesOnCanvas` on a separate canvas on top, mapped with the zoomview's visible time range. Only the sync points are Peaks points (they are dragged); until 2026-10-29 every beat was a Peaks point marker too, hundreds per song rebuilt on every track switch. Since 2026-10-29 it sits in the active audio track's lane, and every other lane follows its visible window (`architecture/ui-theme.md`). Peaks.js sizes its Konva stages once at init, so `AppContent.attachWaveformResizeObserver` watches `waveformWrapper` with a `ResizeObserver` and, once per animation frame, calls `fitToContainer()` on the zoomview and the scrollbar, then redraws the notes. The zoom (auto or seconds) is kept across a resize.
+
+`createWaveform` waits (up to 3 s) for its container to have a size before `Peaks.init`, which refuses a hidden container; a newer `createWaveform` or a `destroyWaveform` drops a waveform still waiting. Each track switch reuses one `AudioContext` (`sharedAudioContext`); a new one per switch piled up until the browser's limit.
+
+**Waveform cache (2026-10-29).** Peaks no longer decodes the audio itself: `buildWaveformData` decodes the file once and builds its peaks (8-bit, `BASE_SCALE` 32 samples a pixel, the finest zoom) in waveform-data's worker, and keeps the binary data per audio `Blob` in a `WeakMap`; `Peaks.init` gets it as `waveformData.arraybuffer`. Once the first waveform shows, `prefetchWaveforms` builds the other tracks' waveforms one at a time in the background. A replaced file (stems applied, a track edited) is a new `Blob` and is built again; a failed build is not cached. The zoom warm-up (up to 32 synchronous `setZoom` calls after every init, ≈ 120 ms of frozen UI) is gone: measured zoom changes cost the same without it. Measured on Do I Wanna Know (7 tracks, 4:30, Light build, headless Chrome, part selected): switching tracks showed the new waveform after 650–1230 ms with the page frozen 150–300 ms; now 47–72 ms and ≈ 25 ms. When the sync points are cleared outside the view (lyrics from the score, Import part), `AppContent` redraws the markers (`syncPointCount` watcher): the stale ones made the next **Add Sync** fail with Peaks' "duplicate id" until a reload (before 2026-10-23).
+
+## Pitfalls
+
+> [!GOTCHA] There is no undo (removed 2026-10-29; it never worked). A bad drag is fixed by dragging back, or by **Clear sync (n)**: at the right end of the transport, away from Add sync, shown only with sync points, and it asks first ("Clear all sync points? … This cannot be undone.", Keep them / Clear sync).
+
+> [!GOTCHA] **Clear all sync points** restores notes and beats but not `instrument.measures`, which stay at their synced values.
+
+> [!GOTCHA] Importing another instrument while sync points exist forces a reset (confirm dialog) because `addInstrument` clears the anchors without undoing the stretch.

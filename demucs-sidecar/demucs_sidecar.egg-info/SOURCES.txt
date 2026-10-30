@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+demucs_sidecar/__init__.py
+demucs_sidecar/__main__.py
+demucs_sidecar/cli.py
+demucs_sidecar.egg-info/PKG-INFO
+demucs_sidecar.egg-info/SOURCES.txt
+demucs_sidecar.egg-info/dependency_links.txt
+demucs_sidecar.egg-info/entry_points.txt
+demucs_sidecar.egg-info/requires.txt
+demucs_sidecar.egg-info/top_level.txt

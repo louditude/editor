@@ -1,0 +1,19 @@
+{
+  "app": {
+    "processing": "Procesando…",
+    "stopSplit": {
+      "newSong": "¿Detenerla y crear una canción nueva?",
+      "openSong": "¿Detenerla y abrir otra canción?",
+      "saveWithMix": "¿Guardar ahora con la mezcla completa? Vuelve a guardar cuando se añadan los stems."
+    },
+    "confirmImportClearsSync": "¿Seguro? Se quitarán todos los puntos de sincronización. Las notas y las posiciones de los tiempos volverán a sus valores predeterminados.",
+    "savedWithWarnings": "La canción se guardó. Revisa:\n\n{warnings}",
+    "errors": {
+      "openFailed": "No se pudo abrir la canción: {error}",
+      "saveFailed": "La canción no se guardó: {error}",
+      "songsterrImportFailed": "No se pudo importar de Songsterr: {error}",
+      "psarcImportFailed": "No se pudo importar el PSARC: {error}",
+      "unknown": "Error desconocido"
+    }
+  }
+}

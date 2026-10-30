@@ -1,0 +1,8 @@
+{
+  "media": {
+    "errors": {
+      "noAudioForLoudness": "No audio provided for loudness analysis.",
+      "decodedAudioEmpty": "Decoded audio is empty."
+    }
+  }
+}

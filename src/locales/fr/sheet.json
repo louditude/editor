@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "La police musicale « {family} » n’est pas chargée ; la partition afficherait des cases vides",
+      "pageEncoding": "Échec de l’encodage d’une page de partition"
+    }
+  }
+}

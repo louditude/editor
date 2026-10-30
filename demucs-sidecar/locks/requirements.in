@@ -1,0 +1,6 @@
+# Top-level packages of the stem engine (see locks/README.md for how the per-platform locks are made).
+demucs==4.0.1
+einops>=0.8
+rotary-embedding-torch==0.6.5
+# Static ffmpeg for the editor (audio in and out), so no system install is needed.
+imageio-ffmpeg==0.6.0

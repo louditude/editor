@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "Music font '{family}' is not loaded; the sheet would show empty boxes",
+      "pageEncoding": "Sheet page encoding failed"
+    }
+  }
+}

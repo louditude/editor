@@ -1,0 +1,14 @@
+{
+  "content": {
+    "clearSync": {
+      "title": "Alle Sync-Punkte löschen?",
+      "text": "Der Sync-Punkt wird entfernt, und Noten, Schläge und Songtext mit Noten-Timing springen an ihre Stelle aus der Notendatei zurück. Das lässt sich nicht rückgängig machen. | Alle {count} Sync-Punkte werden entfernt, und Noten, Schläge und Songtext mit Noten-Timing springen an ihre Stelle aus der Notendatei zurück. Das lässt sich nicht rückgängig machen.",
+      "keep": "Behalten | Behalten",
+      "confirm": "Sync löschen"
+    },
+    "notices": {
+      "pickPartFirst": "Wähle zuerst einen Part: Klick ihn unter {section} an. Sync richtet seine Noten am Audio aus, also spiel den Song ab und hör auf beides.",
+      "syncPointBlocked": "Ein Sync-Punkt kann nicht an seinen Nachbarn vorbei: Er ist zurückgesprungen."
+    }
+  }
+}

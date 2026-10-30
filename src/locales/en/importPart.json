@@ -1,0 +1,20 @@
+{
+  "importPart": {
+    "title": "Import part",
+    "scoreFile": "Score file (GP, GP5, GPX, GP3, GP4, MusicXML)",
+    "scoreTrack": "Track in the score",
+    "type": "Type",
+    "trackFallback": "Track {n}",
+    "noAudioReference": "No reference to audio",
+    "hideDynamics": "Hide dynamics marks on the sheet (p, mf, f…)",
+    "continue": "Continue",
+    "import": "Import",
+    "errors": {
+      "wrongMusicXml": "Wrong MusicXML File",
+      "readMusicXmlFailed": "Failed to read MusicXML file",
+      "noTracks": "No tracks found in file",
+      "parseFailed": "Failed to parse file: {error}",
+      "importFailed": "Could not import the part: {error}"
+    }
+  }
+}

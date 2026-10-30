@@ -1,0 +1,19 @@
+{
+  "app": {
+    "processing": "Wird verarbeitet…",
+    "stopSplit": {
+      "newSong": "Trennung abbrechen und einen neuen Song beginnen?",
+      "openSong": "Trennung abbrechen und einen anderen Song öffnen?",
+      "saveWithMix": "Jetzt mit dem vollen Mix speichern? Speichere erneut, sobald die Stems da sind."
+    },
+    "confirmImportClearsSync": "Bist du sicher? Alle Sync-Punkte werden entfernt. Noten und Schlagpositionen werden auf ihre Standardwerte zurückgesetzt.",
+    "savedWithWarnings": "Der Song wurde gespeichert. Bitte prüfe:\n\n{warnings}",
+    "errors": {
+      "openFailed": "Der Song konnte nicht geöffnet werden: {error}",
+      "saveFailed": "Der Song wurde nicht gespeichert: {error}",
+      "songsterrImportFailed": "Import aus Songsterr fehlgeschlagen: {error}",
+      "psarcImportFailed": "PSARC-Import fehlgeschlagen: {error}",
+      "unknown": "Unbekannter Fehler"
+    }
+  }
+}

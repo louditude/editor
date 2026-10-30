@@ -1,0 +1,1452 @@
+<template>
+  <div class="editor-main">
+    <!-- Transport: play, time, zoom, sync and the three volumes -->
+    <div class="transport lt-panel">
+      <button
+        type="button"
+        class="transport__play"
+        :class="{ 'is-playing': playing }"
+        :disabled="!hasWaveform"
+        :title="playing ? $t('transport.pause') : $t('transport.play')"
+        @click="playPause"
+      >
+        <v-icon :icon="playing ? 'mdi-pause' : 'mdi-play'" size="30"></v-icon>
+      </button>
+      <div class="transport__time">
+        <TabularText class="transport__now" :text="formatTime(playTime)" />
+        <span class="transport__total">/ <TabularText :text="formatTime(duration)" /></span>
+      </div>
+
+      <div class="transport__group transport__zoom">
+        <v-icon icon="mdi-magnify-minus-outline" size="18" class="transport__icon"></v-icon>
+        <v-slider v-model="zoom" min="1" :max="zoomSliderMax" hide-details density="compact"></v-slider>
+        <v-icon icon="mdi-magnify-plus-outline" size="18" class="transport__icon"></v-icon>
+      </div>
+
+      <div class="transport__group">
+        <v-btn
+          color="primary"
+          size="small"
+          prepend-icon="mdi-map-marker-plus"
+          :disabled="!hasWaveform"
+          :title="$t('transport.addSyncHint')"
+          @click="placeSyncPoint"
+        >{{ $t("transport.addSync") }}</v-btn>
+      </div>
+
+      <div class="transport__spacer"></div>
+
+      <div class="transport__volumes">
+        <label class="transport__volume" :title="$t('transport.volume.audioHint')">
+          <span class="lt-caption">{{ $t("transport.volume.audio") }}</span>
+          <v-slider v-model="volAudio" min="0" max="1" hide-details density="compact"></v-slider>
+        </label>
+        <label class="transport__volume" :title="$t('transport.volume.partHint')">
+          <span class="lt-caption">{{ $t("transport.volume.part") }}</span>
+          <v-slider v-model="volInstrument" min="0" max="1" hide-details density="compact"></v-slider>
+        </label>
+        <label class="transport__volume" :title="$t('transport.volume.clickHint')">
+          <span class="lt-caption">{{ $t("transport.volume.click") }}</span>
+          <v-slider v-model="volMetronome" min="0" max="1" hide-details density="compact"></v-slider>
+        </label>
+      </div>
+
+      <!-- Far from Add sync, and it asks first: it throws away all the manual sync work (owner, 2026-10-29). -->
+      <div v-if="syncPointCount" class="transport__group">
+        <v-btn variant="text" size="small" prepend-icon="mdi-delete-sweep-outline" class="transport__clear" @click="confirmClearSync = true">
+          {{ $t("transport.clearSync", { count: syncPointCount }) }}
+        </v-btn>
+      </div>
+    </div>
+
+    <!-- Track lanes: every lane shows the same time window as the waveform; the active audio track is the waveform -->
+    <div class="lanes lt-panel">
+      <template v-for="row in laneRows" :key="row.key">
+        <div v-if="row.kind === 'section'" class="lanes__section" :style="{ gridRow: row.row }">
+          <span class="lt-caption">{{ row.title }}</span>
+          <v-btn v-if="row.action" size="x-small" variant="text" :prepend-icon="row.icon" :disabled="row.disabled" @click="$emit(row.action)">
+            {{ row.actionLabel }}
+          </v-btn>
+        </div>
+        <template v-else>
+          <div
+            class="lane__head"
+            :class="[`lane--${row.kind}`, { 'is-active': row.active }]"
+            :style="{ gridRow: row.row }"
+            @click="selectLane(row)"
+            @dblclick="openLane(row)"
+          >
+            <span class="lane__dot"></span>
+            <div class="lane__names">
+              <div class="lane__name" :title="row.title">{{ row.title }}</div>
+              <div v-if="row.subtitle" class="lane__sub">{{ row.subtitle }}</div>
+              <v-btn
+                v-if="row.splittable"
+                size="small"
+                variant="outlined"
+                prepend-icon="mdi-call-split"
+                class="lane__split"
+                @click.stop="$emit('split-audio', row.index)"
+              >{{ $t("lanes.splitIntoStems") }}</v-btn>
+            </div>
+            <v-btn
+              icon="mdi-pencil"
+              variant="text"
+              size="x-small"
+              class="lane__edit"
+              :title="row.editTitle"
+              @click.stop="$emit(row.editEvent, row.index)"
+            ></v-btn>
+          </div>
+          <div
+            v-if="!(row.kind === 'audio' && row.active)"
+            class="lane__body"
+            :class="[`lane--${row.kind}`, { 'is-active': row.active }]"
+            :style="{ gridRow: row.row }"
+            @click="selectLane(row)"
+            @dblclick="openLane(row)"
+          >
+            <LaneWaveform v-if="row.kind === 'audio'" :file="row.file" :start="viewStart" :end="viewEnd" />
+            <LaneNotes
+              v-else-if="row.kind === 'part'"
+              :instrument="row.instrument"
+              :start="viewStart"
+              :end="viewEnd"
+              :active="row.active"
+              :revision="notesRevision"
+            />
+            <LaneLyrics v-else-if="row.kind === 'lyrics'" :track="row.track" :start="viewStart" :end="viewEnd" />
+          </div>
+        </template>
+      </template>
+
+      <!-- The active audio track: the Peaks waveform with the part's notes on top, in its lane's row -->
+      <div class="lane__waveform" :style="{ gridRow: activeAudioRow }" v-show="selectedAudio > -1">
+        <div ref="waveformWrapper" class="waveform-wrapper" :class="{ 'is-loading': waveformInitializing }">
+          <div class="waveform-main">
+            <div ref="zoomviewContainer" id="zoomview-container"></div>
+            <canvas ref="notesCanvas" class="waveform-notes-canvas"></canvas>
+          </div>
+          <div
+            ref="waveformScrollbarContainer"
+            id="waveform-scrollbar"
+            class="waveform-scrollbar"
+            aria-hidden="true"
+          ></div>
+        </div>
+        <audio ref="audioElement" style="display:none"></audio>
+      </div>
+      <div v-if="selectedAudio < 0 && audioLaneCount" class="lanes__pick" :style="{ gridRow: `${firstAudioRow} / span ${audioLaneCount}` }">
+        {{ $t("lanes.pickAudio") }}
+      </div>
+
+      <!-- One playhead across all lanes -->
+      <div class="lanes__playhead-layer" :style="{ gridRow: `1 / span ${laneRowCount}` }">
+        <div v-show="playheadLeft !== null" class="lanes__playhead" :style="{ left: `${playheadLeft}%` }"></div>
+      </div>
+    </div>
+
+    <!-- The part's sheet with the playback cursor -->
+    <div v-if="selectedInstrument > -1 && sheetImageUrls.length" class="sheet lt-panel">
+      <div :key="sheetRenderKey" class="sheet__pages">
+        <img
+          v-for="(imageUrl, index) in sheetImageUrls"
+          :src="imageUrl"
+          :key="`${sheetRenderKey}-${index}`"
+          class="sheet__page"
+          :style="sheetInverted ? null : { filter: 'invert(1)' }"
+        />
+        <div class="cursor" :style="{height:cursorHeight, top:cursorTop, left:cursorLeft}"></div>
+      </div>
+    </div>
+
+    <v-dialog v-model="confirmClearSync" max-width="460px">
+      <v-card>
+        <v-card-title>{{ $t("content.clearSync.title") }}</v-card-title>
+        <v-card-text>{{ $t("content.clearSync.text", { count: syncPointCount }, syncPointCount) }}</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn @click="confirmClearSync = false">{{ $t("content.clearSync.keep", syncPointCount) }}</v-btn>
+          <v-btn color="primary" variant="flat" @click="clearAllSyncPoints">{{ $t("content.clearSync.confirm") }}</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-snackbar v-model="notice.open" :timeout="5000">{{ notice.text }}</v-snackbar>
+  </div>
+</template>
+
+<script>
+// @ts-nocheck
+import { defineComponent } from "vue";
+import { projectStore } from "@/store/project";
+import { editorService } from "@/EditorService";
+import { scoreService } from "@/services/ScoreService";
+import {
+  createWaveform,
+  destroyWaveform,
+  getWaveform,
+  applyZoomSliderToView,
+  sliderFromVisibleSeconds,
+  ZOOM_SLIDER_MAX,
+  isPlaying,
+  getAudioElement,
+  prefetchWaveforms,
+} from "@/composables/useWaveform";
+import { scaleAllInstrumentNotes, scaleBeats } from "@/utils/timeScaling";
+import { scaleLyrics } from "@/services/LyricsService";
+import { createPianoService } from "@/composables/usePiano";
+import { DRUM_PIECES } from "@/services/drums/drumHits";
+import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { decimalSeparator } from "@/i18n";
+import { createMetronomeService } from "@/composables/useMetronome";
+import { findBeatBefore } from "@/services/sheet/sheetLayout";
+import LaneWaveform from "@/components/lanes/LaneWaveform.vue";
+/** Sync point markers: the drag handle and line (a label read black on the dark waveform). */
+const SYNC_POINT_COLOR = "#3ee08f";
+/** The notes over the waveform: a 300 px pitch area (piano range) or one row per drum piece. */
+const NOTE_AREA_HEIGHT = 300;
+const PIANO_MIN_MIDI = 21;
+const PIANO_MAX_MIDI = 108;
+/** Message keys of the instrument types (`lanes.instrumentTypes.*`), shown in the part lanes. */
+const INSTRUMENT_TYPE_KEY = Object.freeze({
+  [INSTRUMENT_TYPE.PIANO]: "piano",
+  [INSTRUMENT_TYPE.GUITAR]: "guitar",
+  [INSTRUMENT_TYPE.BASS]: "bass",
+  [INSTRUMENT_TYPE.DRUMS]: "drums",
+});
+import LaneNotes from "@/components/lanes/LaneNotes.vue";
+import LaneLyrics from "@/components/lanes/LaneLyrics.vue";
+import TabularText from "@/components/TabularText.vue";
+import { isFullEdition } from "@/platform/edition";
+import { isElectronStemSplitAvailable } from "@/platform/electronShell";
+import { isFullFeatureLocked } from "@/platform/fullVersionGate";
+
+export default /** @type {any} */ (defineComponent({
+  components: { LaneWaveform, LaneNotes, LaneLyrics, TabularText },
+  props: ["selectedAudio", "selectedInstrument"],
+  emits: ["edit-audio", "import-audio", "import-instrument", "edit-instrument", "edit-lyrics", "split-audio"],
+  data() {
+    return {
+      // The time window on screen (seconds), shared by every lane
+      viewStart: 0,
+      viewEnd: 0,
+      playTime: 0,
+      duration: 0,
+      playing: false,
+      hasWaveform: false,
+      /** Bumped when notes move in place (sync points, undo): the part lanes redraw. */
+      notesRevision: 0,
+      zoom: 1,
+      volAudio: 1,
+      volInstrument: 1,
+      volMetronome: 0.6,
+      confirmClearSync: false,
+      notice: { open: false, text: "" },
+      cursorHeight: "0px",
+      cursorTop: "0px",
+      cursorLeft: "0px",
+      // Sheet v2: white ink on transparent (shown inverted), coordinates in page pixels
+      sheetInverted: false,
+      sheetCoordScale: 1,
+      sheetLayoutBeats: null,
+      maxNoteV : 9999999,
+      minNoteV : -9999999,
+      piano: createPianoService(),
+      metronome: createMetronomeService(),
+      notesCanvasContext: null,
+      notesCanvasEl: null,
+      waveformResizeObserver: null,
+      waveformResizeFrame: null,
+      waveformListeners: [],
+      zoomDebounceTimer: null,
+      notesHidden: false,
+      waveformWheelCleanup: null,
+      waveformInitializing: false,
+      /** Where the song was when another track was picked, until its waveform is up (rerenderFull). */
+      pendingPlace: null,
+      zoomSliderMax: ZOOM_SLIDER_MAX,
+      zoomApplyTimer: null,
+      syncingZoomFromPeaks: false,
+      sheetImageUrls: [],
+      sheetRenderKey: 0,
+    }
+  },
+  computed: {
+    /** The single audio track can be split into stems (Full with the engine; Light shows it, a click asks). */
+    stemSplitShown() {
+      return (isFullEdition() && isElectronStemSplitAvailable()) || isFullFeatureLocked();
+    },
+    audioRevision() {
+      return projectStore.audioRevision;
+    },
+    syncPointCount() {
+      return (projectStore.getMultiSyncPoints() || []).length;
+    },
+    /**
+     * The lane grid, top to bottom: AUDIO and its tracks, PARTS and the parts, LYRICS and its tracks.
+     * `row` is the CSS grid row; the waveform takes the active audio track's row.
+     */
+    laneRows() {
+      const rows = [];
+      const push = (row) => rows.push({ ...row, row: rows.length + 1 });
+      const audios = projectStore.getAudios();
+      push({ kind: "section", key: "s-audio", title: this.$t("lanes.sections.audio"), action: "import-audio", actionLabel: this.$t("lanes.addTrack"), icon: "mdi-plus", disabled: audios.length >= 8 });
+      audios.forEach((audio, index) => {
+        push({
+          kind: "audio",
+          key: `a-${index}`,
+          index,
+          // The description is the song's own data (saved, shown in the game): only the fallback is translated.
+          title: audio.description || this.$t("lanes.trackFallback", { n: index + 1 }),
+          file: audio.file,
+          active: index === this.selectedAudio,
+          // Owner 2026-10-23 / 10-29: only a song's single full-mix track is split, from its lane.
+          splittable: audios.length === 1 && this.stemSplitShown && audio.file instanceof Blob,
+          editEvent: "edit-audio",
+          editTitle: this.$t("lanes.editTrack"),
+        });
+      });
+      const instruments = projectStore.getInstruments();
+      push({ kind: "section", key: "s-parts", title: this.$t("lanes.sections.parts"), action: "import-instrument", actionLabel: this.$t("lanes.importPart"), icon: "mdi-plus" });
+      instruments.forEach((instrument, index) => {
+        const notes = (instrument.notes || []).reduce((sum, group) => sum + (group?.g?.length || 0), 0);
+        // The part's name is song data (saved, shown in the game); the type is only a label here.
+        const typeKey = INSTRUMENT_TYPE_KEY[instrument.type];
+        const typeName = typeKey ? this.$t(`lanes.instrumentTypes.${typeKey}`) : "";
+        push({
+          kind: "part",
+          key: `p-${index}`,
+          index,
+          title: instrument.name || typeName || this.$t("lanes.partFallback", { n: index + 1 }),
+          subtitle: this.$t("lanes.partSubtitle", { type: typeName || this.$t("lanes.partType"), count: notes }, notes),
+          instrument,
+          active: index === this.selectedInstrument,
+          editEvent: "edit-instrument",
+          editTitle: this.$t("lanes.editPart"),
+        });
+      });
+      const lyrics = projectStore.getLyricsTracks();
+      push({ kind: "section", key: "s-lyrics", title: this.$t("lanes.sections.lyrics"), action: "edit-lyrics", actionLabel: lyrics.length ? this.$t("lanes.edit") : this.$t("lanes.add"), icon: lyrics.length ? "mdi-pencil" : "mdi-plus" });
+      lyrics.forEach((track, index) => {
+        push({
+          kind: "lyrics",
+          key: `l-${index}`,
+          index,
+          title: track.lang ? `${track.name} (${track.lang})` : track.name,
+          subtitle: this.$t("lanes.lyricsSubtitle", { count: track.lines.length }, track.lines.length),
+          track,
+          editEvent: "edit-lyrics",
+          editTitle: this.$t("lanes.editLyrics"),
+        });
+      });
+      return rows;
+    },
+    laneRowCount() {
+      return this.laneRows.length;
+    },
+    audioLaneCount() {
+      return this.laneRows.filter((row) => row.kind === "audio").length;
+    },
+    firstAudioRow() {
+      return 2;
+    },
+    activeAudioRow() {
+      const row = this.laneRows.find((r) => r.kind === "audio" && r.active);
+      return row ? row.row : this.firstAudioRow;
+    },
+    playheadLeft() {
+      const span = this.viewEnd - this.viewStart;
+      if (!this.hasWaveform || !(span > 0) || this.playTime < this.viewStart || this.playTime > this.viewEnd) return null;
+      return ((this.playTime - this.viewStart) / span) * 100;
+    },
+  },
+  watch: {
+    // Sync points cleared outside this view (lyrics from the score, Import Instrument): drop the stale
+    // markers, or the next Add Sync reuses `sync-0` and Peaks throws "duplicate id".
+    syncPointCount(count, previous) {
+      if (count < previous) this.rerenderInstrument();
+    },
+    // Audio files replaced under the same index (stems for the mix): reload the waveform.
+    audioRevision() {
+      this.rerenderFull();
+    },
+
+    selectedAudio(val){
+      this.rerenderFull();
+    },
+    selectedInstrument(){
+      this.rerenderInstrument();
+    },
+    volAudio(value) {
+      const audioEl = getAudioElement();
+      if (audioEl) {
+        audioEl.volume = value;
+      }
+    },
+    volInstrument(value) {
+      this.piano.setVolume(value);
+    },
+    volMetronome(value) {
+      this.metronome.setVolume(value);
+    },
+    zoom() {
+      if (this.syncingZoomFromPeaks) {
+        return;
+      }
+      this.queuePeaksZoomApply();
+    },
+  },
+  methods:{
+    queuePeaksZoomApply() {
+      if (this.zoomApplyTimer) {
+        clearTimeout(this.zoomApplyTimer);
+      }
+      this.zoomApplyTimer = setTimeout(() => {
+        this.zoomApplyTimer = null;
+        this.applyPeaksZoomFromSlider();
+      }, 100);
+    },
+    applyPeaksZoomFromSlider() {
+      const peaks = getWaveform();
+      const container = this.$refs.zoomviewContainer;
+      if (!peaks || !container) {
+        return;
+      }
+      applyZoomSliderToView(peaks, this.zoom, container);
+      this.scheduleZoomRedraw();
+    },
+    playPause() {
+      const peaks = getWaveform();
+      if (!peaks) {
+        return;
+      }
+      if (isPlaying()) {
+        this.stop();
+      } else {
+        this.play();
+      }
+    },
+    play() {
+      const peaks = getWaveform();
+      if (!peaks) {
+        return;
+      }
+      this.metronome.updateAndSetStartTime(peaks.player.getCurrentTime());
+      peaks.player.play();
+      this.playing = true;
+      this.initWatchLoop();
+    },
+    stop() {
+      const peaks = getWaveform();
+      if (!peaks) {
+        return;
+      }
+      this.removeWatchLoop();
+      peaks.player.pause();
+      this.playing = false;
+    },
+    initWatchLoop: function () {
+      this.removeWatchLoop();
+      const peaks = getWaveform();
+      if (!peaks) {
+        return;
+      }
+      this.piano.updateAndSetStartTime(peaks.player.getCurrentTime());
+      this.metronome.updateAndSetStartTime(peaks.player.getCurrentTime());
+      // Notes and clicks are scheduled up to 150 ms ahead: a pause or a seek from anywhere (waveform
+      // click, the lyrics dialog) silences what is already scheduled.
+      const audio = getAudioElement();
+      const silenceScheduled = () => this.silenceScheduled();
+      if (audio) {
+        audio.addEventListener("pause", silenceScheduled);
+        audio.addEventListener("seeking", silenceScheduled);
+        this.detachAudioListeners = () => {
+          audio.removeEventListener("pause", silenceScheduled);
+          audio.removeEventListener("seeking", silenceScheduled);
+        };
+      }
+      const loop = setInterval(() => {
+        const currentPeaks = getWaveform();
+        if (!currentPeaks) {
+          this.removeWatchLoop();
+          return;
+        }
+        this.playTime = currentPeaks.player.getCurrentTime();
+        this.playing = isPlaying();
+        if (this.playing) {
+          const time = currentPeaks.player.getCurrentTime();
+          const rate = getAudioElement()?.playbackRate || 1;
+          this.piano.currentPlaying(time, rate);
+          this.metronome.currentPlaying(time, rate);
+        }
+        this.updateCursorPosition();
+      }, 30);
+      projectStore.setWatchLoopComponent(loop);
+    },
+    removeWatchLoop: function () {
+      if (this.detachAudioListeners) {
+        this.detachAudioListeners();
+        this.detachAudioListeners = null;
+      }
+      this.silenceScheduled();
+      const loop = projectStore.getWatchLoopComponent();
+      if (!loop) {
+        return;
+      }
+      clearInterval(loop);
+      projectStore.setWatchLoopComponent(null);
+    },
+    silenceScheduled() {
+      const time = getWaveform()?.player.getCurrentTime() ?? 0;
+      this.piano.stop(time);
+      this.metronome.stop(time);
+    },
+    /** @returns {void} */
+    updateCursorPosition: function () {
+      let position = this.piano.getCursorPosition();
+      if(position) {
+        // Sheet v2: the cursor comes from sheet{i}.json by score time (architecture/sheet-render.md)
+        const beat = this.sheetLayoutBeats
+          ? findBeatBefore(this.sheetLayoutBeats, Number(position.originalTime ?? position.time))
+          : null;
+        const scale = this.sheetCoordScale;
+        const box = beat ? { left: beat.x, top: beat.top, height: beat.height } : position;
+        this.cursorHeight = box.height * scale + "px";
+        this.cursorTop = box.top * scale + "px";
+        this.cursorLeft = box.left * scale + "px";
+
+      } else {
+        this.cursorHeight = "0px";
+      }
+    },
+    placeSyncPoint() {
+      const peaks = getWaveform();
+      if (!peaks) {
+        return;
+      }
+      // Sync is done by ear against a part's notes (its preview plays with the audio): without a part
+      // there is nothing to line up (owner, 2026-10-29).
+      if (!(this.selectedInstrument > -1)) {
+        this.showNotice(this.$t("content.notices.pickPartFirst", { section: this.$t("lanes.sections.parts").toLocaleUpperCase() }));
+        return;
+      }
+      const currentTime = peaks.player.getCurrentTime();
+      let allow = true;
+      const syncPoints = projectStore.getMultiSyncPoints() || [];
+      syncPoints.forEach((value) => {
+        if (value.start === currentTime) {
+          allow = false;
+        }
+      });
+      if (!allow) {
+        return;
+      }
+      const nextIndex = syncPoints.length;
+      peaks.points.add({
+        id: `sync-${nextIndex}`,
+        time: currentTime,
+        labelText: "",
+        color: SYNC_POINT_COLOR,
+        editable: true,
+      });
+      const updatedSyncPoints = [...syncPoints, { start: currentTime }];
+      projectStore.setMultiSyncPoints(updatedSyncPoints);
+    },
+    clearAllSyncPoints() {
+      this.confirmClearSync = false;
+      projectStore.clearAllSyncPoints();
+      this.rerenderInstrument();
+    },
+
+    pointMoved: function (event) {
+      const point = event.point;
+      const pointId = point.id;
+
+      if (!pointId || !String(pointId).startsWith("sync-")) {
+        return;
+      }
+
+      const syncIndex = parseInt(String(pointId).replace("sync-", ""), 10);
+      const syncPoints = projectStore.getMultiSyncPoints() || [];
+
+      if (syncIndex < 0 || syncIndex >= syncPoints.length) {
+        return;
+      }
+
+      const oldStart = syncPoints[syncIndex].start;
+      const newStart = point.time;
+
+      let LeftBorder = this.minNoteV;
+      let RightBorder = this.maxNoteV;
+
+      syncPoints.forEach((borderPoint, borderIndex) => {
+        if (borderIndex === syncIndex) {
+          return;
+        }
+        const currentBorderStart = borderPoint.start;
+        if (currentBorderStart < oldStart && LeftBorder < currentBorderStart) {
+          LeftBorder = currentBorderStart;
+        }
+        if (currentBorderStart > oldStart && RightBorder > currentBorderStart) {
+          RightBorder = currentBorderStart;
+        }
+      });
+
+      if (newStart < LeftBorder || newStart > RightBorder) {
+        this.showNotice(this.$t("content.notices.syncPointBlocked"));
+        this.rerenderInstrument();
+        return;
+      }
+
+      this.moveNotes(LeftBorder, RightBorder, oldStart, newStart);
+      this.moveBeats(LeftBorder, RightBorder, oldStart, newStart);
+
+      syncPoints[syncIndex].start = newStart;
+      projectStore.setMultiSyncPoints([...syncPoints]);
+      this.rerenderInstrument();
+    },
+    moveNotes: function (LeftBorder, RightBorder, oldStart, newStart) {
+      const instruments = projectStore.getInstruments();
+      const borders = { leftBorder: LeftBorder, rightBorder: RightBorder, oldStart, newStart };
+      scaleAllInstrumentNotes(instruments, borders, this.minNoteV, this.maxNoteV);
+      scaleLyrics(projectStore.getLyrics(), borders, this.minNoteV, this.maxNoteV);
+      this.initWatchLoop();
+    },
+    moveBeats(LeftBorder, RightBorder, oldStart, newStart) {
+      const beats = projectStore.getBeats();
+      scaleBeats(
+        beats,
+        { leftBorder: LeftBorder, rightBorder: RightBorder, oldStart, newStart },
+        this.minNoteV,
+        this.maxNoteV
+      );
+      projectStore.setBeats(beats);
+    },
+    revokeSheetImageUrls() {
+      this.sheetImageUrls.forEach((url) => {
+        if (url) {
+          URL.revokeObjectURL(url);
+        }
+      });
+      this.sheetImageUrls = [];
+    },
+    refreshSheetDisplay() {
+      this.revokeSheetImageUrls();
+
+      const instruments = projectStore.getInstruments();
+      const instrument = instruments[this.selectedInstrument];
+      const isSheetV2 = Number(instrument?.sheetLayout?.sheetVersion) >= 2;
+      const pageWidth = Number(instrument?.sheets?.[0]?.width) || 0;
+      this.sheetInverted = isSheetV2;
+      this.sheetCoordScale = isSheetV2 && pageWidth > 0 ? 1024 / pageWidth : 1;
+      this.sheetLayoutBeats = isSheetV2 && Array.isArray(instrument.sheetLayout.beats) ? instrument.sheetLayout.beats : null;
+      if (instrument && instrument.sheets) {
+        instrument.sheets.forEach((sheet) => {
+          if (sheet?.image instanceof Blob) {
+            this.sheetImageUrls.push(URL.createObjectURL(sheet.image));
+          }
+        });
+      }
+
+      this.sheetRenderKey++;
+      const peaks = getWaveform();
+      if (peaks) {
+        this.piano.updateAndSetStartTime(peaks.player.getCurrentTime());
+      } else {
+        this.piano.updateNotes();
+        this.piano.updateAndSetStartTime(0);
+      }
+      this.updateCursorPosition();
+    },
+    rerenderFull(){
+      const activeAudioId = projectStore.getActiveAudioId();
+      const audios = projectStore.getAudios();
+      const audioEntry = activeAudioId > -1 ? audios[activeAudioId] : null;
+      const audioFile = audioEntry ? audioEntry.file : null;
+      // Another track of the same song (lane click, stems): carry on from the same place (owner 2026-10-29).
+      // Opening a project picks no track first, so the old waveform is gone by then. A track picked while the
+      // previous one still loads takes that one's place.
+      const place = audioFile instanceof Blob ? this.currentPlace() || this.pendingPlace : null;
+      this.pendingPlace = place;
+
+      this.hasWaveform = false;
+      this.playing = false;
+      if (!(audioFile instanceof Blob)) {
+        destroyWaveform();
+        this.waveformInitializing = false;
+        this.clearCanvasOverlay();
+        this.refreshSheetDisplay();
+        return;
+      }
+
+      this.waveformInitializing = true;
+      this.$nextTick(() => {
+        // One frame so scrollbar container has layout width (Peaks requires non-zero width)
+        requestAnimationFrame(() => {
+          createWaveform({
+            containerEl: this.$refs.zoomviewContainer,
+            scrollbarEl: this.$refs.waveformScrollbarContainer,
+            audioElement: this.$refs.audioElement,
+            audioFile,
+            volume: this.volAudio,
+            zoomValue: this.zoom,
+            onPointDragEnd: (event) => {
+              this.pointMoved(event);
+            },
+            onReady: () => {
+              this.waveformInitializing = false;
+              this.hasWaveform = true;
+              this.restorePlace(place);
+              this.pendingPlace = null;
+              this.duration = getWaveform()?.player.getDuration() || 0;
+              this.playTime = getWaveform()?.player.getCurrentTime() || 0;
+              this.setupCanvasOverlay();
+              this.updateLaneWindow();
+              this.rerenderInstrument();
+              this.initWatchLoop();
+              // The other tracks' waveforms, so switching to them shows at once.
+              prefetchWaveforms(projectStore.getAudios().map((audio) => audio?.file));
+              if (place?.playing) {
+                this.play();
+              }
+            },
+            onError: () => {
+              this.waveformInitializing = false;
+              this.pendingPlace = null;
+            },
+          });
+        });
+      });
+    },
+    /** The play position, the view's left edge and whether it plays; null with no waveform. */
+    currentPlace() {
+      const peaks = getWaveform();
+      if (!peaks) {
+        return null;
+      }
+      const view = peaks.views.getView("zoomview");
+      return {
+        time: peaks.player.getCurrentTime() || 0,
+        viewStart: view ? view.getStartTime() : 0,
+        playing: isPlaying(),
+      };
+    },
+    /** Puts a new waveform where the previous one was (currentPlace); the zoom is already kept by createWaveform. */
+    restorePlace(place) {
+      const peaks = getWaveform();
+      if (!place || !peaks) {
+        return;
+      }
+      const duration = peaks.player.getDuration() || 0;
+      const time = Math.min(place.time, duration);
+      if (time > 0) {
+        peaks.player.seek(time);
+      }
+      const view = peaks.views.getView("zoomview");
+      if (view && place.viewStart > 0) {
+        view.setStartTime(Math.min(place.viewStart, duration));
+      }
+    },
+
+    rerenderInstrument(){
+      this.refreshSheetDisplay();
+      this.notesRevision++;
+
+      const peaks = getWaveform();
+      if (!peaks) {
+        return;
+      }
+
+      peaks.points.removeAll();
+
+      const syncPoints = projectStore.getMultiSyncPoints() || [];
+      const syncPointsToAdd = syncPoints.map((value, index) => ({
+        id: `sync-${index}`,
+        time: value.start,
+        labelText: "",
+        color: SYNC_POINT_COLOR,
+        editable: true,
+      }));
+      if (syncPointsToAdd.length) {
+        peaks.points.add(syncPointsToAdd);
+      }
+
+      // Beats are drawn on the notes canvas (drawBeatsOnCanvas): hundreds of Peaks point markers made
+      // every track switch slow.
+      this.drawNotesOnCanvas();
+      this.metronome.refreshBeats();
+    },
+    /** Drum hit row in the 300 px note area: one lane per kit piece, the kick at the bottom (drums/drumHits.js DRUM_PIECES). */
+    drumNoteRow(piece) {
+      const laneHeight = Math.floor(NOTE_AREA_HEIGHT / DRUM_PIECES.length);
+      const lane = Math.max(0, DRUM_PIECES.indexOf(piece));
+      return { top: NOTE_AREA_HEIGHT - (lane + 1) * laneHeight + 1, height: laneHeight - 2 };
+    },
+    /** Pitch row in the 300 px note area, the piano's range A0..C8. */
+    pitchNoteRow(midi) {
+      const height = Math.floor(NOTE_AREA_HEIGHT / (PIANO_MAX_MIDI - PIANO_MIN_MIDI + 1));
+      return { top: Math.trunc(NOTE_AREA_HEIGHT - (midi - PIANO_MIN_MIDI + 1) * height), height };
+    },
+    setupCanvasOverlay() {
+      const peaks = getWaveform();
+      const canvasEl = this.$refs.notesCanvas;
+      if (!peaks || !canvasEl) {
+        return;
+      }
+      canvasEl.style.pointerEvents = "none";
+      this.notesCanvasEl = canvasEl;
+      this.notesCanvasContext = canvasEl.getContext("2d");
+
+      this.attachWaveformResizeObserver();
+
+      this.attachWaveformListeners(peaks);
+      this.attachWaveformWheelListener();
+      this.drawNotesOnCanvas();
+    },
+    drawNotesOnCanvas() {
+      const peaks = getWaveform();
+      if (!peaks || !this.notesCanvasContext) {
+        return;
+      }
+      const ctx = this.notesCanvasContext;
+      const canvasEl = this.notesCanvasEl;
+      if (!canvasEl) {
+        return;
+      }
+
+      const view = peaks.views.getView("zoomview");
+      if (!view) {
+        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+        this.setNotesHidden(false);
+        return;
+      }
+
+      const duration = peaks.player.getDuration();
+      if (!duration) {
+        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+        this.setNotesHidden(false);
+        return;
+      }
+
+      const startTime = view.getStartTime();
+      const endTime = view.getEndTime();
+      const timeSpan = endTime - startTime;
+      if (timeSpan <= 0) {
+        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+        this.setNotesHidden(false);
+        return;
+      }
+
+      const container = this.$refs.zoomviewContainer;
+      if (!container) {
+        return;
+      }
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      if (!width || !height) {
+        return;
+      }
+
+      const devicePixelRatio = window.devicePixelRatio || 1;
+      canvasEl.width = width * devicePixelRatio;
+      canvasEl.height = height * devicePixelRatio;
+      canvasEl.style.width = `${width}px`;
+      canvasEl.style.height = `${height}px`;
+      canvasEl.style.transform = "";
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(devicePixelRatio, devicePixelRatio);
+
+      ctx.clearRect(0, 0, width, height);
+
+      const pixelsPerSecond = width / timeSpan;
+      this.drawBeatsOnCanvas(ctx, startTime, endTime, pixelsPerSecond, height);
+
+      const instruments = projectStore.getInstruments();
+      const instrument = instruments[this.selectedInstrument];
+      if (!instrument || !instrument.notes) {
+        this.setNotesHidden(false);
+        return;
+      }
+
+      ctx.fillStyle = "rgba(255, 21, 0, 0.65)";
+      const isDrums = instrument.type === INSTRUMENT_TYPE.DRUMS;
+
+      instrument.notes.forEach((value) => {
+        value.g.forEach((noteValue) => {
+          const noteEnd = noteValue.time + noteValue.duration;
+          if (noteEnd < startTime || noteValue.time > endTime) {
+            return;
+          }
+          const x = (noteValue.time - startTime) * pixelsPerSecond;
+          // A drum hit has no length: a short mark, not its notated duration.
+          const widthPx = isDrums
+            ? Math.max(Math.min(0.04 * pixelsPerSecond, 8), 2)
+            : Math.max(noteValue.duration * pixelsPerSecond, 1);
+          const row = isDrums ? this.drumNoteRow(noteValue.piece) : this.pitchNoteRow(noteValue.midi);
+          ctx.fillRect(x, row.top, widthPx, row.height);
+        });
+      });
+      this.setNotesHidden(false);
+    },
+    /** Beat lines in the visible window, the first beat of each group darker (were Peaks points before). */
+    drawBeatsOnCanvas(ctx, startTime, endTime, pixelsPerSecond, height) {
+      const groups = projectStore.getBeats() || [];
+      const strong = new Path2D();
+      const weak = new Path2D();
+      groups.forEach((beatsGroup) => {
+        (beatsGroup?.data || []).forEach((beatTime, index) => {
+          if (beatTime < startTime || beatTime > endTime) {
+            return;
+          }
+          const x = Math.round((beatTime - startTime) * pixelsPerSecond) + 0.5;
+          const path = index ? weak : strong;
+          path.moveTo(x, 0);
+          path.lineTo(x, height);
+        });
+      });
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(211,211,211,0.3)";
+      ctx.stroke(weak);
+      ctx.strokeStyle = "rgba(100,100,100,0.3)";
+      ctx.stroke(strong);
+    },
+    // Peaks.js sizes its Konva stages once at init; refit them whenever the wrapper resizes
+    // (window resize, drawer toggle, column reflow), then redraw the notes canvas.
+    attachWaveformResizeObserver() {
+      const wrapper = this.$refs.waveformWrapper;
+      if (this.waveformResizeObserver || !wrapper || typeof ResizeObserver === "undefined") {
+        return;
+      }
+      this.waveformResizeObserver = new ResizeObserver(() => {
+        if (this.waveformResizeFrame) {
+          return;
+        }
+        this.waveformResizeFrame = requestAnimationFrame(() => {
+          this.waveformResizeFrame = null;
+          this.fitWaveformToContainer();
+        });
+      });
+      this.waveformResizeObserver.observe(wrapper);
+    },
+    removeWaveformResizeObserver() {
+      if (this.waveformResizeFrame) {
+        cancelAnimationFrame(this.waveformResizeFrame);
+        this.waveformResizeFrame = null;
+      }
+      if (this.waveformResizeObserver) {
+        this.waveformResizeObserver.disconnect();
+        this.waveformResizeObserver = null;
+      }
+    },
+    fitWaveformToContainer() {
+      const peaks = getWaveform();
+      if (!peaks) {
+        return;
+      }
+      const view = peaks.views.getView("zoomview");
+      if (view) {
+        view.fitToContainer();
+      }
+      const scrollbar = peaks.views.getScrollbar();
+      if (scrollbar) {
+        scrollbar.fitToContainer();
+      }
+      this.scheduleZoomRedraw();
+      this.updateLaneWindow();
+    },
+    clearCanvasOverlay() {
+      if (this.notesCanvasContext && this.notesCanvasEl) {
+        const canvas = this.notesCanvasEl;
+        this.notesCanvasContext.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      this.removeWaveformWheelListener();
+      this.removeWaveformListeners();
+    },
+    attachWaveformListeners(peaks) {
+      if (!peaks) {
+        return;
+      }
+      this.removeWaveformListeners();
+
+      const handleViewUpdate = () => {
+        this.scheduleZoomRedraw();
+        this.updateLaneWindow();
+      };
+      const handleZoomUpdate = () => {
+        this.syncZoomFromPeaks();
+        this.scheduleZoomRedraw();
+        this.updateLaneWindow();
+      };
+
+      peaks.on("zoomview.update", handleViewUpdate);
+      peaks.on("zoom.update", handleZoomUpdate);
+
+      this._peaksListenerRef = peaks;
+      this.waveformListeners = [
+        { event: "zoomview.update", handler: handleViewUpdate },
+        { event: "zoom.update", handler: handleZoomUpdate },
+      ];
+    },
+    removeWaveformListeners() {
+      const peaks = this._peaksListenerRef || getWaveform();
+      if (peaks && this.waveformListeners && this.waveformListeners.length) {
+        this.waveformListeners.forEach((entry) => {
+          try {
+            peaks.off(entry.event, entry.handler);
+          } catch (err) {
+            console.warn(err);
+          }
+        });
+      }
+      this.waveformListeners = [];
+      this._peaksListenerRef = null;
+    },
+    attachWaveformWheelListener() {
+      this.removeWaveformWheelListener();
+      const container = this.$refs.zoomviewContainer;
+      if (!container) {
+        return;
+      }
+      const handleWheel = (event) => {
+        if (!event.ctrlKey && !event.metaKey) {
+          return;
+        }
+        const delta = -event.deltaY || 0;
+        const fallbackDelta = delta !== 0 ? delta : (-event.deltaX || 0);
+        if (!fallbackDelta) {
+          return;
+        }
+        event.preventDefault();
+        const nextZoom = Math.min(ZOOM_SLIDER_MAX, Math.max(1, this.zoom + fallbackDelta * 0.5));
+        if (Math.abs(nextZoom - this.zoom) < 0.01) {
+          return;
+        }
+        this.zoom = nextZoom;
+      };
+      container.addEventListener("wheel", handleWheel, { passive: false });
+      this.waveformWheelCleanup = () => {
+        container.removeEventListener("wheel", handleWheel);
+        this.waveformWheelCleanup = null;
+      };
+    },
+    removeWaveformWheelListener() {
+      if (this.waveformWheelCleanup) {
+        this.waveformWheelCleanup();
+        this.waveformWheelCleanup = null;
+      }
+    },
+    syncZoomFromPeaks() {
+      const peaks = getWaveform();
+      const view = peaks && peaks.views.getView("zoomview");
+      const duration = peaks && peaks.player.getDuration();
+      if (!view || !Number.isFinite(duration) || duration <= 0) {
+        return;
+      }
+      const visibleSec = view.getEndTime() - view.getStartTime();
+      const sliderValue = sliderFromVisibleSeconds(visibleSec, duration);
+      if (Math.abs(sliderValue - this.zoom) < 0.35) {
+        return;
+      }
+      this.syncingZoomFromPeaks = true;
+      this.zoom = sliderValue;
+      this.$nextTick(() => {
+        this.syncingZoomFromPeaks = false;
+      });
+    },
+    setNotesHidden(isHidden) {
+      this.notesHidden = isHidden;
+      if (this.notesCanvasEl) {
+        this.notesCanvasEl.style.opacity = isHidden ? "0" : "1";
+      }
+    },
+    /** The lanes follow the waveform's visible window (once per frame at most). */
+    updateLaneWindow() {
+      if (this.laneWindowFrame) return;
+      this.laneWindowFrame = requestAnimationFrame(() => {
+        this.laneWindowFrame = 0;
+        const view = getWaveform()?.views.getView("zoomview");
+        if (!view) return;
+        this.viewStart = view.getStartTime();
+        this.viewEnd = view.getEndTime();
+      });
+    },
+    /** A click on a lane makes its track or part the active one. */
+    /**
+     * A click only picks (owner, 2026-10-29): a picked part stays picked (sync needs one). Lyrics have
+     * nothing to pick, so a click opens them.
+     */
+    selectLane(row) {
+      if (row.active) return;
+      if (row.kind === "audio") {
+        projectStore.setActiveAudioId(row.index);
+      } else if (row.kind === "part") {
+        projectStore.setActiveInstrumentId(row.index);
+      } else if (row.kind === "lyrics") {
+        this.$emit("edit-lyrics");
+      }
+    },
+    /** Double click: the lane's settings, like its pencil (lyrics already open on a click). */
+    openLane(row) {
+      if (row.kind === "audio" || row.kind === "part") this.$emit(row.editEvent, row.index);
+    },
+    showNotice(text) {
+      this.notice = { open: true, text };
+    },
+    formatTime(seconds) {
+      const value = Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
+      const minutes = Math.floor(value / 60);
+      const rest = value - minutes * 60;
+      // m:ss.s with the language's decimal separator (a comma in uk / de / es / fr / ru).
+      return `${minutes}:${rest.toFixed(1).padStart(4, "0").replace(".", decimalSeparator())}`;
+    },
+    /** Space plays / pauses, unless typing or a dialog is open. */
+    onKeyDown(event) {
+      if (event.code !== "Space" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(target.tagName))) return;
+      if (document.querySelector(".v-overlay--active")) return;
+      if (!this.hasWaveform) return;
+      event.preventDefault();
+      this.playPause();
+    },
+    scheduleZoomRedraw() {
+      if (this.zoomDebounceTimer) {
+        clearTimeout(this.zoomDebounceTimer);
+      }
+      this.setNotesHidden(true);
+      this.zoomDebounceTimer = setTimeout(() => {
+        this.zoomDebounceTimer = null;
+        this.drawNotesOnCanvas();
+      }, 100);
+    }
+  },
+  mounted() {
+    if (this.selectedInstrument > -1) {
+      this.refreshSheetDisplay();
+    }
+    window.addEventListener("keydown", this.onKeyDown);
+    // The time and the play button follow the media element itself: a seek while paused, a pause from
+    // the lyrics dialog.
+    const audio = this.$refs.audioElement;
+    if (audio) {
+      const syncTime = () => {
+        this.playTime = audio.currentTime || 0;
+      };
+      const syncState = () => {
+        this.playing = !audio.paused;
+      };
+      ["timeupdate", "seeked", "loadedmetadata"].forEach((name) => audio.addEventListener(name, syncTime));
+      ["play", "pause", "ended"].forEach((name) => audio.addEventListener(name, syncState));
+      this.detachMediaListeners = () => {
+        ["timeupdate", "seeked", "loadedmetadata"].forEach((name) => audio.removeEventListener(name, syncTime));
+        ["play", "pause", "ended"].forEach((name) => audio.removeEventListener(name, syncState));
+      };
+    }
+  },
+  beforeUnmount() {
+    window.removeEventListener("keydown", this.onKeyDown);
+    this.detachMediaListeners?.();
+    if (this.laneWindowFrame) cancelAnimationFrame(this.laneWindowFrame);
+    this.revokeSheetImageUrls();
+    if (this.zoomApplyTimer) {
+      clearTimeout(this.zoomApplyTimer);
+      this.zoomApplyTimer = null;
+    }
+    destroyWaveform();
+    this.removeWaveformResizeObserver();
+    this.removeWaveformWheelListener();
+    this.removeWaveformListeners();
+    if (this.zoomDebounceTimer) {
+      clearTimeout(this.zoomDebounceTimer);
+      this.zoomDebounceTimer = null;
+    }
+    this.piano.dispose();
+    this.metronome.dispose();
+  }
+
+}));
+</script>
+
+<style>
+.editor-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ---- Transport ---- */
+/* Stays under the header while the sheet scrolls: play and sync are always at hand. */
+.transport {
+  position: sticky;
+  top: 72px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  background: rgba(30, 26, 25, 0.88);
+  backdrop-filter: blur(16px);
+}
+.transport__play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--lt-paint);
+  color: #fff;
+  box-shadow: 0 6px 22px rgba(207, 0, 49, 0.3);
+  transition: filter var(--lt-fast) var(--lt-ease), transform var(--lt-fast) var(--lt-ease), box-shadow var(--lt-fast) var(--lt-ease);
+}
+.transport__play:hover:not(:disabled) {
+  filter: brightness(1.15);
+  transform: scale(1.04);
+  box-shadow: 0 6px 28px rgba(207, 0, 49, 0.45);
+}
+.transport__play:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.transport__time {
+  min-width: 118px;
+  font-variant-numeric: tabular-nums;
+}
+.transport__now {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.transport__total {
+  margin-left: 4px;
+  font-size: 15px;
+  color: var(--lt-text-faint);
+}
+.transport__group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.transport__zoom {
+  width: 170px;
+}
+.transport__zoom .v-slider {
+  flex: 1;
+}
+.transport__icon {
+  color: var(--lt-text-faint);
+}
+.transport__clear {
+  color: var(--lt-text-faint) !important;
+}
+.transport__spacer {
+  flex: 1;
+}
+.transport__volumes {
+  display: flex;
+  gap: 10px;
+}
+.transport__volume {
+  display: flex;
+  flex-direction: column;
+  width: 76px;
+}
+.transport__volume .lt-caption {
+  font-size: 10px;
+  margin-bottom: -6px;
+}
+
+/* ---- Lanes ---- */
+.lanes {
+  position: relative;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  grid-auto-rows: auto;
+  overflow: hidden;
+  padding-bottom: 6px;
+}
+.lanes__section {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 4px;
+}
+.lane__head,
+.lane__body {
+  cursor: pointer;
+  transition: background-color var(--lt-fast) var(--lt-ease);
+}
+.lane__head {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 4px 0 14px;
+  border-right: 1px solid var(--lt-line);
+}
+.lane__body {
+  grid-column: 2;
+  position: relative;
+  min-width: 0;
+}
+.lane__head.lane--audio,
+.lane__body.lane--audio {
+  height: 52px;
+}
+.lane__head.lane--audio.is-active {
+  height: 262px;
+}
+.lane__head.lane--part,
+.lane__body.lane--part {
+  height: 44px;
+}
+.lane__head.lane--lyrics,
+.lane__body.lane--lyrics {
+  height: 36px;
+}
+.lane__head:hover,
+.lane__head:hover + .lane__body,
+.lane__body:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.lane__head.is-active,
+.lane__body.is-active {
+  background: rgba(207, 0, 49, 0.08);
+}
+.lane__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background var(--lt-fast) var(--lt-ease), box-shadow var(--lt-fast) var(--lt-ease);
+}
+.lane__head.is-active .lane__dot {
+  background: var(--lt-paint);
+  box-shadow: 0 0 10px rgba(207, 0, 49, 0.7);
+}
+.lane__names {
+  flex: 1;
+  min-width: 0;
+}
+.lane__split {
+  margin-top: 10px;
+}
+.lane__name {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--lt-text-dim);
+}
+.lane__head.is-active .lane__name {
+  color: #fff;
+  font-weight: 700;
+}
+.lane__sub {
+  font-size: 12px;
+  color: var(--lt-text-faint);
+  white-space: nowrap;
+}
+.lane__edit {
+  opacity: 0;
+  transition: opacity var(--lt-fast) var(--lt-ease);
+}
+.lane__head:hover .lane__edit,
+.lane__head.is-active .lane__edit {
+  opacity: 0.8;
+}
+.lane__waveform {
+  grid-column: 2;
+  min-width: 0;
+  height: 262px;
+  background: rgba(207, 0, 49, 0.08);
+}
+.lanes__pick {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--lt-text-faint);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.35), transparent);
+}
+.lanes__playhead-layer {
+  grid-column: 2;
+  position: relative;
+  pointer-events: none;
+  z-index: 3;
+}
+.lanes__playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+}
+
+/* ---- The active waveform (Peaks) ---- */
+.waveform-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  transition: opacity 0.2s var(--lt-ease);
+}
+.waveform-wrapper.is-loading {
+  opacity: 0.35;
+}
+.waveform-main {
+  position: relative;
+  height: 240px;
+}
+#zoomview-container {
+  height: 100%;
+}
+.waveform-scrollbar {
+  width: 100%;
+  height: 22px;
+  box-sizing: border-box;
+}
+.waveform-notes-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+  z-index: 2;
+}
+
+/* ---- Sheet ---- */
+.sheet {
+  display: flex;
+  justify-content: center;
+  padding: 18px 0;
+  overflow-x: auto;
+}
+.sheet__pages {
+  position: relative;
+  width: 1024px;
+  line-height: 0;
+}
+.sheet__page {
+  display: block;
+  width: 1024px;
+}
+.cursor {
+  position: absolute;
+  width: 30px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(130, 0, 130, 0.45), rgba(207, 0, 49, 0.45));
+  transition: left 0.03s linear;
+}
+</style>

@@ -1,0 +1,55 @@
+{
+  "songInfo": {
+    "title": "Song-Infos",
+    "artist": "Interpret",
+    "songTitle": "Titel",
+    "album": "Album",
+    "year": "Jahr",
+    "length": "Länge",
+    "lengthHint": "Aus den Audiospuren gemessen: Hier beendet das Spiel den Song",
+    "lengthValue": "{length} ({seconds} s)",
+    "noAudioYet": "Noch kein Audio",
+    "credits": "Credits",
+    "coverImage": "Coverbild",
+    "preview": {
+      "heading": "Hörprobe",
+      "help": "Schneide eine 30-sekündige Hörprobe aus dem Audio des Projekts oder aus einem hochgeladenen MP3. Der Start liegt standardmäßig auf dem ersten Chorus; passe ihn mit dem Schieberegler oder dem Player an.",
+      "source": "Quelle der Hörprobe",
+      "uploadSource": "Quelle der Hörprobe (MP3)",
+      "mixOfAllTracks": "Mix aller Spuren ({count}) | Mix aller Spuren ({count})",
+      "uploadMp3": "MP3 hochladen…",
+      "useCurrentTime": "Aktuelle Zeit verwenden",
+      "startInfo": "Start der Hörprobe: {start} s (Cliplänge {length} s)",
+      "generate": "Hörprobe erstellen",
+      "remove": "Hörprobe entfernen",
+      "status": {
+        "uploadToCreate": "Lade ein MP3 hoch, um eine Hörprobe zu erstellen.",
+        "mixing": "Die Spuren des Songs werden gemischt…",
+        "noChorus": "Kein Chorus markiert — Start nach einem Drittel des Songs.",
+        "startAtChorus": "Start auf den ersten Chorus gesetzt.",
+        "prepareFailed": "Das Audio des Songs konnte nicht vorbereitet werden.",
+        "existing": "Es gibt schon eine Hörprobe. Erstelle sie erneut, um sie zu ersetzen.",
+        "chooseMp3": "Wähle eine MP3-Datei.",
+        "mustBeMp3": "Die Quelle der Hörprobe muss eine MP3-Datei sein.",
+        "needsWebAudio": "Die Hörprobe braucht Web-Audio-Unterstützung.",
+        "processing": "Quell-Audio wird verarbeitet…",
+        "empty": "Die Audiodatei scheint leer zu sein.",
+        "playToChoose": "Spiel das hochgeladene Audio ab, um den Start der Hörprobe zu wählen.",
+        "readFailed": "Die Audiodatei konnte nicht gelesen werden.",
+        "startSet": "Start der Hörprobe auf {start} s gesetzt.",
+        "pickSourceFirst": "Wähle zuerst eine Quelle für die Hörprobe.",
+        "generating": "Hörprobe wird erstellt…",
+        "ready": "Hörprobe fertig. Du kannst sie unten anhören; Speichern behält sie.",
+        "generateFailed": "Die Hörprobe konnte nicht erstellt werden.",
+        "removed": "Hörprobe entfernt. Speichere, um die Änderung zu behalten."
+      }
+    },
+    "lengthWarnings": {
+      "unreadable": "Audio „{name}“ konnte nicht gelesen werden ({error}).",
+      "unknownError": "unbekannter Fehler",
+      "notMeasured": "Die Songlänge konnte nicht aus dem Audio gemessen werden: Sie bleibt unverändert.",
+      "tracksDiffer": "Die Audiospuren sind unterschiedlich lang ({list}): Der Song endet mit der längsten.",
+      "notesAfterEnd": "Part „{part}“: {count} Note ab {from} beginnt nach dem Ende des Audios ({end}), das Spiel beendet den Song vorher. Prüfe die Sync-Punkte. | Part „{part}“: {count} Noten ab {from} beginnen nach dem Ende des Audios ({end}), das Spiel beendet den Song vorher. Prüfe die Sync-Punkte."
+    }
+  }
+}

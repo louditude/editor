@@ -1,0 +1,12 @@
+{
+  "score": {
+    "errors": {
+      "notLoaded": "Die Notendatei ist nicht geladen",
+      "unavailable": "Die Notendatei konnte nicht geladen werden oder tickCache ist nicht verfügbar",
+      "trackNotFound": "Spur {n} nicht gefunden",
+      "tracksNotFound": "Spuren {list} nicht gefunden",
+      "loadTimeout": "Zeitüberschreitung beim Laden der Notendatei (30 s)",
+      "loadFailed": "Die Notendatei konnte nicht geladen werden: {error}"
+    }
+  }
+}

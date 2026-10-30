@@ -1,0 +1,141 @@
+---
+title: Game Integration Contract
+type: reference
+status: stable
+code:
+  - src/EditorService.js
+  - src/store/project.js
+  - src/services/ScoreDataExtractor.js
+  - src/services/drums/drumHits.js
+  - src/constants/instrumentTypes.js
+  - src/utils/rocksmithGearToPresetChain.js
+  - src/utils/loudnessAnalysis.js
+  - src/utils/presetLoudness.js
+  - docs/effects.json
+  - docs/rocksmith_effects_mapping.json
+related:
+  - formats/sngzip.md
+  - formats/notes-json.md
+  - formats/lighting.md
+  - formats/preset-chain.md
+  - architecture/sheet-render.md
+last_verified: 2026-10-28 @ b93c446
+---
+
+# Game Integration Contract
+
+The editor and the UE game (parent folder of this repo, separate git repo) share exactly one artifact: the **`.sngzip`** file. The editor writes it; the game scans `Mods/**/*.sngzip`, parses it, streams its audio and transfers it between lobby peers. There is no other runtime link (no IPC, no shared code).
+
+This page is the **producer-side** view: what the editor writes and which of it the game consumes. The **game-side** canonical specs live in the game repo:
+
+| Topic | Game repo page |
+|---|---|
+| Archive + manifest as parsed | [`Docs/Reference/SngzipFormat.md`](../../../Docs/Reference/SngzipFormat.md) |
+| `notesN.json` as parsed | [`Docs/Reference/NotesJsonFormat.md`](../../../Docs/Reference/NotesJsonFormat.md) |
+| Preset chain JSON | [`Docs/Reference/PresetChainFormat.md`](../../../Docs/Reference/PresetChainFormat.md) |
+| Editor ↔ game overview | [`Docs/Reference/MusicEditorIntegration.md`](../../../Docs/Reference/MusicEditorIntegration.md) |
+
+(Links are relative to `music-editor/docs/integration/` inside the game checkout.) If this page and a game-side page disagree, the **game parser code** decides what works; fix both pages.
+
+## Game consumers
+
+| Game symbol (game repo) | Reads |
+|---|---|
+| `FSongDataParser::ParseSongFromArchiveLight` → `ParseManifestLight` | Library scan: `manifestMeta` (incl. `lights`), `_beats`, `audios`, instruments (no notes), per-arrangement hash = MD5 of raw `notes{i}.json` bytes |
+| `FSongDataParser::ParseSongFromArchive` → `ParseManifest`, `ParseNotes`, `ParseLyrics` | Full load for a performance: instruments, `_beats` → beats + measures, `notes{i}.json`, `lyrics.json` |
+| `USongLibrarySubsystem` | `audio*.ogg` / `audio*.mp3` entries (`IsStemEntryName`), `preview.mp3`, cover image, `Mods/song-hash-aliases.json` |
+| `UPresetManagerSubsystem::UnserializePresetChain` | preset `code` strings |
+| `UEffectsSubsystem` | lighting cues + `_beats` + per-track levels |
+| `UModTransferManager` | whole file bytes (MD5 = song hash) |
+
+Paths: `Source/Louditude/Private/SongData/SongDataParser.cpp`, `Source/Louditude/Private/SongLibrarySubsystem.cpp`, `Source/Louditude/Private/PresetManagerSubsystem.cpp`, `Source/Louditude/Private/Effects/EffectsSubsystem.cpp`.
+
+## Field map
+
+Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = game reads it but the editor never writes it.
+
+### Archive entries
+
+| Entry | Game | Notes |
+|---|:-:|---|
+| `manifest.json` | R | Matched case-insensitively. |
+| `audio{i}.ogg` / `audio{i}.mp3` | R | Any entry starting with `audio` and ending `.ogg` or `.mp3`, **in ZIP entry order**. The digit in the name is not parsed. The format comes from the content (`OggS` magic = Ogg Vorbis). Ogg Vorbis bytes become the MetaSound resource as they are (RuntimeAudioImporter local patch); MP3 is re-encoded to Vorbis at song start. The editor writes Ogg since 2026-09-29; the game's `tools/stem-converter` re-encoded the existing library. |
+| `notes{i}.json` | R | Matched by exact index. |
+| `sheet{i}_{j}.png` | R | File name derived from indices in `sheets[]`. Sheet v2 pages are white ink on transparent (the game tints them). |
+| `sheet{i}.json` | planned | Sheet layout v2 (`formats/sheet-json.md`) for the game's native sheet view (`T-156`). Until then ignored. |
+| `preview.mp3` | R | Optional. |
+| `lyrics.json` | R | Optional. `FSongDataParser::ParseLyrics` reads `name`, `lang`, `audioIds`, syllable `text`/`join`/`time`/`duration`/`midi`; `timing`, `originalTime`, `originalDuration` are editor-only. Shown by the game's karaoke overlay. See `formats/lyrics.md`. |
+| `cover.png` | R | `USongLibrarySubsystem` cover lookup: first `.png/.jpg/.jpeg` entry whose name contains `cover`, `album` or `art` (or the name in `manifestMeta.cover` / `coverFile` / `coverPath`, which the editor never writes). |
+| score file (`score.gp5`, `music.xml`, …) | — | |
+
+### manifest.json
+
+| Field | Game | Game behavior |
+|---|:-:|---|
+| `manifestMeta.artist/title/album/year` | R | Strings. |
+| `manifestMeta.seconds` | R | `TryGetNumberField` → `Duration`: the song list, setlist and career times. The editor writes the length of the longest audio track as a number (since 2026-10-28, game `T-259`; integer strings in older packages, UE's JSON string values convert when numeric). The song **end** is the longest decoded stem: `UPerformManagerSubsystem::FitSongLengthToTracks` sets the playback's `TrackLength` from the stems once they load and logs a warning when the manifest is off by more than 1 s. |
+| `manifestMeta.credits`, `version` | — | |
+| `manifestMeta.lights` | R | See lighting below. |
+| `audios[]` | R | Track names. A split project has six stems in the order Drums, Bass, Vocals, Guitar, Piano, Other (`STEM_AUDIO_ROLE_ORDER`, since 2026-10-23; four before: Drums, Bass, Vocals, Other). |
+| `instruments[].name/difficulty/hz/capo` | R | |
+| `instruments[].type` | R | `0` Piano, `1` Guitar, `2` Bass, anything else → `Unknown`. The editor writes `4` for drum parts since 2026-10-09; the game reads them as `Unknown` until it plays drums (game `T-217`, `Docs/Systems/Drums.md`). |
+| `instruments[].tuning` | R | Reversed to thick-first when `tuning[0] > tuning[last]` (the editor writes thin-first). |
+| `instruments[].audioIds` | R | Legacy `audioId` also accepted. In a split project each part points at its stem (guitar parts → Guitar, keyboard parts → Piano; `resolveStemAudioIndexForInstrument`); the game mutes those while the part is played. |
+| `instruments[].sheets[]` | R | `width`, `height`. |
+| `instruments[].presets[]` | R | Objects `{name, code, timestamps}`; legacy strings `"Name;Priority;DATA"` also accepted. |
+| `instruments[].presets[].autoGain/additionalGain` | G | Defaults: auto-gain on, +0 dB. |
+| `instruments[].presets[].template/templateVersion/templatePedals/templateHash` | - | Editor / tools only: link of a Songsterr template preset (`tools/preset-refresh`). Kept by the Part dialog's Save since 2026-10-23 (it rebuilt each preset from name, code and times, so a save cut the link). |
+| `instruments[].presets[].loudness` | R | Integrated loudness (LUFS) of the instrument's stems (`audioIds`; `loudnessCurveSource` until 2026-10-23, stale after a stem split) over the preset's zones (`formats/sngzip.md`), the one target of the game's guitar leveling per preset (owner 2026-10-03; parsed into `FDspPreset::LoudnessLufs` / `bHasLoudness`). Absent without a stem or a measurable zone. |
+| `updatedAt` | - | ISO time of the last save, written by the editor and the Songsterr CLI on every save; the game writes it when it saves a preset into a package (game `T-155`). |
+| `instruments[].loudnessCurve` | R | `step` (default 0.5), `t0`, `lufs[]` (null entries → previous value or −15). `durationSec`, `held` ignored. |
+| `instruments[].loudnessCurveSource` | — | |
+| `volumes` | — | Written by the editor, not read by the game. |
+| `_beats` | R | Each `data[k]` becomes an `FBeat`; `data[0]` is `bIsMainBeat`; array index = measure index. Effective tempo = beats/time span. |
+| `_beatsOriginal`, `_multiSyncPoints`, `scoreFileName` | — | |
+| `instruments[].scoreTracks` | — | Editor / tools only (re-rendering the sheet). |
+
+### notes{i}.json
+
+| Field | Game |
+|---|:-:|
+| `notes[]` groups: `time`, `originalTime`, `chordName`, `weight`, `section`, `left`, `top`, `height`, `hidden`, `g[]` | R |
+| group `cursorOnly`, `duration`, `fretMute` | — (cursor-only groups arrive as empty note groups) |
+| note: `midi`, `time`, `originalTime`, `duration`, `originalDuration`, `string`, `fret`, `bend`, `vibrato`, `muted`, `tie`, `measure` | R |
+| note: `bendValues[{position,step}]`, `maxBend`, `slide`, `slideType`, `slideTarget`, `slideId`, `slidePosition` | R (bend curve rules: `formats/notes-json.md`, game `Docs/Decisions/0022-bend-curve-semantics.md`; the game normalizes the curve at load) |
+| note techniques: `tremolo`, `hopo`, `harmonic`, `pinchHarmonic`, `palmMuted`, `tapped`, `slapped`, `popped`, `accent` | R |
+| note: `leftFingering`, `rightFingering` (≥ 0), `pickDirection` | R |
+| note: `hidden`, per-note `left/top/height` | G |
+| note: `slideInType`, `slideOutType` | — |
+| drum hit: `piece`, `hihat`, `art`, `velocity`, `ghost`, `flam` | planned (game `T-217`; `formats/notes-json.md`, "Drum hits") |
+| `notesOriginal`, `measures` | — |
+| (the sheet layout is **not** here: `sheet{i}.json`; the file's bytes are the arrangement hash) | |
+
+### Lighting
+
+| Editor value | Game behavior |
+|---|---|
+| `color` `#RRGGBB` | Parsed with `FColor::FromHex` (6 or 8 hex digits, else white), then used as a hue only: `UEffectsSubsystem::NormalizeLightHue` scales the brightest channel to 1 (2026-10-12; before, a dark color capped the lamps). Lamp intensity = cue `brightness` × the source. |
+| `source` `disabled` / `constant` / `puls` / `puls_bpm` / `audio_channel` | Implemented. `puls` param clamped 0–6; `puls_bpm` param clamped 0–3 (`"3"` = downbeat, game-only). |
+| `source` `output_volume` | Rewritten to `constant`. |
+| `time < 0` | Entry dropped. |
+| empty `color_timeline` | Track default timeline used. |
+
+## Identity & hashing
+
+- **Song hash** = MD5 of the entire `.sngzip` file. Any re-save (even without changes) yields a new hash. Lobby song matching and mod transfer use this hash.
+- **Arrangement hash** (library) = MD5 of the raw `notes{i}.json` bytes; missing file → `arr_<index>`.
+
+> [!GOTCHA] The game also writes packages (game `T-155`, 2026-10-02): its preset editor's "Save into a Song File…" replaces one `instruments[i].presets[j].code` and sets `updatedAt`, a text edit of `manifest.json` (every other byte stays), and rebuilds the archive with every other entry byte-identical (miniz; OGG / PNG / MP3 stored, the rest deflated, no ZIP64 records, so JSZip reads it). The old file stays next to it as `<file>.sngzip.bak`; local songs only, never `Mods/Downloads`. A template preset written this way counts as edited for `tools/preset-refresh`. A new export from the editor replaces the change.
+
+> [!GOTCHA] Audio tracks must be written densely and in index order. The game maps audio by ZIP entry order, while `instruments[].audioIds` and `audio_channel` use the `audios[]` index. The editor writes `manifest.json` first and `audio0…N` in order, so this holds unless a track has no file loaded (the save loop then skips it and every later index shifts).
+
+> [!GOTCHA] Effect and param IDs in `docs/effects.json` / `docs/rocksmith_effects_mapping.json` must match the game's registered effects (`DspEffect_*` classes registered in `RegisterControllerEffects`, game repo `Source/Louditude/Private/UI/GameControllerEffectRegistration.cpp`). There is no automated check.
+
+## Change checklist
+
+When changing anything the game reads:
+
+1. Update the producer code here and the matching page under `docs/formats/`.
+2. Update this field map.
+3. Tell the game side: the game repo's `Docs/Reference/*.md` page and `SongDataParser.cpp` must agree. Old mods already in the wild stay unchanged, so keep readers tolerant (add fields; don't rename).
+4. Add a line to `docs/CHANGELOG.md` (`[Format]` area).

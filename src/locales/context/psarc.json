@@ -1,0 +1,7 @@
+{
+  "psarc": {
+    "progress": {
+      "importingTrack": "Progress of the import; {name} is the track's name (song data)."
+    }
+  }
+}

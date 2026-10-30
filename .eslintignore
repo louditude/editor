@@ -1,0 +1,5 @@
+# Third-party / vendored libs (e.g. OpenSheetMusicDisplay build)
+src/libs/
+
+# Electron main/preload (CommonJS, Node globals)
+electron/

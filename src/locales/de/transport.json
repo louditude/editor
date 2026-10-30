@@ -1,0 +1,17 @@
+{
+  "transport": {
+    "play": "Abspielen (Space)",
+    "pause": "Pause (Space)",
+    "addSync": "Sync setzen",
+    "addSyncHint": "Markiere, wo im Audio ein Takt des gewählten Parts beginnt",
+    "volume": {
+      "audio": "Audio",
+      "audioHint": "Lautstärke der Audiospur",
+      "part": "Part",
+      "partHint": "Lautstärke der Part-Vorschau",
+      "click": "Klick",
+      "clickHint": "Lautstärke des Metronoms"
+    },
+    "clearSync": "Sync löschen ({count})"
+  }
+}

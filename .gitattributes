@@ -1,0 +1,3 @@
+# The stem engine hashes the lock files' bytes to tell whether its install is current
+# (src/stemEngine/engine.js lockDigest): another line ending would reinstall every user's engine.
+demucs-sidecar/locks/*.txt text eol=lf

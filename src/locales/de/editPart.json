@@ -1,0 +1,56 @@
+{
+  "editPart": {
+    "title": "Part",
+    "type": "Typ",
+    "name": "Name",
+    "difficulty": "Schwierigkeit",
+    "types": {
+      "piano": "Klavier",
+      "guitar": "Gitarre",
+      "bass": "Bass",
+      "drums": "Schlagzeug"
+    },
+    "difficultyLevels": {
+      "veryEasy": "Sehr leicht",
+      "easy": "Leicht",
+      "medium": "Mittel",
+      "hard": "Schwer",
+      "expert": "Experte"
+    },
+    "presetTiming": "Preset-Timing",
+    "presetTimingHelp": "Wähle eine geladene Audiospur zum Vorhören, hör zu und erfasse für jedes Preset die Zeitpunkte, an denen es aktiv wird.",
+    "previewTrack": "Audiospur zum Vorhören",
+    "noPreviewTracks": "Keine Audiospuren verfügbar",
+    "loadTrackForCapture": "Lade eine Audiospur mit Datei, um Zeitpunkte zu erfassen.",
+    "presets": "Presets",
+    "presetHeading": "Preset {n}",
+    "presetName": "Name",
+    "timestamps": "Aktivierungszeitpunkte (Sekunden)",
+    "noTimestamps": "Noch keine Zeitpunkte.",
+    "addTimestampManually": "Zeitpunkt manuell hinzufügen",
+    "addTimestamp": "Hinzufügen",
+    "captureFromPlayer": "Vom Player übernehmen",
+    "addPreset": "Preset hinzufügen",
+    "audioReferences": "Referenz-Audiospuren",
+    "audioReferencesHint": "Eine oder mehrere Audiospuren des Projekts (in der Projektdatei als ID-Array gespeichert).",
+    "loudnessCurve": "Lautheitskurve",
+    "generateCurve": "Kurve erzeugen",
+    "regenerateCurve": "Kurve neu erzeugen",
+    "curveNoSignal": "kein Signal",
+    "curveAverage": "Ø {value} LUFS",
+    "curveFallback": "Keine Referenz-Audiospur gewählt — die Kurve stammt aus der ersten Audiospur (Mix) und wird auf ca. {lufs} LUFS verschoben.",
+    "curveNeedsAudio": "Lade eine Audiospur, um die Lautheitskurve zu erzeugen.",
+    "curveExplained": "Kurve = gemeinsame Lautheit der gewählten Referenz-Audiospur(en). Wird beim Speichern neu erzeugt, wenn sich die Auswahl geändert hat.",
+    "curveDashed": "Gestrichelt = Zielwert wird über die stillen Stellen des Originals gehalten (der Spieler bleibt dort hörbar).",
+    "confirmDelete": "Willst du dieses Instrument wirklich löschen?",
+    "confirmRemoveScore": "Auch die geladene Notendatei entfernen?",
+    "errors": {
+      "noAudioToAnalyze": "Keine Audiodatei zum Analysieren vorhanden.",
+      "analysisFailed": "Lautheitsanalyse fehlgeschlagen.",
+      "invalidSeconds": "Gib eine gültige Anzahl Sekunden ein.",
+      "timestampExists": "Diesen Zeitpunkt gibt es schon.",
+      "selectTrackToCapture": "Wähle eine Audiospur, um Zeitpunkte zu erfassen.",
+      "playerNotReady": "Der Audioplayer ist nicht bereit."
+    }
+  }
+}

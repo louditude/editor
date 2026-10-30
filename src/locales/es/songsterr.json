@@ -1,0 +1,16 @@
+{
+  "songsterr": {
+    "progress": {
+      "coverAndAlbum": "Portada y álbum",
+      "loadingScore": "Cargando la partitura",
+      "part": "Parte {index}/{count}: {name}",
+      "fittingBars": "Ajustando los compases a la grabación",
+      "cuttingPreview": "Cortando el fragmento"
+    },
+    "errors": {
+      "nothingPrepared": "Importación de Songsterr: no hay nada preparado",
+      "noParts": "Importación de Songsterr: no hay partes elegidas",
+      "trackNotInScore": "Parte «{name}»: no se encontró la pista en la partitura"
+    }
+  }
+}

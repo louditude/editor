@@ -1,0 +1,43 @@
+{
+  "checklist": {
+    "title": "Caption of the checklist side panel (300 px wide), shown in capitals.",
+    "requiredDone": "Progress line of the checklist; {count} = \"2 / 4\" (done / total required steps), shown big.",
+    "hide": "Tooltip of the button that folds the checklist panel away.",
+    "optional": "Small tag after an optional step, shown in capitals. Keep short (max ~10 chars).",
+    "save": "Big button at the bottom of the checklist.",
+    "saveHint": "Small line under Save song. .sngzip = the song file format, Mods = the game's folder name: do not translate either.",
+    "items": {
+      "info": {
+        "title": "Checklist step (one line in a 300 px panel).",
+        "action": "Button inside the opened step; opens the song info dialog."
+      },
+      "audio": {
+        "title": "Checklist step: the song's audio tracks.",
+        "hint": "Stems = separate audio tracks per instrument. \"Part\" = a playable instrument part.",
+        "action": "Button inside the opened step."
+      },
+      "parts": {
+        "title": "Checklist step. \"Part\" = a playable instrument part (guitar, bass, keys, drums).",
+        "hint": "Guitar Pro and MusicXML are file formats: do not translate. Arrangement = what the game calls a playable part.",
+        "action": "Button inside the opened step."
+      },
+      "sync": {
+        "title": "Checklist step: lining the score's notes up with the recording (sync points).",
+        "hint": "{addSync} = the transport button's label (transport.addSync)."
+      },
+      "cover": {
+        "title": "Checklist step. Cover = album art; preview = a short audio clip the game plays in the song list.",
+        "action": "Button inside the opened step."
+      },
+      "lyrics": {
+        "title": "Checklist step.",
+        "action": "Button inside the opened step."
+      },
+      "lights": {
+        "title": "Checklist step: the stage lighting of the song in the game.",
+        "hint": "Cues = lighting changes at moments of the song.",
+        "action": "Button inside the opened step."
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "presetChain": {
+    "pianoComingSoon": "Preset-Editor für Klavier — kommt bald. Nutze bis dahin rohes JSON.",
+    "presetJson": "Preset-JSON",
+    "presetJsonHint": "Effektkette des Presets als JSON",
+    "rawJson": "Rohes JSON",
+    "invalidJson": "Ungültiges JSON: {error}",
+    "fixJson": "Korrigiere das JSON oder füge ein gültiges Preset ein",
+    "bypass": "Bypass",
+    "synthNotEditable": "Synth: {id} (Parameter nicht bearbeitbar)",
+    "unknownEffect": "Unbekannter Effekt: {id}",
+    "synthName": "Synth: {id}",
+    "unknownName": "Unbekannt: {id}",
+    "addEffect": "Effekt hinzufügen",
+    "units": {
+      "percent": "{value} %",
+      "decibel": "{value} dB",
+      "hertz": "{value} Hz",
+      "milliseconds": "{value} ms"
+    }
+  }
+}

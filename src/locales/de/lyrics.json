@@ -1,0 +1,48 @@
+{
+  "lyrics": {
+    "title": "Songtext",
+    "import": {
+      "button": "Importieren",
+      "fromProjectScore": "Aus der Notendatei des Projekts",
+      "fromScoreFile": "Aus einer Notendatei (GP, GPX, MusicXML)…",
+      "fromPsarc": "Aus Rocksmith-PSARC…"
+    },
+    "empty": "Noch kein Songtext. Importiere ihn aus einer PSARC (Gesangs-Arrangement) oder aus einer Notendatei mit Text (Guitar Pro, MusicXML, Songsterr-GP-Export).",
+    "track": "Textspur",
+    "trackItem": "{n}. {name}",
+    "trackItemWithLanguage": "{n}. {name} ({lang})",
+    "name": "Name",
+    "language": "Sprache (en, ja-Latn)",
+    "vocalAudio": "Gesangsspur",
+    "audioFallback": "Audio {n}",
+    "timing": {
+      "score": "Noten-Timing (folgt den Sync-Punkten)",
+      "audio": "Audio-Timing (Sync-Punkte verschieben es nicht)"
+    },
+    "lineCount": "{n} Zeile | {n} Zeilen",
+    "syllableCount": "{n} Silbe | {n} Silben",
+    "shiftSeconds": "Versatz (s)",
+    "shiftTrack": "Spur verschieben",
+    "deleteTrack": "Spur löschen",
+    "playPause": "Abspielen / Pause",
+    "syntaxHelp": "Silben werden durch Leerzeichen getrennt. Ein angehängter {dash} verbindet eine Silbe mit der nächsten ({example} ergibt „{joined}“). Ein einzelner {slash} teilt die Zeile. Ändert sich die Silbenzahl, wird die Zeit der Zeile gleichmäßig verteilt.",
+    "syntaxExample": "neun- zehn",
+    "syntaxExampleJoined": "neunzehn",
+    "mergeNext": "Mit nächster Zeile zusammenführen",
+    "deleteLine": "Zeile löschen",
+    "confirmDeleteTrack": "Textspur „{name}“ löschen?",
+    "noLyricsFound": "Es wurde kein Songtext gefunden.",
+    "confirmScoreTiming": "Songtext aus der Notendatei nutzt das Noten-Timing. Zuerst werden alle Sync-Punkte entfernt. Fortfahren?",
+    "psarcTimingNotice": "Songtext aus einer PSARC nutzt das Audio-Timing des Rocksmith-Originals. Wenn das Audio dieses Songs gekürzt wurde oder abweicht, nutze „{shiftTrack}“.",
+    "chooser": {
+      "chooseLine": "Songtextzeile wählen",
+      "chooseSong": "Song wählen",
+      "scoreLine": "{track} — Zeile {line} ({count} Silbe) | {track} — Zeile {line} ({count} Silben)",
+      "nothingFound": "Nichts mit Songtext gefunden."
+    },
+    "errors": {
+      "scoreRead": "Songtext kann nicht aus der Notendatei gelesen werden: {error}",
+      "psarcRead": "Songtext kann nicht aus der PSARC gelesen werden: {error}"
+    }
+  }
+}

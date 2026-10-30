@@ -1,0 +1,17 @@
+{
+  "psarc": {
+    "progress": {
+      "readingSong": "Reading the song",
+      "convertingAudio": "Converting the audio",
+      "readingTones": "Reading the tones",
+      "buildingNotation": "Building the notation",
+      "importingTrack": "Importing {name} ({index} of {count})",
+      "readingLyrics": "Reading the lyrics"
+    },
+    "errors": {
+      "twoFilesNeedsSongs": "Two-files mode requires songs.psarc as audio source",
+      "noRawBytes": "PSARC raw bytes not available",
+      "noTracksInGp5": "No tracks found in GP5 file"
+    }
+  }
+}

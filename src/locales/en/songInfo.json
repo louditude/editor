@@ -1,0 +1,55 @@
+{
+  "songInfo": {
+    "title": "Song info",
+    "artist": "Artist",
+    "songTitle": "Title",
+    "album": "Album",
+    "year": "Year",
+    "length": "Length",
+    "lengthHint": "Measured from the audio tracks: the game ends the song here",
+    "lengthValue": "{length} ({seconds} s)",
+    "noAudioYet": "No audio yet",
+    "credits": "Credits",
+    "coverImage": "Cover Image",
+    "preview": {
+      "heading": "Preview Audio",
+      "help": "Cut a 30 second preview from the project's audio or an uploaded MP3. The start defaults to the first chorus; adjust it with the slider or the player.",
+      "source": "Preview source",
+      "uploadSource": "Preview Source (MP3)",
+      "mixOfAllTracks": "Mix of all tracks ({count}) | Mix of all tracks ({count})",
+      "uploadMp3": "Upload MP3…",
+      "useCurrentTime": "Use Current Time",
+      "startInfo": "Preview start: {start}s (clip length {length}s)",
+      "generate": "Generate Preview",
+      "remove": "Remove Preview",
+      "status": {
+        "uploadToCreate": "Upload an MP3 to create a preview.",
+        "mixing": "Mixing the song's tracks…",
+        "noChorus": "No chorus marked — starting a third into the song.",
+        "startAtChorus": "Start set to the first chorus.",
+        "prepareFailed": "Could not prepare the song's audio.",
+        "existing": "Existing preview available. Generate again to replace it.",
+        "chooseMp3": "Please choose an MP3 file.",
+        "mustBeMp3": "Preview source must be an MP3 file.",
+        "needsWebAudio": "Preview requires Web Audio support.",
+        "processing": "Processing source audio…",
+        "empty": "Audio file appears to be empty.",
+        "playToChoose": "Play the uploaded audio to choose a preview start.",
+        "readFailed": "Could not read the audio file.",
+        "startSet": "Preview start set to {start}s.",
+        "pickSourceFirst": "Pick a preview source first.",
+        "generating": "Generating preview…",
+        "ready": "Preview ready. You can listen below; Save keeps it.",
+        "generateFailed": "Failed to generate preview.",
+        "removed": "Preview removed. Save to keep the change."
+      }
+    },
+    "lengthWarnings": {
+      "unreadable": "Audio \"{name}\" could not be read ({error}).",
+      "unknownError": "unknown error",
+      "notMeasured": "The song length could not be measured from the audio: it was left as it was.",
+      "tracksDiffer": "The audio tracks differ in length ({list}): the song ends with the longest one.",
+      "notesAfterEnd": "Part \"{part}\": {count} note from {from} starts after the audio ends ({end}), the game stops the song before it. Check the sync points. | Part \"{part}\": {count} notes from {from} start after the audio ends ({end}), the game stops the song before them. Check the sync points."
+    }
+  }
+}

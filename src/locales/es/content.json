@@ -1,0 +1,14 @@
+{
+  "content": {
+    "clearSync": {
+      "title": "¿Borrar todos los puntos de sincronización?",
+      "text": "El punto de sincronización desaparece, y las notas, los tiempos y la letra en tiempo de partitura vuelven a su lugar en la partitura. No se puede deshacer. | Los {count} puntos de sincronización desaparecen, y las notas, los tiempos y la letra en tiempo de partitura vuelven a su lugar en la partitura. No se puede deshacer.",
+      "keep": "Conservarlo | Conservarlos",
+      "confirm": "Borrar sincro"
+    },
+    "notices": {
+      "pickPartFirst": "Primero elige una parte: haz clic en ella en {section}. La sincronización alinea sus notas con el audio, así que reproduce la canción y escucha ambos.",
+      "syncPointBlocked": "Un punto de sincronización no puede rebasar a sus vecinos: volvió a su sitio."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "songInfo": {
+    "title": "Title of the dialog with the song's metadata (artist, title, cover, preview).",
+    "artist": "Field label: the performing artist / band.",
+    "songTitle": "Field label: the song's title.",
+    "album": "Field label: the album name.",
+    "year": "Field label: release year.",
+    "length": "Read-only field label: the song's duration.",
+    "lengthValue": "{length} is m:ss.s, {seconds} the same in seconds; \"s\" = seconds.",
+    "credits": "Field label: who made the chart / transcription and other credits.",
+    "coverImage": "File field label: the album cover picture.",
+    "preview": {
+      "heading": "Section heading: the 30-second preview clip played in the game's song list.",
+      "source": "Select label: which audio the preview is cut from.",
+      "uploadSource": "File field label: an MP3 to cut the preview from. MP3 is a format; keep it.",
+      "mixOfAllTracks": "List item: all audio tracks mixed together; {count} = number of tracks.",
+      "uploadMp3": "List item: choose an MP3 file instead. Keep MP3.",
+      "useCurrentTime": "Small button: set the preview start to the player's current position.",
+      "startInfo": "{start} and {length} are seconds; \"s\" = seconds.",
+      "generate": "Button: cut the preview clip.",
+      "remove": "Button: delete the preview clip.",
+      "status": {
+        "startSet": "{start} is in seconds; \"s\" = seconds."
+      }
+    },
+    "lengthWarnings": {
+      "unreadable": "Warning after saving. {name} = audio track name, {error} = the browser's error text (English).",
+      "unknownError": "Placeholder when the browser gave no error text. Lower case, used inside parentheses.",
+      "tracksDiffer": "Warning after saving. {list} = track names with their lengths, e.g. \"Drums 3:44.5, Vocals 3:40.1\".",
+      "notesAfterEnd": "Warning after saving. {part} = part name, {from} and {end} = times m:ss.s. Sync points = marks aligning notes to the audio."
+    }
+  }
+}

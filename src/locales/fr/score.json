@@ -1,0 +1,12 @@
+{
+  "score": {
+    "errors": {
+      "notLoaded": "La partition n’est pas chargée",
+      "unavailable": "Impossible de charger la partition, ou tickCache est indisponible",
+      "trackNotFound": "Piste {n} introuvable",
+      "tracksNotFound": "Pistes {list} introuvables",
+      "loadTimeout": "Délai dépassé au chargement de la partition (30 s)",
+      "loadFailed": "Impossible de charger la partition : {error}"
+    }
+  }
+}

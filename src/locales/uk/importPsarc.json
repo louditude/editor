@@ -1,0 +1,26 @@
+{
+  "importPsarc": {
+    "title": "Імпорт PSARC",
+    "stepFile": "1. Файл",
+    "stepSong": "2. Пісня",
+    "chooseFile": "Вибрати файл .psarc",
+    "chooseSongsFile": "Вибрати файл songs.psarc",
+    "loadedEntries": "Завантажено {n} запис. | Завантажено {n} записи. | Завантажено {n} записів.",
+    "twoFilesLoaded": "Режим двох файлів увімкнено. Основний PSARC і songs.psarc завантажено.",
+    "twoFilesNeedSongs": "Режим двох файлів увімкнено. Щоб продовжити, завантажте songs.psarc.",
+    "selectSong": "Виберіть пісню з архіву.",
+    "noSongs": "Пісень не знайдено.",
+    "splitStems": "Розділити мікс на стеми (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "Розділити гітари за партіями ({parts})",
+    "cutSilence": "Обрізати тишу перед музикою (рекомендовано)",
+    "startBeatShift": "Зсув першої долі (у долях, 0 = авто)",
+    "import": "Імпортувати",
+    "errors": {
+      "loadFile": "Не вдалося завантажити файл PSARC",
+      "secondFileName": "У режимі двох файлів другий файл має називатися саме songs.psarc",
+      "loadSongsFile": "Не вдалося завантажити файл songs.psarc",
+      "readSongList": "Не вдалося прочитати список пісень",
+      "loadSongData": "Не вдалося завантажити дані пісні"
+    }
+  }
+}

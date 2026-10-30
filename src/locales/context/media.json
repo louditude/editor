@@ -1,0 +1,8 @@
+{
+  "media": {
+    "errors": {
+      "noAudioForLoudness": "Error under the loudness curve in the Part dialog.",
+      "decodedAudioEmpty": "Error under the loudness curve: the audio file has no samples."
+    }
+  }
+}

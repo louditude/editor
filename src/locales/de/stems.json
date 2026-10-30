@@ -1,0 +1,60 @@
+{
+  "stems": {
+    "title": "In Stems aufteilen",
+    "titleInstalling": "Stem-Trennung wird eingerichtet",
+    "titleProbing": "Dieser Computer wird gemessen",
+    "titleFailed": "Stem-Trennung fehlgeschlagen",
+    "setupDownload": "Für das Aufteilen in Stems ist ein einmaliger Download von {size} nötig ({variant}). Er wird in deinem Benutzerordner gespeichert und für jeden Song verwendet.",
+    "installAmount": "{done} von {total}",
+    "probeIntro": "Die Geschwindigkeit beider Trennmodelle wird an ein paar Sekunden des Songs gemessen.",
+    "startingEngine": "Engine wird gestartet",
+    "probeStep": "Modell {step} von {steps}",
+    "bestQuality": "Beste Qualität",
+    "etaOnThisComputer": "{eta} auf diesem Computer",
+    "bestQualityHint": "Saubere Gitarre und sauberes Klavier. Wenn die Gitarre spielt, bleiben die Keys und der Rest der Band im Mix.",
+    "fast": "Schnell",
+    "fastHint": "Dieselben 6 Stems, gröber: Gitarre, Klavier und der Rest vermischen sich, leises Klavier kann verloren gehen.",
+    "previewLabel": "{seconds} s Gitarre anhören:",
+    "previewBest": "beste",
+    "previewFast": "schnell",
+    "editorWaits": "Der Editor wartet, bis die Stems fertig sind (du kannst abbrechen).",
+    "lowMemory": "Wahrscheinlich hatte der Computer zu wenig Arbeitsspeicher.",
+    "lowMemoryAdvice": "Schließ andere Programme (Spiele, Unreal Editor, Browser-Tabs, DAWs), um Speicher freizugeben, und versuch es erneut.",
+    "keepsFullMix": "Der Song behält den vollen Mix.",
+    "download": "Herunterladen",
+    "start": "Starten",
+    "running": "Aufteilen in Stems",
+    "runningHint": "Die Stems ersetzen den vollen Mix, sobald sie fertig sind. Lass den Editor geöffnet.",
+    "stopGuitarSplit": "Gitarren-Aufteilung stoppen",
+    "stopSplitting": "Aufteilen stoppen",
+    "thisSong": "Unbenannter Song",
+    "queued": "Wartet, bis die vorherige Aufteilung fertig ist",
+    "saving": "Stems werden gespeichert",
+    "splittingGuitars": "Gitarren werden nach Part aufgeteilt · {percent} %",
+    "progress": "{percent} % · noch {remaining}",
+    "busyRunning": "Die Stems für „{title}“ werden noch erstellt (noch {remaining}).",
+    "busySetup": "Die Stems für „{title}“ werden eingerichtet.",
+    "added": "Stems zu „{title}“ hinzugefügt.",
+    "dropped": "Die Stems für „{title}“ wurden verworfen: Der Song ist nicht mehr geöffnet.",
+    "guitarNotes": {
+      "stopped": "Die Gitarren-Aufteilung wurde gestoppt: Die Gitarren bleiben in einer Spur.",
+      "fewParts": "Die Gitarren bleiben in einer Spur: Der Song hat weniger als zwei Gitarren-Parts mit Noten.",
+      "noRoom": "Die Gitarren bleiben in einer Spur: Der Song hat keinen Platz für weitere Audiospuren.",
+      "failed": "Die Gitarren bleiben in einer Spur: {error}",
+      "tracks": "Gitarrenspur: {names}. | Gitarrenspuren: {names}."
+    },
+    "unknownError": "Unbekannter Fehler",
+    "duration": {
+      "underMinute": "unter einer Minute",
+      "minutes": "ca. {minutes} Min.",
+      "hours": "ca. {hours} Std.",
+      "hoursMinutes": "ca. {hours} Std. {minutes} Min."
+    },
+    "megabytes": "{value} MB",
+    "gigabytes": "{value} GB",
+    "errors": {
+      "missingStems": "Bei der Stem-Trennung fehlt der Stem {stems} | Bei der Stem-Trennung fehlen die Stems {stems}",
+      "noGuitarTracks": "Die Gitarren-Aufteilung hat keine Spuren geliefert"
+    }
+  }
+}

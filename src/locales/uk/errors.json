@@ -1,0 +1,70 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr: 404 {url}",
+      "httpError": "Songsterr: HTTP {status} {url}",
+      "requestFailed": "Songsterr: запит не вдався {url}",
+      "emptyLink": "Порожнє посилання Songsterr",
+      "badLink": "Не вдалося розібрати посилання Songsterr: {link}",
+      "noNotation": "Songsterr: немає нотного запису для доріжки {track}",
+      "noTracks": "Доріжки не вибрано",
+      "clipNotFound": "Цього кліпу немає в пісні",
+      "chooseFileAgain": "Виберіть аудіофайл ще раз",
+      "noBarGrid": "Кліп не має придатної сітки тактів"
+    },
+    "ffmpeg": {
+      "notZip": "ffmpeg: завантажений файл — не zip",
+      "zipCompression": "ffmpeg: непідтримуване стиснення zip {method}",
+      "noBinary": "ffmpeg: у завантаженні немає програми ffmpeg",
+      "noBuild": "ffmpeg: немає збірки для {platform}",
+      "httpError": "ffmpeg: HTTP {status}",
+      "checksum": "ffmpeg: завантажений файл не відповідає контрольній сумі",
+      "missing": "FFmpeg не встановлено (Імпорт Songsterr > Встановити, або ffmpeg у PATH)",
+      "failed": "ffmpeg завершився з кодом {code}: {detail}"
+    },
+    "ytDlp": {
+      "noBuild": "yt-dlp: немає збірки для платформи {platform}",
+      "httpError": "yt-dlp: HTTP {status}",
+      "missing": "yt-dlp не знайдено. Встановіть його: node tools/songsterr-import/cli.mjs setup",
+      "noFfmpeg": "FFmpeg не встановлено: без нього yt-dlp не може створити mp3 (Імпорт Songsterr > Встановити, або ffmpeg у PATH)",
+      "failed": "yt-dlp завершився з кодом {code}. {detail}",
+      "failedNoDetail": "yt-dlp завершився з кодом {code}.",
+      "forbidden": "yt-dlp завершився з кодом {code}. {detail} Схоже на 403; спробуйте ще раз із файлами cookie браузера (діалог імпорту: Файли cookie YouTube; CLI: --cookies firefox).",
+      "forbiddenNoDetail": "yt-dlp завершився з кодом {code}. Схоже на 403; спробуйте ще раз із файлами cookie браузера (діалог імпорту: Файли cookie YouTube; CLI: --cookies firefox)."
+    },
+    "stemEngine": {
+      "gpuTooOld": "{gpu} застарий для розділення на GPU; використовується CPU.",
+      "oldDriver": "Оновіть драйвер NVIDIA ({driver} старіший за {minDriver}), щоб розділяти на {gpu}; поки що використовується CPU.",
+      "unsupported": "Розділення на стеми недоступне на {platform}.",
+      "downloadFailed": "Не вдалося завантажити {file}:\n{details}",
+      "noUvBuild": "Немає збірки uv для {platform}",
+      "uvUnpackFailed": "Не вдалося розпакувати uv: {detail}",
+      "uvMissing": "В архіві немає програми uv",
+      "ffmpegMissing": "У пакетах рушія немає ffmpeg",
+      "uvFailed": "Помилка {command}:\n{detail}",
+      "notInstalled": "Рушій розділення на стеми не встановлено.",
+      "crashed": "рушій стемів аварійно завершився (0xC0000005, часто через нестачу пам’яті)",
+      "exited": "рушій стемів завершився з кодом {code}",
+      "noFfmpeg": "FFmpeg не знайдено. Встановіть його й переконайтеся, що `ffmpeg` є в PATH.",
+      "alreadyInstalling": "Рушій стемів уже встановлюється.",
+      "invalidAudio": "Неправильний аудіобуфер",
+      "unknownJob": "Невідоме завдання розділення",
+      "stemsFirst": "Спершу розділіть пісню на стеми",
+      "twoGuitarParts": "Щоб розділити гітару, потрібно щонайменше дві гітарні партії"
+    },
+    "psarc": {
+      "invalidMagic": "Неправильна сигнатура PSARC: очікувалося {expected}, отримано {got}",
+      "compression": "Непідтримуване стиснення: {method}",
+      "tocDecryption": "Не вдалося розшифрувати TOC PSARC.",
+      "noSng": "У PSARC немає запису SNG",
+      "noManifestForSong": "Немає записів маніфесту для songKey {songKey}",
+      "noManifestForIdentifier": "Немає записів маніфесту для ідентифікатора {identifier}",
+      "noTracksProduced": "З PSARC не створено жодної доріжки",
+      "invalidXml": "Неправильний XML Rocksmith: немає кореня song"
+    },
+    "sng": {
+      "tooSmall": "Файл SNG замалий: має бути щонайменше 8 байтів",
+      "invalidMagic": "Неправильний файл SNG: очікувалося магічне число {expected}, отримано {got}"
+    }
+  }
+}

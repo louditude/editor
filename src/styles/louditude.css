@@ -1,0 +1,236 @@
+/*
+ * The game's look for the editor (docs/architecture/ui-theme.md): the colours, fonts and backdrop of the
+ * Louditude Synth VST (../tools/keys-vst/Source/Theme.*), which copies the game's preset editor.
+ * Vuetify's own colours come from the "louditude" theme in plugins/vuetify.js; this file holds the rest.
+ */
+
+@font-face {
+  font-family: "Oswald";
+  font-weight: 500;
+  src: url("../assets/fonts/Oswald-Medium.ttf") format("truetype");
+  font-display: block;
+}
+@font-face {
+  font-family: "Oswald";
+  font-weight: 700;
+  src: url("../assets/fonts/Oswald-Bold.ttf") format("truetype");
+  font-display: block;
+}
+@font-face {
+  font-family: "Dela Gothic One";
+  font-weight: 400;
+  src: url("../assets/fonts/DelaGothicOne-Regular.ttf") format("truetype");
+  font-display: block;
+}
+
+:root {
+  /* The piano's paint (Instruments.PianoPaint), left to right */
+  --lt-paint-left: #820082;
+  --lt-paint-right: #cf0031;
+  --lt-paint: linear-gradient(90deg, var(--lt-paint-left), var(--lt-paint-right));
+  /* "UNSAVED" (ModifiedColor) */
+  --lt-modified: #fd6f00;
+  --lt-page: #0e0b0a;
+  /* A unit / card: Lin(0.02) at 70 % */
+  --lt-card: rgba(39, 39, 39, 0.7);
+  --lt-card-solid: #1d1a19;
+  --lt-card-hover: rgba(58, 54, 52, 0.75);
+  --lt-line: rgba(255, 255, 255, 0.09);
+  --lt-line-strong: rgba(255, 255, 255, 0.18);
+  --lt-text: #ededed;
+  --lt-text-dim: #c2c2c2;
+  --lt-text-faint: #8a8a8a;
+  --lt-radius: 8px;
+  --lt-font: "Oswald", "Arial Narrow", sans-serif;
+  --lt-font-display: "Dela Gothic One", "Oswald", sans-serif;
+  /* The warm, blurred room of the game's menus, the paint colours glowing at the sides (Theme.cpp DrawBackground) */
+  --lt-room:
+    linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+    radial-gradient(ellipse 65% 60% at 50% 5%, rgba(134, 98, 66, 0.55), rgba(134, 98, 66, 0.22) 45%, transparent 100%),
+    radial-gradient(ellipse 50% 45% at 32% 75%, rgba(94, 70, 48, 0.42), transparent 100%),
+    radial-gradient(ellipse 30% 55% at 0% 60%, rgba(130, 0, 130, 0.3), transparent 100%),
+    radial-gradient(ellipse 30% 55% at 100% 55%, rgba(154, 16, 138, 0.28), transparent 100%),
+    #0e0b0a;
+  /* The game's reveal is 0.25 s in, 0.18 s out (Presets.RevealSeconds / HideSeconds) */
+  --lt-fast: 0.18s;
+  --lt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  background: var(--lt-page);
+  color: var(--lt-text);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--lt-room);
+}
+
+/* Dialogs and menus render outside .v-application (the overlay container): the font goes on body too. */
+body,
+.v-overlay-container {
+  font-family: var(--lt-font);
+}
+.v-overlay-container [class*="text-"],
+.v-overlay-container .v-btn,
+.v-overlay-container .v-label,
+.v-overlay-container input,
+.v-overlay-container textarea,
+.v-overlay-container .v-field,
+.v-overlay-container .v-list-item-title {
+  font-family: var(--lt-font) !important;
+}
+
+.v-application {
+  font-family: var(--lt-font) !important;
+  background: transparent !important;
+  letter-spacing: 0.01em;
+}
+.v-application .v-application__wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Vuetify's typography classes use Roboto; the game's fonts everywhere. */
+.v-application [class*="text-"],
+.v-application .v-btn,
+.v-application .v-card-title,
+.v-application .v-list-item-title,
+.v-application .v-label,
+.v-application input,
+.v-application textarea,
+.v-application select {
+  font-family: var(--lt-font) !important;
+}
+
+/* ---- Buttons: the accent is the paint; the rest stay quiet ---- */
+.v-btn {
+  letter-spacing: 0.08em !important;
+  font-weight: 700 !important;
+  transition: background-color var(--lt-fast) var(--lt-ease), color var(--lt-fast) var(--lt-ease),
+    filter var(--lt-fast) var(--lt-ease), box-shadow var(--lt-fast) var(--lt-ease), opacity var(--lt-fast) var(--lt-ease) !important;
+}
+.v-btn.bg-primary:not(.v-btn--disabled) {
+  background: var(--lt-paint) !important;
+  color: #fff !important;
+}
+.v-btn.bg-primary:not(.v-btn--disabled):hover {
+  filter: brightness(1.18);
+  box-shadow: 0 0 18px rgba(207, 0, 49, 0.35);
+}
+.v-btn.text-primary,
+.v-btn--variant-text.text-primary {
+  color: #ff5c86 !important;
+}
+.v-btn--variant-outlined {
+  border-color: var(--lt-line-strong) !important;
+}
+
+/* ---- Cards and dialogs: dark glass over the room ---- */
+.v-card {
+  border-radius: var(--lt-radius) !important;
+}
+.v-overlay__content > .v-card,
+.v-dialog > .v-overlay__content > .v-card,
+.v-dialog > .v-overlay__content > form > .v-card {
+  background: rgba(24, 21, 20, 0.92) !important;
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--lt-line);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6) !important;
+}
+.v-overlay__scrim {
+  background: #000 !important;
+  opacity: 0.55 !important;
+}
+.v-card-title {
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em !important;
+  font-size: 1.35rem !important;
+}
+.v-card-subtitle {
+  font-family: var(--lt-font) !important;
+}
+
+/* ---- Lists, inputs ---- */
+.v-list {
+  background: transparent !important;
+}
+.v-list-subheader {
+  font-family: var(--lt-font) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.v-field {
+  border-radius: 6px !important;
+}
+
+/* ---- Scroll bars (Theme.cpp FLookAndFeel: thin, grey on dark) ---- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- Shared pieces of the new layout ---- */
+.lt-caption {
+  font-family: var(--lt-font);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lt-text-faint);
+}
+.lt-display {
+  font-family: var(--lt-font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.lt-panel {
+  background: var(--lt-card);
+  border: 1px solid var(--lt-line);
+  border-radius: var(--lt-radius);
+  backdrop-filter: blur(10px);
+}
+
+@keyframes lt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

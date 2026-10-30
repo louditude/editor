@@ -1,0 +1,48 @@
+{
+  "lights": {
+    "title": "Title of the Lights dialog, where the song's stage-light cues are edited.",
+    "tracks": {
+      "primary": "Name of the main stage-light group (one of three light columns). Short heading.",
+      "secondary": "Name of the second stage-light group. Short heading.",
+      "accent": "Name of the third stage-light group, used for accents. Short heading."
+    },
+    "color": "Heading above the light's base color picker.",
+    "timeline": "Heading of the list of timed light cues (color / effect changes at a given second).",
+    "timeSeconds": "Field label: the time in the song, in seconds, when the cue starts.",
+    "newTimeSeconds": "Field label: the time for the cue that is about to be added.",
+    "source": "Field label: what drives the light in this cue (constant, pulsating, audio volume). Short.",
+    "sourceOption": "Field label: the option for the chosen source (speed, beats, audio track). Short.",
+    "brightness": "Slider label: brightness of the light in this cue.",
+    "percent": "Brightness value in percent. Use the language's usual spacing before %.",
+    "removeCue": "Tooltip of the delete button on one light cue.",
+    "addCue": "Button that adds a new timed light cue.",
+    "usePlaybackTime": "Button: take the time from the audio player below as the new cue's time.",
+    "audioFallback": "Name for an audio track that has no description, with its number.",
+    "sources": {
+      "disabled": "Light source option: the light is off.",
+      "constant": "Light source option: the light stays on without changes.",
+      "pulsating": "Light source option: the light pulses at a chosen speed.",
+      "pulsatingBpm": "Light source option: the light pulses with the song's beat. BPM = beats per minute, keep as is.",
+      "audioChannel": "Light source option: brightness follows the volume of one audio track of the song.",
+      "outputVolume": "Light source option: brightness follows the overall volume of the song."
+    },
+    "speeds": {
+      "verySlow": "Pulse speed option (from slowest to fastest).",
+      "slower": "Pulse speed option, between Very Slow and Slow.",
+      "slow": "Pulse speed option.",
+      "medium": "Pulse speed option.",
+      "fast": "Pulse speed option.",
+      "faster": "Pulse speed option, between Fast and Very Fast.",
+      "veryFast": "Pulse speed option (fastest)."
+    },
+    "beats": {
+      "every": "Pulse option: the light pulses on every beat of the bar.",
+      "odd": "Pulse option: on beats 1 and 3 of the bar.",
+      "even": "Pulse option: on beats 2 and 4 of the bar."
+    },
+    "preview": {
+      "title": "Heading of the audio player used to pick cue times.",
+      "track": "Select label: the audio track played in the preview player."
+    }
+  }
+}

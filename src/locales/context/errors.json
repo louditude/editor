@@ -1,0 +1,23 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr did not find the page; {url} is the address asked for.",
+      "httpError": "Songsterr answered with an HTTP error; {status} is the number, {url} the address.",
+      "noBarGrid": "The chosen YouTube clip has no timing for the song's bars."
+    },
+    "ffmpeg": {
+      "missing": "\"Import Songsterr > Install\": the Install button in the Import Songsterr dialog. PATH is the system's program search path (technical term).",
+      "failed": "{detail} is FFmpeg's own error output (English)."
+    },
+    "ytDlp": {
+      "missing": "Developer hint with a command line; keep the command as it is.",
+      "failed": "{detail} is yt-dlp's own error line (English).",
+      "forbidden": "{detail} is yt-dlp's own error line (English). \"--cookies firefox\" is a command-line option: keep it."
+    },
+    "stemEngine": {
+      "downloadFailed": "{details} lists the addresses tried and why each failed (English).",
+      "uvFailed": "{command} is the command that failed, {detail} its output (English).",
+      "crashed": "The stem separation program stopped without a message; 0xC0000005 is a Windows error code."
+    }
+  }
+}

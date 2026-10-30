@@ -1,0 +1,47 @@
+{
+  "checklist": {
+    "title": "Song checklist",
+    "requiredDone": "{count} required done",
+    "hide": "Hide the checklist",
+    "optional": "optional",
+    "save": "Save song",
+    "saveHint": "Writes a .sngzip; put it into the game's Mods folder.",
+    "items": {
+      "info": {
+        "title": "Title and artist",
+        "hint": "The game's song list shows them, and the file is named after them.",
+        "action": "Edit song info"
+      },
+      "audio": {
+        "title": "Audio",
+        "hint": "The song's recording. Separate tracks per instrument (stems) let the game mute the part you play.",
+        "hintSeveral": "Each part can play over its own track. Pick the track you hear in the lanes on the left.",
+        "action": "Add audio track"
+      },
+      "parts": {
+        "title": "Playable parts",
+        "hint": "Guitar, bass, keys or drums from a Guitar Pro / MusicXML file. Each part becomes an arrangement in the game.",
+        "action": "Import part"
+      },
+      "sync": {
+        "title": "Notes on the beat",
+        "hint": "Play with the metronome. Where the notes drift from the recording, stop on the beat and press {addSync}, then drag the green marker onto the hit. Skip it when everything already matches."
+      },
+      "cover": {
+        "title": "Cover and preview",
+        "hint": "The song list shows the cover and plays the preview while the song is selected.",
+        "action": "Add cover and preview"
+      },
+      "lyrics": {
+        "title": "Lyrics",
+        "hint": "Lines shown during the song. Import them from the score, a PSARC or plain text.",
+        "action": "Edit lyrics"
+      },
+      "lights": {
+        "title": "Stage lights",
+        "hint": "By default the lights pulse with the beat. Add cues to change colours at the chorus or the solo.",
+        "action": "Edit lights"
+      }
+    }
+  }
+}

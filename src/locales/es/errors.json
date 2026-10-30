@@ -1,0 +1,70 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr: 404 {url}",
+      "httpError": "Songsterr: HTTP {status} {url}",
+      "requestFailed": "Songsterr: falló la solicitud {url}",
+      "emptyLink": "Enlace de Songsterr vacío",
+      "badLink": "No se pudo leer el enlace de Songsterr: {link}",
+      "noNotation": "Songsterr: no hay notación para la pista {track}",
+      "noTracks": "No hay pistas elegidas",
+      "clipNotFound": "El clip no está en esta canción",
+      "chooseFileAgain": "Vuelve a elegir el archivo de audio",
+      "noBarGrid": "El clip no tiene una cuadrícula de compases utilizable"
+    },
+    "ffmpeg": {
+      "notZip": "ffmpeg: la descarga no es un zip",
+      "zipCompression": "ffmpeg: compresión zip no compatible {method}",
+      "noBinary": "ffmpeg: la descarga no contiene el binario de ffmpeg",
+      "noBuild": "ffmpeg: no hay versión para {platform}",
+      "httpError": "ffmpeg: HTTP {status}",
+      "checksum": "ffmpeg: la descarga no coincide con su suma de verificación",
+      "missing": "FFmpeg no está instalado (Importar de Songsterr > Instalar, o ffmpeg en el PATH)",
+      "failed": "ffmpeg terminó con el código {code}: {detail}"
+    },
+    "ytDlp": {
+      "noBuild": "yt-dlp: no hay versión para la plataforma {platform}",
+      "httpError": "yt-dlp: HTTP {status}",
+      "missing": "No se encontró yt-dlp. Instálalo: node tools/songsterr-import/cli.mjs setup",
+      "noFfmpeg": "FFmpeg no está instalado: sin él, yt-dlp no puede crear un mp3 (Importar de Songsterr > Instalar, o ffmpeg en el PATH)",
+      "failed": "yt-dlp terminó con el código {code}. {detail}",
+      "failedNoDetail": "yt-dlp terminó con el código {code}.",
+      "forbidden": "yt-dlp terminó con el código {code}. {detail} Parece un 403; vuelve a intentarlo con las cookies del navegador (diálogo de importación: Cookies de YouTube; CLI: --cookies firefox).",
+      "forbiddenNoDetail": "yt-dlp terminó con el código {code}. Parece un 403; vuelve a intentarlo con las cookies del navegador (diálogo de importación: Cookies de YouTube; CLI: --cookies firefox)."
+    },
+    "stemEngine": {
+      "gpuTooOld": "La GPU {gpu} es demasiado antigua para separar; se usa la CPU.",
+      "oldDriver": "Actualiza el driver de NVIDIA ({driver} es anterior a {minDriver}) para separar en {gpu}; por ahora se usa la CPU.",
+      "unsupported": "La separación en stems no está disponible en {platform}.",
+      "downloadFailed": "No se pudo descargar {file}:\n{details}",
+      "noUvBuild": "No hay versión de uv para {platform}",
+      "uvUnpackFailed": "No se pudo descomprimir uv: {detail}",
+      "uvMissing": "Falta el binario de uv en su archivo",
+      "ffmpegMissing": "Falta ffmpeg en los paquetes del motor",
+      "uvFailed": "{command} falló:\n{detail}",
+      "notInstalled": "El motor de stems no está instalado.",
+      "crashed": "el motor de stems se cerró de golpe (0xC0000005, a menudo por falta de memoria)",
+      "exited": "el motor de stems terminó con el código {code}",
+      "noFfmpeg": "No se encontró FFmpeg. Instálalo y asegúrate de que `ffmpeg` esté en el PATH.",
+      "alreadyInstalling": "El motor de stems ya se está instalando.",
+      "invalidAudio": "Búfer de audio no válido",
+      "unknownJob": "Tarea de stems desconocida",
+      "stemsFirst": "Primero separa la canción en stems",
+      "twoGuitarParts": "Para separar la guitarra hacen falta al menos dos partes de guitarra"
+    },
+    "psarc": {
+      "invalidMagic": "Firma de PSARC no válida: se esperaba {expected}, se obtuvo {got}",
+      "compression": "Compresión no compatible: {method}",
+      "tocDecryption": "Falló el descifrado de la TOC del PSARC.",
+      "noSng": "No hay ninguna entrada SNG en el PSARC",
+      "noManifestForSong": "No hay entradas de manifiesto para el songKey {songKey}",
+      "noManifestForIdentifier": "No hay entradas de manifiesto para el identificador {identifier}",
+      "noTracksProduced": "El PSARC no generó ninguna pista",
+      "invalidXml": "XML de Rocksmith no válido: no tiene raíz song"
+    },
+    "sng": {
+      "tooSmall": "Archivo SNG demasiado pequeño: debe tener al menos 8 bytes",
+      "invalidMagic": "Archivo SNG no válido: se esperaba el número mágico {expected}, se obtuvo {got}"
+    }
+  }
+}

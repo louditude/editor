@@ -1,0 +1,47 @@
+{
+  "checklist": {
+    "title": "Song-Checkliste",
+    "requiredDone": "{count} Pflichtschritte erledigt",
+    "hide": "Checkliste ausblenden",
+    "optional": "optional",
+    "save": "Song speichern",
+    "saveHint": "Schreibt eine .sngzip-Datei; leg sie in den Mods-Ordner des Spiels.",
+    "items": {
+      "info": {
+        "title": "Titel und Interpret",
+        "hint": "Die Songliste im Spiel zeigt sie an, und die Datei wird danach benannt.",
+        "action": "Song-Infos bearbeiten"
+      },
+      "audio": {
+        "title": "Audio",
+        "hint": "Die Aufnahme des Songs. Mit getrennten Spuren pro Instrument (Stems) kann das Spiel den Part stummschalten, den du spielst.",
+        "hintSeveral": "Jeder Part kann zu seiner eigenen Spur laufen. Wähle links die Spur, die du hören willst.",
+        "action": "Audiospur hinzufügen"
+      },
+      "parts": {
+        "title": "Spielbare Parts",
+        "hint": "Gitarre, Bass, Keys oder Schlagzeug aus einer Guitar-Pro- / MusicXML-Datei. Jeder Part wird im Spiel zu einem Arrangement.",
+        "action": "Part importieren"
+      },
+      "sync": {
+        "title": "Noten im Takt",
+        "hint": "Spiel den Song mit Metronom ab. Wo die Noten von der Aufnahme abweichen, halte auf dem Schlag an, drück {addSync} und zieh die grüne Markierung auf den hörbaren Schlag. Überspring den Schritt, wenn schon alles passt."
+      },
+      "cover": {
+        "title": "Cover und Hörprobe",
+        "hint": "Die Songliste zeigt das Cover und spielt die Hörprobe, solange der Song ausgewählt ist.",
+        "action": "Cover und Hörprobe hinzufügen"
+      },
+      "lyrics": {
+        "title": "Songtext",
+        "hint": "Zeilen, die während des Songs angezeigt werden. Importiere sie aus der Notendatei, einer PSARC oder aus reinem Text.",
+        "action": "Songtext bearbeiten"
+      },
+      "lights": {
+        "title": "Bühnenlicht",
+        "hint": "Standardmäßig pulsiert das Licht im Takt. Füge Lichtwechsel hinzu, um im Chorus oder im Solo die Farben zu ändern.",
+        "action": "Licht bearbeiten"
+      }
+    }
+  }
+}

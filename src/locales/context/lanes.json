@@ -1,0 +1,29 @@
+{
+  "lanes": {
+    "sections": {
+      "audio": "Section caption over the audio track lanes, shown in capitals.",
+      "parts": "Section caption over the instrument part lanes, shown in capitals. Also quoted in content.notices.pickPartFirst. \"Part\" = a playable instrument part (guitar, bass, keys, drums).",
+      "lyrics": "Section caption over the lyrics lanes, shown in capitals."
+    },
+    "addTrack": "Tiny button next to the AUDIO caption: adds an audio track. Keep short.",
+    "importPart": "Tiny button next to the PARTS caption: imports an instrument part from a score file. Keep short.",
+    "edit": "Tiny button next to the LYRICS caption (lyrics exist). Keep short.",
+    "add": "Tiny button next to the LYRICS caption (no lyrics yet). Keep short.",
+    "trackFallback": "Lane name of an audio track that has no name; {n} = its number.",
+    "editTrack": "Tooltip of the pencil button on an audio track lane.",
+    "splitIntoStems": "Button in a 210 px lane head; splits the song's mix into stems (separate tracks per instrument). Keep short.",
+    "pickAudio": "Shown across the audio lanes when no track is picked.",
+    "partFallback": "Lane name of a part that has no name; {n} = its number.",
+    "partType": "Used as {type} in partSubtitle when the instrument type is unknown.",
+    "partSubtitle": "Second line of a part lane (210 px wide, one line): instrument type and note count.",
+    "instrumentTypes": {
+      "piano": "Instrument type label (keys / piano parts).",
+      "guitar": "Instrument type label.",
+      "bass": "Instrument type label (bass guitar).",
+      "drums": "Instrument type label."
+    },
+    "editPart": "Tooltip of the pencil button on a part lane.",
+    "lyricsSubtitle": "Second line of a lyrics lane (210 px wide): number of lyric lines.",
+    "editLyrics": "Tooltip of the pencil button on a lyrics lane."
+  }
+}

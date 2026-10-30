@@ -1,0 +1,8 @@
+{
+  "media": {
+    "errors": {
+      "noAudioForLoudness": "Немає аудіо для аналізу гучності.",
+      "decodedAudioEmpty": "Декодоване аудіо порожнє."
+    }
+  }
+}

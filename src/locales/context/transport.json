@@ -1,0 +1,17 @@
+{
+  "transport": {
+    "play": "Tooltip of the round play button. Space = the keyboard key.",
+    "pause": "Tooltip of the round play button while playing. Space = the keyboard key.",
+    "addSync": "Small button, keep short (max ~12 chars). Adds a sync point: a marker tying a bar of the score to a moment in the audio. Also quoted in checklist.items.sync.hint.",
+    "addSyncHint": "Tooltip of Add sync. \"Part\" = a playable instrument part (guitar, bass, keys, drums).",
+    "volume": {
+      "audio": "Tiny caption over a 76 px volume slider, shown in capitals; max ~8 chars. The song's audio track.",
+      "audioHint": "Tooltip of the audio volume slider.",
+      "part": "Tiny caption over a 76 px volume slider, shown in capitals; max ~8 chars. The preview sound of the picked instrument part.",
+      "partHint": "Tooltip of the part volume slider.",
+      "click": "Tiny caption over a 76 px volume slider, shown in capitals; max ~8 chars. The metronome click.",
+      "clickHint": "Tooltip of the metronome volume slider."
+    },
+    "clearSync": "Small text button; removes all sync points. {count} = how many there are."
+  }
+}
