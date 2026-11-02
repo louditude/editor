@@ -1,6 +1,6 @@
 {
   "name": "editor",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": true,
   "type": "module",
   "description": "Louditude song editor (audio, notation, lighting)",
