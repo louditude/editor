@@ -26,7 +26,7 @@ related:
   - flows/import-songsterr.md
   - integration/game-contract.md
   - getting-started.md
-last_verified: 2026-10-30 @ 1d86d6c
+last_verified: 2026-10-30 @ 0cae3fe
 ---
 
 # Stem Engine (stem separation)
@@ -159,7 +159,7 @@ Stderr: progress lines `STEM_EVENT {"event":"stage"|"progress"|"fallback",...}` 
 | uv 0.12.21 | GitHub release, SHA-256 per platform | ~18 MB |
 | CPython 3.12.14 | `uv python install` (python-build-standalone) | ~30 MB |
 | venv + packages | `uv pip sync --require-hashes locks/<set>.txt`; torch from download.pytorch.org (Windows) or PyPI (macOS) | 0.19–0.27 GB; 2.88 GB with CUDA |
-| ffmpeg 7.1 | static build inside the `imageio-ffmpeg` 0.6.0 wheel (PyPI, BSD-2-Clause; part of the lock), hard-linked (else copied) to `<engine>/ffmpeg/ffmpeg[.exe]` | 21–31 MB, counted in the packages |
+| ffmpeg 7.1 | static build inside the `imageio-ffmpeg` 0.6.0 wheel (PyPI; part of the lock; the wrapper is BSD-2-Clause, the binary is not: `reference/third-party-licences.md`), hard-linked (else copied) to `<engine>/ffmpeg/ffmpeg[.exe]` | 21–31 MB, counted in the packages |
 | Weights | `MODEL_FILES`: SW from the python-audio-separator release, then two Hugging Face mirrors; htdemucs_6s from Meta's CDN; SHA-256 checked | 754 MB |
 
 - **Package set:** Windows with an NVIDIA GPU of compute capability ≥ 7.5 and driver ≥ 528.33 → `win-x64-cuda` (torch cu128); other Windows → `win-x64-cpu` with a note why — except when `nvidia-smi` gives no answer and a CUDA engine is installed: it stays (it falls back to the CPU by itself) instead of being swapped for the CPU set, a 2.9 GB reinstall after a driver update or a busy GPU (before 2026-10-23); macOS → `mac-arm64` (also when the editor runs as x64 under Rosetta, via `sysctl hw.optional.arm64`) or `mac-x64` (torch 2.2.2). Other platforms: unsupported.
@@ -190,7 +190,7 @@ Stderr: progress lines `STEM_EVENT {"event":"stage"|"progress"|"fallback",...}` 
 | `stems:cancel` / `stems:close-job` | `{ jobId }`; close deletes the job folder (also on app quit, and when the window that opened the job reloads, crashes or closes: its Python split had run on to the end and held the queue, before 2026-10-23). Folders of other runs (`me-stems-<other pid>-*`) are removed when the IPC registers |
 | event `stems:job-event` | `{ jobId, event, stage?, done?, total?, reason?, model? }` (`event`: `stage`, `progress`, `fallback` = GPU failed, CPU used; `model-failed` = a model failed in the probe) |
 
-FFmpeg is resolved with `resolveFfmpeg` from `src/songsterr/audio.js`: explicit path, `FFMPEG_PATH`, `PATH`, the engine's own copy (`engineFfmpeg()`), then the copy the Songsterr dialog installs, so stems need no system FFmpeg (most Windows PCs and Macs have none). The Songsterr import and `tools/song-length-refresh` use the same lookup; the import hands an absolute path to yt-dlp (`--ffmpeg-location`): without a system FFmpeg it works once the stem engine is installed.
+FFmpeg is resolved with `resolveFfmpeg` from `src/songsterr/audio.js`: explicit path, `FFMPEG_PATH`, the installed app's own copy (`bundledFfmpeg()`), `PATH`, the engine's own copy (`engineFfmpeg()`), then the copy the Songsterr dialog installs, so stems need no system FFmpeg (most Windows PCs and Macs have none). The Songsterr import and `tools/song-length-refresh` use the same lookup; the import hands an absolute path to yt-dlp (`--ffmpeg-location`): without a system FFmpeg it works once the stem engine is installed.
 
 ## Project changes (`applyStemsToProject`)
 

@@ -187,6 +187,9 @@ async function buildWindows(version) {
   const exe = path.join(out, `Louditude-Editor-${version}-win-x64.exe`);
   if (!fs.existsSync(exe)) throw new Error(`Windows installer missing: ${exe}`);
   checkAsar(path.join(out, 'win-unpacked', 'resources', 'app.asar'));
+  if (!fs.existsSync(path.join(out, 'win-unpacked', 'resources', 'ffmpeg', 'ffmpeg.exe'))) {
+    throw new Error('no bundled FFmpeg in the Windows build (third-party/ffmpeg/build-ffmpeg.sh)');
+  }
   return exe;
 }
 
@@ -204,6 +207,9 @@ async function buildMac(version) {
     'package.json',
     'package-lock.json',
     'scripts/pack-mac.mjs',
+    'scripts/after-pack.cjs',
+    'build/icon.icns',
+    'third-party/ffmpeg/darwin-universal/ffmpeg',
     ...fs.readdirSync(path.join(root, 'shell')).map((name) => `shell/${name}`),
     '.pack/app-pack',
   ];

@@ -23,6 +23,8 @@ function createWindow() {
     height: 800,
     minWidth: 960,
     minHeight: 600,
+    // Reaches installed editors with the app pack: the exe's own icon comes only with a new installer
+    icon: path.join(__dirname, '..', 'dist', 'favicon.ico'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,

@@ -5,6 +5,8 @@ status: in-progress
 code:
   - scripts/third-party-notices.cjs
   - third-party/
+  - third-party/ffmpeg/build-ffmpeg.sh
+  - tests/bundled-ffmpeg.js
   - tests/third-party-notices.js
   - vue.config.cjs
   - src/components/Modals/IntroModal.vue
@@ -12,7 +14,7 @@ related:
   - reference/formats-ported-code.md
   - architecture/stem-engine.md
   - architecture/updates.md
-last_verified: 2026-10-30 @ 9da401d
+last_verified: 2026-10-30 @ 0cae3fe
 ---
 
 # Third-Party Licences
@@ -30,6 +32,21 @@ The editor's own code is MIT. Everything else it ships keeps its licence, and ev
 ## LGPL and MPL
 
 `peaks.js`, `waveform-data` and `@breezystack/lamejs` are LGPL-3.0, `@coderline/alphatab` is MPL-2.0. They are minified into the bundle. The LGPL's right to run the app with a modified library is met by the public source and its build commands, so **the notices are only complete once the repo is public**. While it is private, the header of the file names a link nobody can open.
+
+## FFmpeg in the installers
+
+The Full installers carry FFmpeg as a separate program in `resources/ffmpeg/`, so nobody has to install it. It is our own audio-only build of FFmpeg 7.1.2 with LAME 3.100, made by `third-party/ffmpeg/build-ffmpeg.sh`: no `--enable-gpl`, `--enable-version3` or `--enable-nonfree`, no video, LAME the only outside library. That makes it LGPL-2.1-or-later and small.
+
+- **Why not the `imageio-ffmpeg` binary:** the wheel's BSD-2-Clause covers its Python wrapper only. The binaries are GPL builds with x264 and x265 (49 to 88 MB), and the macOS x64 one is built with `--enable-nonfree`, which FFmpeg calls unredistributable. Measured 2026-10-30 from the three pinned wheels. Users may still download that copy from PyPI (the Songsterr dialog, the stem engine), but it must never go into an installer.
+- **What ships:** `third-party/ffmpeg/source/` holds the exact source archives, `COPYING.LGPLv2.1` and `LAME-COPYING` the licences; `third-party-notices.txt` lists both. The binaries are `third-party/ffmpeg/darwin-universal/ffmpeg` and `third-party/ffmpeg/win32-x64/ffmpeg.exe`.
+- **Build:** run the script on a Mac with Xcode, about 10 minutes. It compiles three targets and needs no installs: Windows comes from the portable llvm-mingw. Sources and tools are pinned by SHA-256.
+- **Guard:** `npm run test:ffmpeg` fails on a binary with a GPL or nonfree flag, or without `libmp3lame`. `scripts/pack-mac.mjs` and `scripts/publish-editor.mjs` stop when the binary is missing.
+
+- **macOS quarantine:** a browser marks every file of a downloaded DMG, and running a marked program opens Gatekeeper's "Apple could not verify" dialog in that program's name. `withoutQuarantine` in `src/songsterr/audio.js` clears the mark on our own tools (the bundled FFmpeg, the engine's copy, the downloaded FFmpeg and yt-dlp) before their first run, never on a tool from the user's `PATH`. On a read-only app a clean copy in the tools cache runs instead; when that fails too, the tool is skipped and the usual "FFmpeg is not installed" error shows. Whether an approved app may run a marked file without the dialog was not measured: the mark is gone before it matters.
+
+> [!GOTCHA] Never run a marked binary on a Mac to test this, not even over SSH. The dialog opens on the screen of whoever sits there and the command hangs until they answer (2026-10-30: a test copy `/private/tmp/q-ffmpeg` did that for 7.5 minutes, and the owner took it for a problem with the app). `tests/bundled-ffmpeg.js` checks the marks without running anything.
+
+> [!GOTCHA] The format list in the script is what the editor needs today: a new `ffmpeg` command must be checked against it, because anything left out fails at run time. The first build missed the `fd` protocol, and the stem engine's `-i -` died with "Protocol not found" while every other command worked. The Apple silicon slice has not been run yet: macm1 was unreachable.
 
 ## Stem models
 

@@ -14,13 +14,13 @@ related:
   - architecture/process-model.md
   - architecture/stem-engine.md
   - testing/test-scripts.md
-last_verified: 2026-10-30 @ 6f01875
+last_verified: 2026-10-30 @ 0cae3fe
 ---
 
 # How to Run, Build and Package the Editor
 
 **When:** first setup, daily development, or producing an installer.
-**Prerequisites:** Node.js ≥ 18 (`engines`), npm. Full edition: nothing more; the Songsterr dialog installs FFmpeg when there is none (`flows/import-songsterr.md`). No Python and no FFmpeg for stems: the stem engine installs its own on the first stem split (`architecture/stem-engine.md`).
+**Prerequisites:** Node.js ≥ 18 (`engines`), npm. Full edition: nothing more; a dev run without FFmpeg gets it from the Songsterr dialog (`flows/import-songsterr.md`), installers carry their own (`reference/third-party-licences.md`). No Python and no FFmpeg for stems: the stem engine installs its own on the first stem split (`architecture/stem-engine.md`).
 
 ## Steps
 
@@ -64,3 +64,6 @@ electron-builder config lives in `package.json` → `build`: `appId com.louditud
 
 - `dist/`, `release/`, `examples/`, `demucs-sidecar/{.venv,build,dist}/` are git-ignored (the last three are leftovers of the PyInstaller sidecar, unused since 2026-10-23).
 - Windows packaging uses `signAndEditExecutable: false`; macOS `identity: null`, no hardened runtime — installers are unsigned.
+- Icons: `build/icon.ico` and `build/icon.icns`, written with `public/favicon.ico` and `src/assets/louditude-icon.png` by the game repo's `tools/brand/make_icons.py`. `scripts/after-pack.cjs` puts the `.ico` into the Windows exe with `resedit`, because `signAndEditExecutable` needs electron-builder's `winCodeSign` archive, and its symlinks do not unpack without Developer Mode.
+
+> [!GOTCHA] An image in a template needs an `import` in the script: `<img src="@/assets/…">` stays a literal string in this build and shows a broken image.

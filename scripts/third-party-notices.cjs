@@ -54,6 +54,20 @@ const STATIC = [
     text: () => '',
   },
   {
+    name: 'FFmpeg 7.1.2',
+    license: 'LGPL-2.1-or-later',
+    url: 'https://ffmpeg.org',
+    usage: 'resources/ffmpeg of the desktop (Full) edition: a separate audio-only program. Source and build script: third-party/ffmpeg/ in the source code of this application',
+    text: () => read('third-party/ffmpeg/COPYING.LGPLv2.1'),
+  },
+  {
+    name: 'LAME 3.100',
+    license: 'LGPL-2.0-or-later',
+    url: 'https://lame.sourceforge.io',
+    usage: 'the MP3 encoder inside that FFmpeg. Source: third-party/ffmpeg/ in the source code of this application',
+    text: () => read('third-party/ffmpeg/LAME-COPYING'),
+  },
+  {
     name: 'Bravura',
     license: 'OFL-1.1',
     url: 'https://github.com/steinbergmedia/bravura',

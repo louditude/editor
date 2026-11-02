@@ -14,6 +14,7 @@
 
       <div class="intro__inner">
         <div class="intro__brand">
+          <img class="intro__icon" :src="iconUrl" alt="" />
           <div class="lt-display intro__logo">Louditude</div>
           <div class="intro__product">{{ $t("intro.product") }} <span v-if="version">{{ version }}</span></div>
         </div>
@@ -59,6 +60,7 @@
 
 <script>
 import LanguageMenu from "@/components/LanguageMenu.vue";
+import iconUrl from "@/assets/louditude-icon.png";
 
 export default {
   components: { LanguageMenu },
@@ -79,6 +81,7 @@ export default {
   },
   data() {
     return {
+      iconUrl,
       isVisible: this.visible,
       dragging: false,
     };
@@ -162,6 +165,12 @@ export default {
 }
 .intro__brand {
   text-align: center;
+}
+.intro__icon {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 14px;
 }
 .intro__logo {
   font-size: clamp(48px, 9vw, 104px);

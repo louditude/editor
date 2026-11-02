@@ -17,6 +17,25 @@ export const INSTRUMENT_TYPE_NAME = Object.freeze({
   [INSTRUMENT_TYPE.DRUMS]: 'Drums',
 });
 
+/**
+ * Part colour per type: the game's instrument colours. A copy of `FMusicThemeInstrumentColors` and
+ * `FMusicThemePalette` (`Source/Louditude/Public/UI/MusicUI/MusicUITheme.h` in the game repo); change both together.
+ */
+const INSTRUMENT_COLOR = Object.freeze({
+  [INSTRUMENT_TYPE.PIANO]: '#820082',
+  [INSTRUMENT_TYPE.GUITAR]: '#fd6f00',
+  [INSTRUMENT_TYPE.BASS]: '#10a5b5',
+  [INSTRUMENT_TYPE.DRUMS]: '#cf0031',
+});
+
+/** The game's colour for an instrument type not set (`Instruments.Unknown`). */
+const UNKNOWN_INSTRUMENT_COLOR = '#717171';
+
+/** The colour of a part of this type, as `#rrggbb`. */
+export function instrumentColor(type) {
+  return INSTRUMENT_COLOR[type] || UNKNOWN_INSTRUMENT_COLOR;
+}
+
 /** Types whose parts have strings, a tuning and a tone preset chain. */
 export function isStringInstrumentType(type) {
   return type === INSTRUMENT_TYPE.GUITAR || type === INSTRUMENT_TYPE.BASS;

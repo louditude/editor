@@ -29,6 +29,13 @@ if (!fs.existsSync(path.join(root, '.pack', 'app-pack', 'electron', 'main.cjs'))
   console.error('pack-mac: no app pack in .pack/app-pack (npm run pack:stage)');
   process.exit(1);
 }
+const ffmpeg = path.join(root, 'third-party', 'ffmpeg', 'darwin-universal', 'ffmpeg');
+if (!fs.existsSync(ffmpeg)) {
+  console.error('pack-mac: no bundled FFmpeg (third-party/ffmpeg/build-ffmpeg.sh)');
+  process.exit(1);
+}
+// The publish tar comes from Windows, which keeps no executable bit.
+fs.chmodSync(ffmpeg, 0o755);
 
 fs.rmSync(out, { recursive: true, force: true });
 run(builder, ['--mac', 'dir', ...common]);

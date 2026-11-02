@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-10-30 @ 6f01875
+last_verified: 2026-10-30 @ 0cae3fe
 ---
 
 # Desktop Updates & Publishing
@@ -121,6 +121,7 @@ A failure after the commit keeps commit and tag; `--version X` with the tag on `
 - `extraResources`: `.pack/app-pack` → `resources/app-pack`.
 - `win.artifactName` `Louditude-Editor-${version}-win-${arch}.${ext}`, `mac.artifactName` `Louditude-Editor-${version}-${arch}.${ext}`, `nsis.guid` pinned to the GUID of the first appId, so a new installer still upgrades old installs after the appId changed to `com.louditude.editor` (2026-10-30).
 - Installer ~89 MB (was ~245 MB with the old node_modules in the asar).
+- App icon: the exe's own icon (Explorer, shortcuts) lives in the shell, so it changes only with a new installer. The window and taskbar icon is set in `electron/main.cjs` from the pack's `dist/favicon.ico`, so it reaches installed editors with an update.
 
 ## Gotchas
 

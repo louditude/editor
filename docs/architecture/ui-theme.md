@@ -19,11 +19,12 @@ code:
   - src/components/Modals/SplitStems.vue
   - src/components/Modals/IntroModal.vue
   - src/composables/useWaveform.js
+  - src/constants/instrumentTypes.js
 related:
   - architecture/process-model.md
   - flows/sync-points.md
   - flows/lighting-authoring.md
-last_verified: 2026-10-29 @ b93c446
+last_verified: 2026-11-02 @ 0cae3fe
 ---
 
 # UI Theme, Layout & Song Checklist
@@ -37,6 +38,7 @@ Owner decisions (2026-10-29 Q&A): lanes like a DAW; the atmosphere of the VST; *
 | Piece | Where | What |
 |---|---|---|
 | Colours, backdrop | `src/styles/louditude.css` `:root` | `--lt-paint` = the piano's paint `#820082` → `#CF0031`; page `#0E0B0A`; `--lt-room` = the VST's `DrawBackground` (warm light above, the paint colours at the sides, 25 % black), drawn by `body::before` and by the start page; cards `rgba(39,39,39,.7)` (the VST's unit, `Lin(0.02)` at 70 %) |
+| Part colours | `instrumentColor(type)`, `src/constants/instrumentTypes.js` | The game's instrument colours (owner, 2026-11-02): guitar `#FD6F00`, bass `#10A5B5`, piano `#820082`, drums `#CF0031`, a type not set `#717171`. A copy of `FMusicThemeInstrumentColors` / `FMusicThemePalette` in the game's `MusicUITheme.h`: change both together. Vocals (`#D4DB07`) and ukulele have no part type in the editor |
 | Fonts | `src/assets/fonts/` (OFL, `README.md` there), `@font-face` in `louditude.css` | Oswald Medium / Bold for everything, Dela Gothic One for the logo (the game's Body / Title / Display roles). Bundled, so the desktop editor needs no network (Roboto came from Google Fonts through `webfontloader`, removed) |
 | Vuetify | `src/plugins/vuetify.js` | Dark theme `louditude` (`primary` = `#CF0031`), outlined fields, sliders / checkboxes / switches in `primary` |
 | Buttons | `louditude.css` | A `color="primary"` button is filled with the paint gradient (hover brightens it); other buttons are text or outlined. No stroke |
@@ -56,7 +58,7 @@ Owner decisions (2026-10-29 Q&A): lanes like a DAW; the atmosphere of the VST; *
 2. **Lanes**: a CSS grid, a 210 px header column and the time column. Sections AUDIO (+ Add track, at most 8), PARTS (+ Import part), LYRICS (Add / Edit). A lane's header shows its name (parts: type and note count) and an edit pencil; with a single audio track its lane also has **Split into stems** (`architecture/stem-engine.md`); a click on a lane only picks it (owner, 2026-10-29, option A): audio → the waveform moves there; part → it becomes the picked part, and a second click no longer un-picks it (sync needs a part); lyrics have nothing to pick, so a click opens the Lyrics dialog. A **double click** opens the lane's settings like its pencil (Audio track / Part). On an audio lane that is not active, double-click its name: the first click puts the waveform into that lane, where a click seeks. **Every lane shows the time window of the waveform on screen**, and one playhead runs across them (`viewStart` / `viewEnd` from the zoomview, updated once a frame on `zoomview.update` / `zoom.update` / resize).
    - The **active audio track is the Peaks waveform** (262 px with its scrollbar): one element placed into that lane's grid row (`activeAudioRow`), so switching tracks never remounts it. **Switching tracks keeps the place in the song** (owner 2026-10-29: it jumped to the start): `rerenderFull` takes the play position, the view's left edge and whether it plays (`currentPlace`) before the new waveform is built, and `restorePlace` puts them back once it is up (the zoom was already kept); a track picked while the previous one still loads takes the same place (`pendingPlace`). Opening a song starts at 0: loading picks no track first, which drops the old waveform. Its colours: light waveform, the paint for the played part, white playhead, grid and labels in white alpha, Oswald; sync markers `#3EE08F` without a label (the black "Sync Point" text was unreadable on dark).
    - Other audio lanes: `LaneWaveform`, min / max per pixel from the cached peaks (`getLaneWaveform` in `useWaveform.js`: the 32-sample base plus copies at 256 and 2048 samples a pixel; the coarsest copy that still has a point per pixel is read). A lane waits (a moving line) until its track is decoded.
-   - Part lanes: `LaneNotes`, a small piano roll fitted to the part's pitch range (drums: one row per `DRUM_PIECES` piece, kick at the bottom); the active part pink, the others grey. `notesRevision` (bumped by `rerenderInstrument`) redraws them after sync moves.
+   - Part lanes: `LaneNotes`, a small piano roll fitted to the part's pitch range (drums: one row per `DRUM_PIECES` piece, kick at the bottom), in the part's colour (Theme above): at 80 % when not picked, solid when picked. The lane's dot always has the colour (`--lane-color`, set on the lane's cells); the picked part also has a glow on the dot and a 12 % tint behind the lane. The part's notes over the waveform use the same colour at 65 %. Audio lanes keep the paint. `notesRevision` (bumped by `rerenderInstrument`) redraws them after sync moves.
    - Lyrics lanes: `LaneLyrics`, each line as a block with its text.
 3. **Sheet**: the part's sheet images on the dark panel. Sheet v2 is white ink on transparent and is shown as is (it was inverted to black for the white page before); older sheets are inverted. The cursor is the paint at 45 %.
 
@@ -97,3 +99,5 @@ The counter counts the required items; the bar all of them. **Save song** at the
 ## Tests
 
 No automated UI tests. Checked 2026-10-29 in the Light build in headless Chrome (scratch scripts, Do I Wanna Know, 7 tracks): start page, opening a project, lanes, waveform, zoom, play, Song info dialog (screenshots); switching audio lanes: waveform shown 8–18 ms after the click, the page frozen ≈ 25 ms at most after the first switch. The owner has not seen it.
+
+Part colours, checked 2026-11-02 on the dev server in headless Chrome (Insignificant Other: guitar, bass, piano, drums), each part picked in turn: the lane's dot, its canvas pixels and the notes over the waveform read back as the colours above.

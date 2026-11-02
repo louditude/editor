@@ -72,7 +72,7 @@
           <div
             class="lane__head"
             :class="[`lane--${row.kind}`, { 'is-active': row.active }]"
-            :style="{ gridRow: row.row }"
+            :style="{ gridRow: row.row, '--lane-color': row.color }"
             @click="selectLane(row)"
             @dblclick="openLane(row)"
           >
@@ -102,7 +102,7 @@
             v-if="!(row.kind === 'audio' && row.active)"
             class="lane__body"
             :class="[`lane--${row.kind}`, { 'is-active': row.active }]"
-            :style="{ gridRow: row.row }"
+            :style="{ gridRow: row.row, '--lane-color': row.color }"
             @click="selectLane(row)"
             @dblclick="openLane(row)"
           >
@@ -196,7 +196,7 @@ import { scaleAllInstrumentNotes, scaleBeats } from "@/utils/timeScaling";
 import { scaleLyrics } from "@/services/LyricsService";
 import { createPianoService } from "@/composables/usePiano";
 import { DRUM_PIECES } from "@/services/drums/drumHits";
-import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { INSTRUMENT_TYPE, instrumentColor } from "@/constants/instrumentTypes";
 import { decimalSeparator } from "@/i18n";
 import { createMetronomeService } from "@/composables/useMetronome";
 import { findBeatBefore } from "@/services/sheet/sheetLayout";
@@ -320,6 +320,7 @@ export default /** @type {any} */ (defineComponent({
           title: instrument.name || typeName || this.$t("lanes.partFallback", { n: index + 1 }),
           subtitle: this.$t("lanes.partSubtitle", { type: typeName || this.$t("lanes.partType"), count: notes }, notes),
           instrument,
+          color: instrumentColor(instrument.type),
           active: index === this.selectedInstrument,
           editEvent: "edit-instrument",
           editTitle: this.$t("lanes.editPart"),
@@ -869,7 +870,8 @@ export default /** @type {any} */ (defineComponent({
         return;
       }
 
-      ctx.fillStyle = "rgba(255, 21, 0, 0.65)";
+      // The part's colour at 65 % (a6): the waveform stays readable under the notes.
+      ctx.fillStyle = `${instrumentColor(instrument.type)}a6`;
       const isDrums = instrument.type === INSTRUMENT_TYPE.DRUMS;
 
       instrument.notes.forEach((value) => {
@@ -1329,6 +1331,17 @@ export default /** @type {any} */ (defineComponent({
 .lane__head.is-active .lane__dot {
   background: var(--lt-paint);
   box-shadow: 0 0 10px rgba(207, 0, 49, 0.7);
+}
+/* A part wears its instrument's colour (`--lane-color`), picked or not; only the audio lanes keep the paint. */
+.lane__head.lane--part .lane__dot {
+  background: var(--lane-color);
+}
+.lane__head.lane--part.is-active .lane__dot {
+  box-shadow: 0 0 10px var(--lane-color);
+}
+.lane__head.lane--part.is-active,
+.lane__body.lane--part.is-active {
+  background: color-mix(in srgb, var(--lane-color) 12%, transparent);
 }
 .lane__names {
   flex: 1;

@@ -2,12 +2,16 @@
 title: Changelog
 type: meta
 status: stable
-last_verified: 2026-10-30 @ 1d86d6c
+last_verified: 2026-11-02 @ 0cae3fe
 ---
 
 # Changelog
 
+- 2026-11-02 [Editor] **Parts in the game's instrument colours** (owner): guitar orange, bass teal, piano purple, drums crimson, in the part lanes (notes, dot, the picked lane's tint) and for the notes over the waveform; before, the picked part was pink, the others grey, and the notes over the waveform red. Checked on the dev server in headless Chrome, the colours read back from the page — architecture/ui-theme.md
+- 2026-10-30 [Brand] **The Louditude icon** (owner, game `T-276`): on the exe, the window and the taskbar, in the header and on the start screen, and as the favicon, which was Vue's logo. The exe had Electron's icon, because no icon was set and `signAndEditExecutable` is off: `scripts/after-pack.cjs` now writes it with `resedit` (already a dependency of electron-builder, now pinned at the same 1.7.2). Not published. Installed editors get the window icon with the next pack, the exe icon only with a new installer — getting-started.md, architecture/updates.md
 - 2026-10-30 [Editor] **New and Open ask before they replace the open song** (owner: New dropped the whole project): a `confirm` naming the song, after a save too (the project has no "saved" state). Import only starts from the empty start page, closing the window already asked — process-model.md
+- 2026-10-30 [Import] **No Gatekeeper dialog for our own tools on macOS** (owner saw "Apple could not verify" on a Mac, caused by a quarantined test copy of FFmpeg): `withoutQuarantine` clears the browser's mark on the bundled FFmpeg, the engine's copy, the downloaded FFmpeg and yt-dlp before they run; a read-only app uses a clean copy in the tools cache — reference/third-party-licences.md, flows/import-songsterr.md
+- 2026-10-30 [Import] **FFmpeg goes inside the installers** (owner: a Mac import stopped at "FFmpeg is not installed"; game `T-277`). `resolveFfmpeg` looks in `resources/ffmpeg` first, the app and the publish script carry it, conversions pass `-vn`. It is our own audio-only LGPL build, because the `imageio-ffmpeg` binaries are GPL and on Intel Macs nonfree. Binaries: Windows 3.5 MB, universal Mac 7 MB, checked on 17 formats on Windows and an Intel Mac — reference/third-party-licences.md, architecture/stem-engine.md, flows/import-songsterr.md, getting-started.md
 - 2026-10-30 [Stems] **"This song has no guitar: move its sound to…"** (owner: Feeling Good has only a bass, and the split calls it guitar): rows for Guitar, Bass and Piano in the Split into stems dialog and both imports; the stem gets no track, its sound is added to the chosen one before the MP3s are written and its parts point there; the guitar split is off without a Guitar stem — stem-engine.md
 - 2026-10-30 [Import] **Piano hands without brackets** (owner: the bass staff went on top in Feeling Good): `Piano LH` / `Piano RH` are read like `Piano (LH)`, so the hands import as one part, and a two-track piano part is drawn with the highest track on top whatever the names (`sheetTrackOrder`) — import-songsterr.md, sheet-render.md
 

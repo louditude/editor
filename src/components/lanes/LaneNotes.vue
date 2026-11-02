@@ -4,12 +4,15 @@
 
 <script>
 import { DRUM_PIECES } from "@/services/drums/drumHits";
-import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { INSTRUMENT_TYPE, instrumentColor } from "@/constants/instrumentTypes";
 import { hasWindow, observeLaneSize, prepareLaneCanvas } from "./laneCanvas";
+
+/** Opacity of the notes of a part that is not picked: the dark purple of the piano still has to read. */
+const IDLE_NOTES_ALPHA = 0.8;
 
 /**
  * A part's lane: its notes over the window on screen as a small piano roll, the pitch range fitted to
- * the part (drums: one row per kit piece, the kick at the bottom).
+ * the part (drums: one row per kit piece, the kick at the bottom), in the instrument's colour.
  */
 export default {
   props: {
@@ -80,7 +83,8 @@ export default {
       const rows = isDrums ? DRUM_PIECES.length : this.range.high - this.range.low + 1;
       const rowHeight = usable / rows;
       const noteHeight = Math.max(1.5, Math.min(6, rowHeight));
-      ctx.fillStyle = this.active ? "rgba(255, 92, 134, 0.95)" : "rgba(222, 210, 200, 0.6)";
+      ctx.fillStyle = instrumentColor(this.instrument.type);
+      ctx.globalAlpha = this.active ? 1 : IDLE_NOTES_ALPHA;
       groups.forEach((group) => {
         (group?.g || []).forEach((note) => {
           const time = Number(note.time);
