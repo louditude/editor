@@ -2,11 +2,12 @@
 title: Changelog
 type: meta
 status: stable
-last_verified: 2026-11-02 @ 0cae3fe
+last_verified: 2026-11-02 @ 12c55b1
 ---
 
 # Changelog
 
+- 2026-11-02 [Release] **0.2.4 published, Full and Light** (owner): for the Full channel the first release since 0.2.3, so it brings the redesign, the six languages, stem moves, the question before New and Open, the part colours, the icon and FFmpeg in the installers. Installed editors update at their next start; `resources/ffmpeg` and the exe's icon come only with the new installer, so an older install still finds FFmpeg the old way. Checked from the published files: the new Windows installer unpacked and run, the 0.2.3 installer unpacked and updated to 0.2.4 through the update window, both opening Insignificant Other with the right colours and playing; the DMG mounted on the Intel Mac (0.2.4, universal, FFmpeg runs, no quarantine mark), its app not started; Light on the site. Not run: the Apple silicon slice (macm1 unreachable), a stem split, the DMG from a browser — reference/third-party-licences.md, architecture/updates.md
 - 2026-11-02 [Editor] **Parts in the game's instrument colours** (owner): guitar orange, bass teal, piano purple, drums crimson, in the part lanes (notes, dot, the picked lane's tint) and for the notes over the waveform; before, the picked part was pink, the others grey, and the notes over the waveform red. Checked on the dev server in headless Chrome, the colours read back from the page — architecture/ui-theme.md
 - 2026-10-30 [Brand] **The Louditude icon** (owner, game `T-276`): on the exe, the window and the taskbar, in the header and on the start screen, and as the favicon, which was Vue's logo. The exe had Electron's icon, because no icon was set and `signAndEditExecutable` is off: `scripts/after-pack.cjs` now writes it with `resedit` (already a dependency of electron-builder, now pinned at the same 1.7.2). Not published. Installed editors get the window icon with the next pack, the exe icon only with a new installer — getting-started.md, architecture/updates.md
 - 2026-10-30 [Editor] **New and Open ask before they replace the open song** (owner: New dropped the whole project): a `confirm` naming the song, after a save too (the project has no "saved" state). Import only starts from the empty start page, closing the window already asked — process-model.md
