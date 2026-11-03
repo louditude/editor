@@ -162,6 +162,11 @@ body,
 .v-list {
   background: transparent !important;
 }
+/* A list in a menu or dropdown floats over the page: without a ground of its own, the text under it shows through. */
+.v-menu > .v-overlay__content > .v-list {
+  background: rgb(var(--v-theme-surface-bright)) !important;
+  border: 1px solid var(--lt-line);
+}
 .v-list-subheader {
   font-family: var(--lt-font) !important;
   letter-spacing: 0.14em;

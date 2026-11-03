@@ -43,6 +43,8 @@ const ENGLISH = {
   songsterrDownloadingAudio: 'Downloading audio from YouTube ({video})',
   songsterrAudioCached: 'audio already downloaded: {file}',
   songsterrUpdatingYtDlp: 'Updating yt-dlp',
+  songsterrInstallingYtDlp: 'Downloading yt-dlp',
+  songsterrInstallingFfmpeg: 'Downloading FFmpeg',
   songsterrYtDlpStart: 'yt-dlp {video}',
   songsterrYtDlpStartCookies: 'yt-dlp {video} (cookies {browser})',
   songsterrReadingLyrics: 'Reading lyrics',

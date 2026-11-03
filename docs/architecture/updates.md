@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-10-30 @ 0cae3fe
+last_verified: 2026-11-03 @ c55c6af
 ---
 
 # Desktop Updates & Publishing

@@ -26,7 +26,7 @@ related:
   - flows/import-songsterr.md
   - integration/game-contract.md
   - getting-started.md
-last_verified: 2026-10-30 @ 0cae3fe
+last_verified: 2026-11-03 @ c55c6af
 ---
 
 # Stem Engine (stem separation)

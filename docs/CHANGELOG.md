@@ -2,10 +2,14 @@
 title: Changelog
 type: meta
 status: stable
-last_verified: 2026-11-02 @ 12c55b1
+last_verified: 2026-11-03 @ c55c6af
 ---
 
 # Changelog
+
+- 2026-11-03 [Build] **The build no longer needs Unreal closed** (owner: can the editor be released on its own?). Vue CLI ran a worker per core, 28 here, and ran Windows out of memory with Unreal open; `parallel: 4` in `vue.config.cjs`. Measured with Unreal open: the Full build took 19 s and the free commit never fell below 6.1 GB of 7.7 — architecture/updates.md
+- 2026-11-03 [Import] **Import fetches the tools it lacks** (owner: a tester's Mac stopped at "yt-dlp not found. Install it: node tools/songsterr-import/cli.mjs setup"). The only offer to install was a note in step 1, and the error named a command for the CLI. `ensureYouTubeTools` downloads yt-dlp and FFmpeg during **Import**, with the step on screen, and Cancel works there. `installYtDlp` checks that the copy starts and says why when it does not; `run` reports the signal that killed a tool. The message no longer names the CLI, in all six languages. Test: `tests/songsterr-tools.js`, which never runs the real tools — flows/import-songsterr.md, architecture/process-model.md, architecture/localization.md, testing/test-scripts.md
+- 2026-11-03 [Theme] **Dropdowns and menus have a ground again** (owner: the Advanced dropdown in the Songsterr import): `.v-list { background: transparent }` from the redesign left every menu and `v-select` list see-through, so the dialog's text and errors showed through them. A list in a menu now gets an opaque `surface-bright` and a line; lists inside a dialog stay on its glass — architecture/ui-theme.md
 
 - 2026-11-02 [Release] **0.2.4 published, Full and Light** (owner): for the Full channel the first release since 0.2.3, so it brings the redesign, the six languages, stem moves, the question before New and Open, the part colours, the icon and FFmpeg in the installers. Installed editors update at their next start; `resources/ffmpeg` and the exe's icon come only with the new installer, so an older install still finds FFmpeg the old way. Checked from the published files: the new Windows installer unpacked and run, the 0.2.3 installer unpacked and updated to 0.2.4 through the update window, both opening Insignificant Other with the right colours and playing; the DMG mounted on the Intel Mac (0.2.4, universal, FFmpeg runs, no quarantine mark), its app not started; Light on the site. Not run: the Apple silicon slice (macm1 unreachable), a stem split, the DMG from a browser — reference/third-party-licences.md, architecture/updates.md
 - 2026-11-02 [Editor] **Parts in the game's instrument colours** (owner): guitar orange, bass teal, piano purple, drums crimson, in the part lanes (notes, dot, the picked lane's tint) and for the notes over the waveform; before, the picked part was pink, the others grey, and the notes over the waveform red. Checked on the dev server in headless Chrome, the colours read back from the page — architecture/ui-theme.md

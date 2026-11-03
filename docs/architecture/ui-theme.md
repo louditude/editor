@@ -24,7 +24,7 @@ related:
   - architecture/process-model.md
   - flows/sync-points.md
   - flows/lighting-authoring.md
-last_verified: 2026-11-02 @ 0cae3fe
+last_verified: 2026-11-03 @ c55c6af
 ---
 
 # UI Theme, Layout & Song Checklist
@@ -43,6 +43,7 @@ Owner decisions (2026-10-29 Q&A): lanes like a DAW; the atmosphere of the VST; *
 | Vuetify | `src/plugins/vuetify.js` | Dark theme `louditude` (`primary` = `#CF0031`), outlined fields, sliders / checkboxes / switches in `primary` |
 | Buttons | `louditude.css` | A `color="primary"` button is filled with the paint gradient (hover brightens it); other buttons are text or outlined. No stroke |
 | Dialogs | `louditude.css` | Dark glass (`rgba(24,21,20,.92)`, blur 18 px) over a 55 % scrim; titles uppercase. Dialogs and menus live in Vuetify's overlay container outside `.v-application`, so the font is set on `body` and `.v-overlay-container` too |
+| Menus, dropdowns | `louditude.css` | `.v-list` is transparent, so a list inside a dialog sits on its glass. A list in a menu or a `v-select` (`.v-menu > .v-overlay__content > .v-list`) gets an opaque `surface-bright` and a line, since nothing else paints under it. Without that rule the text under a dropdown shows through (0.2.4, 2026-11-03) |
 | Digits | `src/components/TabularText.vue` | Oswald has no tabular figures (no `tnum`; "1" is 0.38 em, "0" 0.53 em), so `font-variant-numeric` does nothing: running numbers (the transport time, the split screen's percent and time left) put each digit in a 0.54 em cell. The time used to change width between 46.5 and 59.9 px and shake the transport |
 | Motion | `--lt-fast` 0.18 s, `--lt-ease`; `lt-fade-in` | Hover / active transitions, the checklist slide, lane waveforms fading in. `prefers-reduced-motion` turns them off |
 

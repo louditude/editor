@@ -17,7 +17,7 @@ related:
   - architecture/process-model.md
   - architecture/updates.md
   - architecture/stem-engine.md
-last_verified: 2026-10-29 @ 6f01875
+last_verified: 2026-11-03 @ c55c6af
 ---
 
 # Localization (the editor's languages)

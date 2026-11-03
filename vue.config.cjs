@@ -14,6 +14,9 @@ process.env.VUE_APP_VERSION = process.env.EDITOR_VERSION || require('./package.j
 module.exports = defineConfig({
   transpileDependencies: true,
 
+  // Not a worker per core: on a 28-core PC with Unreal open, the build ran Windows out of memory.
+  parallel: 4,
+
   publicPath: isFullProdBuild ? './' : (process.env.EDITOR_PUBLIC_PATH || '/'),
 
   // No .map files next to the published builds (the Light site served the whole source, and every

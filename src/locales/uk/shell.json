@@ -35,6 +35,8 @@
     "songsterrDownloadingAudio": "Завантаження аудіо з YouTube ({video})",
     "songsterrAudioCached": "аудіо вже завантажено: {file}",
     "songsterrUpdatingYtDlp": "Оновлення yt-dlp",
+    "songsterrInstallingYtDlp": "Завантаження yt-dlp",
+    "songsterrInstallingFfmpeg": "Завантаження FFmpeg",
     "songsterrYtDlpStart": "yt-dlp {video}",
     "songsterrYtDlpStartCookies": "yt-dlp {video} (файли cookie: {browser})",
     "songsterrReadingLyrics": "Читання тексту",

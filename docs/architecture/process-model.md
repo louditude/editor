@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - architecture/project-store.md
   - getting-started.md
-last_verified: 2026-10-30 @ 1d86d6c
+last_verified: 2026-11-03 @ c55c6af
 ---
 
 # Process Model, Editions & Platform Adapters
@@ -117,7 +117,7 @@ IPC surface (`window.musicEditorShell` → channel):
 | `readCodebook()` | `app:read-codebook` | `ArrayBuffer` of `dist/codebooks/packed_codebooks_aoTuV_603.bin`, or `null` |
 | `stems.status / install / cancelInstall / openJob / probe / separate / cancel / closeJob`, `onInstallProgress`, `onJobEvent` | `stems:*` | see `architecture/stem-engine.md` § IPC |
 | `songsterr.tools()` | `songsterr:tools` | `{ ok, ytDlp, ffmpeg }` (found or not) |
-| `songsterr.installYtDlp()` | `songsterr:install-ytdlp` | `{ ok, file }`; progress on `songsterr:progress` |
+| `songsterr.installYtDlp()` | `songsterr:install-ytdlp` | `{ ok, file }`, the copy checked to start; progress on `songsterr:progress`. `songsterr.prepare` fetches a missing tool itself (`ensureYouTubeTools`) |
 | `songsterr.installFfmpeg()` | `songsterr:install-ffmpeg` | `{ ok, file }`: FFmpeg from the pinned `imageio-ffmpeg` wheel into `~/.cache/music-editor/tools/`; progress on `songsterr:progress` |
 | `songsterr.cancelPrepare()` | `songsterr:cancel-prepare` | `{ ok }`; the running `prepare` returns `{ ok: false, cancelled: true }` |
 | `songsterr.pickAudioFile()` | `songsterr:pick-audio` | `{ ok, file, name }` from the native open dialog, `file: null` when cancelled; main remembers the path, `prepare` reads only picked files |

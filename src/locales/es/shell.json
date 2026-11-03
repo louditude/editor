@@ -35,6 +35,8 @@
     "songsterrDownloadingAudio": "Descargando el audio de YouTube ({video})",
     "songsterrAudioCached": "audio ya descargado: {file}",
     "songsterrUpdatingYtDlp": "Actualizando yt-dlp",
+    "songsterrInstallingYtDlp": "Descargando yt-dlp",
+    "songsterrInstallingFfmpeg": "Descargando FFmpeg",
     "songsterrYtDlpStart": "yt-dlp {video}",
     "songsterrYtDlpStartCookies": "yt-dlp {video} (cookies de {browser})",
     "songsterrReadingLyrics": "Leyendo la letra",

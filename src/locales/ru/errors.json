@@ -25,7 +25,9 @@
     "ytDlp": {
       "noBuild": "yt-dlp: нет сборки для платформы {platform}",
       "httpError": "yt-dlp: HTTP {status}",
-      "missing": "yt-dlp не найден. Установите его: node tools/songsterr-import/cli.mjs setup",
+      "missing": "yt-dlp не найден. Попробуйте импорт ещё раз: редактор скачает его сам.",
+      "downloadFailed": "Не удалось скачать yt-dlp: {detail}. Проверьте соединение и попробуйте ещё раз.",
+      "cannotStart": "yt-dlp скачан, но не запускается на этом компьютере: {detail}",
       "noFfmpeg": "FFmpeg не установлен: без него yt-dlp не может сделать mp3 (Импорт Songsterr > Установить, или ffmpeg в PATH)",
       "failed": "yt-dlp завершился с кодом {code}. {detail}",
       "failedNoDetail": "yt-dlp завершился с кодом {code}.",

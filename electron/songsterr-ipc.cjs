@@ -259,6 +259,7 @@ function registerSongsterrIpc(ipcMain) {
         }
       } else {
         const cookiesFromBrowser = payload?.audio?.cookiesFromBrowser || undefined
+        await audio.ensureYouTubeTools({ onProgress: toolProgress, signal })
         progress(shellText('songsterrDownloadingAudio', { video: clip.videoId }))
         const download = await audio.downloadYouTubeAudio({
           videoId: clip.videoId,

@@ -10,7 +10,7 @@ code:
 related:
   - testing/psarc-verify.md
   - getting-started.md
-last_verified: 2026-10-30 @ 1d86d6c
+last_verified: 2026-11-03 @ c55c6af
 ---
 
 # Test Scripts
@@ -32,6 +32,7 @@ No test framework: every test is a plain Node script using `assert` (or manual l
 | `node tests/song-length.js` | `tests/song-length.js` | `src/utils/songLength.js` (game `T-259`): the song length is the longest track (ms precision, none measured → none), `m:ss.t` display, notes at / after the end (a tail past it is fine), the save warnings (unreadable track, tracks more than 1 s apart, notes after the end, no length → no note check) | No npm script, no fixtures (2026-10-28) |
 | `node tests/third-party-notices.js` | `tests/third-party-notices.js` | The licence rule of the build (`isAllowed` in `scripts/third-party-notices.cjs`): permissive, LGPL and MPL pass, an `OR` with one allowed side passes, GPL, AGPL, no licence fail | No npm script, no fixtures (2026-10-30) |
 | `node tests/songsterr-url.js` | `tests/songsterr-url.js` | `parseSongsterrUrl`: the `-s<id>` part of a link, also with a `t<track>` suffix, a query or a hash; a bare id | No npm script, no fixtures (2026-10-23) |
+| `node tests/songsterr-tools.js` | `tests/songsterr-tools.js` | `ensureYouTubeTools`, `installYtDlp`: a missing tool is fetched, one already there is not; no connection, an HTTP error, Cancel, a copy that does not start | No npm script. `fetch` is replaced and a copy of Node plays the tool, so the real tools never run; temp home (2026-11-03) |
 | `node tests/songsterr-tracks.js` | `tests/songsterr-tracks.js` | `parseTrackName` (hand markers with and without brackets, none on `Rhythm` / `Synth Lead`), `describeTracks` (Feeling Good's `Piano LH` / `Piano RH` become one part, right hand first), `sheetTrackOrder` (the high track on top, a track without notes last, only piano parts) | No npm script, no fixtures (2026-10-30) |
 | `node --import ./tests/alias-register.mjs tests/drum-hits.js` | `tests/drum-hits.js` | Drum parts (game `T-217`): a percussion score built on the alphaTab model → `ScoreDataExtractor` hits (pieces, hi-hat states, rim shot, ride bell, before-beat and on-beat flams on the grid, ghost / accent velocity, cowbell dropped, no `hidden`), Guitar Pro 7 track articulations by id / output key, tom lanes, velocity of extended dynamics, sheet matching by pitch, percussion clef, drum stem, drums difficulty (a slow 8th beat rates easy, 16ths with double kick harder) | No npm script, no fixtures (2026-10-09) |
 | `node tests/bend-curve.js` | `tests/bend-curve.js` | `src/services/bendCurve.js` (clean, raw points, tied-chain merge: continued release, restated bend, span over unbent tied notes, vibrato stop, jump after an unbent note) and `ScoreDataExtractor` end to end from alphaTex `be` (exact) bends | No npm script, no fixtures |
