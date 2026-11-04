@@ -294,6 +294,19 @@
     "DisplayName": "Octave Minus"
   },
   {
+    "Name": "Octave Down Fast",
+    "Type": "Pedals",
+    "Category": "Pitch",
+    "Key": "Effect_OctaveDownFast",
+    "Knobs": [
+      {"Name": "Mix", "Key": "Effect_OctaveDownFast_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 0, "EnumValues": []},
+      {"Name": "Tone", "Key": "Effect_OctaveDownFast_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Octave Down Fast"
+  },
+  {
     "Name": "EQ 5-Band",
     "Type": "Pedals",
     "Category": "EQ",
