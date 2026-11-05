@@ -16,6 +16,7 @@ related:
   - flows/import-psarc.md
   - flows/sync-points.md
   - flows/import-songsterr.md
+  - flows/piano-from-guitar.md
   - architecture/project-store.md
   - architecture/sheet-render.md
 last_verified: 2026-10-23 @ 3f402f6

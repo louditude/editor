@@ -37,6 +37,7 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `flows/import-psarc.md` | workflow | Rocksmith PSARC import pipeline, intro cut, stems |
 | `flows/import-notation.md` | workflow | GP/MusicXML import via AlphaTab, merged multi-track parts |
 | `flows/import-songsterr.md` | workflow | Songsterr import (Full edition): dialog, IPC, CLI, packaging |
+| `flows/piano-from-guitar.md` | workflow | Generate piano part (Part window of a guitar part): two hands from the guitar track, Map / Remove guitar techniques, octave choice |
 | `flows/sync-points.md` | workflow | Manual/auto sync points, start-beat shift |
 | `flows/lighting-authoring.md` | workflow | Lights dialog, cover colors |
 | `flows/export.md` | workflow | Save/open `.sngzip`, preview, song length, `fix-mods-previews`, `song-length-refresh` |

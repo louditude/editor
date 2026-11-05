@@ -1,0 +1,41 @@
+{
+  "pianoPart": {
+    "button": "Générer une partie de piano",
+    "title": "Partie de piano depuis la guitare",
+    "intro": "Crée une nouvelle partie de piano depuis cette partie de guitare : mêmes notes et même rythme, répartis sur deux mains au do central, avec le même audio et la même synchro. Les changements non enregistrés de la fenêtre de la partie sont perdus.",
+    "checking": "Lecture de la partie de guitare...",
+    "octave": "Octave",
+    "octaveUp": "Une octave plus haut (comme la guitare s'écrit)",
+    "octaveSounding": "Comme sonne la guitare (une octave plus bas)",
+    "techniquesFound": "Cette partie utilise des techniques de guitare :",
+    "noTechniques": "Cette partie n'utilise aucune technique de guitare.",
+    "techniquesQuestion": "Que doit en faire la partie de piano ?",
+    "map": "Adapter au piano",
+    "mapHint": "Un bend devient une appoggiature vers la note tirée, une harmonique la note qu'elle fait entendre, un palm mute un staccato, le trémolo un trémolo. Slides, vibrato, hammer-ons et le reste deviennent des notes simples.",
+    "remove": "Retirer",
+    "removeHint": "Chaque note garde la hauteur de sa case, sans la technique.",
+    "deadNotes": "Les notes étouffées sont retirées : elles n'ont pas de hauteur.",
+    "generate": "Générer",
+    "partName": "Piano ({name})",
+    "count": "{name} : {n}",
+    "techniques": {
+      "bend": "Bends",
+      "harmonic": "Harmoniques",
+      "palmMute": "Palm mute",
+      "tremolo": "Trémolo",
+      "slide": "Slides",
+      "vibrato": "Vibrato",
+      "hammerPull": "Hammer-ons / pull-offs",
+      "tap": "Tapping",
+      "slapPop": "Slap / pop",
+      "letRing": "Let ring",
+      "deadNote": "Notes étouffées"
+    },
+    "errors": {
+      "notGuitar": "Seule une partie de guitare peut donner une partie de piano.",
+      "noScore": "Le projet n'a pas de fichier de partition d'où tirer la partie de piano.",
+      "trackNotFound": "Le fichier de partition du projet ne contient pas la piste de cette partie (elle vient d'un autre fichier).",
+      "failed": "La partie de piano n'a pas pu être créée : {error}"
+    }
+  }
+}

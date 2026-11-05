@@ -10,7 +10,7 @@ code:
 related:
   - testing/psarc-verify.md
   - getting-started.md
-last_verified: 2026-11-03 @ c55c6af
+last_verified: 2026-11-05 @ 628f946
 ---
 
 # Test Scripts
@@ -28,6 +28,7 @@ No test framework: every test is a plain Node script using `assert` (or manual l
 | `node --import ./tests/alias-register.mjs tests/preset-loudness.js` | `tests/preset-loudness.js` | `src/utils/presetLoudness.js` on synthetic 997 Hz sines (0 dBFS = −3.01 LUFS, −20 dBFS = −23.01 LUFS), zones, pooled zones, absolute / relative gate, zones < 0.4 s, source ids (the part's `audioIds`, not a stale `loudnessCurveSource`; no stem → none); the project store keeps / sets / removes `loudness` | No npm script, no fixtures (2026-10-23) |
 | `node --import ./tests/alias-register.mjs tests/mp3-delay.js` | `tests/mp3-delay.js` | `pcmToMp3` drops the MP3 encoder delay: a click at 1.000 s, encoded and decoded by the stem engine's ffmpeg, lands within 2 ms at 44.1 and 48 kHz (was +25 ms) | No npm script; needs the stem engine's ffmpeg (2026-10-23) |
 | `node --import ./tests/alias-register.mjs tests/preset-trim.js` | `tests/preset-trim.js` | `adjustPresetsForTrim`: the tone playing at the PSARC intro cut starts at 0, earlier changes dropped, no cut = unchanged | No npm script, no fixtures (2026-10-23) |
+| `node tests/piano-from-guitar.js [song.sngzip ...]` | `tests/piano-from-guitar.js` | Piano part from a guitar part (`flows/piano-from-guitar.md`): the technique test score in both modes and octaves, GP7 export loads again, hands split at middle C, a piano beat at every pitched guitar beat, grace notes only when mapped, dead notes left out, sheet matches every group and note; with songs also their guitar parts | No npm script, no fixtures (2026-11-05) |
 | `node tests/playback-scheduler.js` | `tests/playback-scheduler.js` | `createSongScheduler` on a fake audio clock: each sound at the context time heard with its song time, ahead of the song, late ones played at once (< 50 ms) or skipped, a seek silences the scheduled ones, silent events, playback rate, the latency fallback | No npm script, no fixtures (2026-10-23) |
 | `node tests/song-length.js` | `tests/song-length.js` | `src/utils/songLength.js` (game `T-259`): the song length is the longest track (ms precision, none measured → none), `m:ss.t` display, notes at / after the end (a tail past it is fine), the save warnings (unreadable track, tracks more than 1 s apart, notes after the end, no length → no note check) | No npm script, no fixtures (2026-10-28) |
 | `node tests/third-party-notices.js` | `tests/third-party-notices.js` | The licence rule of the build (`isAllowed` in `scripts/third-party-notices.cjs`): permissive, LGPL and MPL pass, an `OR` with one allowed side passes, GPL, AGPL, no licence fail | No npm script, no fixtures (2026-10-30) |

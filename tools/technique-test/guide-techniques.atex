@@ -1,0 +1,44 @@
+// The game's "How to Play" technique pictures: every technique alone on the highway.
+// At 60 BPM a bar is 4 s. Each section is one bar with the technique and two empty bars,
+// so no other note is in view when the picture is taken at the section's first note.
+// Single notes are on string 4 (drawn blue) at fret 7, so they sit in the same place of every picture.
+// A note the technique needs before it (a hammer-on's start, the chord a repeat repeats) is the last beat
+// of the bar before the section: it has gone by when the picture is taken.
+// String numbers in alphaTex: 1 = high e, 6 = low E. Build: tools/technique-test/build-guide.mjs
+\title "Techniques"
+\artist "Louditude Guide"
+\album "How to Play"
+\tempo 60
+\track "Guitar"
+\staff {tabs}
+\tuning (E4 B3 G3 D3 A2 E2)
+\instrument 27
+\chord ("A" 5 5 6 7 7 5)
+\chord ("X" x x x x x x)
+
+\section "Count-in" r.1 | r.1 |
+
+\section "fretted-note" :4 7.4 r r r | r.1 | r.1 |
+\section "sustain" :1 7.4 | r.1 | r.1 |
+\section "open-string" :4 0.4 r r r | r.1 | r.1 |
+// On the open string: a muted fretted note is drawn as a tiny cross
+\section "fret-hand-mute" :4 x.4 r r r | r.1 | r.1 |
+\section "palm-mute" :4 7.4{pm} r r r | r.1 | r.1 |
+\section "ghost-note" :4 7.4{g} r r r | r.1 | r.1 |
+\section "natural-harmonic" :4 7.4{nh} r r r | r.1 | r.1 |
+\section "pinch-harmonic" :2 7.4{ph} r | r.1 | r.1 |
+\section "tap" :4 7.4.4{tt} r r r | r.1 | r.1 |
+\section "bend" :2 7.4{b (0 2)} r | r.1 | r.1 |
+\section "vibrato" :2 7.4{v} r | r.1 | r.1 |
+\section "wide-vibrato" :2 7.4{vw} r | r.1 | r.1 |
+\section "tremolo" :1 7.4{tp 16} | r.1 | r.1 |
+\section "slide" :4 7.4{sl} 9.4 r r | r.1 | r.1 |
+\section "shift-slide" :4 7.4{ss} 9.4 r r | r.1 | r.1 |
+\section "slide-in" :2 7.4{sib} r | r.1 | r.1 |
+\section "slide-out" :2 7.4{sou} r | r.1 | :4 r r r 5.4{h} |
+\section "hammer-on" :4 7.4 r r r | r.1 | :4 r r r 9.4{h} |
+\section "pull-off" :4 7.4 r r r | r.1 | r.1 |
+\section "dead-chord" :4 (7.1{x} 7.2{x} 7.3{x} 7.4{x} 7.5{x} 7.6{x}){ch "X"} r r r | r.1 | r.1 |
+\section "chord" :2 (5.1 5.2 6.3 7.4 7.5 5.6){ch "A"} r | r.1 | :4 r r r (5.1 5.2 6.3 7.4 7.5 5.6){ch "A"} |
+\section "repeated-chord" :8 (5.1 5.2 6.3 7.4 7.5 5.6) (5.1 5.2 6.3 7.4 7.5 5.6) (5.1 5.2 6.3 7.4 7.5 5.6) (5.1 5.2 6.3 7.4 7.5 5.6) r r r r | r.1 | r.1 |
+\section "End" r.1

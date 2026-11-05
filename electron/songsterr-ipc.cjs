@@ -17,7 +17,7 @@
 const path = require('path')
 const os = require('os')
 const fsPromises = require('fs/promises')
-const { dialog, BrowserWindow } = require('electron')
+const { dialog, BrowserWindow, net } = require('electron')
 const { pathToFileURL } = require('url')
 const { shellText } = require('./shell-texts.cjs')
 
@@ -35,14 +35,18 @@ function loadModules() {
       load('album-lookup.js'),
       load('tones.js'),
       load('lyrics.js'),
-    ]).then(([client, convert, audio, album, tones, lyrics]) => ({
+    ]).then(([client, convert, audio, album, tones, lyrics]) => {
+      // Chromium's network stack: Songsterr rejects Node's fetch with 403 (client.js setFetchImpl)
+      client.setFetchImpl((url, init) => net.fetch(url, init))
+      return {
       client,
       convert,
       audio,
       album,
       tones,
       lyrics,
-    }))
+      }
+    })
     modulesPromise.catch(() => {
       modulesPromise = null
     })

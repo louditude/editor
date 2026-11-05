@@ -55,7 +55,7 @@
     <FullVersionOnly />
     <StemSplit ref="stemSplit" />
 
-    <EditInstrument :visible="showEditInstrumentModal" :instrumentIndex="selectedInstrument" @close="closeEditInstrument" />
+    <EditInstrument :visible="showEditInstrumentModal" :instrumentIndex="selectedInstrument" @close="closeEditInstrument" @open-part="openGeneratedPart" />
     <EditLights v-model:visible="showEditLights" />
     <EditLyrics v-model:visible="showEditLyrics" />
     <v-dialog v-model="showDebugTiming" max-width="1400px" fullscreen>
@@ -444,6 +444,15 @@ export default {
     },
     loading(value) {
       this.showLoading = value;
+    },
+    /** A part made from another (piano from guitar): close its window, open the new part's. */
+    openGeneratedPart(index) {
+      this.showEditInstrumentModal = false;
+      this.$nextTick(() => {
+        projectStore.activeInstrumentID = index;
+        this.selectedInstrument = index;
+        this.showEditInstrumentModal = true;
+      });
     },
     afterImportInstrument(value) {
       this.selectedInstrument = value;

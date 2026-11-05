@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - architecture/project-store.md
   - getting-started.md
-last_verified: 2026-11-03 @ c55c6af
+last_verified: 2026-11-05 @ 628f946
 ---
 
 # Process Model, Editions & Platform Adapters
@@ -28,7 +28,7 @@ The editor is one Vue 3 + Vuetify 3 single-page app built in two **editions** fr
 ## Responsibilities
 
 - `src/main.js` — bootstrap: `initPlatform()` → `createApp(App)` → `installPlatformOnApp(app)` → Vuetify → mount `#app`.
-- `src/App.vue` — root layout (`AppHeader`, `AppContent` with the track lanes, `SongChecklist`; `architecture/ui-theme.md`) and owner of every modal's visibility; drives PSARC import, the start-beat-shift dialog promise and the stem split after an import (`StemSplit`, `architecture/stem-engine.md`).
+- `src/App.vue` — root layout (`AppHeader`, `AppContent` with the track lanes, `SongChecklist`; `architecture/ui-theme.md`) and owner of every modal's visibility; drives PSARC import, the start-beat-shift dialog promise and the stem split after an import (`StemSplit`, `architecture/stem-engine.md`); opens the Part window of a part made from another (`openGeneratedPart`, `flows/piano-from-guitar.md`).
 - `src/platform/` — edition detection and adapters.
 - `shell/main.cjs` — the installed app's entry (`package.json` `main`): checks for a newer app pack, then runs the pack's `electron/main.cjs` (`architecture/updates.md`). In dev it passes straight through.
 - `electron/main.cjs` — Electron main process: window, right-click edit menu, IPC handlers.

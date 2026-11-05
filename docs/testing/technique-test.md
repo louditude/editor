@@ -10,7 +10,7 @@ related:
   - testing/psarc-verify.md
   - integration/game-contract.md
   - testing/detection-test.md
-last_verified: 2026-09-30 @ e759cdb
+last_verified: 2026-11-05 @ 628f946
 ---
 
 # Technique Test Song
@@ -34,6 +34,14 @@ node --import ./tests/alias-register.mjs tools/technique-test/build.mjs --no-aud
 | `tools/technique-test/all-techniques.gp` | Guitar Pro 7 file (AlphaTab `Gp7Exporter`). Can be opened in Guitar Pro or imported with Import part |
 | `../Mods/Louditude Test - All Techniques.sngzip` | Test song for the game. `audio0` = synthesized tab (sonivox soundfont, linked to the instrument), `audio1` = click, `preview.mp3`, the `.gp` as score file |
 | `tools/technique-test/report.md` | Per section: techniques in the AlphaTab model after loading the `.gp` vs the `notes.json` fields written for its notes |
+
+### The guide song
+
+`tools/technique-test/build-guide.mjs` builds a second song from `guide-techniques.atex`: "Louditude Guide - Techniques", every technique alone (one bar, two empty bars after it), single notes on string 4 at fret 7. It writes `guide-techniques.gp`, `../Mods/Louditude Guide - Techniques.sngzip` and `guide-techniques.json` (technique → time of its first note), which the game's picture script reads. Game side: `Docs/Workflows/GuideShots.md`.
+
+```
+node --import ./tests/alias-register.mjs tools/technique-test/build-guide.mjs [--out <dir>]
+```
 
 ## How it works
 

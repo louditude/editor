@@ -1,0 +1,41 @@
+{
+  "pianoPart": {
+    "button": "Generar parte de piano",
+    "title": "Parte de piano desde la guitarra",
+    "intro": "Crea una parte de piano nueva a partir de esta parte de guitarra: las mismas notas y ritmo, repartidas en dos manos en el do central, con el mismo audio y sincro. Los cambios sin guardar en la ventana de la parte se pierden.",
+    "checking": "Leyendo la parte de guitarra...",
+    "octave": "Octava",
+    "octaveUp": "Una octava arriba (como se escribe la guitarra)",
+    "octaveSounding": "Como suena la guitarra (una octava abajo)",
+    "techniquesFound": "Esta parte usa técnicas de guitarra:",
+    "noTechniques": "Esta parte no usa técnicas de guitarra.",
+    "techniquesQuestion": "¿Qué hace la parte de piano con ellas?",
+    "map": "Pasar al piano",
+    "mapHint": "Un bend se vuelve una apoyatura hacia la nota estirada, un armónico la nota que suena, el palm mute un staccato, el trémolo un trémolo. Slides, vibrato, hammer-ons y lo demás quedan como notas normales.",
+    "remove": "Quitar",
+    "removeHint": "Cada nota queda en la altura de su traste, sin la técnica.",
+    "deadNotes": "Las notas muertas no entran: no tienen altura.",
+    "generate": "Generar",
+    "partName": "Piano ({name})",
+    "count": "{name}: {n}",
+    "techniques": {
+      "bend": "Bends",
+      "harmonic": "Armónicos",
+      "palmMute": "Palm mute",
+      "tremolo": "Trémolo",
+      "slide": "Slides",
+      "vibrato": "Vibrato",
+      "hammerPull": "Hammer-ons / pull-offs",
+      "tap": "Tapping",
+      "slapPop": "Slap / pop",
+      "letRing": "Let ring",
+      "deadNote": "Notas muertas"
+    },
+    "errors": {
+      "notGuitar": "Solo una parte de guitarra puede dar una parte de piano.",
+      "noScore": "El proyecto no tiene archivo de partitura del que sacar la parte de piano.",
+      "trackNotFound": "El archivo de partitura del proyecto no tiene la pista de esta parte (la parte vino de otro archivo).",
+      "failed": "No se pudo crear la parte de piano: {error}"
+    }
+  }
+}

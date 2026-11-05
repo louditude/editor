@@ -1,0 +1,41 @@
+{
+  "pianoPart": {
+    "button": "Generate piano part",
+    "title": "Piano part from guitar",
+    "intro": "Makes a new piano part from this guitar part: the same notes and rhythm, split into two hands at middle C, on the same audio and sync. Unsaved changes in the Part window are dropped.",
+    "checking": "Reading the guitar part...",
+    "octave": "Octave",
+    "octaveUp": "One octave up (as guitar music is written)",
+    "octaveSounding": "As the guitar sounds (an octave lower)",
+    "techniquesFound": "This part uses guitar techniques:",
+    "noTechniques": "This part uses no guitar techniques.",
+    "techniquesQuestion": "What should the piano part do with them?",
+    "map": "Map to piano",
+    "mapHint": "A bend becomes a grace note into the bent pitch, a harmonic the pitch it sounds, a palm mute a staccato, tremolo picking a tremolo. Slides, vibrato, hammer-ons and the rest become plain notes.",
+    "remove": "Remove",
+    "removeHint": "Every note stays at its fretted pitch, without the technique.",
+    "deadNotes": "Dead notes are left out: they have no pitch.",
+    "generate": "Generate",
+    "partName": "Piano ({name})",
+    "count": "{name}: {n}",
+    "techniques": {
+      "bend": "Bends",
+      "harmonic": "Harmonics",
+      "palmMute": "Palm mutes",
+      "tremolo": "Tremolo picking",
+      "slide": "Slides",
+      "vibrato": "Vibrato",
+      "hammerPull": "Hammer-ons / pull-offs",
+      "tap": "Tapping",
+      "slapPop": "Slap / pop",
+      "letRing": "Let ring",
+      "deadNote": "Dead notes"
+    },
+    "errors": {
+      "notGuitar": "Only a guitar part can make a piano part.",
+      "noScore": "The project has no score file to make the piano part from.",
+      "trackNotFound": "The score file of the project does not hold this part's track (the part came from another file).",
+      "failed": "The piano part could not be made: {error}"
+    }
+  }
+}

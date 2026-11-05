@@ -33,6 +33,22 @@
                               :currentBaseFrequency="hz"
                               @update="tuningUpdate"
         ></GuitarTuningSelector>
+        <v-btn
+            v-if="type === INSTRUMENT_TYPE.GUITAR"
+            variant="outlined"
+            class="mb-4"
+            :disabled="saving"
+            @click="showGeneratePiano = true"
+        >
+          <v-icon start icon="mdi-piano"></v-icon>
+          {{ $t("pianoPart.button") }}
+        </v-btn>
+        <GeneratePianoPart
+            :visible="showGeneratePiano"
+            :instrument-index="instrumentIndex"
+            @close="showGeneratePiano = false"
+            @generated="onPianoGenerated"
+        />
 
         <!-- Presets Section (drum parts have no tone presets) -->
         <template v-if="hasPresets">
@@ -219,6 +235,7 @@ import { decimalSeparator, formatNumber } from "@/i18n";
 import GuitarTuningSelector from "@/components/GuitarTuningSelector.vue";
 import PresetChainEditor from "@/components/PresetChainEditor.vue";
 import AdvancedSection from "@/components/AdvancedSection.vue";
+import GeneratePianoPart from "@/components/Modals/GeneratePianoPart.vue";
 import {
   FALLBACK_TARGET_LUFS,
   generateInstrumentLoudnessCurve,
@@ -242,7 +259,8 @@ function slugifyPresetCode(value, fallback) {
 }
 
 export default {
-  components: { GuitarTuningSelector, PresetChainEditor, AdvancedSection },
+  components: { GuitarTuningSelector, PresetChainEditor, AdvancedSection, GeneratePianoPart },
+  emits: ["close", "open-part"],
   props: {
     instrumentIndex: Number,
     visible: Boolean,
@@ -265,7 +283,9 @@ export default {
       loudnessBusy: false,
       saving: false,
       loudnessError: "",
+      showGeneratePiano: false,
       FALLBACK_TARGET_LUFS,
+      INSTRUMENT_TYPE,
     };
   },
   computed: {
@@ -376,6 +396,12 @@ export default {
   methods: {
     cancel() {
       this.$emit("close");
+    },
+    /** The new piano part opens in this window (this part's unsaved edits are dropped, the dialog says so). */
+    onPianoGenerated(index) {
+      this.showGeneratePiano = false;
+      this.revokeAudioPreviewUrl();
+      this.$emit("open-part", index);
     },
     analysisAudioIds() {
       return resolveAnalysisAudioIds(this.audioIds, projectStore._audios);

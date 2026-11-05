@@ -1,0 +1,41 @@
+{
+  "pianoPart": {
+    "button": "Klavier-Part erzeugen",
+    "title": "Klavier-Part aus Gitarre",
+    "intro": "Erzeugt aus diesem Gitarren-Part einen neuen Klavier-Part: dieselben Noten und Rhythmen, auf zwei Hände aufgeteilt am mittleren C, mit demselben Audio und Sync. Nicht gespeicherte Änderungen im Part-Fenster gehen verloren.",
+    "checking": "Gitarren-Part wird gelesen...",
+    "octave": "Oktave",
+    "octaveUp": "Eine Oktave höher (wie Gitarre notiert wird)",
+    "octaveSounding": "Wie die Gitarre klingt (eine Oktave tiefer)",
+    "techniquesFound": "Dieser Part nutzt Gitarrentechniken:",
+    "noTechniques": "Dieser Part nutzt keine Gitarrentechniken.",
+    "techniquesQuestion": "Was soll der Klavier-Part damit machen?",
+    "map": "Aufs Klavier übertragen",
+    "mapHint": "Ein Bending wird zur Vorschlagsnote in den gezogenen Ton, ein Flageolett zum klingenden Ton, Palm Mute zu Staccato, Tremolo Picking zu Tremolo. Slides, Vibrato, Hammer-ons und der Rest werden normale Noten.",
+    "remove": "Entfernen",
+    "removeHint": "Jede Note bleibt auf der Tonhöhe ihres Bundes, ohne Technik.",
+    "deadNotes": "Dead Notes fallen weg: Sie haben keine Tonhöhe.",
+    "generate": "Erzeugen",
+    "partName": "Klavier ({name})",
+    "count": "{name}: {n}",
+    "techniques": {
+      "bend": "Bendings",
+      "harmonic": "Flageoletts",
+      "palmMute": "Palm Mutes",
+      "tremolo": "Tremolo Picking",
+      "slide": "Slides",
+      "vibrato": "Vibrato",
+      "hammerPull": "Hammer-ons / Pull-offs",
+      "tap": "Tapping",
+      "slapPop": "Slap / Pop",
+      "letRing": "Let Ring",
+      "deadNote": "Dead Notes"
+    },
+    "errors": {
+      "notGuitar": "Nur aus einem Gitarren-Part lässt sich ein Klavier-Part erzeugen.",
+      "noScore": "Das Projekt hat keine Notendatei, aus der der Klavier-Part entstehen kann.",
+      "trackNotFound": "Die Notendatei des Projekts enthält die Spur dieses Parts nicht (der Part stammt aus einer anderen Datei).",
+      "failed": "Der Klavier-Part konnte nicht erzeugt werden: {error}"
+    }
+  }
+}
