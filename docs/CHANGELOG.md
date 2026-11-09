@@ -2,10 +2,12 @@
 title: Changelog
 type: meta
 status: stable
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-09 @ 23a68c7
 ---
 
 # Changelog
+
+- 2026-11-09 [Publish] **A full release is posted to the game's Discord** (owner, game `T-315`): `publish-editor.mjs` `postToDiscord` sends the version, the notes and the download links through the webhook in `~/.louditude/discord-webhooks.json`; a failed post only warns. Tried against the real channel with a test post, deleted after — architecture/updates.md
 
 - 2026-11-09 [UI] **"Full version only" points to the site, not Discord** (owner): the Light editor's dialog now says "You can download the full version on our website: louditude.com/full-editor." and its button **Open the website** opens `https://louditude.com/full-editor` (`FULL_EDITOR_URL`, was `DISCORD_URL` = `louditude.com/discord`), the main site's new page with the Windows and macOS downloads. Six languages. Checked: `check:i18n --strict`, ESLint. Not run: the dialog in a browser — architecture/process-model.md, getting-started.md, flows/import-songsterr.md
 

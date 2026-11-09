@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-11-03 @ c55c6af
+last_verified: 2026-11-09 @ 23a68c7
 ---
 
 # Desktop Updates & Publishing
@@ -104,6 +104,7 @@ Light: `https://editor.louditude.com` = `/var/www/louditude/editor`, the previou
 6. In parallel: Windows NSIS here (`.pack/win.log`); on mac2019: tar of `package*.json`, `shell/`, `scripts/pack-mac.mjs`, `.pack/app-pack` (the pack byte for byte) → `~/net-test/editor-publish`, `npm ci --ignore-scripts` only when the lock changed, `caffeinate -i node scripts/pack-mac.mjs` with the portable Node (`.pack/mac.log`), DMG copied back. Both check that `app.asar` holds no `node_modules`.
 7. Upload one tar (new blobs, installers, manifest, Light) → `sudo install-editor.sh`: blobs → installers → links → manifest (atomic `mv`) → Light swap → prune.
 8. Check: manifest serial and signature, installer sizes, the Light `app.<hash>.js` named in `index.html` carries the version.
+9. Full: post the release to the game's Discord server (`postToDiscord`): the version, the notes and links to both installers and the Light editor, through the webhook in `~/.louditude/discord-webhooks.json` (`editor`, else `builds`; game repo `Docs/Workflows/Release.md` § Discord). No webhook file = no post; a failed post only warns.
 
 `--channel test [--no-mac]`: no clean-tree rule, no commit / tag / Light; installers under `/editor/test/`. An installed shell started with `LOUDITUDE_EDITOR_CHANNEL=test` follows it.
 

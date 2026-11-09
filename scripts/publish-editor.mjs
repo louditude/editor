@@ -11,7 +11,8 @@
  *   … --init-keys                                        once: make the signing keys
  *
  * Channel full needs a clean music-editor tree; it bumps the version, commits it
- * ("Editor X: notes") and tags editor-vX. Nothing is pushed.
+ * ("Editor X: notes") and tags editor-vX. Nothing is pushed. A full release is posted to the
+ * game's Discord when ~/.louditude/discord-webhooks.json has a webhook (a failed post only warns).
  * Needs: ssh aliases `mac2019` and `louditude`, keys in ~/.louditude/keys/.
  */
 import { execFileSync, spawn } from 'node:child_process';
@@ -286,6 +287,50 @@ async function verifyLight(version) {
   if (!script.includes(`"${version}"`) && !script.includes(`\\"${version}\\"`)) fail(`${LIGHT_URL} does not serve ${version}`);
 }
 
+// ── Discord ─────────────────────────────────────────────────────────────────
+
+/**
+ * Posts a full-channel release to the game's Discord server (game repo Docs/Workflows/Release.md § Discord).
+ * Webhook from ~/.louditude/discord-webhooks.json ("editor", else "builds"); none = no post. Never throws.
+ */
+async function postToDiscord(version, notes, installers) {
+  let url;
+  try {
+    const hooks = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.louditude', 'discord-webhooks.json'), 'utf8'));
+    url = hooks.editor || hooks.builds;
+  } catch {
+    // no webhooks file: nothing to post to
+  }
+  if (!url) return;
+  const names = { exe: 'Windows', dmg: 'macOS' };
+  const links = installers.map(([link]) => `[${names[link.split('.').pop()]}](${link})`);
+  links.push(`[Light, in the browser](${LIGHT_URL})`);
+  const message = {
+    allowed_mentions: { parse: [] },
+    embeds: [{
+      title: `Louditude Music Editor ${version}`,
+      url: LIGHT_URL,
+      description: notes.slice(0, 3500),
+      color: 0xfd6f00, // the site's accent
+      fields: [{ name: 'Download', value: links.join(' · ') }],
+      footer: { text: 'Installed editors update at their next start.' },
+      timestamp: new Date().toISOString(),
+    }],
+  };
+  try {
+    const response = await fetch(`${url}?wait=true`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'User-Agent': 'LouditudeRelease/1.0' },
+      body: JSON.stringify(message),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status} ${await response.text()}`);
+    console.log('Posted to Discord.');
+    return (await response.json()).id;
+  } catch (error) {
+    console.warn(`Discord post failed, the release is fine: ${error.message}`);
+  }
+}
+
 // ── Publish / rollback ──────────────────────────────────────────────────────
 
 async function publish(args) {
@@ -418,6 +463,7 @@ async function publish(args) {
   console.log(`\nPublished ${channel} ${version}.`);
   for (const [url] of installers) console.log(`  ${url}`);
   if (channel === 'full') console.log(`  ${LIGHT_URL}\nNot pushed: git -C music-editor push && git -C music-editor push --tags when wanted.`);
+  if (channel === 'full') await postToDiscord(version, args.notes, installers);
 }
 
 async function rollback(args) {
