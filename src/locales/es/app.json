@@ -4,11 +4,20 @@
     "stopSplit": {
       "newSong": "¿Detenerla y crear una canción nueva?",
       "openSong": "¿Detenerla y abrir otra canción?",
-      "saveWithMix": "¿Guardar ahora con la mezcla completa? Vuelve a guardar cuando se añadan los stems."
+      "saveWithMix": "¿Guardar ahora con la mezcla completa? Vuelve a guardar cuando se añadan los stems.",
+      "newSongButton": "Detener y crear una canción nueva",
+      "openSongButton": "Detener y abrir otra canción",
+      "saveWithMixButton": "Guardar con la mezcla completa",
+      "keepButton": "Seguir separando",
+      "waitButton": "Esperar a los stems"
     },
     "closeSong": {
-      "newSong": "¿Crear una canción nueva? Se cerrará «{title}» y se perderá todo lo que no hayas guardado.",
-      "openSong": "¿Abrir otra canción? Se cerrará «{title}» y se perderá todo lo que no hayas guardado."
+      "newSong": "Se cerrará «{title}» y se perderá todo lo que no hayas guardado.",
+      "openSong": "Se cerrará «{title}» y se perderá todo lo que no hayas guardado.",
+      "newSongTitle": "¿Crear una canción nueva?",
+      "newSongButton": "Crear una canción nueva",
+      "openSongTitle": "¿Abrir otra canción?",
+      "openSongButton": "Abrir otra canción"
     },
     "confirmImportClearsSync": "¿Seguro? Se quitarán todos los puntos de sincronización. Las notas y las posiciones de los tiempos volverán a sus valores predeterminados.",
     "savedWithWarnings": "La canción se guardó. Revisa:\n\n{warnings}",
@@ -18,6 +27,29 @@
       "songsterrImportFailed": "No se pudo importar de Songsterr: {error}",
       "psarcImportFailed": "No se pudo importar el PSARC: {error}",
       "unknown": "Error desconocido"
+    },
+    "keepEditing": "Seguir editando",
+    "importClearsSyncButton": "Quitar puntos de sincronización",
+    "dontImport": "No importar",
+    "draft": {
+      "title": "¿Guardar como borrador?",
+      "noParts": "El juego todavía no puede tocar esta canción: no tiene partes.\n\nPasos pendientes:\n{steps}\n\nGuárdala ahora y abre el archivo en el editor más tarde para seguir.",
+      "unfinished": "Pasos pendientes:\n{steps}\n\nEl juego puede tocar la canción, pero quizá todavía no quede bien. Guárdala ahora y abre el archivo en el editor más tarde para seguir.",
+      "save": "Guardar borrador"
+    },
+    "splitSync": {
+      "title": "¿Las notas coinciden con la grabación?",
+      "noPoints": "Todavía no has añadido ningún punto de sincronización.",
+      "onePoint": "Por ahora la canción solo tiene un punto de sincronización.",
+      "message": "Para distinguir las guitarras, el editor sigue tus notas: cada parte de guitarra recibe el sonido que toca sus notas. Si las notas se adelantan o se retrasan respecto a la grabación, las guitarras se mezclan. ¿Has terminado de sincronizar?",
+      "split": "Sí, coinciden — separar",
+      "syncFirst": "Sincronizar primero"
+    },
+    "splitAgain": {
+      "title": "¿Volver a separar la canción?",
+      "message": "El editor vuelve a separar la grabación original para que las pistas de guitarra sigan las notas tal como están ahora. Las pistas nuevas sustituyen a las de la primera separación. Tarda unos minutos.",
+      "confirm": "Volver a separar",
+      "cancel": "Ahora no"
     }
   }
 }

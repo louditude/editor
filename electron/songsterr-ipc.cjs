@@ -21,7 +21,7 @@ const { dialog, BrowserWindow, net } = require('electron')
 const { pathToFileURL } = require('url')
 const { shellText } = require('./shell-texts.cjs')
 
-/** @type {Promise<{ client: any, convert: any, audio: any, album: any, tones: any, lyrics: any }> | null} */
+/** @type {Promise<{ client: any, convert: any, audio: any, album: any, tones: any, lyrics: any, barMerge: any }> | null} */
 let modulesPromise = null
 
 function loadModules() {
@@ -35,7 +35,8 @@ function loadModules() {
       load('album-lookup.js'),
       load('tones.js'),
       load('lyrics.js'),
-    ]).then(([client, convert, audio, album, tones, lyrics]) => {
+      load('barMerge.js'),
+    ]).then(([client, convert, audio, album, tones, lyrics, barMerge]) => {
       // Chromium's network stack: Songsterr rejects Node's fetch with 403 (client.js setFetchImpl)
       client.setFetchImpl((url, init) => net.fetch(url, init))
       return {
@@ -45,6 +46,7 @@ function loadModules() {
       album,
       tones,
       lyrics,
+      barMerge,
       }
     })
     modulesPromise.catch(() => {
@@ -76,6 +78,26 @@ function workDirFor(songId) {
 
 /** The running prepare, so Cancel can stop it. */
 let prepareController = null
+/** The running comparison of a song's tracks (step 2), stopped by a new one, by Import and by Cancel. */
+let compareController = null
+
+/** The notation of the song on screen: step 2's comparison, the import and its chord pass share one download. */
+let trackCache = { songKey: null, map: new Map() }
+
+function trackCacheFor(song) {
+  const songKey = `${song.songId}:${song.revisionId}`
+  if (trackCache.songKey !== songKey) trackCache = { songKey, map: new Map() }
+  return trackCache.map
+}
+
+async function overviewOf(client, songId) {
+  let song = overviewCache.get(songId)
+  if (!song) {
+    song = await client.loadSongOverview(songId)
+    overviewCache.set(song.songId, song)
+  }
+  return song
+}
 const ALBUM_LOOKUP_TIMEOUT_MS = 20000
 
 /** Work folders kept a week (the downloaded clip is reused by a re-import), then removed: they piled up. */
@@ -198,15 +220,44 @@ function registerSongsterrIpc(ipcMain) {
   })
 
   /**
+   * payload: { songId }. The song's guitars and basses bar by bar, for the merge suggestions
+   * and the conflict list of step 2 (src/songsterr/barMerge.js).
+   */
+  ipcMain.handle('songsterr:compare-tracks', async (_event, payload) => {
+    compareController?.abort()
+    const controller = new AbortController()
+    compareController = controller
+    try {
+      const { client, convert, barMerge } = await loadModules()
+      const song = await overviewOf(client, Number(payload?.songId))
+      const partIds = barMerge.comparableTrackIds(song.tracks)
+      if (partIds.length < 2) return { ok: true, tracks: [] }
+      const revisions = await convert.fetchTrackRevisions(song, partIds, {
+        signal: controller.signal,
+        cache: trackCacheFor(song),
+      })
+      return { ok: true, tracks: barMerge.compareEntries(revisions, song.tracks) }
+    } catch (error) {
+      if (controller.signal.aborted) return { ok: false, cancelled: true, error: 'Cancelled' }
+      return failure(error)
+    } finally {
+      if (compareController === controller) compareController = null
+    }
+  })
+
+  /**
    * payload: { songId, partIds: number[], videoId, audio?: { source: 'youtube' | 'file',
-   *   file?: string, cookiesFromBrowser?: string } }
-   * Returns GP bytes (every requested track, separate), the recording as mp3
+   *   file?: string, cookiesFromBrowser?: string },
+   *   barMerges?: Array<{ partIds: number[], choices?: Record<number, number> }> }
+   * `barMerges`: guitars / basses that become one track (first partId = the head); the part then uses the head alone.
+   * Returns GP bytes (every requested track, separate unless merged by bars), the recording as mp3
    * and the clip's per-bar timestamps. The clip always gives the bar grid; with
    * `source: 'file'` the recording is the user's file (a file from
    * `songsterr:pick-audio`, the same recording as the clip) instead of the download.
    */
   ipcMain.handle('songsterr:cancel-prepare', async () => {
     prepareController?.abort()
+    compareController?.abort()
     return { ok: true }
   })
 
@@ -217,12 +268,13 @@ function registerSongsterrIpc(ipcMain) {
     // Cancel (songsterr:cancel-prepare) stops the download / conversion / lookup; before, the dialog
     // stayed locked until a stuck yt-dlp or album service gave up.
     prepareController?.abort()
+    compareController?.abort()
     const controller = new AbortController()
     prepareController = controller
     const signal = controller.signal
 
     try {
-      const { client, convert, audio, album, tones, lyrics } = await loadModules()
+      const { client, convert, audio, album, tones, lyrics, barMerge } = await loadModules()
 
       const songId = Number(payload?.songId)
       let song = overviewCache.get(songId)
@@ -239,9 +291,24 @@ function registerSongsterrIpc(ipcMain) {
       if (!clip) throw codedError('Clip not found in this song', 'songsterr.clipNotFound')
 
       progress(shellText('songsterrDownloadingNotation', { tracks: partIds.join(', ') }))
-      const revisions = await convert.fetchTrackRevisions(song, partIds, {
+      const cache = trackCacheFor(song)
+      const downloaded = await convert.fetchTrackRevisions(song, partIds, {
+        signal,
+        cache,
         onProgress: (done, total) => progress(shellText('songsterrDownloadingNotationCount', { done, total })),
       })
+      const { revisions } = barMerge.applyBarMerges(downloaded, payload?.barMerges)
+
+      // Notes and chord names of the tracks that are not imported, for the chord pass in the renderer
+      // (src/services/chords). Never fails the import.
+      let chordSources = []
+      try {
+        // A track merged by bars lost some of its bars: what it writes there still counts as evidence.
+        chordSources = await convert.fetchChordSources(song, revisions.map((entry) => entry.partId), { signal, cache })
+      } catch (error) {
+        if (signal.aborted) throw error
+        console.warn('[songsterr] chord sources skipped:', errorMessage(error))
+      }
 
       progress(shellText('songsterrBuildingGuitarPro'))
       const { gpBytes, warnings, partOrder } = convert.buildGp7(song, revisions)
@@ -338,6 +405,7 @@ function registerSongsterrIpc(ipcMain) {
           revisionId: song.revisionId,
           artist: song.artist,
           title: song.title,
+          a4: song.a4 ?? null,
         },
         gpBytes,
         mp3Bytes,
@@ -361,14 +429,11 @@ function registerSongsterrIpc(ipcMain) {
             scoreIndex,
             name: entry?.trackMeta?.name ?? '',
             capo: Number(entry?.revision?.capo) || 0,
-            sounds: tones.soundScheduleFromRevision(
-              entry?.revision,
-              measureStarts,
-              entry?.trackMeta?.instrumentId
-            ),
+            sounds: barMerge.partSoundSchedule(entry, measureStarts),
           }
         }),
         lyrics: lyricsTrack,
+        chordSources,
         warnings: (warnings || []).slice(0, 20).map((warning) => warning?.message ?? String(warning)),
       }
     } catch (error) {

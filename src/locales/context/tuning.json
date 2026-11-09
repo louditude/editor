@@ -3,7 +3,6 @@
     "preset": "Select label in the part settings: the guitar / bass tuning (E A D G B E, Drop D…).",
     "custom": "Last item of the tuning list: the user sets each string's note.",
     "string": "Label of a narrow select (1/6 of a dialog row) with one string's note; {n} = string number. Keep short.",
-    "baseFrequency": "Number field: the reference pitch of A (normally 440 Hz).",
     "capo": "Number field: the fret of the capo (a clamp across the strings); 0 = none."
   }
 }

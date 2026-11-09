@@ -7,6 +7,9 @@
     "year": "Year",
     "length": "Length",
     "lengthHint": "Measured from the audio tracks: the game ends the song here",
+    "a4": "A4 of the recording",
+    "a4Hint": "{cents} cents from 440 Hz. Every part uses it; the game asks the player to keep it or retune the song to 440 Hz. Decimals allowed, e.g. 451.6",
+    "a4HintStandard": "Standard pitch. Type the recording's A4 if it is off (decimals allowed, e.g. 451.6): the game then asks the player to keep it or retune the song to 440 Hz",
     "lengthValue": "{length} ({seconds} s)",
     "noAudioYet": "No audio yet",
     "credits": "Credits",
@@ -50,6 +53,12 @@
       "notMeasured": "The song length could not be measured from the audio: it was left as it was.",
       "tracksDiffer": "The audio tracks differ in length ({list}): the song ends with the longest one.",
       "notesAfterEnd": "Part \"{part}\": {count} note from {from} starts after the audio ends ({end}), the game stops the song before it. Check the sync points. | Part \"{part}\": {count} notes from {from} start after the audio ends ({end}), the game stops the song before them. Check the sync points."
+    },
+    "findCover": {
+      "button": "Find cover",
+      "found": "Cover of the album “{album}”. Save to keep it.",
+      "noCover": "Found the album “{album}”, but no cover.",
+      "notFound": "Nothing found for “{artist} – {title}”."
     }
   }
 }

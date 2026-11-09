@@ -31,6 +31,10 @@
           @edit-project="editProject"
           @import-audio="openImportAudio"
           @import-instrument="openImportInstrument"
+          @edit-instrument="openEditInstrument"
+          @link-parts="showPartTracks = true"
+          @split-song="splitSong"
+          @split-again="splitAgain"
           @edit-lyrics="showEditLyrics = true"
           @edit-lights="editLights"
           @save-project="saveProject"
@@ -41,17 +45,22 @@
 
 
     <IntroModal :visible="showIntroModal && !audioCount" @openProject="introToOpen" @newProject="introToNew" :showSongsterr="songsterrEnabled || songsterrLocked" @importPsarc="openImportPsarc" @importSongsterr="openImportSongsterr" @openProjectFile="onDropSngzip" @importPsarcFile="onDropPsarc" />
+    <!-- Over the start page, which shows again when it is cancelled (docs/flows/new-song.md) -->
+    <NewSong :visible="showNewSong" @close="showNewSong = false" @created="newSongCreated" />
     <EditProject v-model:visible="showEditProject" @close="showEditProject = false"/>
 
     <EditAudio :visible="showEditAudioModal" :audioIndex="selectedAudio" @close="closeEditAudio" />
     <SplitStems :visible="splitStemsIndex > -1" :audioIndex="splitStemsIndex" @close="splitStemsIndex = -1" @split="splitAudioTrack" />
 
     <ImportAudio :visible="showImportAudio" @close="closeImportAudio" @editProject="showEditProject = true" />
-    <ImportInstrument :visible="showImportInstrument" @edit="afterImportInstrument" @close="closeImportInstrument" @loading="loading"/>
+    <ImportInstrument :visible="showImportInstrument" @imported="afterImportInstrument" @close="closeImportInstrument" @loading="loading" @progress="loadingMessage = $event"/>
+    <PartTracks :visible="showPartTracks" @close="showPartTracks = false" />
     <ImportPsarc :visible="showImportPsarc" :initialFile="psarcInitialFile" @close="closeImportPsarc" @confirm="handlePsarcImport" />
     <!-- :is, not a tag: the Light build has no ImportSongsterr and the tag warned on every render. -->
     <component :is="importSongsterrComponent" v-if="songsterrEnabled" :visible="showImportSongsterr" @close="closeImportSongsterr" @confirm="handleSongsterrImport" />
     <StartBeatShift :visible="showStartBeatShift" :ratio="startBeatRatio" :guessBeats="startBeatGuess" @confirm="onStartBeatConfirm" @cancel="onStartBeatCancel" />
+    <ChordsFound />
+    <QuestionDialog />
     <FullVersionOnly />
     <StemSplit ref="stemSplit" />
 
@@ -105,8 +114,14 @@ import EditAudio from "@/components/Modals/EditAudio.vue";
 import SplitStems from "@/components/Modals/SplitStems.vue";
 import ImportAudio from "@/components/Modals/ImportAudio.vue";
 import EditProject from "@/components/Modals/EditProject.vue";
+import ChordsFound from "@/components/Modals/ChordsFound.vue";
+import QuestionDialog from "@/components/Modals/QuestionDialog.vue";
+import { askQuestion } from "@/services/askQuestion";
+import { askAboutFoundChords } from "@/services/chords/chordQuestion";
 import IntroModal from "@/components/Modals/IntroModal.vue";
+import NewSong from "@/components/Modals/NewSong.vue";
 import ImportInstrument from "@/components/Modals/ImportInstrument.vue";
+import PartTracks from "@/components/Modals/PartTracks.vue";
 import EditInstrument from "@/components/Modals/EditInstrument.vue";
 import EditLights from "@/components/Modals/EditLights.vue";
 import EditLyrics from "@/components/Modals/EditLyrics.vue";
@@ -122,6 +137,8 @@ import { importPsarc } from "@/services/PsarcImportService";
 import { defineAsyncComponent } from "vue";
 import { isElectronSongsterrAvailable } from "@/platform/electronShell";
 import { FULL_FEATURES, isFullFeatureLocked, requireFullVersion } from "@/platform/fullVersionGate";
+import { missingRequiredSteps, readChecklistSnapshot, songChecklistSteps } from "@/services/songChecklist";
+import { guitarPartsForSplit } from "@/stemEngine/guitarParts";
 
 // Full edition only. VUE_APP_EDITION is replaced at build time, so in the light
 // (browser) build this is `null` and the Songsterr modal never enters the bundle.
@@ -140,7 +157,7 @@ const ImportSongsterr = process.env.VUE_APP_EDITION === "full"
   : null;
 
 export default {
-  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, EditInstrument, IntroModal, EditProject, ImportAudio, ImportInstrument, ImportPsarc, StartBeatShift, FullVersionOnly, StemSplit, EditLights, EditLyrics, DebugScoreTiming, DebugColorExtractor},
+  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, EditInstrument, IntroModal, NewSong, EditProject, ImportAudio, ImportInstrument, PartTracks, ImportPsarc, StartBeatShift, FullVersionOnly, StemSplit, EditLights, EditLyrics, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
   data() {
     return {
       projectStore: projectStore,
@@ -156,8 +173,12 @@ export default {
       showEditProject: false,
       showEditInstrumentModal: false,
       showIntroModal: true,
+      /** New song: what audio, the files, title and cover (NewSong.vue). */
+      showNewSong: false,
       showImportAudio: false,
       showImportInstrument: false,
+      /** The checklist's "Which part plays over which track" (separate tracks). */
+      showPartTracks: false,
       showImportPsarc: false,
       psarcInitialFile: null,
       showImportSongsterr: false,
@@ -196,8 +217,8 @@ export default {
       return projectStore.getActiveInstrumentId();
     },
     anyDialogOpen() {
-      return this.showEditAudioModal || this.showEditProject || this.showEditInstrumentModal || this.showImportAudio
-        || this.showImportInstrument || this.showImportPsarc || this.showImportSongsterr || this.showEditLights
+      return this.showEditAudioModal || this.showEditProject || this.showEditInstrumentModal || this.showImportAudio || this.showNewSong
+        || this.showImportInstrument || this.showPartTracks || this.showImportPsarc || this.showImportSongsterr || this.showEditLights
         || this.showEditLyrics || this.showLoading;
     },
   },
@@ -240,33 +261,56 @@ export default {
       this.openProject();
     },
     introToNew() {
+      this.showNewSong = true;
+    },
+    /** New song made its tracks, title and cover: the start page goes, the song opens with its checklist. */
+    newSongCreated() {
+      this.showNewSong = false;
       this.showIntroModal = false;
-      this.showImportAudio = true;
+      // The checklist leads from here (owner 2026-11-09), also when it was folded away for another song.
+      if (!this.checklistOpen) this.toggleChecklist();
+      // The first track's waveform: the lanes draw it when the active track changes after they mount.
+      this.$nextTick(() => projectStore.setActiveAudioId(0));
     },
     toIntro() {
       this.showIntroModal = true;
     },
-    newProject() {
-      if (!this.confirmCloseSong("newSong")) return;
-      this.showIntroModal = true;
+    /**
+     * The header's New: the start page, as at launch, where the user picks New song / PSARC / Songsterr / Open.
+     * Opening NewSong here too left it hidden behind the start page and showing after a PSARC import.
+     */
+    async newProject() {
+      if (!(await this.confirmCloseSong("newSong"))) return;
       editorService.clear();
+      this.showNewSong = false;
+      this.showIntroModal = true;
     },
     /**
      * New / Open replace the open song and nothing can bring it back: always ask while one is open (the
      * project keeps no "saved" state to skip the question by). action: newSong | openSong.
+     * Resolves true to go on; the buttons say what they do (askQuestion), not OK / Cancel.
      */
-    confirmCloseSong(action) {
+    async confirmCloseSong(action) {
       const stemSplit = this.$refs.stemSplit;
-      if (stemSplit?.isBusy()) return confirm(`${stemSplit.busyText()} ${this.$t(`app.stopSplit.${action}`)}`);
+      if (stemSplit?.isBusy()) return this.confirmStemSplitStop(action);
       if (!this.audioCount) return true;
       const title = projectStore.getMetaSnapshot().title || this.$t("header.untitledSong");
-      return confirm(this.$t(`app.closeSong.${action}`, { title }));
+      return askQuestion({
+        title: this.$t(`app.closeSong.${action}Title`),
+        message: this.$t(`app.closeSong.${action}`, { title }),
+        confirm: this.$t(`app.closeSong.${action}Button`),
+        cancel: this.$t("app.keepEditing"),
+      });
     },
-    /** A stem split still running for the open song: ask before an action that skips it. */
-    confirmStemSplitStop(question) {
+    /** A stem split still running for the open song: ask before an action that skips it (newSong | openSong | saveWithMix). */
+    async confirmStemSplitStop(action) {
       const stemSplit = this.$refs.stemSplit;
       if (!stemSplit?.isBusy()) return true;
-      return confirm(`${stemSplit.busyText()} ${question}`);
+      return askQuestion({
+        message: `${stemSplit.busyText()} ${this.$t(`app.stopSplit.${action}`)}`,
+        confirm: this.$t(`app.stopSplit.${action}Button`),
+        cancel: this.$t(action === "saveWithMix" ? "app.stopSplit.waitButton" : "app.stopSplit.keepButton"),
+      });
     },
     /**
      * After an import with "Split mix into stems", or "Split…" in Edit Audio: split the mix in the
@@ -299,8 +343,8 @@ export default {
         alert(this.$t("app.errors.openFailed", { error: result.error }));
       }
     },
-    openProject() {
-      if (!this.confirmCloseSong("openSong")) return;
+    async openProject() {
+      if (!(await this.confirmCloseSong("openSong"))) return;
       editorService.openFile((file)=>{
             this.loadProjectFile(file);
           },
@@ -315,7 +359,8 @@ export default {
       this.showEditLights = true;
     },
     async saveProject() {
-      if (!this.confirmStemSplitStop(this.$t("app.stopSplit.saveWithMix"))) return;
+      if (!(await this.confirmStemSplitStop("saveWithMix"))) return;
+      if (!(await this.confirmDraft())) return;
       this.showLoading = true;
       const result = await editorService.save();
       this.showLoading = false;
@@ -325,6 +370,22 @@ export default {
       else if (result.warnings?.length) {
         alert(this.$t("app.savedWithWarnings", { warnings: result.warnings.map((line) => `• ${line}`).join("\n\n") }));
       }
+    },
+    /**
+     * Required checklist steps left: saving makes a draft (owner 2026-11-09, game ADR 0084), so say which steps
+     * are left and, without parts, that the game cannot play it yet. Without a title the save itself says why.
+     */
+    async confirmDraft() {
+      const missing = missingRequiredSteps(songChecklistSteps(readChecklistSnapshot(projectStore)));
+      if (!missing.length || !String(projectStore.getMetaSnapshot().title).trim()) return true;
+      const steps = missing.map((step) => `• ${this.$t(`checklist.items.${step.id}.title`)}`).join("\n");
+      const noParts = missing.some((step) => step.id === "parts");
+      return askQuestion({
+        title: this.$t("app.draft.title"),
+        message: this.$t(noParts ? "app.draft.noParts" : "app.draft.unfinished", { steps }),
+        confirm: this.$t("app.draft.save"),
+        cancel: this.$t("app.keepEditing"),
+      });
     },
     toggleChecklist() {
       this.checklistOpen = !this.checklistOpen;
@@ -347,10 +408,50 @@ export default {
       if (!requireFullVersion(FULL_FEATURES.stemSplit)) return;
       this.splitStemsIndex = index;
     },
+    /** The checklist's "Split into instruments" (one file to split): the lane's split dialog for the song's track. */
+    splitSong() {
+      if (projectStore.getAudioCount() === 1) this.openSplitStems(0);
+    },
+    /**
+     * A guitar split tells the guitars apart by their notes in audio time: with 0-1 sync points, ask whether the
+     * notes are in time first (owner 2026-11-09). Six stems alone do not read the notes, so no question.
+     */
+    async confirmSplitSync() {
+      const points = (projectStore.getMultiSyncPoints() || []).length;
+      if (points > 1 || guitarPartsForSplit(projectStore.getInstruments()).length < 2) return true;
+      return askQuestion({
+        title: this.$t("app.splitSync.title"),
+        message: `${this.$t(points ? "app.splitSync.onePoint" : "app.splitSync.noPoints")} ${this.$t("app.splitSync.message")}`,
+        confirm: this.$t("app.splitSync.split"),
+        cancel: this.$t("app.splitSync.syncFirst"),
+      });
+    },
+    /** The checklist's "Split again": the mix the split kept, split again with its choices; the stems replace every track. */
+    async splitAgain() {
+      if (!requireFullVersion(FULL_FEATURES.stemSplit)) return;
+      const source = projectStore.getSplitSource();
+      if (!source) return;
+      const again = await askQuestion({
+        title: this.$t("app.splitAgain.title"),
+        message: this.$t("app.splitAgain.message"),
+        confirm: this.$t("app.splitAgain.confirm"),
+        cancel: this.$t("app.splitAgain.cancel"),
+      });
+      if (!again) return;
+      this.$refs.stemSplit?.start({
+        mixFile: source.file,
+        songKey: source.songKey,
+        title: projectStore.getMetaSnapshot().title,
+        splitGuitars: source.splitGuitars,
+        stemMoves: { ...source.stemMoves },
+        again: true,
+      });
+    },
     /** The split dialog's Start: the project's single full-mix track, split like after an import. */
-    splitAudioTrack({ audioIndex, splitGuitars, stemMoves }) {
+    async splitAudioTrack({ audioIndex, splitGuitars, stemMoves }) {
       const audio = projectStore.getAudios()[audioIndex];
       if (!audio?.file) return;
+      if (splitGuitars && !(await this.confirmSplitSync())) return;
       const meta = projectStore.getMetaSnapshot();
       const songKey = String(meta.title || audio.description || "song").replace(/[^\w-]+/g, "_").replace(/^_+|_+$/g, "") || "song";
       this.startStemSplit({ mixFile: audio.file, songKey }, { splitGuitars, stemMoves });
@@ -359,6 +460,9 @@ export default {
       this.showIntroModal = false;
     },
     openEditInstrument(index) {
+      // The checklist's "Check the parts": a part whose window was opened counts as checked.
+      const instrument = projectStore.getInstruments()[index];
+      if (instrument) instrument.reviewed = true;
       this.selectedInstrument = index;
       this.showEditInstrumentModal = true;
     },
@@ -371,9 +475,14 @@ export default {
     closeImportAudio() {
       this.showImportAudio = false;
     },
-    openImportInstrument() {
+    async openImportInstrument() {
       if(projectStore._multiSyncPoints.length) {
-        if(confirm(this.$t("app.confirmImportClearsSync"))) {
+        const clear = await askQuestion({
+          message: this.$t("app.confirmImportClearsSync"),
+          confirm: this.$t("app.importClearsSyncButton"),
+          cancel: this.$t("app.dontImport"),
+        });
+        if(clear) {
           projectStore.clearAllSyncPoints();
           projectStore.activeInstrumentID = null;
         } else {
@@ -395,8 +504,8 @@ export default {
       this.showImportPsarc = false;
       this.psarcInitialFile = null;
     },
-    onDropSngzip(file) {
-      if (!this.confirmCloseSong("openSong")) return;
+    async onDropSngzip(file) {
+      if (!(await this.confirmCloseSong("openSong"))) return;
       this.showIntroModal = false;
       this.loadProjectFile(file);
     },
@@ -432,7 +541,12 @@ export default {
         if (prepared?.warnings?.length) {
           console.warn('[songsterr-import] converter warnings', prepared.warnings);
         }
+        // The recording's A4 from the tab's description ("A = 446 Hz"), for every part (game ADR 0088)
+        if (Number(prepared?.song?.a4) > 0) projectStore.setSongA4(prepared.song.a4);
+        // The song checklist: a split song gets "Split into instruments", the others keep their one track.
+        projectStore.setSongKind(splitStems ? "split" : "single");
         if (splitStems) this.startStemSplit(imported, { splitGuitars, stemMoves });
+        askAboutFoundChords(imported.chords);
       } catch (error) {
         console.error('Songsterr import error:', error);
         this.dropFailedImport();
@@ -444,6 +558,7 @@ export default {
     },
     loading(value) {
       this.showLoading = value;
+      if (!value) this.loadingMessage = "";
     },
     /** A part made from another (piano from guitar): close its window, open the new part's. */
     openGeneratedPart(index) {
@@ -454,9 +569,9 @@ export default {
         this.showEditInstrumentModal = true;
       });
     },
-    afterImportInstrument(value) {
-      this.selectedInstrument = value;
-      this.showEditInstrumentModal = true;
+    /** Parts imported: the first new part's sheet shows; their windows open from the checklist's "Check the parts". */
+    afterImportInstrument({ first }) {
+      projectStore.setActiveInstrumentId(first);
     },
     async handlePsarcImport({
       psarc,
@@ -497,7 +612,9 @@ export default {
             this.loadingMessage = message;
           },
         });
+        projectStore.setSongKind(splitStems ? "split" : "single");
         if (splitStems) this.startStemSplit(imported, { splitGuitars, stemMoves });
+        askAboutFoundChords(imported.chords);
       } catch (error) {
         console.error('PSARC import error:', error);
         this.dropFailedImport();

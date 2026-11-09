@@ -1,0 +1,11 @@
+{
+  "partTracks": {
+    "title": "¿Qué parte suena sobre qué pista?",
+    "intro": "Cuando tocas una parte, el juego baja sus pistas para que te oigas a ti en lugar de la grabación. Elige las pistas que toca cada parte.",
+    "part": "Parte",
+    "tracks": "Sus pistas",
+    "noTrack": "Sin pista",
+    "unlinkedNote": "{count} parte no tiene pista: en el juego su original sonará junto con quien toca. | {count} partes no tienen pista: en el juego su original sonará junto con quien toca.",
+    "save": "Guardar"
+  }
+}

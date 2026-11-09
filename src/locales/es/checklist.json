@@ -14,22 +14,44 @@
       },
       "audio": {
         "title": "Audio",
-        "hint": "La grabación de la canción. Con pistas separadas por instrumento (stems), el juego puede silenciar la parte que tocas.",
-        "hintSeveral": "Cada parte puede sonar sobre su propia pista. Elige la pista que oyes en las filas de la izquierda.",
+        "hint": {
+          "stems": "Tus pistas, una por instrumento. Añádelas, cámbiales el nombre o quítalas en las filas de la izquierda.",
+          "split": "Toda la canción en un archivo. El editor la separa en instrumentos cuando las notas estén a tiempo (un paso posterior).",
+          "single": "Toda la canción en un archivo. En el juego la parte original suena junto con la tuya."
+        },
         "action": "Añadir pista de audio"
       },
       "parts": {
-        "title": "Partes para tocar",
-        "hint": "Guitarra, bajo, teclado o batería desde un archivo Guitar Pro / MusicXML. Cada parte se convierte en un arreglo en el juego.",
-        "action": "Importar parte"
+        "title": "Archivo de notas",
+        "hint": "Un archivo Guitar Pro o MusicXML con las notas de la canción (tablaturas). Marca las pistas que quieras tocar: cada una se convierte en una parte del juego.",
+        "action": "Importar notas",
+        "actionMore": "Importar más partes"
+      },
+      "checkParts": {
+        "title": "Revisa las partes",
+        "hint": "El editor ha puesto nombre a cada parte y le ha elegido dificultad y sonido. Abre una parte para cambiarlos.",
+        "hintNoParts": "Primero importa las notas: luego podrás abrir aquí cada parte."
+      },
+      "link": {
+        "title": "Partes y sus pistas",
+        "hint": "Cuando tocas una parte, el juego baja sus pistas para que te oigas a ti en lugar de la grabación. Elige las pistas que toca cada parte.",
+        "action": "Elegir pistas"
       },
       "sync": {
         "title": "Notas a tiempo",
-        "hint": "Reproduce la canción con el metrónomo. Donde las notas se separen de la grabación, detente en un tiempo y pulsa {addSync}; luego arrastra el marcador verde hasta el golpe. Si todo coincide ya, omite este paso."
+        "hint": "Reproduce la canción con el metrónomo. Detente en un tiempo donde las notas se separen de la grabación, pulsa {addSync} y arrastra el marcador verde hasta el golpe. Empieza por la primera nota y añade un punto cada vez que las notas vuelvan a separarse."
+      },
+      "split": {
+        "title": "Separar en instrumentos",
+        "hint": "El editor separa la batería, el bajo, la voz, las guitarras y los teclados para que el juego pueda silenciar la parte que tocas. Distingue las guitarras por sus notas: sincroniza las notas primero.",
+        "hintDone": "La canción está separada en instrumentos. Cada parte suena sobre su propia pista.",
+        "hintAgain": "Has cambiado la sincronización después de separar. Vuelve a separar para que las pistas de guitarra sigan las notas.",
+        "action": "Separar",
+        "actionAgain": "Volver a separar"
       },
       "cover": {
         "title": "Portada y fragmento",
-        "hint": "La lista de canciones muestra la portada y reproduce el fragmento mientras la canción está seleccionada.",
+        "hint": "La lista de canciones muestra la portada y reproduce el fragmento mientras la canción está seleccionada. Si no hay fragmento, el editor corta uno de la canción al guardar.",
         "action": "Añadir portada y fragmento"
       },
       "lyrics": {

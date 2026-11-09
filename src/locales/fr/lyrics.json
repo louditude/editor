@@ -7,7 +7,23 @@
       "fromScoreFile": "Depuis un fichier de partition (GP, GPX, MusicXML)…",
       "fromPsarc": "Depuis un PSARC Rocksmith…"
     },
-    "empty": "Pas encore de paroles. Importez-les depuis un PSARC (arrangement de chant) ou un fichier de partition avec paroles (Guitar Pro, MusicXML, export GP de Songsterr).",
+    "empty": "Pas encore de paroles. Écrivez-les à la main ou importez-les depuis un PSARC (arrangement de chant) ou un fichier de partition avec paroles (Guitar Pro, MusicXML, export GP de Songsterr).",
+    "write": {
+      "button": "Écrire les paroles",
+      "menuItem": "Écrire ou coller le texte…",
+      "title": "Écrire les paroles",
+      "help": "Une rangée correspond à une ligne à l'écran. Les mots d'une ligne se remplissent l'un après l'autre pendant qu'elle est chantée.",
+      "label": "Paroles",
+      "add": "Ajouter les paroles"
+    },
+    "tap": {
+      "start": "Caler les lignes",
+      "stop": "Arrêter",
+      "hold": "Maintenez pendant le chant",
+      "help": "Lancez la chanson et maintenez Espace (ou ce bouton) tant que chaque ligne est chantée. Cliquez sur le temps d'une ligne pour revenir et refaire à partir de là.",
+      "progress": "Ligne {n} sur {total}",
+      "scoreTrack": "Ces paroles suivent les points de synchro : leurs lignes ne peuvent pas être calées à la main."
+    },
     "track": "Piste",
     "trackItem": "{n}. {name}",
     "trackItemWithLanguage": "{n}. {name} ({lang})",
@@ -43,6 +59,10 @@
     "errors": {
       "scoreRead": "Impossible de lire les paroles de la partition : {error}",
       "psarcRead": "Impossible de lire les paroles du PSARC : {error}"
-    }
+    },
+    "deleteTrackButton": "Supprimer la piste",
+    "keepTrackButton": "Garder la piste",
+    "scoreTimingButton": "Supprimer les points de synchro",
+    "keepSyncPointsButton": "Ne pas ajouter les paroles"
   }
 }

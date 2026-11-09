@@ -10,7 +10,8 @@
       "noTracks": "No tracks selected",
       "clipNotFound": "Clip not found in this song",
       "chooseFileAgain": "Choose the audio file again",
-      "noBarGrid": "The clip has no usable bar grid"
+      "noBarGrid": "The clip has no usable bar grid",
+      "tracksDoNotFit": "Tracks {tracks} have different tunings or capos and cannot be one part"
     },
     "ffmpeg": {
       "notZip": "ffmpeg: the download is not a zip",

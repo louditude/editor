@@ -6,6 +6,7 @@ code:
   - src/EditorService.js
   - src/store/project.js
   - src/services/ScoreDataExtractor.js
+  - src/services/chords/chordAttach.js
   - src/services/drums/drumHits.js
   - src/constants/instrumentTypes.js
   - src/utils/rocksmithGearToPresetChain.js
@@ -19,7 +20,8 @@ related:
   - formats/lighting.md
   - formats/preset-chain.md
   - architecture/sheet-render.md
-last_verified: 2026-10-28 @ b93c446
+  - reference/chord-names.md
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # Game Integration Contract
@@ -77,7 +79,8 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | `manifestMeta.credits`, `version` | — | |
 | `manifestMeta.lights` | R | See lighting below. |
 | `audios[]` | R | Track names. A split project has six stems in the order Drums, Bass, Vocals, Guitar, Piano, Other (`STEM_AUDIO_ROLE_ORDER`, since 2026-10-23; four before: Drums, Bass, Vocals, Other). |
-| `instruments[].name/difficulty/hz/capo` | R | |
+| `instruments[].name/difficulty/hz/capo` | R | `hz` is the song's A4 (float): `SongPitch::GetSongA4` takes the first guitar / bass part off 440 (by part hash), else any part; a song off 440 asks *Song Pitch* (Original / Retuned to 440 Hz) at every pick and plays retuned like a tape (game ADR 0088, `Docs/Systems/Tuning.md` § Song pitch). The editor writes one value to every part (Song info). |
+| `instruments[].hands` | R | `FSongArrangementLight::bHasHands` (since 2026-11-07, game ADR 0080): a keys part with both hands, Play a Song and an online practice ask *Which Hands?*; a concert is always both hands. Sent to the lobby with the part. |
 | `instruments[].type` | R | `0` Piano, `1` Guitar, `2` Bass, anything else → `Unknown`. The editor writes `4` for drum parts since 2026-10-09; the game reads them as `Unknown` until it plays drums (game `T-217`, `Docs/Systems/Drums.md`). |
 | `instruments[].tuning` | R | Reversed to thick-first when `tuning[0] > tuning[last]` (the editor writes thin-first). |
 | `instruments[].audioIds` | R | Legacy `audioId` also accepted. In a split project each part points at its stem (guitar parts → Guitar, keyboard parts → Piano; `resolveStemAudioIndexForInstrument`); the game mutes those while the part is played. |
@@ -93,17 +96,21 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | `_beats` | R | Each `data[k]` becomes an `FBeat`; `data[0]` is `bIsMainBeat`; array index = measure index. Effective tempo = beats/time span. |
 | `_beatsOriginal`, `_multiSyncPoints`, `scoreFileName` | — | |
 | `instruments[].scoreTracks` | — | Editor / tools only (re-rendering the sheet). |
+| `instruments[].reviewed`, `instruments[].audioLinked`, `editor` | — | Editor only (the song checklist, `flows/new-song.md`). |
 
 ### notes{i}.json
 
 | Field | Game |
 |---|:-:|
 | `notes[]` groups: `time`, `originalTime`, `chordName`, `weight`, `section`, `left`, `top`, `height`, `hidden`, `g[]` | R |
+| group `chordName` (since 2026-11-06 also on keys parts, from Songsterr and found from the notes; `reference/chord-names.md`) | R: guitar chord label (`UStringInstrumentComponent`), piano chord label left of the chord's lowest note (`UMidiInstrumentComponent::AddChordLabel`, game `T-103`) |
+| group `chordDetected` | — (written for a later "hide found chords" option) |
 | group `cursorOnly`, `duration`, `fretMute` | — (cursor-only groups arrive as empty note groups) |
 | note: `midi`, `time`, `originalTime`, `duration`, `originalDuration`, `string`, `fret`, `bend`, `vibrato`, `muted`, `tie`, `measure` | R |
 | note: `bendValues[{position,step}]`, `maxBend`, `slide`, `slideType`, `slideTarget`, `slideId`, `slidePosition` | R (bend curve rules: `formats/notes-json.md`, game `Docs/Decisions/0022-bend-curve-semantics.md`; the game normalizes the curve at load) |
 | note techniques: `tremolo`, `hopo`, `harmonic`, `pinchHarmonic`, `palmMuted`, `tapped`, `slapped`, `popped`, `accent` | R |
 | note: `leftFingering`, `rightFingering` (≥ 0), `pickDirection` | R |
+| note: `hand` (`"R"` / `"L"`, keys parts with `hands`) | R: `FMusicNote::Hand`; one-hand practice greys, skips and plays the other hand's notes (game ADR 0080) |
 | note: `hidden`, per-note `left/top/height` | G |
 | note: `slideInType`, `slideOutType` | — |
 | drum hit: `piece`, `hihat`, `art`, `velocity`, `ghost`, `flam` | planned (game `T-217`; `formats/notes-json.md`, "Drum hits") |

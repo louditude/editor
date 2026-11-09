@@ -42,7 +42,7 @@
     "curveNeedsAudio": "Lade eine Audiospur, um die Lautheitskurve zu erzeugen.",
     "curveExplained": "Kurve = gemeinsame Lautheit der gewählten Referenz-Audiospur(en). Wird beim Speichern neu erzeugt, wenn sich die Auswahl geändert hat.",
     "curveDashed": "Gestrichelt = Zielwert wird über die stillen Stellen des Originals gehalten (der Spieler bleibt dort hörbar).",
-    "confirmDelete": "Willst du dieses Instrument wirklich löschen?",
+    "confirmDelete": "Diesen Part löschen?",
     "confirmRemoveScore": "Auch die geladene Notendatei entfernen?",
     "errors": {
       "noAudioToAnalyze": "Keine Audiodatei zum Analysieren vorhanden.",
@@ -51,6 +51,20 @@
       "timestampExists": "Diesen Zeitpunkt gibt es schon.",
       "selectTrackToCapture": "Wähle eine Audiospur, um Zeitpunkte zu erfassen.",
       "playerNotReady": "Der Audioplayer ist nicht bereit."
-    }
+    },
+    "hands": {
+      "title": "Hände",
+      "summary": "Noten pro Hand: rechts {right}, links {left}",
+      "none": "Keine Hände markiert: Das Spiel bietet für diesen Part kein Üben mit einer Hand.",
+      "help": "In „Play a Song“ kann man eine Hand üben: Die andere Hand wird grau und das Spiel spielt sie. Konzerte immer mit beiden Händen.",
+      "swap": "Hände tauschen",
+      "splitByPitch": "Nach Tonhöhe teilen",
+      "splitHelp": "Nach Tonhöhe teilen: ab dem eingestrichenen C rechte Hand, darunter linke Hand.",
+      "pending": "Wird beim Speichern übernommen."
+    },
+    "deletePartButton": "Part löschen",
+    "keepPartButton": "Part behalten",
+    "removeScoreButton": "Notendatei entfernen",
+    "keepScoreButton": "Notendatei behalten"
   }
 }

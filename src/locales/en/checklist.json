@@ -14,22 +14,44 @@
       },
       "audio": {
         "title": "Audio",
-        "hint": "The song's recording. Separate tracks per instrument (stems) let the game mute the part you play.",
-        "hintSeveral": "Each part can play over its own track. Pick the track you hear in the lanes on the left.",
+        "hint": {
+          "stems": "Your tracks, one per instrument. Add, rename or remove them in the lanes on the left.",
+          "split": "The whole song in one file. The editor splits it into instruments once the notes are in time (a later step).",
+          "single": "The whole song in one file. In the game the original part plays together with yours."
+        },
         "action": "Add audio track"
       },
       "parts": {
-        "title": "Playable parts",
-        "hint": "Guitar, bass, keys or drums from a Guitar Pro / MusicXML file. Each part becomes an arrangement in the game.",
-        "action": "Import part"
+        "title": "Notes file",
+        "hint": "A Guitar Pro or MusicXML file with the song's notes (tabs). Tick the tracks you want to play: each one becomes a part in the game.",
+        "action": "Import notes",
+        "actionMore": "Import more parts"
+      },
+      "checkParts": {
+        "title": "Check the parts",
+        "hint": "The editor named each part and picked its difficulty and sound. Open a part to change them.",
+        "hintNoParts": "Import the notes first: then each part can be opened here."
+      },
+      "link": {
+        "title": "Parts and their tracks",
+        "hint": "When you play a part, the game turns its tracks down, so you hear yourself instead of the recording. Pick the tracks each part plays.",
+        "action": "Pick the tracks"
       },
       "sync": {
         "title": "Notes on the beat",
-        "hint": "Play with the metronome. Where the notes drift from the recording, stop on the beat and press {addSync}, then drag the green marker onto the hit. Skip it when everything already matches."
+        "hint": "Play the song with the metronome. Stop on a beat where the notes drift from the recording, press {addSync} and drag the green marker onto the hit. Start at the first note, then add a point wherever the notes drift again."
+      },
+      "split": {
+        "title": "Split into instruments",
+        "hint": "The editor separates the drums, bass, vocals, guitars and keys, so the game can mute the part you play. It tells the guitars apart by their notes: sync the notes first.",
+        "hintDone": "The song is split into instruments. Each part plays over its own track.",
+        "hintAgain": "You changed the sync after the split. Split again so the guitar tracks follow the notes.",
+        "action": "Split",
+        "actionAgain": "Split again"
       },
       "cover": {
         "title": "Cover and preview",
-        "hint": "The song list shows the cover and plays the preview while the song is selected.",
+        "hint": "The song list shows the cover and plays the preview while the song is selected. Without a preview, the editor cuts one from the song when you save.",
         "action": "Add cover and preview"
       },
       "lyrics": {

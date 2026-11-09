@@ -2,8 +2,8 @@
   "shell": {
     "closeConfirm": "¿Cerrar el editor?",
     "closeConfirmDetail": "Se perderán los cambios desde el último guardado.",
-    "closeButton": "Cerrar",
-    "cancelButton": "Cancelar",
+    "closeButton": "Cerrar el editor",
+    "cancelButton": "Seguir editando",
     "crashed": "El editor dejó de funcionar",
     "crashedDetail": "Motivo: {reason}. Se perdieron los cambios desde el último guardado.",
     "reloadButton": "Recargar",

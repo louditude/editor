@@ -3,8 +3,8 @@
     "title": "Nur in der Full-Version",
     "notInLight": "Leider ist {feature} in der Light-Version nicht verfügbar.",
     "thisFeature": "diese Funktion",
-    "download": "Die Full-Version kannst du auf unserem {discord} herunterladen.",
-    "openDiscord": "Discord öffnen",
+    "download": "Die Full-Version kannst du auf unserer Website herunterladen: {site}.",
+    "openSite": "Website öffnen",
     "features": {
       "songsterrImport": "der Import aus Songsterr",
       "psarcImport": "der Import aus Rocksmith-PSARC",

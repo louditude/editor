@@ -10,7 +10,8 @@
       "noTracks": "Keine Spuren ausgewählt",
       "clipNotFound": "Clip in diesem Song nicht gefunden",
       "chooseFileAgain": "Wähle die Audiodatei erneut",
-      "noBarGrid": "Der Clip hat kein brauchbares Taktraster"
+      "noBarGrid": "Der Clip hat kein brauchbares Taktraster",
+      "tracksDoNotFit": "Die Spuren {tracks} haben unterschiedliche Stimmungen oder Kapos und können kein gemeinsamer Part sein"
     },
     "ffmpeg": {
       "notZip": "ffmpeg: der Download ist kein ZIP-Archiv",

@@ -1,0 +1,49 @@
+{
+  "newSong": {
+    "stepOf": "Paso {step} de {count}",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "create": "Crear canción",
+    "kind": {
+      "title": "¿Qué audio tienes?",
+      "stems": "Pistas separadas para cada instrumento",
+      "stemsHint": "Batería, bajo, guitarras y voz en archivos separados, hasta {max} pistas",
+      "split": "Un archivo: separarlo en instrumentos",
+      "splitHint": "El editor separa por ti la batería, el bajo, las guitarras, los teclados y la voz. Tarda unos minutos, y luego el juego puede silenciar la parte que tocas.",
+      "single": "Un archivo: dejarlo como está",
+      "singleHint": "Lo más sencillo. En el juego oirás la parte original junto con lo que tocas."
+    },
+    "files": {
+      "titleStems": "Añade las pistas",
+      "titleOne": "Añade el archivo de la canción",
+      "introStems": "Añade todas las pistas de la canción a la vez, hasta {max}. Deben venir de la misma mezcla y empezar en el mismo momento. Ponle un nombre a cada pista: el juego lo muestra en la lista de pistas.",
+      "introOne": "MP3, WAV, OGG, FLAC o M4A.",
+      "dropMany": "Suelta los archivos aquí",
+      "dropOne": "Suelta el archivo aquí",
+      "chooseMany": "Elegir archivos",
+      "chooseOne": "Elegir un archivo",
+      "chooseOther": "Elegir otro archivo",
+      "trackName": "Nombre de la pista",
+      "remove": "Quitar",
+      "dragToReorder": "Arrastra para cambiar el orden",
+      "count": "{count} de {max} pistas",
+      "notAudio": "No son archivos de audio, omitidos: {files}",
+      "unreadable": "No se puede leer «{file}». Quítalo o elige otro archivo.",
+      "tooMany": "El juego reproduce hasta {max} pistas. Quita {extra} pista. | El juego reproduce hasta {max} pistas. Quita {extra} pistas.",
+      "onlyOne": "Añade también las demás pistas. Si solo tienes un archivo, vuelve atrás y elige una de las opciones de un archivo.",
+      "nameMissing": "Cada pista necesita un nombre.",
+      "lengthsDiffer": "Las pistas duran distinto ({shortest} a {longest}). Las pistas de una canción suelen durar lo mismo: comprueba que vengan de la misma mezcla."
+    },
+    "info": {
+      "title": "Título y artista",
+      "intro": "La lista de canciones del juego los muestra, y el archivo de la canción lleva su nombre.",
+      "searching": "Buscando el álbum y la portada…",
+      "albumYear": "{album} ({year})",
+      "foundHint": "Álbum y portada encontrados. Puedes cambiarlos luego en Datos de la canción.",
+      "foundNoCover": "Álbum encontrado, pero sin portada. Puedes añadirla luego en Datos de la canción.",
+      "notThisOne": "No es este",
+      "notFound": "No se encontró álbum ni portada. Puedes añadir una portada luego en Datos de la canción.",
+      "typeToSearch": "Escribe el título y el artista: el editor encuentra el álbum y la portada."
+    }
+  }
+}

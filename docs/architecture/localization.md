@@ -17,7 +17,7 @@ related:
   - architecture/process-model.md
   - architecture/updates.md
   - architecture/stem-engine.md
-last_verified: 2026-11-05 @ 628f946
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # Localization (the editor's languages)
@@ -36,7 +36,7 @@ The switch is live: every text comes from `$t` in templates or computed properti
 
 ## Messages
 
-- `src/locales/<lang>/<namespace>.json`, each holding `{ "<namespace>": { ... } }` (namespaces per area: `header`, `transport`, `lanes`, `checklist`, `editPart`, `pianoPart`, `importSongsterr`, `stems`, `errors`, …; `common` for shared words). `src/i18n/index.js` merges them per language (`import.meta.webpackContext`: the package is an ES module, so webpack's `require.context` is not defined). English: 659 messages (2026-11-05).
+- `src/locales/<lang>/<namespace>.json`, each holding `{ "<namespace>": { ... } }` (namespaces per area: `header`, `transport`, `lanes`, `checklist`, `editPart`, `pianoPart`, `importSongsterr`, `newSong`, `partTracks`, `stems`, `chords`, `errors`, …; `common` for shared words). `src/i18n/index.js` merges them per language (`import.meta.webpackContext`: the package is an ES module, so webpack's `require.context` is not defined). English: 811 messages (2026-11-09).
 - `src/locales/context/<namespace>.json`: translator notes, same keys (where a text shows, what a word means, tight places). Not loaded by the app.
 - vue-i18n 11, composition mode with `$t` injected. A key missing in a language shows English (`fallbackLocale`, no console warning).
 - **Plurals**: forms are the language's CLDR categories in order, `one | other` for en / de / es / fr (es / fr "many" → other), `one | few | many` for uk / ru (`pluralRule`); `$t(key, n)` or `$t(key, { n, name }, n)`.

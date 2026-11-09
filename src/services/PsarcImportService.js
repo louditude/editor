@@ -10,6 +10,7 @@ import { loadCodebook, wemToMp3, wemToMp3WithIntroDetection } from "@/utils/wemT
 import { processExistingPreviewMp3 } from "@/utils/previewAudio";
 import { scoreService } from "@/services/ScoreService";
 import { importTrackToProject, resolveInstrumentTypeFromTrack } from "@/services/ScoreImportService";
+import { applyImportChords } from "@/services/chords/ProjectChordService";
 import { readPsarcLyricsTracks } from "@/services/psarc-lyrics";
 import { extractAndAssignColors } from "@/utils/colorExtractor";
 import { applyPsarcSyncPoints as computePsarcSyncPoints } from "@/services/psarc-sync-points";
@@ -688,6 +689,7 @@ export async function importPsarc({
     const gp5File = new File([gp5Blob], 'score.gp5', { type: 'application/octet-stream' });
     projectStore.setScoreFile(gp5File, 'score.gp5');
 
+    let chords = null;
     const gp5ArrayBuffer = gp5Bytes.buffer.slice(
       gp5Bytes.byteOffset,
       gp5Bytes.byteOffset + gp5Bytes.byteLength
@@ -702,13 +704,24 @@ export async function importPsarc({
       if (!score || !score.tracks || score.tracks.length === 0) {
         throw new Error(t("psarc.errors.noTracksInGp5"));
       }
+
+      // Chord names (src/services/chords): Rocksmith names its chord shapes; guitars keep shapes, with the
+      // sounding name beside them off E standard; found chords fill the rest. Before the parts are made.
+      const chordPass = applyImportChords(
+        score,
+        score.tracks.map((track, index) => ({
+          trackIndexes: [index],
+          type: resolveInstrumentTypeFromTrack(track, track.name || ''),
+        }))
+      );
+      chords = chordPass.summary;
+      if (chordPass.scoreFile) projectStore.setScoreFile(chordPass.scoreFile, 'score.gp');
       
       // Process each track
       for (let i = 0; i < score.tracks.length; i++) {
         const track = score.tracks[i];
         const trackName = track.name || `Track ${i + 1}`;
         const instrumentType = resolveInstrumentTypeFromTrack(track, trackName);
-        const capo = track.capo || 0;
 
         onProgress?.(t("psarc.progress.importingTrack", { name: trackName, index: i + 1, count: score.tracks.length }));
         const arrangement = resolveArrangementFromTrackName(trackName);
@@ -719,11 +732,11 @@ export async function importPsarc({
           Object.values(adjustedPresetsByArrangement)[0] ??
           [];
 
+        // The capo comes from the GP5 staff (rs-to-score writes the frets relative to it): importTrackToProject.
         await importTrackToProject({
           source: gp5ArrayBuffer,
           trackIndex: i,
           instrumentType,
-          capo,
           trackName,
           presets: trackPresets,
           hz: detuneHz,
@@ -761,7 +774,7 @@ export async function importPsarc({
         cutSilence,
       });
     }
-    return { mixFile, songKey };
+    return { mixFile, songKey, chords };
   } catch (error) {
     console.error('PSARC import error:', error);
     // Coded errors of src/psarc / src/sng (Node-safe, no translator there) in the editor's language.

@@ -124,8 +124,9 @@ function copyRhythm(source, target) {
  *
  * @param {object} score - alphaTab score (loaded with every track)
  * @param {number} sourceTrackIndex - the guitar track
- * @param {{ octaveShift?: number, techniques?: 'map'|'remove', name?: string, settings?: object }} [options]
- *   octaveShift: semitones added to the sounding pitch (12 = as the guitar is written, 0 = as it sounds)
+ * @param {{ octaveShift?: number, techniques?: 'map'|'remove', name?: string, settings?: object, pitchOffset?: number }} [options]
+ *   octaveShift: semitones added to the sounding pitch (12 = as the guitar is written, 0 = as it sounds);
+ *   pitchOffset: semitones the score's pitches lack (a Songsterr capo: frets relative to the capo, no staff capo)
  * @returns {{ trackIndex: number, stats: { notes: number, dropped: number, graces: number, clamped: number } }}
  */
 export function appendPianoTrack(score, sourceTrackIndex, options = {}) {
@@ -134,6 +135,7 @@ export function appendPianoTrack(score, sourceTrackIndex, options = {}) {
   if (!sourceStaff) throw new Error(`Score track ${sourceTrackIndex} not found`);
 
   const shift = Number.isFinite(options.octaveShift) ? options.octaveShift : 12;
+  const pitchOffset = Number(options.pitchOffset) || 0;
   const mapTechniques = options.techniques !== 'remove';
   const settings = options.settings || new at.Settings();
   const stats = { notes: 0, dropped: 0, graces: 0, clamped: 0 };
@@ -192,10 +194,10 @@ export function appendPianoTrack(score, sourceTrackIndex, options = {}) {
               midi = originPlaced.midi;
               tie = originPlaced.voiceIndex === voiceIndex;
             } else {
-              const fretted = Math.round(note.realValueWithoutHarmonic);
+              const fretted = Math.round(note.realValueWithoutHarmonic) + pitchOffset;
               midi = fretted;
               if (mapTechniques && hasPitchedHarmonic(note)) {
-                midi = Math.round(note.realValue);
+                midi = Math.round(note.realValue) + pitchOffset;
               }
               if (mapTechniques && note.hasBend) {
                 const { start, max } = bendRange(note);

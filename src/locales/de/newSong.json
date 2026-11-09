@@ -1,0 +1,49 @@
+{
+  "newSong": {
+    "stepOf": "Schritt {step} von {count}",
+    "back": "Zurück",
+    "next": "Weiter",
+    "create": "Song erstellen",
+    "kind": {
+      "title": "Welches Audio hast du?",
+      "stems": "Eigene Spuren für jedes Instrument",
+      "stemsHint": "Drums, Bass, Gitarren und Gesang in eigenen Dateien, bis zu {max} Spuren",
+      "split": "Eine Datei: in Instrumente aufteilen",
+      "splitHint": "Der Editor trennt Drums, Bass, Gitarren, Keys und Gesang für dich. Das dauert ein paar Minuten, dafür kann das Spiel dann den Part stummschalten, den du spielst.",
+      "single": "Eine Datei: so lassen, wie sie ist",
+      "singleHint": "Am einfachsten. Im Spiel hörst du den Original-Part zusammen mit deinem Spiel."
+    },
+    "files": {
+      "titleStems": "Spuren hinzufügen",
+      "titleOne": "Song-Datei hinzufügen",
+      "introStems": "Füge alle Spuren des Songs auf einmal hinzu, bis zu {max}. Sie müssen aus demselben Mix stammen und im selben Moment beginnen. Gib jeder Spur einen Namen: Das Spiel zeigt ihn in der Spurliste.",
+      "introOne": "MP3, WAV, OGG, FLAC oder M4A.",
+      "dropMany": "Dateien hierher ziehen",
+      "dropOne": "Datei hierher ziehen",
+      "chooseMany": "Dateien wählen",
+      "chooseOne": "Datei wählen",
+      "chooseOther": "Andere Datei wählen",
+      "trackName": "Spurname",
+      "remove": "Entfernen",
+      "dragToReorder": "Ziehen, um die Reihenfolge zu ändern",
+      "count": "{count} von {max} Spuren",
+      "notAudio": "Keine Audiodateien, übersprungen: {files}",
+      "unreadable": "„{file}“ lässt sich nicht lesen. Entferne die Datei oder wähle eine andere.",
+      "tooMany": "Das Spiel spielt bis zu {max} Spuren. Entferne {extra} Spur. | Das Spiel spielt bis zu {max} Spuren. Entferne {extra} Spuren.",
+      "onlyOne": "Füge auch die anderen Spuren hinzu. Wenn du nur eine Datei hast, geh zurück und wähle eine der Optionen mit einer Datei.",
+      "nameMissing": "Jede Spur braucht einen Namen.",
+      "lengthsDiffer": "Die Spuren sind unterschiedlich lang ({shortest} bis {longest}). Spuren eines Songs sind meist gleich lang: Prüfe, ob sie aus demselben Mix stammen."
+    },
+    "info": {
+      "title": "Songtitel und Interpret",
+      "intro": "Die Songliste im Spiel zeigt sie, und die Song-Datei wird danach benannt.",
+      "searching": "Album und Cover werden gesucht…",
+      "albumYear": "{album} ({year})",
+      "foundHint": "Album und Cover gefunden. Du kannst sie später unter Song-Infos ändern.",
+      "foundNoCover": "Album gefunden, aber kein Cover. Du kannst später unter Song-Infos eins hinzufügen.",
+      "notThisOne": "Nicht das richtige",
+      "notFound": "Kein Album und kein Cover gefunden. Ein Cover kannst du später unter Song-Infos hinzufügen.",
+      "typeToSearch": "Gib Titel und Interpret ein: Der Editor findet Album und Cover."
+    }
+  }
+}

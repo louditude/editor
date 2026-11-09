@@ -1,20 +1,24 @@
 {
   "importPart": {
-    "title": "Import part",
+    "title": "Import parts",
     "scoreFile": "Score file (GP, GP5, GPX, GP3, GP4, MusicXML)",
-    "scoreTrack": "Track in the score",
-    "type": "Type",
     "trackFallback": "Track {n}",
-    "noAudioReference": "No reference to audio",
     "hideDynamics": "Hide dynamics marks on the sheet (p, mf, f…)",
     "continue": "Continue",
-    "import": "Import",
     "errors": {
       "wrongMusicXml": "Wrong MusicXML File",
       "readMusicXmlFailed": "Failed to read MusicXML file",
       "noTracks": "No tracks found in file",
       "parseFailed": "Failed to parse file: {error}",
       "importFailed": "Could not import the part: {error}"
-    }
+    },
+    "introFile": "A Guitar Pro or MusicXML file with the song's notes (tabs). Each track you tick becomes a part in the game.",
+    "introTracks": "Tick the tracks you want to play in the game. Vocals and tracks without notes start unticked.",
+    "noNotes": "no notes",
+    "alreadyPart": "already a part",
+    "importCount": "Import {count} part | Import {count} parts",
+    "progress": "Part {index} of {count}: {name}",
+    "type": "Type",
+    "bothHands": "both hands"
   }
 }

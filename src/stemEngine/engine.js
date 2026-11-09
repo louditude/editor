@@ -494,7 +494,8 @@ export async function installEngine(sidecarDir, { onProgress, signal } = {}) {
       base += UV_BYTES;
     }
     report('python', 'Installing Python', 0, 'python');
-    await uv(p, ['python', 'install', PYTHON_VERSION], signal);
+    // Keep it in our folder: no python3.12.exe in ~/.local/bin, no PEP 514 registry entry (uv does both by default on Windows).
+    await uv(p, ['python', 'install', '--no-bin', '--no-registry', PYTHON_VERSION], signal);
     base += PYTHON_BYTES;
 
     const variantParams = { variant: status.variant };

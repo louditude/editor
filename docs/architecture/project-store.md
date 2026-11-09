@@ -6,12 +6,13 @@ code:
   - src/store/project.js
   - src/types/project.d.ts
   - src/constants/project.js
+  - src/constants/songPitch.js
   - src/EditorService.js
 related:
   - formats/sngzip.md
   - flows/sync-points.md
   - flows/export.md
-last_verified: 2026-10-29 @ b93c446
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # Project Store & History
@@ -42,6 +43,8 @@ last_verified: 2026-10-29 @ b93c446
 | `_previewAudio` | `File` \| null | Always wrapped as `preview.mp3` |
 | `_scoreFile`, `_scoreFileName` | `File`, string | Last imported score (GP3/4/5, GPX, MusicXML) |
 | `_musicXml` | `File` | Deprecated mirror of `_scoreFile` for `.xml`/`.musicxml` |
+| `_songKind` | `"stems"\|"split"\|"single"\|null` | What audio the song was made from (`flows/new-song.md`); manifest `editor.kind` |
+| `_splitSource` | `{ file, songKey, beatsKey, splitGuitars, stemMoves }` \| null | The mix a stem split replaced, kept until the song is closed for "Split again"; never saved |
 | `activeAudioID`, `activeInstrumentID` | int \| null | UI selection. `applyProjectObject` sets `-1` when it starts; a track or part picked while the files are still loading is kept and reloaded at the end (`audioRevision`). Until 2026-10-23 loading reset the pick when it ended, leaving the main area empty and a failed waveform |
 | `audioRevision` | int | Bumped when audio files are replaced in place (`applyStemsToProject`), when the active track is deleted (`EditAudio.deleteAudio`: its index may now hold another file) and after a load with a track picked; `AppContent` reloads the waveform on change |
 | `waveformComponent`, `regionsComponent`, `watchLoopComponent` | handles | Destroyed/cleared by `clear()` |
@@ -53,7 +56,8 @@ last_verified: 2026-10-29 @ b93c446
 |---|---|
 | `addAudio(file, description)` | Append track; clears `_volumes` |
 | `addInstrument(type, notes, sheets, tuning, measures, hz, capo, name, presets, audioIds, sheetInfo)` | Append; deep-copies `notes` into `notes` and `notesOriginal`; `sheetInfo` = `{ sheetLayout, scoreTracks }` from `ScoreService`; **resets sync points** |
-| `updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets, loudnessCurve?, loudnessCurveSource?)` | Edit dialog save |
+| `updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets, loudnessCurve?, loudnessCurveSource?)` | Edit dialog save (`hz` passes through unchanged: the part dialog no longer edits it) |
+| `getSongA4()` / `setSongA4(hz)` | The song's A4 (game ADR 0088): the first guitar / bass part off 440, else any part off 440, else 440; `setSongA4` writes `clampSongA4(hz)` (`src/constants/songPitch.js`: two decimals, kept in 220–880 Hz, the game's tape range, no other limit) to every part. Song info (`EditProject.vue`) reads and writes it. `addInstrument` gives a part that comes at 440 the song's A4 |
 | `setPresetLoudness(index, values)` | Sets each preset's `loudness` (finite number) or removes it; called at save by `refreshPresetLoudness` (`formats/sngzip.md`) |
 | `remapInstrumentAudioIdsAfterAudioDeleted(i)` | Drop/shift instrument `audioIds` and `loudnessCurveSource`, and light cues that follow a track (`color_timeline` `source: "audio_channel"`: the deleted track → `"0"`, later ones − 1), after a track delete |
 | `initializeBeatsIfEmpty(beats)` | Sets `_beats` + `_beatsOriginal` only if `_beats` is empty (first import wins) |

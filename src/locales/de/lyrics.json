@@ -7,7 +7,23 @@
       "fromScoreFile": "Aus einer Notendatei (GP, GPX, MusicXML)…",
       "fromPsarc": "Aus Rocksmith-PSARC…"
     },
-    "empty": "Noch kein Songtext. Importiere ihn aus einer PSARC (Gesangs-Arrangement) oder aus einer Notendatei mit Text (Guitar Pro, MusicXML, Songsterr-GP-Export).",
+    "empty": "Noch kein Songtext. Schreib ihn von Hand oder importiere ihn aus einer PSARC (Gesangs-Arrangement) oder aus einer Notendatei mit Text (Guitar Pro, MusicXML, Songsterr-GP-Export).",
+    "write": {
+      "button": "Text schreiben",
+      "menuItem": "Text schreiben oder einfügen…",
+      "title": "Text schreiben",
+      "help": "Eine Reihe hier ist eine Zeile auf dem Bildschirm. Die Wörter einer Zeile füllen sich nacheinander, während sie gesungen wird.",
+      "label": "Songtext",
+      "add": "Text hinzufügen"
+    },
+    "tap": {
+      "start": "Zeilen timen",
+      "stop": "Beenden",
+      "hold": "Halten, solange gesungen wird",
+      "help": "Starte den Song und halte die Leertaste (oder diesen Button), solange jede Zeile gesungen wird. Klick auf die Zeit einer Zeile, um ab dort neu zu timen.",
+      "progress": "Zeile {n} von {total}",
+      "scoreTrack": "Dieser Text folgt den Sync-Punkten, darum lassen sich seine Zeilen nicht von Hand timen."
+    },
     "track": "Textspur",
     "trackItem": "{n}. {name}",
     "trackItemWithLanguage": "{n}. {name} ({lang})",
@@ -43,6 +59,10 @@
     "errors": {
       "scoreRead": "Songtext kann nicht aus der Notendatei gelesen werden: {error}",
       "psarcRead": "Songtext kann nicht aus der PSARC gelesen werden: {error}"
-    }
+    },
+    "deleteTrackButton": "Spur löschen",
+    "keepTrackButton": "Spur behalten",
+    "scoreTimingButton": "Sync-Punkte entfernen",
+    "keepSyncPointsButton": "Songtext nicht hinzufügen"
   }
 }

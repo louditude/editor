@@ -24,6 +24,22 @@
     "shiftTrack": "Button: move the whole lyrics track by the seconds entered. Also quoted in another message.",
     "deleteTrack": "Button: delete the whole lyrics track.",
     "playPause": "Tooltip of the play / pause button of the lyrics preview.",
+    "write": {
+      "button": "Button under the empty lyrics message: start typing the song's words by hand. Short.",
+      "menuItem": "Item of the lyrics Import menu: type or paste the words as text.",
+      "title": "Title of the small window where the words are typed or pasted.",
+      "help": "Help above the text box. 'Row' = a row of the text box, 'line' = a lyrics line shown in the game.",
+      "label": "Label of the text box with the words.",
+      "add": "Button: add the typed words as a lyrics track."
+    },
+    "tap": {
+      "start": "Button: start setting each lyrics line's time by holding a key while the song plays.",
+      "stop": "Button: leave the timing mode.",
+      "hold": "Button held down for as long as the current lyrics line is sung. Short.",
+      "help": "Help of the timing mode. Space is the keyboard's space bar.",
+      "progress": "Which lyrics line is being timed, out of how many.",
+      "scoreTrack": "Shown instead of the timing button on lyrics timed from the score. Sync points are note-to-audio alignment marks."
+    },
     "syntaxHelp": "Help text. {dash} is a literal '-', {slash} a literal '/', {example} and {joined} are the example below.",
     "syntaxExample": "Example of two syllables joined by a trailing '-'. Translate with a word of your language split into syllables; keep '- ' (dash then space) after the first syllable.",
     "syntaxExampleJoined": "The joined word of the example above, without dash or space.",
@@ -31,6 +47,10 @@
     "deleteLine": "Tooltip of the button that deletes this lyrics line.",
     "chooser": {
       "scoreLine": "Item in the list of score lyrics: the score track name, the lyrics line number in that track and its syllable count."
-    }
+    },
+    "deleteTrackButton": "Action button of the delete-lyrics-track question.",
+    "keepTrackButton": "Other button: the lyrics track stays.",
+    "scoreTimingButton": "Action button after confirmScoreTiming: remove the sync points and add the score's lyrics.",
+    "keepSyncPointsButton": "Other button after confirmScoreTiming: the lyrics are not added, sync points stay."
   }
 }

@@ -1,0 +1,27 @@
+{
+  "chords": {
+    "found": {
+      "title": "Accords trouvés d'après les notes",
+      "intro": "Là où la partition ne nomme aucun accord, l'éditeur les a déduits des notes :",
+      "changes": "{n} changement d'accord. | {n} changements d'accord.",
+      "accuracy": "Les accords trouvés sont justes environ quatre fois sur cinq, et les accords enrichis sortent plus simples (C plutôt que Cadd9).",
+      "writtenStay": "Le {n} nom d'accord écrit dans la partition reste dans tous les cas. | Les {n} noms d'accords écrits dans la partition restent dans tous les cas.",
+      "question": "Montrer les accords trouvés aux joueurs ? Les guitares les voient sous la forme des positions qu'elles jouent, les claviers tels qu'ils sonnent. Vous pourrez changer cela plus tard dans Song info.",
+      "keep": "Montrer aux joueurs",
+      "remove": "Ne pas montrer"
+    },
+    "songInfo": {
+      "heading": "Noms d'accords",
+      "help": "Les parties de guitare et de clavier affichent l'accord joué. Les noms écrits dans la partition sont conservés : les claviers voient l'accord qui sonne, une guitare la position qu'elle joue, avec l'accord qui sonne à côté quand l'accordage ou le capodastre le décale (« G (F) » en accordage standard en ré). Là où la partition ne nomme rien, l'éditeur peut déduire les accords des notes. Les changements s'appliquent tout de suite.",
+      "counts": "Actuellement : {written} écrits dans la partition, {detected} trouvés d'après les notes.",
+      "find": "Trouver les accords d'après les notes",
+      "removeFound": "Retirer les accords trouvés",
+      "done": "Terminé : {written} écrits, {detected} trouvés.",
+      "skipped": "{n} partie est restée telle quelle : sa piste n'est pas dans le fichier de partition. | {n} parties sont restées telles quelles : leurs pistes ne sont pas dans le fichier de partition."
+    },
+    "errors": {
+      "noScore": "Le projet n'a pas de fichier de partition où lire les accords.",
+      "failed": "Les noms d'accords n'ont pas pu être mis à jour : {error}"
+    }
+  }
+}

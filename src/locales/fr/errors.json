@@ -10,7 +10,8 @@
       "noTracks": "Aucune piste choisie",
       "clipNotFound": "Clip introuvable dans ce morceau",
       "chooseFileAgain": "Choisissez de nouveau le fichier audio",
-      "noBarGrid": "Le clip n’a pas de grille de mesures utilisable"
+      "noBarGrid": "Le clip n’a pas de grille de mesures utilisable",
+      "tracksDoNotFit": "Les pistes {tracks} ont des accordages ou des capodastres différents et ne peuvent pas former une seule partie"
     },
     "ffmpeg": {
       "notZip": "ffmpeg : le téléchargement n’est pas un zip",

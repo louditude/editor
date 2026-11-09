@@ -2,8 +2,8 @@
   "shell": {
     "closeConfirm": "Закрити редактор?",
     "closeConfirmDetail": "Зміни після останнього збереження буде втрачено.",
-    "closeButton": "Закрити",
-    "cancelButton": "Скасувати",
+    "closeButton": "Закрити редактор",
+    "cancelButton": "Продовжити роботу",
     "crashed": "Редактор перестав працювати",
     "crashedDetail": "Причина: {reason}. Зміни після останнього збереження втрачено.",
     "reloadButton": "Перезавантажити",

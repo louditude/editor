@@ -2,7 +2,7 @@
 title: Music Editor Documentation
 type: meta
 status: stable
-last_verified: 2026-10-30 @ 9da401d
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # Music Editor Documentation
@@ -37,6 +37,7 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `flows/import-psarc.md` | workflow | Rocksmith PSARC import pipeline, intro cut, stems |
 | `flows/import-notation.md` | workflow | GP/MusicXML import via AlphaTab, merged multi-track parts |
 | `flows/import-songsterr.md` | workflow | Songsterr import (Full edition): dialog, IPC, CLI, packaging |
+| `flows/new-song.md` | workflow | New song for beginners: what audio (separate tracks / split one file / keep one file), the files with track names, title, artist and the album cover found online; Song info → Find cover; the song checklist in dependency order, parts and their tracks, split after the sync, split again, drafts |
 | `flows/piano-from-guitar.md` | workflow | Generate piano part (Part window of a guitar part): two hands from the guitar track, Map / Remove guitar techniques, octave choice |
 | `flows/sync-points.md` | workflow | Manual/auto sync points, start-beat shift |
 | `flows/lighting-authoring.md` | workflow | Lights dialog, cover colors |
@@ -47,11 +48,13 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `testing/technique-test.md` | workflow | Test song with every technique (`.gp` + game `.sngzip` + survival report) |
 | `testing/detection-test.md` | workflow | One song per technique × five synthesized guitar sounds, for the game's detection tests (`DetectTest`) |
 | `testing/bend-refresh.md` | workflow | `tools/bend-refresh`: re-derive bend curves of existing packages from their score |
+| `testing/hands-refresh.md` | workflow | `tools/hands-refresh`: give keys parts of existing packages their hands from their score (one-hand practice) |
 | `testing/preset-tools.md` | workflow | `tools/preset-refresh` (Songsterr template presets), `tools/psarc-tone-refresh` (PSARC tones) and `tools/preset-loudness-refresh` (`presets[].loudness`) on existing packages |
 | `testing/psarc-tone-stats.md` | workflow | `tools/psarc-tone-stats`: statistics of every tone of a PSARC library (gear, knobs, descriptors, volume, mapping coverage) |
 | `testing/tone-mapping-check.md` | workflow | `tools/tone-mapping-check`: calibrates and checks the Rocksmith tone import by measurement (game DSP batch, descriptor expectations, train / held-out split) |
 | `testing/test-scripts.md` | reference | `npm run test:*` inventory and state |
 | `reference/formats-ported-code.md` | reference | Ported PSARC/SNG/WEM code, dead code |
+| `reference/chord-names.md` | reference | Chord names: written ones from any track in each part's pitch frame (guitar "G (F)", keys concert), chords found from the notes, the question after an import, Song info → Find chords (`src/services/chords/`) |
 | `reference/difficulty-estimation.md` | reference | Automatic arrangement difficulty: criteria, model, training data, validation (`src/services/difficulty/`, `tools/difficulty/`) |
 | `CHANGELOG.md` | meta | Dated doc/code change log |
 | `_Deprecated/INDEX.md` | meta | Old docs → replacement pages |

@@ -4,11 +4,20 @@
     "stopSplit": {
       "newSong": "Trennung abbrechen und einen neuen Song beginnen?",
       "openSong": "Trennung abbrechen und einen anderen Song öffnen?",
-      "saveWithMix": "Jetzt mit dem vollen Mix speichern? Speichere erneut, sobald die Stems da sind."
+      "saveWithMix": "Jetzt mit dem vollen Mix speichern? Speichere erneut, sobald die Stems da sind.",
+      "newSongButton": "Abbrechen und neuen Song beginnen",
+      "openSongButton": "Abbrechen und anderen Song öffnen",
+      "saveWithMixButton": "Mit vollem Mix speichern",
+      "keepButton": "Weiter trennen",
+      "waitButton": "Auf die Stems warten"
     },
     "closeSong": {
-      "newSong": "Neuen Song beginnen? „{title}“ wird geschlossen, alles nicht Gespeicherte geht verloren.",
-      "openSong": "Anderen Song öffnen? „{title}“ wird geschlossen, alles nicht Gespeicherte geht verloren."
+      "newSong": "„{title}“ wird geschlossen, alles nicht Gespeicherte geht verloren.",
+      "openSong": "„{title}“ wird geschlossen, alles nicht Gespeicherte geht verloren.",
+      "newSongTitle": "Neuen Song beginnen?",
+      "newSongButton": "Neuen Song beginnen",
+      "openSongTitle": "Anderen Song öffnen?",
+      "openSongButton": "Anderen Song öffnen"
     },
     "confirmImportClearsSync": "Bist du sicher? Alle Sync-Punkte werden entfernt. Noten und Schlagpositionen werden auf ihre Standardwerte zurückgesetzt.",
     "savedWithWarnings": "Der Song wurde gespeichert. Bitte prüfe:\n\n{warnings}",
@@ -18,6 +27,29 @@
       "songsterrImportFailed": "Import aus Songsterr fehlgeschlagen: {error}",
       "psarcImportFailed": "PSARC-Import fehlgeschlagen: {error}",
       "unknown": "Unbekannter Fehler"
+    },
+    "keepEditing": "Weiter bearbeiten",
+    "importClearsSyncButton": "Sync-Punkte entfernen",
+    "dontImport": "Nicht importieren",
+    "draft": {
+      "title": "Als Entwurf speichern?",
+      "noParts": "Das Spiel kann diesen Song noch nicht spielen: Er hat keine Parts.\n\nNoch offen:\n{steps}\n\nSpeichere ihn jetzt und öffne die Datei später im Editor, um weiterzumachen.",
+      "unfinished": "Noch offen:\n{steps}\n\nDas Spiel kann den Song spielen, aber vielleicht noch nicht richtig. Speichere ihn jetzt und öffne die Datei später im Editor, um weiterzumachen.",
+      "save": "Entwurf speichern"
+    },
+    "splitSync": {
+      "title": "Passen die Noten zur Aufnahme?",
+      "noPoints": "Du hast noch keine Sync-Punkte gesetzt.",
+      "onePoint": "Der Song hat bisher nur einen Sync-Punkt.",
+      "message": "Um die Gitarren auseinanderzuhalten, folgt der Editor deinen Noten: Jeder Gitarren-Part bekommt den Klang, der seine Noten spielt. Laufen die Noten der Aufnahme voraus oder hinterher, geraten die Gitarren durcheinander. Bist du mit der Synchronisation fertig?",
+      "split": "Ja, sie passen — aufteilen",
+      "syncFirst": "Erst synchronisieren"
+    },
+    "splitAgain": {
+      "title": "Song noch einmal aufteilen?",
+      "message": "Der Editor teilt die Originalaufnahme noch einmal auf, damit die Gitarrenspuren den Noten folgen, wie sie jetzt sind. Die neuen Spuren ersetzen die vom ersten Aufteilen. Das dauert ein paar Minuten.",
+      "confirm": "Noch einmal aufteilen",
+      "cancel": "Nicht jetzt"
     }
   }
 }

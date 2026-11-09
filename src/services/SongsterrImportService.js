@@ -3,13 +3,13 @@ import { projectStore } from "@/store/project";
 import { scoreService } from "@/services/ScoreService";
 import { importTrackToProject } from "@/services/ScoreImportService";
 import { applyPsarcSyncPoints as computeSyncPoints } from "@/services/psarc-sync-points";
-import { extractAndAssignColors } from "@/utils/colorExtractor";
-import { COVER_SIZE } from "@/constants/project";
-import { generatePreviewMp3, suggestPreviewStartSeconds } from "@/utils/previewAudio";
+import { coverToPngDataUrl, applyCoverColorsToLights } from "@/services/AlbumLookupService";
+import { makeAutoPreview } from "@/services/PreviewService";
 import { buildSongsterrPresets } from "@/songsterr/tones";
 import { refreshSongLength } from "@/services/SongLengthService";
 import { songsterrLyricsTrack } from "@/songsterr/lyrics";
 import { INSTRUMENT_TYPE, isStringInstrumentType } from "@/constants/instrumentTypes";
+import { applyImportChords } from "@/services/chords/ProjectChordService";
 import { t } from "@/i18n/t";
 
 /** Manifest instrument codes the editor and the game share (src/constants/instrumentTypes.js). */
@@ -30,11 +30,9 @@ const KIND_BY_TYPE = {
  */
 async function applyAutoPreview(audioFile, durationSeconds) {
   try {
-    const chorus = suggestPreviewStartSeconds(projectStore.getInstruments());
-    const start = chorus ?? Math.max(0, (Number(durationSeconds) || 0) / 3);
-    const blob = await generatePreviewMp3(audioFile, start);
-    projectStore.setPreviewAudio(new File([blob], "preview.mp3", { type: "audio/mpeg" }));
-    console.log("[songsterr-import] preview generated", { start, fromChorus: chorus !== null });
+    const { file, start, fromChorus } = await makeAutoPreview([audioFile], durationSeconds);
+    projectStore.setPreviewAudio(file);
+    console.log("[songsterr-import] preview generated", { start, fromChorus });
   } catch (error) {
     console.warn("[songsterr-import] preview skipped:", error);
   }
@@ -67,28 +65,6 @@ function addSongsterrLyrics(lyrics, scoreBarStarts, recordingBarStarts, audioIds
 }
 
 /**
- * Service artwork (usually JPEG) -> COVER_SIZE PNG data URL, stretched (no crop) and
- * without smoothing, like every cover the editor stores. The editor saves it as cover.png.
- *
- * @param {Uint8Array} bytes
- * @param {string} mime
- */
-async function coverToPngDataUrl(bytes, mime) {
-  const bitmap = await createImageBitmap(new Blob([bytes], { type: mime || "image/jpeg" }));
-  try {
-    const canvas = document.createElement("canvas");
-    canvas.width = COVER_SIZE;
-    canvas.height = COVER_SIZE;
-    const ctx = canvas.getContext("2d");
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(bitmap, 0, 0, COVER_SIZE, COVER_SIZE);
-    return canvas.toDataURL("image/png");
-  } finally {
-    bitmap.close?.();
-  }
-}
-
-/**
  * Album name/year and cover found by the main process (album-lookup.js), plus
  * stage light colours from the cover — same as the PSARC import does.
  * Nothing here may fail the import.
@@ -106,16 +82,7 @@ async function applyAlbumAndCover(prepared) {
   try {
     const dataUrl = await coverToPngDataUrl(prepared.cover.bytes, prepared.cover.mime);
     projectStore.setCoverImage(dataUrl);
-
-    const colors = await extractAndAssignColors(dataUrl);
-    const currentLights = projectStore.getMetaSnapshot().lights;
-    projectStore.updateMeta({
-      lights: {
-        primary: { ...currentLights.primary, color: colors.primary },
-        secondary: { ...currentLights.secondary, color: colors.secondary },
-        accent: { ...currentLights.accent, color: colors.accent },
-      },
-    });
+    await applyCoverColorsToLights(dataUrl);
   } catch (error) {
     console.warn("[songsterr-import] cover skipped:", error);
   }
@@ -135,10 +102,12 @@ async function applyAlbumAndCover(prepared) {
  * @param {object} params
  * @param {object} params.prepared - result of musicEditorShell.songsterr.prepare()
  * @param {Array<{ label: string, type: number, partIds: number[] }>} params.parts
- *   one entry per part; several partIds = tracks merged into one part
+ *   one entry per part; several partIds = tracks merged note by note (piano hands, split drums);
+ *   guitars and basses merged by bars are one track here (barMerge.js)
  * @param {import('@/platform/types.js').PsarcImportHooks} [params.hooks] - `$platform.psarcImport`
  * @param {(message: string) => void} [params.onProgress]
- * @returns {Promise<{ mixFile: File, songKey: string }>} the "Full song" track (input of a stem split)
+ * @returns {Promise<{ mixFile: File, songKey: string, chords: object }>} the "Full song" track (input of a
+ *   stem split) and the chord pass summary (src/services/chords: App asks whether found chords stay)
  */
 export async function importSongsterr({
   prepared,
@@ -192,11 +161,25 @@ export async function importSongsterr({
 
   const scoreIndexByPartId = new Map((prepared.tracks || []).map((track) => [track.partId, track.scoreIndex]));
   const trackByPartId = new Map((prepared.tracks || []).map((track) => [track.partId, track]));
+  let chords = null;
 
   try {
     // Load once with every track, so merged parts can render several at a time.
     onProgress(t("songsterr.progress.loadingScore"));
     await scoreService.loader.loadScore(gpArrayBuffer, [-1]);
+
+    // Chord names before the parts are made, so their notes and sheets carry them (src/services/chords).
+    const chordPass = applyImportChords(
+      scoreService.loader.getScore(),
+      parts.map((part) => ({ trackIndexes: part.partIds.map((partId) => scoreIndexByPartId.get(partId)), type: part.type })),
+      {
+        extraSources: prepared.chordSources || [],
+        // Songsterr frets are relative to the capo; the score has no staff capo.
+        extraCapoByTrack: new Map((prepared.tracks || []).map((track) => [track.scoreIndex, Number(track.capo) || 0])),
+      }
+    );
+    chords = chordPass.summary;
+    if (chordPass.scoreFile) projectStore.setScoreFile(chordPass.scoreFile, "score.gp");
 
     for (const [index, part] of parts.entries()) {
       onProgress(t("songsterr.progress.part", { index: index + 1, count: parts.length, name: part.label }));
@@ -206,7 +189,8 @@ export async function importSongsterr({
         throw new Error(t("songsterr.errors.trackNotInScore", { name: part.label }));
       }
 
-      // Merged parts take the sounds of their first track.
+      // Guitars and basses merged by bars arrive as one track with their sounds in order (barMerge.js);
+      // parts merged note by note (piano hands, split drums) take the sounds of their first track.
       const headTrack = trackByPartId.get(part.partIds[0]);
       const presets = buildSongsterrPresets({
         schedule: headTrack?.sounds,
@@ -219,7 +203,8 @@ export async function importSongsterr({
         trackIndex: trackIndexes[0],
         trackIndexes: trackIndexes.length > 1 ? trackIndexes : null,
         instrumentType: part.type,
-        capo: headTrack?.capo || 0,
+        // Songsterr frets are relative to the capo; the score has no staff capo.
+        extraCapo: headTrack?.capo || 0,
         trackName: part.label,
         presets,
         audioIds: [],
@@ -251,5 +236,5 @@ export async function importSongsterr({
 
   onProgress(t("songsterr.progress.cuttingPreview"));
   await applyAutoPreview(audioFile, songSeconds ?? clip?.endsAt);
-  return { mixFile: audioFile, songKey };
+  return { mixFile: audioFile, songKey, chords };
 }

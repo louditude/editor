@@ -16,7 +16,8 @@ related:
   - integration/game-contract.md
   - flows/import-notation.md
   - flows/import-songsterr.md
-last_verified: 2026-10-30 @ 1d86d6c
+  - reference/chord-names.md
+last_verified: 2026-11-06 @ 72c5d73
 ---
 
 # Sheet Render
@@ -35,6 +36,7 @@ Version 1 captured the editor's alphaTab DOM surface (`generateSheets` with html
 ## How it works
 
 1. `renderSheetPartials(score, trackIndexes, instrumentType, engine)` (`sheetRender.js`): sets the staff display (`applySheetStaffDisplay`: tablature for guitar / bass, standard notation for piano + `applyLowRegisterClef`, the percussion staff for drums: standard notation of a percussion track with the neutral clef on every bar), then runs alphaTab's `ScoreRenderer` with `createSheetSettings`: page layout, width `SHEET_LAYOUT_WIDTH × SHEET_SCALE` (1024 × 1.5 = 1536), `includeNoteBounds`, no lazy loading, **white ink** (every resource colour white, secondary glyphs white at 110 alpha). Layout units are PNG pixels.
+   Chord names (`reference/chord-names.md`) get their own row above the bar: `keepChordNamesOnOwnRow` turns off `canShareBand` of alphaTab's chord-name effect once per process (in `at.Environment.defaultRenderers`), because alphaTab put them in the section markers' band and they overlapped ("[verse 1] verse 1" over "Cm").
    A piano part made of two tracks is drawn in staff order, the highest track on top like a grand staff (`sheetTrackOrder` in `sheetLayout.js`, called by `renderSheetPartials`): the mean pitch decides, not the score's order or the track names (Songsterr keeps the left hand first). `scoreTracks` keeps the order it was given; only the drawing sorts. A saved song keeps its PNGs until a re-import or `tools/sheet-render`.
 2. `planSheetPages` cuts the layout into pages of at most `SHEET_MAX_PAGE_HEIGHT` (2048), only between partial results (about one system each). Pages start at 0 and are contiguous, so a layout Y is a Y on the pages stacked in order.
 3. `renderSheetPages` asks the engine's composer to draw every partial that overlaps a page at `(x, y − page.top, width, height)` onto a transparent page and encode it: `sheetRenderBrowser.js` (editor, `html5` engine, `<canvas>` → PNG Blob; the partial canvases are device-pixel sized and drawn at layout size) or `sheetRenderNode.js` (tools, `skia` engine through alphaSkia → PNG bytes).

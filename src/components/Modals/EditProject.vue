@@ -20,6 +20,21 @@
             readonly
             outlined
         ></v-text-field>
+        <!-- The song's A4 (game ADR 0088): one value for every part, decimals allowed -->
+        <v-text-field
+            v-if="hasParts"
+            :label="$t('songInfo.a4')"
+            v-model="songA4"
+            type="number"
+            step="0.01"
+            :min="MIN_SONG_A4"
+            :max="MAX_SONG_A4"
+            suffix="Hz"
+            :hint="songA4Hint"
+            persistent-hint
+            outlined
+            class="mt-6 mb-2"
+        ></v-text-field>
         <v-textarea
             :label="$t('songInfo.credits')"
             v-model="credits"
@@ -33,6 +48,18 @@
             outlined
             @change="uploadImage"
         ></v-file-input>
+        <!-- Album, year and cover from iTunes / MusicBrainz by artist and title (src/services/AlbumLookupService.js) -->
+        <div class="d-flex align-center flex-wrap">
+          <v-btn
+              prepend-icon="mdi-magnify"
+              :loading="coverSearching"
+              :disabled="!String(artist || '').trim() || !String(title || '').trim()"
+              @click="findCover"
+          >
+            {{ $t("songInfo.findCover.button") }}
+          </v-btn>
+          <span v-if="coverStatus" class="text-body-2 ml-3">{{ coverStatus }}</span>
+        </div>
         <v-img
             v-if="image"
             :src="image"
@@ -40,6 +67,31 @@
             max-height="128"
             class="mt-3"
         ></v-img>
+        <v-divider class="my-4"></v-divider>
+        <h3 class="text-h6 mb-2">{{ $t("chords.songInfo.heading") }}</h3>
+        <p class="text-body-2 mb-2">{{ $t("chords.songInfo.help") }}</p>
+        <p class="text-body-2 mb-3">
+          {{ $t("chords.songInfo.counts", { written: chordCounts.written, detected: chordCounts.detected }) }}
+        </p>
+        <div class="d-flex align-center flex-wrap">
+          <v-btn
+              :loading="chordBusy === 'find'"
+              :disabled="Boolean(chordBusy) || !hasScoreFile"
+              @click="refreshChords(true)"
+          >
+            {{ $t("chords.songInfo.find") }}
+          </v-btn>
+          <v-btn
+              class="ml-2"
+              variant="text"
+              :loading="chordBusy === 'remove'"
+              :disabled="Boolean(chordBusy) || !hasScoreFile || !chordCounts.detected"
+              @click="refreshChords(false)"
+          >
+            {{ $t("chords.songInfo.removeFound") }}
+          </v-btn>
+        </div>
+        <div v-if="chordStatus" class="text-caption mt-2">{{ chordStatus }}</div>
         <v-divider class="my-4"></v-divider>
         <h3 class="text-h6 mb-2">{{ $t("songInfo.preview.heading") }}</h3>
         <p class="text-body-2 mb-3">{{ $t("songInfo.preview.help") }}</p>
@@ -136,10 +188,13 @@
 
 <script>
 import { projectStore } from "@/store/project";
+import { MAX_SONG_A4, MIN_SONG_A4, STANDARD_A4, clampSongA4 } from "@/constants/songPitch";
 import { resizeImageToPng } from "@/utils/image";
 import { refreshSongLength } from "@/services/SongLengthService";
 import { formatSongLength } from "@/utils/songLength";
 import { decimalSeparator, formatNumber } from "@/i18n";
+import { projectChordCounts, refreshProjectChords } from "@/services/chords/ProjectChordService";
+import { findAlbumAndCover } from "@/services/AlbumLookupService";
 import {
   generatePreviewMp3,
   getPreviewDurationSeconds,
@@ -181,6 +236,12 @@ export default {
       year: "",
       seconds: "",
       credits: "",
+      // The song's A4 as typed, and as loaded (Save writes it to every part when it changed or the parts disagree).
+      songA4: "",
+      songA4Loaded: "",
+      hasParts: false,
+      MIN_SONG_A4,
+      MAX_SONG_A4,
       coverImage: null,
       image: null,
       hasMounted: false,
@@ -202,9 +263,25 @@ export default {
       previewClipSeconds: getPreviewDurationSeconds(),
       isUpdatingFromSlider: false,
       isUpdatingFromAudio: false,
+      // Chord names (docs/reference/chord-names.md): applied at once, not on Save.
+      chordCounts: { written: 0, detected: 0 },
+      chordBusy: "",
+      chordStatus: "",
+      hasScoreFile: false,
+      // Find cover: fills the cover (and an empty album / year) in the dialog; Save keeps it.
+      coverSearching: false,
+      coverStatus: "",
     };
   },
   computed: {
+    /** "+45.0 cents from 440 Hz: …" for the typed A4. */
+    songA4Hint() {
+      const hz = clampSongA4(this.songA4);
+      const cents = 1200 * Math.log2(hz / STANDARD_A4);
+      if (Math.abs(cents) < 0.05) return this.$t("songInfo.a4HintStandard");
+      const signed = (cents > 0 ? "+" : "−") + Math.abs(cents).toFixed(1);
+      return this.$t("songInfo.a4Hint", { cents: signed });
+    },
     /** manifestMeta.seconds, read-only (game T-259): "3:44.5 (224.514 s)". */
     lengthText() {
       const seconds = Number(this.seconds);
@@ -253,6 +330,7 @@ export default {
       }
 
       if (this.hasMounted) {
+        this.coverSearch?.abort();
         this.resetFileInput();
         this.revokePreviewUrl();
         this.revokePreviewSourceUrl();
@@ -273,6 +351,57 @@ export default {
   },
   methods: {
     formatNumber,
+    async findCover() {
+      this.coverSearch?.abort();
+      const search = new AbortController();
+      this.coverSearch = search;
+      const artist = String(this.artist || "").trim();
+      const title = String(this.title || "").trim();
+      this.coverSearching = true;
+      this.coverStatus = "";
+      try {
+        const found = await findAlbumAndCover({ artist, title, signal: search.signal });
+        if (search.signal.aborted) return;
+        if (!found) {
+          this.coverStatus = this.$t("songInfo.findCover.notFound", { artist, title });
+          return;
+        }
+        if (!String(this.album || "").trim()) this.album = found.album;
+        if (!String(this.year || "").trim() && found.year) this.year = found.year;
+        if (found.cover) {
+          this.image = found.cover;
+          this.coverImage = null;
+          this.coverStatus = this.$t("songInfo.findCover.found", { album: found.album });
+        } else {
+          this.coverStatus = this.$t("songInfo.findCover.noCover", { album: found.album });
+        }
+      } catch (error) {
+        if (search.signal.aborted) return;
+        console.warn("[song-info] cover lookup failed:", error);
+        this.coverStatus = this.$t("songInfo.findCover.notFound", { artist, title });
+      } finally {
+        if (this.coverSearch === search) {
+          this.coverSearching = false;
+          this.coverSearch = null;
+        }
+      }
+    },
+    /** Find chords (detect) or remove the found ones, on every guitar and keys part, at once. */
+    async refreshChords(detect) {
+      this.chordBusy = detect ? "find" : "remove";
+      this.chordStatus = "";
+      try {
+        const { skipped } = await refreshProjectChords({ detect });
+        this.chordCounts = projectChordCounts();
+        this.chordStatus = this.$t("chords.songInfo.done", { written: this.chordCounts.written, detected: this.chordCounts.detected });
+        if (skipped > 0) this.chordStatus += ` ${this.$t("chords.songInfo.skipped", { n: skipped }, skipped)}`;
+      } catch (error) {
+        console.error("[chords] Song info chord refresh failed:", error);
+        this.chordStatus = this.$t("chords.errors.failed", { error: error?.message || String(error) });
+      } finally {
+        this.chordBusy = "";
+      }
+    },
     /** The stored length may predate an audio change: measure it again (cached per file, so cheap). */
     async measureLength() {
       const { seconds } = await refreshSongLength();
@@ -290,7 +419,15 @@ export default {
       this.seconds = meta.seconds;
       this.measureLength();
       this.credits = meta.credits;
+      const parts = projectStore.getInstruments() || [];
+      this.hasParts = parts.length > 0;
+      this.songA4 = String(projectStore.getSongA4());
+      this.songA4Loaded = this.songA4;
       this.image = projectStore.getCoverImage();
+      this.coverStatus = "";
+      this.chordCounts = projectChordCounts();
+      this.chordStatus = "";
+      this.hasScoreFile = Boolean(projectStore.getScoreFile());
       this.resetFileInput();
       this.revokePreviewSourceUrl();
       this.previewSource = null;
@@ -418,6 +555,13 @@ export default {
         year: this.year || "",
         credits: this.credits || "",
       });
+
+      const parts = projectStore.getInstruments() || [];
+      const disagree = parts.some((part) => part.hz !== parts[0].hz);
+      if (parts.length && (String(this.songA4) !== this.songA4Loaded || disagree)) {
+        this.songA4 = String(projectStore.setSongA4(this.songA4));
+        this.songA4Loaded = this.songA4;
+      }
 
       if (this.image) {
         projectStore.setCoverImage(this.image);

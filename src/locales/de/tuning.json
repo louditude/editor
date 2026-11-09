@@ -3,7 +3,6 @@
     "preset": "Stimmung",
     "custom": "Eigene",
     "string": "Saite {n}",
-    "baseFrequency": "Kammerton (Hz)",
     "capo": "Kapodaster"
   }
 }

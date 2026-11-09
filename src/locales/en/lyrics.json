@@ -7,7 +7,23 @@
       "fromScoreFile": "From score file (GP, GPX, MusicXML)…",
       "fromPsarc": "From Rocksmith PSARC…"
     },
-    "empty": "No lyrics yet. Import them from a PSARC (vocals arrangement) or from a score file with lyrics (Guitar Pro, MusicXML, Songsterr GP export).",
+    "empty": "No lyrics yet. Write them by hand, or import them from a PSARC (vocals arrangement) or from a score file with lyrics (Guitar Pro, MusicXML, Songsterr GP export).",
+    "write": {
+      "button": "Write lyrics",
+      "menuItem": "Write or paste the text…",
+      "title": "Write lyrics",
+      "help": "One row is one line on screen. The words of a line fill in one after another while it is sung.",
+      "label": "Lyrics",
+      "add": "Add lyrics"
+    },
+    "tap": {
+      "start": "Time the lines",
+      "stop": "Stop timing",
+      "hold": "Hold while sung",
+      "help": "Play the song and hold Space (or this button) for as long as each line is sung. Click a line's time to go back and redo it from there.",
+      "progress": "Line {n} of {total}",
+      "scoreTrack": "These lyrics follow the sync points, so their lines cannot be timed by hand."
+    },
     "track": "Track",
     "trackItem": "{n}. {name}",
     "trackItemWithLanguage": "{n}. {name} ({lang})",
@@ -43,6 +59,10 @@
     "errors": {
       "scoreRead": "Cannot read lyrics from the score: {error}",
       "psarcRead": "Cannot read lyrics from the PSARC: {error}"
-    }
+    },
+    "deleteTrackButton": "Delete track",
+    "keepTrackButton": "Keep track",
+    "scoreTimingButton": "Remove sync points",
+    "keepSyncPointsButton": "Don't add lyrics"
   }
 }

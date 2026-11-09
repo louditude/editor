@@ -14,22 +14,44 @@
       },
       "audio": {
         "title": "Audio",
-        "hint": "Die Aufnahme des Songs. Mit getrennten Spuren pro Instrument (Stems) kann das Spiel den Part stummschalten, den du spielst.",
-        "hintSeveral": "Jeder Part kann zu seiner eigenen Spur laufen. Wähle links die Spur, die du hören willst.",
+        "hint": {
+          "stems": "Deine Spuren, eine pro Instrument. Links in den Spuren kannst du sie hinzufügen, umbenennen oder entfernen.",
+          "split": "Der ganze Song in einer Datei. Der Editor teilt ihn in Instrumente auf, sobald die Noten im Takt sind (ein späterer Schritt).",
+          "single": "Der ganze Song in einer Datei. Im Spiel läuft der Original-Part zusammen mit deinem."
+        },
         "action": "Audiospur hinzufügen"
       },
       "parts": {
-        "title": "Spielbare Parts",
-        "hint": "Gitarre, Bass, Keys oder Schlagzeug aus einer Guitar-Pro- / MusicXML-Datei. Jeder Part wird im Spiel zu einem Arrangement.",
-        "action": "Part importieren"
+        "title": "Notendatei",
+        "hint": "Eine Guitar-Pro- oder MusicXML-Datei mit den Noten des Songs (Tabs). Hak die Spuren an, die du spielen willst: Jede wird im Spiel zu einem Part.",
+        "action": "Noten importieren",
+        "actionMore": "Weitere Parts importieren"
+      },
+      "checkParts": {
+        "title": "Parts prüfen",
+        "hint": "Der Editor hat jedem Part einen Namen, eine Schwierigkeit und einen Sound gegeben. Öffne einen Part, um sie zu ändern.",
+        "hintNoParts": "Importiere zuerst die Noten: Dann lässt sich hier jeder Part öffnen."
+      },
+      "link": {
+        "title": "Parts und ihre Spuren",
+        "hint": "Wenn du einen Part spielst, dreht das Spiel seine Spuren leiser, damit du dich selbst statt der Aufnahme hörst. Wähle die Spuren, die jeder Part spielt.",
+        "action": "Spuren wählen"
       },
       "sync": {
         "title": "Noten im Takt",
-        "hint": "Spiel den Song mit Metronom ab. Wo die Noten von der Aufnahme abweichen, halte auf dem Schlag an, drück {addSync} und zieh die grüne Markierung auf den hörbaren Schlag. Überspring den Schritt, wenn schon alles passt."
+        "hint": "Spiel den Song mit Metronom ab. Halte auf einem Schlag an, wo die Noten von der Aufnahme abweichen, drück {addSync} und zieh die grüne Markierung auf den hörbaren Schlag. Fang bei der ersten Note an und setz dann überall einen Punkt, wo die Noten wieder abweichen."
+      },
+      "split": {
+        "title": "In Instrumente aufteilen",
+        "hint": "Der Editor trennt Schlagzeug, Bass, Gesang, Gitarren und Keys, damit das Spiel den Part stummschalten kann, den du spielst. Die Gitarren unterscheidet er an ihren Noten: Synchronisiere die Noten zuerst.",
+        "hintDone": "Der Song ist in Instrumente aufgeteilt. Jeder Part läuft zu seiner eigenen Spur.",
+        "hintAgain": "Du hast die Synchronisation nach dem Aufteilen geändert. Teil noch einmal auf, damit die Gitarrenspuren zu den Noten passen.",
+        "action": "Aufteilen",
+        "actionAgain": "Noch einmal aufteilen"
       },
       "cover": {
         "title": "Cover und Hörprobe",
-        "hint": "Die Songliste zeigt das Cover und spielt die Hörprobe, solange der Song ausgewählt ist.",
+        "hint": "Die Songliste zeigt das Cover und spielt die Hörprobe, solange der Song ausgewählt ist. Ohne Hörprobe schneidet der Editor beim Speichern selbst eine aus dem Song.",
         "action": "Cover und Hörprobe hinzufügen"
       },
       "lyrics": {

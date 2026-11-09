@@ -12,6 +12,7 @@ code:
   - src/services/SongLengthService.js
   - src/utils/songLength.js
   - src/utils/previewAudio.js
+  - src/services/PreviewService.js
   - src/components/Modals/EditProject.vue
   - src/App.vue
   - tools/fix-mods-previews.mjs
@@ -20,7 +21,8 @@ related:
   - formats/sngzip.md
   - integration/game-contract.md
   - architecture/project-store.md
-last_verified: 2026-10-28 @ b93c446
+  - reference/chord-names.md
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # Save / Open a Project (.sngzip)
@@ -30,12 +32,13 @@ last_verified: 2026-10-28 @ b93c446
 
 ## Save
 
-1. (Optional) Header → **Song info** (`EditProject.vue`): artist, title, album, year, credits, version, cover (resized to a 512x512 PNG via `resizeImageToPng`: stretched, no crop, no smoothing; `COVER_SIZE` in `src/constants/project.js`), and the **preview**: pick a **Preview source** (a project audio track, "Mix of all tracks" when there are several, or "Upload MP3…"), adjust the start, **generate** a 30 s clip (`generatePreviewMp3`: 128 kbps, 48 kHz, forced 1 s fade-in and fade-out, peak −3 dB). The default source is a track named "Full song" / "Full mix", else the mix, else the first track. The mix is `mixAudioFilesToWav` (all tracks decoded and summed into a WAV, cached while the audio files stay the same). The start defaults to 1 s before the first note group whose `section` is a chorus / refrain (not pre- / post-chorus; `suggestPreviewStartSeconds` in `previewAudio.js`, shared with the Songsterr import, which cuts its preview automatically), else a third into the song. Generate / Remove Preview take effect on **Save** of the dialog; Cancel drops them (before 2026-10-23 they changed the project at once, and Cancel did not undo them). **Length** is read-only: measured from the audio when the dialog opens (`refreshSongLength`); it was a free text field until 2026-10-28 (game `T-259`).
-2. Header → **Save Project** → `App.saveProject` → `editorService.save()` → `buildProjectZipFromStore()`:
+1. (Optional) Header → **Song info** (`EditProject.vue`): artist, title, album, year, credits, version, cover (resized to a 512x512 PNG via `resizeImageToPng`: stretched, no crop, no smoothing; `COVER_SIZE` in `src/constants/project.js`), and the **preview**: pick a **Preview source** (a project audio track, "Mix of all tracks" when there are several, or "Upload MP3…"), adjust the start, **generate** a 30 s clip (`generatePreviewMp3`: 128 kbps, 48 kHz, forced 1 s fade-in and fade-out, peak −3 dB). The default source is a track named "Full song" / "Full mix", else the mix, else the first track. The mix is `mixAudioFilesToWav` (all tracks decoded and summed into a WAV, cached while the audio files stay the same). The start defaults to 1 s before the first note group whose `section` is a chorus / refrain (not pre- / post-chorus; `suggestPreviewStartSeconds` in `previewAudio.js`, shared with the Songsterr import, which cuts its preview automatically), else a third into the song. Generate / Remove Preview take effect on **Save** of the dialog; Cancel drops them (before 2026-10-23 they changed the project at once, and Cancel did not undo them). **Length** is read-only: measured from the audio when the dialog opens (`refreshSongLength`); it was a free text field until 2026-10-28 (game `T-259`). **A4 of the recording** (when the song has parts; since 2026-11-09, game ADR 0088): the pitch of A the recording is tuned to, in Hz with decimals (e.g. 451.6 or 441; no limit beyond the game's tape range of 220–880 Hz), with its offset in cents under it. It is the song's: Save writes it to every part's `hz` (when changed, or when the parts disagree). The game asks the player at every pick of a song off 440 whether to play it as recorded or retuned to 440 Hz (like a tape). The Part dialog no longer has a per-part Hz field. **Chord names** (before the preview, 2026-11-06): the counts of written and found chord names in the parts, **Find chords** and **Remove found chords** (`refreshProjectChords`, `reference/chord-names.md`); unlike the rest of the dialog they apply at once, Cancel does not undo them.
+2. Header → **Save Project** (or the checklist's **Save song**) → `App.saveProject`: required checklist steps left → "Save as a draft?" naming them, without parts also "The game cannot play this song yet" (`confirmDraft`, since 2026-11-09, `flows/new-song.md`; without a title the save itself says why) → `editorService.save()` → `buildProjectZipFromStore()`:
    - validates title + audio;
    - measures the song length (`manifestMeta.seconds` = the longest audio track, `refreshSongLength` in `src/services/SongLengthService.js`: each file decoded once per session at 8 kHz, cached per File) and collects **warnings** (`songLengthWarnings` in `src/utils/songLength.js`): a track that cannot be decoded, tracks more than 1 s apart, a part with notes that start at or after the end of the audio. The save goes on; `App.saveProject` shows them in one dialog after the download ("The project was saved. Please check: …");
    - computes `volumes` if empty (`computeVolumes`, may take a few seconds on long songs);
    - computes `loudness` of every preset from the current timestamps (`refreshPresetLoudness`, `formats/sngzip.md`): each instrument's `loudnessCurveSource` stems are decoded once per session (cached per audio ids + File; a few seconds on the first save), a decode failure only logs a warning and leaves the field out;
+   - a song without a preview gets one (`ensurePreview`, `src/services/PreviewService.js`, since 2026-11-09, game ADR 0084): the Songsterr import's rule, 30 s from 1 s before the first chorus, else a third into the song, from the one track or the mix of all (`mixAudioFilesToWav`). It stays in the project for the next save and never fails the save;
    - writes `manifest.json`, `audio{i}.ogg` (non-Ogg sources are encoded first, `encodeStemToOgg`: a few seconds per stem on the first save, cached per source file after), score file, `notes{i}.json`, `sheet{i}_{j}.png`, `cover.png`, `preview.mp3` (layout: `formats/sngzip.md`), DEFLATE level 6 (JSZip's default is STORE: a package grew from 7.3 to 10.2 MB on open + save, `notes0.json` alone 1.35 MB, before 2026-10-23);
    - `triggerDownload(blob, "<artist> - <title> v<version>.sngzip")`.
 3. Copy the file into the game's `Mods/` folder (any subfolder; the game scans `Mods/**/*.sngzip`).

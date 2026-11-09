@@ -1,43 +1,62 @@
 <template>
-  <v-dialog v-model="isVisible" max-width="800px">
-    <v-card>
+  <!-- Notes file -> parts, several score tracks at once (docs/flows/import-notation.md) -->
+  <v-dialog v-model="isVisible" max-width="720px" scrollable>
+    <v-card class="import-part">
       <v-card-title>{{ $t("importPart.title") }}</v-card-title>
       <v-card-text>
-        <v-file-input
-            v-if="step === 1"
-            :label="$t('importPart.scoreFile')"
-            accept=".gp,.gp7,.gp5,.gpx,.gp3,.gp4,.xml,.musicxml"
-            v-model="musicXmlFile"
-            outlined
-            required
-            @change="parseTracks"
-        ></v-file-input>
-        <v-select
-            v-if="step === 2"
-            :label="$t('importPart.scoreTrack')"
-            :items="trackItems"
-            v-model="music_xml_track"
-            item-title="title"
-            item-value="value"
-            outlined
-            required
-        ></v-select>
-        <v-select
-            v-if="step === 2 && music_xml_track !== null"
-            :label="$t('importPart.type')"
-            :items="instrumentTypes"
-            v-model="instrument_type"
-            item-title="text"
-            item-value="value"
-            outlined
-        ></v-select>
-        <AdvancedSection v-if="step === 2">
-          <v-checkbox
-              v-model="hideDynamics"
-              :label="$t('importPart.hideDynamics')"
-              hide-details
-          ></v-checkbox>
-        </AdvancedSection>
+        <template v-if="step === 1">
+          <p class="import-part__intro">{{ $t("importPart.introFile") }}</p>
+          <v-file-input
+              :label="$t('importPart.scoreFile')"
+              accept=".gp,.gp7,.gp5,.gpx,.gp3,.gp4,.xml,.musicxml"
+              v-model="musicXmlFile"
+              outlined
+              required
+              @change="parseTracks"
+          ></v-file-input>
+        </template>
+        <template v-else-if="step === 2">
+          <p class="import-part__intro">{{ $t("importPart.introTracks") }}</p>
+          <div class="import-part__file">{{ musicXmlFile?.name }}</div>
+          <div
+              v-for="option in trackOptions"
+              :key="option.value"
+              class="import-part__row"
+              :class="{ 'is-empty': !option.noteCount }"
+              :style="{ '--part-color': partColor(option.type) }"
+          >
+            <v-checkbox-btn
+                v-model="option.selected"
+                :disabled="!option.noteCount"
+                :aria-label="trackTitle(option)"
+            ></v-checkbox-btn>
+            <span class="import-part__dot"></span>
+            <!-- Score track names are the author's data; only the fallback is translated. -->
+            <span class="import-part__name" :title="trackTitle(option)" @click="toggleTrack(option)">{{ trackTitle(option) }}</span>
+            <span v-if="!option.noteCount" class="import-part__note">{{ $t("importPart.noNotes") }}</span>
+            <span v-else-if="option.imported" class="import-part__note">{{ $t("importPart.alreadyPart") }}</span>
+            <span v-else-if="option.bothHands" class="import-part__note">{{ $t("importPart.bothHands") }}</span>
+            <!-- The guess can be wrong; drums (unpitched notes) are always drums. -->
+            <span v-if="option.isPercussion" class="import-part__type">{{ typeName(option.type) }}</span>
+            <v-select
+                v-else
+                v-model="option.type"
+                :items="typeItems"
+                :aria-label="$t('importPart.type')"
+                density="compact"
+                variant="plain"
+                hide-details
+                class="import-part__type-select"
+            ></v-select>
+          </div>
+          <AdvancedSection v-if="isMusicXml">
+            <v-checkbox
+                v-model="hideDynamics"
+                :label="$t('importPart.hideDynamics')"
+                hide-details
+            ></v-checkbox>
+          </AdvancedSection>
+        </template>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -45,8 +64,8 @@
         <v-btn v-if="step === 1" color="primary" @click="toStep2" :disabled="!musicXmlFile">
           {{ $t("importPart.continue") }}
         </v-btn>
-        <v-btn v-if="step === 2" color="primary" @click="finishImport" :disabled="!musicXmlFile || (instrument_type === null)">
-          {{ $t("importPart.import") }}
+        <v-btn v-if="step === 2" color="primary" variant="flat" @click="finishImport" :disabled="!selectedTracks.length">
+          {{ $t("importPart.importCount", { count: selectedTracks.length }, selectedTracks.length) }}
         </v-btn>
       </v-card-actions>
     </v-card>
@@ -58,16 +77,45 @@ import { projectStore } from "@/store/project";
 import { ScoreLoaderService } from "@/services/ScoreLoaderService";
 import { scoreService } from "@/services/ScoreService";
 import { importTrackToProject } from "@/services/ScoreImportService";
+import { applyImportChords } from "@/services/chords/ProjectChordService";
+import { askAboutFoundChords } from "@/services/chords/chordQuestion";
 import { Tuning } from "@/utils/tuning";
 import { isPercussionTrack } from "@/services/drums/drumHits";
-import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { INSTRUMENT_TYPE, INSTRUMENT_TYPE_NAME, instrumentColor, isStringInstrumentType } from "@/constants/instrumentTypes";
+import { groupHandTracks, isPlayableRole, scoreTrackRole, typeForRole } from "@/utils/scoreTracks";
 import AdvancedSection from "@/components/AdvancedSection.vue";
 
+const TYPE_KEY = {
+  [INSTRUMENT_TYPE.PIANO]: "piano",
+  [INSTRUMENT_TYPE.GUITAR]: "guitar",
+  [INSTRUMENT_TYPE.BASS]: "bass",
+  [INSTRUMENT_TYPE.DRUMS]: "drums",
+};
+
+/** Notes (not rests) of an alphaTab track, every staff and voice. */
+function alphaTabNoteCount(track) {
+  let count = 0;
+  for (const staff of track?.staves || []) {
+    for (const bar of staff?.bars || []) {
+      for (const voice of bar?.voices || []) {
+        for (const beat of voice?.beats || []) count += beat?.notes?.length || 0;
+      }
+    }
+  }
+  return count;
+}
+
+/**
+ * Import parts from a score file (Guitar Pro or MusicXML): every track listed with its type (src/utils/scoreTracks.js),
+ * the playable ones with notes ticked, one part per ticked track, a piano's two hands as one (owner 2026-11-09, game
+ * ADR 0084). The part's window no longer opens after the import: the song checklist's "Check the parts" opens it.
+ */
 export default {
   components: { AdvancedSection },
   props: {
     visible: Boolean,
   },
+  emits: ["close", "loading", "progress", "imported"],
   data() {
     return {
       step: 1,
@@ -75,20 +123,13 @@ export default {
       musicXmlFile: null,
       originalXmlContent: null,
       filteredXmlContent: null,
+      /** { title, value, trackIndexes, tuning, isPercussion, noteCount, role, type, selected, imported, bothHands? } */
       trackOptions: [],
-      music_xml_track: 0,
-      instrument_type: null,
-      tuning: [40, 45, 50, 55, 59, 64],
-      tunerHz: 440,
-      sheetH: 0,
-      sheetW: 0,
       hideDynamics: false,
     };
   },
   watch: {
     visible(val) {
-      this.audioFile = null;
-      this.description = "";
       this.isVisible = val; // Sync prop with local state
       this.step = 1;
       this.hideDynamics = false;
@@ -99,27 +140,12 @@ export default {
         // The track list belongs to the file it was parsed from: kept, the next open (another file
         // picked, another project) listed the old file's tracks and imported by their index.
         this.trackOptions = [];
-        this.music_xml_track = null;
       } else {
         const existingScoreFile = projectStore.getScoreFile();
         if(existingScoreFile) {
           // Straight to the track list of the project's score (parsed again: the list is reset on close).
           this.musicXmlFile = existingScoreFile;
           this.toStep2();
-        }
-      }
-    },
-    music_xml_track(val) {
-      this.instrument_type = null;
-      this.hideDynamics = false;
-    },
-    instrument_type(value) {
-      if(value!== null) {
-        this.tuning = this.trackOptions[this.music_xml_track].tuning
-        if (value === 1 || value === 2) {
-          this.hideDynamics = true;
-        } else {
-          this.hideDynamics = false;
         }
       }
     },
@@ -131,77 +157,33 @@ export default {
     },
   },
   computed: {
-    /** Score tracks without a name are numbered here, so the number follows the language. */
-    trackItems() {
-      return this.trackOptions.map((option) => ({
-        ...option,
-        title: option.title || this.$t("importPart.trackFallback", { n: option.value + 1 }),
-      }));
+    isMusicXml() {
+      const name = String(this.musicXmlFile?.name || "").toLowerCase();
+      return name.endsWith(".xml") || name.endsWith(".musicxml");
     },
-    instrumentTypes: function () {
-      if (this.trackOptions[this.music_xml_track]?.isPercussion) {
-        return [{text: this.$t("editPart.types.drums"), value: INSTRUMENT_TYPE.DRUMS}];
-      }
-      if (this.trackOptions[this.music_xml_track]) {
-        let len = this.trackOptions[this.music_xml_track].tuning.length;
-        switch (len) {
-          case 6 :
-            return [{text: this.$t("editPart.types.guitar"), value: 1}];
-          case 4 :
-            return [{text: this.$t("editPart.types.bass"), value: 2}];
-        }
-      }
-      return [{text: this.$t("editPart.types.piano"), value: 0}];
+    selectedTracks() {
+      return this.trackOptions.filter((option) => option.selected && option.noteCount > 0);
     },
-    audioOptions: function() {
-      let out = [{value: -1, text: this.$t("importPart.noAudioReference")}];
-      projectStore._audios.forEach((audio, index) => {
-        out.push({
-          text: audio.description || this.$t("editTrack.fallbackName", { n: index + 1 }),
-          value: index
-        })});
-      return out;
+    typeItems() {
+      return [INSTRUMENT_TYPE.GUITAR, INSTRUMENT_TYPE.BASS, INSTRUMENT_TYPE.PIANO].map((type) => ({ title: this.typeName(type), value: type }));
     },
-    getStringCount: function () {
-      let count = 0;
-      switch (this.instrument_type){
-        case 1:
-          count = 6;
-          break;
-        case 2:
-          count = 4;
-          break;
-        default:
-          count = 0;
-      }
-      return count;
-    }
   },
   methods: {
-    tuningUpdate(value) {
-      //alert(JSON.stringify(value));
-    },
-    frequencyUpdate(value) {
-      //alert(JSON.stringify(value));
-    },
     cancel() {
       this.$emit("close");
-      this.clear();
     },
-    clear(){
-      /*this.step = 1;
-      this.musicXmlFile = null;
-      this.originalXmlContent = null;
-      this.filteredXmlContent = null;
-      this.trackOptions = [];
-      this.instrument_type = 0;
-      this.instrument.audio_id = -1;
-      this.instrument.difficulty = 0;
-      this.instrument.music_xml_file = "";
-      this.instrument.json = "";
-      this.instrument.description = "";
-      this.instrument.sheetH = 0;
-      this.instrument.sheetW = 0;*/
+    /** Score tracks without a name are numbered here, so the number follows the language. */
+    trackTitle(option) {
+      return option.title || this.$t("importPart.trackFallback", { n: option.value + 1 });
+    },
+    typeName(type) {
+      return TYPE_KEY[type] ? this.$t(`editPart.types.${TYPE_KEY[type]}`) : "";
+    },
+    partColor(type) {
+      return instrumentColor(type);
+    },
+    toggleTrack(option) {
+      if (option.noteCount) option.selected = !option.selected;
     },
     resolveSelectedFile(event, loadfile = null) {
       if (loadfile instanceof Blob) {
@@ -221,8 +203,25 @@ export default {
       }
       return null;
     },
+    /**
+     * The list's first ticks: playable tracks with notes, not a part of this song already (the project's own score
+     * file, parts that keep their track link).
+     */
+    finishOptions(options, file) {
+      const sameScore = file === projectStore.getScoreFile();
+      const importedTracks = new Set(
+        sameScore ? projectStore.getInstruments().flatMap((instrument) => instrument.scoreTracks || []) : []
+      );
+      const tracks = options.map((option) => {
+        const role = scoreTrackRole({ name: option.title, isPercussion: option.isPercussion, program: option.program, stringCount: option.tuning.length });
+        return { ...option, role, type: typeForRole(role) };
+      });
+      return groupHandTracks(tracks).map((option) => {
+        const imported = option.trackIndexes.some((index) => importedTracks.has(index));
+        return { ...option, imported, selected: option.noteCount > 0 && !imported && isPlayableRole(option.role) };
+      });
+    },
     async parseTracks(event, loadfile) {
-      this.instrument_type = null;
       const file = this.resolveSelectedFile(event, loadfile);
       if (!file) {
         this.trackOptions = [];
@@ -247,7 +246,7 @@ export default {
             const doc = parser.parseFromString(e.target.result, "application/xml");
             const scoreParts = doc.getElementsByTagName("score-part");
 
-            this.trackOptions = Array.from(scoreParts).map((scorePart, index) => {
+            const options = Array.from(scoreParts).map((scorePart, index) => {
               const partId = scorePart.getAttribute("id");
               const title = scorePart.getElementsByTagName("part-name")[0]?.textContent || null;
 
@@ -264,19 +263,26 @@ export default {
               // Unpitched notes make a drum part.
               const part = partId ? Array.from(doc.getElementsByTagName("part")).find((p) => p.getAttribute("id") === partId) : null;
               const isPercussion = Boolean(part && part.getElementsByTagName("unpitched").length);
+              const noteCount = part
+                ? Array.from(part.getElementsByTagName("note")).filter((note) => !note.getElementsByTagName("rest").length).length
+                : 0;
+              // <midi-program> counts from 1.
+              const midiProgram = Number(scorePart.getElementsByTagName("midi-program")[0]?.textContent);
               return {
                 title,
                 value: index,
-                tuning: isPercussion ? [] : tuning,
+                tuning: isPercussion ? [] : tuning || [],
                 isPercussion,
+                noteCount,
+                program: Number.isInteger(midiProgram) && midiProgram > 0 ? midiProgram - 1 : null,
               };
             });
 
-            if (!this.trackOptions.length) {
+            if (!options.length) {
               alert(this.$t("importPart.errors.wrongMusicXml"));
               this.musicXmlFile = null;
             } else {
-              this.music_xml_track = this.trackOptions[0].value;
+              this.trackOptions = this.finishOptions(options, file);
             }
             resolve();
           };
@@ -300,7 +306,7 @@ export default {
             throw new Error('Failed to load score');
           }
 
-          this.trackOptions = score.tracks.map((track, index) => {
+          const options = score.tracks.map((track, index) => {
             // Extract tuning from the track
             let tuning = [];
             if (track.staves && track.staves.length > 0 && track.staves[0].tuning) {
@@ -316,15 +322,17 @@ export default {
               title: track.name || null,
               value: index,
               tuning: tuning.length > 0 && !isPercussion ? tuning : [],
-              isPercussion
+              isPercussion,
+              noteCount: alphaTabNoteCount(track),
+              program: Number.isInteger(track.playbackInfo?.program) ? track.playbackInfo.program : null,
             };
           });
 
-          if (!this.trackOptions.length) {
+          if (!options.length) {
             alert(this.$t("importPart.errors.noTracks"));
             this.musicXmlFile = null;
           } else {
-            this.music_xml_track = this.trackOptions[0].value;
+            this.trackOptions = this.finishOptions(options, file);
           }
 
         } catch (error) {
@@ -336,9 +344,8 @@ export default {
           loader.clear();
         }
       }
-    },
-    importInstrument() {
-      this.step = 3;
+      // Dynamics marks (p, mf, f) mean nothing on a guitar or bass sheet: hidden by default when the file has one.
+      this.hideDynamics = this.trackOptions.some((option) => option.type === INSTRUMENT_TYPE.GUITAR || option.type === INSTRUMENT_TYPE.BASS);
     },
     async toStep2() {
       if (!this.trackOptions.length && this.musicXmlFile) {
@@ -348,50 +355,77 @@ export default {
         this.step = 2;
       }
     },
+    /** Part names: the track's name, numbered when it repeats ("Guitar", "Guitar 2"). */
+    partNames(tracks) {
+      const used = new Set(projectStore.getInstruments().map((instrument) => String(instrument.name || "").toLowerCase()));
+      return tracks.map((option) => {
+        // Song data (shown in the game): the score's own name, else the type's English default.
+        const base = String(option.title || "").trim() || INSTRUMENT_TYPE_NAME[option.type] || "Piano";
+        let name = base;
+        for (let n = 2; used.has(name.toLowerCase()); n++) name = `${base} ${n}`;
+        used.add(name.toLowerCase());
+        return name;
+      });
+    },
     async finishImport() {
       const scoreFile = this.musicXmlFile;
+      const tracks = this.selectedTracks.map((option) => ({ trackIndexes: [...option.trackIndexes], type: option.type }));
+      const names = this.partNames(this.selectedTracks);
+      const firstNew = projectStore.getInstruments().length;
+      const fileForImport = this.isMusicXml && this.hideDynamics && this.originalXmlContent
+        // For MusicXML, dynamics can be filtered out
+        ? new Blob([this.filteredXmlContent || this.stripDynamicsBlocks(this.originalXmlContent)], { type: "application/xml" })
+        : scoreFile;
       this.$emit("close");
-      this.$emit("loading",true);
-      
-      let fileForImport = this.musicXmlFile;
-      const fileName = this.musicXmlFile.name.toLowerCase();
-      const isMusicXml = fileName.endsWith('.xml') || fileName.endsWith('.musicxml');
-      
-      // For MusicXML, dynamics can be filtered out
-      if (isMusicXml && this.hideDynamics && this.originalXmlContent) {
-        const sanitisedXml = this.filteredXmlContent || this.stripDynamicsBlocks(this.originalXmlContent);
-        fileForImport = new Blob([sanitisedXml], { type: "application/xml" });
-      }
-      
+      this.$emit("loading", true);
+
       let fileUrl = null;
+      let chords = null;
       try {
         fileUrl = URL.createObjectURL(fileForImport);
-        await importTrackToProject({
-          source: fileUrl,
-          trackIndex: this.music_xml_track,
-          instrumentType: this.instrument_type,
-        });
+        // Every track loaded: the chord pass reads them all (chord names written anywhere, notes for the
+        // chords found). The parts get the names in their notes and sheets; the score file stays the author's.
+        await scoreService.loader.loadScore(fileUrl, [-1]);
+        chords = applyImportChords(
+          scoreService.loader.getScore(),
+          tracks.map((track) => ({ trackIndexes: track.trackIndexes, type: track.type }))
+        ).summary;
+        for (const [index, track] of tracks.entries()) {
+          this.$emit("progress", this.$t("importPart.progress", { index: index + 1, count: tracks.length, name: names[index] }));
+          const { instrumentIndex } = await importTrackToProject({
+            source: fileUrl,
+            trackIndex: track.trackIndexes[0],
+            trackIndexes: track.trackIndexes.length > 1 ? track.trackIndexes : null,
+            instrumentType: track.type,
+            trackName: names[index],
+            useLoadedScore: true,
+          });
+          // Keyboards have no strings; alphaTab reports a made-up guitar tuning.
+          if (!isStringInstrumentType(track.type)) projectStore.getInstruments()[instrumentIndex].tuning = [];
+        }
       } catch (error) {
         console.error("Instrument import failed:", error);
         alert(this.$t("importPart.errors.importFailed", { error: error?.message || error }));
-        return;
       } finally {
         if (fileUrl) {
           URL.revokeObjectURL(fileUrl);
         }
         scoreService.clear();
-        this.$emit("loading",false);
+        this.$emit("loading", false);
       }
+      const added = projectStore.getInstruments().length - firstNew;
+      if (added <= 0) return;
       // The project keeps one score file (may be GP, GP5, GPX, GP3, GP4 or MusicXML): the newest. Parts imported
       // from the file it replaces lose their track link (`scoreTracks`), so a sheet re-render finds their tracks by
       // the notes instead of reading the wrong tracks of the new file.
       if (projectStore.getScoreFile() !== scoreFile) {
-        projectStore.getInstruments().slice(0, -1).forEach((instrument) => {
+        projectStore.getInstruments().slice(0, firstNew).forEach((instrument) => {
           instrument.scoreTracks = [];
         });
       }
       projectStore.setScoreFile(scoreFile, scoreFile.name);
-      this.$emit("edit",projectStore._instruments.length - 1);
+      this.$emit("imported", { first: firstNew, count: added });
+      askAboutFoundChords(chords);
     },
     updateFilteredXmlContent() {
       if (!this.originalXmlContent) {
@@ -414,3 +448,71 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.import-part__intro {
+  margin: 0 0 14px;
+  color: var(--lt-text-dim);
+  line-height: 1.45;
+}
+.import-part__file {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--lt-text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.import-part__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.import-part__row :deep(.v-selection-control) {
+  flex: none;
+}
+/* The part's instrument colour, as on its lane. */
+.import-part__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--part-color);
+}
+.import-part__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--lt-text);
+  cursor: pointer;
+}
+.import-part__row.is-empty .import-part__name {
+  color: var(--lt-text-faint);
+  cursor: default;
+}
+.import-part__note,
+.import-part__type {
+  flex: none;
+  font-size: 13px;
+  color: var(--lt-text-faint);
+}
+.import-part__type {
+  min-width: 96px;
+  padding-right: 8px;
+  text-align: right;
+}
+.import-part__type-select {
+  flex: 0 0 110px;
+}
+.import-part__type-select :deep(.v-field__input) {
+  padding-top: 0;
+  padding-bottom: 0;
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--lt-text-dim);
+}
+</style>

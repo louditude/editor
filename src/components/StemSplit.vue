@@ -122,6 +122,7 @@ import { refreshLinkedLoudnessCurves } from "@/services/PresetLoudnessService";
 import { STEM_MODEL_BEST, STEM_MODEL_FAST, autoStemModel } from "@/stemEngine/choice";
 import { guitarTrackBudget } from "@/constants/stemAudio";
 import { guitarPartsForSplit } from "@/stemEngine/guitarParts";
+import { beatsKey } from "@/services/songChecklist";
 import TabularText from "@/components/TabularText.vue";
 import { errorText } from "@/i18n/errors";
 import { formatNumber } from "@/i18n";
@@ -171,6 +172,10 @@ export default {
       splitGuitars: false,
       /** Stems the song does not have (src/stemEngine/stemMoves.js). */
       stemMoves: {},
+      /** "Split again": the mix is the kept one (projectStore.getSplitSource()), the stems replace every track. */
+      again: false,
+      /** The bars when the guitar split read the notes (src/services/songChecklist.js beatsKey). */
+      guitarBeatsKey: "",
       /** The guitar split of a finished stem split is running; a Cancel then stops only it. */
       guitarStage: false,
       guitarsStopped: false,
@@ -255,9 +260,11 @@ export default {
     canRetry() {
       return this.mixInProject && Boolean(this.engine?.supported);
     },
-    /** Still in this project (not deleted, no other project opened). */
+    /** Still in this project (not deleted, no other project opened); a split again: still the song's kept mix. */
     mixInProject() {
-      return Boolean(this.mixFile) && projectStore.getAudios().some((audio) => audio.file === this.mixFile);
+      if (!this.mixFile) return false;
+      if (this.again) return projectStore.getSplitSource()?.file === this.mixFile;
+      return projectStore.getAudios().some((audio) => audio.file === this.mixFile);
     },
   },
   watch: {
@@ -311,11 +318,13 @@ export default {
       return key ? this.$t(`stemEngine.variants.${key}`) : fallback || "";
     },
     /**
-     * @param {{ mixFile: File, songKey: string, title: string, splitGuitars?: boolean, stemMoves?: Record<string, string> }} params
+     * @param {{ mixFile: File, songKey: string, title: string, splitGuitars?: boolean, stemMoves?: Record<string, string>,
+     *   again?: boolean }} params
      *   splitGuitars: after the stems, split the guitar stem by the project's guitar parts
      *   stemMoves: stems the song does not have -> the stem that takes their sound
+     *   again: the mix is the one an earlier split kept; the new stems replace every audio track
      */
-    async start({ mixFile, songKey, title, splitGuitars = false, stemMoves = {} }) {
+    async start({ mixFile, songKey, title, splitGuitars = false, stemMoves = {}, again = false }) {
       const bridge = getStemBridge();
       if (!bridge || !(mixFile instanceof Blob)) return;
       if (this.isBusy()) {
@@ -325,6 +334,7 @@ export default {
       }
       const run = ++this.run;
       this.mixFile = mixFile;
+      this.again = Boolean(again);
       this.songKey = songKey || "song";
       // Empty: shown as "this song" in the current language (songTitle).
       this.title = title || "";
@@ -474,9 +484,21 @@ export default {
       }
       let applied = false;
       try {
-        applied = applyStemsToProject({ stems: result.stems, mixFile: this.mixFile, songKey: this.songKey, guitars, stemMoves });
+        applied = applyStemsToProject({ stems: result.stems, mixFile: this.mixFile, songKey: this.songKey, guitars, stemMoves, replaceAll: this.again });
       } catch (e) {
         return this.fail(e instanceof Error ? e : String(e));
+      }
+      if (applied) {
+        // The mix stays in memory until the song is closed: a sync change after a guitar split offers to split
+        // again (the song checklist, game ADR 0084). The song is now a split one, also when split from its lane.
+        projectStore.setSplitSource({
+          file: this.mixFile,
+          songKey: this.songKey,
+          beatsKey: guitars ? this.guitarBeatsKey : "",
+          splitGuitars: Boolean(guitars),
+          stemMoves: { ...stemMoves },
+        });
+        projectStore.setSongKind("split");
       }
       // Two sentences: what happened, then what became of the guitars (if they were split).
       const done = applied ? this.$t("stems.added", { title: this.songTitle }) : this.$t("stems.dropped", { title: this.songTitle });
@@ -495,7 +517,9 @@ export default {
       // The parts themselves, not their indices: a part deleted during the split must not hand its
       // tracks to the part that took its place.
       const partInstruments = parts.map((part) => projectStore.getInstruments()[part.index]);
-      const budget = guitarTrackBudget(projectStore.getAudioCount());
+      // A split again replaces every track: the budget is that of a song with only its mix.
+      const budget = guitarTrackBudget(this.again ? 1 : projectStore.getAudioCount());
+      this.guitarBeatsKey = beatsKey(projectStore.getBeats());
       if (parts.length < 2) return { guitars: null, note: this.$t("stems.guitarNotes.fewParts") };
       if (budget < 2) return { guitars: null, note: this.$t("stems.guitarNotes.noRoom") };
       this.runStage = "guitars";
@@ -537,9 +561,9 @@ export default {
     },
     /** "Try again" in the error dialog: the same mix, title, guitar choice and moves from the start. */
     retry() {
-      const { mixFile, songKey, title, splitGuitars, stemMoves } = this;
+      const { mixFile, songKey, title, splitGuitars, stemMoves, again } = this;
       // Not busy in the error phase, so start() keeps these and moves on to setup or probing.
-      this.start({ mixFile, songKey, title, splitGuitars, stemMoves });
+      this.start({ mixFile, songKey, title, splitGuitars, stemMoves, again });
     },
     /** @param {Error|{ code?: string, params?: object, error?: string }|string} source  a failure, coded or not */
     fail(source) {
@@ -566,6 +590,7 @@ export default {
       this.revokePreviews();
       this.probe = null;
       this.mixFile = null;
+      this.again = false;
       this.phase = "idle";
     },
     notify(text) {

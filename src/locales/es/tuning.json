@@ -3,7 +3,6 @@
     "preset": "Afinación",
     "custom": "Personalizada",
     "string": "Cuerda {n}",
-    "baseFrequency": "Frecuencia base (Hz)",
     "capo": "Cejilla"
   }
 }

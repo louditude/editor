@@ -2,15 +2,24 @@
   "app": {
     "processing": "Title of the busy dialog shown while a song is saved or imported.",
     "stopSplit": {
-      "newSong": "Browser confirm. Follows a sentence saying stems are still being split for the open song (\"it\" = that split).",
-      "openSong": "Browser confirm. Follows a sentence saying stems are still being split for the open song (\"it\" = that split).",
-      "saveWithMix": "Browser confirm. Follows a sentence saying stems are still being split; saving now keeps the full mix instead of the stems."
+      "newSong": "Dialog question. Follows a sentence saying stems are still being split for the open song (\"it\" = that split).",
+      "openSong": "Dialog question. Follows a sentence saying stems are still being split for the open song (\"it\" = that split).",
+      "saveWithMix": "Dialog question. Follows a sentence saying stems are still being split; saving now keeps the full mix instead of the stems.",
+      "newSongButton": "Action button: stop the stem split and start a new song.",
+      "openSongButton": "Action button: stop the stem split and open another song.",
+      "saveWithMixButton": "Action button: save now, the song keeps the full mix track.",
+      "keepButton": "Other button: the stem split goes on, nothing else happens.",
+      "waitButton": "Other button: do not save now, wait until the stems are added."
     },
     "closeSong": {
-      "newSong": "Browser confirm before New replaces the open song. {title} is the song's title (song data).",
-      "openSong": "Browser confirm before Open replaces the open song. {title} is the song's title (song data)."
+      "newSong": "Dialog text before New replaces the open song (under the title). {title} is the song's title (song data).",
+      "openSong": "Dialog text before Open replaces the open song (under the title). {title} is the song's title (song data).",
+      "newSongTitle": "Title of the dialog before New replaces the open song.",
+      "newSongButton": "Action button: close the open song and start a new one.",
+      "openSongTitle": "Title of the dialog before Open replaces the open song.",
+      "openSongButton": "Action button: close the open song and open another one."
     },
-    "confirmImportClearsSync": "Browser confirm before importing a new part. A sync point ties a bar of the score to a moment in the audio.",
+    "confirmImportClearsSync": "Dialog question before importing a new part. A sync point ties a bar of the score to a moment in the audio.",
     "savedWithWarnings": "Browser alert after saving; {warnings} is a bulleted list of problems (already translated).",
     "errors": {
       "openFailed": "{error} is a reason from the song loader.",
@@ -18,6 +27,29 @@
       "songsterrImportFailed": "{error} is a reason from the importer.",
       "psarcImportFailed": "PSARC = Rocksmith song file format, do not translate. {error} is a reason from the importer.",
       "unknown": "Used as {error} when the importer gave no reason."
+    },
+    "keepEditing": "Button of the editor's own question dialog: do nothing, stay on the open song.",
+    "importClearsSyncButton": "Action button after confirmImportClearsSync: remove the sync points and go on to the part import.",
+    "dontImport": "Other button after confirmImportClearsSync: no import, sync points stay.",
+    "draft": {
+      "title": "Question before saving a song with required checklist steps left.",
+      "noParts": "{steps} = a list of checklist step titles, one per line with a bullet. The file can be opened again in the editor.",
+      "unfinished": "{steps} = a list of checklist step titles, one per line with a bullet.",
+      "save": "The question's action button: saves the song anyway."
+    },
+    "splitSync": {
+      "title": "Question before a guitar split with 0 or 1 sync points (the split reads the guitar parts' notes).",
+      "noPoints": "First sentence of the question when the song has no sync point.",
+      "onePoint": "First sentence of the question when the song has one sync point.",
+      "message": "Follows noPoints / onePoint. \"Gets the sound that plays its notes\" = the split gives each guitar part the part of the recording that plays its notes.",
+      "split": "Action button: the notes are in time, start the split.",
+      "syncFirst": "The other button: closes the question so the user can add sync points."
+    },
+    "splitAgain": {
+      "title": "Question after \"Split again\" in the checklist.",
+      "message": "\"The first split\" = the stem split made earlier for this song.",
+      "confirm": "Action button.",
+      "cancel": "The other button: keeps the current tracks."
     }
   }
 }

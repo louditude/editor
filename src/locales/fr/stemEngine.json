@@ -2,10 +2,10 @@
   "stemEngine": {
     "install": {
       "starting": "Démarrage",
-      "installer": "Téléchargement de l’installateur",
-      "python": "Installation de Python",
-      "engine": "Téléchargement du moteur de séparation ({variant})",
-      "verify": "Vérification du moteur",
+      "installer": "Préparation (une seule fois)",
+      "python": "Préparation des composants",
+      "engine": "Téléchargement du séparateur de pistes ({variant})",
+      "verify": "Presque terminé",
       "bestModel": "Téléchargement du modèle meilleure qualité",
       "fastModel": "Téléchargement du modèle rapide",
       "ready": "Prêt"

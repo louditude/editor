@@ -5,6 +5,7 @@ status: stable
 code:
   - src/services/pianoPart/guitarToPiano.js
   - src/services/pianoPart/PianoPartService.js
+  - src/services/chords/ProjectChordService.js
   - src/components/Modals/GeneratePianoPart.vue
   - src/components/Modals/EditInstrument.vue
   - src/App.vue
@@ -16,7 +17,8 @@ related:
   - architecture/sheet-render.md
   - architecture/project-store.md
   - formats/notes-json.md
-last_verified: 2026-11-05 @ 628f946
+  - reference/chord-names.md
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # Piano Part from a Guitar Part
@@ -31,11 +33,11 @@ last_verified: 2026-11-05 @ 628f946
    - **Octave:** one octave up (default: as guitar music is written, `octaveShift` 12) or as the guitar sounds (0). Owner's idea: ask the author rather than fix it.
    - **Techniques**, only when the part has some: chips with the count of each, then **Map to piano** (default) or **Remove**. The question is asked only for the techniques the answer changes (bend, harmonic, palm mute, tremolo picking); with only slides, hammer-ons and the like the chips are shown and no question. Dead notes are always left out (they have no pitch).
 3. **Generate** (`generatePianoPart`, about 3 s for a 4-minute song):
-   1. `appendPianoTrack` (`guitarToPiano.js`) appends a two-staff piano track to the loaded alphaTab score: the guitar's staff 0 beat for beat (duration, dots, tuplets, grace type, dynamics, every voice), each note at its sounding pitch (`realValueWithoutHarmonic`) + `octaveShift`, folded by octaves into A0..C8. A note goes to the right hand (treble clef) from middle C (MIDI 60) up, otherwise to the left hand (bass clef); the other hand gets a rest of the same length. Ties stay ties when both notes land in the same hand and voice.
-   2. The score is exported as Guitar Pro 7 (`exportScoreGp7`) and loaded again, then `ScoreService.calculateData(…, PIANO, { useLoadedScore: true })` makes the notes, sheet pages and `sheet{i}.json` like any piano import.
+   1. `appendPianoTrack` (`guitarToPiano.js`) appends a two-staff piano track to the loaded alphaTab score: the guitar's staff 0 beat for beat (duration, dots, tuplets, grace type, dynamics, every voice), each note at its sounding pitch (`realValueWithoutHarmonic`) + the capo the score lacks (`pitchOffset`, `extraCapoFromProject`: a Songsterr part keeps its capo on the part, not in the score) + `octaveShift`, folded by octaves into A0..C8. Before 2026-11-06 a piano made from a Songsterr guitar with a capo came out lower by the capo. A note goes to the right hand (treble clef) from middle C (MIDI 60) up, otherwise to the left hand (bass clef); the other hand gets a rest of the same length. Ties stay ties when both notes land in the same hand and voice.
+   2. The **chord pass** (`applyImportChords`, `reference/chord-names.md`) names the new track's chords: the guitar's written names moved to concert pitch, chords found from the notes elsewhere. The score is exported as Guitar Pro 7 (`exportScoreGp7`) and loaded again, then `ScoreService.calculateData(…, PIANO, { useLoadedScore: true })` makes the notes, sheet pages and `sheet{i}.json` like any piano import.
    3. `addInstrument` adds **Piano (*guitar part name*)** after the other parts with the guitar's `audioIds` and `measures`, no presets (the game's default piano), a suggested difficulty and a loudness curve. `addInstrument` clears sync points; they are put back, and the notes are moved onto the project timing by the guitar part's own groups (`timeMapFromGroups`: `originalTime` → `time`, linear between groups), so the piano plays exactly where the guitar does. `notesOriginal` keeps score time.
    4. The project score file becomes `score.gp` (the export). The new track is appended, so every other part keeps its track number.
-4. The Part window of the new part opens (`EditInstrument` emits `open-part`, `App.openGeneratedPart`).
+4. The Part window of the new part opens (`EditInstrument` emits `open-part`, `App.openGeneratedPart`). When chords were found, the editor asks whether players see them (`ChordsFound.vue`).
 
 ## Techniques
 

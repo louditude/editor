@@ -1,20 +1,24 @@
 {
   "importPart": {
-    "title": "Importer une partie",
+    "title": "Importer des parties",
     "scoreFile": "Fichier de partition (GP, GP5, GPX, GP3, GP4, MusicXML)",
-    "scoreTrack": "Piste de la partition",
-    "type": "Type",
     "trackFallback": "Piste {n}",
-    "noAudioReference": "Aucune référence audio",
     "hideDynamics": "Masquer les nuances sur la partition (p, mf, f…)",
     "continue": "Continuer",
-    "import": "Importer",
     "errors": {
       "wrongMusicXml": "Fichier MusicXML incorrect",
       "readMusicXmlFailed": "Impossible de lire le fichier MusicXML",
       "noTracks": "Aucune piste trouvée dans le fichier",
       "parseFailed": "Impossible d’analyser le fichier : {error}",
       "importFailed": "Impossible d’importer la partie : {error}"
-    }
+    },
+    "introFile": "Un fichier Guitar Pro ou MusicXML avec les notes du morceau (tablatures). Chaque piste cochée devient une partie dans le jeu.",
+    "introTracks": "Cochez les pistes que vous voulez jouer dans le jeu. La voix et les pistes sans notes sont décochées au départ.",
+    "noNotes": "aucune note",
+    "alreadyPart": "déjà une partie",
+    "importCount": "Importer {count} partie | Importer {count} parties",
+    "progress": "Partie {index} sur {count} : {name}",
+    "type": "Type",
+    "bothHands": "les deux mains"
   }
 }

@@ -2,8 +2,8 @@
   "shell": {
     "closeConfirm": "Закрыть редактор?",
     "closeConfirmDetail": "Изменения после последнего сохранения будут потеряны.",
-    "closeButton": "Закрыть",
-    "cancelButton": "Отмена",
+    "closeButton": "Закрыть редактор",
+    "cancelButton": "Продолжить работу",
     "crashed": "Редактор перестал работать",
     "crashedDetail": "Причина: {reason}. Изменения после последнего сохранения потеряны.",
     "reloadButton": "Перезагрузить",

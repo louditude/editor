@@ -18,13 +18,15 @@ code:
   - src/components/AdvancedSection.vue
   - src/components/Modals/SplitStems.vue
   - src/components/Modals/IntroModal.vue
+  - src/components/Modals/QuestionDialog.vue
+  - src/services/askQuestion.js
   - src/composables/useWaveform.js
   - src/constants/instrumentTypes.js
 related:
   - architecture/process-model.md
   - flows/sync-points.md
   - flows/lighting-authoring.md
-last_verified: 2026-11-03 @ c55c6af
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # UI Theme, Layout & Song Checklist
@@ -49,7 +51,7 @@ Owner decisions (2026-10-29 Q&A): lanes like a DAW; the atmosphere of the VST; *
 
 ## Layout
 
-`App.vue`: `AppHeader` (sticky), then the **workspace** (only with a song open): `AppContent` and, when open, `SongChecklist` in a 300 px column (sticky). With no song the start page (`IntroModal`, a full-screen dialog over its own room backdrop) shows Open / New / Import PSARC / Import Songsterr as cards and takes a dropped `.sngzip` / `.psarc`; in Light the PSARC and Songsterr cards look like the others (no lock, not dimmed) and a click opens "Full version only".
+`App.vue`: `AppHeader` (sticky), then the **workspace** (only with a song open): `AppContent` and, when open, `SongChecklist` in a 300 px column (sticky). With no song the start page (`IntroModal`, a full-screen dialog over its own room backdrop) shows Open / New / Import PSARC / Import Songsterr as cards and takes a dropped `.sngzip` / `.psarc`; New (here or in the header) opens the New song dialogs over it (`NewSong.vue`, `flows/new-song.md`); in Light the PSARC and Songsterr cards look like the others (no lock, not dimmed) and a click opens "Full version only".
 
 `AppHeader`: logo + version, the song's title and artist (click = Song info), New, Open, Song info, Lights (the old "Edit Effects", opens `EditLights`), Checklist (toggle), **Save** (paint), the language button (`LanguageMenu`, also on the start page; `architecture/localization.md`), the website link (Light) or a debug menu (Full). When the buttons do not fit (a narrow window, a long language) they show only their icons, the label as a tooltip; Save keeps its label.
 
@@ -71,23 +73,15 @@ Owner decisions (2026-10-29 Q&A): lanes like a DAW; the atmosphere of the VST; *
 
 Owner, 2026-10-29: one word per thing. **Part** = a playable part for one instrument (the game says "Your Part"; the code still says instrument), **Score** = the Guitar Pro / MusicXML file a part comes from, **Track** = an audio file, **Song** = what is open (not "project"). Dialog titles: Part (was Edit Instrument), Import part, Audio track (Edit Audio), Add audio track (Import Audio), Song info (Edit Project), Lights (Edit Lighting Effects); the start page's Open song / New song.
 
+**Questions name their answers** (owner, 2026-11-09: people could not tell what OK and Cancel meant). No browser `confirm()`: `askQuestion({ title, message, confirm, cancel })` (`src/services/askQuestion.js`) shows `QuestionDialog.vue`, mounted once in `App.vue`, and resolves `true` for the action button. `confirm` is the action in words (Start a new song, Delete part, Remove sync points), `cancel` is what the other answer leaves you with (Keep editing, Keep part, Don't import). Esc or a click outside is the `cancel` answer. The desktop app's native close question has the same kind of buttons (Close the editor / Keep editing). `alert()` stays for messages with a single button.
+
 Settings most songs never need sit under a closed **Advanced** (`AdvancedSection.vue`, `v-show`, so a canvas inside stays drawable): Import PSARC's "Cut the silence before the music" and "Start beat shift"; Import part's "Hide dynamics marks"; the Part dialog's audio track references and loudness curve; Songsterr's "YouTube cookies".
 
 ## Song checklist
 
-`SongChecklist.vue`, open by default; the header's Checklist button toggles it and the choice is kept in `localStorage` (`louditude-editor.checklist-open`, read in a `try`: blocked storage just opens it again). Items, read from `projectStore` every render (`revision`, bumped by `App.vue` whenever a dialog closes, covers what the store does not report reactively):
+`SongChecklist.vue`, open by default; the header's Checklist button toggles it and the choice is kept in `localStorage` (`louditude-editor.checklist-open`, read in a `try`: blocked storage just opens it again). The steps, their order and rules: `flows/new-song.md` § The checklist. They are read from `projectStore` every render (`revision`, bumped by `App.vue` whenever a dialog closes, covers what the store does not report reactively).
 
-| Item | Done when | Button |
-|---|---|---|
-| Title and artist | both set | Edit song info |
-| Audio | a track | Add audio track |
-| Playable parts | a part | Import part |
-| Notes on the beat (optional) | a sync point | — (the hint explains Add sync) |
-| Cover and preview | both set | Add cover and preview |
-| Lyrics (optional) | a lyrics track | Edit lyrics |
-| Stage lights (optional) | more cues than the three defaults | Edit lights |
-
-The counter counts the required items; the bar all of them. **Save song** at the bottom saves like the header's Save. Each item opens to a one-line hint.
+The counter counts the required items; the bar all of them. **Save song** at the bottom saves like the header's Save. Each item opens to a hint and its button; the next required step left is open until the user picks another.
 
 ## Gotchas
 

@@ -1,6 +1,8 @@
 import { reactive } from "vue";
 import { DEFAULT_PROJECT_VERSION } from "@/constants/project";
-import { INSTRUMENT_TYPE_NAME } from "@/constants/instrumentTypes";
+import { INSTRUMENT_TYPE, INSTRUMENT_TYPE_NAME } from "@/constants/instrumentTypes";
+import { STANDARD_A4, clampSongA4 } from "@/constants/songPitch";
+import { hasBothHands, splitHandsByPitch, swapHands } from "@/services/pianoPart/hands";
 import { LYRICS_FILENAME, normalizeLyrics, normalizeLyricsTrack, resetLyricsToOriginal } from "@/services/LyricsService";
 
 function slugifyPresetCode(value, fallback) {
@@ -255,6 +257,17 @@ export const projectStore =
 
             _lyrics: { tracks: [] }, // lyrics.json, see services/LyricsService.js
 
+            /**
+             * What audio the song was made from (New song's first question, docs/flows/new-song.md):
+             * "stems" | "split" | "single", null when unknown (an older song). Saved as manifest `editor.kind`.
+             */
+            _songKind: null,
+            /**
+             * The mix a stem split replaced, kept until the song is closed (never saved): { file, songKey,
+             * beatsKey, splitGuitars, stemMoves }. A sync change after a guitar split offers to split again.
+             */
+            _splitSource: null,
+
             //components
             waveformComponent: null, // Waveform
             regionsComponent: null, // Waveform regions
@@ -303,6 +316,10 @@ export const projectStore =
                 if(!name) {
                     name = INSTRUMENT_TYPE_NAME[type] || "Piano";
                 }
+                // A part added at 440 to a song off 440 takes the song's A4 (one recording, one pitch; game ADR 0088)
+                if (!(Number.isFinite(hz) && hz > 0) || hz === STANDARD_A4) {
+                    hz = this.getSongA4();
+                }
                 this._instruments.push({
                     name,
                     type,
@@ -320,9 +337,24 @@ export const projectStore =
 //                    syncPoints: [],
                     measures,
                     sheetLayout: sheetInfo.sheetLayout || null,
-                    scoreTracks: Array.isArray(sheetInfo.scoreTracks) ? sheetInfo.scoreTracks : []
+                    scoreTracks: Array.isArray(sheetInfo.scoreTracks) ? sheetInfo.scoreTracks : [],
+                    // Song checklist (editor-only): the part's window was opened / its tracks were picked.
+                    reviewed: false,
+                    audioLinked: false,
                 });
                 this.setMultiSyncPoints([]);
+            },
+            getSongKind() {
+                return this._songKind;
+            },
+            setSongKind(kind) {
+                this._songKind = ["stems", "split", "single"].includes(kind) ? kind : null;
+            },
+            getSplitSource() {
+                return this._splitSource;
+            },
+            setSplitSource(source) {
+                this._splitSource = source && source.file instanceof Blob ? source : null;
             },
 
             getMetaSnapshot() {
@@ -442,6 +474,25 @@ export const projectStore =
                         .map((id) => (id > deletedIndex ? id - 1 : id));
                 });
             },
+            /**
+             * The song's A4 in Hz (the recording's pitch, game ADR 0088): the first guitar / bass part off 440, else
+             * any part off 440, else 440. The game reads it the same way (by part hash), so parts that disagree
+             * still give one value; Song info writes it back to every part with setSongA4.
+             */
+            getSongA4() {
+                const valid = (hz) => Number.isFinite(hz) && hz > 0;
+                const off = this._instruments.filter((i) => valid(i.hz) && Math.abs(i.hz - STANDARD_A4) > 0.005);
+                const strings = off.find((i) => i.type === INSTRUMENT_TYPE.GUITAR || i.type === INSTRUMENT_TYPE.BASS);
+                return (strings || off[0])?.hz ?? STANDARD_A4;
+            },
+            /** Every part takes the song's A4 (Hz, two decimals): one recording, one pitch. */
+            setSongA4(hz) {
+                const value = clampSongA4(hz);
+                this._instruments.forEach((instrument) => {
+                    instrument.hz = value;
+                });
+                return value;
+            },
             updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets = [], loudnessCurve = undefined, loudnessCurveSource = undefined) {
                 this._instruments[index].name = name;
                 this._instruments[index].difficulty = difficulty;
@@ -532,6 +583,22 @@ export const projectStore =
                         this.activeAudioID = active - 1;
                     }
                 }
+            },
+            /**
+             * Hands of a keys part (game ADR 0080), on the notes and their calibration copy alike.
+             * @param {number} index  instrument index
+             * @param {"swap"|"splitByPitch"} action  swap right and left / every note by pitch (middle C and up = right)
+             */
+            editInstrumentHands(index, action) {
+                const instrument = this._instruments[index];
+                if (!instrument) {
+                    return;
+                }
+                [instrument.notes, instrument.notesOriginal].forEach((groups) => {
+                    if (!Array.isArray(groups)) return;
+                    if (action === "swap") swapHands(groups);
+                    else if (action === "splitByPitch") splitHandsByPitch(groups);
+                });
             },
             deleteInstrument(index) {
                 this._instruments.splice(index,1);
@@ -626,6 +693,8 @@ export const projectStore =
                             hz: instrument.hz,
                             capo: instrument.capo,
                             difficulty: instrument.difficulty,
+                            // Keys part with notes of both hands (notes' `hand`): the game asks which hands to play.
+                            ...(hasBothHands(instrument.notes) ? { hands: true } : {}),
                             audioIds: normalizeInstrumentAudioIds(instrument),
                             loudnessCurve: instrument.loudnessCurve || null,
                             loudnessCurveSource: Array.isArray(instrument.loudnessCurveSource) ? instrument.loudnessCurveSource : [],
@@ -633,6 +702,9 @@ export const projectStore =
                             // Editor-only: score tracks the part was made from (tools/sheet-render re-renders from them).
                             ...(Array.isArray(instrument.scoreTracks) && instrument.scoreTracks.length
                                 ? { scoreTracks: instrument.scoreTracks.slice() } : {}),
+                            // Editor-only: the song checklist's "Check the parts" and "Which part plays over which track".
+                            ...(instrument.reviewed ? { reviewed: true } : {}),
+                            ...(instrument.audioLinked ? { audioLinked: true } : {}),
                             //measures: instrument.measures,
                            // syncPoints: instrument.syncPoints?instrument.syncPoints:[]
                     };
@@ -649,6 +721,8 @@ export const projectStore =
                     _beatsOriginal: JSON.parse(JSON.stringify(this._beatsOriginal)),
                     _multiSyncPoints: JSON.parse(JSON.stringify(this._multiSyncPoints)),
                     scoreFileName: this.getScoreFileName(),
+                    // Editor-only (the game ignores it): what audio the song was made from (the song checklist).
+                    ...(this._songKind ? { editor: { kind: this._songKind } } : {}),
                 }
             },
             applyProjectObject: async function (content) {
@@ -662,6 +736,7 @@ export const projectStore =
                 const zipManifest = JSON.parse(settingsData);
                 this.resetMeta();
                 this.updateMeta(zipManifest.manifestMeta || {});
+                this.setSongKind(zipManifest.editor?.kind);
 
                 this.setMultiSyncPoints(zipManifest._multiSyncPoints?zipManifest._multiSyncPoints:[]);
                 this.setBeatsOriginal(zipManifest._beatsOriginal?zipManifest._beatsOriginal:[]);
@@ -709,7 +784,9 @@ export const projectStore =
                         notesOriginal: trackJson.notesOriginal || [],
                         measures: trackJson.measures || [],
                         sheetLayout: null,
-                        scoreTracks: Array.isArray(value.scoreTracks) ? value.scoreTracks : []
+                        scoreTracks: Array.isArray(value.scoreTracks) ? value.scoreTracks : [],
+                        reviewed: value.reviewed === true,
+                        audioLinked: value.audioLinked === true,
                     });
                     let pushedIndex = this._instruments.length - 1;
                     // Sheet layout v2 (architecture/sheet-render.md)
@@ -793,6 +870,8 @@ export const projectStore =
                 this._scoreFile = null;
                 this._scoreFileName = null;
                 this._previewAudio = null;
+                this._songKind = null;
+                this._splitSource = null;
 
                 if(this.watchLoopComponent) {
                     clearInterval(this.watchLoopComponent);

@@ -23,13 +23,18 @@ export function resolveInstrumentTypeFromTrack(track, fallbackName = "") {
  * a piano written as separate left-hand and right-hand tracks; their notes are
  * merged and the sheets show them together. It needs the score already loaded
  * with all tracks (`useLoadedScore: true`).
+ *
+ * Capo: the part gets the staff's capo (Guitar Pro, the PSARC GP5) as it is; alphaTab keeps the open
+ * strings in the staff tuning and the capo in the notes' pitches. `extraCapo` is a capo the score does
+ * not carry (Songsterr: frets relative to the capo, no staff capo); it is added to the part's capo and
+ * lowers its open strings.
  */
 export async function importTrackToProject({
   source,
   trackIndex,
   trackIndexes = null,
   instrumentType,
-  capo = 0,
+  extraCapo = 0,
   trackName = "",
   presets = [],
   hz = 440,
@@ -49,9 +54,10 @@ export async function importTrackToProject({
   // A drum staff may still carry a default string tuning; drums have none.
   let tuning = Array.isArray(result?.tuning) && instrumentType !== INSTRUMENT_TYPE.DRUMS ? result.tuning : [];
 
-  if (capo > 0 && tuning.length > 0) {
-    tuning = tuning.map((value) => Math.max(0, Number(value) - capo));
+  if (extraCapo > 0 && tuning.length > 0) {
+    tuning = tuning.map((value) => Math.max(0, Number(value) - extraCapo));
   }
+  const capo = (Number(result?.capo) || 0) + (Number(extraCapo) || 0);
 
   projectStore.addInstrument(
     instrumentType,

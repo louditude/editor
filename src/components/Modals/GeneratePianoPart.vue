@@ -54,6 +54,7 @@
 <script>
 import { GUITAR_TECHNIQUES } from "@/services/pianoPart/guitarToPiano";
 import { generatePianoPart, inspectGuitarPart } from "@/services/pianoPart/PianoPartService";
+import { askAboutFoundChords } from "@/services/chords/chordQuestion";
 
 export default {
   props: {
@@ -115,12 +116,13 @@ export default {
       this.busy = true;
       this.error = "";
       try {
-        const { instrumentIndex } = await generatePianoPart(this.instrumentIndex, {
+        const { instrumentIndex, chords } = await generatePianoPart(this.instrumentIndex, {
           octaveShift: this.octaveShift,
           techniques: this.techniques,
         });
         this.busy = false;
         this.$emit("generated", instrumentIndex);
+        askAboutFoundChords(chords);
       } catch (error) {
         console.error("Piano part generation failed", error);
         this.generateFailed = true;

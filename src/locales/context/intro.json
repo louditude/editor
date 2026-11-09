@@ -8,7 +8,7 @@
     },
     "new": {
       "title": "Start page card title, in capitals, card ~200 px wide.",
-      "text": "Card subtitle: a new song starts from the user's own audio recording."
+      "text": "Card subtitle: what the user needs to make a new song: an audio file (not a microphone recording) and a notes file. MP3, Guitar Pro and MusicXML stay as they are."
     },
     "psarc": {
       "title": "Start page card title, in capitals. PSARC = Rocksmith's song file format, do not translate.",

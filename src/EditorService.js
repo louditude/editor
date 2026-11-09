@@ -9,6 +9,7 @@ import { encodeStemToOgg } from "@/utils/stemEncoding";
 import { LYRICS_FILENAME, lyricsToSaveObject } from "@/services/LyricsService";
 import { refreshPresetLoudness } from "@/services/PresetLoudnessService";
 import { refreshSongLength } from "@/services/SongLengthService";
+import { ensurePreview } from "@/services/PreviewService";
 import { songLengthWarnings } from "@/utils/songLength";
 import { t } from "@/i18n/t";
 import {
@@ -162,6 +163,9 @@ async function buildProjectZipFromStore() {
 
     // presets[].loudness from the current timestamps (decoded stems are cached for the session)
     await refreshPresetLoudness();
+
+    // No preview picked: cut one from the song (the song list plays nothing without it).
+    await ensurePreview();
 
     const zip = new JSZip();
     zip.file("manifest.json", JSON.stringify(projectStore.getSaveObject(), null, 2));

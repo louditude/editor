@@ -49,6 +49,37 @@
             @close="showGeneratePiano = false"
             @generated="onPianoGenerated"
         />
+        <!-- Hands of a keys part (notes' `hand`, game ADR 0080) -->
+        <div v-if="type === INSTRUMENT_TYPE.PIANO" class="mb-4">
+          <div class="text-body-2 font-weight-medium mb-1">{{ $t("editPart.hands.title") }}</div>
+          <div class="text-caption mb-2">
+            {{ handCounts.right && handCounts.left
+              ? $t("editPart.hands.summary", { right: handCounts.right, left: handCounts.left })
+              : $t("editPart.hands.none") }}
+          </div>
+          <div class="text-caption mb-2">{{ $t("editPart.hands.help") }}</div>
+          <v-btn
+              variant="outlined"
+              class="mr-2 mb-2"
+              :disabled="saving || !handCounts.right || !handCounts.left"
+              @click="queueHandsAction('swap')"
+          >
+            <v-icon start icon="mdi-swap-horizontal"></v-icon>
+            {{ $t("editPart.hands.swap") }}
+          </v-btn>
+          <v-btn
+              variant="outlined"
+              class="mb-2"
+              :disabled="saving"
+              :title="$t('editPart.hands.splitHelp')"
+              @click="queueHandsAction('splitByPitch')"
+          >
+            <v-icon start icon="mdi-arrow-split-vertical"></v-icon>
+            {{ $t("editPart.hands.splitByPitch") }}
+          </v-btn>
+          <div class="text-caption">{{ $t("editPart.hands.splitHelp") }}</div>
+          <div v-if="handsActions.length" class="text-caption text-warning">{{ $t("editPart.hands.pending") }}</div>
+        </div>
 
         <!-- Presets Section (drum parts have no tone presets) -->
         <template v-if="hasPresets">
@@ -236,6 +267,8 @@ import GuitarTuningSelector from "@/components/GuitarTuningSelector.vue";
 import PresetChainEditor from "@/components/PresetChainEditor.vue";
 import AdvancedSection from "@/components/AdvancedSection.vue";
 import GeneratePianoPart from "@/components/Modals/GeneratePianoPart.vue";
+import { countHands, HAND_SPLIT_MIDI } from "@/services/pianoPart/hands";
+import { askQuestion } from "@/services/askQuestion";
 import {
   FALLBACK_TARGET_LUFS,
   generateInstrumentLoudnessCurve,
@@ -284,6 +317,8 @@ export default {
       saving: false,
       loudnessError: "",
       showGeneratePiano: false,
+      // Hand edits made on Save, in order ("swap" / "splitByPitch"): Cancel leaves the notes alone.
+      handsActions: [],
       FALLBACK_TARGET_LUFS,
       INSTRUMENT_TYPE,
     };
@@ -306,6 +341,24 @@ export default {
         { text: this.$t("editPart.difficultyLevels.hard"), value: 3 },
         { text: this.$t("editPart.difficultyLevels.expert"), value: 4 },
       ];
+    },
+    /** Notes per hand after the queued hand edits. */
+    handCounts() {
+      const notes = projectStore._instruments[this.instrumentIndex]?.notes;
+      let counts = countHands(notes);
+      this.handsActions.forEach((action) => {
+        if (action === "swap") {
+          counts = { right: counts.left, left: counts.right };
+        } else if (action === "splitByPitch") {
+          counts = { right: 0, left: 0 };
+          (notes || []).forEach((group) => (group?.g || []).forEach((note) => {
+            if (Number(note?.midi) >= HAND_SPLIT_MIDI) counts.right += 1;
+            else counts.left += 1;
+          }));
+          if (!counts.right || !counts.left) counts = { right: 0, left: 0 };
+        }
+      });
+      return counts;
     },
     /** Drum parts play no tone preset chain. */
     hasPresets() {
@@ -378,6 +431,7 @@ export default {
           ? [...instrument.loudnessCurveSource]
           : [];
         this.loudnessError = "";
+        this.handsActions = [];
         this.$nextTick(() => this.drawLoudnessCurve());
       } else {
         this.revokeAudioPreviewUrl();
@@ -402,6 +456,9 @@ export default {
       this.showGeneratePiano = false;
       this.revokeAudioPreviewUrl();
       this.$emit("open-part", index);
+    },
+    queueHandsAction(action) {
+      this.handsActions = [...this.handsActions, action];
     },
     analysisAudioIds() {
       return resolveAnalysisAudioIds(this.audioIds, projectStore._audios);
@@ -501,29 +558,35 @@ export default {
     },
     tuningUpdate(value) {
       this.tuning = value.tuning;
-      // An emptied field gave NaN (saved as null); Hz is kept in the selector's 400-480 range.
-      const hz = parseInt(value.hz, 10);
+      // An emptied field gave NaN (saved as null). A4 (hz) is the song's, set in Song info (game ADR 0088): kept as is.
       const capo = parseInt(value.capo, 10);
-      this.hz = Number.isFinite(hz) && hz >= 400 && hz <= 480 ? hz : 440;
       this.capo = Number.isFinite(capo) && capo >= 0 && capo <= 24 ? capo : 0;
     },
-    deleteInstrument() {
-      if (!confirm(this.$t("editPart.confirmDelete"))) {
+    async deleteInstrument() {
+      const sure = await askQuestion({
+        message: this.$t("editPart.confirmDelete"),
+        confirm: this.$t("editPart.deletePartButton"),
+        cancel: this.$t("editPart.keepPartButton"),
+      });
+      if (!sure) {
         return;
       }
 
       const isLastInstrument = projectStore.getInstruments().length === 1;
       const hasScoreFile = Boolean(projectStore.getScoreFile());
 
+      // Ask about the score file before anything is deleted: this window would render a part that
+      // is gone while the question is open. Only asked when the last part goes.
+      const shouldRemoveFile = isLastInstrument && hasScoreFile && await askQuestion({
+        message: this.$t("editPart.confirmRemoveScore"),
+        confirm: this.$t("editPart.removeScoreButton"),
+        cancel: this.$t("editPart.keepScoreButton"),
+      });
+
       projectStore.deleteInstrument(this.instrumentIndex);
       projectStore.activeInstrument = -1;
-
-      // Ask the user about removing the associated score file when the last instrument is gone.
-      if (isLastInstrument && hasScoreFile) {
-        const shouldRemoveFile = confirm(this.$t("editPart.confirmRemoveScore"));
-        if (shouldRemoveFile) {
-          projectStore.setScoreFile(null);
-        }
+      if (shouldRemoveFile) {
+        projectStore.setScoreFile(null);
       }
 
       this.revokeAudioPreviewUrl();
@@ -627,6 +690,8 @@ export default {
         this.loudnessCurve,
         this.loudnessCurveSource
       );
+      this.handsActions.forEach((action) => projectStore.editInstrumentHands(instrumentIndex, action));
+      this.handsActions = [];
       this.$emit("close");
     },
     preparePresetsForEditing(rawPresets) {

@@ -51,6 +51,7 @@ export function isElectronSongsterrAvailable() {
  *   installYtDlp: () => Promise<{ ok: boolean, file?: string, error?: string }>,
  *   pickAudioFile: () => Promise<{ ok: boolean, file?: string | null, name?: string, error?: string }>,
  *   overview: (url: string) => Promise<{ ok: boolean, overview?: object, error?: string }>,
+ *   compareTracks: (songId: number) => Promise<{ ok: boolean, tracks?: Array<object>, cancelled?: boolean, error?: string }>,
  *   prepare: (payload: object) => Promise<object>,
  *   onProgress: (callback: (message: string) => void) => () => void,
  * }}

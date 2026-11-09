@@ -4,11 +4,20 @@
     "stopSplit": {
       "newSong": "L’arrêter et commencer un nouveau morceau ?",
       "openSong": "L’arrêter et ouvrir un autre morceau ?",
-      "saveWithMix": "Enregistrer maintenant avec le mix complet ? Enregistrez à nouveau une fois les stems ajoutés."
+      "saveWithMix": "Enregistrer maintenant avec le mix complet ? Enregistrez à nouveau une fois les stems ajoutés.",
+      "newSongButton": "Arrêter et commencer un nouveau morceau",
+      "openSongButton": "Arrêter et ouvrir un autre morceau",
+      "saveWithMixButton": "Enregistrer avec le mix complet",
+      "keepButton": "Continuer la séparation",
+      "waitButton": "Attendre les stems"
     },
     "closeSong": {
-      "newSong": "Commencer un nouveau morceau ? « {title} » sera fermé et tout ce qui n’a pas été enregistré sera perdu.",
-      "openSong": "Ouvrir un autre morceau ? « {title} » sera fermé et tout ce qui n’a pas été enregistré sera perdu."
+      "newSong": "« {title} » sera fermé et tout ce qui n’a pas été enregistré sera perdu.",
+      "openSong": "« {title} » sera fermé et tout ce qui n’a pas été enregistré sera perdu.",
+      "newSongTitle": "Commencer un nouveau morceau ?",
+      "newSongButton": "Commencer un nouveau morceau",
+      "openSongTitle": "Ouvrir un autre morceau ?",
+      "openSongButton": "Ouvrir un autre morceau"
     },
     "confirmImportClearsSync": "Continuer ? Tous les points de synchro seront supprimés. Les notes et les positions des temps reprendront leurs valeurs par défaut.",
     "savedWithWarnings": "Le morceau a été enregistré. Vérifiez les points suivants :\n\n{warnings}",
@@ -18,6 +27,29 @@
       "songsterrImportFailed": "Échec de l’import depuis Songsterr : {error}",
       "psarcImportFailed": "Échec de l’import du PSARC : {error}",
       "unknown": "Erreur inconnue"
+    },
+    "keepEditing": "Continuer à éditer",
+    "importClearsSyncButton": "Supprimer les points de synchro",
+    "dontImport": "Ne pas importer",
+    "draft": {
+      "title": "Enregistrer comme brouillon ?",
+      "noParts": "Le jeu ne peut pas encore jouer ce morceau : il n’a aucune partie.\n\nÉtapes restantes :\n{steps}\n\nEnregistrez-le maintenant et rouvrez le fichier dans l’éditeur plus tard pour continuer.",
+      "unfinished": "Étapes restantes :\n{steps}\n\nLe jeu peut jouer le morceau, mais peut-être pas encore correctement. Enregistrez-le maintenant et rouvrez le fichier dans l’éditeur plus tard pour continuer.",
+      "save": "Enregistrer le brouillon"
+    },
+    "splitSync": {
+      "title": "Les notes correspondent-elles à l’enregistrement ?",
+      "noPoints": "Vous n’avez encore ajouté aucun point de synchro.",
+      "onePoint": "Le morceau n’a pour l’instant qu’un seul point de synchro.",
+      "message": "Pour distinguer les guitares, l’éditeur suit vos notes : chaque partie de guitare reçoit le son qui joue ses notes. Si les notes sont en avance ou en retard sur l’enregistrement, les guitares se mélangent. Avez-vous fini la synchro ?",
+      "split": "Oui, elles correspondent — séparer",
+      "syncFirst": "Synchroniser d’abord"
+    },
+    "splitAgain": {
+      "title": "Séparer à nouveau le morceau ?",
+      "message": "L’éditeur sépare à nouveau l’enregistrement d’origine, pour que les pistes de guitare suivent les notes telles qu’elles sont maintenant. Les nouvelles pistes remplacent celles de la première séparation. Cela prend quelques minutes.",
+      "confirm": "Séparer à nouveau",
+      "cancel": "Pas maintenant"
     }
   }
 }

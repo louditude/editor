@@ -27,14 +27,7 @@
 
   </v-row>
 
-  <v-text-field
-      :label="$t('tuning.baseFrequency')"
-      v-model="baseFrequency"
-      type="number"
-      min="400"
-      max="480"
-      @input="updateSettings"
-  />
+  <!-- A4 (Hz) is the song's, set once in Song info (game ADR 0088); the part keeps it unchanged here -->
   <v-text-field
       :label="$t('tuning.capo')"
       v-model="capo"

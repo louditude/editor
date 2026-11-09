@@ -1,20 +1,24 @@
 {
   "importPart": {
-    "title": "Імпорт партії",
+    "title": "Імпорт партій",
     "scoreFile": "Файл партитури (GP, GP5, GPX, GP3, GP4, MusicXML)",
-    "scoreTrack": "Доріжка в партитурі",
-    "type": "Тип",
     "trackFallback": "Доріжка {n}",
-    "noAudioReference": "Без прив’язки до аудіо",
     "hideDynamics": "Сховати позначки динаміки в нотному записі (p, mf, f…)",
     "continue": "Далі",
-    "import": "Імпортувати",
     "errors": {
       "wrongMusicXml": "Неправильний файл MusicXML",
       "readMusicXmlFailed": "Не вдалося прочитати файл MusicXML",
       "noTracks": "У файлі не знайдено доріжок",
       "parseFailed": "Не вдалося розібрати файл: {error}",
       "importFailed": "Не вдалося імпортувати партію: {error}"
-    }
+    },
+    "introFile": "Файл Guitar Pro або MusicXML з нотами пісні (табами). Кожна доріжка, яку Ви позначите, стане партією в грі.",
+    "introTracks": "Позначте доріжки, які хочете грати в грі. Вокал і доріжки без нот спершу не позначені.",
+    "noNotes": "немає нот",
+    "alreadyPart": "уже є партією",
+    "importCount": "Імпортувати {count} партію | Імпортувати {count} партії | Імпортувати {count} партій",
+    "progress": "Партія {index} із {count}: {name}",
+    "type": "Тип",
+    "bothHands": "обидві руки"
   }
 }

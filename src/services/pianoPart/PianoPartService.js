@@ -13,6 +13,7 @@ import { detectScoreTracks } from "@/services/sheet/sheetLayout";
 import { suggestDifficultyLevel } from "@/services/difficulty/DifficultyEstimator";
 import { generateInstrumentLoudnessCurve } from "@/utils/loudnessAnalysis";
 import { t } from "@/i18n/t";
+import { applyImportChords, extraCapoFromProject } from "@/services/chords/ProjectChordService";
 import {
   appendPianoTrack,
   applyTimeMap,
@@ -79,7 +80,8 @@ export async function inspectGuitarPart(instrumentIndex) {
  *
  * @param {number} instrumentIndex - the guitar part
  * @param {{ octaveShift: number, techniques: 'map'|'remove' }} options
- * @returns {Promise<{ instrumentIndex: number, stats: object }>}
+ * @returns {Promise<{ instrumentIndex: number, stats: object, chords: object }>} `chords`: the chord pass
+ *   summary (the new part gets the song's chord names in concert pitch, src/services/chords)
  */
 export async function generatePianoPart(instrumentIndex, options) {
   const guitar = guitarInstrument(instrumentIndex);
@@ -88,10 +90,17 @@ export async function generatePianoPart(instrumentIndex, options) {
   let result;
   let stats;
   let scoreBytes;
+  let chords;
   try {
     const { score, trackIndex } = await loadGuitarTrack(guitar);
-    const appended = appendPianoTrack(score, trackIndex, { ...options, name });
+    // A Songsterr part keeps its capo on the part, not in the score: the piano plays the sounding pitch.
+    const extraCapo = extraCapoFromProject(score);
+    const appended = appendPianoTrack(score, trackIndex, { ...options, name, pitchOffset: extraCapo.get(trackIndex) || 0 });
     stats = appended.stats;
+    // The song's chord names on the new track (concert pitch), before the export the part is made from.
+    chords = applyImportChords(score, [{ trackIndexes: [appended.trackIndex], type: INSTRUMENT_TYPE.PIANO }], {
+      extraCapoByTrack: extraCapo,
+    }).summary;
     scoreBytes = exportScoreGp7(score);
 
     const buffer = scoreBytes.buffer.slice(scoreBytes.byteOffset, scoreBytes.byteOffset + scoreBytes.byteLength);
@@ -137,5 +146,5 @@ export async function generatePianoPart(instrumentIndex, options) {
     console.warn("Loudness curve generation failed for the piano part:", error);
   }
 
-  return { instrumentIndex: index, stats };
+  return { instrumentIndex: index, stats, chords };
 }

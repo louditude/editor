@@ -13,21 +13,45 @@
       },
       "audio": {
         "title": "Checklist step: the song's audio tracks.",
-        "hint": "Stems = separate audio tracks per instrument. \"Part\" = a playable instrument part.",
-        "action": "Button inside the opened step."
+        "action": "Button inside the opened step.",
+        "hint": {
+          "stems": "Opened step \"Audio\" when the song is made of separate instrument tracks. Lanes = the track rows on the left of the editor.",
+          "split": "Opened step \"Audio\" when the song is one file the editor will split into instruments (stems).",
+          "single": "Opened step \"Audio\" when the song is one file kept as it is: the game cannot mute the player's part."
+        }
       },
       "parts": {
-        "title": "Checklist step. \"Part\" = a playable instrument part (guitar, bass, keys, drums).",
-        "hint": "Guitar Pro and MusicXML are file formats: do not translate. Arrangement = what the game calls a playable part.",
-        "action": "Button inside the opened step."
+        "title": "Checklist step: the score file (tabs) the parts come from.",
+        "hint": "Guitar Pro and MusicXML are file formats: do not translate. \"Tick\" = check the box of a score track in the import dialog.",
+        "action": "Button inside the opened step; opens the notes import dialog.",
+        "actionMore": "The same button once the song has parts."
+      },
+      "checkParts": {
+        "title": "Optional checklist step: open each part's window to look at its name, difficulty and sound.",
+        "hint": "Above one button per part (the part's name).",
+        "hintNoParts": "The same step while the song has no parts yet."
+      },
+      "link": {
+        "title": "Checklist step (separate tracks only): which audio tracks each part plays over.",
+        "hint": "\"Turns its tracks down\" = the game mutes those audio tracks while the player plays the part.",
+        "action": "Button inside the opened step; opens the parts' tracks dialog."
       },
       "sync": {
         "title": "Checklist step: lining the score's notes up with the recording (sync points).",
-        "hint": "{addSync} = the transport button's label (transport.addSync)."
+        "hint": "{addSync} = the transport button's label (transport.addSync). Hit = the drum or note attack heard in the recording."
+      },
+      "split": {
+        "title": "Checklist step (one file to split only): stem separation of the song.",
+        "hint": "Shown before the split.",
+        "hintDone": "Shown after the split.",
+        "hintAgain": "Shown when sync points changed after a guitar split: the guitar tracks were made from the old note times.",
+        "action": "Button inside the opened step; opens the split dialog.",
+        "actionAgain": "Button inside the opened step; splits the kept original file again."
       },
       "cover": {
         "title": "Checklist step. Cover = album art; preview = a short audio clip the game plays in the song list.",
-        "action": "Button inside the opened step."
+        "action": "Button inside the opened step.",
+        "hint": "Preview = a 30-second audio clip; \"cuts one\" = makes it from the song's audio automatically when saving."
       },
       "lyrics": {
         "title": "Checklist step.",

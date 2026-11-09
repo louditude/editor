@@ -7,6 +7,7 @@ import { ScoreLoaderService } from './ScoreLoaderService.js';
 import { ScoreDataExtractor } from './ScoreDataExtractor.js';
 import { listScoreLyricsSources, lyricsFromScoreTrack } from './LyricsService.js';
 import { mergeNoteGroups } from '@/utils/mergeNoteGroups';
+import { assignTrackHands, finalizeHands } from '@/services/pianoPart/hands';
 import { projectStore } from '@/store/project';
 import { renderSheetBrowser } from './sheet/sheetRenderBrowser.js';
 import { buildSheetLayout } from './sheet/sheetLayout.js';
@@ -50,7 +51,8 @@ export class ScoreService {
    * @param {string|ArrayBuffer} source - URL or ArrayBuffer of the score file
    * @param {number} trackID - track index (0-based)
    * @param {number} instrumentType - instrument type (1 = Guitar, 2 = Bass, 0 = Piano)
-   * @returns {Promise<object>} notes, sheets, sheetLayout, scoreTracks, tuning, measures, beats
+   * @returns {Promise<object>} notes, sheets, sheetLayout, scoreTracks, tuning, capo, measures, beats
+   *   (`capo`: the staff's capo; alphaTab keeps the open strings in `tuning` and the capo in the notes' pitches)
    */
   async calculateData(source, trackID, instrumentType, options = {}) {
     const { useLoadedScore = false } = options;
@@ -98,6 +100,7 @@ export class ScoreService {
         // Fix MIDI notes using the extracted tuning
         notes = this.fixMidiNotes(notes, tuning);
       }
+      finalizeHands(notes, instrumentType);
 
       // Sheet pages + sheet layout (only this track is drawn).
       // scoreTracks is recorded only when the whole score is loaded, so the index is the file's.
@@ -110,6 +113,7 @@ export class ScoreService {
         sheetLayout: sheet.sheetLayout,
         scoreTracks: scoreTracks[trackID] === track ? [trackID] : [],
         tuning,
+        capo: Number(track.staves?.[0]?.capo) || 0,
         measures,
         beats
       };
@@ -151,7 +155,7 @@ export class ScoreService {
    *
    * @param {number[]} trackIDs - score track indices, in display order
    * @param {number} instrumentType - 0 = Piano, 1 = Guitar, 2 = Bass
-   * @returns {Promise<object>} notes, sheets, sheetLayout, scoreTracks, tuning, measures, beats
+   * @returns {Promise<object>} notes, sheets, sheetLayout, scoreTracks, tuning, capo, measures, beats
    */
   async calculateMergedData(trackIDs, instrumentType) {
     const api = this.loader.getApi();
@@ -174,7 +178,8 @@ export class ScoreService {
         : trackNotes;
     });
 
-    const notes = mergeNoteGroups(perTrack);
+    assignTrackHands(perTrack, tracks.map((track) => track.name));
+    const notes = finalizeHands(mergeNoteGroups(perTrack), instrumentType);
     let tuning = this.extractor.extractTuning(tracks[0]);
     if (!tuning || tuning.length === 0) {
       tuning = this.detectTuning(notes, instrumentType);
@@ -190,6 +195,7 @@ export class ScoreService {
       sheetLayout: sheet.sheetLayout,
       scoreTracks: trackIDs.slice(),
       tuning,
+      capo: Number(tracks[0].staves?.[0]?.capo) || 0,
       measures,
       beats
     };

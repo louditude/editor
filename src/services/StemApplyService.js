@@ -32,6 +32,8 @@ function stemRole(name) {
  *
  * The mix is found by identity (`mixFile` is the File the import added). When it is gone (the
  * track was deleted, another project was opened or the project was reloaded), nothing changes.
+ * `replaceAll` (a split again from the mix an earlier split kept, projectStore.getSplitSource()): the mix is
+ * not in the project; the stems replace every audio track.
  *
  * @param {object} params
  * @param {Record<string, Uint8Array|Blob>} params.stems stem engine output by lowercase name
@@ -41,9 +43,10 @@ function stemRole(name) {
  *   guitarOther?: Uint8Array|Blob|null, other?: Uint8Array|Blob|null }|null} [params.guitars]
  *   guitar split: tracks; per entry of `guitarParts` (instrument indices) the indices of its tracks
  * @param {Record<string, string>} [params.stemMoves] stem engine names: the moved stem -> its target
+ * @param {boolean} [params.replaceAll] the stems replace every audio track (a split again)
  * @returns {boolean} whether the stems were applied
  */
-export function applyStemsToProject({ stems, mixFile, songKey, guitars = null, stemMoves = {} }) {
+export function applyStemsToProject({ stems, mixFile, songKey, guitars = null, stemMoves = {}, replaceAll = false }) {
   const missing = STEM_ENGINE_NAMES.filter((name) => !stems?.[name] && !stemMoves[name]);
   if (missing.length) {
     throw new Error(t("stems.errors.missingStems", { stems: missing.join(", ") }, missing.length));
@@ -51,15 +54,19 @@ export function applyStemsToProject({ stems, mixFile, songKey, guitars = null, s
   if (guitars && !guitars.tracks?.length) {
     throw new Error(t("stems.errors.noGuitarTracks"));
   }
-  const mixIndex = projectStore.getAudios().findIndex((audio) => audio.file === mixFile);
-  if (mixIndex < 0) {
+  const mixIndex = replaceAll ? -1 : projectStore.getAudios().findIndex((audio) => audio.file === mixFile);
+  if (!replaceAll && mixIndex < 0) {
     return false;
   }
-  const mixWasActive = projectStore.getActiveAudioId() === mixIndex;
+  const mixWasActive = replaceAll || projectStore.getActiveAudioId() === mixIndex;
 
-  projectStore._audios.splice(mixIndex, 1);
+  // From the last: every removal shifts the parts', lyrics' and light cues' track indices after it.
+  const removed = replaceAll ? projectStore.getAudios().map((_, index) => index).reverse() : [mixIndex];
+  removed.forEach((index) => {
+    projectStore._audios.splice(index, 1);
+    projectStore.remapInstrumentAudioIdsAfterAudioDeleted(index);
+  });
   projectStore.clearVolumes();
-  projectStore.remapInstrumentAudioIdsAfterAudioDeleted(mixIndex);
 
   /** role -> audio indices it became (Guitar: one or more tracks) */
   const roleTracks = {};

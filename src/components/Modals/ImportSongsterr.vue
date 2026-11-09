@@ -87,6 +87,27 @@
             </tbody>
           </v-table>
 
+          <template v-if="comparing">
+            <v-progress-linear indeterminate class="mt-2"></v-progress-linear>
+            <div class="text-caption text-medium-emphasis mt-1">{{ $t("importSongsterr.comparing") }}</div>
+          </template>
+          <p v-else-if="comparisonFailed" class="text-caption text-medium-emphasis mt-2">{{ $t("importSongsterr.compareFailed") }}</p>
+
+          <div v-if="suggestionRows.length" class="mt-4">
+            <div class="text-subtitle-2">{{ $t("importSongsterr.suggestionsHeading") }}</div>
+            <p class="text-caption text-medium-emphasis mb-1">{{ $t("importSongsterr.suggestionsHint") }}</p>
+            <v-checkbox
+              v-for="suggestion in suggestionRows"
+              :key="suggestion.key"
+              :model-value="suggestion.applied"
+              :label="suggestion.label"
+              density="compact"
+              hide-details
+              :disabled="loading"
+              @update:model-value="toggleSuggestion(suggestion, $event)"
+            ></v-checkbox>
+          </div>
+
           <div class="mt-4">
             <div class="text-subtitle-2 mb-1">{{ $t("importSongsterr.partsHeading", { count: parts.length }) }}</div>
             <p v-if="!parts.length" class="text-body-2 text-medium-emphasis">{{ $t("importSongsterr.nothingSelected") }}</p>
@@ -94,10 +115,32 @@
               {{ index + 1 }}. {{ part.label }}
               <span class="text-medium-emphasis">
                 · {{ kindLabel(part.kind) }}
-                · {{ part.partIds.length > 1
-                  ? $t("importSongsterr.mergedTracks", { tracks: part.partIds.map((id) => `#${id}`).join(" + ") })
-                  : $t("importSongsterr.singleTrack", { track: part.partIds[0] }) }}
+                · {{ partSourceText(part) }}
               </span>
+              <div v-if="part.plan" class="ml-4">
+                <div class="text-caption text-medium-emphasis">{{ barsSummary(part) }}</div>
+                <div v-if="!part.plan.conflicts.length" class="text-caption text-medium-emphasis">{{ $t("importSongsterr.noSharedBars") }}</div>
+                <v-alert v-else type="warning" density="compact" class="mt-1">
+                  <div>{{ $t("importSongsterr.sharedBars", { count: part.plan.conflictBars }, part.plan.conflictBars) }}</div>
+                  <div v-if="part.losesMost" class="mt-1">{{ $t("importSongsterr.losesMost") }}</div>
+                  <div class="bar-conflicts mt-1">
+                    <div v-for="conflict in part.plan.conflicts" :key="conflict.startBar" class="bar-conflict">
+                      <span>{{ conflictLabel(conflict) }}</span>
+                      <v-select
+                        :model-value="conflict.winner"
+                        :items="conflictItems(conflict)"
+                        item-title="title"
+                        item-value="value"
+                        density="compact"
+                        variant="underlined"
+                        hide-details
+                        :disabled="loading"
+                        @update:model-value="chooseWinner(part, conflict, $event)"
+                      ></v-select>
+                    </div>
+                  </div>
+                </v-alert>
+              </div>
             </div>
           </div>
 
@@ -217,6 +260,8 @@ import { INSTRUMENT_TYPE } from '@/constants/instrumentTypes';
 import AdvancedSection from '@/components/AdvancedSection.vue';
 import StemMoveOptions from '@/components/StemMoveOptions.vue';
 import { errorText, resultError } from '@/i18n/errors';
+import { markRaw } from 'vue';
+import { losesMost, mergesByBars, planBarMerge, suggestBarMerges, tracksFit } from '@/songsterr/barMerge';
 
 /** Manifest instrument codes, shared by the editor and the game (src/constants/instrumentTypes.js). */
 const TYPE_BY_KIND = {
@@ -288,6 +333,12 @@ export default {
       tools: null,
       overview: null,
       rows: [],
+      /** The song's guitars and basses bar by bar (barMerge.js compareEntries), not reactive: read many times. */
+      comparison: null,
+      comparing: false,
+      comparisonFailed: false,
+      /** Part key (its partIds joined) -> conflict `startBar` -> the partId that plays it. */
+      barChoices: {},
       videoId: null,
       splitStems: isElectronStemSplitAvailable(),
       splitGuitars: isElectronStemSplitAvailable(),
@@ -315,6 +366,23 @@ export default {
       const count = Math.max(1, this.rows.filter((row) => row.supported).length);
       return Array.from({ length: count }, (_, index) => index + 1);
     },
+    comparisonById() {
+      return new Map((this.comparison || []).map((track) => [track.partId, track]));
+    },
+    /** Merges the comparison suggests, whether applied or not. */
+    suggestionRows() {
+      if (!this.comparison?.length) return [];
+      const rowById = new Map(this.rows.map((row) => [row.partId, row]));
+      return suggestBarMerges(this.comparison, this.preferredTracks()).map((suggestion) => {
+        const rows = suggestion.partIds.map((partId) => rowById.get(partId));
+        return {
+          key: suggestion.partIds.join('+'),
+          partIds: suggestion.partIds,
+          label: rows.map((row) => this.trackLabel(row)).join(' + '),
+          applied: rows.every((row) => row.checked && row.part === rows[0].part),
+        };
+      });
+    },
     /** Checked rows grouped by part number, in part-number order. */
     parts() {
       const byPart = new Map();
@@ -332,12 +400,22 @@ export default {
             .get(number)
             .slice()
             .sort((a, b) => (a.hand === 'right' ? -1 : 0) - (b.hand === 'right' ? -1 : 0));
-          const head = members[0];
           const kinds = [...new Set(members.map((member) => member.kind))];
+          const byBars = members.length > 1 && kinds.length === 1 && mergesByBars(kinds[0]);
+          // By bars the track that plays most leads: it names the part and wins the bars they share.
+          if (byBars) members.sort((a, b) => this.playedBars(b.partId) - this.playedBars(a.partId));
+          const head = members[0];
           const label =
             members.length > 1
               ? head.base || head.role || head.instrument
               : head.role || head.instrument;
+
+          const partIds = members.map((member) => member.partId);
+          const key = partIds.join('+');
+          const facts = members.map((member) => this.comparisonById.get(member.partId) ?? { ...member, capo: 0 });
+          const misfit = byBars && facts.some((track) => !tracksFit(facts[0], track));
+          const compared = byBars && !misfit && members.every((member) => this.comparisonById.has(member.partId));
+          const plan = compared ? planBarMerge(facts, this.barChoices[key]) : null;
 
           return {
             number,
@@ -345,7 +423,12 @@ export default {
             kind: head.kind,
             kinds,
             type: TYPE_BY_KIND[head.kind],
-            partIds: members.map((member) => member.partId),
+            partIds,
+            key,
+            byBars,
+            misfit,
+            plan,
+            losesMost: Boolean(plan && losesMost(plan)),
           };
         });
     },
@@ -357,6 +440,11 @@ export default {
           mixed.kinds.map((kind) => this.kindLabel(kind))
         );
         return this.$t('importSongsterr.mixedKinds', { part: mixed.number, kinds });
+      }
+      const misfit = this.parts.find((part) => part.misfit);
+      if (misfit) {
+        const tracks = misfit.partIds.map((id) => `#${id}`).join(', ');
+        return this.$t('importSongsterr.tracksDoNotFit', { part: misfit.number, tracks });
       }
       return null;
     },
@@ -404,6 +492,88 @@ export default {
   methods: {
     kindLabel(kind) {
       return KNOWN_KINDS.includes(kind) ? this.$t(`importSongsterr.kinds.${kind}`) : kind;
+    },
+    trackLabel(row) {
+      return `#${row.partId} ${row.role || row.instrument}`;
+    },
+    /** Songsterr's most played guitar and bass: they lead the suggestions, and theirs are applied at once. */
+    preferredTracks() {
+      return [this.overview?.popular?.guitar, this.overview?.popular?.bass].filter((value) => Number.isInteger(value));
+    },
+    playedBars(partId) {
+      return this.comparisonById.get(partId)?.bars.filter((bar) => bar.played).length ?? 0;
+    },
+    partSourceText(part) {
+      if (part.partIds.length === 1) return this.$t('importSongsterr.singleTrack', { track: part.partIds[0] });
+      const tracks = part.partIds.map((id) => `#${id}`).join(' + ');
+      return this.$t(part.byBars ? 'importSongsterr.mergedByBars' : 'importSongsterr.mergedTracks', { tracks });
+    },
+    barsSummary(part) {
+      return part.partIds
+        .map((partId) => this.$t('importSongsterr.trackKeepsBars', { track: `#${partId}`, ...part.plan.stats[partId] }))
+        .join(' · ');
+    },
+    conflictLabel(conflict) {
+      const from = conflict.startBar + 1;
+      const to = conflict.endBar + 1;
+      const range = from === to ? this.$t('importSongsterr.barOne', { bar: from }) : this.$t('importSongsterr.barRange', { from, to });
+      return conflict.section ? `${range} · ${conflict.section}` : range;
+    },
+    conflictItems(conflict) {
+      return conflict.partIds.map((partId) => ({
+        value: partId,
+        title: this.trackLabel(this.rows.find((row) => row.partId === partId)),
+      }));
+    },
+    chooseWinner(part, conflict, partId) {
+      this.barChoices = {
+        ...this.barChoices,
+        [part.key]: { ...this.barChoices[part.key], [conflict.startBar]: partId },
+      };
+    },
+    /** Ticks the tracks of a suggestion into one part, or back to their own. */
+    toggleSuggestion(suggestion, applied) {
+      const rows = suggestion.partIds.map((partId) => this.rows.find((row) => row.partId === partId));
+      rows.forEach((row, index) => {
+        if (applied) {
+          row.checked = true;
+          row.part = rows[0].part;
+        } else {
+          row.part = row.ownPart;
+          if (index > 0) row.checked = false;
+        }
+      });
+    },
+    /** Compares the tracks in the background: step 2 is usable meanwhile (an import without it merges the same way). */
+    async compareTracks() {
+      const { songId } = this.overview;
+      this.comparison = null;
+      this.comparisonFailed = false;
+      this.barChoices = {};
+      const compare = this.bridge().compareTracks;
+      if (!compare) return;
+
+      this.comparing = true;
+      try {
+        const result = await compare(songId);
+        if (this.overview?.songId !== songId || result?.cancelled) return;
+        if (!result?.ok) throw resultError(result, this.$t('importSongsterr.readFailed'));
+        this.comparison = markRaw(result.tracks);
+        this.applyPreferredSuggestions();
+      } catch (error) {
+        if (this.overview?.songId === songId) this.comparisonFailed = true;
+        console.warn('[songsterr] tracks not compared:', error);
+      } finally {
+        if (this.overview?.songId === songId) this.comparing = false;
+      }
+    },
+    /** Preselects the merges of the main guitar and bass, unless the author has already changed the table. */
+    applyPreferredSuggestions() {
+      if (this.rows.some((row) => row.checked !== row.ownChecked || row.part !== row.ownPart)) return;
+      const preferred = this.preferredTracks();
+      this.suggestionRows
+        .filter((suggestion) => suggestion.partIds.some((partId) => preferred.includes(partId)))
+        .forEach((suggestion) => this.toggleSuggestion(suggestion, true));
     },
     bridge() {
       const bridge = getSongsterrBridge();
@@ -485,6 +655,7 @@ export default {
           this.error = this.$t('importSongsterr.noClip');
         }
         this.step = 2;
+        this.compareTracks();
       } catch (error) {
         this.error = errorText(error);
       } finally {
@@ -494,7 +665,7 @@ export default {
     /**
      * One row per Songsterr track. Part numbers follow the suggested grouping
      * (split piano hands share a number); only Songsterr's most-played guitar
-     * and bass are ticked by default.
+     * and bass are ticked by default, and the merges found for them (applyPreferredSuggestions).
      */
     buildRows(overview) {
       const partByTrack = new Map();
@@ -506,11 +677,11 @@ export default {
         [overview.popular?.guitar, overview.popular?.bass].filter((value) => Number.isInteger(value))
       );
 
-      return (overview.tracks || []).map((track) => ({
-        ...track,
-        checked: track.supported && preselected.has(track.partId),
-        part: partByTrack.get(track.partId) ?? 1,
-      }));
+      return (overview.tracks || []).map((track) => {
+        const checked = track.supported && preselected.has(track.partId);
+        const part = partByTrack.get(track.partId) ?? 1;
+        return { ...track, checked, part, ownChecked: checked, ownPart: part };
+      });
     },
     async onConfirm() {
       if (!this.canImport || this.loading) return;
@@ -519,13 +690,24 @@ export default {
       this.error = null;
       this.startProgress();
 
-      const parts = this.parts.map(({ label, kind, type, partIds }) => ({ label, kind, type, partIds }));
-      const partIds = [...new Set(parts.flatMap((part) => part.partIds))];
+      const parts = this.parts.map(({ label, kind, type, partIds, byBars }) => ({
+        label,
+        kind,
+        type,
+        // Merged by bars they come back as one track, under the head's id.
+        partIds: byBars ? partIds.slice(0, 1) : partIds,
+      }));
+      const partIds = [...new Set(this.parts.flatMap((part) => part.partIds))];
+      // A plain copy of the choices: Electron cannot send Vue's reactive objects.
+      const barMerges = this.parts
+        .filter((part) => part.byBars)
+        .map((part) => ({ partIds: part.partIds, choices: { ...this.barChoices[part.key] } }));
 
       try {
         const prepared = await this.bridge().prepare({
           songId: this.overview.songId,
           partIds,
+          barMerges,
           videoId: this.videoId,
           audio:
             this.audioSource === 'file'
@@ -558,12 +740,17 @@ export default {
     },
     reset() {
       this.stopProgress();
+      if (this.comparing) getSongsterrBridge()?.cancelPrepare?.();
       this.step = 1;
       this.loading = false;
       this.error = null;
       this.progress = '';
       this.overview = null;
       this.rows = [];
+      this.comparison = null;
+      this.comparing = false;
+      this.comparisonFailed = false;
+      this.barChoices = {};
       this.videoId = null;
       this.splitStems = isElectronStemSplitAvailable();
       this.splitGuitars = isElectronStemSplitAvailable();
@@ -580,5 +767,24 @@ export default {
 <style scoped>
 .songsterr-tracks td {
   vertical-align: middle;
+}
+
+.bar-conflicts {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.bar-conflict {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar-conflict > span {
+  flex: 1;
+}
+
+.bar-conflict > .v-select {
+  flex: 0 0 240px;
 }
 </style>

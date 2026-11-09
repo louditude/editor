@@ -1,20 +1,24 @@
 {
   "importPart": {
-    "title": "Импорт партии",
+    "title": "Импорт партий",
     "scoreFile": "Файл партитуры (GP, GP5, GPX, GP3, GP4, MusicXML)",
-    "scoreTrack": "Дорожка в партитуре",
-    "type": "Тип",
     "trackFallback": "Дорожка {n}",
-    "noAudioReference": "Без привязки к аудио",
     "hideDynamics": "Скрыть знаки динамики в нотах (p, mf, f…)",
     "continue": "Продолжить",
-    "import": "Импортировать",
     "errors": {
       "wrongMusicXml": "Неверный файл MusicXML",
       "readMusicXmlFailed": "Не удалось прочитать файл MusicXML",
       "noTracks": "В файле не найдено дорожек",
       "parseFailed": "Не удалось разобрать файл: {error}",
       "importFailed": "Не удалось импортировать партию: {error}"
-    }
+    },
+    "introFile": "Файл Guitar Pro или MusicXML с нотами песни (табами). Каждая дорожка, которую Вы отметите, станет партией в игре.",
+    "introTracks": "Отметьте дорожки, которые хотите играть в игре. Вокал и дорожки без нот сначала не отмечены.",
+    "noNotes": "нет нот",
+    "alreadyPart": "уже есть партия",
+    "importCount": "Импортировать {count} партию | Импортировать {count} партии | Импортировать {count} партий",
+    "progress": "Партия {index} из {count}: {name}",
+    "type": "Тип",
+    "bothHands": "обе руки"
   }
 }

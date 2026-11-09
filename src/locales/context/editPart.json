@@ -33,6 +33,21 @@
     "regenerateCurve": "Small button: measure the loudness curve again.",
     "curveNoSignal": "Short caption next to the curve: the audio is silent. Lower case, tight space.",
     "curveAverage": "Short caption next to the curve: average loudness; LUFS is a unit, keep it.",
-    "curveFallback": "LUFS is a loudness unit, keep it."
+    "curveFallback": "LUFS is a loudness unit, keep it.",
+    "hands": {
+      "title": "Heading of the hands block in the Part dialog (keys parts only): which hand plays each note.",
+      "summary": "Note count per hand of the keys part. {right} / {left} = numbers.",
+      "none": "Shown when the keys part has no right/left hand marks.",
+      "help": "Explains what the hand marks are for in the game. \"Play a Song\" is the game's mode name, keep it in English.",
+      "swap": "Button: right-hand notes become left-hand notes and back.",
+      "splitByPitch": "Button: give every note a hand by its pitch (middle C and up = right).",
+      "splitHelp": "Explains the Split by pitch button. Middle C = C4.",
+      "pending": "Shown after a hands button was pressed: the change is made only on Save."
+    },
+    "confirmDelete": "Dialog question after Delete in the part window.",
+    "deletePartButton": "Action button: delete the part.",
+    "keepPartButton": "Other button: the part stays.",
+    "removeScoreButton": "Action button after the last part was deleted: remove the song's score file too.",
+    "keepScoreButton": "Other button: the score file stays in the song."
   }
 }

@@ -18,7 +18,7 @@ related:
   - integration/game-contract.md
   - testing/psarc-tone-stats.md
   - testing/tone-mapping-check.md
-last_verified: 2026-10-23 @ 3f402f6
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # Instrument Presets & Preset Chain JSON

@@ -23,7 +23,7 @@ related:
   - integration/game-contract.md
   - flows/export.md
   - architecture/sheet-render.md
-last_verified: 2026-10-28 @ b93c446
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # .sngzip Project Archive
@@ -64,9 +64,14 @@ Save refuses to run (`ensureValidProjectState`) unless `manifestMeta.title` is n
   "_beats": [ { "data": [0.121, 0.914, 1.708, 2.501] } ],
   "_beatsOriginal": [ ],
   "_multiSyncPoints": [ { "start": 0.121, "reg": null } ],
-  "scoreFileName": "score.gp5"
+  "scoreFileName": "score.gp5",
+  "editor": { "kind": "split" }
 }
 ```
+
+### editor
+
+Editor-only, the game ignores it (since 2026-11-09, game ADR 0084); absent in older packages and when the kind is unknown. `kind`: what audio the song was made from, `"stems"` (separate tracks), `"split"` (one file, split into instruments) or `"single"` (one file kept). The song checklist's steps follow it (`flows/new-song.md`).
 
 ### updatedAt
 
@@ -91,13 +96,16 @@ Array of strings: the description of each audio track. `audios[i]` ↔ `audio{i}
 |---|---|---|
 | `name` | string | Display name (defaults: `Piano` / `Guitar` / `Bass` / `Drums`; PSARC import uses the GP5 track name, e.g. `Lead`). |
 | `type` | number | `0` Piano, `1` Guitar, `2` Bass, `4` Drums (`src/constants/instrumentTypes.js`; drums since 2026-10-09, game `T-217`). No other values are produced. A drum part has `tuning: []`, no `presets`, and its notes are hits (`formats/notes-json.md`, "Drum hits"). |
-| `tuning` | number[] | Open-string MIDI notes as extracted from the score, **thin → thick** (e.g. `[64,59,55,50,45,40]`). When `capo > 0`, every value is lowered by `capo` at import (`importTrackToProject`). |
-| `hz` | number | Reference pitch. `440`, or `440·2^(cents/1200)` from the RS2014 `CentOffset` on PSARC import. |
-| `capo` | number | Capo fret, `0` = none. |
+| `tuning` | number[] | Open-string MIDI notes without the capo, **thin → thick** (e.g. `[64,59,55,50,45,40]`): a note sounds `tuning[string] + capo + fret` (the game's rule). The score's staff tuning as it is; only a capo the score does not carry (Songsterr, `extraCapo`) lowers every value at import (`importTrackToProject`). |
+| `hz` | number | The song's A4 in Hz, the pitch the recording is tuned to: `440`, or `440·2^(cents/1200)` from the RS2014 `CentOffset` on PSARC import, or what the author typed in **Song info → A4 of the recording** (two decimals, no musical limit: 441 stays 441; only 220–880 Hz, the game's tape range; since 2026-11-09, game ADR 0088), or on a Songsterr import the A4 the tab's author wrote in its description ("A = 446 Hz", `a4FromText`). One value for the whole song: Song info writes it to every part, and a part added at 440 to a song off 440 takes the song's. The game reads the guitar / bass parts first and asks the player to play the song as recorded or retuned to 440 Hz. |
+| `capo` | number | Capo fret, `0` = none. Frets in `notes{i}.json` count from it. From the score's staff (Guitar Pro, the PSARC GP5) plus a Songsterr part's capo. Packages imported from a PSARC or a Guitar Pro file with a capo before 2026-11-09 have `0` here (import: `flows/import-notation.md`). |
+| `hands` | bool | Only `true`, only on a Piano part whose notes carry both `hand` values (`formats/notes-json.md`; since 2026-11-07, game `T-303`). The game then asks which hands the player plays in Play a Song and an online practice. |
 | `difficulty` | number | `0` Very Easy … `4` Expert (`editorService.getDifficulty`). Preselected on import from the notes (`reference/difficulty-estimation.md`), editable in the Part dialog. Packages saved before 2026-09-28 usually hold `0`. |
 | `audioIds` | number[] | Sorted, unique indices into `audios`. Legacy readers accept a single `audioId` (`-1` = none). |
 | `sheets` | `{width,height}[]` | Page sizes of `sheet{i}_{j}.png`. |
 | `scoreTracks` | number[] | Editor-only (the game ignores it), since 2026-09-30: indices into the score file's tracks the part was made from (two for a merged piano). Written by the editor import (when the whole score was loaded), the Songsterr CLI and `tools/sheet-render`; used to re-render the sheet. |
+| `reviewed` | bool | Editor-only, only `true` (since 2026-11-09): the part's window was opened, the checklist's "Check the parts". |
+| `audioLinked` | bool | Editor-only, only `true` (since 2026-11-09): the part went through "Parts and their tracks", also when left without a track. |
 | `presets` | object[] | Effect presets with activation times, see `formats/preset-chain.md`. Template presets of the Songsterr import also carry `template`, `templateVersion`, `templatePedals`, `templateHash` (editor / tools only, `flows/import-songsterr.md`). Each preset may carry `loudness`, see below. |
 | `loudnessCurve` | object \| null | Target loudness contour, see below. |
 | `loudnessCurveSource` | number[] | Audio indices that were analyzed for `loudnessCurve`. Editor bookkeeping only; remapped when a track is deleted, and the curve is measured again after a stem split (`refreshLinkedLoudnessCurves`). |

@@ -42,7 +42,7 @@
     "curveNeedsAudio": "Carga una pista de audio para generar la curva de sonoridad.",
     "curveExplained": "Curva = sonoridad combinada de las referencias de audio elegidas. Se regenera al guardar si cambió la selección.",
     "curveDashed": "Discontinua = objetivo mantenido en los silencios del original (allí se sigue oyendo al jugador).",
-    "confirmDelete": "¿Seguro que quieres eliminar este instrumento?",
+    "confirmDelete": "¿Eliminar esta parte?",
     "confirmRemoveScore": "¿Quitar también el archivo de partitura cargado?",
     "errors": {
       "noAudioToAnalyze": "No hay ningún archivo de audio para analizar.",
@@ -51,6 +51,20 @@
       "timestampExists": "Ese momento ya existe.",
       "selectTrackToCapture": "Elige una pista de audio para marcar momentos.",
       "playerNotReady": "El reproductor de audio no está listo."
-    }
+    },
+    "hands": {
+      "title": "Manos",
+      "summary": "Notas por mano: derecha {right}, izquierda {left}",
+      "none": "Sin manos marcadas: el juego no ofrece practicar con una mano en esta parte.",
+      "help": "En Play a Song se puede practicar una mano: la otra se vuelve gris y la toca el juego. Los conciertos siempre son con las dos manos.",
+      "swap": "Intercambiar manos",
+      "splitByPitch": "Dividir por altura",
+      "splitHelp": "Dividir por altura: del do central hacia arriba, mano derecha; por debajo, mano izquierda.",
+      "pending": "Se aplica al guardar."
+    },
+    "deletePartButton": "Eliminar parte",
+    "keepPartButton": "Conservar parte",
+    "removeScoreButton": "Quitar partitura",
+    "keepScoreButton": "Conservar partitura"
   }
 }

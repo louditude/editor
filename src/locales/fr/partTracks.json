@@ -1,0 +1,11 @@
+{
+  "partTracks": {
+    "title": "Quelle partie joue sur quelle piste ?",
+    "intro": "Quand vous jouez une partie, le jeu baisse ses pistes pour que vous vous entendiez à la place de l’enregistrement. Choisissez les pistes que joue chaque partie.",
+    "part": "Partie",
+    "tracks": "Ses pistes",
+    "noTrack": "Aucune piste",
+    "unlinkedNote": "{count} partie n’a pas de piste : dans le jeu, son original sonnera en même temps que le joueur. | {count} parties n’ont pas de piste : dans le jeu, leur original sonnera en même temps que le joueur.",
+    "save": "Enregistrer"
+  }
+}

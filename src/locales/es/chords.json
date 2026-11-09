@@ -1,0 +1,27 @@
+{
+  "chords": {
+    "found": {
+      "title": "Acordes encontrados a partir de las notas",
+      "intro": "Donde la partitura no nombra acordes, el editor los ha deducido de las notas:",
+      "changes": "{n} cambio de acorde. | {n} cambios de acorde.",
+      "accuracy": "Los acordes encontrados aciertan unas cuatro de cada cinco veces, y los acordes extendidos salen más simples (C en vez de Cadd9).",
+      "writtenStay": "El {n} nombre de acorde escrito en la partitura se queda en cualquier caso. | Los {n} nombres de acordes escritos en la partitura se quedan en cualquier caso.",
+      "question": "¿Mostrar los acordes encontrados a los jugadores? Las guitarras los ven como las posiciones que tocan, los teclados como suenan. Puedes cambiarlo luego en Song info.",
+      "keep": "Mostrar a los jugadores",
+      "remove": "No mostrar"
+    },
+    "songInfo": {
+      "heading": "Nombres de acordes",
+      "help": "Las partes de guitarra y teclado muestran el acorde que suena. Los nombres escritos en la partitura se conservan: los teclados ven el acorde que suena, una guitarra la posición que toca, con el acorde que suena al lado cuando la afinación o la cejilla lo desplazan («G (F)» en afinación estándar en D). Donde la partitura no nombra nada, el editor puede deducir los acordes de las notas. Los cambios se aplican al momento.",
+      "counts": "Ahora: {written} escritos en la partitura, {detected} encontrados a partir de las notas.",
+      "find": "Buscar acordes a partir de las notas",
+      "removeFound": "Quitar los acordes encontrados",
+      "done": "Hecho: {written} escritos, {detected} encontrados.",
+      "skipped": "{n} parte se quedó como estaba: su pista no está en el archivo de partitura. | {n} partes se quedaron como estaban: sus pistas no están en el archivo de partitura."
+    },
+    "errors": {
+      "noScore": "El proyecto no tiene archivo de partitura del que leer acordes.",
+      "failed": "No se pudieron actualizar los nombres de acordes: {error}"
+    }
+  }
+}

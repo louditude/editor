@@ -14,7 +14,7 @@ related:
   - architecture/process-model.md
   - architecture/stem-engine.md
   - testing/test-scripts.md
-last_verified: 2026-10-30 @ 0cae3fe
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # How to Run, Build and Package the Editor
@@ -51,7 +51,7 @@ electron-builder config lives in `package.json` → `build`: `appId com.louditud
 
 - App opens with the intro dialog (Open / New / Import PSARC).
 - Full edition: PSARC import step 2 shows "Split mix into stems (Drums, Bass, Vocals, Guitar, Piano, Other)". `npm run test:stems` passes.
-- Light edition: the start screen shows **Import Songsterr** and PSARC step 2 shows the stems checkbox, both with a lock; using either opens "Full version only" with a link to `https://louditude.com/discord`.
+- Light edition: the start screen shows **Import Songsterr** and PSARC step 2 shows the stems checkbox, both with a lock; using either opens "Full version only" with a link to `https://louditude.com/full-editor`, the full editor's download page.
 - `npm run test:project-clear` passes; `node tools/psarc-verify/verify.mjs` passes on the local corpus.
 
 ## Pitfalls

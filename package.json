@@ -29,7 +29,10 @@
     "test:guitar-split": "node scripts/test-guitar-split.mjs",
     "test:stem-apply": "node --import ./tests/alias-register.mjs tests/stem-apply.js",
     "test:project-clear": "node --import ./tests/alias-register.mjs tests/project-store-clear.js",
-    "test:lyrics": "node --import ./tests/alias-register.mjs tests/lyrics.js"
+    "test:lyrics": "node --import ./tests/alias-register.mjs tests/lyrics.js",
+    "test:piano-hands": "node --import ./tests/alias-register.mjs tests/piano-hands.js",
+    "test:bar-merge": "node --import ./tests/alias-register.mjs tests/songsterr-bar-merge.js",
+    "test:chords": "node --import ./tests/alias-register.mjs tests/chord-names.js"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.2",

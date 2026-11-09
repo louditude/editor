@@ -1,0 +1,11 @@
+{
+  "partTracks": {
+    "title": "Welcher Part spielt zu welcher Spur?",
+    "intro": "Wenn du einen Part spielst, dreht das Spiel seine Spuren leiser, damit du dich selbst statt der Aufnahme hörst. Wähle die Spuren, die jeder Part spielt.",
+    "part": "Part",
+    "tracks": "Seine Spuren",
+    "noTrack": "Keine Spur",
+    "unlinkedNote": "{count} Part hat keine Spur: Im Spiel ist sein Original zusammen mit dem Spieler zu hören. | {count} Parts haben keine Spur: Im Spiel ist ihr Original zusammen mit dem Spieler zu hören.",
+    "save": "Speichern"
+  }
+}

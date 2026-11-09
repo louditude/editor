@@ -42,7 +42,7 @@
     "curveNeedsAudio": "Load an audio track to generate the loudness curve.",
     "curveExplained": "Curve = combined loudness of the selected audio reference(s). Auto-regenerated on save if the selection changed.",
     "curveDashed": "Dashed = target held across the original's silent parts (player stays audible there).",
-    "confirmDelete": "Are you sure you want to delete this instrument?",
+    "confirmDelete": "Delete this part?",
     "confirmRemoveScore": "Remove the loaded score file as well?",
     "errors": {
       "noAudioToAnalyze": "No audio file available to analyze.",
@@ -51,6 +51,20 @@
       "timestampExists": "Timestamp already exists.",
       "selectTrackToCapture": "Select an audio track to capture timestamps.",
       "playerNotReady": "Audio player is not ready."
-    }
+    },
+    "hands": {
+      "title": "Hands",
+      "summary": "Notes per hand: right {right}, left {left}",
+      "none": "No hands marked: the game offers no one-hand practice for this part.",
+      "help": "In Play a Song a player can practise one hand: the other hand turns grey and the game plays it. Concerts are always both hands.",
+      "swap": "Swap hands",
+      "splitByPitch": "Split by pitch",
+      "splitHelp": "Split by pitch: middle C and up = right hand, below = left hand.",
+      "pending": "Applied when you save."
+    },
+    "deletePartButton": "Delete part",
+    "keepPartButton": "Keep part",
+    "removeScoreButton": "Remove score file",
+    "keepScoreButton": "Keep score file"
   }
 }

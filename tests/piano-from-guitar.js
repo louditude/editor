@@ -52,6 +52,8 @@ async function check(label, bytes, trackIndex, options, { render = true } = {}) 
   const notes = groups.flatMap((group) => group.g);
   assert.ok(notes.length > 0, `${label}: piano notes`);
   notes.forEach((note) => assert.ok(note.midi >= 21 && note.midi <= 108, `${label}: key ${note.midi}`));
+  // Every note knows its hand from its staff (pianoPart/hands.js, game ADR 0080).
+  notes.forEach((note) => assert.equal(note.hand, note.midi >= HAND_SPLIT_MIDI ? 'R' : 'L', `${label}: hand of key ${note.midi}`));
 
   // Hands: staff 0 from middle C up, staff 1 below.
   piano.staves.forEach((staff, hand) => staff.bars.forEach((bar) => bar.voices.forEach((voice) =>

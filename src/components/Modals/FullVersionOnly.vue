@@ -10,15 +10,15 @@
           <template #feature><strong>{{ featureName }}</strong></template>
         </i18n-t>
         <i18n-t keypath="fullVersion.download" tag="p" scope="global">
-          <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -- a brand name -->
-          <template #discord><a :href="discordUrl" target="_blank" rel="noopener">Discord</a></template>
+          <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -- an address -->
+          <template #site><a :href="fullEditorUrl" target="_blank" rel="noopener">louditude.com/full-editor</a></template>
         </i18n-t>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn @click="close">{{ $t("common.close") }}</v-btn>
-        <v-btn color="primary" :href="discordUrl" target="_blank" rel="noopener" @click="close">
-          {{ $t("fullVersion.openDiscord") }}
+        <v-btn color="primary" :href="fullEditorUrl" target="_blank" rel="noopener" @click="close">
+          {{ $t("fullVersion.openSite") }}
         </v-btn>
       </v-card-actions>
     </v-card>
@@ -26,13 +26,13 @@
 </template>
 
 <script>
-import { fullVersionPrompt, DISCORD_URL } from "@/platform/fullVersionGate";
+import { fullVersionPrompt, FULL_EDITOR_URL } from "@/platform/fullVersionGate";
 
 export default {
   data() {
     return {
       prompt: fullVersionPrompt,
-      discordUrl: DISCORD_URL,
+      fullEditorUrl: FULL_EDITOR_URL,
     };
   },
   computed: {

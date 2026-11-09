@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - architecture/project-store.md
   - getting-started.md
-last_verified: 2026-11-05 @ 628f946
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # Process Model, Editions & Platform Adapters
@@ -50,7 +50,7 @@ The editor is one Vue 3 + Vuetify 3 single-page app built in two **editions** fr
 | `createDesktopAdapters` | `src/platform/adapters/desktop.js` | Full edition |
 | `isElectronStemSplitAvailable`, `getStemBridge` | `src/platform/electronShell.js` | `window.musicEditorShell.stems` exists / returns it (or `null`) |
 | `isElectronSongsterrAvailable`, `getSongsterrBridge` | `src/platform/electronShell.js` | `window.musicEditorShell.songsterr` exists / returns it (or `null`) |
-| `requireFullVersion`, `isFullFeatureLocked`, `FULL_FEATURES`, `fullVersionPrompt`, `DISCORD_URL` | `src/platform/fullVersionGate.js` | Locked Full features in the Light edition (see "Locked Full features") |
+| `requireFullVersion`, `isFullFeatureLocked`, `FULL_FEATURES`, `fullVersionPrompt`, `FULL_EDITOR_URL` | `src/platform/fullVersionGate.js` | Locked Full features in the Light edition (see "Locked Full features") |
 | `FullVersionOnly` | `src/components/Modals/FullVersionOnly.vue` | The "Full version only" dialog, rendered once by `App.vue`, bound to `fullVersionPrompt` |
 
 ## Editions
@@ -70,7 +70,7 @@ The editor is one Vue 3 + Vuetify 3 single-page app built in two **editions** fr
 
 ## Locked Full features (Light edition)
 
-Owner's request (2026-10-11): Full features are not hidden in the browser build, they are shown, and using one opens the **Full version only** dialog: "Sorry, *feature* is not available in the Light version. You can download the full version on our Discord." with **Close** / **Open Discord**. The Discord link is `DISCORD_URL` = `https://louditude.com/discord` (new tab, owner): the main site redirects it to the server invite; the editor itself lives on `editor.louditude.com`.
+Owner's request (2026-10-11): Full features are not hidden in the browser build, they are shown, and using one opens the **Full version only** dialog: "Sorry, *feature* is not available in the Light version. You can download the full version on our website: louditude.com/full-editor." with **Close** / **Open the website**. The link is `FULL_EDITOR_URL` = `https://louditude.com/full-editor` (new tab), the main site's page with the two desktop downloads (Windows, macOS); the editor itself lives on `editor.louditude.com`. Until 2026-11-09 it pointed to `louditude.com/discord` (owner: the site, not Discord).
 
 | Control | Where | Gate |
 |---|---|---|
@@ -103,7 +103,7 @@ Since 2026-10-29 (owner) a locked control looks like any other: **no lock icon, 
 Packaged, `electron/main.cjs` runs from the app pack the shell picked (`resources/app-pack` or a downloaded one in the user's app data), never from `app.asar`; every path in `electron/*.cjs` is relative to `__dirname`, so it works the same in all three places. Window: 1280×800 (min 960×600), `contextIsolation: true`, `nodeIntegration: false`, `sandbox: false`, preload `electron/preload.cjs`. Loads `ELECTRON_DEV_SERVER_URL` (dev, opens detached DevTools) when not packaged and the env var is set; otherwise `dist/index.html`. `attachContextMenu` adds a right-click menu (Electron has none by default): undo / redo / cut / copy / paste / select all in editable fields, Copy over selected text elsewhere. `setApplicationMenu` replaces Electron's default menu bar (owner, 2026-10-29): Edit (Cut / Copy / Paste / Select All), View (zoom, full screen, DevTools), Window, plus the app menu on macOS. No Undo / Redo there (they only undid typing, never a song edit, and looked like the editor's undo), no Reload (it dropped the open project), no Help (Electron's links).
 
 `guardWindow` (since 2026-10-23; before, closing lost unsaved work without a word):
-- **New / Open** ask first while a song is open (`App.confirmCloseSong`, a native `confirm` naming the song): they replace it and there is no undo. The project has no "saved" state, so the question comes after a save too. Imports need no question: they start only from the start page, shown with an empty project.
+- **New / Open** ask first while a song is open (`App.confirmCloseSong`, the editor's question dialog naming the song, `architecture/ui-theme.md` § Words and dialogs): they replace it and there is no undo. The project has no "saved" state, so the question comes after a save too. Imports need no question: they start only from the start page, shown with an empty project.
 - **Close** asks "Close the editor?" (native dialog) while a project is open. The renderer reports that through `setHasProject` (`App.vue` watches the audio track count).
 - **Navigation** away from the editor page is blocked; an `http(s)` link opens in the browser instead (a file dropped outside the drop zones used to replace the editor with the file).
 - **Renderer crash** (`render-process-gone`, e.g. out of memory on a huge PSARC) shows Reload / Quit instead of a dead window.
@@ -122,7 +122,8 @@ IPC surface (`window.musicEditorShell` → channel):
 | `songsterr.cancelPrepare()` | `songsterr:cancel-prepare` | `{ ok }`; the running `prepare` returns `{ ok: false, cancelled: true }` |
 | `songsterr.pickAudioFile()` | `songsterr:pick-audio` | `{ ok, file, name }` from the native open dialog, `file: null` when cancelled; main remembers the path, `prepare` reads only picked files |
 | `songsterr.overview(url)` | `songsterr:overview` | `{ ok, overview }`: song, tracks, suggested parts, clips |
-| `songsterr.prepare(payload)` | `songsterr:prepare` | payload `{ songId, partIds, videoId, audio: { source: 'youtube', cookiesFromBrowser? } \| { source: 'file', file } }`; returns `{ ok, song, gpBytes, mp3Bytes, measureStarts, sync, album, cover, audioSource, clip, tracks, lyrics, warnings }`; progress on `songsterr:progress` |
+| `songsterr.compareTracks(songId)` | `songsterr:compare-tracks` | `{ ok, tracks }`: the song's guitars and basses bar by bar (`flows/import-songsterr.md`, Tracks merged by bars); `{ ok: false, cancelled: true }` when a new comparison, Import or Cancel stopped it |
+| `songsterr.prepare(payload)` | `songsterr:prepare` | payload `{ songId, partIds, barMerges?, videoId, audio: { source: 'youtube', cookiesFromBrowser? } \| { source: 'file', file } }`; returns `{ ok, song, gpBytes, mp3Bytes, measureStarts, sync, album, cover, audioSource, clip, tracks, lyrics, warnings }`; progress on `songsterr:progress` |
 | `songsterr.onProgress(cb)` | `songsterr:progress` (main → renderer) | unsubscribe function |
 | `setHasProject(bool)` | `shell:set-has-project` (send) | — ; arms the close confirmation |
 | `setLanguage(code, texts)` | `shell:set-language` (send) | — ; the main process's dialogs / menus in the editor's language, `<userData>/editor-language.json` for the update window (`architecture/localization.md`) |

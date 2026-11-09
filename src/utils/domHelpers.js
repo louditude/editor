@@ -4,16 +4,26 @@
  * Opens a hidden file input and resolves with the selected file (or null if none).
  */
 export function openFileDialog({ accept = "*/*" } = {}) {
+  return pickFiles({ accept, multiple: false }).then((files) => files[0] || null);
+}
+
+/** Several files at once (New song's track list). Resolves [] when nothing was picked. */
+export function openFilesDialog({ accept = "*/*" } = {}) {
+  return pickFiles({ accept, multiple: true });
+}
+
+function pickFiles({ accept, multiple }) {
   return new Promise((resolve) => {
     const input = document.createElement("input");
     input.type = "file";
     input.accept = accept;
+    input.multiple = multiple;
 
     const handleChange = (event) => {
       const fileList = event.target?.files;
-      const file = fileList && fileList.length ? fileList[0] : null;
+      const files = fileList ? Array.from(fileList) : [];
       cleanup();
-      resolve(file || null);
+      resolve(files);
     };
 
     const cleanup = () => {

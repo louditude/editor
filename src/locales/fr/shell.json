@@ -2,8 +2,8 @@
   "shell": {
     "closeConfirm": "Fermer l’éditeur ?",
     "closeConfirmDetail": "Les modifications depuis le dernier enregistrement seront perdues.",
-    "closeButton": "Fermer",
-    "cancelButton": "Annuler",
+    "closeButton": "Fermer l’éditeur",
+    "cancelButton": "Continuer à éditer",
     "crashed": "L’éditeur a cessé de fonctionner",
     "crashedDetail": "Raison : {reason}. Les modifications depuis le dernier enregistrement sont perdues.",
     "reloadButton": "Recharger",

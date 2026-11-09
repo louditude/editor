@@ -6,6 +6,9 @@
     "album": "Field label: the album name.",
     "year": "Field label: release year.",
     "length": "Read-only field label: the song's duration.",
+    "a4": "Number field in Song info: the pitch of the note A4 the song's recording is tuned to, in Hz (440 = standard). Note names follow the language's convention.",
+    "a4Hint": "Hint under the A4 field; {cents} is a signed number like +45.0 (1 cent = 1/100 semitone). The game offers playing the song as recorded or retuned to 440 Hz.",
+    "a4HintStandard": "Hint under the A4 field when it is 440 Hz.",
     "lengthValue": "{length} is m:ss.s, {seconds} the same in seconds; \"s\" = seconds.",
     "credits": "Field label: who made the chart / transcription and other credits.",
     "coverImage": "File field label: the album cover picture.",
@@ -28,6 +31,12 @@
       "unknownError": "Placeholder when the browser gave no error text. Lower case, used inside parentheses.",
       "tracksDiffer": "Warning after saving. {list} = track names with their lengths, e.g. \"Drums 3:44.5, Vocals 3:40.1\".",
       "notesAfterEnd": "Warning after saving. {part} = part name, {from} and {end} = times m:ss.s. Sync points = marks aligning notes to the audio."
+    },
+    "findCover": {
+      "button": "Button under the cover field of Song info: finds the album, year and cover by artist and title.",
+      "found": "Status next to the button. {album} = album name. The cover is kept only when the dialog is saved.",
+      "noCover": "Status next to the button.",
+      "notFound": "Status next to the button. {artist}, {title} = what was searched."
     }
   }
 }

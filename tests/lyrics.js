@@ -18,6 +18,10 @@ import {
   resetLyricsToOriginal,
   shiftLyricsTrack,
   findDisplayLineIndex,
+  lyricsTrackFromText,
+  setLineTiming,
+  lineStartTime,
+  lineEndTime,
   LYRICS_TIMING_SCORE,
 } from '../src/services/LyricsService.js';
 import { readPsarcLyricsTracks } from '../src/services/psarc-lyrics.js';
@@ -178,7 +182,40 @@ async function summarizePsarc(file) {
   });
 }
 
+function testTypedText() {
+  const track = lyricsTrackFromText('Hello dar- ling\r\n\r\n  second line / third\n');
+  assert(track.timing === 'audio', 'typed text is audio timing');
+  assert(track.lines.length === 3, `typed lines: ${track.lines.length}`);
+  assert(lineDisplayText(track.lines[0]) === 'Hello darling', lineDisplayText(track.lines[0]));
+  assert(lineDisplayText(track.lines[2]) === 'third', lineDisplayText(track.lines[2]));
+  assert(lineStartTime(track.lines[1]) >= lineEndTime(track.lines[0]), 'typed lines are in order');
+  assert(lyricsTrackFromText(' \n ').lines.length === 0, 'blank text has no lines');
+
+  // Timed from the first line: everything still untimed moves back behind it.
+  setLineTiming(track, 0, 60, 63);
+  assert(near(lineStartTime(track.lines[0]), 60) && near(lineEndTime(track.lines[0]), 63), 'line takes the held span');
+  assert(near(track.lines[0].syllables[1].time, 61), 'syllables spread evenly');
+  assert(near(track.lines[0].syllables[1].originalTime, 61), 'original time follows');
+  assert(near(lineStartTime(track.lines[1]), 63), 'next line pushed behind');
+  assert(lineStartTime(track.lines[2]) >= lineEndTime(track.lines[1]), 'pushed lines stay in order');
+
+  // A later line far away is left alone.
+  setLineTiming(track, 2, 90, 92);
+  setLineTiming(track, 1, 70, 72);
+  assert(near(lineStartTime(track.lines[2]), 90), 'line after a gap stays');
+
+  // Pressed before the previous line ended: starts at its end.
+  setLineTiming(track, 1, 61, 65);
+  assert(near(lineStartTime(track.lines[1]), 63), 'cannot start before the previous end');
+
+  // A tap gives the line a minimum length.
+  setLineTiming(track, 1, 80, 80);
+  assert(lineEndTime(track.lines[1]) > 80, 'a tap still has a length');
+  assert(lyricsToSaveObject({ tracks: [track] }).tracks[0].lines.length === 3, 'typed track saves');
+}
+
 async function run() {
+  testTypedText();
   testRocksmith();
   testLineGrouping();
   testEditing();

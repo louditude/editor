@@ -88,6 +88,25 @@ export function applyLowRegisterClef(staff) {
   }
 }
 
+let chordRowSeparated = false;
+
+/**
+ * Chord names (src/services/chords) get a row of their own above the staff. alphaTab lets them share a
+ * row with the section marker, and a chord on a section's first beat was drawn over "[Chorus] Chorus".
+ * Patches the shared default renderer of alphaTab once (every render of the editor: sheets, previews).
+ */
+export function keepChordNamesOnOwnRow() {
+  if (chordRowSeparated) return;
+  chordRowSeparated = true;
+  for (const factory of at.Environment.defaultRenderers || []) {
+    for (const band of factory.effectBands || []) {
+      if (band?.effect?.notationElement === at.NotationElement.EffectChordNames) {
+        Object.defineProperty(band.effect, 'canShareBand', { get: () => false, configurable: true });
+      }
+    }
+  }
+}
+
 /**
  * alphaTab settings for a sheet render.
  *
@@ -142,6 +161,7 @@ export function createSheetSettings(engine, musicFontFamily) {
  */
 export function renderSheetPartials(score, trackIndexes, instrumentType, engine, musicFontFamily) {
   trackIndexes.forEach((index) => applySheetStaffDisplay(score.tracks[index], instrumentType));
+  keepChordNamesOnOwnRow();
 
   const settings = createSheetSettings(engine, musicFontFamily);
   const renderer = new at.rendering.ScoreRenderer(settings);

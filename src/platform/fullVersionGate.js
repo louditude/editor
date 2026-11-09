@@ -5,7 +5,7 @@ import { isLightEdition } from './edition'
  * Full-edition features stay visible in the Light (browser) build and look like any other control
  * (no lock, not disabled — owner, 2026-10-29): using one opens
  * the "Full version only" dialog (`FullVersionOnly.vue`, rendered once by App.vue) that
- * points to the Discord download. Only the control is shown — the feature's code stays
+ * points to the download page on the main site. Only the control is shown — the feature's code stays
  * out of the Light bundle.
  */
 
@@ -25,8 +25,8 @@ export const fullVersionPrompt = reactive({
   feature: '',
 })
 
-/** Discord invite: the main site redirects `/discord` to the server (the editor lives on its own subdomain). */
-export const DISCORD_URL = 'https://louditude.com/discord'
+/** The full editor's download page on the main site (the Light editor lives on its own subdomain). */
+export const FULL_EDITOR_URL = 'https://louditude.com/full-editor'
 
 /**
  * Light edition: the feature is locked there (the control still looks normal; a click asks).

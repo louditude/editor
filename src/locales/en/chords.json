@@ -1,0 +1,27 @@
+{
+  "chords": {
+    "found": {
+      "title": "Chords found from the notes",
+      "intro": "Where the score names no chords, the editor worked them out from the notes:",
+      "changes": "{n} chord change. | {n} chord changes.",
+      "accuracy": "Found chords are right about four times in five, and extended chords come out simpler (C rather than Cadd9).",
+      "writtenStay": "The {n} chord name written in the score stays either way. | The {n} chord names written in the score stay either way.",
+      "question": "Show the found chords to players? Guitars show them in the shapes they play, keys as they sound. You can change this later in Song info.",
+      "keep": "Show to players",
+      "remove": "Don't show"
+    },
+    "songInfo": {
+      "heading": "Chord names",
+      "help": "Guitar and keys parts show the chord being played. Names written in the score are kept: keys show the sounding chord, a guitar the shape it plays, with the sounding chord beside it when the tuning or capo moves it (\"G (F)\" in D standard). Where the score names nothing, the editor can work the chords out from the notes. Changes apply at once.",
+      "counts": "Now: {written} written in the score, {detected} found from the notes.",
+      "find": "Find chords from the notes",
+      "removeFound": "Remove found chords",
+      "done": "Done: {written} written, {detected} found.",
+      "skipped": "{n} part was left as it was: its track is not in the score file. | {n} parts were left as they were: their tracks are not in the score file."
+    },
+    "errors": {
+      "noScore": "The project has no score file to read chords from.",
+      "failed": "Chord names could not be updated: {error}"
+    }
+  }
+}

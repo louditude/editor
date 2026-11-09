@@ -48,6 +48,7 @@ contextBridge.exposeInMainWorld('musicEditorShell', {
     /** Native open dialog for the "use my audio file" option. */
     pickAudioFile: () => ipcRenderer.invoke('songsterr:pick-audio'),
     overview: (url) => ipcRenderer.invoke('songsterr:overview', { url }),
+    compareTracks: (songId) => ipcRenderer.invoke('songsterr:compare-tracks', { songId }),
     prepare: (payload) => ipcRenderer.invoke('songsterr:prepare', payload),
     /** @returns {() => void} unsubscribe */
     onProgress: (callback) => {

@@ -1,0 +1,11 @@
+{
+  "partTracks": {
+    "title": "Which part plays over which track?",
+    "intro": "When you play a part, the game turns its tracks down, so you hear yourself instead of the recording. Pick the tracks each part plays.",
+    "part": "Part",
+    "tracks": "Its tracks",
+    "noTrack": "No track",
+    "unlinkedNote": "{count} part has no track: in the game its original part will sound together with the player's. | {count} parts have no track: in the game their original parts will sound together with the player's.",
+    "save": "Save"
+  }
+}

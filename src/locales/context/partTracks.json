@@ -1,0 +1,11 @@
+{
+  "partTracks": {
+    "title": "Dialog title (song checklist, separate instrument tracks): which audio tracks each playable part plays over.",
+    "intro": "\"Turns its tracks down\" = the game mutes those audio tracks while the player plays the part.",
+    "part": "Column header (capitals).",
+    "tracks": "Column header (capitals): the audio tracks of the part in that row.",
+    "noTrack": "Placeholder of a part's empty track picker.",
+    "unlinkedNote": "Below the list. Plural by {count} = parts without a track. \"Original part\" = the recording of that instrument.",
+    "save": "Action button."
+  }
+}

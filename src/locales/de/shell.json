@@ -2,8 +2,8 @@
   "shell": {
     "closeConfirm": "Editor schließen?",
     "closeConfirmDetail": "Änderungen seit dem letzten Speichern gehen verloren.",
-    "closeButton": "Schließen",
-    "cancelButton": "Abbrechen",
+    "closeButton": "Editor schließen",
+    "cancelButton": "Weiter bearbeiten",
     "crashed": "Der Editor funktioniert nicht mehr",
     "crashedDetail": "Grund: {reason}. Änderungen seit dem letzten Speichern gehen verloren.",
     "reloadButton": "Neu laden",

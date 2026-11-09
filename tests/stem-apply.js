@@ -173,6 +173,36 @@ function testGuitarHelpers() {
   assert(guitarArrangementCount(['Combo', 'Lead2', 'Bass2']) === 2, 'Combo and Lead2 are guitars, Bass2 is not');
 }
 
+// Split again (the song checklist, game ADR 0084): the kept mix is not in the project, the new stems replace
+// every track of the first split and the parts point at the new ones.
+function testSplitAgain() {
+  const mix = setUpImportedSong();
+  const guitars = {
+    tracks: [{ name: 'Lead', data: new Uint8Array([10]) }, { name: 'Rhythm', data: new Uint8Array([11]) }],
+    guitarParts: [0, 1],
+    partTracks: [[0], [1]],
+    guitarOther: null,
+    other: null,
+  };
+  applyStemsToProject({ stems: fakeStems(), mixFile: mix, songKey: 'song', guitars });
+  assert(projectStore.getAudioCount() === 7, 'first split: 7 tracks');
+  assert(applyStemsToProject({ stems: fakeStems(), mixFile: mix, songKey: 'song' }) === false, 'without replaceAll the kept mix is not in the project');
+  const again = {
+    tracks: [{ name: 'Rhythm', data: new Uint8Array([21]) }, { name: 'Lead', data: new Uint8Array([20]) }, { name: 'Lead & Rhythm', data: new Uint8Array([22]) }],
+    guitarParts: [0, 1],
+    partTracks: [[1, 2], [0, 2]],
+    guitarOther: null,
+    other: null,
+  };
+  assert(applyStemsToProject({ stems: fakeStems(), mixFile: mix, songKey: 'song', guitars: again, replaceAll: true }) === true, 'split again applies');
+  const names = projectStore.getAudios().map((a) => a.description);
+  assert(sameArray(names, ['Drums', 'Bass', 'Vocals', 'Rhythm', 'Lead', 'Lead & Rhythm', 'Piano', 'Other']), `tracks: ${names}`);
+  assert(projectStore.getAudios()[4].file.size === 1 && projectStore.getAudios()[4].file.name === 'song_Guitar_Lead.mp3', 'the new Lead track');
+  const ids = projectStore.getInstruments().map((inst) => inst.audioIds);
+  assert(sameArray(ids, [[4, 5], [3, 5], [1], [6], [0]]), `audioIds: ${JSON.stringify(ids)}`);
+  assert(sameArray(projectStore.getLyricsTracks()[0].audioIds, [2]), 'lyrics -> the new Vocals');
+}
+
 testApply();
 assert(testGuitarApply(), 'the Other stem is replaced by the one with the guitar remainder');
 testGuitarOtherTrack();
@@ -181,5 +211,6 @@ testDroppedWhenSongClosed();
 testMissingStem();
 testStemMoves();
 testChoice();
+testSplitAgain();
 projectStore.clear();
 console.log('stem-apply: all checks passed');

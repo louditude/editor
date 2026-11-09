@@ -15,7 +15,7 @@ related:
   - flows/import-notation.md
   - flows/sync-points.md
   - integration/game-contract.md
-last_verified: 2026-10-28 @ b93c446
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # lyrics.json (Song Lyrics)
@@ -56,12 +56,15 @@ Optional entry in the `.sngzip`, one per song. Design, source research (Rocksmit
 | PSARC `songs/bin/generic/<key>_vocals.sng` or `songs/bin/macos/…` (Mac packs, `findSngEntry`), `_jvocals.sng` (SNG `Vocals` section) | `readPsarcLyricsTracks` → `lyricsFromRocksmithVocals` | Split after RS suffix `+` | RS suffix `-` | `Time` + `timeOffset` (PSARC import passes `-finalCutSeconds`). Syllables ending before 0 are dropped |
 | Songsterr import (editor and CLI): the lead vocal track's JSON (`newLyrics`) | `lyricSyllablesFromRevision` → `songsterrLyricsTrack` (`src/songsterr/lyrics.js`) | `groupSyllablesByCapitals`: break before a capitalized word ("I", "I'm", … only after `.` `?` `!`) or at a rest ≥ 1.5 s, even inside a word; 42-character cap | GP suffix `-` | Syllables aligned to the notes by DP (text lines to phrases between rests; grace / slurred notes and text left out after `...` cheap to skip), then bar positions on the clip grid (`time`) and the score bar starts (`originalTime`). 74% of words within 0.3 s of Whisper on six songs. Details: `flows/import-songsterr.md` |
 | Score file: GP3/4/5/GPX/MusicXML, incl. Songsterr GP exports (AlphaTab `Beat.lyrics[line]`) | `scoreService.loadScoreLyrics` + `extractLoadedScoreLyrics` → `lyricsFromScoreTrack` | `groupSyllablesIntoLines`: break at a rest ≥ 0.6 s, or ≥ 0.15 s before a capitalized word; lines over 42 characters split at the widest word gap | GP suffix `-` | Beat start via `tickCache`. A syllable lasts over tied and empty-lyric beats (GP `_`) until the next syllable or rest |
+| Written by hand in the dialog (typed or pasted) | `lyricsTrackFromText` | One per row, `/` splits, blank rows skipped | Line-editor suffix `-` | `audio` timing. Placeholder: one line every 3 s from 0, until timed by hand (below) |
 
 ## Editing (`EditLyrics.vue`)
 
 Sidebar → **Lyrics** → dialog (works on a copy; **Save** writes to the store, **Cancel** drops changes).
 
 - Import menu: project score file, another score file, a PSARC. Score import asks to clear sync points (score timing must start unscaled) only once a line with lyrics is chosen; before 2026-10-23 it cleared them first and then could find no lyrics at all.
+- **Write lyrics** (the button of the empty dialog, also the last item of the Import menu): a text box, one row per line. Adding it starts timing by hand, when the song has audio.
+- **Time the lines** (tracks with `audio` timing; `score` tracks follow the sync points, so the dialog says it cannot be done there): play the song and hold Space, or the on-screen button, for as long as each line is sung. Press = line start, release = line end, the syllables spread evenly over the span (`setLineTiming`), so the per-word fill is approximate. Space while paused starts the song and times nothing. Clicking a line's time moves the cursor there and seeks 1 s before it. Order is kept: a line cannot start before the previous one ends, and later lines it runs into move back with their lengths. Space goes to a window capture listener only while timing, and never when typing in a field.
 - Per track: name, language, vocal audio link, **Shift track** by N seconds, delete.
 - Per line: edit text. Syntax: syllables separated by spaces, trailing `-` joins the next one, a standalone `/` splits the line. The same syllable count keeps the timing; a different count spreads the line's span evenly. Empty text deletes the line. Merge-with-next and delete buttons. The time button seeks the player 1 s before the line.
 - Preview: current line with the sung part highlighted and the next line, driven by the waveform player time. The same line-visibility rule as the game (`findDisplayLineIndex`: 2 s lead-in, 1.5 s hold).

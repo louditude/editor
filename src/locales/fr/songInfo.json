@@ -7,6 +7,9 @@
     "year": "Année",
     "length": "Durée",
     "lengthHint": "Mesurée d’après les pistes audio : le jeu termine le morceau ici",
+    "a4": "La4 de l’enregistrement",
+    "a4Hint": "{cents} cents par rapport à 440 Hz. Toutes les parties l’utilisent ; le jeu demande s’il faut le garder ou réaccorder le morceau à 440 Hz. Décimales acceptées, p. ex. 451,6",
+    "a4HintStandard": "Diapason standard. Si l’enregistrement est décalé, saisissez son La4 (décimales acceptées, p. ex. 451,6) : le jeu demandera s’il faut le garder ou réaccorder le morceau à 440 Hz",
     "lengthValue": "{length} ({seconds} s)",
     "noAudioYet": "Pas encore d’audio",
     "credits": "Crédits",
@@ -50,6 +53,12 @@
       "notMeasured": "La durée du morceau n’a pas pu être mesurée d’après l’audio : elle reste inchangée.",
       "tracksDiffer": "Les pistes audio n’ont pas la même durée ({list}) : le morceau se termine avec la plus longue.",
       "notesAfterEnd": "Partie « {part} » : {count} note à partir de {from} commence après la fin de l’audio ({end}), le jeu arrête le morceau avant. Vérifiez les points de synchro. | Partie « {part} » : {count} notes à partir de {from} commencent après la fin de l’audio ({end}), le jeu arrête le morceau avant. Vérifiez les points de synchro."
+    },
+    "findCover": {
+      "button": "Chercher la pochette",
+      "found": "Pochette de l’album « {album} ». Enregistrez pour la garder.",
+      "noCover": "Album « {album} » trouvé, mais sans pochette.",
+      "notFound": "Rien trouvé pour « {artist} – {title} »."
     }
   }
 }

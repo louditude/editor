@@ -3,7 +3,6 @@
     "preset": "Tuning Preset",
     "custom": "Custom",
     "string": "String {n}",
-    "baseFrequency": "Base Frequency (Hz)",
     "capo": "Capo"
   }
 }

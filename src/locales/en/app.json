@@ -4,11 +4,20 @@
     "stopSplit": {
       "newSong": "Stop it and start a new song?",
       "openSong": "Stop it and open another song?",
-      "saveWithMix": "Save now with the full mix? Save again once the stems are added."
+      "saveWithMix": "Save now with the full mix? Save again once the stems are added.",
+      "newSongButton": "Stop and start a new song",
+      "openSongButton": "Stop and open another song",
+      "saveWithMixButton": "Save with the full mix",
+      "keepButton": "Keep splitting",
+      "waitButton": "Wait for the stems"
     },
     "closeSong": {
-      "newSong": "Start a new song? “{title}” will be closed and anything you have not saved will be lost.",
-      "openSong": "Open another song? “{title}” will be closed and anything you have not saved will be lost."
+      "newSong": "“{title}” will be closed and anything you have not saved will be lost.",
+      "openSong": "“{title}” will be closed and anything you have not saved will be lost.",
+      "newSongTitle": "Start a new song?",
+      "newSongButton": "Start a new song",
+      "openSongTitle": "Open another song?",
+      "openSongButton": "Open another song"
     },
     "confirmImportClearsSync": "Are you sure? All sync points will be removed. Notes and beat positions will be reset to their default values.",
     "savedWithWarnings": "The song was saved. Please check:\n\n{warnings}",
@@ -18,6 +27,29 @@
       "songsterrImportFailed": "Failed to import from Songsterr: {error}",
       "psarcImportFailed": "Failed to import PSARC: {error}",
       "unknown": "Unknown error"
+    },
+    "keepEditing": "Keep editing",
+    "importClearsSyncButton": "Remove sync points",
+    "dontImport": "Don't import",
+    "draft": {
+      "title": "Save as a draft?",
+      "noParts": "The game cannot play this song yet: it has no parts.\n\nSteps left:\n{steps}\n\nSave it now, and open the file in the editor later to go on.",
+      "unfinished": "Steps left:\n{steps}\n\nThe game can play the song, but it may not be right yet. Save it now, and open the file in the editor later to go on.",
+      "save": "Save draft"
+    },
+    "splitSync": {
+      "title": "Do the notes match the recording?",
+      "noPoints": "You have not added any sync points yet.",
+      "onePoint": "The song has only one sync point so far.",
+      "message": "To tell the guitars apart, the editor follows your notes: each guitar part gets the sound that plays its notes. If the notes run ahead of or behind the recording, the guitars get mixed up. Have you finished syncing?",
+      "split": "Yes, they match — split",
+      "syncFirst": "Sync first"
+    },
+    "splitAgain": {
+      "title": "Split the song again?",
+      "message": "The editor splits the original recording again, so the guitar tracks follow the notes as they are now. The new tracks replace the ones from the first split. It takes a few minutes.",
+      "confirm": "Split again",
+      "cancel": "Not now"
     }
   }
 }

@@ -1,7 +1,7 @@
 /**
  * Song lyrics model (`lyrics.json` inside the .sngzip) and pure helpers:
- * normalize, import from Rocksmith SNG vocals and AlphaTab scores, sync-point
- * scaling, timing shift and line text editing.
+ * normalize, import from Rocksmith SNG vocals and AlphaTab scores, typed text,
+ * sync-point scaling, timing shift, timing by hand and line text editing.
  *
  * Model: { tracks: [ { name, lang, timing, audioIds, lines: [ { syllables: [
  *   { text, join?, time, duration, originalTime, originalDuration, midi? } ] } ] } ] }
@@ -31,6 +31,11 @@ const LINE_BREAK_MIN_GAP_SECONDS = 0.15;
 const LINE_BREAK_LONG_GAP_SECONDS = 1.5;
 /** Lines longer than this (characters) are split at their widest word gap. */
 const MAX_LINE_CHARS = 42;
+/** Typed text: where a line sits until it is timed by hand (seconds per line, gap between lines). */
+const TYPED_LINE_SECONDS = 3;
+const TYPED_LINE_GAP_SECONDS = 0.2;
+/** Timing by hand: a very short press still gives every syllable this long (seconds). */
+const MIN_SYLLABLE_SECONDS = 0.05;
 
 function round3(value) {
   return Math.round(value * 1000) / 1000;
@@ -480,6 +485,66 @@ export function mergeLineWithNext(track, lineIndex) {
   if (!line || !next) return;
   line.syllables.push(...next.syllables);
   track.lines.splice(lineIndex + 1, 1);
+}
+
+/** Sets a line's span and spreads its syllables evenly over it (current and original times). */
+function spreadLine(line, start, end) {
+  const n = line.syllables.length;
+  const each = (end - start) / n;
+  line.syllables.forEach((s, i) => {
+    s.time = start + each * i;
+    s.duration = each;
+    s.originalTime = s.time;
+    s.originalDuration = each;
+  });
+}
+
+/**
+ * A track from typed text: one line per row, same syntax as the line editor.
+ * Audio timing: the times are set by hand against the recording. Until then the
+ * lines sit one after another from 0, so the track is always valid.
+ */
+export function lyricsTrackFromText(text, options = {}) {
+  const lines = String(text || "")
+    .split(/\r?\n/)
+    .flatMap(parseEditText)
+    .map((seg, i) => {
+      const line = { syllables: seg.map((p) => ({ ...p })) };
+      spreadLine(line, i * TYPED_LINE_SECONDS, (i + 1) * TYPED_LINE_SECONDS - TYPED_LINE_GAP_SECONDS);
+      return line;
+    });
+  return normalizeLyricsTrack({
+    name: options.name || "Vocals",
+    lang: options.lang || "",
+    timing: LYRICS_TIMING_AUDIO,
+    audioIds: options.audioIds || [],
+    lines,
+  });
+}
+
+/**
+ * Times one line by hand: its syllables spread evenly over [start, end]. Keeps the
+ * lines in order: the start cannot go before the previous line's end, and later
+ * lines the new span runs into move back, keeping their lengths. Mutates in place.
+ */
+export function setLineTiming(track, lineIndex, start, end) {
+  const lines = track?.lines || [];
+  const line = lines[lineIndex];
+  if (!line) return;
+  const from = Math.max(0, toFiniteNumber(start, 0), lineIndex > 0 ? lineEndTime(lines[lineIndex - 1]) : 0);
+  const to = Math.max(toFiniteNumber(end, 0), from + MIN_SYLLABLE_SECONDS * line.syllables.length);
+  spreadLine(line, from, to);
+
+  let cursor = to;
+  for (let i = lineIndex + 1; i < lines.length; i++) {
+    const delta = cursor - lineStartTime(lines[i]);
+    if (delta <= 0) break;
+    lines[i].syllables.forEach((s) => {
+      s.time += delta;
+      s.originalTime += delta;
+    });
+    cursor = lineEndTime(lines[i]);
+  }
 }
 
 export function lineStartTime(line) {

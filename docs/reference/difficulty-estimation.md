@@ -16,7 +16,7 @@ related:
   - integration/game-contract.md
   - flows/import-psarc.md
   - flows/import-songsterr.md
-last_verified: 2026-10-09 @ 6e11066
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # Automatic Difficulty Estimation

@@ -1,0 +1,49 @@
+{
+  "newSong": {
+    "stepOf": "Step {step} of {count}",
+    "back": "Back",
+    "next": "Next",
+    "create": "Create song",
+    "kind": {
+      "title": "What audio do you have?",
+      "stems": "Separate tracks for each instrument",
+      "stemsHint": "Drums, bass, guitars and vocals in separate files, up to {max} tracks",
+      "split": "One file: split it into instruments",
+      "splitHint": "The editor separates the drums, bass, guitars, keys and vocals for you. It takes a few minutes, and then the game can mute the part you play.",
+      "single": "One file: keep it as it is",
+      "singleHint": "The simplest way. In the game you will hear the original part together with your own playing."
+    },
+    "files": {
+      "titleStems": "Add the tracks",
+      "titleOne": "Add the song file",
+      "introStems": "Add all the tracks of the song at once, up to {max}. They must come from the same mix and start at the same moment. Give each track a name: the game shows it in the track list.",
+      "introOne": "MP3, WAV, OGG, FLAC or M4A.",
+      "dropMany": "Drop the files here",
+      "dropOne": "Drop the file here",
+      "chooseMany": "Choose files",
+      "chooseOne": "Choose a file",
+      "chooseOther": "Choose another file",
+      "trackName": "Track name",
+      "remove": "Remove",
+      "dragToReorder": "Drag to change the order",
+      "count": "{count} of {max} tracks",
+      "notAudio": "Not audio files, skipped: {files}",
+      "unreadable": "Cannot read “{file}”. Remove it or pick another file.",
+      "tooMany": "The game plays up to {max} tracks. Remove {extra} track. | The game plays up to {max} tracks. Remove {extra} tracks.",
+      "onlyOne": "Add the other tracks too. If you only have one file, go back and pick one of the one-file options.",
+      "nameMissing": "Every track needs a name.",
+      "lengthsDiffer": "The tracks have different lengths ({shortest} to {longest}). Tracks of one song are usually the same length: check that they come from the same mix."
+    },
+    "info": {
+      "title": "Song title and artist",
+      "intro": "The game's song list shows them, and the song file is named after them.",
+      "searching": "Looking for the album and cover…",
+      "albumYear": "{album} ({year})",
+      "foundHint": "Album and cover found. You can change them later in Song info.",
+      "foundNoCover": "Album found, but no cover. You can add one later in Song info.",
+      "notThisOne": "Not this one",
+      "notFound": "No album or cover found. You can add a cover later in Song info.",
+      "typeToSearch": "Type the title and artist: the editor finds the album and cover."
+    }
+  }
+}

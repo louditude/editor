@@ -1,0 +1,27 @@
+{
+  "chords": {
+    "found": {
+      "title": "Aus den Noten erkannte Akkorde",
+      "intro": "Wo die Partitur keine Akkorde nennt, hat der Editor sie aus den Noten ermittelt:",
+      "changes": "{n} Akkordwechsel. | {n} Akkordwechsel.",
+      "accuracy": "Erkannte Akkorde stimmen etwa vier von fünf Mal, und erweiterte Akkorde werden einfacher (C statt Cadd9).",
+      "writtenStay": "Der {n} in der Partitur notierte Akkordname bleibt in jedem Fall. | Die {n} in der Partitur notierten Akkordnamen bleiben in jedem Fall.",
+      "question": "Die erkannten Akkorde den Spielern zeigen? Gitarren sehen sie als die Griffe, die sie spielen, Keys so, wie sie klingen. Du kannst das später in Song info ändern.",
+      "keep": "Den Spielern zeigen",
+      "remove": "Nicht zeigen"
+    },
+    "songInfo": {
+      "heading": "Akkordnamen",
+      "help": "Gitarren- und Keys-Parts zeigen den Akkord, der gerade gespielt wird. In der Partitur notierte Namen bleiben: Keys sehen den klingenden Akkord, eine Gitarre den Griff, den sie spielt, mit dem klingenden Akkord daneben, wenn Stimmung oder Kapodaster ihn verschieben („G (F)“ in D-Standard). Wo die Partitur nichts nennt, kann der Editor die Akkorde aus den Noten ermitteln. Änderungen gelten sofort.",
+      "counts": "Jetzt: {written} aus der Partitur, {detected} aus den Noten erkannt.",
+      "find": "Akkorde aus den Noten finden",
+      "removeFound": "Erkannte Akkorde entfernen",
+      "done": "Fertig: {written} notiert, {detected} erkannt.",
+      "skipped": "{n} Part blieb unverändert: seine Spur ist nicht in der Partiturdatei. | {n} Parts blieben unverändert: ihre Spuren sind nicht in der Partiturdatei."
+    },
+    "errors": {
+      "noScore": "Das Projekt hat keine Partiturdatei, aus der Akkorde gelesen werden könnten.",
+      "failed": "Die Akkordnamen konnten nicht aktualisiert werden: {error}"
+    }
+  }
+}

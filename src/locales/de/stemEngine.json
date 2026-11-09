@@ -2,10 +2,10 @@
   "stemEngine": {
     "install": {
       "starting": "Wird gestartet",
-      "installer": "Installer wird heruntergeladen",
-      "python": "Python wird installiert",
-      "engine": "Trenn-Engine wird heruntergeladen ({variant})",
-      "verify": "Engine wird geprüft",
+      "installer": "Wird vorbereitet (nur beim ersten Mal)",
+      "python": "Komponenten werden vorbereitet",
+      "engine": "Spuren-Trenner wird heruntergeladen ({variant})",
+      "verify": "Fast fertig",
       "bestModel": "Modell für beste Qualität wird heruntergeladen",
       "fastModel": "Schnelles Modell wird heruntergeladen",
       "ready": "Bereit"

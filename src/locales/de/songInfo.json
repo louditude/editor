@@ -7,6 +7,9 @@
     "year": "Jahr",
     "length": "Länge",
     "lengthHint": "Aus den Audiospuren gemessen: Hier beendet das Spiel den Song",
+    "a4": "A4 der Aufnahme",
+    "a4Hint": "{cents} Cent von 440 Hz. Gilt für alle Parts; das Spiel fragt, ob die Stimmung bleibt oder der Song auf 440 Hz umgestimmt wird. Dezimalstellen erlaubt, z. B. 451,6",
+    "a4HintStandard": "Standardstimmung. Weicht die Aufnahme ab, ihr A4 eintragen (Dezimalstellen erlaubt, z. B. 451,6): Das Spiel fragt dann, ob die Stimmung bleibt oder der Song auf 440 Hz umgestimmt wird",
     "lengthValue": "{length} ({seconds} s)",
     "noAudioYet": "Noch kein Audio",
     "credits": "Credits",
@@ -50,6 +53,12 @@
       "notMeasured": "Die Songlänge konnte nicht aus dem Audio gemessen werden: Sie bleibt unverändert.",
       "tracksDiffer": "Die Audiospuren sind unterschiedlich lang ({list}): Der Song endet mit der längsten.",
       "notesAfterEnd": "Part „{part}“: {count} Note ab {from} beginnt nach dem Ende des Audios ({end}), das Spiel beendet den Song vorher. Prüfe die Sync-Punkte. | Part „{part}“: {count} Noten ab {from} beginnen nach dem Ende des Audios ({end}), das Spiel beendet den Song vorher. Prüfe die Sync-Punkte."
+    },
+    "findCover": {
+      "button": "Cover suchen",
+      "found": "Cover des Albums „{album}“. Speichere, um es zu behalten.",
+      "noCover": "Album „{album}“ gefunden, aber ohne Cover.",
+      "notFound": "Nichts gefunden für „{artist} – {title}“."
     }
   }
 }

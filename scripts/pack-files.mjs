@@ -23,6 +23,7 @@ export const NODE_ENTRIES = [
   'src/songsterr/album-lookup.js',
   'src/songsterr/tones.js',
   'src/songsterr/lyrics.js',
+  'src/songsterr/barMerge.js',
   'src/stemEngine/engine.js',
 ];
 

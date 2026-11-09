@@ -1,0 +1,49 @@
+{
+  "newSong": {
+    "stepOf": "Small caption under the New song dialog's title, e.g. \"Step 2 of 3\". Shown in capitals: avoid a word that looks like a digit in capitals (uk \"з\" reads as \"3\").",
+    "back": "Button: the previous step of New song.",
+    "next": "Button: the next step of New song.",
+    "create": "Last button of New song: makes the song from the chosen files and opens it.",
+    "kind": {
+      "title": "Title of New song's first step. Written for absolute beginners: plain words, no jargon.",
+      "stems": "Choice (big card, one line). One audio file per instrument; avoid the word \"stems\" here, beginners do not know it.",
+      "stemsHint": "Line under the choice. {max} = the most tracks a song can have in the game (8).",
+      "split": "Choice: the user has one audio file (the whole song) and wants the editor to separate the instruments.",
+      "splitHint": "Line under the choice. \"Mute the part you play\": the game turns down the original guitar while the player plays guitar.",
+      "single": "Choice: one audio file, no separation.",
+      "singleHint": "Line under the choice: the downside of keeping one file."
+    },
+    "files": {
+      "titleStems": "Dialog title: adding several audio files, one per instrument.",
+      "titleOne": "Dialog title: adding the one audio file of the song.",
+      "introStems": "Text above the drop area. {max} = 8. \"Mix\" = the song's recording these tracks come from.",
+      "introOne": "Text above the drop area: the accepted audio formats. Keep the format names.",
+      "dropMany": "Inside the dashed drop area.",
+      "dropOne": "Inside the dashed drop area.",
+      "chooseMany": "Button under the drop area: opens the file picker (several files).",
+      "chooseOne": "Button under the drop area: opens the file picker.",
+      "chooseOther": "Same button once a file is chosen: replaces it.",
+      "trackName": "Placeholder of the text field with a track's name (about 200 px).",
+      "remove": "Tooltip of the cross that takes a file out of the list.",
+      "dragToReorder": "Tooltip of the handle at the left of a track row: drag it up or down to move the track in the list.",
+      "count": "Under the list: how many tracks are added and the most allowed.",
+      "notAudio": "{files} = file names, comma separated.",
+      "unreadable": "{file} = a file name.",
+      "tooMany": "Plural by {extra} (how many tracks to remove). {max} = 8.",
+      "onlyOne": "Shown when only one file was added in the several-tracks option. \"Go back\" = the Back button.",
+      "nameMissing": "Shown while a track's name field is empty.",
+      "lengthsDiffer": "A warning, not an error. {shortest}, {longest} = lengths as m:ss."
+    },
+    "info": {
+      "title": "Title of New song's last step.",
+      "intro": "Text above the title and artist fields.",
+      "searching": "Next to the cover box while the album services are asked.",
+      "albumYear": "The found album with its year. Usually unchanged.",
+      "foundHint": "Under the found album. \"Song info\" = the dialog's name: write it as the Song info dialog is called in this language.",
+      "foundNoCover": "Under the found album when it has no cover image. \"Song info\": see foundHint.",
+      "notThisOne": "Small text button: drops the found album and cover (wrong match).",
+      "notFound": "Next to the empty cover box. \"Song info\": see foundHint.",
+      "typeToSearch": "Next to the empty cover box while the title or artist is still empty."
+    }
+  }
+}

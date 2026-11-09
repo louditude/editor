@@ -26,7 +26,7 @@ related:
   - flows/import-songsterr.md
   - integration/game-contract.md
   - getting-started.md
-last_verified: 2026-11-03 @ c55c6af
+last_verified: 2026-11-09 @ 72c5d73
 ---
 
 # Stem Engine (stem separation)
@@ -99,6 +99,8 @@ sequenceDiagram
 - **Save / New / Open project, a dropped package while it runs:** the run screen covers them now; `App.vue` still asks first (`confirmStemSplitStop` for Save, `confirmCloseSong` for the others) should one get through (a menu shortcut, a drop). Saving keeps the full mix; save again after the stems are added.
 - **Failure dialog:** "Stem separation failed", the error, "The project keeps the full mix.", Close. When the error reads like a lack of memory (`LOW_MEMORY_ERROR` in `StemSplit.vue`: torch's "not enough memory" / "CUDA out of memory", ffmpeg's "Cannot allocate memory", `MemoryError`, Windows' silent crash 0xC0000005 = exit code 3221225477) it says "Most likely the computer ran out of memory. Close other programs … and try again." with the raw error in small print (owner, 2026-10-29). **Try again** (while the mix is still in the project) starts the same split over: same mix, title and guitar choice, probe included.
 
+- **Split after the notes** (owner 2026-11-09, game ADR 0084): a guitar split reads the notes in audio time. The song checklist (`flows/new-song.md`) puts the split after the notes and the sync, and the dialog's Start with "Split guitars by part" on and 0–1 sync points asks "Do the notes match the recording?" (`App.confirmSplitSync`).
+- **Split again:** after a split the mix stays in memory until the song is closed (`projectStore.getSplitSource()`: file, song key, the choices, `beatsKey` = the bars when the guitar split read the notes; never saved, so an opened song cannot split again). When the bars have moved since a guitar split, the checklist offers **Split again**: `StemSplit.start({ again: true })` runs the same split on the kept mix (the room for guitars is that of a one-track song), and `applyStemsToProject({ replaceAll: true })` replaces every audio track; parts and lyrics point at the new stems, track renames and cues on the old tracks are lost. Stopping or failing keeps the old stems.
 - **Start from the audio lane:** a **Split into stems** button under the track's name, shown only when the song has exactly one audio track (owner: "only the full mix", and 2026-10-29: on the lane, only then); it opens the Split into stems dialog. Until 2026-10-29 it was Edit Audio → Split…, disabled with more tracks. The dialog offers "Split guitars by part (parts)" when the project has two or more guitar parts with notes, else shows it disabled with "import them first (Import part)". Light edition: the button looks enabled and opens "Full version only".
 
 ## Stems the song does not have
@@ -157,7 +159,7 @@ Stderr: progress lines `STEM_EVENT {"event":"stage"|"progress"|"fallback",...}` 
 | Step | Source | Size |
 |---|---|---|
 | uv 0.12.21 | GitHub release, SHA-256 per platform | ~18 MB |
-| CPython 3.12.14 | `uv python install` (python-build-standalone) | ~30 MB |
+| CPython 3.12.14 | `uv python install --no-bin --no-registry` (python-build-standalone; only in the engine folder: no `python3.12.exe` in `~/.local/bin`, no Windows registry entry, which uv adds by default; before 2026-11-08 installs got both) | ~30 MB |
 | venv + packages | `uv pip sync --require-hashes locks/<set>.txt`; torch from download.pytorch.org (Windows) or PyPI (macOS) | 0.19–0.27 GB; 2.88 GB with CUDA |
 | ffmpeg 7.1 | static build inside the `imageio-ffmpeg` 0.6.0 wheel (PyPI; part of the lock; the wrapper is BSD-2-Clause, the binary is not: `reference/third-party-licences.md`), hard-linked (else copied) to `<engine>/ffmpeg/ffmpeg[.exe]` | 21–31 MB, counted in the packages |
 | Weights | `MODEL_FILES`: SW from the python-audio-separator release, then two Hugging Face mirrors; htdemucs_6s from Meta's CDN; SHA-256 checked | 754 MB |

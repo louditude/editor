@@ -7,7 +7,23 @@
       "fromScoreFile": "De un archivo de partitura (GP, GPX, MusicXML)…",
       "fromPsarc": "De un PSARC de Rocksmith…"
     },
-    "empty": "Aún no hay letra. Impórtala de un PSARC (arreglo de voz) o de un archivo de partitura con letra (Guitar Pro, MusicXML, exportación GP de Songsterr).",
+    "empty": "Aún no hay letra. Escríbela a mano o impórtala de un PSARC (arreglo de voz) o de un archivo de partitura con letra (Guitar Pro, MusicXML, exportación GP de Songsterr).",
+    "write": {
+      "button": "Escribir letra",
+      "menuItem": "Escribir o pegar el texto…",
+      "title": "Escribir letra",
+      "help": "Cada fila es una línea en pantalla. Las palabras de una línea se rellenan una tras otra mientras se canta.",
+      "label": "Letra",
+      "add": "Añadir letra"
+    },
+    "tap": {
+      "start": "Marcar las líneas",
+      "stop": "Detener",
+      "hold": "Mantén mientras se canta",
+      "help": "Reproduce la canción y mantén la barra espaciadora (o este botón) mientras se canta cada línea. Haz clic en el tiempo de una línea para volver y rehacer desde ahí.",
+      "progress": "Línea {n} de {total}",
+      "scoreTrack": "Esta letra sigue los puntos de sincronización, así que sus líneas no se pueden marcar a mano."
+    },
     "track": "Pista",
     "trackItem": "{n}. {name}",
     "trackItemWithLanguage": "{n}. {name} ({lang})",
@@ -43,6 +59,10 @@
     "errors": {
       "scoreRead": "No se puede leer la letra de la partitura: {error}",
       "psarcRead": "No se puede leer la letra del PSARC: {error}"
-    }
+    },
+    "deleteTrackButton": "Eliminar pista",
+    "keepTrackButton": "Conservar pista",
+    "scoreTimingButton": "Quitar puntos de sincronización",
+    "keepSyncPointsButton": "No añadir la letra"
   }
 }

@@ -4,6 +4,8 @@
  */
 import { applyBendValues, bendValuesFromPoints, getRawBendPoints, mergeTieChainBend } from './bendCurve.js';
 import { assignTomLanes, drumHitKey, drumVelocity, isPercussionTrack, resolveDrumHit } from './drums/drumHits.js';
+import { attachChordNames } from './chords/chordAttach.js';
+import { isDetectedChordId } from './chords/chordSources.js';
 
 const TICKS_PER_QUARTER = 480;
 const FALLBACK_BPM = 120;
@@ -406,12 +408,15 @@ export class ScoreDataExtractor {
 
     const notes = [];
     const allNotesAndTimings = {};
+    // Chord names on any beat (rests too), attached to the groups at the end (chords/chordAttach.js).
+    const chordMarks = [];
     // Drum part: notes are kit hits (drums/drumHits.js), grace notes are flams of the next hit.
     const isDrums = isPercussionTrack(track);
 
     // Iterate over all bars (process all staves, e.g. for piano: right + left hand)
     const staves = track.staves || [];
     const numBars = score.masterBars?.length || 0;
+    const handByStaff = !isDrums && staves.length === 2;
 
     for (let barIndex = 0; barIndex < numBars; barIndex++) {
       const masterBar = score.masterBars[barIndex];
@@ -427,8 +432,6 @@ export class ScoreDataExtractor {
       let barStartBeat = null;
       let nextTickAfterBarStart = null;
       let hasBarStartNotes = false;
-      
-      let previousChordNameInBar = null;
 
       // Find a beat located exactly at the bar start across all staves.
       staves.forEach((staff) => {
@@ -460,6 +463,19 @@ export class ScoreDataExtractor {
         let pendingFlam = null;
         // Iterate over beats
         voice.beats.forEach((beat) => {
+          // A blank name is a chord shape without a name (PSARC: UNNAMED_CHORD), nothing to show.
+          const chordName = String(beat.chord?.name ?? '').trim();
+          if (beat.chordId && chordName && !beat.graceType) {
+            const chordTick = tickCache.getBeatStart(beat);
+            if (Number.isFinite(chordTick) && chordTick >= 0) {
+              chordMarks.push({
+                time: this.ticksToSeconds(chordTick, tickCache),
+                name: chordName,
+                detected: isDetectedChordId(beat.chordId),
+                bar: barIndex,
+              });
+            }
+          }
           if (beat.isEmpty || beat.notes.length === 0) {
             return;
           }
@@ -785,6 +801,11 @@ export class ScoreDataExtractor {
             if (pickDirection !== null) {
               noteData.pickDirection = pickDirection;
             }
+            // Two staves (a grand staff): 0 = right hand, 1 = left hand. Kept for keys parts with both hands only
+            // (pianoPart/hands.js finalizeHands, game ADR 0080).
+            if (handByStaff) {
+              noteData.hand = staffIndex === 0 ? 'R' : 'L';
+            }
             if (drumHit) {
               noteData.piece = drumHit.piece;
               if (drumHit.hihat) noteData.hihat = drumHit.hihat;
@@ -801,18 +822,7 @@ export class ScoreDataExtractor {
 
           if (voiceGroup.length > 0) {
             const beatPosition = this.getBeatPosition(beat, boundsLookup);
-            
-            // Get the chord name (if any)
-            let chordName = '';
-            if (beat.chordId !== null && beat.chordId !== undefined && beat.chord !== null) {
-              const currentChordName = beat.chord.name || '';
-              // If the previous chord in this bar had the same value, use an empty string
-              if (currentChordName && currentChordName !== previousChordNameInBar) {
-                chordName = currentChordName;
-                previousChordNameInBar = currentChordName;
-              }
-            }
-            
+
             // Get the section (if any)
             let section = null;
             if (masterBar.section !== null && masterBar.section !== undefined) {
@@ -826,8 +836,6 @@ export class ScoreDataExtractor {
               left: beatPosition.left,
               top: beatPosition.top,
               height: beatPosition.height,
-              // Chord name (if any)
-              ...(chordName ? { chordName } : {}),
               // Section (if any)
               ...(section ? { section } : {})
             });
@@ -869,7 +877,6 @@ export class ScoreDataExtractor {
       const lastGroup = mergedByTime.length > 0 ? mergedByTime[mergedByTime.length - 1] : null;
       if (lastGroup && !lastGroup.cursorOnly && lastGroup.time === group.time) {
         lastGroup.g.push(...group.g);
-        if (group.chordName && !lastGroup.chordName) lastGroup.chordName = group.chordName;
         if (group.section && !lastGroup.section) lastGroup.section = group.section;
       } else {
         mergedByTime.push(group);
@@ -888,6 +895,7 @@ export class ScoreDataExtractor {
       if (group.cursorOnly || !Array.isArray(group.g) || group.g.length <= 1) continue;
       if (group.g.every((n) => n.muted)) group.fretMute = true;
     }
+    attachChordNames(enriched, chordMarks);
     return enriched;
   }
 

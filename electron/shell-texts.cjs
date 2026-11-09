@@ -10,8 +10,8 @@
 const ENGLISH = {
   closeConfirm: 'Close the editor?',
   closeConfirmDetail: 'Changes since the last save are lost.',
-  closeButton: 'Close',
-  cancelButton: 'Cancel',
+  closeButton: 'Close the editor',
+  cancelButton: 'Keep editing',
   crashed: 'The editor stopped working',
   crashedDetail: 'Reason: {reason}. Changes since the last save are lost.',
   reloadButton: 'Reload',

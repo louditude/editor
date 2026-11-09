@@ -1,0 +1,49 @@
+{
+  "newSong": {
+    "stepOf": "Étape {step} sur {count}",
+    "back": "Retour",
+    "next": "Suivant",
+    "create": "Créer le morceau",
+    "kind": {
+      "title": "Quel audio avez-vous ?",
+      "stems": "Une piste par instrument",
+      "stemsHint": "Batterie, basse, guitares et chant dans des fichiers séparés, jusqu’à {max} pistes",
+      "split": "Un seul fichier : le séparer en instruments",
+      "splitHint": "L’éditeur sépare pour vous la batterie, la basse, les guitares, les claviers et le chant. Cela prend quelques minutes, puis le jeu peut couper la partie que vous jouez.",
+      "single": "Un seul fichier : le garder tel quel",
+      "singleHint": "Le plus simple. Dans le jeu, vous entendrez la partie d’origine en même temps que votre jeu."
+    },
+    "files": {
+      "titleStems": "Ajoutez les pistes",
+      "titleOne": "Ajoutez le fichier du morceau",
+      "introStems": "Ajoutez toutes les pistes du morceau en une fois, jusqu’à {max}. Elles doivent venir du même mix et commencer au même moment. Donnez un nom à chaque piste : le jeu l’affiche dans la liste des pistes.",
+      "introOne": "MP3, WAV, OGG, FLAC ou M4A.",
+      "dropMany": "Déposez les fichiers ici",
+      "dropOne": "Déposez le fichier ici",
+      "chooseMany": "Choisir des fichiers",
+      "chooseOne": "Choisir un fichier",
+      "chooseOther": "Choisir un autre fichier",
+      "trackName": "Nom de la piste",
+      "remove": "Retirer",
+      "dragToReorder": "Faites glisser pour changer l'ordre",
+      "count": "{count} pistes sur {max}",
+      "notAudio": "Pas des fichiers audio, ignorés : {files}",
+      "unreadable": "Impossible de lire « {file} ». Retirez-le ou choisissez un autre fichier.",
+      "tooMany": "Le jeu lit jusqu’à {max} pistes. Retirez {extra} piste. | Le jeu lit jusqu’à {max} pistes. Retirez {extra} pistes.",
+      "onlyOne": "Ajoutez aussi les autres pistes. Si vous n’avez qu’un seul fichier, revenez en arrière et choisissez une des options à un seul fichier.",
+      "nameMissing": "Chaque piste doit avoir un nom.",
+      "lengthsDiffer": "Les pistes n’ont pas la même durée ({shortest} à {longest}). Les pistes d’un morceau ont en général la même durée : vérifiez qu’elles viennent du même mix."
+    },
+    "info": {
+      "title": "Titre et artiste",
+      "intro": "La liste des morceaux du jeu les affiche, et le fichier du morceau porte leur nom.",
+      "searching": "Recherche de l’album et de la pochette…",
+      "albumYear": "{album} ({year})",
+      "foundHint": "Album et pochette trouvés. Vous pourrez les changer plus tard dans Infos du morceau.",
+      "foundNoCover": "Album trouvé, mais sans pochette. Vous pourrez en ajouter une plus tard dans Infos du morceau.",
+      "notThisOne": "Ce n’est pas celui-ci",
+      "notFound": "Aucun album ni pochette trouvé. Vous pourrez ajouter une pochette plus tard dans Infos du morceau.",
+      "typeToSearch": "Saisissez le titre et l’artiste : l’éditeur trouve l’album et la pochette."
+    }
+  }
+}

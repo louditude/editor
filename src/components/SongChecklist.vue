@@ -16,18 +16,38 @@
         v-for="item in items"
         :key="item.id"
         class="checklist__item"
-        :class="{ 'is-done': item.done, 'is-open': openId === item.id }"
+        :class="{ 'is-done': item.done, 'is-open': shownId === item.id, 'is-again': item.again }"
       >
         <button type="button" class="checklist__row" @click="toggle(item.id)">
           <span class="checklist__mark">
-            <v-icon v-if="item.done" icon="mdi-check" size="16"></v-icon>
+            <v-icon v-if="item.again" icon="mdi-refresh" size="16"></v-icon>
+            <v-icon v-else-if="item.done" icon="mdi-check" size="16"></v-icon>
           </span>
           <span class="checklist__title">{{ item.title }}</span>
           <span v-if="item.optional" class="checklist__optional">{{ $t("checklist.optional") }}</span>
         </button>
-        <div v-show="openId === item.id" class="checklist__body">
+        <div v-show="shownId === item.id" class="checklist__body">
           <p>{{ item.hint }}</p>
-          <v-btn v-if="item.action" size="small" :color="item.done ? undefined : 'primary'" :variant="item.done ? 'outlined' : 'flat'" @click="$emit(item.action)">
+          <!-- Check the parts: one button per part, its window opens (it opened after every import before) -->
+          <div v-if="item.id === 'checkParts' && parts.length" class="checklist__parts">
+            <v-btn
+              v-for="part in parts"
+              :key="part.index"
+              size="small"
+              variant="outlined"
+              class="checklist__part"
+              :style="{ '--part-color': part.color }"
+              :prepend-icon="part.reviewed ? 'mdi-check' : undefined"
+              @click="$emit('edit-instrument', part.index)"
+            >{{ part.name }}</v-btn>
+          </div>
+          <v-btn
+            v-if="item.action"
+            size="small"
+            :color="item.done && !item.again ? undefined : 'primary'"
+            :variant="item.done && !item.again ? 'outlined' : 'flat'"
+            @click="$emit(item.action)"
+          >
             {{ item.actionLabel }}
           </v-btn>
         </div>
@@ -43,87 +63,109 @@
 
 <script>
 import { projectStore } from "@/store/project";
+import { effectiveSongKind, readChecklistSnapshot, songChecklistSteps } from "@/services/songChecklist";
+import { instrumentColor } from "@/constants/instrumentTypes";
 
 /**
- * The beginner's guide (owner 2026-10-29): what a song needs before the game can play it, each step with
- * a hint and the button that does it. Read from the project; nothing is stored.
+ * The beginner's guide (owner 2026-10-29): what a song needs before the game can play it, in the order the
+ * work depends on (owner 2026-11-09, game ADR 0084), each step with a hint and the button that does it. The
+ * steps and their rules: src/services/songChecklist.js. The next step left stays open until the user picks one.
  */
 export default {
-  emits: ["close", "edit-project", "import-audio", "import-instrument", "edit-lyrics", "edit-lights", "save-project"],
+  emits: [
+    "close", "edit-project", "import-audio", "import-instrument", "edit-instrument", "link-parts",
+    "split-song", "split-again", "edit-lyrics", "edit-lights", "save-project",
+  ],
   props: {
     /** Bumped by the parent after edits the store does not make reactive (sync points, cover). */
     revision: { type: Number, default: 0 },
   },
   data() {
-    return { openId: null };
+    // undefined: the next step left is open; null: the user closed it; an id: the user's pick.
+    return { openId: undefined };
   },
   computed: {
-    items() {
+    snapshot() {
       this.revision;
-      const meta = projectStore.getMetaSnapshot();
-      const lights = meta.lights || {};
-      const lightCues = Object.values(lights).reduce((sum, track) => sum + (track?.color_timeline?.length || 0), 0);
-      const audioCount = projectStore.getAudioCount();
-      return [
-        {
-          id: "info",
-          title: this.$t("checklist.items.info.title"),
-          done: Boolean(String(meta.title).trim() && String(meta.artist).trim()),
-          hint: this.$t("checklist.items.info.hint"),
-          action: "edit-project",
-          actionLabel: this.$t("checklist.items.info.action"),
-        },
-        {
-          id: "audio",
-          title: this.$t("checklist.items.audio.title"),
-          done: audioCount > 0,
-          hint: audioCount > 1 ? this.$t("checklist.items.audio.hintSeveral") : this.$t("checklist.items.audio.hint"),
-          action: "import-audio",
-          actionLabel: this.$t("checklist.items.audio.action"),
-        },
-        {
-          id: "parts",
-          title: this.$t("checklist.items.parts.title"),
-          done: projectStore.getInstruments().length > 0,
-          hint: this.$t("checklist.items.parts.hint"),
-          action: "import-instrument",
-          actionLabel: this.$t("checklist.items.parts.action"),
-        },
-        {
-          id: "sync",
-          title: this.$t("checklist.items.sync.title"),
-          optional: true,
-          done: (projectStore.getMultiSyncPoints() || []).length > 0,
-          // Names the transport's button, so it reads the same as the button.
-          hint: this.$t("checklist.items.sync.hint", { addSync: this.$t("transport.addSync") }),
-        },
-        {
-          id: "cover",
-          title: this.$t("checklist.items.cover.title"),
-          done: Boolean(projectStore.getCoverImage() && projectStore.getPreviewAudio()),
-          hint: this.$t("checklist.items.cover.hint"),
-          action: "edit-project",
-          actionLabel: this.$t("checklist.items.cover.action"),
-        },
-        {
-          id: "lyrics",
-          title: this.$t("checklist.items.lyrics.title"),
-          optional: true,
-          done: projectStore.getLyricsTracks().length > 0,
-          hint: this.$t("checklist.items.lyrics.hint"),
-          action: "edit-lyrics",
-          actionLabel: this.$t("checklist.items.lyrics.action"),
-        },
-        {
-          id: "lights",
-          title: this.$t("checklist.items.lights.title"),
-          optional: true,
-          done: lightCues > 3,
-          hint: this.$t("checklist.items.lights.hint"),
-          action: "edit-lights",
-          actionLabel: this.$t("checklist.items.lights.action"),
-        },
-      ];
+      return readChecklistSnapshot(projectStore);
+    },
+    kind() {
+      return effectiveSongKind(this.snapshot.kind, this.snapshot.audioCount);
+    },
+    parts() {
+      return this.snapshot.parts.map((part) => ({ ...part, color: instrumentColor(part.type) }));
+    },
+    items() {
+      return songChecklistSteps(this.snapshot).map((step) => {
+        const item = { ...step, title: this.$t(`checklist.items.${step.id}.title`), hint: "" };
+        switch (step.id) {
+          case "info":
+          case "cover":
+            Object.assign(item, {
+              hint: this.$t(`checklist.items.${step.id}.hint`),
+              action: "edit-project",
+              actionLabel: this.$t(`checklist.items.${step.id}.action`),
+            });
+            break;
+          case "audio":
+            item.hint = this.$t(`checklist.items.audio.hint.${this.kind}`);
+            // More tracks only for separate tracks: a second track would undo "one file".
+            if (this.kind === "stems") Object.assign(item, { action: "import-audio", actionLabel: this.$t("checklist.items.audio.action") });
+            break;
+          case "parts":
+            Object.assign(item, {
+              hint: this.$t("checklist.items.parts.hint"),
+              action: "import-instrument",
+              actionLabel: step.done ? this.$t("checklist.items.parts.actionMore") : this.$t("checklist.items.parts.action"),
+            });
+            break;
+          case "checkParts":
+            item.hint = this.parts.length ? this.$t("checklist.items.checkParts.hint") : this.$t("checklist.items.checkParts.hintNoParts");
+            break;
+          case "link":
+            Object.assign(item, {
+              hint: this.$t("checklist.items.link.hint"),
+              action: "link-parts",
+              actionLabel: this.$t("checklist.items.link.action"),
+            });
+            break;
+          case "sync":
+            // Names the transport's button, so it reads the same as the button.
+            item.hint = this.$t("checklist.items.sync.hint", { addSync: this.$t("transport.addSync") });
+            break;
+          case "split":
+            if (step.again) {
+              Object.assign(item, {
+                hint: this.$t("checklist.items.split.hintAgain"),
+                action: "split-again",
+                actionLabel: this.$t("checklist.items.split.actionAgain"),
+              });
+            } else if (step.done) {
+              item.hint = this.$t("checklist.items.split.hintDone");
+            } else {
+              Object.assign(item, {
+                hint: this.$t("checklist.items.split.hint"),
+                action: "split-song",
+                actionLabel: this.$t("checklist.items.split.action"),
+              });
+            }
+            break;
+          case "lyrics":
+          case "lights":
+            Object.assign(item, {
+              hint: this.$t(`checklist.items.${step.id}.hint`),
+              action: `edit-${step.id}`,
+              actionLabel: this.$t(`checklist.items.${step.id}.action`),
+            });
+            break;
+        }
+        return item;
+      });
+    },
+    /** The open step: the user's pick, else a split to redo, else the next required step left. */
+    shownId() {
+      if (this.openId !== undefined) return this.openId;
+      return (this.items.find((item) => item.again) || this.items.find((item) => !item.optional && !item.done))?.id ?? null;
     },
     required() {
       return this.items.filter((item) => !item.optional);
@@ -137,7 +179,7 @@ export default {
   },
   methods: {
     toggle(id) {
-      this.openId = this.openId === id ? null : id;
+      this.openId = this.shownId === id ? null : id;
     },
   },
 };
@@ -227,8 +269,17 @@ export default {
   background: var(--lt-paint);
   color: #fff;
 }
+/* A split to redo: a ring in the paint colour with a refresh arrow, not a filled tick. */
+.is-done.is-again .checklist__mark {
+  border-color: var(--lt-paint);
+  background: transparent;
+  color: var(--lt-paint);
+}
 .is-done .checklist__title {
   color: var(--lt-text-dim);
+}
+.is-again .checklist__title {
+  color: var(--lt-text);
 }
 .checklist__title {
   flex: 1;
@@ -248,6 +299,17 @@ export default {
 }
 .checklist__body p {
   margin: 0 0 8px;
+}
+/* Check the parts: one outlined button per part, its edge in the part's instrument colour (like its lane). */
+.checklist__parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+.checklist__part {
+  border-color: var(--part-color) !important;
+  text-transform: none;
 }
 .checklist__save {
   margin-top: auto;

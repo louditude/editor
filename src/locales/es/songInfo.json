@@ -7,6 +7,9 @@
     "year": "Año",
     "length": "Duración",
     "lengthHint": "Medida a partir de las pistas de audio: el juego termina la canción aquí",
+    "a4": "La4 de la grabación",
+    "a4Hint": "{cents} cents respecto a 440 Hz. Lo usan todas las partes; el juego pregunta si mantenerlo o reafinar la canción a 440 Hz. Se admiten decimales, p. ej. 451,6",
+    "a4HintStandard": "Afinación estándar. Si la grabación está desafinada, escribe su La4 (se admiten decimales, p. ej. 451,6): el juego preguntará si mantenerlo o reafinar la canción a 440 Hz",
     "lengthValue": "{length} ({seconds} s)",
     "noAudioYet": "Aún no hay audio",
     "credits": "Créditos",
@@ -50,6 +53,12 @@
       "notMeasured": "No se pudo medir la duración de la canción a partir del audio: se dejó como estaba.",
       "tracksDiffer": "Las pistas de audio tienen duraciones distintas ({list}): la canción termina con la más larga.",
       "notesAfterEnd": "Parte «{part}»: {count} nota desde {from} empieza después del final del audio ({end}); el juego detiene la canción antes. Revisa los puntos de sincronización. | Parte «{part}»: {count} notas desde {from} empiezan después del final del audio ({end}); el juego detiene la canción antes. Revisa los puntos de sincronización."
+    },
+    "findCover": {
+      "button": "Buscar portada",
+      "found": "Portada del álbum «{album}». Guarda para conservarla.",
+      "noCover": "Se encontró el álbum «{album}», pero sin portada.",
+      "notFound": "No se encontró nada para «{artist} – {title}»."
     }
   }
 }
