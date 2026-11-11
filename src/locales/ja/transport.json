@@ -1,0 +1,17 @@
+{
+  "transport": {
+    "play": "再生（Space）",
+    "pause": "一時停止（Space）",
+    "addSync": "同期点を追加",
+    "addSyncHint": "選択したパートの小節が始まる位置を音源上に記録します",
+    "volume": {
+      "audio": "オーディオ",
+      "audioHint": "オーディオトラックの音量",
+      "part": "パート",
+      "partHint": "パート試聴の音量",
+      "click": "クリック",
+      "clickHint": "メトロノームの音量"
+    },
+    "clearSync": "クリア同期 ({count})"
+  }
+}

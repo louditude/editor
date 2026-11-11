@@ -1,0 +1,11 @@
+{
+  "splitStems": {
+    "title": "Separar em stems",
+    "intro": "Separa “{track}” em Drums, Bass, Vocals, Guitar, Piano e Other. Os stems substituem esta faixa e cada parte passa a usar seu stem. O editor aguarda a conclusão (você pode interromper).",
+    "splitGuitars": "Dividir guitarras por parte",
+    "splitGuitarsParts": "Dividir guitarras por parte ({parts})",
+    "needsTwoGuitars": "Precisa de duas ou mais partes de guitarra com notas: importe-as primeiro ({action}).",
+    "start": "Começar",
+    "thisTrack": "esta faixa"
+  }
+}

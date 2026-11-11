@@ -1,0 +1,12 @@
+{
+  "score": {
+    "errors": {
+      "notLoaded": "スコアが読み込まれていません",
+      "unavailable": "楽譜を読み込めないか、tickCache を利用できません",
+      "trackNotFound": "トラック {n} が見つかりません",
+      "tracksNotFound": "{list} のトラックが見つかりません",
+      "loadTimeout": "楽譜の読み込みがタイムアウトしました（30s）",
+      "loadFailed": "楽譜を読み込めませんでした：{error}"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "presetChain": {
+    "pianoComingSoon": "钢琴预设编辑器 - 即将推出。现在使用原始 JSON。",
+    "presetJson": "预设 JSON",
+    "presetJsonHint": "序列化预设链 JSON",
+    "rawJson": "原始 JSON",
+    "invalidJson": "无效 JSON：{error}",
+    "fixJson": "修复 JSON 或粘贴有效预设",
+    "bypass": "旁路",
+    "synthNotEditable": "合成器：{id}（参数不可编辑）",
+    "unknownEffect": "未知效果：{id}",
+    "synthName": "合成器：{id}",
+    "unknownName": "未知：{id}",
+    "addEffect": "添加效果",
+    "units": {
+      "percent": "{value}%",
+      "decibel": "{value} 分贝",
+      "hertz": "{value} 赫兹",
+      "milliseconds": "{value} 毫秒"
+    }
+  }
+}

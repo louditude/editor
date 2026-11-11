@@ -1,0 +1,8 @@
+{
+  "media": {
+    "errors": {
+      "noAudioForLoudness": "Nenhum áudio fornecido para análise de volume.",
+      "decodedAudioEmpty": "O áudio decodificado está vazio."
+    }
+  }
+}

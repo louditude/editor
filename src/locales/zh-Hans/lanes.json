@@ -1,0 +1,29 @@
+{
+  "lanes": {
+    "sections": {
+      "audio": "音频",
+      "parts": "声部",
+      "lyrics": "歌词"
+    },
+    "addTrack": "添加曲目",
+    "importPart": "导入声部",
+    "edit": "编辑",
+    "add": "添加",
+    "trackFallback": "轨道 {n}",
+    "editTrack": "编辑曲目",
+    "splitIntoStems": "分离音轨",
+    "pickAudio": "选择要使用的音轨。",
+    "partFallback": "声部 {n}",
+    "partType": "声部",
+    "partSubtitle": "{type} · {count} 音符",
+    "instrumentTypes": {
+      "piano": "钢琴",
+      "guitar": "吉他",
+      "bass": "贝斯",
+      "drums": "鼓"
+    },
+    "editPart": "编辑声部",
+    "lyricsSubtitle": "{count}线",
+    "editLyrics": "编辑歌词"
+  }
+}

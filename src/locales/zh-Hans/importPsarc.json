@@ -1,0 +1,26 @@
+{
+  "importPsarc": {
+    "title": "进口PSARC",
+    "stepFile": "1. 选择文件",
+    "stepSong": "2.选择歌曲",
+    "chooseFile": "选择 .psarc 文件",
+    "chooseSongsFile": "选择songs.psarc文件",
+    "loadedEntries": "已加载 {n} 条目。",
+    "twoFilesLoaded": "启用两文件模式。主要加载PSARC和songs.psarc。",
+    "twoFilesNeedSongs": "启用两文件模式。请加载歌曲.psarc 以继续。",
+    "selectSong": "从存档中选择一首歌曲。",
+    "noSongs": "没有找到歌曲。",
+    "splitStems": "将混音分割为独立的乐器轨道（鼓、贝斯、人声、吉他、钢琴、其他）",
+    "splitGuitars": "按声部拆分吉他 ({parts})",
+    "cutSilence": "切断音乐前的沉默（推荐）",
+    "startBeatShift": "开始节拍变换（节拍，0 = 自动）",
+    "import": "进口",
+    "errors": {
+      "loadFile": "无法加载 PSARC 文件",
+      "secondFileName": "在双文件模式下，第二个文件必须是songs.psarc",
+      "loadSongsFile": "无法加载歌曲.psarc 文件",
+      "readSongList": "读取歌曲列表失败",
+      "loadSongData": "歌曲数据加载失败"
+    }
+  }
+}

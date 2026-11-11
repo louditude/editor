@@ -1,0 +1,14 @@
+{
+  "fullVersion": {
+    "title": "フルバージョンのみ",
+    "notInLight": "申し訳ありませんが、{feature} はライト バージョンでは利用できません。",
+    "thisFeature": "この機能",
+    "download": "フルバージョンは弊社 Web サイト {site} からダウンロードできます。",
+    "openSite": "ウェブサイトを開く",
+    "features": {
+      "songsterrImport": "Songsterr からインポート",
+      "psarcImport": "Rocksmith PSARC からインポート",
+      "stemSplit": "ミックスを独立した楽器トラックに分割する"
+    }
+  }
+}

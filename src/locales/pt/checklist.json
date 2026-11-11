@@ -1,0 +1,69 @@
+{
+  "checklist": {
+    "title": "Lista de verificação de músicas",
+    "requiredDone": "{count} necessário concluído",
+    "hide": "Ocultar a lista de verificação",
+    "optional": "opcional",
+    "save": "Salvar música",
+    "saveHint": "Grava um .sngzip; coloque-o na pasta Mods do jogo.",
+    "items": {
+      "info": {
+        "title": "Título e artista",
+        "hint": "A lista de músicas do jogo mostra-as e o arquivo leva o nome delas.",
+        "action": "Editar informações da música"
+      },
+      "audio": {
+        "title": "Áudio",
+        "hint": {
+          "stems": "Suas faixas, uma por instrumento. Adicione, renomeie ou remova-os nas pistas à esquerda.",
+          "split": "A música inteira em um arquivo. O editor o divide em instrumentos assim que as notas estão no tempo (uma etapa posterior).",
+          "single": "A música inteira em um arquivo. No jogo, a parte original atua junto com a sua."
+        },
+        "action": "Adicionar faixa de áudio"
+      },
+      "parts": {
+        "title": "Arquivo de notas",
+        "hint": "Um arquivo Guitar Pro ou MusicXML com as notas da música (talatura de guitarra). Marque as faixas que deseja reproduzir: cada uma delas faz parte do jogo.",
+        "action": "Notas de importação",
+        "actionMore": "Importar mais partes"
+      },
+      "checkParts": {
+        "title": "Conferir as partes",
+        "hint": "O editor nomeou cada parte e escolheu sua dificuldade e som. Abra uma parte para alterá-las.",
+        "hintNoParts": "Importe as notas primeiro: então cada parte pode ser aberta aqui."
+      },
+      "link": {
+        "title": "Partes e suas trilhas",
+        "hint": "Quando você interpreta uma parte, o jogo diminui o volume, então você ouve a si mesmo em vez da gravação. Escolha as faixas que cada parte toca.",
+        "action": "Escolha as faixas"
+      },
+      "sync": {
+        "title": "Notas sobre a batida",
+        "hint": "Toque a música com o metrônomo. Pare em uma batida em que as notas se desviem da gravação, pressione {addSync} e arraste o marcador verde para a batida. Comece na primeira nota e adicione um ponto onde as notas se desviarem novamente."
+      },
+      "split": {
+        "title": "Dividido em instrumentos",
+        "hint": "O editor separa bateria, baixo, vocais, guitarras e teclas, para que o jogo possa silenciar a parte que você toca. Ele diferencia as guitarras pelas notas: sincronize as notas primeiro.",
+        "hintDone": "A música é dividida em instrumentos. Cada parte toca em sua própria trilha.",
+        "hintAgain": "Você alterou a sincronização após a divisão. Divida novamente para que as faixas de guitarra sigam as notas.",
+        "action": "Dividir",
+        "actionAgain": "Dividir novamente"
+      },
+      "cover": {
+        "title": "Capa e visualização",
+        "hint": "A lista de músicas mostra a capa e reproduz a prévia enquanto a música é selecionada. Sem uma prévia, o editor corta uma da música quando você salva.",
+        "action": "Adicionar capa e visualização"
+      },
+      "lyrics": {
+        "title": "Letras",
+        "hint": "Linhas mostradas durante a música. Importe-os da partitura, de um PSARC ou de texto simples.",
+        "action": "Editar letras"
+      },
+      "lights": {
+        "title": "Luzes de palco",
+        "hint": "Por padrão, as luzes pulsam com a batida. Adicione dicas para mudar as cores no refrão ou no solo.",
+        "action": "Editar luzes"
+      }
+    }
+  }
+}

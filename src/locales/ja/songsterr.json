@@ -1,0 +1,16 @@
+{
+  "songsterr": {
+    "progress": {
+      "coverAndAlbum": "カバーとアルバム",
+      "loadingScore": "楽譜を読み込み中",
+      "part": "パート {index}/{count}: {name}",
+      "fittingBars": "録音に小節をフィットさせる",
+      "cuttingPreview": "プレビューをカットする"
+    },
+    "errors": {
+      "nothingPrepared": "Songsterr インポート: 何も準備されていません",
+      "noParts": "Songsterr インポート: パートが選択されていません",
+      "trackNotInScore": "パート「{name}」: スコアにトラックが見つかりません"
+    }
+  }
+}

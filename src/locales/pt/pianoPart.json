@@ -1,0 +1,41 @@
+{
+  "pianoPart": {
+    "button": "Gerar parte do piano",
+    "title": "Parte de piano da guitarra",
+    "intro": "Faz uma nova parte de piano a partir desta parte de guitarra: as mesmas notas e ritmo, divididos em duas mãos no dó central, no mesmo áudio e sincronia. As alterações não salvas na janela Peça serão descartadas.",
+    "checking": "Lendo a parte de guitarra…",
+    "octave": "Oitava",
+    "octaveUp": "Uma oitava acima (como na partitura de guitarra)",
+    "octaveSounding": "No som real da guitarra (uma oitava abaixo)",
+    "techniquesFound": "Esta parte usa técnicas de guitarra:",
+    "noTechniques": "Esta parte não usa técnicas de guitarra.",
+    "techniquesQuestion": "O que a parte do piano deveria fazer com eles?",
+    "map": "Adaptar ao piano",
+    "mapHint": "Bends viram apojaturas até a nota final; harmônicos, a nota que realmente soa; palm mutes, staccatos; e palhetadas tremolo, tremolos. Slides, vibratos, hammer-ons e as demais técnicas viram notas simples.",
+    "remove": "Remover",
+    "removeHint": "Cada nota mantém a altura da posição pressionada, sem aplicar a técnica.",
+    "deadNotes": "Notas abafadas são omitidas: não têm altura definida.",
+    "generate": "Gerar",
+    "partName": "Piano ({name})",
+    "count": "{name}: {n}",
+    "techniques": {
+      "bend": "Bends",
+      "harmonic": "Harmônicos",
+      "palmMute": "Palm mutes",
+      "tremolo": "Palhetada tremolo",
+      "slide": "Slides",
+      "vibrato": "Vibrato",
+      "hammerPull": "Hammer-ons / pull-offs",
+      "tap": "Tapping",
+      "slapPop": "Slap / pop",
+      "letRing": "Deixar soar",
+      "deadNote": "Notas abafadas"
+    },
+    "errors": {
+      "notGuitar": "Somente uma parte de guitarra pode formar uma parte de piano.",
+      "noScore": "O projeto não possui arquivo de partitura para fazer a parte do piano.",
+      "trackNotFound": "O arquivo de partitura do projeto não contém a trilha desta parte (a parte veio de outro arquivo).",
+      "failed": "A parte do piano não pôde ser feita: {error}"
+    }
+  }
+}

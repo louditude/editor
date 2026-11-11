@@ -10,7 +10,7 @@ code:
 related:
   - testing/psarc-verify.md
   - getting-started.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted)
 ---
 
 # Test Scripts
@@ -23,6 +23,7 @@ No test framework: every test is a plain Node script using `assert` (or manual l
 |---|---|---|---|
 | `npm run test:project-clear` | `tests/project-store-clear.js` (with `--import ./tests/alias-register.mjs`) | `projectStore.clear()` resets beats, sync points, instruments; `initializeBeatsIfEmpty` works afterwards | Working (no fixtures) |
 | `npm run test:lyrics [psarc...]` | `tests/lyrics.js` (with `--import ./tests/alias-register.mjs`) | `LyricsService`: RS vocals markup, line grouping, line editing, typed text and timing by hand, sync scaling/reset/shift, display-line rule, score lyrics via alphaTex + headless tickCache. With PSARC paths: reads their vocals/jvocals via `psarc-lyrics.js` | Working (no fixtures; PSARC args optional) |
+| `npm run test:loudness-adjust` | `tests/loudness-adjust.js` (with `--import ./tests/alias-register.mjs`) | `src/utils/loudnessAdjust.js` (defaults, clamping, the target formula) and the store: a new or old part saves no `loudnessAdjust`, an adjusted one round-trips through the manifest, back to neutral drops it | Working (no fixtures) |
 | `node tests/pitch-automation.js` | `tests/pitch-automation.js` | `buildPitchAutomation`, `resolveSlideTargetFret`, `prepareNotesForPlayback`, `fretToMidi` in `src/utils/pitch-automation.js` (bends/slides → pitch curve) | No npm script. Run from the repo root: if `notes0.json` exists in the CWD it is also checked (none ships with the repo; extract one from a `.sngzip`) |
 | `node --import ./tests/alias-register.mjs tests/songsterr-presets.js` | `tests/songsterr-presets.js` | Songsterr presets: template per GM program, four-string bass rule, template link (hash = code) kept by the project store, manifest `updatedAt` | No npm script, no fixtures (2026-10-02) |
 | `node --import ./tests/alias-register.mjs tests/preset-loudness.js` | `tests/preset-loudness.js` | `src/utils/presetLoudness.js` on synthetic 997 Hz sines (0 dBFS = −3.01 LUFS, −20 dBFS = −23.01 LUFS), zones, pooled zones, absolute / relative gate, zones < 0.4 s, source ids (the part's `audioIds`, not a stale `loudnessCurveSource`; no stem → none); the project store keeps / sets / removes `loudness` | No npm script, no fixtures (2026-10-23) |

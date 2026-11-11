@@ -1,0 +1,68 @@
+{
+  "lyrics": {
+    "title": "歌词",
+    "import": {
+      "button": "进口",
+      "fromProjectScore": "从项目乐谱文件",
+      "fromScoreFile": "从乐谱文件（GP、GPX、MusicXML）…",
+      "fromPsarc": "来自 Rocksmith PSARC..."
+    },
+    "empty": "还没有歌词。手写它们，或者从 PSARC（人声编曲）或带有歌词的乐谱文件（Guitar Pro、MusicXML、Songsterr GP 导出）导入它们。",
+    "write": {
+      "button": "写歌词",
+      "menuItem": "写入或粘贴文本...",
+      "title": "写歌词",
+      "help": "一行是屏幕上的一行。唱时，一句一句的歌词一个接一个地填满。",
+      "label": "歌词",
+      "add": "添加歌词"
+    },
+    "tap": {
+      "start": "时间线",
+      "stop": "停止计时",
+      "hold": "唱歌时按住",
+      "help": "播放歌曲并按住 Space（或此按钮）直至唱完每行。单击某行的时间可返回并从那里重做。",
+      "progress": "{total} 线 {n}",
+      "scoreTrack": "这些歌词遵循同步点，因此无法手动对它们的线条进行计时。"
+    },
+    "track": "音轨",
+    "trackItem": "{n}。 {name}",
+    "trackItemWithLanguage": "{n}。 {name} ({lang})",
+    "name": "名称",
+    "language": "语言（en、ja-Latn）",
+    "vocalAudio": "人声音频",
+    "audioFallback": "音频{n}",
+    "timing": {
+      "score": "乐谱时间（遵循同步点）",
+      "audio": "音频时间（同步点不移动它）"
+    },
+    "lineCount": "{n}线",
+    "syllableCount": "{n} 音节",
+    "shiftSeconds": "Shift（秒）",
+    "shiftTrack": "Shift轨道",
+    "deleteTrack": "删除曲目",
+    "playPause": "播放/暂停",
+    "syntaxHelp": "音节之间用空格分隔。尾随 {dash} 将一个音节连接到下一个音节（{example} 读作“{joined}”）。独立的 {slash} 将线路分开。更改音节数可以均匀地分散该行的时间。",
+    "syntaxExample": "九岁",
+    "syntaxExampleJoined": "十九",
+    "mergeNext": "与下一行合并",
+    "deleteLine": "删除行",
+    "confirmDeleteTrack": "删除歌词曲目“{name}”？",
+    "noLyricsFound": "没有找到歌词。",
+    "confirmScoreTiming": "乐谱歌词使用乐谱计时。所有同步点将首先被删除。继续？",
+    "psarcTimingNotice": "PSARC 歌词使用原始 Rocksmith 音频时序。如果这首歌的音频被剪切或不同，请使用“{shiftTrack}”。",
+    "chooser": {
+      "chooseLine": "选择歌词行",
+      "chooseSong": "选择一首歌曲",
+      "scoreLine": "{track} — {line} 行（{count} 音节）",
+      "nothingFound": "没有找到任何有歌词的内容。"
+    },
+    "errors": {
+      "scoreRead": "无法从乐谱中读取歌词：{error}",
+      "psarcRead": "无法从 PSARC 读取歌词：{error}"
+    },
+    "deleteTrackButton": "删除曲目",
+    "keepTrackButton": "跟踪",
+    "scoreTimingButton": "删除同步点",
+    "keepSyncPointsButton": "不添加歌词"
+  }
+}

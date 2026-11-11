@@ -1,0 +1,12 @@
+{
+  "importTrack": {
+    "title": "Adicionar faixa de áudio",
+    "upload": "Carregar faixa",
+    "trackName": "Nome da faixa (mix completo, baixo, guitarra, piano…)",
+    "import": "Importar",
+    "errors": {
+      "notAudio": "Escolha um arquivo de áudio: MP3, WAV, OGG, FLAC ou M4A.",
+      "unreadable": "Não é possível ler este arquivo de áudio: {error}"
+    }
+  }
+}

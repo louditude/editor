@@ -1,0 +1,73 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr: 404 {url}",
+      "httpError": "Songsterr: HTTP {status} {url}",
+      "requestFailed": "Songsterr: リクエストが失敗しました {url}",
+      "emptyLink": "空の Songsterr リンク",
+      "badLink": "Songsterr リンクを解析できませんでした: {link}",
+      "noNotation": "Songsterr: トラック {track} の表記なし",
+      "noTracks": "トラックが選択されていません",
+      "clipNotFound": "この曲にはクリップが見つかりません",
+      "chooseFileAgain": "音声ファイルを再度選択します",
+      "noBarGrid": "クリップには使用可能な小節 グリッドがありません",
+      "tracksDoNotFit": "トラック {tracks} はチューニングまたはカポが異なるため、1 つのパートとして使用することはできません"
+    },
+    "ffmpeg": {
+      "notZip": "ffmpeg: ダウンロードは zip ではありません",
+      "zipCompression": "ffmpeg: サポートされていない zip 圧縮 {method}",
+      "noBinary": "ffmpeg: ダウンロードに ffmpeg バイナリがありません",
+      "noBuild": "ffmpeg: {platform} のビルドがありません",
+      "httpError": "ffmpeg: HTTP {status}",
+      "checksum": "ffmpeg: ダウンロードはチェックサムと一致しません",
+      "missing": "FFmpeg がインストールされていません (Songsterr のインポート > インストール、または PATH 上の ffmpeg)",
+      "failed": "ffmpeg はコード {code} で終了しました: {detail}"
+    },
+    "ytDlp": {
+      "noBuild": "yt-dlp: プラットフォーム {platform} 用のビルドはありません",
+      "httpError": "yt-dlp: HTTP {status}",
+      "missing": "yt-dlp が見つかりません。インポートを再試行します。エディターが自動的にダウンロードします。",
+      "downloadFailed": "yt-dlp をダウンロードできませんでした: {detail}。接続を確認して、もう一度試してください。",
+      "cannotStart": "yt-dlp はダウンロードされましたが、このコンピューターでは起動しません: {detail}",
+      "noFfmpeg": "FFmpeg がインストールされていません: yt-dlp はそれがないと mp3 を生成できません (Songsterr のインポート > インストール、または PATH 上の ffmpeg)",
+      "failed": "yt-dlp はコード {code} で終了しました。 {detail}",
+      "failedNoDetail": "yt-dlp はコード {code} で終了しました。",
+      "forbidden": "yt-dlp はコード {code} で終了しました。 {detail} 403 のように見えます。ブラウザの Cookie を使用して再試行します (インポート ダイアログ: YouTube Cookie、CLI: --cookies Firefox)。",
+      "forbiddenNoDetail": "yt-dlp はコード {code} で終了しました。 403 のように見えます。ブラウザの Cookie を使用して再試行します (インポート ダイアログ: YouTube Cookie、CLI: --cookies Firefox)。"
+    },
+    "stemEngine": {
+      "gpuTooOld": "{gpu} は GPU を分離するには古すぎます。 CPU が使用されます。",
+      "oldDriver": "NVIDIA ドライバー ({driver} は {minDriver} より古い) を更新して、{gpu} で分離します。現時点では CPU が使用されています。",
+      "unsupported": "{platform} では、独立したインストゥルメント トラックの分離は利用できません。",
+      "downloadFailed": "{file} をダウンロードできませんでした:\n{details}",
+      "noUvBuild": "{platform} の UV ビルドはありません",
+      "uvUnpackFailed": "UV を解凍できませんでした: {detail}",
+      "uvMissing": "UV バイナリがアーカイブにありません",
+      "ffmpegMissing": "エンジン パッケージに ffmpeg がありません",
+      "uvFailed": "{command} が失敗しました:\n{detail}",
+      "notInstalled": "アイソレート・インストゥルメント・トラック・エンジンはインストールされていません。",
+      "crashed": "孤立したインストゥルメント トラック エンジンがクラッシュしました (0xC0000005、多くの場合メモリ不足)",
+      "exited": "分離計器トラック エンジンがコード {code} で終了しました",
+      "noFfmpeg": "FFmpegが見つかりませんでした。それをインストールし、`ffmpeg` が PATH 上にあることを確認してください。",
+      "alreadyInstalling": "独立したインストゥルメントトラックエンジンはすでにインストールされています。",
+      "invalidAudio": "無効なオーディオバッファ",
+      "unknownJob": "不明なステムジョブ",
+      "stemsFirst": "まず曲を独立した楽器トラックに分割します",
+      "twoGuitarParts": "ギターを分割するには少なくとも 2 つのギター パートが必要です"
+    },
+    "psarc": {
+      "invalidMagic": "無効な PSARC マジック: 予期された {expected}、取得された {got}",
+      "compression": "サポートされていない圧縮: {method}",
+      "tocDecryption": "PSARC TOC の復号化に失敗しました。",
+      "noSng": "PSARC に SNG エントリがありません",
+      "noManifestForSong": "SongKey {songKey} のマニフェスト エントリがありません",
+      "noManifestForIdentifier": "識別子 {identifier} のマニフェスト エントリがありません",
+      "noTracksProduced": "PSARC 用にトラックは作成されていません",
+      "invalidXml": "無効な Rocksmith XML: 曲のルートがありません"
+    },
+    "sng": {
+      "tooSmall": "SNG ファイルが小さすぎます: 少なくとも 8 バイトでなければなりません",
+      "invalidMagic": "無効な SNG ファイル: 予期されたマジック ナンバー {expected}、取得された値は {got}"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "content": {
+    "clearSync": {
+      "title": "Limpar todos os pontos de sincronização?",
+      "text": "O ponto de sincronização vai, e as notas, batidas e letras cronometradas pela partitura voltam para onde a partitura as colocou. Isto não pode ser desfeito. | Todos os pontos de sincronização {count} vão, e as notas, batidas e letras cronometradas pela partitura voltam para onde a partitura as colocou. Isto não pode ser desfeito.",
+      "keep": "Mantenha-o | Mantenha-os",
+      "confirm": "Limpar sincronização"
+    },
+    "notices": {
+      "pickPartFirst": "Escolha uma parte primeiro: clique nela em {section}. O Sync alinha suas notas com o áudio, então toque a música e ouça ambas.",
+      "syncPointBlocked": "Um ponto de sincronização não pode passar pelos seus vizinhos: ele voltou."
+    }
+  }
+}

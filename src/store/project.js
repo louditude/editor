@@ -3,6 +3,7 @@ import { DEFAULT_PROJECT_VERSION } from "@/constants/project";
 import { INSTRUMENT_TYPE, INSTRUMENT_TYPE_NAME } from "@/constants/instrumentTypes";
 import { STANDARD_A4, clampSongA4 } from "@/constants/songPitch";
 import { hasBothHands, splitHandsByPitch, swapHands } from "@/services/pianoPart/hands";
+import { serializeLoudnessAdjust } from "@/utils/loudnessAdjust";
 import { LYRICS_FILENAME, normalizeLyrics, normalizeLyricsTrack, resetLyricsToOriginal } from "@/services/LyricsService";
 
 function slugifyPresetCode(value, fallback) {
@@ -493,7 +494,7 @@ export const projectStore =
                 });
                 return value;
             },
-            updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets = [], loudnessCurve = undefined, loudnessCurveSource = undefined) {
+            updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets = [], loudnessCurve = undefined, loudnessCurveSource = undefined, loudnessAdjust = undefined) {
                 this._instruments[index].name = name;
                 this._instruments[index].difficulty = difficulty;
                 this._instruments[index].audioIds = normalizeAudioIdArray(
@@ -508,6 +509,9 @@ export const projectStore =
                 }
                 if (loudnessCurveSource !== undefined) {
                     this._instruments[index].loudnessCurveSource = Array.isArray(loudnessCurveSource) ? [...loudnessCurveSource] : [];
+                }
+                if (loudnessAdjust !== undefined) {
+                    this._instruments[index].loudnessAdjust = serializeLoudnessAdjust(loudnessAdjust);
                 }
             },
             /**
@@ -698,6 +702,8 @@ export const projectStore =
                             audioIds: normalizeInstrumentAudioIds(instrument),
                             loudnessCurve: instrument.loudnessCurve || null,
                             loudnessCurveSource: Array.isArray(instrument.loudnessCurveSource) ? instrument.loudnessCurveSource : [],
+                            // The part's hand adjustment of the game's leveling target; left out when it changes nothing.
+                            ...(serializeLoudnessAdjust(instrument.loudnessAdjust) ? { loudnessAdjust: serializeLoudnessAdjust(instrument.loudnessAdjust) } : {}),
                             presets: clonePresetList(instrument.presets),
                             // Editor-only: score tracks the part was made from (tools/sheet-render re-renders from them).
                             ...(Array.isArray(instrument.scoreTracks) && instrument.scoreTracks.length
@@ -778,6 +784,7 @@ export const projectStore =
                         audioIds: normalizeInstrumentAudioIds(value),
                         loudnessCurve: value.loudnessCurve || null,
                         loudnessCurveSource: Array.isArray(value.loudnessCurveSource) ? value.loudnessCurveSource : [],
+                        loudnessAdjust: serializeLoudnessAdjust(value.loudnessAdjust),
                         presets: normalizePresetList(value.presets),
                         //sheet: sheetBlob,
                         notes: trackJson.notes || [],

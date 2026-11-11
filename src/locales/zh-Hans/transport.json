@@ -1,0 +1,17 @@
+{
+  "transport": {
+    "play": "播放（Space）",
+    "pause": "暂停（Space）",
+    "addSync": "添加同步点",
+    "addSyncHint": "标记所选声部的小节在音频中的起始位置",
+    "volume": {
+      "audio": "音频",
+      "audioHint": "音轨音量",
+      "part": "声部",
+      "partHint": "声部试听音量",
+      "click": "节拍器",
+      "clickHint": "节拍器音量"
+    },
+    "clearSync": "清除同步（{count}）"
+  }
+}

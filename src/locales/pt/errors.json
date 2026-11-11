@@ -1,0 +1,73 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr: 404 {url}",
+      "httpError": "Songsterr: HTTP {status} {url}",
+      "requestFailed": "Songsterr: solicitação falhou {url}",
+      "emptyLink": "Link Songsterr vazio",
+      "badLink": "Não foi possível analisar o link Songsterr: {link}",
+      "noNotation": "Songsterr: sem notação para a faixa {track}",
+      "noTracks": "Nenhuma faixa selecionada",
+      "clipNotFound": "Clipe não encontrado nesta música",
+      "chooseFileAgain": "Escolha o arquivo de áudio novamente",
+      "noBarGrid": "O clipe não possui grade de compasso utilizável",
+      "tracksDoNotFit": "As faixas {tracks} possuem afinações ou capos diferentes e não podem ser uma só parte"
+    },
+    "ffmpeg": {
+      "notZip": "ffmpeg: o download não é um zip",
+      "zipCompression": "ffmpeg: compactação zip não suportada {method}",
+      "noBinary": "ffmpeg: nenhum binário ffmpeg no download",
+      "noBuild": "ffmpeg: nenhuma compilação para {platform}",
+      "httpError": "ffmpeg: HTTP {status}",
+      "checksum": "ffmpeg: o download não corresponde à sua soma de verificação",
+      "missing": "FFmpeg não está instalado (Importar Songsterr > Instalar ou ffmpeg no PATH)",
+      "failed": "ffmpeg saiu com o código {code}: {detail}"
+    },
+    "ytDlp": {
+      "noBuild": "yt-dlp: sem compilação para a plataforma {platform}",
+      "httpError": "yt-dlp: HTTP {status}",
+      "missing": "yt-dlp não encontrado. Tente importar novamente: o editor baixa sozinho.",
+      "downloadFailed": "Não foi possível fazer download do yt-dlp: {detail}. Verifique sua conexão e tente novamente.",
+      "cannotStart": "yt-dlp foi baixado, mas não inicia neste computador: {detail}",
+      "noFfmpeg": "O FFmpeg não está instalado: o yt-dlp não pode produzir um mp3 sem ele (Importar Songsterr > Instalar ou ffmpeg no PATH)",
+      "failed": "yt-dlp saiu com o código {code}. {detail}",
+      "failedNoDetail": "yt-dlp saiu com o código {code}.",
+      "forbidden": "yt-dlp saiu com o código {code}. {detail} Parece um 403; tente novamente com cookies do navegador (caixa de diálogo de importação: cookies do YouTube; CLI: --cookies firefox).",
+      "forbiddenNoDetail": "yt-dlp saiu com o código {code}. Parece um 403; tente novamente com cookies do navegador (caixa de diálogo de importação: cookies do YouTube; CLI: --cookies firefox)."
+    },
+    "stemEngine": {
+      "gpuTooOld": "{gpu} é muito antigo para separação GPU; o CPU é usado.",
+      "oldDriver": "Atualize o driver NVIDIA ({driver} é mais antigo que {minDriver}) para separar em {gpu}; o CPU é usado por enquanto.",
+      "unsupported": "a separação isolada da trilha do instrumento não está disponível no {platform}.",
+      "downloadFailed": "Não foi possível baixar {file}:\n{details}",
+      "noUvBuild": "Nenhuma compilação UV para {platform}",
+      "uvUnpackFailed": "Não foi possível descompactar uv: {detail}",
+      "uvMissing": "binário uv ausente em seu arquivo",
+      "ffmpegMissing": "ffmpeg está faltando nos pacotes do mecanismo",
+      "uvFailed": "{command} falhou:\n{detail}",
+      "notInstalled": "O mecanismo de rastreamento de instrumento isolado não está instalado.",
+      "crashed": "mecanismo de rastreamento de instrumento isolado travou (0xC0000005, muitas vezes sem memória)",
+      "exited": "mecanismo de rastreamento de instrumento isolado encerrado com código {code}",
+      "noFfmpeg": "FFmpeg não foi encontrado. Instale-o e certifique-se de que `ffmpeg` esteja no PATH.",
+      "alreadyInstalling": "O mecanismo de rastreamento de instrumentos isolado já está sendo instalado.",
+      "invalidAudio": "Buffer de áudio inválido",
+      "unknownJob": "Trabalho-tronco desconhecido",
+      "stemsFirst": "Divida a música em faixas de instrumentos isoladas primeiro",
+      "twoGuitarParts": "Dividir a guitarra precisa de pelo menos duas partes de guitarra"
+    },
+    "psarc": {
+      "invalidMagic": "Magia PSARC inválida: {expected} esperado, obtido {got}",
+      "compression": "Compactação não suportada: {method}",
+      "tocDecryption": "Falha na descriptografia do PSARC TOC.",
+      "noSng": "Nenhuma entrada SNG no PSARC",
+      "noManifestForSong": "Nenhuma entrada de manifesto para songKey {songKey}",
+      "noManifestForIdentifier": "Nenhuma entrada de manifesto para o identificador {identifier}",
+      "noTracksProduced": "Nenhuma faixa produzida para PSARC",
+      "invalidXml": "XML Rocksmith inválido: nenhuma raiz da música"
+    },
+    "sng": {
+      "tooSmall": "Arquivo SNG muito pequeno: deve ter pelo menos 8 bytes",
+      "invalidMagic": "Arquivo SNG inválido: número mágico esperado {expected}, obtido {got}"
+    }
+  }
+}

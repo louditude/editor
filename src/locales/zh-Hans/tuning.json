@@ -1,0 +1,8 @@
+{
+  "tuning": {
+    "preset": "调谐预设",
+    "custom": "定制",
+    "string": "第 {n} 弦",
+    "capo": "变调夹"
+  }
+}

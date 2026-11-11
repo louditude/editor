@@ -12,7 +12,7 @@ related:
   - formats/sngzip.md
   - flows/sync-points.md
   - flows/export.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted)
 ---
 
 # Project Store & History
@@ -34,7 +34,7 @@ last_verified: 2026-11-09 @ 72c5d73
 |---|---|---|
 | `_manifestMeta` | `ProjectMeta` | `artist, title, album, year, seconds, credits, version, lights`. `seconds` is only written by `setDuration` from `refreshSongLength` (`src/services/SongLengthService.js`): the measured length of the audio, game `T-259` |
 | `_audios` | `{ file: File\|null, description }[]` | Index = `audioN` in the archive |
-| `_instruments` | object[] | `name, type, notes, notesOriginal, sheets[{image,width,height}], tuning, hz, capo, difficulty, audioIds, loudnessCurve, loudnessCurveSource, presets, measures, sheetLayout, scoreTracks` (`architecture/sheet-render.md`: `sheetLayout` is `sheet{i}.json`, `scoreTracks` a manifest field; loaded by `applyProjectObject`, saved by `buildProjectZipFromStore` / `getSaveObject`) |
+| `_instruments` | object[] | `name, type, notes, notesOriginal, sheets[{image,width,height}], tuning, hz, capo, difficulty, audioIds, loudnessCurve, loudnessCurveSource, loudnessAdjust, presets, measures, sheetLayout, scoreTracks` (`architecture/sheet-render.md`: `sheetLayout` is `sheet{i}.json`, `scoreTracks` a manifest field; loaded by `applyProjectObject`, saved by `buildProjectZipFromStore` / `getSaveObject`) |
 | `_beats` / `_beatsOriginal` | `{ data: number[] }[]` | Bar grid (synced / as imported) |
 | `_multiSyncPoints` | `{ start, reg? }[]` | Sync anchors |
 | `_lyrics` | `{ tracks: LyricsTrack[] }` | `lyrics.json` model, always normalized (`formats/lyrics.md`) |
@@ -56,7 +56,7 @@ last_verified: 2026-11-09 @ 72c5d73
 |---|---|
 | `addAudio(file, description)` | Append track; clears `_volumes` |
 | `addInstrument(type, notes, sheets, tuning, measures, hz, capo, name, presets, audioIds, sheetInfo)` | Append; deep-copies `notes` into `notes` and `notesOriginal`; `sheetInfo` = `{ sheetLayout, scoreTracks }` from `ScoreService`; **resets sync points** |
-| `updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets, loudnessCurve?, loudnessCurveSource?)` | Edit dialog save (`hz` passes through unchanged: the part dialog no longer edits it) |
+| `updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets, loudnessCurve?, loudnessCurveSource?, loudnessAdjust?)` | Edit dialog save (`hz` passes through unchanged: the part dialog no longer edits it). `loudnessAdjust` is kept as `serializeLoudnessAdjust` gives it: null when it changes nothing, and then not written (`formats/sngzip.md` § loudnessAdjust) |
 | `getSongA4()` / `setSongA4(hz)` | The song's A4 (game ADR 0088): the first guitar / bass part off 440, else any part off 440, else 440; `setSongA4` writes `clampSongA4(hz)` (`src/constants/songPitch.js`: two decimals, kept in 220–880 Hz, the game's tape range, no other limit) to every part. Song info (`EditProject.vue`) reads and writes it. `addInstrument` gives a part that comes at 440 the song's A4 |
 | `setPresetLoudness(index, values)` | Sets each preset's `loudness` (finite number) or removes it; called at save by `refreshPresetLoudness` (`formats/sngzip.md`) |
 | `remapInstrumentAudioIdsAfterAudioDeleted(i)` | Drop/shift instrument `audioIds` and `loudnessCurveSource`, and light cues that follow a track (`color_timeline` `source: "audio_channel"`: the deleted track → `"0"`, later ones − 1), after a track delete |

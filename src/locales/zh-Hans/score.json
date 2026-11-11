@@ -1,0 +1,12 @@
+{
+  "score": {
+    "errors": {
+      "notLoaded": "乐谱未加载",
+      "unavailable": "无法加载乐谱或 tickCache 不可用",
+      "trackNotFound": "未找到轨道 {n}",
+      "tracksNotFound": "未找到曲目 {list}",
+      "loadTimeout": "加载乐谱超时（30s）",
+      "loadFailed": "无法加载乐谱：{error}"
+    }
+  }
+}

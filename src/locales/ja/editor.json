@@ -1,0 +1,14 @@
+{
+  "editor": {
+    "errors": {
+      "noFileSelected": "ファイルが選択されていません。",
+      "notAFile": "ファイルではありません。",
+      "notAProject": "Louditude プロジェクトではありません。",
+      "titleRequired": "保存する前にプロジェクトのタイトルが必要です。",
+      "audioRequired": "プロジェクトを保存するには、ロードされたファイルを含む少なくとも 1 つのオーディオ トラックが必要です。",
+      "manifestMissing": "マニフェストファイルがありません。",
+      "manifestInvalid": "マニフェスト ファイルが無効な JSON です。",
+      "manifestNoMeta": "マニフェストに必要なメタデータがありません。"
+    }
+  }
+}

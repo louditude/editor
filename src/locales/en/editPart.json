@@ -42,6 +42,13 @@
     "curveNeedsAudio": "Load an audio track to generate the loudness curve.",
     "curveExplained": "Curve = combined loudness of the selected audio reference(s). Auto-regenerated on save if the selection changed.",
     "curveDashed": "Dashed = target held across the original's silent parts (player stays audible there).",
+    "levelOffset": "Level offset (moves the whole curve)",
+    "levelDb": "{value} dB",
+    "manualLevel": "Manual level",
+    "levelLufs": "{value} LUFS",
+    "manualMix": "Share of the manual level",
+    "levelPercent": "{value} %",
+    "levelExplained": "In the game the part aims at (1 − share) × (its usual level + offset) + share × manual level; the share counts only while Manual level is on. Blue = curve with the offset, orange = manual level, white = the mix.",
     "confirmDelete": "Delete this part?",
     "confirmRemoveScore": "Remove the loaded score file as well?",
     "errors": {

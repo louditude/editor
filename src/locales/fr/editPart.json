@@ -42,6 +42,13 @@
     "curveNeedsAudio": "Chargez une piste audio pour générer la courbe de loudness.",
     "curveExplained": "Courbe = loudness combinée des références audio choisies. Régénérée automatiquement à l’enregistrement si le choix a changé.",
     "curveDashed": "Pointillés = cible maintenue pendant les silences de l’original (votre jeu y reste audible).",
+    "levelOffset": "Décalage de niveau (déplace toute la courbe)",
+    "levelDb": "{value} dB",
+    "manualLevel": "Niveau manuel",
+    "levelLufs": "{value} LUFS",
+    "manualMix": "Part du niveau manuel",
+    "levelPercent": "{value} %",
+    "levelExplained": "Dans le jeu, la partie vise (1 − part) × (son niveau habituel + décalage) + part × niveau manuel ; la part ne compte que si Niveau manuel est activé. Bleu = courbe avec le décalage, orange = niveau manuel, blanc = le mélange.",
     "confirmDelete": "Supprimer cette partie ?",
     "confirmRemoveScore": "Supprimer aussi le fichier de partition chargé ?",
     "errors": {

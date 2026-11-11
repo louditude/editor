@@ -22,7 +22,7 @@ function deepMerge(target, source) {
 function loadMessages() {
   const messages = Object.fromEntries(LANGUAGES.map(({ code }) => [code, {}]));
   // The package is an ES module: webpack's `require.context` is not defined there.
-  const context = import.meta.webpackContext("../locales", { recursive: true, regExp: /^\.\/[a-z]{2}\/[\w-]+\.json$/ });
+  const context = import.meta.webpackContext("../locales", { recursive: true, regExp: /^\.\/[a-z]{2}(?:-[A-Za-z]+)?\/[\w-]+\.json$/ });
   context.keys().forEach((path) => {
     const code = path.split("/")[1];
     if (messages[code]) deepMerge(messages[code], context(path));

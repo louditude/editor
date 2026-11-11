@@ -1,0 +1,11 @@
+{
+  "stemMoves": {
+    "hint": "A divisão pode confundir um instrumento com outro. Marque o que a música não tem: ela não ganha trilha e seu som vai para onde você escolher.",
+    "no": {
+      "guitar": "Essa música não tem guitarra",
+      "bass": "Essa música não tem baixo",
+      "piano": "Essa música não tem piano"
+    },
+    "moveTo": "Mova seu som para"
+  }
+}

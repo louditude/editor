@@ -1,0 +1,8 @@
+{
+  "tuning": {
+    "preset": "Predefinição de sintonia",
+    "custom": "Personalizado",
+    "string": "Corda {n}",
+    "capo": "Capotraste"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "stems": {
+    "title": "音源をパート別に分離",
+    "titleInstalling": "独立した楽器トラックの分離を設定する",
+    "titleProbing": "このコンピュータの測定",
+    "titleFailed": "音源の分離に失敗しました",
+    "setupDownload": "独立した楽器トラックに分割するには、{size} ({variant}) を 1 回だけダウンロードする必要があります。これはユーザーフォルダーに保存され、すべての曲に使用されます。",
+    "installAmount": "{done}/{total}",
+    "probeIntro": "曲の数秒間で両方の分離モデルのタイミングを測定します。",
+    "startingEngine": "エンジンの始動",
+    "probeStep": "{steps}のモデル{step}",
+    "bestQuality": "最高の品質",
+    "etaOnThisComputer": "このコンピュータ上の {eta}",
+    "bestQualityHint": "クリーンなギターとピアノ。ギタリストが演奏しているとき、キーとバンドの残りの部分はミックスに残ります。",
+    "fast": "速い",
+    "fastHint": "同じ 6 つの独立したインストゥルメント トラックですが、よりラフです。ギター、ピアノ、その他の音が互いに混ざり合い、静かなピアノは埋もれてしまうことがあります。",
+    "previewLabel": "ギターの {seconds} を聞いてください。",
+    "previewBest": "最高の",
+    "previewFast": "速い",
+    "editorWaits": "エディターは、分離されたインストゥルメントトラックの準備ができるまで待機します (停止することもできます)。",
+    "lowMemory": "おそらくコンピューターのメモリが不足しました。",
+    "lowMemoryAdvice": "他のプログラム (ゲーム、アンリアル エディター、ブラウザ ギター タブ譜、DAW) を閉じてメモリを解放し、再試行してください。",
+    "keepsFullMix": "曲はフルミックスを維持します。",
+    "download": "ダウンロード",
+    "start": "スタート",
+    "running": "音源を分離中",
+    "runningHint": "分離されたインストゥルメントトラックは、準備が整うと完全なミックスと置き換えられます。エディタを開いたままにしておきます。",
+    "stopGuitarSplit": "ギタースプリットはやめてください",
+    "stopSplitting": "分割をやめる",
+    "thisSong": "この歌",
+    "queued": "前の分割が完了するのを待っています",
+    "saving": "ステムの保存",
+    "splittingGuitars": "ギターをパートごとに分割する · {percent} %",
+    "progress": "{percent} % · {remaining} 残り",
+    "busyRunning": "「{title}」用の独立したインストゥルメントトラックはまだ作成中です（{remaining}左）。",
+    "busySetup": "「{title}」の独立したインストゥルメントトラックがセットアップされています。",
+    "added": "独立したインストゥルメントトラックが「{title}」に追加されました。",
+    "dropped": "「{title}」の独立したインストゥルメント トラックが削除されました。この曲はもう開いていません。",
+    "guitarNotes": {
+      "stopped": "ギターの分割は停止され、ギターは 1 つのトラックに留まります。",
+      "fewParts": "ギターは 1 つのトラックに留まります。この曲には音符を含むギター パートが 2 つ未満しかありません。",
+      "noRoom": "ギターは 1 つのトラックに留まります。この曲には、それ以上のオーディオ トラックを入れる余地がありません。",
+      "failed": "ギターは 1 つのトラックに留まります: {error}",
+      "tracks": "ギタートラック: {names}。"
+    },
+    "unknownError": "不明なエラー",
+    "duration": {
+      "underMinute": "1分以内に",
+      "minutes": "約{minutes}分",
+      "hours": "{hours}hについて",
+      "hoursMinutes": "約 {hours} h {minutes} 分"
+    },
+    "megabytes": "{value} MB",
+    "gigabytes": "{value} GB",
+    "errors": {
+      "missingStems": "分離されたインストゥルメント トラックの分割が {stems} の分離されたインストゥルメント トラックを返しませんでした",
+      "noGuitarTracks": "ギターの分割ではトラックが返されませんでした"
+    }
+  }
+}

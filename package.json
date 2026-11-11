@@ -32,7 +32,8 @@
     "test:lyrics": "node --import ./tests/alias-register.mjs tests/lyrics.js",
     "test:piano-hands": "node --import ./tests/alias-register.mjs tests/piano-hands.js",
     "test:bar-merge": "node --import ./tests/alias-register.mjs tests/songsterr-bar-merge.js",
-    "test:chords": "node --import ./tests/alias-register.mjs tests/chord-names.js"
+    "test:chords": "node --import ./tests/alias-register.mjs tests/chord-names.js",
+    "test:loudness-adjust": "node --import ./tests/alias-register.mjs tests/loudness-adjust.js"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.2",

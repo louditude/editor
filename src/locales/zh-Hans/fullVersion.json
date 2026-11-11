@@ -1,0 +1,14 @@
+{
+  "fullVersion": {
+    "title": "仅完整版",
+    "notInLight": "抱歉，{feature} 在 Light 版本中不可用。",
+    "thisFeature": "这个功能",
+    "download": "您可以在我们的网站上下载完整版本：{site}。",
+    "openSite": "打开网站",
+    "features": {
+      "songsterrImport": "从 Songsterr 导入",
+      "psarcImport": "从 Rocksmith PSARC 导入",
+      "stemSplit": "将混音分割成独立的乐器轨道"
+    }
+  }
+}

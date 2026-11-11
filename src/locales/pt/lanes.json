@@ -1,0 +1,29 @@
+{
+  "lanes": {
+    "sections": {
+      "audio": "Áudio",
+      "parts": "Partes",
+      "lyrics": "Letras"
+    },
+    "addTrack": "Adicionar faixa",
+    "importPart": "Importar parte",
+    "edit": "Editar",
+    "add": "Adicionar",
+    "trackFallback": "Rastrear {n}",
+    "editTrack": "Edite a faixa",
+    "splitIntoStems": "Separar em stems",
+    "pickAudio": "Escolha a faixa de áudio para trabalhar.",
+    "partFallback": "Parte {n}",
+    "partType": "Parte",
+    "partSubtitle": "{type} · Nota {count} | {type} · Notas {count}",
+    "instrumentTypes": {
+      "piano": "piano",
+      "guitar": "Guitarra",
+      "bass": "Baixo",
+      "drums": "Bateria"
+    },
+    "editPart": "Edite a parte",
+    "lyricsSubtitle": "Linha {count} | Linhas {count}",
+    "editLyrics": "Editar letras"
+  }
+}

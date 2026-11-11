@@ -1,0 +1,25 @@
+{
+  "intro": {
+    "product": "歌曲编辑",
+    "tagline": "游戏的音频、部件、歌词和舞台灯光都集中在一个歌曲文件中。",
+    "open": {
+      "title": "开歌",
+      "text": "您之前保存的 .sngzip"
+    },
+    "new": {
+      "title": "新歌",
+      "text": "您需要 MP3 和 Guitar Pro 或 MusicXML 文件"
+    },
+    "psarc": {
+      "title": "进口PSARC",
+      "text": "Rocksmith 2014年歌曲"
+    },
+    "songsterr": {
+      "title": "进口Songsterr",
+      "text": "吉他谱和音频（来自链接）"
+    },
+    "dropHint": "或将 .sngzip 或 .psarc 文件拖放到任何位置",
+    "dropOverlay": "删除 .sngzip 或 .psarc 文件",
+    "licences": "第三方许可"
+  }
+}

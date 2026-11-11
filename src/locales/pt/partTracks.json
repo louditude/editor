@@ -1,0 +1,11 @@
+{
+  "partTracks": {
+    "title": "Qual parte é reproduzida em qual faixa?",
+    "intro": "Quando você interpreta uma parte, o jogo diminui o volume, então você ouve a si mesmo em vez da gravação. Escolha as faixas que cada parte toca.",
+    "part": "Parte",
+    "tracks": "Suas trilhas",
+    "noTrack": "Sem pista",
+    "unlinkedNote": "A parte {count} não tem trilha: no jogo sua parte original soará junto com a do jogador. | As partes {count} não têm trilha: no jogo suas partes originais soarão juntas com as do jogador.",
+    "save": "Salvar"
+  }
+}

@@ -12,6 +12,7 @@ code:
   - src/utils/volumeAnalysis.js
   - src/utils/loudnessAnalysis.js
   - src/utils/presetLoudness.js
+  - src/utils/loudnessAdjust.js
   - src/services/PresetLoudnessService.js
   - src/services/SongLengthService.js
   - src/utils/songLength.js
@@ -23,7 +24,7 @@ related:
   - integration/game-contract.md
   - flows/export.md
   - architecture/sheet-render.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted)
 ---
 
 # .sngzip Project Archive
@@ -109,6 +110,7 @@ Array of strings: the description of each audio track. `audios[i]` ↔ `audio{i}
 | `presets` | object[] | Effect presets with activation times, see `formats/preset-chain.md`. Template presets of the Songsterr import also carry `template`, `templateVersion`, `templatePedals`, `templateHash` (editor / tools only, `flows/import-songsterr.md`). Each preset may carry `loudness`, see below. |
 | `loudnessCurve` | object \| null | Target loudness contour, see below. |
 | `loudnessCurveSource` | number[] | Audio indices that were analyzed for `loudnessCurve`. Editor bookkeeping only; remapped when a track is deleted, and the curve is measured again after a stem split (`refreshLinkedLoudnessCurves`). |
+| `loudnessAdjust` | object (optional) | The author's hand adjustment of the game's leveling target for this part, see below. Left out when it changes nothing. |
 
 `measures` and `notes` live in `notes{i}.json`, not in the manifest.
 
@@ -125,6 +127,21 @@ Produced by `analyzeLoudnessCurve` in `src/utils/loudnessAnalysis.js` (ITU-R BS.
 | `held` | boolean[] | `true` where the original window was below −60 LUFS and was filled. |
 
 Source selection (`generateInstrumentLoudnessCurve`): the instrument's `audioIds`; if empty, audio track `0`, and then the whole curve is shifted so its gated mean is **−14 LUFS** (`FALLBACK_TARGET_LUFS`).
+
+### loudnessAdjust
+
+Since 2026-11-11 (owner: lift a part's loudness a little, or pin it to a level by hand, in the editor; the game applies it). Set in the Part dialog under **Advanced**, below the loudness curve (`EditInstrument.vue`); normalized by `src/utils/loudnessAdjust.js`.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `offsetDb` | number | Added to the game's target, −12 … +12 dB (step 0.5 in the dialog). The graph draws the curve moved by it, the measured curve faint underneath. |
+| `manual` | bool | The manual level is on (a switch). Off: `manualLufs` / `manualMix` are kept but not used. |
+| `manualLufs` | number | A constant level, −40 … −6 LUFS (an orange line on the graph). The first time the switch goes on it starts at the curve's average + `offsetDb`. Default −16. |
+| `manualMix` | number | 0 … 1 (0–100 % in the dialog, step 5 %): how much of the manual level is taken. Default 1. |
+
+Target = (1 − m) · (the game's own target + `offsetDb`) + m · `manualLufs`, with m = `manualMix` while `manual` is on, else 0 (`adjustedLufs`). The game's own target is its leveling level of the moment (the preset zone's level plus the presence offset, game ADR 0029 / 0030), not the curve; the graph shows the formula on the curve as an illustration (white line = the mix, drawn when 0 < m < 1).
+
+**Old packages:** no field = no change (offset 0, manual off). A part nobody adjusted is saved without the field (`serializeLoudnessAdjust` returns null), so its manifest stays byte-for-byte what it was.
 
 ### presets[].loudness
 

@@ -26,7 +26,7 @@ related:
   - architecture/process-model.md
   - flows/sync-points.md
   - flows/lighting-authoring.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted language expansion; file checks only, no build)
 ---
 
 # UI Theme, Layout & Song Checklist
@@ -96,3 +96,7 @@ The counter counts the required items; the bar all of them. **Save song** at the
 No automated UI tests. Checked 2026-10-29 in the Light build in headless Chrome (scratch scripts, Do I Wanna Know, 7 tracks): start page, opening a project, lanes, waveform, zoom, play, Song info dialog (screenshots); switching audio lanes: waveform shown 8–18 ms after the click, the page frozen ≈ 25 ms at most after the first switch. The owner has not seen it.
 
 Part colours, checked 2026-11-02 on the dev server in headless Chrome (Insignificant Other: guitar, bass, piano, drums), each part picked in turn: the lane's dot, its canvas pixels and the notes over the waveform read back as the colours above.
+
+## New language dependencies (2026-11-11)
+
+Vuetify built-in messages now include Portuguese, Japanese and Simplified Chinese (`pt`, `ja`, `zhHans`, registered as `zh-Hans`), in the shared language order. CJK glyph fallback/layout is not visually verified; styles/font files were not changed in this source-only task. See `architecture/localization.md`.

@@ -631,7 +631,8 @@
       {"Name": "Depth", "Key": "Effect_Rotary_Depth", "UnitType": "number", "MinValue": 1.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
       {"Name": "Mix", "Key": "Effect_Rotary_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
       {"Name": "Rate", "Key": "Effect_Rotary_Rate", "UnitType": "number", "MinValue": 1.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 3, "EnumValues": []},
-      {"Name": "Speed", "Key": "Effect_Rotary_Speed", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 4, "EnumValues": [{"Item1": "Rate", "Item2": "0"}, {"Item1": "Slow", "Item2": "1"}, {"Item1": "Fast", "Item2": "2"}, {"Item1": "Wheel", "Item2": "3"}]}
+      {"Name": "Speed", "Key": "Effect_Rotary_Speed", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 4, "EnumValues": [{"Item1": "Rate", "Item2": "0"}, {"Item1": "Slow", "Item2": "1"}, {"Item1": "Fast", "Item2": "2"}, {"Item1": "Wheel", "Item2": "3"}]},
+      {"Name": "Cabinet", "Key": "Effect_Rotary_Cabinet", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 1.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "On", "Item2": "1"}]}
     ],
     "Bass": false,
     "TypeEnum": 1,

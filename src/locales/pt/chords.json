@@ -1,0 +1,27 @@
+{
+  "chords": {
+    "found": {
+      "title": "Acordes encontrados nas notas",
+      "intro": "Onde a partitura não menciona acordes, o editor os elaborou a partir das notas:",
+      "changes": "Mudança de acorde {n}. | Mudanças de acordes {n}.",
+      "accuracy": "Os acordes encontrados acertam cerca de quatro vezes em cinco, e os acordes estendidos são mais simples (C em vez de Cadd9).",
+      "writtenStay": "O nome do acorde {n} escrito na partitura permanece de qualquer maneira. | Os nomes dos acordes {n} escritos na partitura permanecem de qualquer maneira.",
+      "question": "Mostrar os acordes encontrados aos músicos? As guitarras mostram-nos nas formas que tocam, nas teclas como soam. Você pode alterar isso mais tarde em Informações da música.",
+      "keep": "Mostrar aos jogadores",
+      "remove": "Não mostre"
+    },
+    "songInfo": {
+      "heading": "Nomes de acordes",
+      "help": "As partes da guitarra e das teclas mostram o acorde que está sendo tocado. Os nomes escritos na partitura são mantidos: as tonalidades mostram o acorde que soa, um violão a forma que toca, com o acorde que soa ao lado quando a afinação ou capo o move (\"G (F)\" no padrão Ré). Onde a partitura não nomeia nada, o editor pode extrair os acordes das notas. As alterações se aplicam imediatamente.",
+      "counts": "Agora: {written} escrito na partitura, {detected} encontrado nas notas.",
+      "find": "Encontre acordes nas notas",
+      "removeFound": "Remover acordes encontrados",
+      "done": "Concluído: {written} escrito, {detected} encontrado.",
+      "skipped": "A parte {n} foi deixada como estava: sua trilha não está no arquivo de partitura. | As partes de {n} foram deixadas como estavam: suas faixas não estão no arquivo de partitura."
+    },
+    "errors": {
+      "noScore": "O projeto não possui arquivo de partitura para leitura de acordes.",
+      "failed": "Os nomes dos acordes não puderam ser atualizados: {error}"
+    }
+  }
+}

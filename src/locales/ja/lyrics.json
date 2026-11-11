@@ -1,0 +1,68 @@
+{
+  "lyrics": {
+    "title": "歌詞",
+    "import": {
+      "button": "インポート",
+      "fromProjectScore": "プロジェクトの楽譜から",
+      "fromScoreFile": "楽譜ファイルから（GP、GPX、MusicXML）…",
+      "fromPsarc": "Rocksmith PSARC から…"
+    },
+    "empty": "まだ歌詞はありません。手書きするか、PSARC (ボーカルアレンジメント) または歌詞付きのスコアファイル (Guitar Pro、MusicXML、Songsterr GP エクスポート) からインポートします。",
+    "write": {
+      "button": "歌詞を書く",
+      "menuItem": "テキストを書くか貼り付けます…",
+      "title": "歌詞を書く",
+      "help": "1 行は画面上の 1 行です。歌いながらセリフの言葉が次々と入っていきます。",
+      "label": "歌詞",
+      "add": "歌詞を追加する"
+    },
+    "tap": {
+      "start": "ラインのタイミングを計る",
+      "stop": "停止タイミング",
+      "hold": "歌いながら押し続ける",
+      "help": "曲を再生し、各ラインが歌われている間、Space (またはこのボタン) を押し続けます。行の時間をクリックして戻って、そこからやり直すことができます。",
+      "progress": "{total} の {n} 行",
+      "scoreTrack": "これらの歌詞は同期ポイントに従っているため、手動で歌詞のタイミングを計ることはできません。"
+    },
+    "track": "トラック",
+    "trackItem": "{n}。 {name}",
+    "trackItemWithLanguage": "{n}。 {name} ({lang})",
+    "name": "名前",
+    "language": "言語 (英語、日本語、ラテン語)",
+    "vocalAudio": "ボーカル音声",
+    "audioFallback": "オーディオ {n}",
+    "timing": {
+      "score": "スコアタイム (同期ポイントに従う)",
+      "audio": "オーディオ時間 (同期ポイントでは移動しません)"
+    },
+    "lineCount": "{n} 行",
+    "syllableCount": "{n}音節",
+    "shiftSeconds": "Shift (秒)",
+    "shiftTrack": "Shift トラック",
+    "deleteTrack": "トラックの削除",
+    "playPause": "再生/一時停止",
+    "syntaxHelp": "音節はスペースで区切られます。末尾の {dash} は、音節を次の音節に結合します ({example} は「{joined}」と読みます)。スタンドアロンの {slash} が回線を分割します。シラブル数を変更すると、ラインの時間が均等に分散されます。",
+    "syntaxExample": "9-10代",
+    "syntaxExampleJoined": "19",
+    "mergeNext": "次の行と結合",
+    "deleteLine": "行を削除",
+    "confirmDeleteTrack": "歌詞トラック「{name}」を削除しますか?",
+    "noLyricsFound": "歌詞が見つかりませんでした。",
+    "confirmScoreTiming": "スコアの歌詞はスコアのタイミングを使用します。すべての同期ポイントが最初に削除されます。続く？",
+    "psarcTimingNotice": "PSARC の歌詞は、オリジナルの Rocksmith オーディオ タイミングを使用します。この曲の音声がカットされている場合や異なる場合は、「{shiftTrack}」を使用してください。",
+    "chooser": {
+      "chooseLine": "歌詞の行を選択してください",
+      "chooseSong": "曲を選択してください",
+      "scoreLine": "{track} — {line} 行 ({count} 音節)",
+      "nothingFound": "歌詞のあるものは見つかりませんでした。"
+    },
+    "errors": {
+      "scoreRead": "スコアから歌詞を読み取ることができません: {error}",
+      "psarcRead": "PSARC から歌詞を読み取ることができません: {error}"
+    },
+    "deleteTrackButton": "トラックの削除",
+    "keepTrackButton": "追跡する",
+    "scoreTimingButton": "同期ポイントを削除する",
+    "keepSyncPointsButton": "歌詞を追加しないでください"
+  }
+}

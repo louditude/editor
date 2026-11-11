@@ -1,0 +1,14 @@
+{
+  "editor": {
+    "errors": {
+      "noFileSelected": "未选择文件。",
+      "notAFile": "不是文件。",
+      "notAProject": "不是 Louditude 项目。",
+      "titleRequired": "保存前需要提供项目标题。",
+      "audioRequired": "保存项目需要至少一个带有加载文件的音轨。",
+      "manifestMissing": "清单文件丢失。",
+      "manifestInvalid": "清单文件是无效的 JSON。",
+      "manifestNoMeta": "清单缺少所需的元数据。"
+    }
+  }
+}

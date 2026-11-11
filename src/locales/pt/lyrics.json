@@ -1,0 +1,68 @@
+{
+  "lyrics": {
+    "title": "Letras",
+    "import": {
+      "button": "Importar",
+      "fromProjectScore": "Da partitura do projeto",
+      "fromScoreFile": "Da partitura (GP, GPX, MusicXML)…",
+      "fromPsarc": "De Rocksmith PSARC…"
+    },
+    "empty": "Nenhuma letra ainda. Escreva-as à mão ou importe-as de um PSARC (arranjo vocal) ou de um arquivo de partitura com letras (exportação Guitar Pro, MusicXML, Songsterr GP).",
+    "write": {
+      "button": "Escreva letras",
+      "menuItem": "Escreva ou cole o texto…",
+      "title": "Escreva letras",
+      "help": "Uma linha é uma linha na tela. As palavras de uma linha são preenchidas uma após a outra enquanto ela é cantada.",
+      "label": "Letras",
+      "add": "Adicionar letras"
+    },
+    "tap": {
+      "start": "Cronometre as linhas",
+      "stop": "Pare de cronometrar",
+      "hold": "Segure enquanto canta",
+      "help": "Toque a música e segure Space (ou este botão) enquanto cada linha for cantada. Clique no tempo de uma linha para voltar e refazer a partir daí.",
+      "progress": "Linha {n} de {total}",
+      "scoreTrack": "Essas letras seguem os pontos de sincronização, portanto suas falas não podem ser cronometradas manualmente."
+    },
+    "track": "Faixa",
+    "trackItem": "{n}. {name}",
+    "trackItemWithLanguage": "{n}. {name} ({lang})",
+    "name": "Nome",
+    "language": "Idioma (en, ja-Latn)",
+    "vocalAudio": "Áudio vocal",
+    "audioFallback": "Áudio {n}",
+    "timing": {
+      "score": "Tempo de partitura (segue os pontos de sincronização)",
+      "audio": "Tempo de áudio (os pontos de sincronização não o movem)"
+    },
+    "lineCount": "Linha {n} | Linhas {n}",
+    "syllableCount": "Sílaba {n} | Sílabas {n}",
+    "shiftSeconds": "Shift(s)",
+    "shiftTrack": "Trilha Shift",
+    "deleteTrack": "Excluir faixa",
+    "playPause": "Reproduzir/pausar",
+    "syntaxHelp": "As sílabas são separadas por espaços. Um {dash} final une uma sílaba à próxima ({example} é lido como “{joined}”). Um {slash} independente divide a linha. Alterar a contagem de sílabas distribui o tempo da linha uniformemente.",
+    "syntaxExample": "dezenove",
+    "syntaxExampleJoined": "dezenove",
+    "mergeNext": "Mesclar com a próxima linha",
+    "deleteLine": "Excluir linha",
+    "confirmDeleteTrack": "Excluir letra da faixa \"{name}\"?",
+    "noLyricsFound": "Nenhuma letra foi encontrada.",
+    "confirmScoreTiming": "As letras da partitura usam o tempo da partitura. Todos os pontos de sincronização serão removidos primeiro. Continuar?",
+    "psarcTimingNotice": "As letras do PSARC usam o tempo de áudio original Rocksmith. Se o áudio desta música foi cortado ou diferente, use “{shiftTrack}”.",
+    "chooser": {
+      "chooseLine": "Escolha uma linha de letra",
+      "chooseSong": "Escolha uma música",
+      "scoreLine": "{track} — linha {line} (sílaba {count}) | {track} — linha {line} (sílabas {count})",
+      "nothingFound": "Nada com letras foi encontrado."
+    },
+    "errors": {
+      "scoreRead": "Não é possível ler a letra da partitura: {error}",
+      "psarcRead": "Não é possível ler as letras do PSARC: {error}"
+    },
+    "deleteTrackButton": "Excluir faixa",
+    "keepTrackButton": "Acompanhe",
+    "scoreTimingButton": "Remover pontos de sincronização",
+    "keepSyncPointsButton": "Não adicione letras"
+  }
+}

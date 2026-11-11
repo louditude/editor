@@ -1,0 +1,20 @@
+{
+  "stemEngine": {
+    "install": {
+      "starting": "開始",
+      "installer": "準備をする (1 回限りのセットアップ)",
+      "python": "コンポーネントの準備",
+      "engine": "トラック スプリッターのダウンロード ({variant})",
+      "verify": "ほぼ完了",
+      "bestModel": "最高品質のモデルをダウンロードする",
+      "fastModel": "高速モデルのダウンロード",
+      "ready": "準備完了"
+    },
+    "variants": {
+      "nvidiaGpu": "NVIDIA GPU アクセラレーション",
+      "cpu": "CPU",
+      "appleSilicon": "アップルシリコン GPU",
+      "intelMac": "インテル Mac"
+    }
+  }
+}

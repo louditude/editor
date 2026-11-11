@@ -1,0 +1,14 @@
+{
+  "editor": {
+    "errors": {
+      "noFileSelected": "Nenhum arquivo selecionado.",
+      "notAFile": "Não é um arquivo.",
+      "notAProject": "Não é um projeto Louditude.",
+      "titleRequired": "O título do projeto é necessário antes de salvar.",
+      "audioRequired": "É necessária pelo menos uma trilha de áudio com um arquivo carregado para salvar o projeto.",
+      "manifestMissing": "O arquivo de manifesto está faltando.",
+      "manifestInvalid": "O arquivo de manifesto é JSON inválido.",
+      "manifestNoMeta": "O manifesto não contém os metadados necessários."
+    }
+  }
+}

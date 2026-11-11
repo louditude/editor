@@ -246,6 +246,68 @@
             <div v-if="loudnessCurve" class="text-caption mt-1" style="opacity:0.7">
               {{ $t("editPart.curveDashed") }}
             </div>
+
+            <!-- The part's hand adjustment of the game's leveling target (utils/loudnessAdjust.js) -->
+            <div class="mt-3">
+              <label class="text-caption d-block">{{ $t("editPart.levelOffset") }}</label>
+              <v-slider
+                  v-model="levelOffsetDb"
+                  :min="LOUDNESS_ADJUST_OFFSET.min"
+                  :max="LOUDNESS_ADJUST_OFFSET.max"
+                  :step="LOUDNESS_ADJUST_OFFSET.step"
+                  color="primary"
+                  hide-details
+                  density="compact"
+                  @update:model-value="drawLoudnessCurveSoon"
+              >
+                <template #append>
+                  <span class="text-caption" style="min-width:76px;text-align:right;display:inline-block">{{ $t("editPart.levelDb", { value: formatSigned(levelOffsetDb) }) }}</span>
+                </template>
+              </v-slider>
+              <div class="d-flex align-center mt-1">
+                <v-switch
+                    :model-value="manualLevel"
+                    color="orange"
+                    hide-details
+                    density="compact"
+                    class="flex-grow-0 mr-4"
+                    :label="$t('editPart.manualLevel')"
+                    @update:model-value="setManualLevel"
+                ></v-switch>
+                <v-slider
+                    v-model="manualLufs"
+                    :min="LOUDNESS_ADJUST_MANUAL.min"
+                    :max="LOUDNESS_ADJUST_MANUAL.max"
+                    :step="LOUDNESS_ADJUST_MANUAL.step"
+                    :disabled="!manualLevel"
+                    color="orange"
+                    hide-details
+                    density="compact"
+                    @update:model-value="drawLoudnessCurveSoon"
+                >
+                  <template #append>
+                    <span class="text-caption" style="min-width:76px;text-align:right;display:inline-block">{{ $t("editPart.levelLufs", { value: formatNumber(manualLufs, 1) }) }}</span>
+                  </template>
+                </v-slider>
+              </div>
+              <label class="text-caption d-block mt-1" :class="{ 'text-disabled': !manualLevel }">{{ $t("editPart.manualMix") }}</label>
+              <v-slider
+                  v-model="manualMixPercent"
+                  :min="0"
+                  :max="100"
+                  :step="5"
+                  :disabled="!manualLevel"
+                  color="orange"
+                  hide-details
+                  density="compact"
+                  @update:model-value="drawLoudnessCurveSoon"
+              >
+                <template #append>
+                  <span class="text-caption" style="min-width:76px;text-align:right;display:inline-block">{{ $t("editPart.levelPercent", { value: manualMixPercent }) }}</span>
+                </template>
+              </v-slider>
+              <div class="text-caption mt-1">{{ $t("editPart.levelExplained") }}</div>
+            </div>
           </div>
         </AdvancedSection>
       </v-card-text>
@@ -274,6 +336,13 @@ import {
   generateInstrumentLoudnessCurve,
   resolveAnalysisAudioIds,
 } from "@/utils/loudnessAnalysis";
+import {
+  DEFAULT_MANUAL_LUFS,
+  LOUDNESS_ADJUST_MANUAL,
+  LOUDNESS_ADJUST_OFFSET,
+  adjustedLufs,
+  normalizeLoudnessAdjust,
+} from "@/utils/loudnessAdjust";
 
 function slugifyPresetCode(value, fallback) {
   if (typeof value === "string") {
@@ -316,11 +385,20 @@ export default {
       loudnessBusy: false,
       saving: false,
       loudnessError: "",
+      // The part's loudnessAdjust (utils/loudnessAdjust.js), edited here and stored on Save.
+      levelOffsetDb: 0,
+      manualLevel: false,
+      manualLufs: DEFAULT_MANUAL_LUFS,
+      manualMixPercent: 100,
+      // The part had no loudnessAdjust when the window opened: the manual level starts from the curve's average.
+      manualLufsUnset: true,
       showGeneratePiano: false,
       // Hand edits made on Save, in order ("swap" / "splitByPitch"): Cancel leaves the notes alone.
       handsActions: [],
       FALLBACK_TARGET_LUFS,
       INSTRUMENT_TYPE,
+      LOUDNESS_ADJUST_OFFSET,
+      LOUDNESS_ADJUST_MANUAL,
     };
   },
   computed: {
@@ -392,6 +470,20 @@ export default {
     hasAnalyzableAudio() {
       return this.analysisAudioIds().some((id) => projectStore._audios[id]?.file instanceof Blob);
     },
+    /** The values as the store keeps them. */
+    loudnessAdjust() {
+      return normalizeLoudnessAdjust({
+        offsetDb: this.levelOffsetDb,
+        manual: this.manualLevel,
+        manualLufs: this.manualLufs,
+        manualMix: this.manualMixPercent / 100,
+      });
+    },
+    /** Average of the curve's values, LUFS; null without a curve. */
+    curveAverageLufs() {
+      const valid = (this.loudnessCurve?.lufs || []).filter((v) => v != null);
+      return valid.length ? valid.reduce((sum, v) => sum + v, 0) / valid.length : null;
+    },
     loudnessCurveInfo() {
       const c = this.loudnessCurve;
       if (!c || !Array.isArray(c.lufs) || !c.lufs.length) {
@@ -431,6 +523,12 @@ export default {
           ? [...instrument.loudnessCurveSource]
           : [];
         this.loudnessError = "";
+        const adjust = normalizeLoudnessAdjust(instrument.loudnessAdjust);
+        this.levelOffsetDb = adjust.offsetDb;
+        this.manualLevel = adjust.manual;
+        this.manualLufs = adjust.manualLufs;
+        this.manualMixPercent = Math.round(adjust.manualMix * 100);
+        this.manualLufsUnset = !instrument.loudnessAdjust;
         this.handsActions = [];
         this.$nextTick(() => this.drawLoudnessCurve());
       } else {
@@ -456,6 +554,24 @@ export default {
       this.showGeneratePiano = false;
       this.revokeAudioPreviewUrl();
       this.$emit("open-part", index);
+    },
+    /** Turning the manual level on the first time starts it where the part is (the curve's average + offset). */
+    setManualLevel(on) {
+      this.manualLevel = Boolean(on);
+      if (this.manualLevel && this.manualLufsUnset && this.curveAverageLufs != null) {
+        const step = LOUDNESS_ADJUST_MANUAL.step;
+        const value = Math.round((this.curveAverageLufs + this.levelOffsetDb) / step) * step;
+        this.manualLufs = Math.min(LOUDNESS_ADJUST_MANUAL.max, Math.max(LOUDNESS_ADJUST_MANUAL.min, value));
+      }
+      this.manualLufsUnset = false;
+      this.drawLoudnessCurveSoon();
+    },
+    formatSigned(value) {
+      return (value > 0 ? "+" : value < 0 ? "\u2212" : "") + formatNumber(Math.abs(value), 1);
+    },
+    formatNumber,
+    drawLoudnessCurveSoon() {
+      this.$nextTick(() => this.drawLoudnessCurve());
     },
     queueHandsAction(action) {
       this.handsActions = [...this.handsActions, action];
@@ -529,6 +645,19 @@ export default {
         ctx.fillText(String(l), 2, y + 3);
       }
 
+      const adjust = this.loudnessAdjust;
+      const manualMix = adjust.manual ? adjust.manualMix : 0;
+      // The manual level: a constant line (orange) across the graph, also without a curve.
+      if (adjust.manual) {
+        const y = yFor(Math.max(BOT, Math.min(TOP, adjust.manualLufs)));
+        ctx.strokeStyle = `rgba(255,152,0,${0.45 + 0.55 * manualMix})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(PAD_L, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+
       const c = this.loudnessCurve;
       if (!c || !Array.isArray(c.lufs) || !c.lufs.length) {
         return;
@@ -538,23 +667,34 @@ export default {
       const xFor = (i) => PAD_L + (W - PAD_L) * (n > 1 ? i / (n - 1) : 0);
       const clampL = (v) => Math.max(BOT, Math.min(TOP, v));
 
-      ctx.lineWidth = 2;
-      for (let i = 1; i < n; i++) {
-        const v0 = c.lufs[i - 1];
-        const v1 = c.lufs[i];
-        if (v0 == null || v1 == null) {
-          continue;
+      const strokeCurve = (valueAt, color, heldColor, width) => {
+        ctx.lineWidth = width;
+        for (let i = 1; i < n; i++) {
+          const v0 = c.lufs[i - 1];
+          const v1 = c.lufs[i];
+          if (v0 == null || v1 == null) {
+            continue;
+          }
+          // Held (filled-over-silence) segments are drawn dimmer/dashed.
+          const isHeld = held ? held[i - 1] && held[i] : false;
+          ctx.strokeStyle = isHeld ? heldColor : color;
+          ctx.setLineDash(isHeld ? [4, 4] : []);
+          ctx.beginPath();
+          ctx.moveTo(xFor(i - 1), yFor(clampL(valueAt(v0))));
+          ctx.lineTo(xFor(i), yFor(clampL(valueAt(v1))));
+          ctx.stroke();
         }
-        // Held (filled-over-silence) segments are drawn dimmer/dashed.
-        const isHeld = held ? held[i - 1] && held[i] : false;
-        ctx.strokeStyle = isHeld ? "rgba(79,195,247,0.35)" : "#4fc3f7";
-        ctx.setLineDash(isHeld ? [4, 4] : []);
-        ctx.beginPath();
-        ctx.moveTo(xFor(i - 1), yFor(clampL(v0)));
-        ctx.lineTo(xFor(i), yFor(clampL(v1)));
-        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+      // Moved by the offset: the measured curve stays as a faint line under it.
+      if (adjust.offsetDb !== 0) {
+        strokeCurve((v) => v, "rgba(79,195,247,0.3)", "rgba(79,195,247,0.15)", 1);
       }
-      ctx.setLineDash([]);
+      strokeCurve((v) => v + adjust.offsetDb, "#4fc3f7", "rgba(79,195,247,0.35)", 2);
+      // Between the curve and the manual level: what the game aims at (white).
+      if (manualMix > 0 && manualMix < 1) {
+        strokeCurve((v) => adjustedLufs(v, adjust), "rgba(255,255,255,0.9)", "rgba(255,255,255,0.4)", 2);
+      }
     },
     tuningUpdate(value) {
       this.tuning = value.tuning;
@@ -688,7 +828,8 @@ export default {
         this.capo,
         sanitizedPresets,
         this.loudnessCurve,
-        this.loudnessCurveSource
+        this.loudnessCurveSource,
+        this.loudnessAdjust
       );
       this.handsActions.forEach((action) => projectStore.editInstrumentHands(instrumentIndex, action));
       this.handsActions = [];

@@ -42,6 +42,13 @@
     "curveNeedsAudio": "Lade eine Audiospur, um die Lautheitskurve zu erzeugen.",
     "curveExplained": "Kurve = gemeinsame Lautheit der gewählten Referenz-Audiospur(en). Wird beim Speichern neu erzeugt, wenn sich die Auswahl geändert hat.",
     "curveDashed": "Gestrichelt = Zielwert wird über die stillen Stellen des Originals gehalten (der Spieler bleibt dort hörbar).",
+    "levelOffset": "Pegelversatz (verschiebt die ganze Kurve)",
+    "levelDb": "{value} dB",
+    "manualLevel": "Manueller Pegel",
+    "levelLufs": "{value} LUFS",
+    "manualMix": "Anteil des manuellen Pegels",
+    "levelPercent": "{value} %",
+    "levelExplained": "Im Spiel zielt die Stimme auf (1 − Anteil) × (ihr üblicher Pegel + Versatz) + Anteil × manueller Pegel; der Anteil zählt nur, wenn Manueller Pegel an ist. Blau = Kurve mit Versatz, Orange = manueller Pegel, Weiß = die Mischung.",
     "confirmDelete": "Diesen Part löschen?",
     "confirmRemoveScore": "Auch die geladene Notendatei entfernen?",
     "errors": {

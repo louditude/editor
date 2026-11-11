@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "音楽フォント「{family}」がロードされていません。楽譜には空の箱が表示される",
+      "pageEncoding": "楽譜ページのエンコードに失敗しました"
+    }
+  }
+}

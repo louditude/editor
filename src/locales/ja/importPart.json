@@ -1,0 +1,24 @@
+{
+  "importPart": {
+    "title": "パートを読み込む",
+    "scoreFile": "スコアファイル（GP、GP5、GPX、GP3、GP4、MusicXML）",
+    "trackFallback": "トラック {n}",
+    "hideDynamics": "楽譜上の強弱記号（p、mf、f…）を非表示にします。",
+    "continue": "続ける",
+    "errors": {
+      "wrongMusicXml": "間違った MusicXML ファイル",
+      "readMusicXmlFailed": "MusicXML ファイルの読み取りに失敗しました",
+      "noTracks": "ファイル内にトラックが見つかりません",
+      "parseFailed": "ファイルの解析に失敗しました: {error}",
+      "importFailed": "パートをインポートできませんでした: {error}"
+    },
+    "introFile": "曲の音符（ギターのタブ譜）を含む Guitar Pro または MusicXML ファイル。チェックを入れるそれぞれのトラックがゲームの一部になります。",
+    "introTracks": "ゲーム内で再生したいトラックにチェックを入れます。ノートのないボーカルとトラックはチェックを外して開始します。",
+    "noNotes": "音符はありません",
+    "alreadyPart": "すでに一部",
+    "importCount": "{count} パートをインポートする",
+    "progress": "{count} のパート {index}: {name}",
+    "type": "種類",
+    "bothHands": "両手"
+  }
+}

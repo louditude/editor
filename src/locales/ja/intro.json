@@ -1,0 +1,25 @@
+{
+  "intro": {
+    "product": "ソングエディター",
+    "tagline": "ゲーム用の 1 つの曲ファイルにオーディオ、パート、歌詞、ステージ ライトが含まれています。",
+    "open": {
+      "title": "オープンソング",
+      "text": "以前に保存した .sngzip"
+    },
+    "new": {
+      "title": "新曲",
+      "text": "MP3 と Guitar Pro または MusicXML ファイルが必要です"
+    },
+    "psarc": {
+      "title": "PSARC のインポート",
+      "text": "Rocksmith 2014 の曲"
+    },
+    "songsterr": {
+      "title": "Songsterrをインポート",
+      "text": "ギタータブ譜とリンクからの音声"
+    },
+    "dropHint": "または、.sngzip または .psarc ファイルを任意の場所にドロップします",
+    "dropOverlay": ".sngzip または .psarc ファイルをドロップします",
+    "licences": "サードパーティライセンス"
+  }
+}

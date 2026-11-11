@@ -2,10 +2,15 @@
 title: Changelog
 type: meta
 status: stable
-last_verified: 2026-11-09 @ 23a68c7
+last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted language expansion; file checks only, no build)
 ---
 
 # Changelog
+
+- 2026-11-11 [Format] **Part loudness adjustment** (owner): the Part dialog (Advanced, under the loudness curve) gets a **Level offset** slider (−12 … +12 dB, the curve drawn moved by it), a **Manual level** switch with its level (LUFS, an orange line) and the **Share of the manual level** (0–100 %, the white line = the mix). Saved as the part's `loudnessAdjust` (`offsetDb`, `manual`, `manualLufs`, `manualMix`); the game will aim at (1 − share) · (its target + offset) + share · manual level. Old packages: no field = no change, and a part nobody adjusted is saved without it. New `src/utils/loudnessAdjust.js`, `tests/loudness-adjust.js` (`npm run test:loudness-adjust`), texts in all nine languages. Checked in headless Chrome on the dev server (Evil Twin: the sliders, the three lines, Save and reopen keep the values). The game reads and applies it since the same day (game `Reference/SngzipFormat.md` § loudnessAdjust) — formats/sngzip.md, integration/game-contract.md, architecture/project-store.md, testing/test-scripts.md
+- 2026-11-11 [Localization] Added complete Portuguese, Japanese and Simplified Chinese sources (813 UI messages and 14 updater messages each); shared order en/es/de/fr/uk/pt/ja/zh-Hans/ru, script-tag loading, plural rules, Vuetify messages and shell locale selection. Reviewed musical terminology and UI contexts; native review pending. Strict key/syntax checks pass with `--no-fonts`; CJK coverage/layout deferred to game T-327/#350. No build, package or publication — architecture/localization.md, architecture/ui-theme.md, architecture/updates.md
+
+- 2026-11-10 [Effects] **Rotary has a Cabinet switch** (game `T-252`, the organ's realism): `docs/effects.json` lists the game's new sixth Rotary parameter `Cabinet` (Off / On, default Off: the wooden cabinet's own sound for an organ), so the preset editor shows it and saves it by name. No change to the song format.
 
 - 2026-11-09 [Publish] **A full release is posted to the game's Discord** (owner, game `T-315`): `publish-editor.mjs` `postToDiscord` sends the version, the notes and the download links through the webhook in `~/.louditude/discord-webhooks.json`; a failed post only warns. Tried against the real channel with a test post, deleted after — architecture/updates.md
 

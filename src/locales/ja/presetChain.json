@@ -1,0 +1,22 @@
+{
+  "presetChain": {
+    "pianoComingSoon": "ピアノ用のプリセットエディタ — 近日公開予定。現時点では生の JSON を使用してください。",
+    "presetJson": "プリセットJSON",
+    "presetJsonHint": "シリアル化されたプリセット チェーン JSON",
+    "rawJson": "生のJSON",
+    "invalidJson": "無効な JSON: {error}",
+    "fixJson": "JSON を修正するか、有効なプリセットを貼り付けます",
+    "bypass": "バイパス",
+    "synthNotEditable": "シンセ: {id} (パラメーターは編集不可)",
+    "unknownEffect": "不明な効果: {id}",
+    "synthName": "シンセ: {id}",
+    "unknownName": "不明: {id}",
+    "addEffect": "エフェクトを追加する",
+    "units": {
+      "percent": "{value}%",
+      "decibel": "{value}dB",
+      "hertz": "{value} Hz",
+      "milliseconds": "{value} ミリ秒"
+    }
+  }
+}

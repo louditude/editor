@@ -2,7 +2,7 @@
 title: Music Editor Documentation
 type: meta
 status: stable
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted language expansion; file checks only, no build)
 ---
 
 # Music Editor Documentation
@@ -25,7 +25,7 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `architecture/updates.md` | system | Desktop updates: shell + signed app pack from dl.louditude.com, update window, crash guard; `publish:editor` (pack, Windows + Mac installers, Light web editor), rollback, keys |
 | `architecture/stem-engine.md` | system | Stem separation: engine installed on demand, BS-RoFormer SW / Demucs 6s, probe and model choice, background split, IPC |
 | `architecture/project-store.md` | system | `projectStore` state/API (no undo since 2026-10-29) |
-| `architecture/localization.md` | system | The editor's languages (en, uk, de, es, fr, ru): vue-i18n messages per namespace, language choice, coded errors from Node-side code, main process and updater texts, `npm run check:i18n` |
+| `architecture/localization.md` | system | The editor's languages (en, es, de, fr, uk, pt, ja, zh-Hans, ru): vue-i18n messages per namespace, language choice, coded errors from Node-side code, main process and updater texts, `npm run check:i18n` |
 | `architecture/ui-theme.md` | system | The game's look (colours, fonts, dark dialogs), header, transport, DAW-style track lanes, song checklist, start page, waveform decode queue |
 | `architecture/sheet-render.md` | system | Sheet PNGs + sheet coordinates (v2): alphaTab render (browser / alphaSkia), layout matching, `tools/sheet-render` |
 | `formats/sngzip.md` | reference | `.sngzip` archive + `manifest.json` |

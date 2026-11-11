@@ -1,0 +1,60 @@
+{
+  "stems": {
+    "title": "Separar em stems",
+    "titleInstalling": "Configurando separação isolada de trilhas de instrumentos",
+    "titleProbing": "Medindo este computador",
+    "titleFailed": "Falha na separação de stems",
+    "setupDownload": "A divisão em faixas de instrumentos isoladas requer um download único de {size} ({variant}). Ele é mantido na sua pasta de usuário e usado para todas as músicas.",
+    "installAmount": "{done} de {total}",
+    "probeIntro": "Cronometrando ambos os modelos de separação em alguns segundos da música.",
+    "startingEngine": "Ligando o motor",
+    "probeStep": "Modelo {step} de {steps}",
+    "bestQuality": "Melhor qualidade",
+    "etaOnThisComputer": "{eta} neste computador",
+    "bestQualityHint": "Guitarra e piano limpos. Quando o guitarrista toca, as teclas e o resto da banda permanecem na mixagem.",
+    "fast": "Rápido",
+    "fastHint": "As mesmas 6 faixas de instrumentos isoladas, mais ásperas: guitarra, piano e o resto se misturam, o piano silencioso pode se perder.",
+    "previewLabel": "Ouça {seconds} da guitarra:",
+    "previewBest": "melhor",
+    "previewFast": "rápido",
+    "editorWaits": "O editor espera até que as trilhas de instrumentos isoladas estejam prontas (você pode interrompê-lo).",
+    "lowMemory": "Provavelmente o computador ficou sem memória.",
+    "lowMemoryAdvice": "Feche outros programas (jogos, Unreal Editor, tablatura de guitarra do navegador, DAWs) para liberar memória e tente novamente.",
+    "keepsFullMix": "A música mantém a mixagem completa.",
+    "download": "Baixar",
+    "start": "Começar",
+    "running": "Separando em stems",
+    "runningHint": "As faixas de instrumentos isoladas substituem a mixagem completa quando estiverem prontas. Mantenha o editor aberto.",
+    "stopGuitarSplit": "Pare a divisão da guitarra",
+    "stopSplitting": "Pare de dividir",
+    "thisSong": "essa música",
+    "queued": "Esperando a divisão anterior terminar",
+    "saving": "Salvando as hastes",
+    "splittingGuitars": "Dividindo as guitarras por parte · {percent} %",
+    "progress": "{percent} % · {remaining} restante",
+    "busyRunning": "faixas de instrumentos isoladas para “{title}” ainda estão sendo feitas ({remaining} à esquerda).",
+    "busySetup": "faixas de instrumento isoladas para “{title}” estão sendo configuradas.",
+    "added": "faixas de instrumentos isoladas adicionadas a “{title}”.",
+    "dropped": "faixas de instrumentos isoladas de “{title}” foram descartadas: a música não está mais aberta.",
+    "guitarNotes": {
+      "stopped": "A divisão da guitarra foi interrompida: as guitarras permanecem na mesma faixa.",
+      "fewParts": "As guitarras ficam na mesma faixa: a música tem menos de duas partes de guitarra com notas.",
+      "noRoom": "As guitarras ficam na mesma faixa: a música não tem espaço para mais faixas de áudio.",
+      "failed": "As guitarras ficam em uma faixa: {error}",
+      "tracks": "Faixa de guitarra: {names}. | Faixas de guitarra: {names}."
+    },
+    "unknownError": "Erro desconhecido",
+    "duration": {
+      "underMinute": "menos de um minuto",
+      "minutes": "sobre {minutes} min",
+      "hours": "sobre {hours} h",
+      "hoursMinutes": "sobre {hours} h {minutes} min"
+    },
+    "megabytes": "{value}MB",
+    "gigabytes": "{value} GB",
+    "errors": {
+      "missingStems": "divisão de trilha de instrumento isolada não retornou nenhuma trilha de instrumento isolada {stems} | divisão de trilha de instrumento isolada não retornou nenhuma trilha de instrumento isolada {stems}",
+      "noGuitarTracks": "A divisão da guitarra não retornou nenhuma faixa"
+    }
+  }
+}

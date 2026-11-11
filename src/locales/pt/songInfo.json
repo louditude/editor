@@ -1,0 +1,64 @@
+{
+  "songInfo": {
+    "title": "Informações da música",
+    "artist": "Artista",
+    "songTitle": "Título",
+    "album": "Álbum",
+    "year": "Ano",
+    "length": "Comprimento",
+    "lengthHint": "Medido a partir das faixas de áudio: o jogo termina a música aqui",
+    "a4": "A4 da gravação",
+    "a4Hint": "{cents} centavos de 440 Hz. Cada parte usa isso; o jogo pede ao jogador para mantê-lo ou reajustar a música para 440 Hz. Decimais permitidos, por ex. 451,6",
+    "a4HintStandard": "Passo padrão. Digite o A4 da gravação se estiver desligado (decimais permitidos, por exemplo, 451,6): o jogo então pede ao jogador para mantê-lo ou sintonizar novamente a música para 440 Hz",
+    "lengthValue": "{length} ({seconds}s)",
+    "noAudioYet": "Ainda não há áudio",
+    "credits": "Créditos",
+    "coverImage": "Imagem da capa",
+    "preview": {
+      "heading": "Visualizar áudio",
+      "help": "Corte uma prévia de 30 segundos do áudio do projeto ou de um MP3 carregado. O início é padronizado para o primeiro refrão; ajuste-o com o controle deslizante ou o player.",
+      "source": "Fonte de visualização",
+      "uploadSource": "Fonte de visualização (MP3)",
+      "mixOfAllTracks": "Mixagem de todas as faixas ({count}) | Mixagem de todas as faixas ({count})",
+      "uploadMp3": "Carregar MP3…",
+      "useCurrentTime": "Usar hora atual",
+      "startInfo": "Início da visualização: {start}s (duração do clipe {length}s)",
+      "generate": "Gerar visualização",
+      "remove": "Remover visualização",
+      "status": {
+        "uploadToCreate": "Carregue um MP3 para criar uma visualização.",
+        "mixing": "Mixando as faixas da música…",
+        "noChorus": "Nenhum refrão marcado – começando uma terceira na música.",
+        "startAtChorus": "Comece definido para o primeiro refrão.",
+        "prepareFailed": "Não foi possível preparar o áudio da música.",
+        "existing": "Visualização existente disponível. Gere novamente para substituí-lo.",
+        "chooseMp3": "Escolha um arquivo MP3.",
+        "mustBeMp3": "A origem da visualização deve ser um arquivo MP3.",
+        "needsWebAudio": "A visualização requer suporte para Web Audio.",
+        "processing": "Processando áudio de origem…",
+        "empty": "O arquivo de áudio parece estar vazio.",
+        "playToChoose": "Reproduza o áudio enviado para escolher um início de visualização.",
+        "readFailed": "Não foi possível ler o arquivo de áudio.",
+        "startSet": "Início da visualização definido como {start}s.",
+        "pickSourceFirst": "Escolha primeiro uma fonte de visualização.",
+        "generating": "Gerando visualização…",
+        "ready": "Visualização pronta. Você pode ouvir abaixo; Salvar mantém.",
+        "generateFailed": "Falha ao gerar visualização.",
+        "removed": "Visualização removida. Salve para manter a alteração."
+      }
+    },
+    "lengthWarnings": {
+      "unreadable": "O áudio \"{name}\" não pôde ser lido ({error}).",
+      "unknownError": "erro desconhecido",
+      "notMeasured": "A duração da música não pôde ser medida a partir do áudio: ela foi deixada como estava.",
+      "tracksDiffer": "As faixas de áudio diferem em duração ({list}): a música termina com a mais longa.",
+      "notesAfterEnd": "Parte \"{part}\": A nota {count} de {from} começa após o término do áudio ({end}), o jogo para a música antes dela. Verifique os pontos de sincronização. | Parte \"{part}\": As notas {count} de {from} começam após o término do áudio ({end}), o jogo para a música antes delas. Verifique os pontos de sincronização."
+    },
+    "findCover": {
+      "button": "Encontre capa",
+      "found": "Capa do álbum “{album}”. Salve para mantê-lo.",
+      "noCover": "Encontrei o álbum “{album}”, mas sem capa.",
+      "notFound": "Nada encontrado para “{artist} – {title}”."
+    }
+  }
+}

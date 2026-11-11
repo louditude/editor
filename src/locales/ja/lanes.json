@@ -1,0 +1,29 @@
+{
+  "lanes": {
+    "sections": {
+      "audio": "オーディオ",
+      "parts": "パート",
+      "lyrics": "歌詞"
+    },
+    "addTrack": "トラックを追加",
+    "importPart": "パートを読み込む",
+    "edit": "編集",
+    "add": "追加",
+    "trackFallback": "トラック {n}",
+    "editTrack": "トラックを編集する",
+    "splitIntoStems": "音源をパート別に分離",
+    "pickAudio": "作業するオーディオ トラックを選択します。",
+    "partFallback": "パート {n}",
+    "partType": "パート",
+    "partSubtitle": "{type} · {count} 注意事項",
+    "instrumentTypes": {
+      "piano": "ピアノ",
+      "guitar": "ギター",
+      "bass": "ベース",
+      "drums": "ドラム"
+    },
+    "editPart": "パートを編集する",
+    "lyricsSubtitle": "{count} 行",
+    "editLyrics": "歌詞を編集する"
+  }
+}

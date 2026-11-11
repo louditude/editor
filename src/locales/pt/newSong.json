@@ -1,0 +1,49 @@
+{
+  "newSong": {
+    "stepOf": "Etapa {step} de {count}",
+    "back": "Voltar",
+    "next": "Próximo",
+    "create": "Criar música",
+    "kind": {
+      "title": "Qual áudio você tem?",
+      "stems": "Faixas separadas para cada instrumento",
+      "stemsHint": "Bateria, baixo, guitarra e voz em arquivos separados, até faixas {max}",
+      "split": "Um arquivo: divida-o em instrumentos",
+      "splitHint": "O editor separa bateria, baixo, guitarras, teclas e vocais para você. Demora alguns minutos e então o jogo pode silenciar a parte que você está jogando.",
+      "single": "Um arquivo: mantenha-o como está",
+      "singleHint": "A maneira mais simples. No jogo você ouvirá a parte original junto com o seu próprio jogo."
+    },
+    "files": {
+      "titleStems": "Adicione as faixas",
+      "titleOne": "Adicione o arquivo de música",
+      "introStems": "Adicione todas as faixas da música de uma vez, até {max}. Eles devem vir do mesmo mix e começar no mesmo momento. Dê um nome a cada faixa: o jogo o mostra na lista de faixas.",
+      "introOne": "MP3, WAV, OGG, FLAC ou M4A.",
+      "dropMany": "Solte os arquivos aqui",
+      "dropOne": "Solte o arquivo aqui",
+      "chooseMany": "Escolha os arquivos",
+      "chooseOne": "Escolha um arquivo",
+      "chooseOther": "Escolha outro arquivo",
+      "trackName": "Nome da faixa",
+      "remove": "Remover",
+      "dragToReorder": "Arraste para alterar a ordem",
+      "count": "{count} de faixas {max}",
+      "notAudio": "Não são arquivos de áudio, ignorados: {files}",
+      "unreadable": "Não é possível ler “{file}”. Remova-o ou escolha outro arquivo.",
+      "tooMany": "O jogo reproduz até faixas {max}. Remova a trilha {extra}. | O jogo reproduz até faixas {max}. Remova trilhas {extra}.",
+      "onlyOne": "Adicione as outras faixas também. Se você tiver apenas um arquivo, volte e escolha uma das opções de arquivo único.",
+      "nameMissing": "Cada faixa precisa de um nome.",
+      "lengthsDiffer": "As faixas têm durações diferentes ({shortest} a {longest}). As faixas de uma música geralmente têm a mesma duração: verifique se elas vêm da mesma mixagem."
+    },
+    "info": {
+      "title": "Título da música e artista",
+      "intro": "A lista de músicas do jogo os mostra, e o arquivo da música leva o nome deles.",
+      "searching": "Procurando o álbum e a capa…",
+      "albumYear": "{album} ({year})",
+      "foundHint": "Álbum e capa encontrados. Você pode alterá-los posteriormente em Informações da música.",
+      "foundNoCover": "Álbum encontrado, mas sem capa. Você pode adicionar um posteriormente em Informações da música.",
+      "notThisOne": "Não este",
+      "notFound": "Nenhum álbum ou capa encontrado. Você pode adicionar um cover posteriormente em Informações da música.",
+      "typeToSearch": "Digite o título e o artista: o editor encontra o álbum e a capa."
+    }
+  }
+}

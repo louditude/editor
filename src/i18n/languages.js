@@ -4,10 +4,13 @@
  */
 export const LANGUAGES = [
   { code: "en", name: "English" },
-  { code: "uk", name: "Українська" },
-  { code: "de", name: "Deutsch" },
   { code: "es", name: "Español" },
+  { code: "de", name: "Deutsch" },
   { code: "fr", name: "Français" },
+  { code: "uk", name: "Українська" },
+  { code: "pt", name: "Português" },
+  { code: "ja", name: "日本語" },
+  { code: "zh-Hans", name: "简体中文" },
   { code: "ru", name: "Русский" },
 ];
 
@@ -19,7 +22,12 @@ export const LANGUAGE_STORAGE_KEY = "louditude-editor.language";
 /** The supported code for a BCP 47 tag ("uk-UA" → "uk"); null when the editor does not have it. */
 export function supportedLanguage(tag) {
   if (typeof tag !== "string" || !tag) return null;
-  const primary = tag.toLowerCase().split(/[-_]/)[0];
+  const normalized = tag.toLowerCase().replaceAll("_", "-");
+  const primary = normalized.split("-")[0];
+  if (primary === "zh") {
+    if (normalized.includes("-hant") || /-(tw|hk|mo)(-|$)/.test(normalized)) return null;
+    return "zh-Hans";
+  }
   return LANGUAGES.some((language) => language.code === primary) ? primary : null;
 }
 
@@ -42,7 +50,7 @@ export function initialLanguage() {
 
 /**
  * vue-i18n plural rule: the forms of a message are the language's CLDR categories in order, `one | other`
- * for en / de / es / fr (es / fr "many", for millions, uses "other"), `one | few | many` for uk / ru.
+ * for en / de / es / fr / pt (es / fr "many", for millions, uses "other"), `one | few | many` for uk / ru.
  */
 export function pluralRule(code) {
   const rules = new Intl.PluralRules(code);
@@ -50,6 +58,7 @@ export function pluralRule(code) {
   return (choice, choicesLength) => {
     const category = rules.select(Math.abs(choice));
     let index;
+    if (code === "ja" || code === "zh-Hans") return 0;
     if (slavic) {
       index = category === "one" ? 0 : category === "few" ? 1 : 2;
     } else {

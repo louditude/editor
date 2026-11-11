@@ -1,0 +1,73 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr: 404 {url}",
+      "httpError": "Songsterr：HTTP {status} {url}",
+      "requestFailed": "Songsterr：请求失败{url}",
+      "emptyLink": "空 Songsterr 链接",
+      "badLink": "无法解析 Songsterr 链接：{link}",
+      "noNotation": "Songsterr：轨道 {track} 没有符号",
+      "noTracks": "未选择曲目",
+      "clipNotFound": "在这首歌中找不到剪辑",
+      "chooseFileAgain": "再次选择音频文件",
+      "noBarGrid": "该剪辑没有可用的条形网格",
+      "tracksDoNotFit": "曲目 {tracks} 具有不同的调音或变调夹，不能成为一个声部"
+    },
+    "ffmpeg": {
+      "notZip": "ffmpeg：下载的不是 zip",
+      "zipCompression": "ffmpeg：不支持的 zip 压缩 {method}",
+      "noBinary": "ffmpeg：下载中没有 ffmpeg 二进制文件",
+      "noBuild": "ffmpeg：没有为 {platform} 构建",
+      "httpError": "ffmpeg：HTTP {status}",
+      "checksum": "ffmpeg：下载与其校验和不匹配",
+      "missing": "未安装 FFmpeg（导入 Songsterr > 安装，或 PATH 上的 ffmpeg）",
+      "failed": "ffmpeg 退出，代码为 {code}：{detail}"
+    },
+    "ytDlp": {
+      "noBuild": "yt-dlp：没有针对平台 {platform} 的构建",
+      "httpError": "yt-dlp：HTTP {status}",
+      "missing": "未找到 yt-dlp。再次尝试导入：编辑器会自行下载。",
+      "downloadFailed": "无法下载 yt-dlp：{detail}。检查您的连接并重试。",
+      "cannotStart": "yt-dlp 已下载，但无法在此计算机上启动：{detail}",
+      "noFfmpeg": "未安装 FFmpeg：如果没有它，yt-dlp 无法生成 mp3（导入 Songsterr > 安装，或 PATH 上的 ffmpeg）",
+      "failed": "yt-dlp 退出，代码为 {code}。 {detail}",
+      "failedNoDetail": "yt-dlp 退出，代码为 {code}。",
+      "forbidden": "yt-dlp 退出，代码为 {code}。 {detail} 看起来像403；使用浏览器 cookie 重试（导入对话框：YouTube cookie；CLI：--cookies firefox）。",
+      "forbiddenNoDetail": "yt-dlp 退出，代码为 {code}。看起来像403；使用浏览器 cookie 重试（导入对话框：YouTube cookie；CLI：--cookies firefox）。"
+    },
+    "stemEngine": {
+      "gpuTooOld": "{gpu} 对于 GPU 分离来说太旧了；使用CPU。",
+      "oldDriver": "更新NVIDIA驱动（{driver}比{minDriver}旧）以在{gpu}上分离；目前使用的是CPU。",
+      "unsupported": "隔离仪器轨道分离在 {platform} 上不可用。",
+      "downloadFailed": "无法下载{file}：\n{details}",
+      "noUvBuild": "{platform} 没有 uv 构建",
+      "uvUnpackFailed": "无法解压 uv：{detail}",
+      "uvMissing": "uv 二进制文件从其存档中丢失",
+      "ffmpegMissing": "引擎包中缺少 ffmpeg",
+      "uvFailed": "{command} 失败：\n{detail}",
+      "notInstalled": "未安装隔离仪表轨道引擎。",
+      "crashed": "隔离乐器轨道引擎崩溃（0xC0000005，经常内存不足）",
+      "exited": "隔离乐器轨道引擎退出，代码为 {code}",
+      "noFfmpeg": "未找到 FFmpeg。安装它并确保 `ffmpeg` 在 PATH 上。",
+      "alreadyInstalling": "隔离仪表轨道引擎已经安装完毕。",
+      "invalidAudio": "音频缓冲区无效",
+      "unknownJob": "未知主干工作",
+      "stemsFirst": "首先将歌曲分割成独立的乐器轨道",
+      "twoGuitarParts": "拆分吉他至少需要两个吉他部件"
+    },
+    "psarc": {
+      "invalidMagic": "无效的 PSARC 魔法：预期为 {expected}，得到 {got}",
+      "compression": "不支持的压缩：{method}",
+      "tocDecryption": "PSARC TOC 解密失败。",
+      "noSng": "PSARC 中没有 SNG 条目",
+      "noManifestForSong": "没有 SongKey {songKey} 的清单条目",
+      "noManifestForIdentifier": "没有标识符 {identifier} 的清单条目",
+      "noTracksProduced": "没有为 PSARC 制作曲目",
+      "invalidXml": "无效的 Rocksmith XML：无歌曲根"
+    },
+    "sng": {
+      "tooSmall": "SNG 文件太小：必须至少为 8 个字节",
+      "invalidMagic": "无效的 SNG 文件：预期幻数 {expected}，得到 {got}"
+    }
+  }
+}

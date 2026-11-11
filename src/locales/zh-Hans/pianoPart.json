@@ -1,0 +1,41 @@
+{
+  "pianoPart": {
+    "button": "生成钢琴声部",
+    "title": "吉他的钢琴声部",
+    "intro": "从这个吉他声部制作一个新的钢琴声部：相同的音符和节奏，在中音 C 处分成两只手，使用相同的音频和同步。声部窗口中未保存的更改将被删除。",
+    "checking": "正在读取吉他声部…",
+    "octave": "八度",
+    "octaveUp": "升高一个八度（按吉他记谱音高）",
+    "octaveSounding": "按吉他实际音高（低一个八度）",
+    "techniquesFound": "这声部使用吉他技巧：",
+    "noTechniques": "这声部没有使用吉他技巧。",
+    "techniquesQuestion": "钢琴声部应该如何处理它们？",
+    "map": "转换为钢琴奏法",
+    "mapHint": "推弦转换为滑向目标音高的倚音，泛音转换为实际发出的音高，掌根制音转换为断奏，轮拨转换为震音。滑音、揉弦、击弦等其他技巧转换为普通音符。",
+    "remove": "删除",
+    "removeHint": "每个音符保留按弦位置对应的音高，不应用演奏技巧。",
+    "deadNotes": "闷音没有确定音高，因此会被忽略。",
+    "generate": "生成",
+    "partName": "钢琴（{name}）",
+    "count": "{name}: {n}",
+    "techniques": {
+      "bend": "推弦",
+      "harmonic": "泛音",
+      "palmMute": "掌根制音",
+      "tremolo": "轮拨",
+      "slide": "滑音",
+      "vibrato": "揉弦",
+      "hammerPull": "击弦／勾弦",
+      "tap": "点弦",
+      "slapPop": "拍弦／勾弹",
+      "letRing": "延音",
+      "deadNote": "闷音"
+    },
+    "errors": {
+      "notGuitar": "只有吉他声部才能组成钢琴声部。",
+      "noScore": "该项目没有用于制作钢琴声部的乐谱文件。",
+      "trackNotFound": "项目的乐谱文件不保存该声部的音轨（该声部来自另一个文件）。",
+      "failed": "钢琴声部无法制作：{error}"
+    }
+  }
+}

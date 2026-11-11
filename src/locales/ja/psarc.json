@@ -1,0 +1,17 @@
+{
+  "psarc": {
+    "progress": {
+      "readingSong": "歌を読む",
+      "convertingAudio": "オーディオを変換する",
+      "readingTones": "音調を読む",
+      "buildingNotation": "記法の構築",
+      "importingTrack": "{name} ({count} の {index}) をインポートしています",
+      "readingLyrics": "歌詞を読む"
+    },
+    "errors": {
+      "twoFilesNeedsSongs": "2 ファイル モードでは、オーディオ ソースとして songs.psarc が必要です",
+      "noRawBytes": "PSARC raw バイトは利用できません",
+      "noTracksInGp5": "GP5 ファイルにトラックが見つかりません"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "splitStems": {
+    "title": "分离音轨",
+    "intro": "将“{track}”分离为 Drums、Bass、Vocals、Guitar、Piano 和 Other。分离后的音轨将替换原音轨，并分配给对应声部。编辑器会等待分离完成，您也可以中途停止。",
+    "splitGuitars": "按声部拆分吉他",
+    "splitGuitarsParts": "按声部拆分吉他 ({parts})",
+    "needsTwoGuitars": "需要两个或更多带音符的吉他声部：首先导入它们 ({action})。",
+    "start": "开始",
+    "thisTrack": "这首曲目"
+  }
+}

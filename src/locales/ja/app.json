@@ -1,0 +1,55 @@
+{
+  "app": {
+    "processing": "処理中...",
+    "stopSplit": {
+      "newSong": "やめて新しい曲を始めますか？",
+      "openSong": "やめて別の曲を開きますか?",
+      "saveWithMix": "フルミックスを今すぐ保存しますか?分離されたインストゥルメントトラックが追加されたら、再度保存します。",
+      "newSongButton": "停止して新しい曲を開始する",
+      "openSongButton": "停止して別の曲を開いてください",
+      "saveWithMixButton": "フルミックスで保存",
+      "keepButton": "分割を続ける",
+      "waitButton": "音源の分離を待つ"
+    },
+    "closeSong": {
+      "newSong": "「{title}」は閉じられ、保存していないものは失われます。",
+      "openSong": "「{title}」は閉じられ、保存していないものは失われます。",
+      "newSongTitle": "新しい曲を始めますか？",
+      "newSongButton": "新しい曲を始める",
+      "openSongTitle": "別の曲を開きますか?",
+      "openSongButton": "別の曲を開く"
+    },
+    "confirmImportClearsSync": "よろしいですか？すべての同期ポイントが削除されます。音符と拍の位置がデフォルト値にリセットされます。",
+    "savedWithWarnings": "曲が保存されました。ご確認ください：\n\n{warnings}",
+    "errors": {
+      "openFailed": "曲を開けませんでした: {error}",
+      "saveFailed": "曲が保存されませんでした: {error}",
+      "songsterrImportFailed": "Songsterr からのインポートに失敗しました: {error}",
+      "psarcImportFailed": "PSARC のインポートに失敗しました: {error}",
+      "unknown": "不明なエラー"
+    },
+    "keepEditing": "編集を続ける",
+    "importClearsSyncButton": "同期ポイントを削除する",
+    "dontImport": "輸入しないでください",
+    "draft": {
+      "title": "下書きとして保存しますか?",
+      "noParts": "ゲームではまだこの曲を再生できません。パートがありません。\n\n残りのステップ:\n{steps}\n\n今すぐ保存し、後でエディターでファイルを開いて続行します。",
+      "unfinished": "残りのステップ:\n{steps}\n\nゲームはその曲を再生できますが、まだ正しくない可能性があります。今すぐ保存し、後でエディターでファイルを開いて続行します。",
+      "save": "下書きの保存"
+    },
+    "splitSync": {
+      "title": "音符は録音と一致していますか?",
+      "noPoints": "まだ同期ポイントを追加していません。",
+      "onePoint": "今のところ、この曲には同期ポイントが 1 つだけあります。",
+      "message": "ギターを区別するために、エディターはノートを追跡します。各ギターパートは、そのノートを演奏するサウンドを取得します。ノートが録音の前または後ろに流れると、ギターが混ざってしまいます。同期は完了しましたか?",
+      "split": "はい、一致します - 分割します",
+      "syncFirst": "まず同期してください"
+    },
+    "splitAgain": {
+      "title": "また曲を分割しますか？",
+      "message": "エディターは元の録音を再度分割するため、ギター トラックは現在の音符に従います。新しいトラックは、最初の分割のトラックと置き換わります。数分かかります。",
+      "confirm": "再び分割",
+      "cancel": "今ではありません"
+    }
+  }
+}

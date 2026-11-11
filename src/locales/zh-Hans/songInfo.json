@@ -1,0 +1,64 @@
+{
+  "songInfo": {
+    "title": "歌曲信息",
+    "artist": "艺术家",
+    "songTitle": "标题",
+    "album": "专辑",
+    "year": "年份",
+    "length": "长度",
+    "lengthHint": "从音轨测量：游戏到此结束歌曲",
+    "a4": "A4 录音",
+    "a4Hint": "{cents} 分从 440 Hz。每个声部都使用它；游戏要求玩家保留它或将歌曲重新调整到 440 Hz。允许使用小数，例如451.6",
+    "a4HintStandard": "标准音高。如果关闭，请输入录音的 A4（允许使用小数，例如 451.6）：然后游戏会要求玩家保留它或将歌曲重新调整到 440 Hz",
+    "lengthValue": "{length}（{seconds}）",
+    "noAudioYet": "还没有音频",
+    "credits": "制作人员",
+    "coverImage": "封面图片",
+    "preview": {
+      "heading": "预览音频",
+      "help": "从项目的音频或上传的 MP3 中剪切 30 秒的预览。开始默认为第一副歌；使用滑块或播放器进行调整。",
+      "source": "预览源码",
+      "uploadSource": "预览源（MP3）",
+      "mixOfAllTracks": "所有曲目的混合 ({count})",
+      "uploadMp3": "上传MP3…",
+      "useCurrentTime": "使用当前时间",
+      "startInfo": "预览开始：{start}s（剪辑长度{length}s）",
+      "generate": "生成预览",
+      "remove": "删除预览",
+      "status": {
+        "uploadToCreate": "上传 MP3 以创建预览。",
+        "mixing": "混合歌曲的曲目...",
+        "noChorus": "没有标记副歌——从歌曲的第三部分开始。",
+        "startAtChorus": "开始设置为第一副歌。",
+        "prepareFailed": "无法准备歌曲的音频。",
+        "existing": "现有预览可用。重新生成替换即可。",
+        "chooseMp3": "请选择 MP3 文件。",
+        "mustBeMp3": "预览源必须是 MP3 文件。",
+        "needsWebAudio": "预览需要网络音频支持。",
+        "processing": "处理源音频...",
+        "empty": "音频文件似乎是空的。",
+        "playToChoose": "播放上传的音频以选择预览开始。",
+        "readFailed": "无法读取音频文件。",
+        "startSet": "预览开始设置为 {start}s。",
+        "pickSourceFirst": "首先选择一个预览源。",
+        "generating": "正在生成预览...",
+        "ready": "预览准备就绪。您可以在下面收听；保存保留它。",
+        "generateFailed": "无法生成预览。",
+        "removed": "预览已删除。保存以保留更改。"
+      }
+    },
+    "lengthWarnings": {
+      "unreadable": "无法读取音频“{name}”({error})。",
+      "unknownError": "未知错误",
+      "notMeasured": "歌曲长度无法从音频中测量：它保持原样。",
+      "tracksDiffer": "音轨长度不同 ({list})：歌曲以最长的一首结束。",
+      "notesAfterEnd": "“{part}”声部：{count} 音符从 {from} 开始，音频结束后（{end}），游戏停止它们之前的歌曲。检查同步点。"
+    },
+    "findCover": {
+      "button": "寻找封面",
+      "found": "专辑《{album}》的封面。保存以保留它。",
+      "noCover": "找到专辑“{album}”，但没有封面。",
+      "notFound": "没有找到“{artist} – {title}”。"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "splitStems": {
+    "title": "音源をパート別に分離",
+    "intro": "「{track}」を Drums、Bass、Vocals、Guitar、Piano、Other に分離します。元のトラックを置き換え、各パートに対応するステムを割り当てます。完了するまで待機しますが、中止もできます。",
+    "splitGuitars": "ギターをパートごとに分割する",
+    "splitGuitarsParts": "ギターをパートごとに分割する ({parts})",
+    "needsTwoGuitars": "ノートを持つ 2 つ以上のギター パートが必要です。最初にインポートします ({action})。",
+    "start": "スタート",
+    "thisTrack": "このトラック"
+  }
+}

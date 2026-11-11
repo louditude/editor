@@ -19,8 +19,8 @@ import { baseCompile } from "@intlify/message-compiler";
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const LANGUAGES = ["en", "uk", "de", "es", "fr", "ru"];
-const PLURAL_FORMS = { en: 2, de: 2, es: 2, fr: 2, uk: 3, ru: 3 };
+const LANGUAGES = ["en", "es", "de", "fr", "uk", "pt", "ja", "zh-Hans", "ru"];
+const PLURAL_FORMS = { en: 2, de: 2, es: 2, fr: 2, uk: 3, ru: 3, pt: 2, ja: 1, "zh-Hans": 1 };
 const strict = process.argv.includes("--strict");
 
 const problems = [];
@@ -137,6 +137,7 @@ const fonts = ["Oswald-Medium.ttf", "Oswald-Bold.ttf"].map((name) => ({
 }));
 
 function checkCharacters(where, text) {
+  if (process.argv.includes("--no-fonts")) return;
   for (const char of String(text)) {
     const code = char.codePointAt(0);
     if (code < 0x20 || char === " ") continue;
@@ -242,5 +243,6 @@ LANGUAGES.filter((code) => code !== "en").forEach((code) => {
 });
 if (strict) LANGUAGES.forEach((code) => (missing[code] || []).length && problem(`${code}: ${missing[code].length} missing`));
 problems.forEach((text) => console.log(`PROBLEM ${text}`));
+if (process.argv.includes("--no-fonts")) console.log("Font coverage skipped (--no-fonts); CJK fallback fonts still need runtime verification.");
 console.log(`${problems.length} problem(s)`);
 process.exit(problems.length ? 1 : 0);

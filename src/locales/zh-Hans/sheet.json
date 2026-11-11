@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "音乐字体“{family}”未加载；乐谱会显示空盒子",
+      "pageEncoding": "乐谱页面编码失败"
+    }
+  }
+}

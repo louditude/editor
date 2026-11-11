@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "A fonte da música '{family}' não está carregada; a partitura mostraria caixas vazias",
+      "pageEncoding": "falha na codificação da página de partituras"
+    }
+  }
+}

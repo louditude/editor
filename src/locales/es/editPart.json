@@ -42,6 +42,13 @@
     "curveNeedsAudio": "Carga una pista de audio para generar la curva de sonoridad.",
     "curveExplained": "Curva = sonoridad combinada de las referencias de audio elegidas. Se regenera al guardar si cambió la selección.",
     "curveDashed": "Discontinua = objetivo mantenido en los silencios del original (allí se sigue oyendo al jugador).",
+    "levelOffset": "Ajuste de nivel (mueve toda la curva)",
+    "levelDb": "{value} dB",
+    "manualLevel": "Nivel manual",
+    "levelLufs": "{value} LUFS",
+    "manualMix": "Proporción del nivel manual",
+    "levelPercent": "{value} %",
+    "levelExplained": "En el juego, la parte apunta a (1 − proporción) × (su nivel habitual + ajuste) + proporción × nivel manual; la proporción solo cuenta con Nivel manual activado. Azul = curva con el ajuste, naranja = nivel manual, blanco = la mezcla.",
     "confirmDelete": "¿Eliminar esta parte?",
     "confirmRemoveScore": "¿Quitar también el archivo de partitura cargado?",
     "errors": {

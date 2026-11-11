@@ -27,7 +27,7 @@ const CHANNEL = process.env.LOUDITUDE_EDITOR_CHANNEL || 'full'
 const IPC_CHANNELS = ['updater:skip', 'updater:continue', 'updater:open-installer']
 
 /** The editor's languages (src/i18n/languages.js); the shell's own texts are in shell/locales/<code>.json. */
-const LANGUAGES = ['en', 'uk', 'de', 'es', 'fr', 'ru']
+const LANGUAGES = ['en', 'es', 'de', 'fr', 'uk', 'pt', 'ja', 'zh-Hans', 'ru']
 
 /** @type {BrowserWindow | null} */
 let updateWindow = null
@@ -50,7 +50,11 @@ function readJson(file) {
 function shellLanguage() {
   const picked = readJson(path.join(app.getPath('userData'), 'editor-language.json'))?.language
   if (LANGUAGES.includes(picked)) return picked
-  const system = String(app.getLocale() || '').toLowerCase().split(/[-_]/)[0]
+  const tag = String(app.getLocale() || '').toLowerCase().replaceAll('_', '-')
+  if (tag.split('-')[0] === 'zh') {
+    return tag.includes('-hant') || /-(tw|hk|mo)(-|$)/.test(tag) ? 'en' : 'zh-Hans'
+  }
+  const system = tag.split('-')[0]
   return LANGUAGES.includes(system) ? system : 'en'
 }
 

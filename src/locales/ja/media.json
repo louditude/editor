@@ -1,0 +1,8 @@
+{
+  "media": {
+    "errors": {
+      "noAudioForLoudness": "ラウドネス分析用の音声は提供されていません。",
+      "decodedAudioEmpty": "デコードされた音声は空です。"
+    }
+  }
+}

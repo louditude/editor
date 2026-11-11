@@ -1,0 +1,17 @@
+{
+  "psarc": {
+    "progress": {
+      "readingSong": "读着歌",
+      "convertingAudio": "转换音频",
+      "readingTones": "读音",
+      "buildingNotation": "构建符号",
+      "importingTrack": "导入{name}（{count}的{index}）",
+      "readingLyrics": "读歌词"
+    },
+    "errors": {
+      "twoFilesNeedsSongs": "两个文件模式需要songs.psarc作为音频源",
+      "noRawBytes": "PSARC 原始字节不可用",
+      "noTracksInGp5": "GP5 文件中未找到曲目"
+    }
+  }
+}

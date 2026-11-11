@@ -1,0 +1,24 @@
+{
+  "importPart": {
+    "title": "导入声部",
+    "scoreFile": "乐谱文件（GP、GP5、GPX、GP3、GP4、MusicXML）",
+    "trackFallback": "轨道 {n}",
+    "hideDynamics": "隐藏乐谱上的力度标记（p、mf、f...）",
+    "continue": "继续",
+    "errors": {
+      "wrongMusicXml": "错误的 MusicXML 文件",
+      "readMusicXmlFailed": "读取 MusicXML 文件失败",
+      "noTracks": "文件中未找到曲目",
+      "parseFailed": "无法解析文件：{error}",
+      "importFailed": "无法导入声部：{error}"
+    },
+    "introFile": "包含歌曲音符（吉他指法谱）的 Guitar Pro 或 MusicXML 文件。您勾选的每条轨道都将成为游戏的一声部。",
+    "introTracks": "勾选您想在游戏中播放的曲目。没有音符的人声和曲目开始时不勾选。",
+    "noNotes": "没有音符",
+    "alreadyPart": "已经是一声部",
+    "importCount": "进口{count}声部",
+    "progress": "{count} 的 {index} 声部：{name}",
+    "type": "类型",
+    "bothHands": "双手"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "lights": {
+    "title": "灯",
+    "intro": "配置主光、次要光和重点光。选择每个轨道的反应方式并按时间添加颜色提示。",
+    "tracks": {
+      "primary": "小学",
+      "secondary": "中学",
+      "accent": "重音"
+    },
+    "color": "颜色",
+    "colorHint": "只有色调才重要：游戏以全彩点亮它。设置每个提示的亮度的亮度。",
+    "timeline": "颜色时间轴",
+    "timelineHint": "添加时间（以秒为单位）的条目并选择一种颜色。条目按升序排列。",
+    "timeSeconds": "时间（秒）",
+    "newTimeSeconds": "新时间（秒）",
+    "source": "来源",
+    "sourceOption": "来源选项",
+    "sourceOptionHint": "选择建议值或键入您自己的值。",
+    "brightness": "亮度",
+    "percent": "{value}%",
+    "removeCue": "删除提示",
+    "noCues": "还没有颜色提示。",
+    "addCue": "添加颜色提示",
+    "usePlaybackTime": "使用当前播放时间",
+    "audioFallback": "音频{n}",
+    "sources": {
+      "disabled": "残疾人",
+      "constant": "常数",
+      "pulsating": "脉动",
+      "pulsatingBpm": "BPM 脉动",
+      "audioChannel": "音频通道音量",
+      "outputVolume": "输出音量"
+    },
+    "speeds": {
+      "verySlow": "非常慢",
+      "slower": "较慢",
+      "slow": "慢",
+      "medium": "中等",
+      "fast": "快",
+      "faster": "更快",
+      "veryFast": "非常快"
+    },
+    "beats": {
+      "every": "每一个节拍",
+      "odd": "每个奇怪的节拍 (1,3)",
+      "even": "每个均匀节拍 (2,4)"
+    },
+    "preview": {
+      "title": "音频预览",
+      "hint": "选择一个音轨并播放它以捕获灯光提示的精确时间戳。",
+      "track": "预览音轨",
+      "noTracks": "没有可用的音轨",
+      "noTracksHint": "在项目中加载音轨以启用预览播放。"
+    },
+    "errors": {
+      "negativeTime": "请输入一个非负数的时间。",
+      "pastSongEnd": "歌曲时长为 {seconds} 秒：请选择更早的时间点。",
+      "noTrackForCapture": "选择一个音轨来捕捉时间。",
+      "playerNotReady": "音频播放器尚未准备好。"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "importTrack": {
+    "title": "オーディオトラックを追加する",
+    "upload": "トラックをアップロードする",
+    "trackName": "トラック名 (フルミックス、ベース、ギター、ピアノ…)",
+    "import": "インポート",
+    "errors": {
+      "notAudio": "オーディオ ファイルを選択します: MP3、WAV、OGG、FLAC、または M4A。",
+      "unreadable": "この音声ファイルを読み取れません: {error}"
+    }
+  }
+}

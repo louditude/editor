@@ -1,0 +1,60 @@
+{
+  "stems": {
+    "title": "分离音轨",
+    "titleInstalling": "设置隔离仪器轨道间隔",
+    "titleProbing": "测量这台计算机",
+    "titleFailed": "音轨分离失败",
+    "setupDownload": "分割成独立的乐器轨道需要一次性下载 {size} ({variant})。它保存在您的用户文件夹中并用于每首歌曲。",
+    "installAmount": "{done} 之 {total}",
+    "probeIntro": "将两种分离模型计时在歌曲的几秒钟内。",
+    "startingEngine": "启动发动机",
+    "probeStep": "{steps} 型号 {step}",
+    "bestQuality": "最好的品质",
+    "etaOnThisComputer": "此计算机上的 {eta}",
+    "bestQualityHint": "干净的吉他和钢琴。当吉他手演奏时，琴键和乐队的其他成员会留在混音中。",
+    "fast": "快",
+    "fastHint": "相同的 6 个独立乐器轨道，更粗糙：吉他、钢琴和其他乐器相互渗透，安静的钢琴可能会迷失。",
+    "previewLabel": "听听{seconds}的吉他声：",
+    "previewBest": "最好的",
+    "previewFast": "快",
+    "editorWaits": "编辑器会等待，直到隔离的乐器轨道准备就绪（您可以停止它）。",
+    "lowMemory": "最有可能的是计算机内存不足。",
+    "lowMemoryAdvice": "关闭其他程序（游戏、虚幻编辑器、浏览器吉他谱、DAW）以释放内存，然后重试。",
+    "keepsFullMix": "这首歌保持了完整的混音。",
+    "download": "下载",
+    "start": "开始",
+    "running": "正在分离音轨",
+    "runningHint": "准备好后，独立的乐器轨道将取代完整的混音。保持编辑器打开。",
+    "stopGuitarSplit": "停止吉他分裂",
+    "stopSplitting": "停止分裂",
+    "thisSong": "这首歌",
+    "queued": "等待上一个分割完成",
+    "saving": "保存茎",
+    "splittingGuitars": "按声声部割吉他 · {percent} %",
+    "progress": "{percent} % · {remaining} 左",
+    "busyRunning": "“{title}”的独立乐器轨道仍在制作中（左{remaining}）。",
+    "busySetup": "正在为“{title}”设置独立的乐器轨道。",
+    "added": "添加到“{title}”的独立乐器轨道。",
+    "dropped": "“{title}”的孤立乐器轨道被删除：歌曲不再打开。",
+    "guitarNotes": {
+      "stopped": "吉他分裂被停止：吉他留在一个音轨中。",
+      "fewParts": "吉他留在一首曲目中：这首歌的带音符的吉他声部少于两个。",
+      "noRoom": "吉他留在一个音轨中：这首歌没有空间容纳更多音轨。",
+      "failed": "吉他留在一个音轨中：{error}",
+      "tracks": "吉他曲目：{names}。"
+    },
+    "unknownError": "未知错误",
+    "duration": {
+      "underMinute": "一分钟以内",
+      "minutes": "约{minutes}分钟",
+      "hours": "关于 {hours} h",
+      "hoursMinutes": "大约 {hours} 小时 {minutes} 分钟"
+    },
+    "megabytes": "{value} MB",
+    "gigabytes": "{value} 国标",
+    "errors": {
+      "missingStems": "隔离乐器轨道拆分返回 无 {stems} 隔离乐器轨道",
+      "noGuitarTracks": "吉他分裂没有返回任何曲目"
+    }
+  }
+}

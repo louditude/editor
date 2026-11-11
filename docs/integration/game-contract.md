@@ -11,6 +11,7 @@ code:
   - src/constants/instrumentTypes.js
   - src/utils/rocksmithGearToPresetChain.js
   - src/utils/loudnessAnalysis.js
+  - src/utils/loudnessAdjust.js
   - src/utils/presetLoudness.js
   - docs/effects.json
   - docs/rocksmith_effects_mapping.json
@@ -21,7 +22,7 @@ related:
   - formats/preset-chain.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted)
 ---
 
 # Game Integration Contract
@@ -92,6 +93,7 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | `updatedAt` | - | ISO time of the last save, written by the editor and the Songsterr CLI on every save; the game writes it when it saves a preset into a package (game `T-155`). |
 | `instruments[].loudnessCurve` | R | `step` (default 0.5), `t0`, `lufs[]` (null entries → previous value or −15). `durationSec`, `held` ignored. |
 | `instruments[].loudnessCurveSource` | — | |
+| `instruments[].loudnessAdjust` | R | `offsetDb`, `manual`, `manualLufs`, `manualMix` (`formats/sngzip.md` § loudnessAdjust): target = (1 − m) · (the game's leveling target + `offsetDb`) + m · `manualLufs`, m = `manualMix` only while `manual`. Absent = no change. Written by the editor since 2026-11-11; the game reads it since the same day (`FLoudnessAdjust`, applied in `UPerformanceSongPresetWatcher::ApplyLoudnessAutoLevel` after the presence offset, also on the idle target; values clamped to the dialog's ranges, `manual` only as a JSON `true`). |
 | `volumes` | — | Written by the editor, not read by the game. |
 | `_beats` | R | Each `data[k]` becomes an `FBeat`; `data[0]` is `bIsMainBeat`; array index = measure index. Effective tempo = beats/time span. |
 | `_beatsOriginal`, `_multiSyncPoints`, `scoreFileName` | — | |

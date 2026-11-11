@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-11-09 @ 23a68c7
+last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted language expansion; file checks only, no build)
 ---
 
 # Desktop Updates & Publishing
@@ -137,3 +137,7 @@ A failure after the commit keeps commit and tag; `--version X` with the tag on `
 ## Measured (2026-10-23, Windows)
 
 Local server, pack with a changed `app.js`: 1.8 MB downloaded, the rest copied; the update window, then the editor titled with the new version; second start without the window (~2 s to the editor); unreachable server → the cached pack at once; `minShell` 2 → installer window, Continue → current pack; Skip mid-download → current pack, no `.part` left. From the downloaded pack the stem engine reported `ready` (same lock digest, no reinstall) and the Songsterr tools were found.
+
+## Updater languages (2026-11-11)
+
+The installed shell registry and `shell/locales/` include en / es / de / fr / uk / pt / ja / zh-Hans / ru, matching the renderer. `zh` / zh-CN / zh-SG use Simplified Chinese; explicit Traditional Chinese falls back to English. This source-only change was not packaged or published. See `architecture/localization.md` for the translation/font verification boundary.

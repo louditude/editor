@@ -1,0 +1,49 @@
+{
+  "newSong": {
+    "stepOf": "{count} 的步骤 {step}",
+    "back": "返回",
+    "next": "下一步",
+    "create": "创作歌曲",
+    "kind": {
+      "title": "你有什么音频？",
+      "stems": "每个乐器都有单独的轨道",
+      "stemsHint": "鼓、贝斯、吉他和人声位于单独的文件中，最多 {max} 曲目",
+      "split": "一个文件：将其拆分为多个乐器",
+      "splitHint": "编辑器为您将鼓、贝斯、吉他、琴键和人声分开。这需要几分钟的时间，然后游戏会将您所玩的声部静音。",
+      "single": "一个文件：保持原样",
+      "singleHint": "最简单的方法。在游戏中您将听到原声声部以及您自己的演奏。"
+    },
+    "files": {
+      "titleStems": "添加曲目",
+      "titleOne": "添加歌曲文件",
+      "introStems": "一次添加歌曲的所有曲目，最多可达 {max}。它们必须来自同一组合并在同一时刻开始。为每条曲目命名：游戏将其显示在曲目列表中。",
+      "introOne": "MP3、WAV、OGG、FLAC 或 M4A。",
+      "dropMany": "将文件拖放到此处",
+      "dropOne": "将文件拖放到此处",
+      "chooseMany": "选择文件",
+      "chooseOne": "选择一个文件",
+      "chooseOther": "选择另一个文件",
+      "trackName": "曲目名称",
+      "remove": "删除",
+      "dragToReorder": "拖动以更改顺序",
+      "count": "{max} 轨道的 {count}",
+      "notAudio": "不是音频文件，已跳过：{files}",
+      "unreadable": "无法读取“{file}”。删除它或选择另一个文件。",
+      "tooMany": "游戏最多可播放 {max} 曲目。删除 {extra} 轨道。",
+      "onlyOne": "也添加其他曲目。如果您只有一个文件，请返回并选择单文件选项之一。",
+      "nameMissing": "每首曲目都需要一个名称。",
+      "lengthsDiffer": "轨道具有不同的长度（{shortest} 到 {longest}）。一首歌的曲目通常长度相同：检查它们是否来自相同的混音。"
+    },
+    "info": {
+      "title": "歌曲名称和艺术家",
+      "intro": "游戏的歌曲列表显示了他们，歌曲文件也以他们的名字命名。",
+      "searching": "正在寻找专辑和封面...",
+      "albumYear": "{album} ({year})",
+      "foundHint": "找到专辑和封面。您可以稍后在歌曲信息中更改它们。",
+      "foundNoCover": "找到专辑，但没有封面。您可以稍后在歌曲信息中添加一首。",
+      "notThisOne": "不是这个",
+      "notFound": "未找到专辑或封面。您可以稍后在歌曲信息中添加封面。",
+      "typeToSearch": "输入标题和艺术家：编辑器找到专辑和封面。"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "importTrack": {
+    "title": "添加音轨",
+    "upload": "上传曲目",
+    "trackName": "曲目名称（完整混音、贝斯、吉他、钢琴……）",
+    "import": "进口",
+    "errors": {
+      "notAudio": "选择音频文件：MP3、WAV、OGG、FLAC 或 M4A。",
+      "unreadable": "无法读取此音频文件：{error}"
+    }
+  }
+}

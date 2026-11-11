@@ -48,6 +48,13 @@
     "deletePartButton": "Action button: delete the part.",
     "keepPartButton": "Other button: the part stays.",
     "removeScoreButton": "Action button after the last part was deleted: remove the song's score file too.",
-    "keepScoreButton": "Other button: the score file stays in the song."
+    "keepScoreButton": "Other button: the score file stays in the song.",
+    "levelOffset": "Slider label in the Part dialog (Advanced, under the loudness curve): a dB amount added to the level the game aims the player's instrument at; on the graph the whole curve moves up or down by it.",
+    "levelDb": "Slider value: a signed number of decibels, e.g. +2,5 dB. Keep {value}.",
+    "manualLevel": "Switch label: use a constant level chosen by hand (a horizontal line on the loudness graph) instead of, or mixed with, the song's level.",
+    "levelLufs": "Slider value: a loudness level in LUFS, e.g. -16 LUFS. Keep {value}; LUFS stays as is.",
+    "manualMix": "Slider label: how much of the manual level is used (0 % = the song's level only, 100 % = the manual level only).",
+    "levelPercent": "Slider value: a percentage. Keep {value}.",
+    "levelExplained": "Help line under the level controls: the formula the game uses and the colours of the graph's lines (blue, orange, white)."
   }
 }
