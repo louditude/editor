@@ -53,7 +53,8 @@
       "invalidAudio": "無効なオーディオバッファ",
       "unknownJob": "不明なステムジョブ",
       "stemsFirst": "まず曲を独立した楽器トラックに分割します",
-      "twoGuitarParts": "ギターを分割するには少なくとも 2 つのギター パートが必要です"
+      "twoGuitarParts": "ギターを分割するには少なくとも 2 つのギター パートが必要です",
+      "twoParts": "ノートで分割するには 2 つ以上のパートが必要です"
     },
     "psarc": {
       "invalidMagic": "無効な PSARC マジック: 予期された {expected}、取得された {got}",

@@ -12,6 +12,8 @@
       "click": "Klick",
       "clickHint": "Lautstärke des Metronoms"
     },
-    "clearSync": "Sync löschen ({count})"
+    "clearSync": "Sync löschen ({count})",
+    "trimEnd": "Ende kürzen",
+    "trimEndHint": "Den Song am Cursor abschneiden: Audio, Noten und alles danach"
   }
 }

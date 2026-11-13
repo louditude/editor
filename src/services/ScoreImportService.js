@@ -28,11 +28,15 @@ export function resolveInstrumentTypeFromTrack(track, fallbackName = "") {
  * strings in the staff tuning and the capo in the notes' pitches. `extraCapo` is a capo the score does
  * not carry (Songsterr: frets relative to the capo, no staff capo); it is added to the part's capo and
  * lowers its open strings.
+ *
+ * `trackHands` ("R" / "L" / null per entry of `trackIndexes`): the hands the author picked for a keys part made of
+ * several tracks (the Songsterr dialog); without it they come from the track names or the pitch.
  */
 export async function importTrackToProject({
   source,
   trackIndex,
   trackIndexes = null,
+  trackHands = null,
   instrumentType,
   extraCapo = 0,
   trackName = "",
@@ -47,7 +51,7 @@ export async function importTrackToProject({
   }
 
   const result = isMerged
-    ? await scoreService.calculateMergedData(trackIndexes, instrumentType)
+    ? await scoreService.calculateMergedData(trackIndexes, instrumentType, { trackHands: Array.isArray(trackHands) ? trackHands : undefined })
     : await scoreService.calculateData(source, trackIndex, instrumentType, {
         useLoadedScore,
       });

@@ -18,7 +18,12 @@ code:
   - src/songsterr/audio.js
   - scripts/test-stem-engine.mjs
   - scripts/test-guitar-split.mjs
+  - scripts/test-note-split.mjs
   - tests/stem-apply.js
+  - tests/audio-track-edit.js
+  - src/services/AudioTrackEditService.js
+  - src/components/Modals/MergeTracks.vue
+  - src/components/Modals/SplitByNotes.vue
 related:
   - architecture/process-model.md
   - architecture/project-store.md
@@ -26,7 +31,7 @@ related:
   - flows/import-songsterr.md
   - integration/game-contract.md
   - getting-started.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-13 @ 915441f (+ uncommitted)
 ---
 
 # Stem Engine (stem separation)
@@ -97,7 +102,7 @@ sequenceDiagram
 - **One run at a time:** every start, cancel and finish bumps `StemSplit.run`; a step of an older run that resumes afterwards (the job was still opening, the engine status came back late) closes its job and stops. A new split stops the running one entirely, its guitar stage included.
 - **Project changes while it runs:** the mix is found by `File` identity. If the "Full song" track leaves the project (deleted, new project, another project opened), the card stops the job (`mixInProject` watcher). A result that arrives anyway is dropped with a notice.
 - **Save / New / Open project, a dropped package while it runs:** the run screen covers them now; `App.vue` still asks first (`confirmStemSplitStop` for Save, `confirmCloseSong` for the others) should one get through (a menu shortcut, a drop). Saving keeps the full mix; save again after the stems are added.
-- **Failure dialog:** "Stem separation failed", the error, "The project keeps the full mix.", Close. When the error reads like a lack of memory (`LOW_MEMORY_ERROR` in `StemSplit.vue`: torch's "not enough memory" / "CUDA out of memory", ffmpeg's "Cannot allocate memory", `MemoryError`, Windows' silent crash 0xC0000005 = exit code 3221225477) it says "Most likely the computer ran out of memory. Close other programs … and try again." with the raw error in small print (owner, 2026-10-29). **Try again** (while the mix is still in the project) starts the same split over: same mix, title and guitar choice, probe included.
+- **Failure dialog:** "Stem separation failed", the error, "The project keeps the full mix.", Close. When the error reads like a lack of memory (`LOW_MEMORY_ERROR` in `StemSplit.vue`: torch's "not enough memory" / "CUDA out of memory", ffmpeg's "Cannot allocate memory", `MemoryError`, Windows' silent crash 0xC0000005 = exit code 3221225477) it says "Most likely the computer ran out of memory. Close other programs (games, browser tabs, DAWs) to free memory and try again." with the raw error in small print (owner, 2026-10-29). **Try again** (while the mix is still in the project) starts the same split over: same mix, title and guitar choice, probe included.
 
 - **Split after the notes** (owner 2026-11-09, game ADR 0084): a guitar split reads the notes in audio time. The song checklist (`flows/new-song.md`) puts the split after the notes and the sync, and the dialog's Start with "Split guitars by part" on and 0–1 sync points asks "Do the notes match the recording?" (`App.confirmSplitSync`).
 - **Split again:** after a split the mix stays in memory until the song is closed (`projectStore.getSplitSource()`: file, song key, the choices, `beatsKey` = the bars when the guitar split read the notes; never saved, so an opened song cannot split again). When the bars have moved since a guitar split, the checklist offers **Split again**: `StemSplit.start({ again: true })` runs the same split on the kept mix (the room for guitars is that of a one-track song), and `applyStemsToProject({ replaceAll: true })` replaces every audio track; parts and lyrics point at the new stems, track renames and cues on the old tracks are lost. Stopping or failing keeps the old stems.
@@ -127,6 +132,24 @@ After the six stems, when "Split guitars by part" was on (import step 2, shown w
 Measured: Crying Lightning (3:43, 2 parts) 9 s on an RTX 3060 Ti, 14 s on the i7-14700KF CPU; `npm run test:guitar-split` 4–6 s.
 
 Project changes: the Guitar stem gives way to the guitar tracks, named after the parts, plus maybe "Guitar other"; `guitars.other` replaces the Other stem. Each guitar part's `audioIds` = its tracks (Lead = [Lead, Lead & Rhythm]); a guitar part left out (no notes) = all guitar tracks; "Guitar other" is muted by no part. The game takes a list per part already (`integration/game-contract.md`).
+
+## Split by notes (any audio track)
+
+Since 2026-11-12 (owner: "a button on the song's audio track: split into stems by the notes; pick the instrument parts, at least 2"). The active audio lane's head has **Split by notes** (Full with the stem engine; Light shows the Full-only dialog, `FULL_FEATURES.stemSplit`). `SplitByNotes.vue` lists the parts with pitched notes (`partsForSplit`: guitar, bass and keys; drum hits are kit pieces, not pitches), ticks the ones that play over the track, needs two, and says how many tracks the track becomes: one per part and one for the rest, as far as the song has room (`MAX_GAME_AUDIO_TRACKS` 8 minus the other tracks; under 2 = refused with "merge or delete a track first"). With 0–1 sync points it asks first whether the notes match the recording (`confirmSplitSync({ byNotes })`, `app.splitSync.messageNotes`).
+
+`StemSplit.startNoteSplit` (mode `notes`): engine setup on first use like a stem split, no probe or model choice; the track's own bytes go into a job (`stems:open-job` with the file's extension: an Ogg or WAV stays recognisable) and `stems:split-parts` runs the same `guitar-split` sidecar command as the guitar split, without `--other`. Keys parts send time, duration and pitch only (`KEYS_NOTE_FIELDS`: a keys part taken from a tab still carries frets, and a "harmonic" or "slide" would move the comb). The notes are plain copies (`markRaw` / `toRaw`): IPC cannot clone Vue's reactive proxies, and before the fix of 2026-11-12 the call threw "An object could not be cloned" and left the editor behind the locked run screen; a failed call now ends in the error dialog. The run screen says "Splitting “<track>” by notes · n %". The remainder becomes its own track ("<track> other"; the Other stem's stays "Other") only when it is an instrument of its own and there is room, else it is shared out among the new tracks (step 4 above).
+
+**Project changes** (`applyPartSplit` in `src/services/AudioTrackEditService.js`, sync, tested without Web Audio): the track is found by its `File` (gone meanwhile = nothing changes); the new tracks take its place and the tracks after it move up (`projectStore.remapAudioIds`). A picked part keeps its other tracks and gets its own new ones (`partTracks` of the manifest; a shared "Lead & Rhythm" goes to both), also when it did not play over the track before; a part left out that played over the track, and a lyrics track, play over every new track (their sound is somewhere in them); a light cue that followed the track follows the first new one; the active track becomes the new track of the part being edited. Parts are kept by identity during the run: one deleted meanwhile gets nothing and hands nothing to another. Names already in the song get a number ("Lead 2"). Curves over the track are measured again (`loudnessCurveSource` cleared, `refreshLinkedLoudnessCurves`), volumes at save.
+
+Measured (`npm run test:note-split`, synthesized bass + keys in the centre, so only the notes tell them apart, as a keys part sends them): 3–15 s on the RTX 3060 Ti; where one plays alone its track holds 100 % of the sound; where both play the bass track holds 93.5 % of the lows only the bass has and the keys track 98.8 % of the highs only the keys have. Real songs: the algorithm was tuned on guitar stems (T-249); on bass, keys and full mixes it is not listened to yet.
+
+## Merge tracks
+
+Since 2026-11-12 (owner: "merge audio tracks, for when a split went wrong"). **Merge tracks** on the active audio lane (both editions: Web Audio, no engine) opens `MergeTracks.vue`: tick 2+ tracks, name the result (suggested: a stem role every name holds, else the instrument of every part over them, "Lead" + "Rhythm" + "Lead & Rhythm" of guitar parts = "Guitar", else the first name; saved into the song, English like the stems). It lists the parts that will play over the merged track and notes the ones that played over only some of the tracks: in the game they now turn the whole merged track down (the usual case after a guitar split: Lead and Rhythm each mute both guitars), see **Parts and their tracks**. No undo; Split by notes separates again.
+
+`mergeAudioTracks` decodes and sums the files one by one into a 48 kHz 16-bit WAV (`mixAudioFilesToWav(files, { sampleRate: 48000 })`, clamped like the preview mix); the save encodes it to Ogg like every track. If a track left the song while mixing, nothing changes ("The tracks changed..."). `applyMergedTrack` puts it in the first track's place, removes the others and moves every reference (`remapAudioIds`): parts and lyrics over any merged track → the merged one (deduplicated), later tracks move up, a light cue → the merged track, the active track follows; curves over the merged tracks are measured again. Measured on Kiss Me (Lead [3, 5], Rhythm [4, 5], Other at 6): after the merge Lead [3], Rhythm [3], Other at 4, lyrics on Vocals, curves re-measured.
+
+Known limit: **Split again** in the checklist (`splitAgain`) splits the kept original mix and replaces every track, manual merges and splits included.
 
 ## Model choice and estimates
 
@@ -189,6 +212,7 @@ Stderr: progress lines `STEM_EVENT {"event":"stage"|"progress"|"fallback",...}` 
 | `stems:probe` | `{ jobId }` → `{ ok, probe, previews: { sw, htdemucs_6s: Uint8Array } }` |
 | `stems:separate` | `{ jobId, model, stemMoves? }` → `{ ok, manifest, stems: { name: Uint8Array } }`; `stemMoves` `{ guitar: "bass" }` (a plain object: IPC cannot clone a Vue proxy); queued behind a running split (`stage: "queued"` event) |
 | `stems:split-guitars` | `{ jobId, parts: [{ name, notes }], maxTracks }` after `stems:separate` of the same job → `{ ok, manifest, tracks: [{ name, bytes }], guitarOther: bytes|null, other: bytes|null }` |
+| `stems:split-parts` | `{ jobId, parts: [{ name, notes }], maxTracks }` on the job's own audio (Split by notes; 2+ parts, else `stemEngine.twoParts`) → `{ ok, manifest, tracks: [{ name, bytes }], remainder: bytes|null }` (`remainder` when `manifest.remainder.mode` is `track`) |
 | `stems:cancel` / `stems:close-job` | `{ jobId }`; close deletes the job folder (also on app quit, and when the window that opened the job reloads, crashes or closes: its Python split had run on to the end and held the queue, before 2026-10-23). Folders of other runs (`me-stems-<other pid>-*`) are removed when the IPC registers |
 | event `stems:job-event` | `{ jobId, event, stage?, done?, total?, reason?, model? }` (`event`: `stage`, `progress`, `fallback` = GPU failed, CPU used; `model-failed` = a model failed in the probe) |
 
@@ -202,6 +226,6 @@ Removes the mix track (`remapInstrumentAudioIdsAfterAudioDeleted`), appends the 
 
 - The app pack (`architecture/updates.md`) carries `demucs-sidecar/{demucs_sidecar/*.py, locks/*.txt, THIRD_PARTY_NOTICES.md}` and `src/stemEngine/*` next to `electron/`; `sidecarDir()` in `stem-engine-ipc.cjs` is `<pack>/demucs-sidecar` (built-in, downloaded or the repo in dev). No Python is bundled. The lock files are pinned to LF (`.gitattributes`): `lockDigest` hashes their bytes, so other line endings would reinstall every user's engine.
 - Dev (`npm run electron:dev`) uses the same engine folder and the repo's `demucs-sidecar/`.
-- `npm run test:stems` installs (if needed), checks that the engine's ffmpeg writes MP3, then probes and splits a synthesized signal with both models and once with a move, all on that ffmpeg; `npm run test:guitar-split` splits a synthesized two-guitar stem (Lead left, Rhythm right, 10 s in unison) and checks the three tracks, the part mapping and the sides; `npm run test:stem-apply` covers `applyStemsToProject` and the choice rule (`testing/test-scripts.md`).
+- `npm run test:stems` installs (if needed), checks that the engine's ffmpeg writes MP3, then probes and splits a synthesized signal with both models and once with a move, all on that ffmpeg; `npm run test:guitar-split` splits a synthesized two-guitar stem (Lead left, Rhythm right, 10 s in unison) and checks the three tracks, the part mapping and the sides; `npm run test:note-split` splits a synthesized bass + keys track by their notes and measures where the sound went; `npm run test:stem-apply` covers `applyStemsToProject` and the choice rule, `npm run test:audio-track-edit` the merge and the split by notes on the project (`testing/test-scripts.md`).
 
 - **macOS** (2026-10-23, no FFmpeg or Python installed on either Mac): `mac-x64` on mac2019 (MacBook Pro 2019, macOS 15.6.1) and `mac-arm64` on macm1 (M1 Pro, macOS 15.2): install from scratch, `npm run test:stems`, the MPS-vs-CPU check (worst stem 96–99 dB on the Radeon, 104–111 dB on the M1), a 3:08 song probed and split with both models on the GPU. The packaged universal app (`npm run electron:pack:mac`) was driven on both Macs: PSARC import → download dialog (1.1 GB on the Intel Mac) → probe → six stems.

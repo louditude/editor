@@ -53,7 +53,8 @@
       "invalidAudio": "Buffer audio invalide",
       "unknownJob": "Tâche de stems inconnue",
       "stemsFirst": "Séparez d’abord le morceau en stems",
-      "twoGuitarParts": "Séparer la guitare demande au moins deux parties de guitare"
+      "twoGuitarParts": "Séparer la guitare demande au moins deux parties de guitare",
+      "twoParts": "La séparation par les notes demande au moins deux parties"
     },
     "psarc": {
       "invalidMagic": "Signature PSARC invalide : {expected} attendu, {got} reçu",

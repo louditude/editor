@@ -19,7 +19,7 @@
     "previewFast": "快",
     "editorWaits": "编辑器会等待，直到隔离的乐器轨道准备就绪（您可以停止它）。",
     "lowMemory": "最有可能的是计算机内存不足。",
-    "lowMemoryAdvice": "关闭其他程序（游戏、虚幻编辑器、浏览器吉他谱、DAW）以释放内存，然后重试。",
+    "lowMemoryAdvice": "关闭其他程序（游戏、浏览器标签页、DAW）以释放内存，然后重试。",
     "keepsFullMix": "这首歌保持了完整的混音。",
     "download": "下载",
     "start": "开始",
@@ -30,7 +30,7 @@
     "thisSong": "这首歌",
     "queued": "等待上一个分割完成",
     "saving": "保存茎",
-    "splittingGuitars": "按声声部割吉他 · {percent} %",
+    "splittingGuitars": "按声部分离吉他 · {percent} %",
     "progress": "{percent} % · {remaining} 左",
     "busyRunning": "“{title}”的独立乐器轨道仍在制作中（左{remaining}）。",
     "busySetup": "正在为“{title}”设置独立的乐器轨道。",
@@ -55,6 +55,17 @@
     "errors": {
       "missingStems": "隔离乐器轨道拆分返回 无 {stems} 隔离乐器轨道",
       "noGuitarTracks": "吉他分裂没有返回任何曲目"
+    },
+    "notesSplit": {
+      "title": "按音符分离",
+      "titleFailed": "按音符分离失败",
+      "keepsTrack": "“{track}”保持不变。",
+      "running": "正在按音符分离“{track}”",
+      "runningHint": "新音轨准备好后将替换“{track}”。请保持编辑器打开。",
+      "progress": "按音符分离中 · {percent} %",
+      "saving": "正在保存新音轨",
+      "added": "“{track}”已分离为：{names}。",
+      "dropped": "已放弃对“{track}”的分离：这条音轨已不在歌曲中。"
     }
   }
 }

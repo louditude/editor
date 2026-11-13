@@ -1,6 +1,5 @@
 {
   "presetChain": {
-    "pianoComingSoon": "Preset-Editor für Klavier — kommt bald. Nutze bis dahin rohes JSON.",
     "presetJson": "Preset-JSON",
     "presetJsonHint": "Effektkette des Presets als JSON",
     "rawJson": "Rohes JSON",
@@ -17,6 +16,24 @@
       "decibel": "{value} dB",
       "hertz": "{value} Hz",
       "milliseconds": "{value} ms"
+    },
+    "keysSound": "Sound",
+    "keysHint": "Eines der Keyboard-Presets des Spiels: Instrument und Effekte, so laut wie das Grand Piano. ▶ spielt eine kurze Hörprobe.",
+    "keysCustomHint": "Dein eigenes Preset: Im Preset-Editor des Spiels „Als Text kopieren“ wählen und hier einfügen.",
+    "keysOwn": "Eigene",
+    "keysCustom": "Eigenes",
+    "playPreview": "Anhören",
+    "stopPreview": "Stopp",
+    "families": {
+      "Pianos": "Klaviere",
+      "ElectricPianos": "E-Pianos",
+      "Organs": "Orgeln",
+      "StringsChoir": "Streicher & Chor",
+      "Pads": "Pads",
+      "Brass": "Blechbläser",
+      "Leads": "Leads",
+      "Bass": "Bass",
+      "BellsMallets": "Glocken & Mallets"
     }
   }
 }

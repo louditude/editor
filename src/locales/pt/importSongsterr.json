@@ -8,13 +8,10 @@
     "ytDlpMissing": "yt-dlp não está instalado.",
     "install": "Instalar",
     "songIds": "songId {songId} · revisão {revision}",
-    "tracksHint": "Marque as faixas a serem importadas. Faixas com o mesmo número de parte tornam-se uma só parte: guitarras e baixos compasso por compasso, mãos de piano nota por nota.",
+    "tracksHint": "Marque as faixas a importar. Qualquer faixa com notas pode virar uma parte de piano (um sintetizador, cordas, uma melodia): escolha em Tipo. Faixas com o mesmo número de parte tornam-se uma só parte: guitarras e baixos compasso por compasso, piano nota por nota. No piano, escolha qual mão é cada faixa, ou nenhuma.",
     "columnTrack": "Faixa",
     "columnType": "Tipo",
     "columnPart": "Parte",
-    "leftHand": "ES",
-    "rightHand": "RH",
-    "skippedKind": "ignorado ({kind})",
     "partsHeading": "Partes ({count})",
     "nothingSelected": "Nada selecionado.",
     "mergedTracks": "mesclado {tracks}",
@@ -69,6 +66,15 @@
     "readFailed": "Não foi possível ler a música",
     "noClip": "Esta música não tem nenhum clipe sincronizado do YouTube – ela não pode ser importada com áudio.",
     "importFailed": "Falha na importação",
-    "cancelling": "Cancelando…"
+    "cancelling": "Cancelando…",
+    "columnHand": "Mão",
+    "sourceKind": "(faixa de {kind})",
+    "handNone": "Sem mão",
+    "handRight": "Mão direita",
+    "handLeft": "Mão esquerda",
+    "handsRight": "Mão direita: {tracks}",
+    "handsLeft": "Mão esquerda: {tracks}",
+    "handsIncomplete": "Só uma mão foi escolhida, então a parte fica sem mãos: praticar uma mão precisa das duas. Escolha a outra mão para outra faixa, ou nenhuma.",
+    "keysFromTab": "Feita a partir de uma tablatura de guitarra ou baixo: as notas são usadas como estão escritas. Para uma parte arranjada para piano, use {action} numa parte de guitarra."
   }
 }

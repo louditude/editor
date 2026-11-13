@@ -589,6 +589,48 @@ export const projectStore =
                 }
             },
             /**
+             * Audio tracks were merged or split (src/services/AudioTrackEditService.js): moves every reference to a
+             * track index with `map(oldIndex) -> number[]` (the new indices; [] = the track is gone). Covers the
+             * parts' `audioIds` and loudness curve sources, the lyrics tracks, the light cues that follow a track
+             * (the first new index, else track 0) and the active track (the first new index).
+             *
+             * `changed`: old indices whose sound changed (the merged tracks, the split one). A part that played over
+             * one of them loses its loudness curve source, so refreshLinkedLoudnessCurves() measures it again: the
+             * index alone may be the same while the sound behind it is not (Lead + Rhythm merged into Lead's index).
+             *
+             * @param {(index: number) => number[]} map
+             * @param {number[]} [changed]
+             */
+            remapAudioIds(map, changed = []) {
+                const changedSet = new Set(changed);
+                const move = (ids) => normalizeAudioIdArray((Array.isArray(ids) ? ids : []).flatMap((id) => map(Number(id)) || []));
+                this._instruments.forEach((inst) => {
+                    const ids = normalizeInstrumentAudioIds(inst);
+                    const source = Array.isArray(inst.loudnessCurveSource) ? inst.loudnessCurveSource : [];
+                    const touched = ids.concat(source).some((id) => changedSet.has(Number(id)));
+                    inst.audioIds = move(ids);
+                    inst.loudnessCurveSource = touched ? [] : move(source);
+                });
+                this._lyrics.tracks.forEach((track) => {
+                    track.audioIds = move(track.audioIds);
+                });
+                const lights = this._manifestMeta?.lights || {};
+                Object.values(lights).forEach((track) => {
+                    (track?.color_timeline || []).forEach((entry) => {
+                        if (entry?.source !== "audio_channel") return;
+                        const id = Number(entry.source_param);
+                        if (!Number.isInteger(id)) return;
+                        const next = map(id) || [];
+                        entry.source_param = String(next.length ? next[0] : 0);
+                    });
+                });
+                const active = this.activeAudioID;
+                if (Number.isInteger(active)) {
+                    const next = map(active) || [];
+                    this.activeAudioID = next.length ? next[0] : (this._audios.length ? 0 : null);
+                }
+            },
+            /**
              * Hands of a keys part (game ADR 0080), on the notes and their calibration copy alike.
              * @param {number} index  instrument index
              * @param {"swap"|"splitByPitch"} action  swap right and left / every note by pitch (middle C and up = right)

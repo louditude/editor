@@ -1,6 +1,5 @@
 {
   "presetChain": {
-    "pianoComingSoon": "ピアノ用のプリセットエディタ — 近日公開予定。現時点では生の JSON を使用してください。",
     "presetJson": "プリセットJSON",
     "presetJsonHint": "シリアル化されたプリセット チェーン JSON",
     "rawJson": "生のJSON",
@@ -17,6 +16,24 @@
       "decibel": "{value}dB",
       "hertz": "{value} Hz",
       "milliseconds": "{value} ミリ秒"
+    },
+    "keysSound": "サウンド",
+    "keysHint": "ゲームのキーボードプリセットの一つ：楽器とエフェクト。音量は Grand Piano と同じです。▶ で短い試聴を再生します。",
+    "keysCustomHint": "自分のプリセット：ゲームのプリセットエディターで「テキストとしてコピー」を使い、ここに貼り付けます。",
+    "keysOwn": "自分のもの",
+    "keysCustom": "カスタム",
+    "playPreview": "試聴",
+    "stopPreview": "停止",
+    "families": {
+      "Pianos": "ピアノ",
+      "ElectricPianos": "エレクトリックピアノ",
+      "Organs": "オルガン",
+      "StringsChoir": "ストリングス＆クワイア",
+      "Pads": "パッド",
+      "Brass": "ブラス",
+      "Leads": "リード",
+      "Bass": "ベース",
+      "BellsMallets": "ベル＆マレット"
     }
   }
 }

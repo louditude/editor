@@ -12,6 +12,8 @@
       "click": "Tiny caption over a 76 px volume slider, shown in capitals; max ~8 chars. The metronome click.",
       "clickHint": "Tooltip of the metronome volume slider."
     },
-    "clearSync": "Small text button; removes all sync points. {count} = how many there are."
+    "clearSync": "Small text button; removes all sync points. {count} = how many there are.",
+    "trimEnd": "Small button next to Add sync, keep short (max ~16 chars). Opens the dialog that cuts the end of the song.",
+    "trimEndHint": "Tooltip of Trim end. The cursor = the playback position on the waveform."
   }
 }

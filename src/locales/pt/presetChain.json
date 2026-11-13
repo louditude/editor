@@ -1,6 +1,5 @@
 {
   "presetChain": {
-    "pianoComingSoon": "Editor de presets para piano — em breve. Use JSON bruto por enquanto.",
     "presetJson": "JSON predefinido",
     "presetJsonHint": "Cadeia predefinida serializada JSON",
     "rawJson": "JSON bruto",
@@ -17,6 +16,24 @@
       "decibel": "{value}dB",
       "hertz": "{value}Hz",
       "milliseconds": "{value} ms"
+    },
+    "keysSound": "Som",
+    "keysHint": "Um dos presets de teclado do jogo: o instrumento e os seus efeitos, tão alto quanto o Grand Piano. ▶ toca uma amostra curta.",
+    "keysCustomHint": "O seu próprio preset: no editor de presets do jogo use \"Copiar como texto\" e cole-o aqui.",
+    "keysOwn": "Seus",
+    "keysCustom": "Personalizado",
+    "playPreview": "Ouvir",
+    "stopPreview": "Parar",
+    "families": {
+      "Pianos": "Pianos",
+      "ElectricPianos": "Pianos elétricos",
+      "Organs": "Órgãos",
+      "StringsChoir": "Cordas e coro",
+      "Pads": "Pads",
+      "Brass": "Metais",
+      "Leads": "Leads",
+      "Bass": "Baixo",
+      "BellsMallets": "Sinos e malhos"
     }
   }
 }

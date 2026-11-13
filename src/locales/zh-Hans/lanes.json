@@ -24,6 +24,8 @@
     },
     "editPart": "编辑声部",
     "lyricsSubtitle": "{count}线",
-    "editLyrics": "编辑歌词"
+    "editLyrics": "编辑歌词",
+    "splitByNotes": "按音符分离",
+    "mergeTracks": "合并音轨"
   }
 }

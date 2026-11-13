@@ -1,0 +1,14 @@
+{
+  "mergeTracks": {
+    "title": "Unir pistas",
+    "intro": "Mezcla las pistas marcadas en una sola, por ejemplo cuando una separación salió mal. La pista unida ocupa el lugar de la primera.",
+    "name": "Nombre de la pista unida",
+    "partsPlayOver": "{parts} sonará sobre la pista unida. | {parts} sonarán sobre la pista unida.",
+    "noParts": "Todavía ninguna parte suena sobre estas pistas.",
+    "partly": "{parts} solo sonaba sobre algunas de estas pistas: en el juego ahora baja toda la pista unida. Revísala en {action}. | {parts} solo sonaban sobre algunas de estas pistas: en el juego ahora bajan toda la pista unida. Revísalas en {action}.",
+    "noUndo": "Una unión no se puede deshacer: para volver a separar el sonido, usa {action} en la pista unida.",
+    "merge": "Unir {count} pista | Unir {count} pistas",
+    "changed": "Las pistas cambiaron mientras se mezclaban: no se unió nada.",
+    "failed": "No se pudieron unir las pistas"
+  }
+}

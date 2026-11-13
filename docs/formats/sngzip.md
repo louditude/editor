@@ -24,7 +24,7 @@ related:
   - integration/game-contract.md
   - flows/export.md
   - architecture/sheet-render.md
-last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted)
+last_verified: 2026-11-13 @ 915441f (+ uncommitted)
 ---
 
 # .sngzip Project Archive
@@ -83,7 +83,7 @@ ISO 8601 UTC time of the last save (since 2026-10-02, owner decision for game `T
 | Field | Type | Meaning |
 |---|---|---|
 | `artist`, `title`, `album`, `year`, `credits` | string | Song metadata. `title` is required to save. |
-| `seconds` | number (a string in older packages) | Song length in seconds: the **longest audio track**, decoded, millisecond precision (`224.514`). The game ends the song here. Measured on every save (`refreshSongLength`, `src/services/SongLengthService.js`; rules in `src/utils/songLength.js`), after Import Audio and the Songsterr import, and when Edit Project / Edit Lights open; Edit Project shows it read-only. Before 2026-10-28 (game `T-259`) the Songsterr import wrote the clip's last bar point (It's My Life: 274 on a 224.5 s recording, ~50 s of silence; most songs 3–6 s short, the last bar cut), Import Audio measured only the first track and the field could be typed; PSARC imports wrote a rounded integer string. Existing packages: `tools/song-length-refresh` (`flows/export.md`). |
+| `seconds` | number (a string in older packages) | Song length in seconds: the **longest audio track**, decoded, millisecond precision (`224.514`). The game ends the song here. Measured on every save (`refreshSongLength`, `src/services/SongLengthService.js`; rules in `src/utils/songLength.js`), after Import Audio and the Songsterr import, and when Edit Project / Edit Lights open; Edit Project shows it read-only. **Trim end** (`flows/trim-end.md`, since 2026-11-13) cuts the tracks and sets it to the new end. Before 2026-10-28 (game `T-259`) the Songsterr import wrote the clip's last bar point (It's My Life: 274 on a 224.5 s recording, ~50 s of silence; most songs 3–6 s short, the last bar cut), Import Audio measured only the first track and the field could be typed; PSARC imports wrote a rounded integer string. Existing packages: `tools/song-length-refresh` (`flows/export.md`). |
 | `version` | string | Project version, default `"1"`. Only used in the file name. |
 | `lights` | object | Lighting, see `formats/lighting.md`. Always written (defaults if never edited). |
 

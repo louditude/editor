@@ -32,6 +32,15 @@
           :title="$t('transport.addSyncHint')"
           @click="placeSyncPoint"
         >{{ $t("transport.addSync") }}</v-btn>
+        <!-- Trim the end at the cursor (owner 2026-11-13); the dialog says what goes. docs/flows/trim-end.md -->
+        <v-btn
+          variant="outlined"
+          size="small"
+          prepend-icon="mdi-content-cut"
+          :disabled="!hasWaveform"
+          :title="$t('transport.trimEndHint')"
+          @click="openTrimEnd"
+        >{{ $t("transport.trimEnd") }}</v-btn>
       </div>
 
       <div class="transport__spacer"></div>
@@ -88,6 +97,23 @@
                 class="lane__split"
                 @click.stop="$emit('split-audio', row.index)"
               >{{ $t("lanes.splitIntoStems") }}</v-btn>
+              <!-- The active track's own edits (owner 2026-11-12): only its tall lane has room for the buttons. -->
+              <div v-if="row.notesSplittable || row.mergeable" class="lane__tools">
+                <v-btn
+                  v-if="row.notesSplittable"
+                  size="small"
+                  variant="outlined"
+                  prepend-icon="mdi-music-note-plus"
+                  @click.stop="$emit('split-audio-by-notes', row.index)"
+                >{{ $t("lanes.splitByNotes") }}</v-btn>
+                <v-btn
+                  v-if="row.mergeable"
+                  size="small"
+                  variant="outlined"
+                  prepend-icon="mdi-call-merge"
+                  @click.stop="$emit('merge-audio', row.index)"
+                >{{ $t("lanes.mergeTracks") }}</v-btn>
+              </div>
             </div>
             <v-btn
               icon="mdi-pencil"
@@ -224,7 +250,7 @@ import { isFullFeatureLocked } from "@/platform/fullVersionGate";
 export default /** @type {any} */ (defineComponent({
   components: { LaneWaveform, LaneNotes, LaneLyrics, TabularText },
   props: ["selectedAudio", "selectedInstrument"],
-  emits: ["edit-audio", "import-audio", "import-instrument", "edit-instrument", "edit-lyrics", "split-audio"],
+  emits: ["edit-audio", "import-audio", "import-instrument", "edit-instrument", "edit-lyrics", "split-audio", "split-audio-by-notes", "merge-audio", "trim-end"],
   data() {
     return {
       // The time window on screen (seconds), shared by every lane
@@ -302,6 +328,9 @@ export default /** @type {any} */ (defineComponent({
           active: index === this.selectedAudio,
           // Owner 2026-10-23 / 10-29: only a song's single full-mix track is split, from its lane.
           splittable: audios.length === 1 && this.stemSplitShown && audio.file instanceof Blob,
+          // Split by notes (stem engine, Full; Light shows the Full-only dialog) and Merge (both editions).
+          notesSplittable: index === this.selectedAudio && this.stemSplitShown && audio.file instanceof Blob,
+          mergeable: index === this.selectedAudio && audios.length >= 2 && audios.every((item) => item.file instanceof Blob),
           editEvent: "edit-audio",
           editTitle: this.$t("lanes.editTrack"),
         });
@@ -552,6 +581,17 @@ export default /** @type {any} */ (defineComponent({
       });
       const updatedSyncPoints = [...syncPoints, { start: currentTime }];
       projectStore.setMultiSyncPoints(updatedSyncPoints);
+    },
+    /** Trim end: paused, at the cursor's time. */
+    openTrimEnd() {
+      const peaks = getWaveform();
+      if (!peaks) {
+        return;
+      }
+      if (this.playing) {
+        this.playPause();
+      }
+      this.$emit("trim-end", peaks.player.getCurrentTime() || 0);
     },
     clearAllSyncPoints() {
       this.confirmClearSync = false;
@@ -1348,6 +1388,13 @@ export default /** @type {any} */ (defineComponent({
   min-width: 0;
 }
 .lane__split {
+  margin-top: 10px;
+}
+.lane__tools {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   margin-top: 10px;
 }
 .lane__name {

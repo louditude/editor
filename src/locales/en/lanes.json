@@ -24,6 +24,8 @@
     },
     "editPart": "Edit the part",
     "lyricsSubtitle": "{count} line | {count} lines",
-    "editLyrics": "Edit lyrics"
+    "editLyrics": "Edit lyrics",
+    "splitByNotes": "Split by notes",
+    "mergeTracks": "Merge tracks"
   }
 }

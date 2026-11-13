@@ -1,6 +1,5 @@
 {
   "presetChain": {
-    "pianoComingSoon": "钢琴预设编辑器 - 即将推出。现在使用原始 JSON。",
     "presetJson": "预设 JSON",
     "presetJsonHint": "序列化预设链 JSON",
     "rawJson": "原始 JSON",
@@ -17,6 +16,24 @@
       "decibel": "{value} 分贝",
       "hertz": "{value} 赫兹",
       "milliseconds": "{value} 毫秒"
+    },
+    "keysSound": "音色",
+    "keysHint": "游戏的键盘预设之一：乐器及其效果，音量与 Grand Piano 相同。▶ 播放一小段试听。",
+    "keysCustomHint": "你自己的预设：在游戏的预设编辑器中使用“复制为文本”，然后粘贴到这里。",
+    "keysOwn": "自定义",
+    "keysCustom": "自定义预设",
+    "playPreview": "试听",
+    "stopPreview": "停止",
+    "families": {
+      "Pianos": "钢琴",
+      "ElectricPianos": "电钢琴",
+      "Organs": "风琴",
+      "StringsChoir": "弦乐与合唱",
+      "Pads": "铺底音色",
+      "Brass": "铜管",
+      "Leads": "主音",
+      "Bass": "贝斯",
+      "BellsMallets": "钟琴与马林巴"
     }
   }
 }

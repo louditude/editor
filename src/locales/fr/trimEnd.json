@@ -1,0 +1,28 @@
+{
+  "trimEnd": {
+    "title": "Couper la fin",
+    "intro": "La chanson se terminera au moment indiqué ci-dessous : toutes les pistes audio y sont coupées, et les notes, les paroles, les changements de preset, les effets de lumière, les mesures et les points de synchro qui suivent sont supprimés. La durée de la chanson devient ce moment.",
+    "length": "Durée actuelle de la chanson : {length}",
+    "measuring": "Mesure de la durée de la chanson…",
+    "end": "Nouvelle fin (m:ss.ss)",
+    "fade": "Fondu de sortie, secondes",
+    "cut": "{cut} seront coupées à la fin.",
+    "removed": "Supprimé après la nouvelle fin : {items}.",
+    "nothingElse": "Rien d’autre n’est placé après : seul l’audio est coupé.",
+    "items": {
+      "notes": "{count} note ({parts}) | {count} notes ({parts})",
+      "lyricLines": "{count} ligne de paroles | {count} lignes de paroles",
+      "presetChanges": "{count} changement de preset | {count} changements de preset",
+      "lightCues": "{count} effet de lumière | {count} effets de lumière",
+      "bars": "{count} mesure | {count} mesures",
+      "syncPoints": "{count} point de synchro | {count} points de synchro"
+    },
+    "noUndo": "Une coupe ne peut pas être annulée. Le fichier de la chanson ne change que lorsque vous l’enregistrez.",
+    "invalidEnd": "Saisissez un moment entre {min} et {max}, comme 3:41.50, ou en secondes.",
+    "invalidFade": "De 0 à {max} secondes.",
+    "notMeasured": "La durée de la chanson n’a pas pu être mesurée à partir de l’audio.",
+    "trim": "Couper",
+    "changed": "Les pistes audio ont changé pendant la coupe : rien n’a été coupé.",
+    "failed": "La chanson n’a pas pu être coupée"
+  }
+}

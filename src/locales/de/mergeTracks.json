@@ -1,0 +1,14 @@
+{
+  "mergeTracks": {
+    "title": "Spuren zusammenführen",
+    "intro": "Mischt die angehakten Spuren zu einer, etwa wenn eine Aufteilung danebenging. Die neue Spur nimmt den Platz der ersten ein.",
+    "name": "Name der neuen Spur",
+    "partsPlayOver": "{parts} spielt dann über die neue Spur. | {parts} spielen dann über die neue Spur.",
+    "noParts": "Noch kein Part spielt über diese Spuren.",
+    "partly": "{parts} spielte nur über einige dieser Spuren: Im Spiel wird jetzt die ganze neue Spur leiser. Prüfe das unter {action}. | {parts} spielten nur über einige dieser Spuren: Im Spiel wird jetzt die ganze neue Spur leiser. Prüfe das unter {action}.",
+    "noUndo": "Das Zusammenführen lässt sich nicht rückgängig machen: Um den Klang wieder zu trennen, nutze {action} auf der neuen Spur.",
+    "merge": "{count} Spur zusammenführen | {count} Spuren zusammenführen",
+    "changed": "Die Spuren haben sich beim Mischen geändert: Es wurde nichts zusammengeführt.",
+    "failed": "Die Spuren konnten nicht zusammengeführt werden"
+  }
+}

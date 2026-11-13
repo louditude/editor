@@ -28,6 +28,7 @@ contextBridge.exposeInMainWorld('musicEditorShell', {
     probe: (jobId) => ipcRenderer.invoke('stems:probe', { jobId }),
     separate: (jobId, model, stemMoves) => ipcRenderer.invoke('stems:separate', { jobId, model, stemMoves }),
     splitGuitars: (jobId, parts, maxTracks) => ipcRenderer.invoke('stems:split-guitars', { jobId, parts, maxTracks }),
+    splitParts: (jobId, parts, maxTracks) => ipcRenderer.invoke('stems:split-parts', { jobId, parts, maxTracks }),
     cancel: (jobId) => ipcRenderer.invoke('stems:cancel', { jobId }),
     closeJob: (jobId) => ipcRenderer.invoke('stems:close-job', { jobId }),
     /** @returns {() => void} unsubscribe */

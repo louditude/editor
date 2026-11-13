@@ -53,7 +53,8 @@
       "invalidAudio": "Invalid audio buffer",
       "unknownJob": "Unknown stem job",
       "stemsFirst": "Split the song into stems first",
-      "twoGuitarParts": "Splitting the guitar needs at least two guitar parts"
+      "twoGuitarParts": "Splitting the guitar needs at least two guitar parts",
+      "twoParts": "Splitting by notes needs at least two parts"
     },
     "psarc": {
       "invalidMagic": "Invalid PSARC magic: expected {expected}, got {got}",

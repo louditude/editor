@@ -19,7 +19,7 @@
     "previewFast": "rapide",
     "editorWaits": "L’éditeur attend que les stems soient prêts (vous pouvez l’arrêter).",
     "lowMemory": "L’ordinateur a très probablement manqué de mémoire.",
-    "lowMemoryAdvice": "Fermez les autres programmes (jeux, Unreal Editor, onglets du navigateur, DAW) pour libérer de la mémoire, puis réessayez.",
+    "lowMemoryAdvice": "Fermez les autres programmes (jeux, onglets du navigateur, DAW) pour libérer de la mémoire, puis réessayez.",
     "keepsFullMix": "Le morceau garde le mix complet.",
     "download": "Télécharger",
     "start": "Lancer",
@@ -55,6 +55,17 @@
     "errors": {
       "missingStems": "La séparation n’a pas renvoyé le stem {stems} | La séparation n’a pas renvoyé les stems {stems}",
       "noGuitarTracks": "La séparation des guitares n’a renvoyé aucune piste"
+    },
+    "notesSplit": {
+      "title": "Séparer par les notes",
+      "titleFailed": "La séparation par les notes a échoué",
+      "keepsTrack": "« {track} » reste tel quel.",
+      "running": "Séparation de « {track} » par les notes",
+      "runningHint": "Les nouvelles pistes remplacent « {track} » quand elles sont prêtes. Gardez l’éditeur ouvert.",
+      "progress": "Séparation par les notes · {percent} %",
+      "saving": "Enregistrement des nouvelles pistes",
+      "added": "« {track} » est séparé en : {names}.",
+      "dropped": "La séparation de « {track} » a été abandonnée : la piste n’est plus dans le morceau."
     }
   }
 }

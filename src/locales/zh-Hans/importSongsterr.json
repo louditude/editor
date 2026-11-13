@@ -8,13 +8,10 @@
     "ytDlpMissing": "yt-dlp 未安装。",
     "install": "安装",
     "songIds": "歌曲 ID {songId} · 修订版 {revision}",
-    "tracksHint": "勾选要导入的曲目。具有相同声部编号的曲目成为一个声部：吉他和贝司逐个小节，钢琴手一个音符一个音符。",
+    "tracksHint": "勾选要导入的轨道。任何带音符的轨道都可以作为钢琴声部导入（合成器、弦乐、旋律）：在“类型”中选择。声部编号相同的轨道合为一个声部：吉他和贝司按小节合并，钢琴按音符合并。钢琴请为每条轨道选择左手、右手或不指定。",
     "columnTrack": "音轨",
     "columnType": "类型",
     "columnPart": "声部",
-    "leftHand": "黄体激素",
-    "rightHand": "相对湿度",
-    "skippedKind": "已跳过 ({kind})",
     "partsHeading": "声部（{count}）",
     "nothingSelected": "没有选择任何内容。",
     "mergedTracks": "合并{tracks}",
@@ -69,6 +66,15 @@
     "readFailed": "无法读取歌曲",
     "noClip": "这首歌曲没有同步的 YouTube 剪辑 - 它无法与音频一起导入。",
     "importFailed": "导入失败",
-    "cancelling": "取消…"
+    "cancelling": "取消…",
+    "columnHand": "手",
+    "sourceKind": "（{kind} 轨道）",
+    "handNone": "不指定",
+    "handRight": "右手",
+    "handLeft": "左手",
+    "handsRight": "右手：{tracks}",
+    "handsLeft": "左手：{tracks}",
+    "handsIncomplete": "只选了一只手，所以该声部不会带左右手信息：单手练习需要两只手都有。请为另一条轨道选择另一只手，或都不指定。",
+    "keysFromTab": "由吉他或贝司六线谱生成：音符按谱面原样导入。如需为钢琴编配的声部，请在吉他声部上使用 {action}。"
   }
 }

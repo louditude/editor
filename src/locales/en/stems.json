@@ -19,7 +19,7 @@
     "previewFast": "fast",
     "editorWaits": "The editor waits until the stems are ready (you can stop it).",
     "lowMemory": "Most likely the computer ran out of memory.",
-    "lowMemoryAdvice": "Close other programs (games, Unreal Editor, browser tabs, DAWs) to free memory and try again.",
+    "lowMemoryAdvice": "Close other programs (games, browser tabs, DAWs) to free memory and try again.",
     "keepsFullMix": "The song keeps the full mix.",
     "download": "Download",
     "start": "Start",
@@ -55,6 +55,17 @@
     "errors": {
       "missingStems": "Stem split returned no {stems} stem | Stem split returned no {stems} stems",
       "noGuitarTracks": "Guitar split returned no tracks"
+    },
+    "notesSplit": {
+      "title": "Split by notes",
+      "titleFailed": "Split by notes failed",
+      "keepsTrack": "“{track}” stays as it was.",
+      "running": "Splitting “{track}” by notes",
+      "runningHint": "The new tracks replace “{track}” when they are ready. Keep the editor open.",
+      "progress": "Splitting by notes · {percent} %",
+      "saving": "Saving the new tracks",
+      "added": "“{track}” is split into: {names}.",
+      "dropped": "The split of “{track}” was dropped: the track is no longer in the song."
     }
   }
 }

@@ -1,0 +1,16 @@
+{
+  "trimEnd": {
+    "title": "Title of the dialog that cuts the end of the song.",
+    "intro": "\"Light cues\" = stage-light changes timed in the song; \"sync points\" = markers tying the score to the audio; \"preset\" = an effects preset of a guitar / bass part.",
+    "end": "Text field label: the time the song will end at; m:ss.ss shows the format (minutes:seconds.hundredths). Translate the letters if your language writes them differently.",
+    "fade": "Text field label: how many seconds the sound fades out before the new end.",
+    "cut": "{cut} is a duration like 0:12.40.",
+    "removed": "{items} is a comma-separated list of the items.* texts.",
+    "items": {
+      "notes": "{parts} lists part names with counts (song data), e.g. \"Lead 8, Bass 4\"."
+    },
+    "invalidEnd": "{min} / {max} are times like 0:01.00 / 3:44.51.",
+    "trim": "Main button of the dialog.",
+    "changed": "Error when a track was added, deleted or the song changed while the tracks were cut."
+  }
+}

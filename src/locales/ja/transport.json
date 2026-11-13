@@ -12,6 +12,8 @@
       "click": "クリック",
       "clickHint": "メトロノームの音量"
     },
-    "clearSync": "クリア同期 ({count})"
+    "clearSync": "クリア同期 ({count})",
+    "trimEnd": "末尾をカット",
+    "trimEndHint": "カーソル位置で曲を切ります：オーディオ、ノート、それ以降のすべて"
   }
 }

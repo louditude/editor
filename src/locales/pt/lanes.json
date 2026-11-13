@@ -9,7 +9,7 @@
     "importPart": "Importar parte",
     "edit": "Editar",
     "add": "Adicionar",
-    "trackFallback": "Rastrear {n}",
+    "trackFallback": "Faixa {n}",
     "editTrack": "Edite a faixa",
     "splitIntoStems": "Separar em stems",
     "pickAudio": "Escolha a faixa de áudio para trabalhar.",
@@ -24,6 +24,8 @@
     },
     "editPart": "Edite a parte",
     "lyricsSubtitle": "Linha {count} | Linhas {count}",
-    "editLyrics": "Editar letras"
+    "editLyrics": "Editar letras",
+    "splitByNotes": "Separar pelas notas",
+    "mergeTracks": "Juntar faixas"
   }
 }

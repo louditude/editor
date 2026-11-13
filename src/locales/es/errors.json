@@ -53,7 +53,8 @@
       "invalidAudio": "Búfer de audio no válido",
       "unknownJob": "Tarea de stems desconocida",
       "stemsFirst": "Primero separa la canción en stems",
-      "twoGuitarParts": "Para separar la guitarra hacen falta al menos dos partes de guitarra"
+      "twoGuitarParts": "Para separar la guitarra hacen falta al menos dos partes de guitarra",
+      "twoParts": "Separar por notas necesita al menos dos partes"
     },
     "psarc": {
       "invalidMagic": "Firma de PSARC no válida: se esperaba {expected}, se obtuvo {got}",

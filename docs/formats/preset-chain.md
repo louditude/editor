@@ -7,6 +7,7 @@ code:
   - src/utils/effectsRegistry.js
   - src/components/PresetChainEditor.vue
   - src/components/Modals/EditInstrument.vue
+  - public/keys-previews/
   - src/store/project.js
   - src/utils/presetLoudness.js
   - docs/effects.json
@@ -18,7 +19,7 @@ related:
   - integration/game-contract.md
   - testing/psarc-tone-stats.md
   - testing/tone-mapping-check.md
-last_verified: 2026-11-10 @ 7a46c7c
+last_verified: 2026-11-13 @ 915441f (+ uncommitted keys presets by GM program, game ADR 0099)
 ---
 
 # Instrument Presets & Preset Chain JSON
@@ -61,6 +62,7 @@ Game behavior: every timestamp becomes an activation of that preset; if an arran
 | `Version` | number | `3`. Game: `≥ 2` reads `DSPParams`; `1` reads legacy `DSPParamValues` (array by index). |
 | `Elements` | array | Effects in processing order. Required. |
 | `Elements[].Type` | string | `"Effect"` or `"Synth"`. The editor always writes `"Effect"` from gear import. |
+| `Elements[].Sound` | string | `Synth` elements: the sound in the game's keys sound browser (`KeysSounds.cpp`: `GrandPiano`, `BrightPiano`, `RhoPiano`, `BasicOrgan`, `BasicSynth`, `BasicFM`, and the presets by GM program since 2026-11-13: `src/songsterr/keysPresets.js`). The Songsterr keys templates write it; `PresetChainEditor` keeps it when it re-writes a chain (before 2026-11-12 it dropped it, so an edited Rho or Bright Piano preset fell back to the synth's default sound). |
 | `Elements[].ID` | string | Game effect ID, `DspEffect_<Name>`. Unknown IDs are skipped by the game. |
 | `Elements[].EffectsParams.IsBypass` | bool | Element bypassed. |
 | `Elements[].EffectsParams.DSPParams` | object | `ParamID → number`, real units (not 0–1). Missing params get the game default; values are clamped/validated by the game. |
@@ -75,7 +77,7 @@ Array of 52 effects: `{ Name, DisplayName, Type, Category, Key, Knobs[], Bass, T
 
 - Chain ID = `Key` with `Effect_` replaced by `DspEffect_` (`Effect_StudioCompressor` → `DspEffect_StudioCompressor`).
 - Param name = last `_`-segment of the knob `Key` (`Effect_AcousticEmulator_MidShift` → `MidShift`).
-- `getEffectsForInstrument(type)`: guitar (`1`) gets effects with `Bass: false`, bass (`2`) gets `Bass: true`, piano (`0`) gets none — the piano editor is raw JSON only.
+- `getEffectsForInstrument(type)`: guitar (`1`) gets effects with `Bass: false`, bass (`2`) gets `Bass: true`, piano (`0`) gets none. The keys editor (since 2026-11-13) picks a **Sound** from the game's keys presets (`KEYS_PRESETS`, by family, ▶ plays `public/keys-previews/<Id>.mp3`) or **Custom** (the chain as JSON). The pick shows which preset a chain is by comparing the parsed JSON; an empty chain is the Grand Piano. Picking emits `keys-preset` ({ key, name } or null for Custom); `EditInstrument.vue` names the preset (when it had a default or a preset's name) and writes or drops the template link (`template`, `templateVersion`, `templatePedals`, `templateHash`).
 - `getDefaultDspParams(chainId)`: knob `DefaultValue`s, used when adding an effect in the UI.
 
 ### `docs/rocksmith_effects_mapping.json` → `src/utils/rocksmithGearToPresetChain.js`

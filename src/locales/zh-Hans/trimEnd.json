@@ -1,0 +1,28 @@
+{
+  "trimEnd": {
+    "title": "裁剪结尾",
+    "intro": "歌曲将在下面的时间结束：所有音轨在此截断，之后的音符、歌词、预设切换、灯光提示、小节和同步点都会被删除。歌曲时长变为这个时间。",
+    "length": "当前歌曲时长：{length}",
+    "measuring": "正在测量歌曲时长…",
+    "end": "新的结尾（m:ss.ss）",
+    "fade": "淡出（秒）",
+    "cut": "将从结尾剪掉 {cut}。",
+    "removed": "新结尾之后删除：{items}。",
+    "nothingElse": "之后没有其他内容：只裁剪音频。",
+    "items": {
+      "notes": "{count} 个音符（{parts}）",
+      "lyricLines": "{count} 行歌词",
+      "presetChanges": "{count} 次预设切换",
+      "lightCues": "{count} 个灯光提示",
+      "bars": "{count} 个小节",
+      "syncPoints": "{count} 个同步点"
+    },
+    "noUndo": "裁剪无法撤销。只有保存时歌曲文件才会改变。",
+    "invalidEnd": "请输入 {min} 到 {max} 之间的时间，如 3:41.50，或以秒为单位。",
+    "invalidFade": "0 到 {max} 秒。",
+    "notMeasured": "无法根据音频测量歌曲时长。",
+    "trim": "裁剪",
+    "changed": "裁剪时音轨发生了变化：没有裁剪任何内容。",
+    "failed": "无法裁剪歌曲"
+  }
+}

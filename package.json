@@ -27,13 +27,16 @@
     "test:stems": "node scripts/test-stem-engine.mjs",
     "test:ffmpeg": "node tests/bundled-ffmpeg.js",
     "test:guitar-split": "node scripts/test-guitar-split.mjs",
+    "test:note-split": "node scripts/test-note-split.mjs",
     "test:stem-apply": "node --import ./tests/alias-register.mjs tests/stem-apply.js",
     "test:project-clear": "node --import ./tests/alias-register.mjs tests/project-store-clear.js",
     "test:lyrics": "node --import ./tests/alias-register.mjs tests/lyrics.js",
     "test:piano-hands": "node --import ./tests/alias-register.mjs tests/piano-hands.js",
+    "test:audio-track-edit": "node --import ./tests/alias-register.mjs tests/audio-track-edit.js",
     "test:bar-merge": "node --import ./tests/alias-register.mjs tests/songsterr-bar-merge.js",
     "test:chords": "node --import ./tests/alias-register.mjs tests/chord-names.js",
-    "test:loudness-adjust": "node --import ./tests/alias-register.mjs tests/loudness-adjust.js"
+    "test:loudness-adjust": "node --import ./tests/alias-register.mjs tests/loudness-adjust.js",
+    "test:song-trim": "node tests/song-trim.js"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.2",

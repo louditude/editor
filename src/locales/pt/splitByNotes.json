@@ -1,0 +1,14 @@
+{
+  "splitByNotes": {
+    "title": "Separar pelas notas",
+    "intro": "Separa “{track}” em uma faixa por parte, pelas notas das partes: o som que combina com as notas de uma parte vai para a faixa dela. Marque as partes que tocam nesta faixa.",
+    "links": "Depois, cada parte marcada toca sobre a sua própria faixa nova; qualquer outra parte que tocava sobre esta faixa toca sobre todas as novas.",
+    "pickTwo": "Marque pelo menos duas partes.",
+    "result": "Esta faixa vira {count} faixa. | Esta faixa vira {count} faixas.",
+    "fewParts": "Precisa de duas ou mais partes de guitarra, baixo ou piano com notas: importe-as primeiro ({action}).",
+    "noRoom": "O jogo toca no máximo {max} faixas de áudio: esta música não tem espaço para mais uma. Junte ou apague uma faixa primeiro.",
+    "how": "Funciona melhor numa faixa que tem só esses instrumentos (um stem de {action}) e com as notas no tempo da gravação. Partes de bateria não são usadas.",
+    "rest": "O som que as notas de nenhuma parte explicam ganha uma faixa própria se houver espaço; senão, é dividido entre as faixas novas.",
+    "start": "Separar"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "splitByNotes": {
+    "title": "Séparer par les notes",
+    "intro": "Sépare « {track} » en une piste par partie d’après les notes : le son qui correspond aux notes d’une partie va dans sa piste. Cochez les parties qui jouent dans cette piste.",
+    "links": "Ensuite, chaque partie cochée joue sur sa propre nouvelle piste ; toute autre partie qui jouait sur cette piste joue sur toutes les nouvelles.",
+    "pickTwo": "Cochez au moins deux parties.",
+    "result": "Cette piste devient {count} piste. | Cette piste devient {count} pistes.",
+    "fewParts": "Il faut au moins deux parties de guitare, de basse ou de piano avec des notes : importez-les d’abord ({action}).",
+    "noRoom": "Le jeu lit au plus {max} pistes audio : ce morceau n’a pas de place pour une de plus. Fusionnez ou supprimez d’abord une piste.",
+    "how": "Fonctionne le mieux sur une piste qui ne contient que ces instruments (un stem de {action}), avec des notes calées sur l’enregistrement. Les parties de batterie ne sont pas utilisées.",
+    "rest": "Le son qu’aucune note de partie n’explique reçoit sa propre piste s’il reste de la place ; sinon il est réparti entre les nouvelles pistes.",
+    "start": "Séparer"
+  }
+}

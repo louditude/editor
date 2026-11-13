@@ -1,0 +1,13 @@
+{
+  "splitByNotes": {
+    "title": "Title of the dialog that splits one audio track into one track per part, using the parts' notes. Same words as the lane button.",
+    "intro": "{track} is the audio track's name (song data). \"Part\" = a playable instrument part.",
+    "links": "\"Plays over\": when the player plays a part, the game turns that part's tracks down.",
+    "result": "{count} is always 2 or more.",
+    "fewParts": "{action} is the name of the \"Import part\" button on the lanes.",
+    "noRoom": "{max} is the game's limit of audio tracks per song (8).",
+    "how": "{action} is the name of the \"Split into stems\" button. A stem = one instrument's audio track.",
+    "rest": "What the split cannot give to any part (other instruments, noise).",
+    "start": "Button that starts the split. Keep short."
+  }
+}

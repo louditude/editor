@@ -12,6 +12,8 @@
       "click": "Click",
       "clickHint": "Volume do metrônomo"
     },
-    "clearSync": "Limpar sincronização ({count})"
+    "clearSync": "Limpar sincronização ({count})",
+    "trimEnd": "Cortar final",
+    "trimEndHint": "Corta a música no cursor: o áudio, as notas e tudo o que vem depois"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "mergeTracks": {
+    "title": "Merge tracks",
+    "intro": "Mixes the ticked tracks into one, for example when a split went wrong. The merged track takes the place of the first one.",
+    "name": "Name of the merged track",
+    "partsPlayOver": "{parts} will play over the merged track. | {parts} will play over the merged track.",
+    "noParts": "No part plays over these tracks yet.",
+    "partly": "{parts} played over only some of these tracks: in the game it now turns the whole merged track down. Check it in {action}. | {parts} played over only some of these tracks: in the game they now turn the whole merged track down. Check them in {action}.",
+    "noUndo": "A merge cannot be undone: to separate the sound again, use {action} on the merged track.",
+    "merge": "Merge {count} track | Merge {count} tracks",
+    "changed": "The tracks changed while they were being mixed: nothing was merged.",
+    "failed": "The tracks could not be merged"
+  }
+}

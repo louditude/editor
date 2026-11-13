@@ -53,7 +53,8 @@
       "invalidAudio": "Ungültiger Audiopuffer",
       "unknownJob": "Unbekannter Stem-Auftrag",
       "stemsFirst": "Teile den Song zuerst in Stems auf",
-      "twoGuitarParts": "Zum Aufteilen der Gitarre braucht es mindestens zwei Gitarren-Parts"
+      "twoGuitarParts": "Zum Aufteilen der Gitarre braucht es mindestens zwei Gitarren-Parts",
+      "twoParts": "Aufteilen nach Noten braucht mindestens zwei Parts"
     },
     "psarc": {
       "invalidMagic": "Ungültige PSARC-Magic: erwartet {expected}, erhalten {got}",

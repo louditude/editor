@@ -21,6 +21,9 @@
                   @edit-instrument="openEditInstrument"
                   @edit-lyrics="showEditLyrics = true"
                   @split-audio="openSplitStems"
+                  @split-audio-by-notes="openSplitByNotes"
+                  @merge-audio="mergeTracksIndex = $event"
+                  @trim-end="trimEndAt = $event"
       />
       <transition name="checklist-slide">
         <SongChecklist
@@ -51,6 +54,9 @@
 
     <EditAudio :visible="showEditAudioModal" :audioIndex="selectedAudio" @close="closeEditAudio" />
     <SplitStems :visible="splitStemsIndex > -1" :audioIndex="splitStemsIndex" @close="splitStemsIndex = -1" @split="splitAudioTrack" />
+    <SplitByNotes :visible="splitByNotesIndex > -1" :audioIndex="splitByNotesIndex" @close="splitByNotesIndex = -1" @split="splitTrackByNotes" />
+    <MergeTracks :visible="mergeTracksIndex > -1" :audioIndex="mergeTracksIndex" @close="mergeTracksIndex = -1" />
+    <TrimEnd :visible="trimEndAt > -1" :time="trimEndAt" @close="trimEndAt = -1" />
 
     <ImportAudio :visible="showImportAudio" @close="closeImportAudio" @editProject="showEditProject = true" />
     <ImportInstrument :visible="showImportInstrument" @imported="afterImportInstrument" @close="closeImportInstrument" @loading="loading" @progress="loadingMessage = $event"/>
@@ -112,6 +118,9 @@ import SongChecklist from "@/components/SongChecklist.vue";
 import AppContent from "@/components/AppContent.vue";
 import EditAudio from "@/components/Modals/EditAudio.vue";
 import SplitStems from "@/components/Modals/SplitStems.vue";
+import SplitByNotes from "@/components/Modals/SplitByNotes.vue";
+import MergeTracks from "@/components/Modals/MergeTracks.vue";
+import TrimEnd from "@/components/Modals/TrimEnd.vue";
 import ImportAudio from "@/components/Modals/ImportAudio.vue";
 import EditProject from "@/components/Modals/EditProject.vue";
 import ChordsFound from "@/components/Modals/ChordsFound.vue";
@@ -157,7 +166,7 @@ const ImportSongsterr = process.env.VUE_APP_EDITION === "full"
   : null;
 
 export default {
-  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, EditInstrument, IntroModal, NewSong, EditProject, ImportAudio, ImportInstrument, PartTracks, ImportPsarc, StartBeatShift, FullVersionOnly, StemSplit, EditLights, EditLyrics, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
+  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, SplitByNotes, MergeTracks, TrimEnd, EditInstrument, IntroModal, NewSong, EditProject, ImportAudio, ImportInstrument, PartTracks, ImportPsarc, StartBeatShift, FullVersionOnly, StemSplit, EditLights, EditLyrics, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
   data() {
     return {
       projectStore: projectStore,
@@ -170,6 +179,11 @@ export default {
       showEditAudioModal: false,
       /** The audio lane's "Split into stems" dialog: the track's index, -1 when closed. */
       splitStemsIndex: -1,
+      /** The active audio lane's "Split by notes" and "Merge tracks" dialogs: the track's index, -1 when closed. */
+      splitByNotesIndex: -1,
+      mergeTracksIndex: -1,
+      /** Trim end: the cursor's time it was opened at, -1 when closed. */
+      trimEndAt: -1,
       showEditProject: false,
       showEditInstrumentModal: false,
       showIntroModal: true,
@@ -219,7 +233,8 @@ export default {
     anyDialogOpen() {
       return this.showEditAudioModal || this.showEditProject || this.showEditInstrumentModal || this.showImportAudio || this.showNewSong
         || this.showImportInstrument || this.showPartTracks || this.showImportPsarc || this.showImportSongsterr || this.showEditLights
-        || this.showEditLyrics || this.showLoading;
+        || this.showEditLyrics || this.showLoading || this.splitByNotesIndex > -1 || this.mergeTracksIndex > -1
+        || this.trimEndAt > -1;
     },
   },
   watch: {
@@ -416,12 +431,14 @@ export default {
      * A guitar split tells the guitars apart by their notes in audio time: with 0-1 sync points, ask whether the
      * notes are in time first (owner 2026-11-09). Six stems alone do not read the notes, so no question.
      */
-    async confirmSplitSync() {
+    async confirmSplitSync({ byNotes = false } = {}) {
       const points = (projectStore.getMultiSyncPoints() || []).length;
-      if (points > 1 || guitarPartsForSplit(projectStore.getInstruments()).length < 2) return true;
+      if (points > 1) return true;
+      // A split by notes always reads the notes; a stem split only with its guitar split.
+      if (!byNotes && guitarPartsForSplit(projectStore.getInstruments()).length < 2) return true;
       return askQuestion({
         title: this.$t("app.splitSync.title"),
-        message: `${this.$t(points ? "app.splitSync.onePoint" : "app.splitSync.noPoints")} ${this.$t("app.splitSync.message")}`,
+        message: `${this.$t(points ? "app.splitSync.onePoint" : "app.splitSync.noPoints")} ${this.$t(byNotes ? "app.splitSync.messageNotes" : "app.splitSync.message")}`,
         confirm: this.$t("app.splitSync.split"),
         cancel: this.$t("app.splitSync.syncFirst"),
       });
@@ -455,6 +472,30 @@ export default {
       const meta = projectStore.getMetaSnapshot();
       const songKey = String(meta.title || audio.description || "song").replace(/[^\w-]+/g, "_").replace(/^_+|_+$/g, "") || "song";
       this.startStemSplit({ mixFile: audio.file, songKey }, { splitGuitars, stemMoves });
+    },
+    /** "Split by notes" on the active audio lane (stem engine); Light answers with "Full version only". */
+    openSplitByNotes(index) {
+      if (!requireFullVersion(FULL_FEATURES.stemSplit)) return;
+      this.splitByNotesIndex = index;
+    },
+    /**
+     * The Split by notes dialog's Start: the track and the picked parts go to the stem engine; the new tracks replace
+     * the track when they are ready (StemSplit.vue startNoteSplit, AudioTrackEditService.applyPartSplit).
+     */
+    async splitTrackByNotes({ audioIndex, parts, maxTracks }) {
+      const audio = projectStore.getAudios()[audioIndex];
+      if (!(audio?.file instanceof Blob) || !Array.isArray(parts) || parts.length < 2) return;
+      if (!(await this.confirmSplitSync({ byNotes: true }))) return;
+      const meta = projectStore.getMetaSnapshot();
+      const songKey = String(meta.title || audio.description || "song").replace(/[^\w-]+/g, "_").replace(/^_+|_+$/g, "") || "song";
+      this.$refs.stemSplit?.startNoteSplit({
+        file: audio.file,
+        songKey,
+        title: meta.title,
+        trackName: audio.description || "",
+        parts,
+        maxTracks,
+      });
     },
     closeIntroModal() {
       this.showIntroModal = false;

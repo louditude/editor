@@ -19,7 +19,7 @@
     "previewFast": "rápido",
     "editorWaits": "O editor espera até que as trilhas de instrumentos isoladas estejam prontas (você pode interrompê-lo).",
     "lowMemory": "Provavelmente o computador ficou sem memória.",
-    "lowMemoryAdvice": "Feche outros programas (jogos, Unreal Editor, tablatura de guitarra do navegador, DAWs) para liberar memória e tente novamente.",
+    "lowMemoryAdvice": "Feche outros programas (jogos, abas do navegador, DAWs) para liberar memória e tente novamente.",
     "keepsFullMix": "A música mantém a mixagem completa.",
     "download": "Baixar",
     "start": "Começar",
@@ -55,6 +55,17 @@
     "errors": {
       "missingStems": "divisão de trilha de instrumento isolada não retornou nenhuma trilha de instrumento isolada {stems} | divisão de trilha de instrumento isolada não retornou nenhuma trilha de instrumento isolada {stems}",
       "noGuitarTracks": "A divisão da guitarra não retornou nenhuma faixa"
+    },
+    "notesSplit": {
+      "title": "Separar pelas notas",
+      "titleFailed": "A separação pelas notas falhou",
+      "keepsTrack": "“{track}” continua como estava.",
+      "running": "Separando “{track}” pelas notas",
+      "runningHint": "As faixas novas substituem “{track}” quando estiverem prontas. Mantenha o editor aberto.",
+      "progress": "Separando pelas notas · {percent} %",
+      "saving": "Salvando as faixas novas",
+      "added": "“{track}” foi separada em: {names}.",
+      "dropped": "A separação de “{track}” foi descartada: a faixa não está mais na música."
     }
   }
 }

@@ -58,7 +58,7 @@
           <p class="mt-2 text-caption text-medium-emphasis">{{ error }}</p>
         </template>
         <p v-else>{{ error }}</p>
-        <p class="mt-2 text-medium-emphasis">{{ $t("stems.keepsFullMix") }}</p>
+        <p class="mt-2 text-medium-emphasis">{{ mode === "notes" ? $t("stems.notesSplit.keepsTrack", { track: noteTrackName }) : $t("stems.keepsFullMix") }}</p>
       </v-card-text>
 
       <v-card-actions>
@@ -99,13 +99,13 @@
   >
     <div class="stem-split-run">
       <div class="stem-split-run__inner">
-        <div class="lt-caption">{{ $t("stems.running") }}</div>
+        <div class="lt-caption">{{ mode === "notes" ? $t("stems.notesSplit.running", { track: noteTrackName }) : $t("stems.running") }}</div>
         <div class="stem-split-run__title">{{ songTitle }}</div>
         <div class="stem-split-run__stage"><TabularText :text="runningText" /></div>
         <div class="stem-split-run__bar">
           <div class="stem-split-run__fill" :style="{ width: `${runPercent}%` }"></div>
         </div>
-        <p class="stem-split-run__hint">{{ $t("stems.runningHint") }}</p>
+        <p class="stem-split-run__hint">{{ mode === "notes" ? $t("stems.notesSplit.runningHint", { track: noteTrackName }) : $t("stems.runningHint") }}</p>
         <v-btn variant="outlined" prepend-icon="mdi-stop" @click="cancelJob">{{ guitarStage ? $t("stems.stopGuitarSplit") : $t("stems.stopSplitting") }}</v-btn>
       </div>
     </div>
@@ -115,9 +115,11 @@
 </template>
 
 <script>
+import { markRaw, toRaw } from "vue";
 import { projectStore } from "@/store/project";
 import { getStemBridge } from "@/platform/electronShell";
 import { applyStemsToProject } from "@/services/StemApplyService";
+import { applyPartSplit, remainderTrackName } from "@/services/AudioTrackEditService";
 import { refreshLinkedLoudnessCurves } from "@/services/PresetLoudnessService";
 import { STEM_MODEL_BEST, STEM_MODEL_FAST, autoStemModel } from "@/stemEngine/choice";
 import { guitarTrackBudget } from "@/constants/stemAudio";
@@ -130,6 +132,15 @@ import { formatNumber } from "@/i18n";
 // torch ("not enough memory", "CUDA out of memory"), ffmpeg ("Cannot allocate memory"), Python (MemoryError)
 // and Windows' silent crash (0xC0000005, exit code 3221225477): seen 2026-10-29 with ~6 GB of memory free.
 const LOW_MEMORY_ERROR = /memory|allocat|0xC0000005|3221225477|-1073741819/i;
+
+/** "mp3" / "ogg" / "wav" of a track's file (its name, else its type): the job's input file name. */
+function audioExtension(file) {
+  const fromName = /\.([a-z0-9]{2,5})$/i.exec(file?.name || "")?.[1];
+  if (fromName) return fromName.toLowerCase();
+  if (/ogg/.test(file?.type || "")) return "ogg";
+  if (/wav/.test(file?.type || "")) return "wav";
+  return "mp3";
+}
 
 /** Engine package sets (src/stemEngine/engine.js VARIANTS) -> stemEngine.variants.* */
 const VARIANT_KEYS = { "win-x64-cuda": "nvidiaGpu", "win-x64-cpu": "cpu", "mac-arm64": "appleSilicon", "mac-x64": "intelMac" };
@@ -151,6 +162,10 @@ export default {
       MODEL_FAST: STEM_MODEL_FAST,
       /** idle | setup | installing | probing | choosing | running | error */
       phase: "idle",
+      /** "stems": a song's mix into six stems (+ guitars); "notes": Split by notes, one track by its parts' notes. */
+      mode: "stems",
+      /** Split by notes: { trackName, parts: [{ index, name, notes }], partInstruments, maxTracks } (startNoteSplit). */
+      noteSplit: null,
       engine: null,
       install: { label: "", step: "", done: 0, total: 1 },
       mixFile: null,
@@ -197,8 +212,12 @@ export default {
     dialogTitle() {
       if (this.phase === "installing") return this.$t("stems.titleInstalling");
       if (this.phase === "probing") return this.$t("stems.titleProbing");
-      if (this.phase === "error") return this.$t("stems.titleFailed");
-      return this.$t("stems.title");
+      if (this.phase === "error") return this.mode === "notes" ? this.$t("stems.notesSplit.titleFailed") : this.$t("stems.titleFailed");
+      return this.mode === "notes" ? this.$t("stems.notesSplit.title") : this.$t("stems.title");
+    },
+    /** The track a split by notes splits (its name is song data: shown as it is). */
+    noteTrackName() {
+      return this.noteSplit?.trackName || this.$t("splitStems.thisTrack");
     },
     /** The song's title, or "this song". */
     songTitle() {
@@ -239,7 +258,8 @@ export default {
     },
     runningText() {
       if (this.runStage === "queued") return this.$t("stems.queued");
-      if (this.runStage === "write") return this.$t("stems.saving");
+      if (this.runStage === "write") return this.mode === "notes" ? this.$t("stems.notesSplit.saving") : this.$t("stems.saving");
+      if (this.mode === "notes") return this.$t("stems.notesSplit.progress", { percent: this.runPercent });
       if (this.runStage === "guitars") return this.$t("stems.splittingGuitars", { percent: this.runPercent });
       return this.$t("stems.progress", { percent: this.runPercent, remaining: this.durationText(this.remainingSeconds) });
     },
@@ -333,6 +353,8 @@ export default {
         await this.cancelJob();
       }
       const run = ++this.run;
+      this.mode = "stems";
+      this.noteSplit = null;
       this.mixFile = mixFile;
       this.again = Boolean(again);
       this.songKey = songKey || "song";
@@ -341,6 +363,56 @@ export default {
       this.stemMoves = stemMoves;
       // No Guitar stem, nothing to split by part.
       this.splitGuitars = Boolean(splitGuitars) && !stemMoves.guitar;
+      this.error = "";
+      this.errorRaw = "";
+      this.listen(bridge);
+
+      const status = await bridge.status();
+      if (run !== this.run) return;
+      if (!status.ok) return this.fail(status);
+      this.engine = status.status;
+      if (!this.engine.supported) return this.fail({ code: this.engine.noteCode, params: this.engine.noteParams, error: this.engine.note });
+      if (!this.engine.ready) {
+        this.phase = "setup";
+        return;
+      }
+      await this.openJob();
+    },
+    /**
+     * Split by notes (owner 2026-11-12): one audio track of the song -> one track per picked part, from the parts'
+     * notes (`stems:split-parts`, the guitar split's model on any track). Engine setup on first use like a stem
+     * split; no probe and no model choice. The new tracks replace the track (AudioTrackEditService.applyPartSplit).
+     *
+     * @param {{ file: File, songKey: string, title: string, trackName: string,
+     *   parts: { index: number, name: string, notes: object[] }[], maxTracks: number }} params
+     *   parts: partsForSplit() entries of the picked parts; maxTracks: the room for new tracks in the song
+     */
+    async startNoteSplit({ file, songKey, title, trackName, parts, maxTracks }) {
+      const bridge = getStemBridge();
+      if (!bridge || !(file instanceof Blob) || !Array.isArray(parts) || parts.length < 2) return;
+      if (this.isBusy()) {
+        this.guitarStage = false;
+        await this.cancelJob();
+      }
+      const run = ++this.run;
+      this.mode = "notes";
+      this.mixFile = file;
+      this.again = false;
+      this.songKey = songKey || "song";
+      this.title = title || "";
+      this.splitGuitars = false;
+      this.guitarStage = false;
+      this.guitarsStopped = false;
+      this.stemMoves = {};
+      // The parts themselves, not their indices: a part deleted during the split must not get another's tracks.
+      const instruments = projectStore.getInstruments();
+      // markRaw: the notes go to the main process as they are, and the parts are compared by identity.
+      this.noteSplit = markRaw({
+        trackName: trackName || "",
+        parts: parts.map(({ index, name, notes }) => ({ index, name, notes: notes.map((note) => ({ ...toRaw(note) })) })),
+        partInstruments: parts.map((part) => toRaw(instruments[part.index])),
+        maxTracks: Math.max(2, Number(maxTracks) || 2),
+      });
       this.error = "";
       this.errorRaw = "";
       this.listen(bridge);
@@ -394,7 +466,9 @@ export default {
       const run = this.run;
       this.phase = "probing";
       this.probeStep = null;
-      const opened = await bridge.openJob(await this.mixFile.arrayBuffer(), "mp3");
+      // FFmpeg reads the file whatever its name says; the extension only keeps a track's Ogg or WAV recognisable.
+      const extension = this.mode === "notes" ? audioExtension(this.mixFile) : "mp3";
+      const opened = await bridge.openJob(await this.mixFile.arrayBuffer(), extension);
       if (run !== this.run) {
         // Cancelled (or another split started) while the mix was being handed over.
         if (opened.ok) bridge.closeJob(opened.jobId);
@@ -402,6 +476,7 @@ export default {
       }
       if (!opened.ok) return this.fail(opened);
       this.jobId = opened.jobId;
+      if (this.mode === "notes") return this.runNoteSplit();
       const result = await bridge.probe(this.jobId);
       if (result.cancelled || run !== this.run || !this.jobId) return;
       if (!result.ok) return this.fail(result);
@@ -543,6 +618,52 @@ export default {
         note: this.$t("stems.guitarNotes.tracks", { names: names.join(", ") }, names.length),
       };
     },
+    /** Split by notes, once the job holds the track: the sidecar, then the new tracks replace the track. */
+    async runNoteSplit() {
+      const bridge = getStemBridge();
+      const jobId = this.jobId;
+      const { parts, partInstruments, maxTracks, trackName } = this.noteSplit;
+      this.runModel = null;
+      this.runProgress = { done: 0, total: 0 };
+      this.runStage = "";
+      this.runStartedAt = Date.now();
+      this.phase = "running";
+      let result;
+      try {
+        // Plain copies: IPC cannot clone Vue's reactive proxies ("An object could not be cloned").
+        const payload = parts.map(({ name, notes }) => ({ name: String(name), notes: notes.map((note) => ({ ...toRaw(note) })) }));
+        result = await bridge.splitParts(jobId, payload, maxTracks);
+      } catch (e) {
+        // Never leave the editor behind the locked run screen.
+        if (jobId === this.jobId) this.fail(e instanceof Error ? e : String(e));
+        return;
+      }
+      if (jobId !== this.jobId) return;
+      if (result.cancelled) return this.finish();
+      if (!result.ok) return this.fail(result);
+      let applied = false;
+      try {
+        applied = applyPartSplit({
+          sourceFile: this.mixFile,
+          tracks: (result.tracks || []).map((track) => ({ name: track.name, data: track.bytes })),
+          remainder: result.remainder || null,
+          partInstruments,
+          partTracks: result.manifest?.partTracks || [],
+          songKey: this.songKey,
+        });
+      } catch (e) {
+        return this.fail(e instanceof Error ? e : String(e));
+      }
+      // Track names are song data (English, like the stems'): shown as they are.
+      const names = (result.tracks || []).map((track) => track.name).concat(result.remainder ? [remainderTrackName(trackName)] : []);
+      const track = trackName || this.$t("splitStems.thisTrack");
+      this.notify(applied
+        ? this.$t("stems.notesSplit.added", { track, names: names.join(", ") })
+        : this.$t("stems.notesSplit.dropped", { track }));
+      // The parts' loudness curves were measured on the old track: measure them on their new tracks.
+      if (applied) refreshLinkedLoudnessCurves();
+      this.finish();
+    },
     async cancelJob() {
       const bridge = getStemBridge();
       if (this.guitarStage && this.jobId && bridge) {
@@ -561,6 +682,16 @@ export default {
     },
     /** "Try again" in the error dialog: the same mix, title, guitar choice and moves from the start. */
     retry() {
+      if (this.mode === "notes" && this.noteSplit) {
+        const { trackName, parts, partInstruments, maxTracks } = this.noteSplit;
+        // Parts deleted since are left out; with fewer than two left there is nothing to split.
+        const instruments = projectStore.getInstruments();
+        const kept = parts
+          .map((part, i) => ({ ...part, index: instruments.indexOf(partInstruments[i]) }))
+          .filter((part) => part.index >= 0);
+        if (kept.length < 2) return this.finish();
+        return this.startNoteSplit({ file: this.mixFile, songKey: this.songKey, title: this.title, trackName, parts: kept, maxTracks });
+      }
       const { mixFile, songKey, title, splitGuitars, stemMoves, again } = this;
       // Not busy in the error phase, so start() keeps these and moves on to setup or probing.
       this.start({ mixFile, songKey, title, splitGuitars, stemMoves, again });
@@ -591,6 +722,8 @@ export default {
       this.probe = null;
       this.mixFile = null;
       this.again = false;
+      this.mode = "stems";
+      this.noteSplit = null;
       this.phase = "idle";
     },
     notify(text) {

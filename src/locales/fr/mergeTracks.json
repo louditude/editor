@@ -1,0 +1,14 @@
+{
+  "mergeTracks": {
+    "title": "Fusionner des pistes",
+    "intro": "Mixe les pistes cochées en une seule, par exemple quand une séparation a raté. La piste fusionnée prend la place de la première.",
+    "name": "Nom de la piste fusionnée",
+    "partsPlayOver": "{parts} jouera sur la piste fusionnée. | {parts} joueront sur la piste fusionnée.",
+    "noParts": "Aucune partie ne joue encore sur ces pistes.",
+    "partly": "{parts} ne jouait que sur certaines de ces pistes : dans le jeu, toute la piste fusionnée est maintenant baissée. Vérifiez dans {action}. | {parts} ne jouaient que sur certaines de ces pistes : dans le jeu, toute la piste fusionnée est maintenant baissée. Vérifiez dans {action}.",
+    "noUndo": "Une fusion ne peut pas être annulée : pour séparer à nouveau le son, utilisez {action} sur la piste fusionnée.",
+    "merge": "Fusionner {count} piste | Fusionner {count} pistes",
+    "changed": "Les pistes ont changé pendant le mixage : rien n’a été fusionné.",
+    "failed": "Les pistes n’ont pas pu être fusionnées"
+  }
+}

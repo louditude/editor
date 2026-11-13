@@ -43,7 +43,8 @@
       "onePoint": "Der Song hat bisher nur einen Sync-Punkt.",
       "message": "Um die Gitarren auseinanderzuhalten, folgt der Editor deinen Noten: Jeder Gitarren-Part bekommt den Klang, der seine Noten spielt. Laufen die Noten der Aufnahme voraus oder hinterher, geraten die Gitarren durcheinander. Bist du mit der Synchronisation fertig?",
       "split": "Ja, sie passen — aufteilen",
-      "syncFirst": "Erst synchronisieren"
+      "syncFirst": "Erst synchronisieren",
+      "messageNotes": "Um die Instrumente zu unterscheiden, folgt der Editor deinen Noten: Jeder Part bekommt den Klang, der seine Noten spielt. Laufen die Noten der Aufnahme voraus oder hinterher, geraten die Parts durcheinander. Bist du mit dem Synchronisieren fertig?"
     },
     "splitAgain": {
       "title": "Song noch einmal aufteilen?",

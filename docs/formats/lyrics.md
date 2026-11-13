@@ -15,7 +15,7 @@ related:
   - flows/import-notation.md
   - flows/sync-points.md
   - integration/game-contract.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-12 @ 915441f
 ---
 
 # lyrics.json (Song Lyrics)
@@ -74,5 +74,5 @@ Sidebar → **Lyrics** → dialog (works on a copy; **Save** writes to the store
 - `normalizeLyrics` drops syllables without text or time, empty lines and empty tracks; unknown `timing` → `audio`.
 - A lyric that really ends in `-` cannot be typed in the line editor (the suffix means "join").
 - AlphaTab assigns GP lyric chunks to every non-rest beat, including tied beats. Songsterr counts only played (non-tied) beats, so lyrics of a Songsterr GP export can drift by one syllable after a tie. Check the preview and fix with line edits. The Songsterr import does not have this problem: it reads the lyrics from the Songsterr JSON itself.
-- Deleting an audio track remaps `audioIds` (`remapLyricsAudioIdsAfterAudioDeleted`).
+- Deleting an audio track remaps `audioIds` (`remapLyricsAudioIdsAfterAudioDeleted`); merging tracks or splitting one by notes moves them too (`projectStore.remapAudioIds`, since 2026-11-12: a merged track takes its tracks' lyrics, a split track hands them to every new track).
 - Test: `npm run test:lyrics [path/to/song_p.psarc ...]` (see `testing/test-scripts.md`).

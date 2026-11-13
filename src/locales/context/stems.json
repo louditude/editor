@@ -29,6 +29,15 @@
       "hoursMinutes": "A rough duration; \"h\" = hours, \"min\" = minutes."
     },
     "megabytes": "A download size; {value} is a number.",
-    "gigabytes": "A download size; {value} is a number with one decimal."
+    "gigabytes": "A download size; {value} is a number with one decimal.",
+    "notesSplit": {
+      "title": "Title of the window while a track is split by notes (one track per playable part).",
+      "keepsTrack": "In the error window: the audio track {track} (song data) is not changed.",
+      "running": "Caption of the full-screen wait screen; {track} is the audio track's name (song data).",
+      "runningHint": "{track} is the audio track's name (song data).",
+      "progress": "Progress line; {percent} is a number.",
+      "added": "Message after the split; {names} lists the new tracks' names (song data, English).",
+      "dropped": "Message when the track was deleted while it was being split."
+    }
   }
 }

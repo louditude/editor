@@ -137,6 +137,7 @@
                 v-model="preset.code"
                 :instrument-type="type"
                 class="mb-3"
+                @keys-preset="onKeysPreset(preset, $event)"
             />
             <div class="mb-3">
               <div class="text-body-2 font-weight-medium mb-2">{{ $t("editPart.timestamps") }}</div>
@@ -328,6 +329,8 @@ import { decimalSeparator, formatNumber } from "@/i18n";
 import GuitarTuningSelector from "@/components/GuitarTuningSelector.vue";
 import PresetChainEditor from "@/components/PresetChainEditor.vue";
 import AdvancedSection from "@/components/AdvancedSection.vue";
+import { KEYS_PRESETS } from "@/songsterr/keysPresets";
+import { TEMPLATES_VERSION, templateCodeHash } from "@/songsterr/tones";
 import GeneratePianoPart from "@/components/Modals/GeneratePianoPart.vue";
 import { countHands, HAND_SPLIT_MIDI } from "@/services/pianoPart/hands";
 import { askQuestion } from "@/services/askQuestion";
@@ -731,6 +734,28 @@ export default {
 
       this.revokeAudioPreviewUrl();
       this.$emit("close");
+    },
+    /**
+     * A keys preset picked in the preset editor: the preset takes its name when it had a default or a keys preset's name,
+     * and the template link the Songsterr import writes (tools/preset-refresh); Custom drops the link.
+     */
+    onKeysPreset(preset, picked) {
+      const kept = { ...(preset.kept || {}) };
+      delete kept.template;
+      delete kept.templateVersion;
+      delete kept.templatePedals;
+      delete kept.templateHash;
+      if (picked) {
+        const name = (preset.name || "").trim();
+        if (!name || /^Preset \d+$/.test(name) || KEYS_PRESETS.some((p) => p.name === name)) preset.name = picked.name;
+        Object.assign(kept, {
+          template: picked.key,
+          templateVersion: TEMPLATES_VERSION,
+          templatePedals: [],
+          templateHash: templateCodeHash(preset.code),
+        });
+      }
+      preset.kept = kept;
     },
     addPreset() {
       this.presets.push(this.buildDefaultPreset(this.presets.length));

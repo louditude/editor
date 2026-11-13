@@ -24,6 +24,8 @@
     },
     "editPart": "Tooltip of the pencil button on a part lane.",
     "lyricsSubtitle": "Second line of a lyrics lane (210 px wide): number of lyric lines.",
-    "editLyrics": "Tooltip of the pencil button on a lyrics lane."
+    "editLyrics": "Tooltip of the pencil button on a lyrics lane.",
+    "splitByNotes": "Small button on the active audio track's lane: splits that track into one track per playable part, using the parts' notes. Keep short.",
+    "mergeTracks": "Small button on the active audio track's lane: opens a dialog that mixes several audio tracks into one. Keep short."
   }
 }

@@ -11,7 +11,7 @@ related:
   - formats/lighting.md
   - flows/import-psarc.md
   - integration/game-contract.md
-last_verified: 2026-10-29 @ b93c446
+last_verified: 2026-11-12 @ 915441f
 ---
 
 # Lighting Authoring
@@ -46,4 +46,4 @@ PSARC import calls `extractAndAssignColors(coverDataUrl)` (`src/utils/colorExtra
 > [!GOTCHA] `output_volume` is shown in the UI but the game treats it as `constant`.
 
 - The editor has no light simulation; the preview player only plays audio.
-- Deleting an audio track (or a stem split replacing the mix) moves `audio_channel` cues along: a cue on a later track follows it, a cue on the deleted track falls back to `"0"` (`remapInstrumentAudioIdsAfterAudioDeleted`, since 2026-10-23; before, cues kept the old index and followed another track).
+- Deleting an audio track (or a stem split replacing the mix) moves `audio_channel` cues along: a cue on a later track follows it, a cue on the deleted track falls back to `"0"` (`remapInstrumentAudioIdsAfterAudioDeleted`, since 2026-10-23; before, cues kept the old index and followed another track). Merge tracks and Split by notes move them too (since 2026-11-12, `architecture/stem-engine.md`).

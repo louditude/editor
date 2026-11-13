@@ -43,7 +43,8 @@
       "onePoint": "Por ahora la canción solo tiene un punto de sincronización.",
       "message": "Para distinguir las guitarras, el editor sigue tus notas: cada parte de guitarra recibe el sonido que toca sus notas. Si las notas se adelantan o se retrasan respecto a la grabación, las guitarras se mezclan. ¿Has terminado de sincronizar?",
       "split": "Sí, coinciden — separar",
-      "syncFirst": "Sincronizar primero"
+      "syncFirst": "Sincronizar primero",
+      "messageNotes": "Para distinguir los instrumentos, el editor sigue tus notas: cada parte recibe el sonido que toca sus notas. Si las notas van adelantadas o atrasadas respecto a la grabación, las partes se mezclan. ¿Has terminado de sincronizar?"
     },
     "splitAgain": {
       "title": "¿Volver a separar la canción?",

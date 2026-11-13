@@ -311,6 +311,47 @@ function registerStemEngineIpc(ipcMain) {
     }
   })
 
+  // Split by notes: the job's own audio (any track of the song) → one track per part, from the parts' notes. The
+  // same sidecar command as the guitar split, without an Other stem to take the remainder: it becomes a track of its
+  // own when there is room, else it is shared out among the tracks (guitar_parts.py).
+  ipcMain.handle('stems:split-parts', async (event, payload) => {
+    const job = jobs.get(payload?.jobId)
+    if (!job) return codedFailure('Unknown stem job', 'stemEngine.unknownJob')
+    if (!Array.isArray(payload.parts) || payload.parts.length < 2) {
+      return codedFailure('Splitting by notes needs at least two parts', 'stemEngine.twoParts')
+    }
+    const controller = new AbortController()
+    job.controller = controller
+    const send = (e) => {
+      if (!event.sender.isDestroyed()) event.sender.send('stems:job-event', { jobId: payload.jobId, ...e })
+    }
+    try {
+      const { engine, audio } = await loadModules()
+      const manifest = await engine.splitGuitars(sidecarDir(), {
+        input: job.input,
+        outDir: path.join(job.dir, 'parts'),
+        parts: payload.parts,
+        maxTracks: Math.max(1, Number(payload.maxTracks) || 1),
+        ffmpeg: await ffmpegPath(audio),
+        signal: controller.signal,
+        onEvent: send,
+      })
+      const read = async (file) => (file ? new Uint8Array(await fsPromises.readFile(file)) : null)
+      const tracks = []
+      for (const track of manifest.tracks || []) tracks.push({ name: track.name, bytes: await read(track.file) })
+      return {
+        ok: true,
+        manifest,
+        tracks,
+        remainder: manifest.remainder?.mode === 'track' ? await read(manifest.remainder.file) : null,
+      }
+    } catch (error) {
+      return failure(error, { cancelled: isAbort(error) })
+    } finally {
+      if (job.controller === controller) job.controller = null
+    }
+  })
+
   ipcMain.handle('stems:cancel', async (_event, payload) => {
     jobs.get(payload?.jobId)?.controller?.abort()
     return { ok: true }

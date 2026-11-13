@@ -1,5 +1,5 @@
 <template>
-  <v-dialog persistent v-model="isVisible" max-width="820px">
+  <v-dialog persistent v-model="isVisible" max-width="900px">
     <v-card>
       <v-card-title>{{ $t("importSongsterr.title") }}</v-card-title>
       <v-card-text>
@@ -50,31 +50,57 @@
               <tr>
                 <th style="width: 48px"></th>
                 <th>{{ $t("importSongsterr.columnTrack") }}</th>
-                <th style="width: 110px">{{ $t("importSongsterr.columnType") }}</th>
-                <th style="width: 120px">{{ $t("importSongsterr.columnPart") }}</th>
+                <th style="width: 130px">{{ $t("importSongsterr.columnType") }}</th>
+                <th style="width: 170px">{{ $t("importSongsterr.columnHand") }}</th>
+                <th style="width: 100px">{{ $t("importSongsterr.columnPart") }}</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="row in rows" :key="row.partId" :class="{ 'text-disabled': !row.supported }">
+              <tr v-for="row in rows" :key="row.partId">
                 <td>
                   <v-checkbox-btn
                     v-model="row.checked"
-                    :disabled="!row.supported || loading"
+                    :disabled="loading"
                     density="compact"
                   ></v-checkbox-btn>
                 </td>
                 <td>
                   <span class="text-medium-emphasis mr-1">#{{ row.partId }}</span>
                   {{ row.role || row.instrument }}
-                  <v-chip v-if="row.hand" size="x-small" class="ml-1">{{ row.hand === 'left' ? $t("importSongsterr.leftHand") : $t("importSongsterr.rightHand") }}</v-chip>
+                  <!-- Songsterr's own kind when the track is imported as another one ("Other" as Piano) -->
+                  <span v-if="row.importAs !== row.kind" class="text-caption text-medium-emphasis ml-1">{{ $t("importSongsterr.sourceKind", { kind: kindLabel(row.kind) }) }}</span>
                 </td>
                 <td>
-                  <span v-if="row.supported">{{ kindLabel(row.kind) }}</span>
-                  <span v-else class="text-caption">{{ $t("importSongsterr.skippedKind", { kind: kindLabel(row.kind) }) }}</span>
+                  <!-- What the track becomes: any track with pitched notes can be a keys part (importKindsFor) -->
+                  <v-select
+                    v-if="row.importKinds.length > 1"
+                    v-model="row.importAs"
+                    :items="row.importKinds.map((kind) => ({ value: kind, title: kindLabel(kind) }))"
+                    item-title="title"
+                    item-value="value"
+                    :disabled="!row.checked || loading"
+                    density="compact"
+                    variant="underlined"
+                    hide-details
+                  ></v-select>
+                  <span v-else>{{ kindLabel(row.importAs) }}</span>
+                </td>
+                <td>
+                  <!-- Keys only: which hand plays the track; "no hand" (the default) guesses nothing -->
+                  <v-select
+                    v-if="row.importAs === 'piano'"
+                    v-model="row.handChoice"
+                    :items="handItems"
+                    item-title="title"
+                    item-value="value"
+                    :disabled="!row.checked || loading"
+                    density="compact"
+                    variant="underlined"
+                    hide-details
+                  ></v-select>
                 </td>
                 <td>
                   <v-select
-                    v-if="row.supported"
                     v-model="row.part"
                     :items="partNumbers"
                     :disabled="!row.checked || loading"
@@ -117,6 +143,9 @@
                 · {{ kindLabel(part.kind) }}
                 · {{ partSourceText(part) }}
               </span>
+              <div v-if="handsText(part)" class="ml-4 text-caption text-medium-emphasis">{{ handsText(part) }}</div>
+              <div v-if="part.oneHandOnly" class="ml-4 text-caption text-medium-emphasis">{{ $t("importSongsterr.handsIncomplete") }}</div>
+              <div v-if="part.fromTab" class="ml-4 text-caption text-medium-emphasis">{{ $t("importSongsterr.keysFromTab", { action: $t("pianoPart.button") }) }}</div>
               <div v-if="part.plan" class="ml-4">
                 <div class="text-caption text-medium-emphasis">{{ barsSummary(part) }}</div>
                 <div v-if="!part.plan.conflicts.length" class="text-caption text-medium-emphasis">{{ $t("importSongsterr.noSharedBars") }}</div>
@@ -271,6 +300,9 @@ const TYPE_BY_KIND = {
   drums: INSTRUMENT_TYPE.DRUMS,
 };
 
+/** The Hand column's choices as note hands (src/services/pianoPart/hands.js); "none" picks no hand. */
+const HAND_CODE = { right: 'R', left: 'L' };
+
 /** Track kinds with a label (importSongsterr.kinds.*); shown only, the part keeps Songsterr's own name. */
 const KNOWN_KINDS = ['guitar', 'bass', 'piano', 'drums', 'vocals', 'other'];
 
@@ -363,8 +395,16 @@ export default {
       return this.parts.filter((part) => part.type === INSTRUMENT_TYPE.GUITAR);
     },
     partNumbers() {
-      const count = Math.max(1, this.rows.filter((row) => row.supported).length);
+      const count = Math.max(1, this.rows.length);
       return Array.from({ length: count }, (_, index) => index + 1);
+    },
+    /** The Hand column of a keys track: "no hand" first, the default (owner 2026-11-12). */
+    handItems() {
+      return [
+        { value: 'none', title: this.$t('importSongsterr.handNone') },
+        { value: 'right', title: this.$t('importSongsterr.handRight') },
+        { value: 'left', title: this.$t('importSongsterr.handLeft') },
+      ];
     },
     comparisonById() {
       return new Map((this.comparison || []).map((track) => [track.partId, track]));
@@ -373,21 +413,25 @@ export default {
     suggestionRows() {
       if (!this.comparison?.length) return [];
       const rowById = new Map(this.rows.map((row) => [row.partId, row]));
-      return suggestBarMerges(this.comparison, this.preferredTracks()).map((suggestion) => {
-        const rows = suggestion.partIds.map((partId) => rowById.get(partId));
-        return {
-          key: suggestion.partIds.join('+'),
-          partIds: suggestion.partIds,
-          label: rows.map((row) => this.trackLabel(row)).join(' + '),
-          applied: rows.every((row) => row.checked && row.part === rows[0].part),
-        };
-      });
+      // A guitar or bass imported as keys is merged note by note, never by bars: no suggestion holds it.
+      const asItself = (row) => row && row.importAs === row.kind;
+      return suggestBarMerges(this.comparison, this.preferredTracks())
+        .filter((suggestion) => suggestion.partIds.every((partId) => asItself(rowById.get(partId))))
+        .map((suggestion) => {
+          const rows = suggestion.partIds.map((partId) => rowById.get(partId));
+          return {
+            key: suggestion.partIds.join('+'),
+            partIds: suggestion.partIds,
+            label: rows.map((row) => this.trackLabel(row)).join(' + '),
+            applied: rows.every((row) => row.checked && row.part === rows[0].part),
+          };
+        });
     },
     /** Checked rows grouped by part number, in part-number order. */
     parts() {
       const byPart = new Map();
       for (const row of this.rows) {
-        if (!row.checked || !row.supported) continue;
+        if (!row.checked) continue;
         if (!byPart.has(row.part)) byPart.set(row.part, []);
         byPart.get(row.part).push(row);
       }
@@ -395,12 +439,12 @@ export default {
       return [...byPart.keys()]
         .sort((a, b) => a - b)
         .map((number) => {
-          // Right hand on top, like a grand staff.
+          // Right hand on top, like a grand staff (the hand picked in the Hand column).
           const members = byPart
             .get(number)
             .slice()
-            .sort((a, b) => (a.hand === 'right' ? -1 : 0) - (b.hand === 'right' ? -1 : 0));
-          const kinds = [...new Set(members.map((member) => member.kind))];
+            .sort((a, b) => (a.handChoice === 'right' ? -1 : 0) - (b.handChoice === 'right' ? -1 : 0));
+          const kinds = [...new Set(members.map((member) => member.importAs))];
           const byBars = members.length > 1 && kinds.length === 1 && mergesByBars(kinds[0]);
           // By bars the track that plays most leads: it names the part and wins the bars they share.
           if (byBars) members.sort((a, b) => this.playedBars(b.partId) - this.playedBars(a.partId));
@@ -417,18 +461,28 @@ export default {
           const compared = byBars && !misfit && members.every((member) => this.comparisonById.has(member.partId));
           const plan = compared ? planBarMerge(facts, this.barChoices[key]) : null;
 
+          const keys = head.importAs === 'piano';
+          // Keys made of several tracks: the hand of each ("R" / "L" / null), same order as partIds.
+          const hands = keys ? members.map((member) => HAND_CODE[member.handChoice] ?? null) : null;
+          const handCount = hands ? new Set(hands.filter(Boolean)).size : 0;
+
           return {
             number,
             label,
-            kind: head.kind,
+            kind: head.importAs,
             kinds,
-            type: TYPE_BY_KIND[head.kind],
+            type: TYPE_BY_KIND[head.importAs],
             partIds,
             key,
             byBars,
             misfit,
             plan,
             losesMost: Boolean(plan && losesMost(plan)),
+            hands,
+            // Hands come out only with both (finalizeHands): one hand picked, for one track or several, gives none.
+            oneHandOnly: keys && handCount === 1,
+            // A guitar or bass tab played on the keys keeps its notes as written (bends, harmonics, dead notes).
+            fromTab: keys && members.some((member) => member.kind === 'guitar' || member.kind === 'bass'),
           };
         });
     },
@@ -502,6 +556,15 @@ export default {
     },
     playedBars(partId) {
       return this.comparisonById.get(partId)?.bars.filter((bar) => bar.played).length ?? 0;
+    },
+    /** "Right hand: #10 · Left hand: #8" for a keys part of several tracks with hands picked. */
+    handsText(part) {
+      if (!part.hands || part.partIds.length < 2 || !part.hands.some(Boolean)) return '';
+      const of = (code) => part.partIds.filter((_, index) => part.hands[index] === code).map((id) => `#${id}`).join(', ');
+      return [
+        of('R') && this.$t('importSongsterr.handsRight', { tracks: of('R') }),
+        of('L') && this.$t('importSongsterr.handsLeft', { tracks: of('L') }),
+      ].filter(Boolean).join(' · ');
     },
     partSourceText(part) {
       if (part.partIds.length === 1) return this.$t('importSongsterr.singleTrack', { track: part.partIds[0] });
@@ -677,10 +740,24 @@ export default {
         [overview.popular?.guitar, overview.popular?.bass].filter((value) => Number.isInteger(value))
       );
 
+      // A track outside the suggested parts (a synth, a vocal melody) gets a part of its own: ticked later, it must
+      // not join part 1.
+      let nextPart = (overview.groups || []).length + 1;
       return (overview.tracks || []).map((track) => {
         const checked = track.supported && preselected.has(track.partId);
-        const part = partByTrack.get(track.partId) ?? 1;
-        return { ...track, checked, part, ownChecked: checked, ownPart: part };
+        const part = partByTrack.get(track.partId) ?? nextPart++;
+        const importKinds = track.importKinds?.length ? track.importKinds : [track.kind];
+        return {
+          ...track,
+          importKinds,
+          importAs: track.importAs || importKinds[0],
+          // A hand only where the track's name says it ("Piano LH"); else "no hand" (owner 2026-11-12)
+          handChoice: track.hand || 'none',
+          checked,
+          part,
+          ownChecked: checked,
+          ownPart: part,
+        };
       });
     },
     async onConfirm() {
@@ -690,12 +767,14 @@ export default {
       this.error = null;
       this.startProgress();
 
-      const parts = this.parts.map(({ label, kind, type, partIds, byBars }) => ({
+      const parts = this.parts.map(({ label, kind, type, partIds, byBars, hands }) => ({
         label,
         kind,
         type,
         // Merged by bars they come back as one track, under the head's id.
         partIds: byBars ? partIds.slice(0, 1) : partIds,
+        // A plain array (IPC and the import read it): the picked hand per track of a keys part.
+        ...(hands ? { hands: [...hands] } : {}),
       }));
       const partIds = [...new Set(this.parts.flatMap((part) => part.partIds))];
       // A plain copy of the choices: Electron cannot send Vue's reactive objects.

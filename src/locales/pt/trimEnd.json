@@ -1,0 +1,28 @@
+{
+  "trimEnd": {
+    "title": "Cortar o final",
+    "intro": "A música vai terminar no tempo abaixo: todas as faixas de áudio são cortadas ali, e as notas, a letra, as trocas de preset, as deixas de luz, os compassos e os pontos de sincronização depois dele são removidos. A duração da música passa a ser esse tempo.",
+    "length": "Duração atual da música: {length}",
+    "measuring": "Medindo a duração da música…",
+    "end": "Novo final (m:ss.ss)",
+    "fade": "Fade out, segundos",
+    "cut": "{cut} serão cortados do final.",
+    "removed": "Removido após o novo final: {items}.",
+    "nothingElse": "Não há mais nada depois: só o áudio é cortado.",
+    "items": {
+      "notes": "{count} nota ({parts}) | {count} notas ({parts})",
+      "lyricLines": "{count} linha de letra | {count} linhas de letra",
+      "presetChanges": "{count} troca de preset | {count} trocas de preset",
+      "lightCues": "{count} deixa de luz | {count} deixas de luz",
+      "bars": "{count} compasso | {count} compassos",
+      "syncPoints": "{count} ponto de sincronização | {count} pontos de sincronização"
+    },
+    "noUndo": "O corte não pode ser desfeito. O arquivo da música só muda quando você salvar.",
+    "invalidEnd": "Digite um tempo entre {min} e {max}, como 3:41.50, ou em segundos.",
+    "invalidFade": "De 0 a {max} segundos.",
+    "notMeasured": "Não foi possível medir a duração da música a partir do áudio.",
+    "trim": "Cortar",
+    "changed": "As faixas de áudio mudaram durante o corte: nada foi cortado.",
+    "failed": "Não foi possível cortar a música"
+  }
+}

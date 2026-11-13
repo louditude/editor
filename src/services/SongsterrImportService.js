@@ -101,9 +101,10 @@ async function applyAlbumAndCover(prepared) {
  *
  * @param {object} params
  * @param {object} params.prepared - result of musicEditorShell.songsterr.prepare()
- * @param {Array<{ label: string, type: number, partIds: number[] }>} params.parts
+ * @param {Array<{ label: string, type: number, partIds: number[], hands?: Array<string|null> }>} params.parts
  *   one entry per part; several partIds = tracks merged note by note (piano hands, split drums);
- *   guitars and basses merged by bars are one track here (barMerge.js)
+ *   guitars and basses merged by bars are one track here (barMerge.js). `hands`: the hand picked per track of a
+ *   keys part ("R" / "L" / null, same order as `partIds`; ImportSongsterr.vue)
  * @param {import('@/platform/types.js').PsarcImportHooks} [params.hooks] - `$platform.psarcImport`
  * @param {(message: string) => void} [params.onProgress]
  * @returns {Promise<{ mixFile: File, songKey: string, chords: object }>} the "Full song" track (input of a
@@ -202,6 +203,8 @@ export async function importSongsterr({
         source: gpArrayBuffer,
         trackIndex: trackIndexes[0],
         trackIndexes: trackIndexes.length > 1 ? trackIndexes : null,
+        // Keys: the hands the author picked (no guess by name or pitch); other parts have none.
+        trackHands: part.type === INSTRUMENT_TYPE.PIANO && Array.isArray(part.hands) ? part.hands : null,
         instrumentType: part.type,
         // Songsterr frets are relative to the capo; the score has no staff capo.
         extraCapo: headTrack?.capo || 0,

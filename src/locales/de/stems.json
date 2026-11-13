@@ -19,7 +19,7 @@
     "previewFast": "schnell",
     "editorWaits": "Der Editor wartet, bis die Stems fertig sind (du kannst abbrechen).",
     "lowMemory": "Wahrscheinlich hatte der Computer zu wenig Arbeitsspeicher.",
-    "lowMemoryAdvice": "Schließ andere Programme (Spiele, Unreal Editor, Browser-Tabs, DAWs), um Speicher freizugeben, und versuch es erneut.",
+    "lowMemoryAdvice": "Schließ andere Programme (Spiele, Browser-Tabs, DAWs), um Speicher freizugeben, und versuch es erneut.",
     "keepsFullMix": "Der Song behält den vollen Mix.",
     "download": "Herunterladen",
     "start": "Starten",
@@ -55,6 +55,17 @@
     "errors": {
       "missingStems": "Bei der Stem-Trennung fehlt der Stem {stems} | Bei der Stem-Trennung fehlen die Stems {stems}",
       "noGuitarTracks": "Die Gitarren-Aufteilung hat keine Spuren geliefert"
+    },
+    "notesSplit": {
+      "title": "Nach Noten aufteilen",
+      "titleFailed": "Aufteilen nach Noten fehlgeschlagen",
+      "keepsTrack": "„{track}“ bleibt, wie sie war.",
+      "running": "„{track}“ wird nach Noten aufgeteilt",
+      "runningHint": "Die neuen Spuren ersetzen „{track}“, sobald sie fertig sind. Lass den Editor offen.",
+      "progress": "Aufteilen nach Noten · {percent} %",
+      "saving": "Neue Spuren werden gespeichert",
+      "added": "„{track}“ wurde aufgeteilt in: {names}.",
+      "dropped": "Die Aufteilung von „{track}“ wurde verworfen: Die Spur ist nicht mehr im Song."
     }
   }
 }

@@ -8,13 +8,10 @@
     "ytDlpMissing": "yt-dlp ist nicht installiert.",
     "install": "Installieren",
     "songIds": "songId {songId} · Revision {revision}",
-    "tracksHint": "Hake die Spuren an, die du importieren willst. Spuren mit derselben Part-Nummer werden ein Part: Gitarren und Bässe Takt für Takt, Klavierhände Note für Note.",
+    "tracksHint": "Hake die Spuren an, die du importieren willst. Jede Spur mit Noten kann ein Klavier-Part werden (ein Synth, Streicher, eine Melodie): Wähle das unter Typ. Spuren mit derselben Part-Nummer werden ein Part: Gitarren und Bässe Takt für Takt, Klavier Note für Note. Beim Klavier wählst du für jede Spur die Hand, oder keine.",
     "columnTrack": "Spur",
     "columnType": "Typ",
     "columnPart": "Part",
-    "leftHand": "LH",
-    "rightHand": "RH",
-    "skippedKind": "übersprungen ({kind})",
     "partsHeading": "Parts ({count})",
     "nothingSelected": "Nichts ausgewählt.",
     "mergedTracks": "zusammengeführt: {tracks}",
@@ -69,6 +66,15 @@
     "readFailed": "Der Song konnte nicht gelesen werden",
     "noClip": "Dieser Song hat keinen synchronisierten YouTube-Clip — er kann nicht mit Audio importiert werden.",
     "importFailed": "Import fehlgeschlagen",
-    "cancelling": "Wird abgebrochen…"
+    "cancelling": "Wird abgebrochen…",
+    "columnHand": "Hand",
+    "sourceKind": "({kind}-Spur)",
+    "handNone": "Keine Hand",
+    "handRight": "Rechte Hand",
+    "handLeft": "Linke Hand",
+    "handsRight": "Rechte Hand: {tracks}",
+    "handsLeft": "Linke Hand: {tracks}",
+    "handsIncomplete": "Nur eine Hand ist gewählt, also bekommt der Part keine Hände: Das Üben einer Hand braucht beide. Wähle für eine andere Spur die andere Hand, oder keine.",
+    "keysFromTab": "Aus einer Gitarren- oder Bass-Tab: Die Noten werden so übernommen, wie sie dastehen. Für einen Part, der fürs Klavier gesetzt ist, nutze {action} auf einem Gitarren-Part."
   }
 }

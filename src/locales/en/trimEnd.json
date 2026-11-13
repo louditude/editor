@@ -1,0 +1,28 @@
+{
+  "trimEnd": {
+    "title": "Trim the end",
+    "intro": "The song will end at the time below: every audio track is cut there, and the notes, lyrics, preset changes, light cues, bars and sync points after it are removed. The song length becomes this time.",
+    "length": "Song length now: {length}",
+    "measuring": "Measuring the song length…",
+    "end": "New end (m:ss.ss)",
+    "fade": "Fade out, seconds",
+    "cut": "{cut} will be cut off the end.",
+    "removed": "Removed after the new end: {items}.",
+    "nothingElse": "Nothing else is timed after it: only the audio is cut.",
+    "items": {
+      "notes": "{count} note ({parts}) | {count} notes ({parts})",
+      "lyricLines": "{count} lyric line | {count} lyric lines",
+      "presetChanges": "{count} preset change | {count} preset changes",
+      "lightCues": "{count} light cue | {count} light cues",
+      "bars": "{count} bar | {count} bars",
+      "syncPoints": "{count} sync point | {count} sync points"
+    },
+    "noUndo": "A trim cannot be undone. The song file changes only when you save it.",
+    "invalidEnd": "Type a time between {min} and {max}, like 3:41.50 or in seconds.",
+    "invalidFade": "From 0 to {max} seconds.",
+    "notMeasured": "The song length could not be measured from the audio.",
+    "trim": "Trim",
+    "changed": "The audio tracks changed while they were being cut: nothing was trimmed.",
+    "failed": "The song could not be trimmed"
+  }
+}

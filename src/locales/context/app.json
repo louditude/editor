@@ -43,7 +43,8 @@
       "onePoint": "First sentence of the question when the song has one sync point.",
       "message": "Follows noPoints / onePoint. \"Gets the sound that plays its notes\" = the split gives each guitar part the part of the recording that plays its notes.",
       "split": "Action button: the notes are in time, start the split.",
-      "syncFirst": "The other button: closes the question so the user can add sync points."
+      "syncFirst": "The other button: closes the question so the user can add sync points.",
+      "messageNotes": "Question before Split by notes (any instruments, not only guitars), after a sentence about how many sync points the song has."
     },
     "splitAgain": {
       "title": "Question after \"Split again\" in the checklist.",

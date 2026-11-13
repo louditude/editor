@@ -11,7 +11,7 @@ related:
   - architecture/process-model.md
   - formats/sngzip.md
   - integration/game-contract.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-12 @ 915441f
 ---
 
 # Music Editor Overview
@@ -26,8 +26,8 @@ Louditude Editor is the content tool for the UE rhythm/instrument game in the pa
 | Audio tracks (MP3), duration detection | `ImportAudio.vue`, `EditAudio.vue` | `formats/sngzip.md` |
 | Instrument import from GP3/4/5, GPX, MusicXML via AlphaTab (notes, measures, beats, tuning, sheet PNGs) | `ImportInstrument.vue`, `src/services/Score*` | `flows/import-notation.md` |
 | Rocksmith PSARC import (audio, preview, cover, metadata, all arrangements, tone → presets, auto-sync, intro cut, start-beat fix) | `ImportPsarc.vue`, `PsarcImportService.js` | `flows/import-psarc.md` |
-| Songsterr import (Full edition only): tracks → parts (split piano hands merged), YouTube audio, per-bar sync, album / cover lookup; plus a CLI | `ImportSongsterr.vue`, `SongsterrImportService.js`, `src/songsterr/`, `electron/songsterr-ipc.cjs`, `tools/songsterr-import/` | `flows/import-songsterr.md` |
-| Stem separation into six stems with BS-RoFormer SW or Demucs `htdemucs_6s`, engine installed on first use, runs in the background after PSARC and Songsterr imports (Full edition) | `src/stemEngine/`, `demucs-sidecar/`, `electron/stem-engine-ipc.cjs`, `StemSplit.vue` | `architecture/stem-engine.md` |
+| Songsterr import (Full edition only): tracks → parts (split piano hands merged, a hand per piano track, any pitched track as piano), YouTube audio, per-bar sync, album / cover lookup; plus a CLI | `ImportSongsterr.vue`, `SongsterrImportService.js`, `src/songsterr/`, `electron/songsterr-ipc.cjs`, `tools/songsterr-import/` | `flows/import-songsterr.md` |
+| Stem separation into six stems with BS-RoFormer SW or Demucs `htdemucs_6s`, engine installed on first use, runs in the background after PSARC and Songsterr imports (Full edition); Split by notes on any audio track (Full) and Merge tracks (both editions) | `src/stemEngine/`, `demucs-sidecar/`, `electron/stem-engine-ipc.cjs`, `StemSplit.vue`, `AudioTrackEditService.js`, `SplitByNotes.vue`, `MergeTracks.vue` | `architecture/stem-engine.md` |
 | Waveform + sheet + note cursor playback, metronome, piano preview | `AppContent.vue`, `src/composables/`, `src/utils/playbackScheduler.js` (clicks and notes scheduled ahead in time with the song) | `flows/sync-points.md` |
 | Manual sync points (stretch notes/beats onto audio) | `AppContent.vue`, `src/utils/timeScaling.js` | `flows/sync-points.md` |
 | Instrument settings: audio links, difficulty, tuning/capo, presets with activation times, loudness curve | `EditInstrument.vue`, `PresetChainEditor.vue` | `formats/preset-chain.md` |

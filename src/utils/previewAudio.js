@@ -461,8 +461,9 @@ export function getFadeDurationSeconds() {
     return FADE_DURATION_SECONDS;
 }
 
-// Interleave float channels into a 16-bit PCM WAV blob (plays in <audio>, decodes back fine).
-function encodeWav(left, right, sampleRate) {
+// Interleave float channels into a 16-bit PCM WAV blob (plays in <audio>, decodes back fine). Also used by
+// SongTrimService (a track cut at the new end).
+export function encodeWav(left, right, sampleRate) {
     const frameCount = left.length;
     const bytesPerSample = 2;
     const channelCount = 2;
@@ -500,9 +501,10 @@ function encodeWav(left, right, sampleRate) {
 }
 
 // Sum several project audio files (e.g. Demucs stems) back into one stereo track,
-// so a preview can be cut from the whole song. Files are decoded one at a time
-// and added into a running mix to keep memory down.
-export async function mixAudioFilesToWav(files) {
+// so a preview can be cut from the whole song, or tracks merged into one (AudioTrackEditService).
+// Files are decoded one at a time and added into a running mix to keep memory down.
+// `sampleRate`: the rate to decode and write at (default: the audio device's).
+export async function mixAudioFilesToWav(files, { sampleRate } = {}) {
     const sources = (files || []).filter((file) => file instanceof Blob);
     if (!sources.length) {
         throw new Error("No audio to mix.");
@@ -515,7 +517,7 @@ export async function mixAudioFilesToWav(files) {
         throw new Error("Web Audio API is not available.");
     }
 
-    const audioContext = new AudioContextClass();
+    const audioContext = Number.isFinite(sampleRate) && sampleRate > 0 ? new AudioContextClass({ sampleRate }) : new AudioContextClass();
     let left = null;
     let right = null;
 

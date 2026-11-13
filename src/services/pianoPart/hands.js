@@ -8,8 +8,10 @@
  * Sources of the hand:
  * - one score track with two staves (a grand staff, "Generate piano part"):
  *   staff 0 = right, staff 1 = left (ScoreDataExtractor.extractNotes);
- * - several tracks merged into one part (Songsterr "Piano RH" + "Piano LH"):
- *   assignTrackHands, by the track names, else by the tracks' pitch.
+ * - several tracks merged into one part (a Guitar Pro / MusicXML file's "Piano RH" + "Piano LH"):
+ *   assignTrackHands, by the track names, else by the tracks' pitch;
+ * - the Songsterr import: the hand the author picked per track (applyChosenHands; "no hand" by default,
+ *   preset from a hand in the track's name).
  *
  * Source-neutral: used by the editor import (ScoreService) and the Songsterr CLI alike.
  */
@@ -88,6 +90,23 @@ export function assignTrackHands(noteLists, trackNames = []) {
 
   lists.forEach((list, index) => {
     const hand = hands[index];
+    if (hand !== HAND_LEFT && hand !== HAND_RIGHT) return;
+    forEachNote(list, (note) => { note.hand = hand; });
+  });
+}
+
+/**
+ * The hands the author picked per track (the Songsterr dialog's Hand column, owner 2026-11-12), in place, before
+ * mergeNoteGroups; replaces assignTrackHands. "R" / "L" gives every note of the track that hand; anything else
+ * ("no hand", the default) leaves the track's notes as they are: no guess by name or pitch. finalizeHands then keeps
+ * hands only when both came out, and gives a note without one its hand by pitch.
+ *
+ * @param {Array<Array<object>>} noteLists - one ScoreDataExtractor notes array per track
+ * @param {Array<string|null>} trackHands - "R" / "L" / null per track, same order
+ */
+export function applyChosenHands(noteLists, trackHands = []) {
+  (noteLists || []).forEach((list, index) => {
+    const hand = trackHands[index];
     if (hand !== HAND_LEFT && hand !== HAND_RIGHT) return;
     forEachNote(list, (note) => { note.hand = hand; });
   });

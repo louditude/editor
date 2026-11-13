@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import { INSTRUMENT_TYPE } from '../src/constants/instrumentTypes.js';
 import {
+  applyChosenHands,
   assignTrackHands,
   countHands,
   finalizeHands,
@@ -91,6 +92,31 @@ assert.equal(handFromTrackName('Flute'), null, 'lh inside a word is not the left
   const high = [group(0, 70, 80)];
   assert.equal(splitHandsByPitch(high), false, 'all right = no hands');
   assert.equal(hands(high), '--');
+}
+
+// Hands chosen in the Songsterr import (2026-11-12): the choice wins over the track names, "no hand" leaves the
+// track's notes without a hand, and finalizeHands keeps hands only when both are there
+{
+  const right = [group(0, 40, 45)]; // low notes, but chosen as the right hand
+  const left = [group(0, 80)];
+  const none = [group(1, 50, 70)];
+  applyChosenHands([right, left, none], ['R', 'L', null]);
+  assert.equal(hands(right), 'RR');
+  assert.equal(hands(left), 'L');
+  assert.equal(hands(none), '--', 'no hand: nothing set');
+  const merged = finalizeHands(mergeNoteGroups([right, left, none]), INSTRUMENT_TYPE.PIANO);
+  assert.equal(merged.flatMap((g) => g.g).filter((n) => !n.hand).length, 0, 'with both hands, a track without one gets them by pitch');
+
+  const onlyRight = [group(0, 60)];
+  const other = [group(1, 62)];
+  applyChosenHands([onlyRight, other], ['R', null]);
+  const single = finalizeHands(mergeNoteGroups([onlyRight, other]), INSTRUMENT_TYPE.PIANO);
+  assert.equal(single.flatMap((g) => g.g).some((n) => n.hand), false, 'one hand only: the part gets none');
+
+  const named = [group(0, 72)];
+  named[0].g[0].hand = 'L';
+  applyChosenHands([named], [undefined]);
+  assert.equal(hands(named), 'L', 'no choice for a track: its notes are left as they are');
 }
 
 console.log('piano-hands: all checks passed');

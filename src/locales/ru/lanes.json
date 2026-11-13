@@ -24,6 +24,8 @@
     },
     "editPart": "Изменить партию",
     "lyricsSubtitle": "{count} строка | {count} строки | {count} строк",
-    "editLyrics": "Изменить текст"
+    "editLyrics": "Изменить текст",
+    "splitByNotes": "Разделить по нотам",
+    "mergeTracks": "Объединить дорожки"
   }
 }

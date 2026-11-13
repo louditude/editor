@@ -12,6 +12,8 @@
       "click": "Click",
       "clickHint": "Metronome volume"
     },
-    "clearSync": "Clear sync ({count})"
+    "clearSync": "Clear sync ({count})",
+    "trimEnd": "Trim end",
+    "trimEndHint": "Cut the song at the cursor: the audio, the notes and everything after it"
   }
 }

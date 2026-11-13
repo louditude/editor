@@ -7,7 +7,7 @@ import { ScoreLoaderService } from './ScoreLoaderService.js';
 import { ScoreDataExtractor } from './ScoreDataExtractor.js';
 import { listScoreLyricsSources, lyricsFromScoreTrack } from './LyricsService.js';
 import { mergeNoteGroups } from '@/utils/mergeNoteGroups';
-import { assignTrackHands, finalizeHands } from '@/services/pianoPart/hands';
+import { applyChosenHands, assignTrackHands, finalizeHands } from '@/services/pianoPart/hands';
 import { projectStore } from '@/store/project';
 import { renderSheetBrowser } from './sheet/sheetRenderBrowser.js';
 import { buildSheetLayout } from './sheet/sheetLayout.js';
@@ -155,9 +155,12 @@ export class ScoreService {
    *
    * @param {number[]} trackIDs - score track indices, in display order
    * @param {number} instrumentType - 0 = Piano, 1 = Guitar, 2 = Bass
+   * @param {{ trackHands?: Array<string|null> }} [options] - `trackHands`: the hand the author picked per track
+   *   ("R" / "L" / null, same order as `trackIDs`; the Songsterr import); without it the hands come from the
+   *   track names, else the tracks' pitch (assignTrackHands)
    * @returns {Promise<object>} notes, sheets, sheetLayout, scoreTracks, tuning, capo, measures, beats
    */
-  async calculateMergedData(trackIDs, instrumentType) {
+  async calculateMergedData(trackIDs, instrumentType, { trackHands } = {}) {
     const api = this.loader.getApi();
     const score = this.loader.getScore();
     const tickCache = api?.tickCache;
@@ -178,7 +181,8 @@ export class ScoreService {
         : trackNotes;
     });
 
-    assignTrackHands(perTrack, tracks.map((track) => track.name));
+    if (Array.isArray(trackHands)) applyChosenHands(perTrack, trackHands);
+    else assignTrackHands(perTrack, tracks.map((track) => track.name));
     const notes = finalizeHands(mergeNoteGroups(perTrack), instrumentType);
     let tuning = this.extractor.extractTuning(tracks[0]);
     if (!tuning || tuning.length === 0) {

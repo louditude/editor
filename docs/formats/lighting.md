@@ -11,7 +11,7 @@ related:
   - formats/sngzip.md
   - flows/lighting-authoring.md
   - integration/game-contract.md
-last_verified: 2026-10-28 @ b93c446
+last_verified: 2026-11-12 @ 915441f
 ---
 
 # Lighting Data (manifestMeta.lights)
@@ -88,6 +88,6 @@ Game-side semantics worth knowing when authoring:
 
 ## Validation & edge cases
 
-- `audio_channel` indices are remapped when an audio track is deleted (`remapInstrumentAudioIdsAfterAudioDeleted`, since 2026-10-23): later tracks − 1, the deleted track → `"0"`. Packages saved before may still point at the wrong track: re-check their cues.
+- `audio_channel` indices are remapped when an audio track is deleted (`remapInstrumentAudioIdsAfterAudioDeleted`, since 2026-10-23): later tracks − 1, the deleted track → `"0"`. Merge tracks and Split by notes move them as well (`projectStore.remapAudioIds`, since 2026-11-12): a cue on a merged track follows the merged one, a cue on a split track the first new track. Packages saved before may still point at the wrong track: re-check their cues.
 - Stems are added in the order Drums, Bass, Vocals, Guitar, Piano, Other (`STEM_AUDIO_ROLE_ORDER`, `architecture/stem-engine.md`), so `audio_channel "0"` = drums in a split project.
 - A track whose timeline ends up empty falls back to the game default timeline for that track.

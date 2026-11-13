@@ -1,11 +1,49 @@
 <template>
   <div class="preset-chain-editor">
-    <!-- Piano: raw only -->
+    <!-- Keys: one of the game's keys presets (with a preview), or a custom chain as JSON -->
     <template v-if="instrumentType === 0">
+      <div class="d-flex align-center mb-2">
+        <v-select
+          :model-value="selectedKeysPreset"
+          :items="keysPresetItems"
+          item-title="title"
+          item-value="value"
+          :label="$t('presetChain.keysSound')"
+          variant="outlined"
+          density="comfortable"
+          hide-details
+          class="flex-grow-1"
+          @update:model-value="pickKeysPreset"
+        >
+          <template #item="{ props: itemProps, item }">
+            <v-list-subheader v-if="item.raw.header">{{ item.raw.title }}</v-list-subheader>
+            <v-list-item v-else v-bind="itemProps">
+              <template v-if="item.raw.preview" #append>
+                <v-btn
+                  :icon="previewPlaying === item.raw.value ? 'mdi-stop' : 'mdi-play'"
+                  variant="text"
+                  size="small"
+                  :title="previewPlaying === item.raw.value ? $t('presetChain.stopPreview') : $t('presetChain.playPreview')"
+                  @click.stop="togglePreview(item.raw.value)"
+                />
+              </template>
+            </v-list-item>
+          </template>
+        </v-select>
+        <v-btn
+          v-if="selectedKeysPreset !== CUSTOM_KEYS"
+          class="ml-2"
+          :icon="previewPlaying === selectedKeysPreset ? 'mdi-stop' : 'mdi-play'"
+          variant="tonal"
+          :title="previewPlaying === selectedKeysPreset ? $t('presetChain.stopPreview') : $t('presetChain.playPreview')"
+          @click="togglePreview(selectedKeysPreset)"
+        />
+      </div>
       <p class="text-caption text-medium-emphasis mb-2">
-        {{ $t("presetChain.pianoComingSoon") }}
+        {{ selectedKeysPreset === CUSTOM_KEYS ? $t("presetChain.keysCustomHint") : $t("presetChain.keysHint") }}
       </p>
       <v-textarea
+        v-if="selectedKeysPreset === CUSTOM_KEYS"
         :model-value="modelValue"
         @update:model-value="$emit('update:modelValue', $event)"
         :label="$t('presetChain.presetJson')"
@@ -192,6 +230,23 @@ import {
   getEffectsForInstrument,
   getDefaultDspParams,
 } from "@/utils/effectsRegistry";
+import { KEYS_FAMILIES, KEYS_PRESETS } from "@/songsterr/keysPresets";
+import { buildTemplateCode } from "@/songsterr/tones";
+import { getAssetBaseUrl } from "@/utils/assetBaseUrl";
+
+/** The keys picker's entry for a chain that is none of the game's presets (one the user made in the game). */
+const CUSTOM_KEYS = "__custom__";
+
+/** A chain as comparable text: the same preset whatever its spacing. */
+function chainKey(code) {
+  try {
+    return JSON.stringify(JSON.parse(code));
+  } catch {
+    return null;
+  }
+}
+
+const KEYS_PRESET_BY_CHAIN = new Map(KEYS_PRESETS.map((preset) => [JSON.stringify(preset.chain), preset]));
 
 function serializeChain(elements) {
   const out = elements.map((el) => {
@@ -200,6 +255,8 @@ function serializeChain(elements) {
     const payload = {
       Type: el.type || "Effect",
       ID: el.id,
+      // A synth's sound in the game's sound browser (KeysSounds.cpp): without it RHO / LTSYNTH play their default.
+      ...(el.sound ? { Sound: el.sound } : {}),
       EffectsParams: {
         IsBypass: !!ep.isBypass,
         DSPParams: { ...dsp },
@@ -250,6 +307,7 @@ function parseChain(jsonStr) {
       return {
         type,
         id,
+        sound: typeof raw.Sound === "string" ? raw.Sound : "",
         effectsParams: {
           isBypass: !!ep.IsBypass,
           dspParams,
@@ -276,15 +334,40 @@ export default {
       default: 1,
     },
   },
-  emits: ["update:modelValue"],
+  // keys-preset: { key, name } of the keys preset just picked, or null for Custom (EditInstrument names the preset and
+  // keeps its template link for tools/preset-refresh)
+  emits: ["update:modelValue", "keys-preset"],
   data() {
     return {
       elements: [],
       parseError: null,
       rawOverride: null,
+      CUSTOM_KEYS,
+      customKeys: false,
+      previewPlaying: null,
+      previewAudio: null,
     };
   },
   computed: {
+    /** The keys preset the chain is (an empty chain plays the game's default, the Grand Piano), else Custom. */
+    selectedKeysPreset() {
+      if (this.customKeys) return CUSTOM_KEYS;
+      const code = (this.modelValue || "").trim();
+      if (!code) return "GrandPiano";
+      return KEYS_PRESET_BY_CHAIN.get(chainKey(code))?.id ?? CUSTOM_KEYS;
+    },
+    keysPresetItems() {
+      const items = [];
+      for (const family of KEYS_FAMILIES) {
+        items.push({ header: true, title: this.$t(`presetChain.families.${family.id}`), value: `family:${family.id}`, props: { disabled: true } });
+        for (const preset of KEYS_PRESETS.filter((p) => p.family === family.id)) {
+          items.push({ title: preset.name, value: preset.id, preview: true });
+        }
+      }
+      items.push({ header: true, title: this.$t("presetChain.keysOwn"), value: "family:own", props: { disabled: true } });
+      items.push({ title: this.$t("presetChain.keysCustom"), value: CUSTOM_KEYS, preview: false });
+      return items;
+    },
     availableEffects() {
       return getEffectsForInstrument(this.instrumentType);
     },
@@ -297,13 +380,56 @@ export default {
       immediate: true,
       handler(val) {
         this.rawOverride = null;
+        // Back on a preset (another preset of the part, or a pasted chain that is one): the picker shows it
+        if (this.customKeys && KEYS_PRESET_BY_CHAIN.has(chainKey((val || "").trim()))) this.customKeys = false;
         const { elements, error } = parseChain(val);
         this.elements = elements;
         this.parseError = error;
       },
     },
   },
+  beforeUnmount() {
+    this.stopPreview();
+  },
   methods: {
+    pickKeysPreset(value) {
+      if (!value || String(value).startsWith("family:")) return;
+      if (value === CUSTOM_KEYS) {
+        // Keep the chain as a start: the user pastes or edits their own
+        this.customKeys = true;
+        this.$emit("keys-preset", null);
+        return;
+      }
+      const preset = KEYS_PRESETS.find((p) => p.id === value);
+      if (!preset) return;
+      this.customKeys = false;
+      this.$emit("update:modelValue", buildTemplateCode(preset.key));
+      this.$emit("keys-preset", { key: preset.key, name: preset.name });
+    },
+    togglePreview(id) {
+      if (this.previewPlaying === id) {
+        this.stopPreview();
+        return;
+      }
+      this.stopPreview();
+      // One MP3 a preset, made by the game's tools/keys-synth/presets/previews.py (public/keys-previews)
+      const audio = new Audio(`${getAssetBaseUrl()}keys-previews/${id}.mp3`);
+      audio.addEventListener("ended", () => {
+        if (this.previewAudio === audio) this.stopPreview();
+      });
+      this.previewAudio = audio;
+      this.previewPlaying = id;
+      audio.play().catch(() => {
+        if (this.previewAudio === audio) this.stopPreview();
+      });
+    },
+    stopPreview() {
+      if (this.previewAudio) {
+        this.previewAudio.pause();
+        this.previewAudio = null;
+      }
+      this.previewPlaying = null;
+    },
     getElementDisplayName(el, idx) {
       if (el.effectDef) {
         return el.effectDef.DisplayName || el.effectDef.Name || el.id;

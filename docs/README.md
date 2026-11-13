@@ -2,7 +2,7 @@
 title: Music Editor Documentation
 type: meta
 status: stable
-last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted language expansion; file checks only, no build)
+last_verified: 2026-11-13 @ 915441f (+ uncommitted)
 ---
 
 # Music Editor Documentation
@@ -40,6 +40,7 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `flows/new-song.md` | workflow | New song for beginners: what audio (separate tracks / split one file / keep one file), the files with track names, title, artist and the album cover found online; Song info → Find cover; the song checklist in dependency order, parts and their tracks, split after the sync, split again, drafts |
 | `flows/piano-from-guitar.md` | workflow | Generate piano part (Part window of a guitar part): two hands from the guitar track, Map / Remove guitar techniques, octave choice |
 | `flows/sync-points.md` | workflow | Manual/auto sync points, start-beat shift |
+| `flows/trim-end.md` | workflow | Trim end (transport): every audio track cut at a new end, notes, lyrics, preset changes, light cues, bars and sync points after it removed, song length set |
 | `flows/lighting-authoring.md` | workflow | Lights dialog, cover colors |
 | `flows/export.md` | workflow | Save/open `.sngzip`, preview, song length, `fix-mods-previews`, `song-length-refresh` |
 | `integration/game-contract.md` | reference | Field-by-field map of what the game consumes |

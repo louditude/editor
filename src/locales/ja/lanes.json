@@ -24,6 +24,8 @@
     },
     "editPart": "パートを編集する",
     "lyricsSubtitle": "{count} 行",
-    "editLyrics": "歌詞を編集する"
+    "editLyrics": "歌詞を編集する",
+    "splitByNotes": "ノートで分割",
+    "mergeTracks": "トラックを結合"
   }
 }

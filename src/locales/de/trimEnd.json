@@ -1,0 +1,28 @@
+{
+  "trimEnd": {
+    "title": "Ende kürzen",
+    "intro": "Der Song endet zur unten angegebenen Zeit: Alle Audiospuren werden dort abgeschnitten, und Noten, Liedtext, Preset-Wechsel, Licht-Cues, Takte und Sync-Punkte danach werden entfernt. Die Songlänge wird zu dieser Zeit.",
+    "length": "Songlänge jetzt: {length}",
+    "measuring": "Songlänge wird gemessen…",
+    "end": "Neues Ende (m:ss.ss)",
+    "fade": "Ausblenden, Sekunden",
+    "cut": "{cut} werden am Ende abgeschnitten.",
+    "removed": "Nach dem neuen Ende entfernt: {items}.",
+    "nothingElse": "Danach ist nichts weiter zeitlich gesetzt: Nur das Audio wird gekürzt.",
+    "items": {
+      "notes": "{count} Note ({parts}) | {count} Noten ({parts})",
+      "lyricLines": "{count} Textzeile | {count} Textzeilen",
+      "presetChanges": "{count} Preset-Wechsel | {count} Preset-Wechsel",
+      "lightCues": "{count} Licht-Cue | {count} Licht-Cues",
+      "bars": "{count} Takt | {count} Takte",
+      "syncPoints": "{count} Sync-Punkt | {count} Sync-Punkte"
+    },
+    "noUndo": "Das Kürzen lässt sich nicht rückgängig machen. Die Songdatei ändert sich erst, wenn du speicherst.",
+    "invalidEnd": "Gib eine Zeit zwischen {min} und {max} ein, z. B. 3:41.50, oder in Sekunden.",
+    "invalidFade": "Von 0 bis {max} Sekunden.",
+    "notMeasured": "Die Songlänge konnte nicht aus dem Audio gemessen werden.",
+    "trim": "Kürzen",
+    "changed": "Die Audiospuren haben sich beim Schneiden geändert: Nichts wurde gekürzt.",
+    "failed": "Der Song konnte nicht gekürzt werden"
+  }
+}

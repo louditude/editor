@@ -1,0 +1,14 @@
+{
+  "mergeTracks": {
+    "title": "Juntar faixas",
+    "intro": "Mistura as faixas marcadas numa só, por exemplo quando uma separação deu errado. A faixa unida fica no lugar da primeira.",
+    "name": "Nome da faixa unida",
+    "partsPlayOver": "{parts} vai tocar sobre a faixa unida. | {parts} vão tocar sobre a faixa unida.",
+    "noParts": "Nenhuma parte toca sobre estas faixas ainda.",
+    "partly": "{parts} tocava só sobre algumas destas faixas: no jogo, agora abaixa a faixa unida inteira. Confira em {action}. | {parts} tocavam só sobre algumas destas faixas: no jogo, agora abaixam a faixa unida inteira. Confira em {action}.",
+    "noUndo": "Não dá para desfazer a junção: para separar o som de novo, use {action} na faixa unida.",
+    "merge": "Juntar {count} faixa | Juntar {count} faixas",
+    "changed": "As faixas mudaram enquanto eram mixadas: nada foi unido.",
+    "failed": "Não foi possível juntar as faixas"
+  }
+}

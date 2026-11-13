@@ -19,7 +19,7 @@ related:
   - flows/sync-points.md
   - integration/game-contract.md
   - reference/chord-names.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-12 @ 915441f
 ---
 
 # notesN.json (Arrangement Notes)
@@ -86,7 +86,7 @@ A group = all notes that start at the same time (all staves of the track are mer
 | `tremolo`, `hopo`, `harmonic`, `pinchHarmonic`, `palmMuted`, `tapped`, `slapped`, `popped`, `accent` | bool | when `true` | Techniques. `harmonic` excludes pinch (`harmonicType 3`). PSARC imports set `slapped` / `popped` since 2026-10-23 (never before) and no longer lose chord-level palm mutes and accents. |
 | `leftFingering`, `rightFingering` | number | when ≥ 0 | AlphaTab finger enums. |
 | `pickDirection` | string | when set | `"up"` / `"down"` (beat `pickStroke`). |
-| `hand` | string | keys parts with both hands | `"R"` / `"L"`: the hand that plays the note (since 2026-11-07, game `T-303`, game ADR 0080; the manifest part then has `hands: true`). From the staff of a two-staff track (staff 0 = right, 1 = left), or, for tracks merged into one part (Songsterr `Piano RH` + `Piano LH`), from the track names (whole words in six languages: `LH`, `left`, `bass`, `links`, `gauche`, `izquierda`, `ліва` …), else the lower track is the left hand. A note no staff or track places takes it by pitch (middle C and up = right). Written only on Piano parts with notes of both hands (`finalizeHands`); the Part dialog can swap the hands or split every note by pitch. The game greys the notes of the hand the game plays in one-hand practice. |
+| `hand` | string | keys parts with both hands | `"R"` / `"L"`: the hand that plays the note (since 2026-11-07, game `T-303`, game ADR 0080; the manifest part then has `hands: true`). From the staff of a two-staff track (staff 0 = right, 1 = left), or, for tracks merged into one part (Songsterr `Piano RH` + `Piano LH`), from the hand picked for each track in the Songsterr import's **Hand** column (since 2026-11-12: right, left or no hand, applied as is by `applyChosenHands`; `flows/import-songsterr.md`), else (other imports) from the track names (whole words in six languages: `LH`, `left`, `bass`, `links`, `gauche`, `izquierda`, `ліва` …), else the lower track is the left hand. A note no staff or track places takes it by pitch (middle C and up = right). Written only on Piano parts with notes of both hands (`finalizeHands`); the Part dialog can swap the hands or split every note by pitch. The game greys the notes of the hand the game plays in one-hand practice. |
 
 ### Drum hits (drum parts, manifest `type` 4)
 

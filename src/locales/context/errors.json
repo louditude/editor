@@ -17,7 +17,8 @@
     "stemEngine": {
       "downloadFailed": "{details} lists the addresses tried and why each failed (English).",
       "uvFailed": "{command} is the command that failed, {detail} its output (English).",
-      "crashed": "The stem separation program stopped without a message; 0xC0000005 is a Windows error code."
+      "crashed": "The stem separation program stopped without a message; 0xC0000005 is a Windows error code.",
+      "twoParts": "Error from the stem engine when fewer than two parts were given."
     }
   }
 }

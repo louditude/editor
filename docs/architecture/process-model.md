@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - architecture/project-store.md
   - getting-started.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-12 @ 915441f
 ---
 
 # Process Model, Editions & Platform Adapters
@@ -115,7 +115,7 @@ IPC surface (`window.musicEditorShell` → channel):
 | `ping()` | `shell:ping` | `{ ok: true, message: 'pong' }` |
 | `getPaths()` | `shell:get-paths` | `{ userData, isPackaged }` (`userData` = `<appData>/Louditude Editor` when packaged, pinned by the shell) |
 | `readCodebook()` | `app:read-codebook` | `ArrayBuffer` of `dist/codebooks/packed_codebooks_aoTuV_603.bin`, or `null` |
-| `stems.status / install / cancelInstall / openJob / probe / separate / cancel / closeJob`, `onInstallProgress`, `onJobEvent` | `stems:*` | see `architecture/stem-engine.md` § IPC |
+| `stems.status / install / cancelInstall / openJob / probe / separate / splitGuitars / splitParts / cancel / closeJob`, `onInstallProgress`, `onJobEvent` | `stems:*` | see `architecture/stem-engine.md` § IPC |
 | `songsterr.tools()` | `songsterr:tools` | `{ ok, ytDlp, ffmpeg }` (found or not) |
 | `songsterr.installYtDlp()` | `songsterr:install-ytdlp` | `{ ok, file }`, the copy checked to start; progress on `songsterr:progress`. `songsterr.prepare` fetches a missing tool itself (`ensureYouTubeTools`) |
 | `songsterr.installFfmpeg()` | `songsterr:install-ffmpeg` | `{ ok, file }`: FFmpeg from the pinned `imageio-ffmpeg` wheel into `~/.cache/music-editor/tools/`; progress on `songsterr:progress` |

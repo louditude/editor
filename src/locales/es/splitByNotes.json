@@ -1,0 +1,14 @@
+{
+  "splitByNotes": {
+    "title": "Separar por notas",
+    "intro": "Separa «{track}» en una pista por parte según sus notas: el sonido que coincide con las notas de una parte va a su pista. Marca las partes que suenan en esta pista.",
+    "links": "Después, cada parte marcada suena sobre su propia pista nueva; cualquier otra parte que sonaba sobre esta pista suena sobre todas las nuevas.",
+    "pickTwo": "Marca al menos dos partes.",
+    "result": "Esta pista se convierte en {count} pista. | Esta pista se convierte en {count} pistas.",
+    "fewParts": "Necesita dos o más partes de guitarra, bajo o piano con notas: impórtalas primero ({action}).",
+    "noRoom": "El juego reproduce como máximo {max} pistas de audio: esta canción no tiene sitio para otra. Primero une o elimina una pista.",
+    "how": "Funciona mejor en una pista que solo tiene estos instrumentos (un stem de {action}) y con las notas a tiempo con la grabación. Las partes de batería no se usan.",
+    "rest": "El sonido que no encaja con las notas de ninguna parte recibe su propia pista si hay sitio; si no, se reparte entre las pistas nuevas.",
+    "start": "Separar"
+  }
+}

@@ -24,6 +24,8 @@
     },
     "editPart": "Редагувати партію",
     "lyricsSubtitle": "{count} рядок | {count} рядки | {count} рядків",
-    "editLyrics": "Редагувати текст"
+    "editLyrics": "Редагувати текст",
+    "splitByNotes": "Розділити за нотами",
+    "mergeTracks": "Об’єднати доріжки"
   }
 }

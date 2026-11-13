@@ -53,7 +53,8 @@
       "invalidAudio": "音频缓冲区无效",
       "unknownJob": "未知主干工作",
       "stemsFirst": "首先将歌曲分割成独立的乐器轨道",
-      "twoGuitarParts": "拆分吉他至少需要两个吉他部件"
+      "twoGuitarParts": "拆分吉他至少需要两个吉他部件",
+      "twoParts": "按音符分离至少需要两个声部"
     },
     "psarc": {
       "invalidMagic": "无效的 PSARC 魔法：预期为 {expected}，得到 {got}",

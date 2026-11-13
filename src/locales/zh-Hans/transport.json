@@ -12,6 +12,8 @@
       "click": "节拍器",
       "clickHint": "节拍器音量"
     },
-    "clearSync": "清除同步（{count}）"
+    "clearSync": "清除同步（{count}）",
+    "trimEnd": "裁剪结尾",
+    "trimEndHint": "在光标处截断歌曲：音频、音符以及之后的一切"
   }
 }

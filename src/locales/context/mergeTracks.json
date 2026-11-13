@@ -1,0 +1,11 @@
+{
+  "mergeTracks": {
+    "title": "Title of the dialog that mixes several audio tracks into one.",
+    "name": "Text field label. The name is saved into the song (song data).",
+    "partsPlayOver": "{parts} lists part names (song data). \"Play over\": while the player plays that part, the game turns the track down.",
+    "partly": "Warning. {parts} lists part names (song data); {action} is the name of the checklist step \"Parts and their tracks\".",
+    "noUndo": "{action} is the name of the \"Split by notes\" lane button.",
+    "merge": "Main button; {count} is how many tracks are ticked (2 or more).",
+    "changed": "Error when a track was deleted or the song changed while the tracks were mixed."
+  }
+}

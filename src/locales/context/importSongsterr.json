@@ -8,9 +8,6 @@
     "columnTrack": "Table column: a Songsterr track (one instrument's notation). Keep short.",
     "columnType": "Table column: the instrument kind of the track (Guitar, Bass, ...). Keep short.",
     "columnPart": "Table column: the number of the part the track goes into (several tracks with the same number become one part). Keep short.",
-    "leftHand": "Tiny chip next to a piano track: left hand. Two or three letters.",
-    "rightHand": "Tiny chip next to a piano track: right hand. Two or three letters.",
-    "skippedKind": "Type column for a track the game cannot play; {kind} is the instrument kind.",
     "partsHeading": "Heading of the list of parts that will be created; {count} is how many.",
     "mergedTracks": "After a part in the list: the part merges several tracks; {tracks} is like \"#1 + #2\".",
     "comparing": "Under the track table, with a progress bar: the editor reads each guitar and bass track and compares what they play bar by bar.",
@@ -51,6 +48,15 @@
     },
     "clipItem": "Entry of the clip dropdown: {feature} = the kind of clip, {count} = how many bars it has timings for, {video} = the YouTube video id.",
     "mixedKinds": "Warning: several tracks of different instruments were given the same part number; {kinds} is a list like \"Guitar and Bass\".",
-    "cancelling": "Shown under the progress bar after Cancel was pressed."
+    "cancelling": "Shown under the progress bar after Cancel was pressed.",
+    "columnHand": "Table column: which hand of the piano a track is (right, left or none). Keep short.",
+    "sourceKind": "Next to a track's name when it is imported as another kind; {kind} is Songsterr's kind of the track (Guitar, Other...).",
+    "handNone": "Option of the Hand column: the track gets no hand. Keep short.",
+    "handRight": "Option of the Hand column. Keep short.",
+    "handLeft": "Option of the Hand column. Keep short.",
+    "handsRight": "Under a piano part; {tracks} is like \"#10, #12\".",
+    "handsLeft": "Under a piano part; {tracks} is like \"#8\".",
+    "handsIncomplete": "Under a piano part when exactly one hand is chosen across its tracks.",
+    "keysFromTab": "Under a piano part made from a guitar or bass track; {action} is the name of the \"Generate piano part\" button."
   }
 }

@@ -43,7 +43,8 @@
       "onePoint": "The song has only one sync point so far.",
       "message": "To tell the guitars apart, the editor follows your notes: each guitar part gets the sound that plays its notes. If the notes run ahead of or behind the recording, the guitars get mixed up. Have you finished syncing?",
       "split": "Yes, they match — split",
-      "syncFirst": "Sync first"
+      "syncFirst": "Sync first",
+      "messageNotes": "To tell the instruments apart, the editor follows your notes: each part gets the sound that plays its notes. If the notes run ahead of or behind the recording, the parts get mixed up. Have you finished syncing?"
     },
     "splitAgain": {
       "title": "Split the song again?",

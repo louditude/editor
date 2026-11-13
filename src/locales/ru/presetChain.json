@@ -1,6 +1,5 @@
 {
   "presetChain": {
-    "pianoComingSoon": "Редактор пресетов для пианино — скоро. Пока используйте JSON.",
     "presetJson": "JSON пресета",
     "presetJsonHint": "Цепочка эффектов пресета в формате JSON",
     "rawJson": "Исходный JSON",
@@ -17,6 +16,24 @@
       "decibel": "{value} дБ",
       "hertz": "{value} Гц",
       "milliseconds": "{value} мс"
+    },
+    "keysSound": "Звук",
+    "keysHint": "Один из клавишных пресетов игры: инструмент и его эффекты, громкость как у Grand Piano. ▶ проигрывает короткое прослушивание.",
+    "keysCustomHint": "Ваш собственный пресет: в редакторе пресетов игры нажмите «Копировать как текст» и вставьте сюда.",
+    "keysOwn": "Свои",
+    "keysCustom": "Свой",
+    "playPreview": "Прослушать",
+    "stopPreview": "Остановить",
+    "families": {
+      "Pianos": "Фортепиано",
+      "ElectricPianos": "Электропиано",
+      "Organs": "Органы",
+      "StringsChoir": "Струнные и хор",
+      "Pads": "Пэды",
+      "Brass": "Медные",
+      "Leads": "Лиды",
+      "Bass": "Бас",
+      "BellsMallets": "Колокольчики и маримбы"
     }
   }
 }

@@ -19,7 +19,7 @@
     "previewFast": "rápido",
     "editorWaits": "El editor espera hasta que los stems estén listos (puedes detenerlo).",
     "lowMemory": "Lo más probable es que el PC se quedara sin memoria.",
-    "lowMemoryAdvice": "Cierra otros programas (juegos, Unreal Editor, pestañas del navegador, DAW) para liberar memoria y vuelve a intentarlo.",
+    "lowMemoryAdvice": "Cierra otros programas (juegos, pestañas del navegador, DAW) para liberar memoria y vuelve a intentarlo.",
     "keepsFullMix": "La canción conserva la mezcla completa.",
     "download": "Descargar",
     "start": "Empezar",
@@ -55,6 +55,17 @@
     "errors": {
       "missingStems": "La separación en stems no devolvió el stem {stems} | La separación en stems no devolvió los stems {stems}",
       "noGuitarTracks": "La separación de guitarras no devolvió ninguna pista"
+    },
+    "notesSplit": {
+      "title": "Separar por notas",
+      "titleFailed": "La separación por notas falló",
+      "keepsTrack": "«{track}» se queda como estaba.",
+      "running": "Separando «{track}» por notas",
+      "runningHint": "Las pistas nuevas reemplazan «{track}» cuando estén listas. Mantén el editor abierto.",
+      "progress": "Separando por notas · {percent} %",
+      "saving": "Guardando las pistas nuevas",
+      "added": "«{track}» se separó en: {names}.",
+      "dropped": "Se descartó la separación de «{track}»: la pista ya no está en la canción."
     }
   }
 }

@@ -53,7 +53,8 @@
       "invalidAudio": "Buffer de áudio inválido",
       "unknownJob": "Trabalho-tronco desconhecido",
       "stemsFirst": "Divida a música em faixas de instrumentos isoladas primeiro",
-      "twoGuitarParts": "Dividir a guitarra precisa de pelo menos duas partes de guitarra"
+      "twoGuitarParts": "Dividir a guitarra precisa de pelo menos duas partes de guitarra",
+      "twoParts": "Separar pelas notas precisa de pelo menos duas partes"
     },
     "psarc": {
       "invalidMagic": "Magia PSARC inválida: {expected} esperado, obtido {got}",

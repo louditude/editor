@@ -8,13 +8,10 @@
     "ytDlpMissing": "yt-dlp がインストールされていません。",
     "install": "インストール",
     "songIds": "曲 ID {songId} · リビジョン {revision}",
-    "tracksHint": "インポートするトラックにチェックを入れます。同じパート番号のトラックは 1 つのパートになります。ギターとベースは小節ごとに、ピアノの手は音ごとに演奏されます。",
+    "tracksHint": "読み込むトラックにチェックを入れます。ノートのあるトラックはどれでもピアノのパートにできます（シンセ、ストリングス、メロディなど）。種類で選んでください。同じパート番号のトラックは 1 つのパートになります。ギターとベースは小節ごと、ピアノはノートごとに結合されます。ピアノでは、各トラックがどちらの手か、または手なしかを選びます。",
     "columnTrack": "トラック",
     "columnType": "種類",
     "columnPart": "パート",
-    "leftHand": "左側",
-    "rightHand": "RH",
-    "skippedKind": "スキップされました ({kind})",
     "partsHeading": "パート（{count}）",
     "nothingSelected": "何も選択されていません。",
     "mergedTracks": "{tracks}を統合しました",
@@ -69,6 +66,15 @@
     "readFailed": "曲が読めませんでした",
     "noClip": "この曲には同期された YouTube クリップがありません。オーディオと一緒にインポートすることはできません。",
     "importFailed": "インポートに失敗しました",
-    "cancelling": "キャンセル中…"
+    "cancelling": "キャンセル中…",
+    "columnHand": "手",
+    "sourceKind": "（{kind} のトラック）",
+    "handNone": "手なし",
+    "handRight": "右手",
+    "handLeft": "左手",
+    "handsRight": "右手：{tracks}",
+    "handsLeft": "左手：{tracks}",
+    "handsIncomplete": "片手だけが選ばれているため、このパートには手の指定が付きません。片手練習には両手の指定が必要です。別のトラックにもう一方の手を選ぶか、手なしにしてください。",
+    "keysFromTab": "ギターまたはベースのタブ譜から作られています。ノートは書かれたとおりに取り込まれます。ピアノ向けに編曲したパートが必要なら、ギターのパートで {action} を使ってください。"
   }
 }
