@@ -12,7 +12,7 @@ related:
   - formats/sngzip.md
   - flows/sync-points.md
   - flows/export.md
-last_verified: 2026-11-12 @ 915441f
+last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
 ---
 
 # Project Store & History
@@ -22,7 +22,7 @@ last_verified: 2026-11-12 @ 915441f
 ## Responsibilities
 
 - Hold project data: meta + lights, audio tracks, instruments (notes, sheets, presets, loudness curve), beat grid, sync points, cover, preview, score file, volume envelope.
-- Normalize on every write: presets (`normalizePresetList`: `name`, `code`, `timestamps`, the template link of Songsterr template presets, `templateLink`, and a numeric `loudness`, `presetLoudnessField`), lights (`normalizeLights`), audio links (`normalizeInstrumentAudioIds`).
+- Normalize on every write: presets (`normalizePresetList`: `name`, `code`, `timestamps`, the template link of Songsterr template presets, `templateLink`, and a numeric `loudness`, `presetLoudnessField`), lights (`normalizeLights`, `src/utils/lights.js`), audio links (`normalizeInstrumentAudioIds`).
 - Serialize (`getSaveObject`) and deserialize (`applyProjectObject`) the manifest.
 - Reset everything (`clear`).
 
@@ -59,10 +59,11 @@ last_verified: 2026-11-12 @ 915441f
 | `updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets, loudnessCurve?, loudnessCurveSource?, loudnessAdjust?)` | Edit dialog save (`hz` passes through unchanged: the part dialog no longer edits it). `loudnessAdjust` is kept as `serializeLoudnessAdjust` gives it: null when it changes nothing, and then not written (`formats/sngzip.md` § loudnessAdjust) |
 | `getSongA4()` / `setSongA4(hz)` | The song's A4 (game ADR 0088): the first guitar / bass part off 440, else any part off 440, else 440; `setSongA4` writes `clampSongA4(hz)` (`src/constants/songPitch.js`: two decimals, kept in 220–880 Hz, the game's tape range, no other limit) to every part. Song info (`EditProject.vue`) reads and writes it. `addInstrument` gives a part that comes at 440 the song's A4 |
 | `setPresetLoudness(index, values)` | Sets each preset's `loudness` (finite number) or removes it; called at save by `refreshPresetLoudness` (`formats/sngzip.md`) |
-| `remapAudioIds(map, changed)` | Audio tracks merged or split (`src/services/AudioTrackEditService.js`, 2026-11-12): moves every index reference with `map(old) → new indices` (`[]` = gone): parts' `audioIds` (deduplicated) and loudness curve sources, lyrics `audioIds`, light cues that follow a track (the first new index, else `"0"`), the active track. A part over a `changed` track loses its curve source, so `refreshLinkedLoudnessCurves()` measures it again (the index alone may stay while the sound behind it changed) |
-| `remapInstrumentAudioIdsAfterAudioDeleted(i)` | Drop/shift instrument `audioIds` and `loudnessCurveSource`, and light cues that follow a track (`color_timeline` `source: "audio_channel"`: the deleted track → `"0"`, later ones − 1), after a track delete |
+| `remapAudioIds(map, changed)` | Audio tracks merged or split (`src/services/AudioTrackEditService.js`, 2026-11-12): moves every index reference with `map(old) → new indices` (`[]` = gone): parts' `audioIds` (deduplicated) and loudness curve sources, lyrics `audioIds`, light blocks that follow a track (`remapLightAudioIds`: the first new index, else `"0"`), the active track. A part over a `changed` track loses its curve source, so `refreshLinkedLoudnessCurves()` measures it again (the index alone may stay while the sound behind it changed) |
+| `remapInstrumentAudioIdsAfterAudioDeleted(i)` | Drop/shift instrument `audioIds` and `loudnessCurveSource`, and light blocks that follow a track (`source: "audio_channel"`, `remapLightAudioIds`: the deleted track → `"0"`, later ones − 1), after a track delete |
 | `initializeBeatsIfEmpty(beats)` | Sets `_beats` + `_beatsOriginal` only if `_beats` is empty (first import wins) |
-| `clearAllSyncPoints()` | `notes ← notesOriginal`, `_beats ← _beatsOriginal`, score-timed lyrics ← `originalTime`, sync points `[]` (measures are **not** restored) |
+| `clearAllSyncPoints()` | `notes ← notesOriginal`, `_beats ← _beatsOriginal`, score-timed lyrics ← `originalTime`, the light blocks and preset switches back through the notes (`unsyncMap`, `flows/sync-points.md`, since 2026-11-14), sync points `[]` (measures are **not** restored) |
+| `setInstrumentPresets(index, presets)` | A part's presets with new switch times (the Presets lane, a sync-point move), through `normalizePresetList` (`flows/preset-lanes.md`) |
 | `getLyrics()`, `getLyricsTracks()`, `setLyrics(obj)`, `addLyricsTrack(track)`, `deleteLyricsTrack(i)` | Lyrics model; `setLyrics` normalizes. `remapInstrumentAudioIdsAfterAudioDeleted` also remaps lyrics `audioIds` |
 | `updateMeta(patch)` | Copies known fields; `lights` normalized |
 | `setScoreFile(file, name)` | Replaces the single score file |

@@ -6,6 +6,8 @@
  * Times are compared with a 1 ms tolerance: a note at 120.0004 with the end at 120 starts at the end, and goes.
  */
 
+import { trimLightBlocks } from './lights.js';
+
 const EPS = 0.0005;
 
 const finite = (value) => Number.isFinite(Number(value));
@@ -224,19 +226,11 @@ export function trimLyrics(lyrics, end) {
 }
 
 /**
- * Light cues: a cue lasts until the next one of its track, so only cues that start at or after the end go.
- * @returns {{ lights: object, cues: number }}
+ * Light blocks: those that start at or after the end go, the rest end there at the latest.
+ * @returns {{ lights: object, blocks: number }}
  */
 export function trimLights(lights, end) {
-  let cues = 0;
-  const result = { ...(lights || {}) };
-  for (const [name, track] of Object.entries(result)) {
-    if (!track || !Array.isArray(track.color_timeline)) continue;
-    const kept = track.color_timeline.filter((cue) => !startsAfter(cue?.time, end));
-    cues += track.color_timeline.length - kept.length;
-    result[name] = { ...track, color_timeline: kept };
-  }
-  return { lights: result, cues };
+  return trimLightBlocks(lights, end, startsAfter);
 }
 
 /** Sync points from the end on go (they would sit past the audio). */
@@ -251,10 +245,10 @@ export function trimSyncPoints(points, end) {
  *
  * @param {{ instruments: object[], beats: object[], beatsOriginal: object[], syncPoints: object[], lyrics: object, lights: object }} song
  * @param {number} end seconds
- * @returns {{ song: object, removed: { parts: Array<{ name: string, notes: number }>, notes: number, presetChanges: number, bars: number, lyricLines: number, lightCues: number, syncPoints: number } }}
+ * @returns {{ song: object, removed: { parts: Array<{ name: string, notes: number }>, notes: number, presetChanges: number, bars: number, lyricLines: number, lightBlocks: number, syncPoints: number } }}
  */
 export function trimSongData(song, end) {
-  const removed = { parts: [], notes: 0, presetChanges: 0, bars: 0, lyricLines: 0, lightCues: 0, syncPoints: 0 };
+  const removed = { parts: [], notes: 0, presetChanges: 0, bars: 0, lyricLines: 0, lightBlocks: 0, syncPoints: 0 };
   (song.instruments || []).forEach((instrument, index) => {
     const part = trimInstrument(instrument, end);
     removed.parts.push({ name: instrument?.name || `#${index + 1}`, notes: part.notes });
@@ -270,7 +264,7 @@ export function trimSongData(song, end) {
   removed.lyricLines = lyrics.lines;
   const lights = trimLights(song.lights, end);
   song.lights = lights.lights;
-  removed.lightCues = lights.cues;
+  removed.lightBlocks = lights.blocks;
   const sync = trimSyncPoints(song.syncPoints, end);
   song.syncPoints = sync.syncPoints;
   removed.syncPoints = sync.removed;

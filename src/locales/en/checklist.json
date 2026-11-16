@@ -61,8 +61,8 @@
       },
       "lights": {
         "title": "Stage lights",
-        "hint": "By default the lights pulse with the beat. Add cues to change colours at the chorus or the solo.",
-        "action": "Edit lights"
+        "hint": "By default the lights pulse with the beat. Split the LIGHTS lanes into blocks to change colours at the chorus or the solo.",
+        "action": "Show the lights"
       }
     }
   }

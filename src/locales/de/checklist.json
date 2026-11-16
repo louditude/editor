@@ -61,8 +61,8 @@
       },
       "lights": {
         "title": "Bühnenlicht",
-        "hint": "Standardmäßig pulsiert das Licht im Takt. Füge Lichtwechsel hinzu, um im Chorus oder im Solo die Farben zu ändern.",
-        "action": "Licht bearbeiten"
+        "hint": "Standardmäßig pulsiert das Licht im Takt. Teil die LICHT-Spuren in Blöcke, um die Farben im Refrain oder im Solo zu ändern.",
+        "action": "Licht zeigen"
       }
     }
   }

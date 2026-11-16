@@ -17,7 +17,7 @@
 const path = require('path')
 const os = require('os')
 const fsPromises = require('fs/promises')
-const { dialog, BrowserWindow, net } = require('electron')
+const { net } = require('electron')
 const { pathToFileURL } = require('url')
 const { shellText } = require('./shell-texts.cjs')
 
@@ -62,15 +62,6 @@ function loadModules() {
  * @type {Map<number, object>}
  */
 const overviewCache = new Map()
-
-/**
- * Files the user picked with `songsterr:pick-audio`. `prepare` reads only these,
- * so the renderer cannot make main read an arbitrary path.
- * @type {Set<string>}
- */
-const pickedAudioFiles = new Set()
-
-const AUDIO_FILE_EXTENSIONS = ['mp3', 'wav', 'flac', 'ogg', 'opus', 'm4a', 'aac', 'wma', 'webm', 'mp4']
 
 function workDirFor(songId) {
   return path.join(os.tmpdir(), 'songsterr-import', String(songId))
@@ -189,25 +180,6 @@ function registerSongsterrIpc(ipcMain) {
     }
   })
 
-  ipcMain.handle('songsterr:pick-audio', async (event) => {
-    try {
-      const result = await dialog.showOpenDialog(BrowserWindow.fromWebContents(event.sender), {
-        title: shellText('songsterrPickAudioTitle'),
-        properties: ['openFile'],
-        filters: [
-          { name: shellText('songsterrAudioFiles'), extensions: AUDIO_FILE_EXTENSIONS },
-          { name: shellText('songsterrAllFiles'), extensions: ['*'] },
-        ],
-      })
-      if (result.canceled || !result.filePaths.length) return { ok: true, file: null }
-      const file = result.filePaths[0]
-      pickedAudioFiles.add(file)
-      return { ok: true, file, name: path.basename(file) }
-    } catch (error) {
-      return failure(error)
-    }
-  })
-
   ipcMain.handle('songsterr:overview', async (_event, payload) => {
     try {
       const { client } = await loadModules()
@@ -252,8 +224,8 @@ function registerSongsterrIpc(ipcMain) {
    * `barMerges`: guitars / basses that become one track (first partId = the head); the part then uses the head alone.
    * Returns GP bytes (every requested track, separate unless merged by bars), the recording as mp3
    * and the clip's per-bar timestamps. The clip always gives the bar grid; with
-   * `source: 'file'` the recording is the user's file (a file from
-   * `songsterr:pick-audio`, the same recording as the clip) instead of the download.
+   * `source: 'file'` nothing is downloaded and `mp3Bytes` is null: the user's own files (the same
+   * recording as the clip) stay in the renderer, which adds them itself (ImportSongsterr.vue).
    */
   ipcMain.handle('songsterr:cancel-prepare', async () => {
     prepareController?.abort()
@@ -314,21 +286,8 @@ function registerSongsterrIpc(ipcMain) {
       const { gpBytes, warnings, partOrder } = convert.buildGp7(song, revisions)
 
       const audioSource = payload?.audio?.source === 'file' ? 'file' : 'youtube'
-      let mp3File
-      if (audioSource === 'file') {
-        const file = payload?.audio?.file
-        if (!file || !pickedAudioFiles.has(file)) throw codedError('Choose the audio file again', 'songsterr.chooseFileAgain')
-        if (file.toLowerCase().endsWith('.mp3')) {
-          mp3File = file
-        } else {
-          progress(shellText('songsterrConvertingToMp3', { file: path.basename(file) }))
-          mp3File = await audio.toMp3({
-            input: file,
-            output: path.join(workDirFor(song.songId), `${song.songId}_own.mp3`),
-            signal,
-          })
-        }
-      } else {
+      let mp3Bytes = null
+      if (audioSource === 'youtube') {
         const cookiesFromBrowser = payload?.audio?.cookiesFromBrowser || undefined
         await audio.ensureYouTubeTools({ onProgress: toolProgress, signal })
         progress(shellText('songsterrDownloadingAudio', { video: clip.videoId }))
@@ -340,9 +299,8 @@ function registerSongsterrIpc(ipcMain) {
           onProgress: toolProgress,
           signal,
         })
-        mp3File = download.file
+        mp3Bytes = new Uint8Array(await fsPromises.readFile(download.file))
       }
-      const mp3Bytes = new Uint8Array(await fsPromises.readFile(mp3File))
 
       const revisionByPartId = new Map(revisions.map((entry) => [entry.partId, entry]))
 

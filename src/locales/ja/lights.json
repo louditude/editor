@@ -1,62 +1,55 @@
 {
   "lights": {
-    "title": "ライト",
-    "intro": "プライマリ ライト、セカンダリ ライト、およびアクセント ライトを構成します。すべてのトラックがどのように反応するかを選択し、時間ごとにカラーキューを追加します。",
     "tracks": {
-      "primary": "プライマリー",
-      "secondary": "二次",
+      "primary": "メイン",
+      "secondary": "サブ",
       "accent": "アクセント"
     },
-    "color": "色",
-    "colorHint": "色相のみが重要です。ゲームはフルカラーで照明します。各キューの明るさで明るさを設定します。",
-    "timeline": "カラータイムライン",
-    "timelineHint": "秒単位の時間を含むエントリを追加し、色を選択します。エントリは昇順に実行されます。",
-    "timeSeconds": "時間(秒)",
-    "newTimeSeconds": "新しい時間 (秒)",
-    "source": "ソース",
-    "sourceOption": "ソースオプション",
-    "sourceOptionHint": "提案された値を選択するか、独自の値を入力します。",
+    "palette": "曲のカラー",
+    "useColor": "選んだブロックに {hex} を使う",
+    "pickColor": "{hex} のブロックをすべて選択",
+    "customColor": "任意の色",
+    "fromCover": "ジャケットの色",
+    "fromSections": "曲のセクションから",
+    "fromSectionsHint": "各レーンに曲のセクション (Intro、Verse、Chorus など) ごとのブロックを作り、今のライトを使います。サビではプライマリとセカンダリの色が入れ替わります",
+    "fromSectionsDone": "ライトを {count} セクションに分けました。",
+    "hint": "レーン上をドラッグしてブロックを追加、ブロックや端をドラッグして移動、ダブルクリックで分割します。ブロックをクリックして色とライトを設定します（Shift で追加選択）。S で再生位置で分割、Delete で選択したブロックを削除します。曲のカラーはすべてのブロックの色です。色をクリックするとその色のブロックがすべて選択され、まとめて変更できます。Esc または空き部分のクリックで選択を解除します。",
+    "blocksPicked": "{count} 個のブロック",
+    "blockCount": "{count} 個のブロック",
+    "songEnd": "曲の終わり",
+    "source": "光",
+    "sourceOption": "オプション",
     "brightness": "明るさ",
-    "percent": "{value}%",
-    "removeCue": "キューを削除する",
-    "noCues": "まだ色の手がかりはありません。",
-    "addCue": "カラーキューを追加する",
-    "usePlaybackTime": "現在の再生時間を使用する",
-    "audioFallback": "オーディオ {n}",
+    "fade": "フェードイン",
+    "fadeHint": "前のブロックから（空白の後は暗転から）切り替わるまでの時間",
+    "seconds": "{value} 秒",
+    "cut": "カット",
+    "split": "分割",
+    "splitHint": "再生位置で分割 (S)",
+    "remove": "削除",
+    "nothingToSplit": "再生位置に分割できるライトブロックがありません。",
+    "audioFallback": "トラック {n}",
     "sources": {
-      "disabled": "障害者",
-      "constant": "定数",
-      "pulsating": "脈動する",
-      "pulsatingBpm": "脈動 by BPM",
-      "audioChannel": "オーディオチャンネルの音量",
-      "outputVolume": "出力音量"
+      "constant": "点灯",
+      "pulse": "パルス",
+      "beat": "拍に合わせる",
+      "track": "トラックに合わせる",
+      "off": "消灯"
     },
     "speeds": {
-      "verySlow": "非常に遅い",
-      "slower": "遅い",
+      "verySlow": "とても遅い",
+      "slower": "より遅い",
       "slow": "遅い",
-      "medium": "中",
+      "medium": "普通",
       "fast": "速い",
-      "faster": "より速く",
-      "veryFast": "非常に速い"
+      "faster": "より速い",
+      "veryFast": "とても速い"
     },
     "beats": {
-      "every": "すべてのビート",
-      "odd": "奇数ビートごと (1,3)",
-      "even": "偶数拍ごと (2,4)"
-    },
-    "preview": {
-      "title": "オーディオプレビュー",
-      "hint": "オーディオ トラックを選択して再生し、光の合図の正確なタイムスタンプをキャプチャします。",
-      "track": "オーディオトラックをプレビューする",
-      "noTracks": "利用可能なオーディオトラックがありません",
-      "noTracksHint": "プロジェクトにオーディオ トラックをロードして、プレビュー再生を有効にします。"
-    },
-    "errors": {
-      "negativeTime": "時間には負ではない数値を入力してください。",
-      "pastSongEnd": "曲の長さは {seconds} 秒です。もっと前の位置を選んでください。",
-      "noTrackForCapture": "時間をキャプチャするオーディオ トラックを選択します。",
-      "playerNotReady": "オーディオプレーヤーの準備ができていません。"
+      "every": "毎拍",
+      "odd": "1 拍目と 3 拍目",
+      "even": "2 拍目と 4 拍目",
+      "downbeat": "小節の 1 拍目"
     }
   }
 }

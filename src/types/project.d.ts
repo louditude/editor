@@ -44,19 +44,25 @@ export interface InstrumentTrack {
   measures: Array<number>;
 }
 
-export interface LightTimelineEntry {
-  time: number;
+/** One light block of a channel (docs/formats/lighting.md). */
+export interface LightBlock {
+  start: number;
+  /** null = to the end of the song */
+  end: number | null;
+  color: string;
   source: string;
   source_param: string;
   brightness: number;
+  /** Seconds to come in from the block right before (from dark after a gap) */
+  fade: number;
 }
 
 export interface LightTrack {
-  color: string;
-  color_timeline: Array<LightTimelineEntry>;
+  blocks: Array<LightBlock>;
 }
 
 export interface ProjectLights {
+  palette: Array<string>;
   primary: LightTrack;
   secondary: LightTrack;
   accent: LightTrack;

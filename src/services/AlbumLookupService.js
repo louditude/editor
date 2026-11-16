@@ -6,6 +6,7 @@
 import { lookupAlbum, downloadCover } from "@/songsterr/album-lookup";
 import { COVER_SIZE } from "@/constants/project";
 import { extractAndAssignColors } from "@/utils/colorExtractor";
+import { recolorLights } from "@/utils/lights";
 import { projectStore } from "@/store/project";
 
 /** A slow service must not keep the user waiting: the lookup is optional. */
@@ -60,12 +61,6 @@ export async function findAlbumAndCover({ artist, title, signal }) {
 /** The stage lights take their colours from the cover, as after a PSARC or Songsterr import. */
 export async function applyCoverColorsToLights(coverDataUrl) {
   const colors = await extractAndAssignColors(coverDataUrl);
-  const lights = projectStore.getMetaSnapshot().lights;
-  projectStore.updateMeta({
-    lights: {
-      primary: { ...lights.primary, color: colors.primary },
-      secondary: { ...lights.secondary, color: colors.secondary },
-      accent: { ...lights.accent, color: colors.accent },
-    },
-  });
+  if (!colors.palette?.length) return;
+  projectStore.updateMeta({ lights: recolorLights(projectStore.getMetaSnapshot().lights, colors.palette) });
 }

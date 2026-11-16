@@ -1,6 +1,6 @@
 /**
  * Merge tracks and Split by notes -> project (src/services/AudioTrackEditService.js, projectStore.remapAudioIds):
- * every reference to a track index (parts, loudness curve sources, lyrics, light cues, the active track) must follow
+ * every reference to a track index (parts, loudness curve sources, lyrics, light blocks, the active track) must follow
  * the tracks. Run: npm run test:audio-track-edit
  */
 import { toRaw } from 'vue';
@@ -17,7 +17,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const file = (name, byte) => new File([new Uint8Array([byte])], name, { type: 'audio/mpeg' });
 const ids = () => projectStore.getInstruments().map((inst) => inst.audioIds);
 const names = () => projectStore.getAudios().map((audio) => audio.description);
-const cue = () => projectStore._manifestMeta.lights.accent.color_timeline[0].source_param;
+const cue = () => projectStore._manifestMeta.lights.accent.blocks[0].source_param;
 
 /**
  * Six stems (Drums 0, Bass 1, Vocals 2, Guitar 3, Piano 4, Other 5), a split that went wrong: the lead guitar also
@@ -40,7 +40,7 @@ function sixStems() {
   add(INSTRUMENT_TYPE.PIANO, 'Keys', [4]);
   add(INSTRUMENT_TYPE.DRUMS, 'Drums', [0]);
   projectStore.addLyricsTrack({ name: 'Lyrics', lines: [{ syllables: [{ text: 'la', time: 1, duration: 0.5 }] }], audioIds: [2] });
-  projectStore._manifestMeta.lights.accent.color_timeline[0].source_param = '5';
+  Object.assign(projectStore._manifestMeta.lights.accent.blocks[0], { source: 'audio_channel', source_param: '5' });
   projectStore.setActiveAudioId(5);
 }
 
@@ -100,7 +100,7 @@ function testSplitByNotes() {
   lead.loudnessCurveSource = [1];
   drums.loudnessCurveSource = [0];
   projectStore.addLyricsTrack({ name: 'Lyrics', lines: [{ syllables: [{ text: 'la', time: 1, duration: 0.5 }] }], audioIds: [1, 2] });
-  projectStore._manifestMeta.lights.accent.color_timeline[0].source_param = '2';
+  Object.assign(projectStore._manifestMeta.lights.accent.blocks[0], { source: 'audio_channel', source_param: '2' });
   projectStore.setActiveInstrumentId(1);
   projectStore.setActiveAudioId(1);
 

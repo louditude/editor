@@ -9,7 +9,6 @@
       "noNotation": "Songsterr: no hay notación para la pista {track}",
       "noTracks": "No hay pistas elegidas",
       "clipNotFound": "El clip no está en esta canción",
-      "chooseFileAgain": "Vuelve a elegir el archivo de audio",
       "noBarGrid": "El clip no tiene una cuadrícula de compases utilizable",
       "tracksDoNotFit": "Las pistas {tracks} tienen distinta afinación o cejilla y no pueden ser una sola parte"
     },

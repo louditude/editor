@@ -4,6 +4,8 @@ import { scoreService } from "@/services/ScoreService";
 import { importTrackToProject } from "@/services/ScoreImportService";
 import { applyPsarcSyncPoints as computeSyncPoints } from "@/services/psarc-sync-points";
 import { coverToPngDataUrl, applyCoverColorsToLights } from "@/services/AlbumLookupService";
+import { lightsFromSections } from "@/utils/lights";
+import { songSections } from "@/utils/songSections";
 import { makeAutoPreview } from "@/services/PreviewService";
 import { buildSongsterrPresets } from "@/songsterr/tones";
 import { refreshSongLength } from "@/services/SongLengthService";
@@ -25,12 +27,12 @@ const KIND_BY_TYPE = {
  * third into the song when no chorus is marked. Songsterr ships no preview, and
  * the song selector plays nothing without one. Never fails the import.
  *
- * @param {Blob} audioFile - the full recording (project timeline = recording time)
+ * @param {Blob[]} audioFiles - the full recording, or the song's tracks (mixed first); project timeline = recording time
  * @param {number} durationSeconds
  */
-async function applyAutoPreview(audioFile, durationSeconds) {
+async function applyAutoPreview(audioFiles, durationSeconds) {
   try {
-    const { file, start, fromChorus } = await makeAutoPreview([audioFile], durationSeconds);
+    const { file, start, fromChorus } = await makeAutoPreview(audioFiles, durationSeconds);
     projectStore.setPreviewAudio(file);
     console.log("[songsterr-import] preview generated", { start, fromChorus });
   } catch (error) {
@@ -105,18 +107,24 @@ async function applyAlbumAndCover(prepared) {
  *   one entry per part; several partIds = tracks merged note by note (piano hands, split drums);
  *   guitars and basses merged by bars are one track here (barMerge.js). `hands`: the hand picked per track of a
  *   keys part ("R" / "L" / null, same order as `partIds`; ImportSongsterr.vue)
+ * @param {Array<{ file: File, name: string }>|null} [params.audioFiles] - "Use my audio files"
+ *   (ImportSongsterr.vue), in track order: one file is the "Full song", several keep their names (stems).
+ *   Null: the downloaded recording (`prepared.mp3Bytes`)
  * @param {import('@/platform/types.js').PsarcImportHooks} [params.hooks] - `$platform.psarcImport`
  * @param {(message: string) => void} [params.onProgress]
- * @returns {Promise<{ mixFile: File, songKey: string, chords: object }>} the "Full song" track (input of a
- *   stem split) and the chord pass summary (src/services/chords: App asks whether found chords stay)
+ * @returns {Promise<{ mixFile: File|null, songKey: string, chords: object }>} the "Full song" track (input of a
+ *   stem split; null with several own tracks) and the chord pass summary (src/services/chords: App asks whether
+ *   found chords stay)
  */
 export async function importSongsterr({
   prepared,
   parts,
+  audioFiles = null,
   hooks = {},
   onProgress = () => {},
 }) {
-  if (!prepared?.gpBytes || !prepared?.mp3Bytes) {
+  const ownFiles = Array.isArray(audioFiles) ? audioFiles.filter((entry) => entry?.file instanceof Blob) : [];
+  if (!prepared?.gpBytes || (!ownFiles.length && !prepared?.mp3Bytes)) {
     throw new Error(t("songsterr.errors.nothingPrepared"));
   }
   if (!Array.isArray(parts) || parts.length === 0) {
@@ -139,17 +147,24 @@ export async function importSongsterr({
   await applyAlbumAndCover(prepared);
 
   const songKey = `songsterr_${song?.songId ?? "song"}`;
-  const mp3Blob = new Blob([prepared.mp3Bytes], { type: "audio/mpeg" });
-  const audioFile = new File([mp3Blob], `${songKey}_full.mp3`, { type: "audio/mpeg" });
-
-  // Saved into the song: stays English (docs/architecture/localization.md).
-  projectStore.addAudio(audioFile, "Full song");
+  // The recording: the download, or the user's own file(s) as they are (the save encodes them to Ogg).
+  let audioFile = null;
+  if (ownFiles.length > 1) {
+    // The song's tracks, in the order of the list; the names are the author's (song data, not translated).
+    ownFiles.forEach((entry, index) => projectStore.addAudio(entry.file, String(entry.name || "").trim() || `Track ${index + 1}`));
+  } else {
+    audioFile = ownFiles.length
+      ? ownFiles[0].file
+      : new File([new Blob([prepared.mp3Bytes], { type: "audio/mpeg" })], `${songKey}_full.mp3`, { type: "audio/mpeg" });
+    // Saved into the song: stays English (docs/architecture/localization.md).
+    projectStore.addAudio(audioFile, "Full song");
+  }
   const { seconds: songSeconds } = await refreshSongLength();
-  if (hooks.onAfterMainAudioImported) {
+  if (audioFile && hooks.onAfterMainAudioImported) {
     await hooks.onAfterMainAudioImported({
       songKey,
       audioFile,
-      mp3Blob,
+      mp3Blob: audioFile,
       cutSilence: false,
       twoFilesMode: false,
     });
@@ -237,7 +252,11 @@ export async function importSongsterr({
 
   addSongsterrLyrics(prepared.lyrics, scoreBarStarts, prepared.measureStarts, []);
 
+  // The lights cut at the song's sections, primary and secondary swapped in a chorus (owner, 2026-11-14)
+  const sections = songSections(projectStore.getInstruments());
+  if (sections.length > 1) projectStore.updateMeta({ lights: lightsFromSections(projectStore.getMetaSnapshot().lights, sections) });
+
   onProgress(t("songsterr.progress.cuttingPreview"));
-  await applyAutoPreview(audioFile, songSeconds ?? clip?.endsAt);
+  await applyAutoPreview(audioFile ? [audioFile] : ownFiles.map((entry) => entry.file), songSeconds ?? clip?.endsAt);
   return { mixFile: audioFile, songKey, chords };
 }

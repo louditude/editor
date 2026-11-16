@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - architecture/project-store.md
   - getting-started.md
-last_verified: 2026-11-12 @ 915441f
+last_verified: 2026-11-15 @ 510595f (+ uncommitted: songsterr:pick-audio removed)
 ---
 
 # Process Model, Editions & Platform Adapters
@@ -120,10 +120,9 @@ IPC surface (`window.musicEditorShell` → channel):
 | `songsterr.installYtDlp()` | `songsterr:install-ytdlp` | `{ ok, file }`, the copy checked to start; progress on `songsterr:progress`. `songsterr.prepare` fetches a missing tool itself (`ensureYouTubeTools`) |
 | `songsterr.installFfmpeg()` | `songsterr:install-ffmpeg` | `{ ok, file }`: FFmpeg from the pinned `imageio-ffmpeg` wheel into `~/.cache/music-editor/tools/`; progress on `songsterr:progress` |
 | `songsterr.cancelPrepare()` | `songsterr:cancel-prepare` | `{ ok }`; the running `prepare` returns `{ ok: false, cancelled: true }` |
-| `songsterr.pickAudioFile()` | `songsterr:pick-audio` | `{ ok, file, name }` from the native open dialog, `file: null` when cancelled; main remembers the path, `prepare` reads only picked files |
 | `songsterr.overview(url)` | `songsterr:overview` | `{ ok, overview }`: song, tracks, suggested parts, clips |
 | `songsterr.compareTracks(songId)` | `songsterr:compare-tracks` | `{ ok, tracks }`: the song's guitars and basses bar by bar (`flows/import-songsterr.md`, Tracks merged by bars); `{ ok: false, cancelled: true }` when a new comparison, Import or Cancel stopped it |
-| `songsterr.prepare(payload)` | `songsterr:prepare` | payload `{ songId, partIds, barMerges?, videoId, audio: { source: 'youtube', cookiesFromBrowser? } \| { source: 'file', file } }`; returns `{ ok, song, gpBytes, mp3Bytes, measureStarts, sync, album, cover, audioSource, clip, tracks, lyrics, warnings }`; progress on `songsterr:progress` |
+| `songsterr.prepare(payload)` | `songsterr:prepare` | payload `{ songId, partIds, barMerges?, videoId, audio: { source: 'youtube', cookiesFromBrowser? } \| { source: 'file' } }`; returns `{ ok, song, gpBytes, mp3Bytes, measureStarts, sync, album, cover, audioSource, clip, tracks, lyrics, warnings }`; progress on `songsterr:progress`. With `source: 'file'` nothing is downloaded and `mp3Bytes` is null: the user's own files stay in the renderer (`flows/import-songsterr.md`); `songsterr:pick-audio` was removed on 2026-11-15 |
 | `songsterr.onProgress(cb)` | `songsterr:progress` (main → renderer) | unsubscribe function |
 | `setHasProject(bool)` | `shell:set-has-project` (send) | — ; arms the close confirmation |
 | `setLanguage(code, texts)` | `shell:set-language` (send) | — ; the main process's dialogs / menus in the editor's language, `<userData>/editor-language.json` for the update window (`architecture/localization.md`) |

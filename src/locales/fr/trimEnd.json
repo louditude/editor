@@ -13,7 +13,7 @@
       "notes": "{count} note ({parts}) | {count} notes ({parts})",
       "lyricLines": "{count} ligne de paroles | {count} lignes de paroles",
       "presetChanges": "{count} changement de preset | {count} changements de preset",
-      "lightCues": "{count} effet de lumière | {count} effets de lumière",
+      "lightBlocks": "{count} bloc de lumière | {count} blocs de lumière",
       "bars": "{count} mesure | {count} mesures",
       "syncPoints": "{count} point de synchro | {count} points de synchro"
     },

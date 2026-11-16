@@ -12,7 +12,7 @@ import { INSTRUMENT_TYPE } from '../src/constants/instrumentTypes.js';
 
 const empty = {
   kind: null, title: '', artist: '', audioCount: 0, parts: [], syncPointCount: 0,
-  hasCover: false, hasPreview: false, lyricsCount: 0, lightCues: 0, splitAgain: false,
+  hasCover: false, hasPreview: false, lyricsCount: 0, lightBlocks: 0, splitAgain: false,
 };
 const ids = (snapshot) => songChecklistSteps({ ...empty, ...snapshot }).map((step) => step.id);
 const step = (snapshot, id) => songChecklistSteps({ ...empty, ...snapshot }).find((s) => s.id === id);

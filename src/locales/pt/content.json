@@ -2,7 +2,7 @@
   "content": {
     "clearSync": {
       "title": "Limpar todos os pontos de sincronização?",
-      "text": "O ponto de sincronização vai, e as notas, batidas e letras cronometradas pela partitura voltam para onde a partitura as colocou. Isto não pode ser desfeito. | Todos os pontos de sincronização {count} vão, e as notas, batidas e letras cronometradas pela partitura voltam para onde a partitura as colocou. Isto não pode ser desfeito.",
+      "text": "O ponto de sincronização vai, e as notas, batidas, letras cronometradas pela partitura, blocos de luz e trocas de preset voltam para onde a partitura as colocou. Isto não pode ser desfeito. | Todos os pontos de sincronização {count} vão, e as notas, batidas, letras cronometradas pela partitura, blocos de luz e trocas de preset voltam para onde a partitura as colocou. Isto não pode ser desfeito.",
       "keep": "Mantenha-o | Mantenha-os",
       "confirm": "Limpar sincronização"
     },

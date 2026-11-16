@@ -61,8 +61,8 @@
       },
       "lights": {
         "title": "Luzes de palco",
-        "hint": "Por padrão, as luzes pulsam com a batida. Adicione dicas para mudar as cores no refrão ou no solo.",
-        "action": "Editar luzes"
+        "hint": "Por padrão, as luzes pulsam com o ritmo. Divida as faixas de LUZES em blocos para mudar as cores no refrão ou no solo.",
+        "action": "Mostrar as luzes"
       }
     }
   }

@@ -46,8 +46,6 @@ contextBridge.exposeInMainWorld('musicEditorShell', {
     installYtDlp: () => ipcRenderer.invoke('songsterr:install-ytdlp'),
     installFfmpeg: () => ipcRenderer.invoke('songsterr:install-ffmpeg'),
     cancelPrepare: () => ipcRenderer.invoke('songsterr:cancel-prepare'),
-    /** Native open dialog for the "use my audio file" option. */
-    pickAudioFile: () => ipcRenderer.invoke('songsterr:pick-audio'),
     overview: (url) => ipcRenderer.invoke('songsterr:overview', { url }),
     compareTracks: (songId) => ipcRenderer.invoke('songsterr:compare-tracks', { songId }),
     prepare: (payload) => ipcRenderer.invoke('songsterr:prepare', payload),

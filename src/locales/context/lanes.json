@@ -3,7 +3,8 @@
     "sections": {
       "audio": "Section caption over the audio track lanes, shown in capitals.",
       "parts": "Section caption over the instrument part lanes, shown in capitals. Also quoted in content.notices.pickPartFirst. \"Part\" = a playable instrument part (guitar, bass, keys, drums).",
-      "lyrics": "Section caption over the lyrics lanes, shown in capitals."
+      "lyrics": "Section caption over the lyrics lanes, shown in capitals.",
+      "lights": "Section heading above the three stage-light lanes, shown in capitals."
     },
     "addTrack": "Tiny button next to the AUDIO caption: adds an audio track. Keep short.",
     "importPart": "Tiny button next to the PARTS caption: imports an instrument part from a score file. Keep short.",

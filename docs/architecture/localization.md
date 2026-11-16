@@ -17,7 +17,7 @@ related:
   - architecture/process-model.md
   - architecture/updates.md
   - architecture/stem-engine.md
-last_verified: 2026-11-12 @ 915441f
+last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
 ---
 
 # Localization (the editor's languages)
@@ -42,7 +42,7 @@ The switch is live: every text comes from `$t` in templates or computed properti
 
 ## Messages
 
-- `src/locales/<lang>/<namespace>.json`, each holding `{ "<namespace>": { ... } }` (namespaces per area: `header`, `transport`, `lanes`, `checklist`, `editPart`, `pianoPart`, `importSongsterr`, `newSong`, `partTracks`, `stems`, `mergeTracks`, `splitByNotes`, `chords`, `errors`, …; `common` for shared words). `src/i18n/index.js` merges them per language (`import.meta.webpackContext`: the package is an ES module, so webpack's `require.context` is not defined). English: 859 messages (2026-11-12).
+- `src/locales/<lang>/<namespace>.json`, each holding `{ "<namespace>": { ... } }` (namespaces per area: `header`, `transport`, `lanes`, `checklist`, `editPart`, `pianoPart`, `importSongsterr`, `newSong`, `partTracks`, `stems`, `mergeTracks`, `splitByNotes`, `chords`, `errors`, …; `common` for shared words). `src/i18n/index.js` merges them per language (`import.meta.webpackContext`: the package is an ES module, so webpack's `require.context` is not defined). English: 908 messages (2026-11-14: `presetLane`, lights By song sections).
 - `src/locales/context/<namespace>.json`: translator notes, same keys (where a text shows, what a word means, tight places). Not loaded by the app.
 - vue-i18n 11, composition mode with `$t` injected. A key missing in a language shows English (`fallbackLocale`, no console warning).
 - **Plurals**: forms are the language's CLDR categories in order, `one | other` for en / de / es / fr / pt (es / fr "many" → other), `one | few | many` for uk / ru (`pluralRule`); ja / zh-Hans use one `other` branch; `$t(key, n)` or `$t(key, { n, name }, n)`.

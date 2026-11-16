@@ -1,0 +1,17 @@
+{
+  "presetLane": {
+    "title": "Presets",
+    "blockCount": "{count} Block | {count} Blöcke",
+    "blocksPicked": "{count} Block | {count} Blöcke",
+    "plays": "Spielt",
+    "usePreset": "{name} in den gewählten Blöcken spielen",
+    "split": "Teilen",
+    "splitHint": "Am Abspielkopf teilen (S)",
+    "remove": "Löschen",
+    "removeHint": "Der Block davor spielt über seine Zeit weiter (Entf)",
+    "nothingToSplit": "Unter dem Abspielkopf ist kein Preset-Block zum Teilen.",
+    "atSections": "Ein Wechsel an jedem Songteil (Intro, Strophe, Refrain...): jeder behält das Preset, das dort spielt",
+    "atSectionsDone": "{count} neuer Wechsel an einem Songteil. | {count} neue Wechsel an den Songteilen.",
+    "atSectionsNone": "Keine neuen Wechsel: jeder Songteil beginnt schon einen."
+  }
+}

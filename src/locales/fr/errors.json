@@ -9,7 +9,6 @@
       "noNotation": "Songsterr : pas de notation pour la piste {track}",
       "noTracks": "Aucune piste choisie",
       "clipNotFound": "Clip introuvable dans ce morceau",
-      "chooseFileAgain": "Choisissez de nouveau le fichier audio",
       "noBarGrid": "Le clip n’a pas de grille de mesures utilisable",
       "tracksDoNotFit": "Les pistes {tracks} ont des accordages ou des capodastres différents et ne peuvent pas former une seule partie"
     },

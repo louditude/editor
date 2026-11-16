@@ -9,7 +9,6 @@
       "noNotation": "Songsterr: トラック {track} の表記なし",
       "noTracks": "トラックが選択されていません",
       "clipNotFound": "この曲にはクリップが見つかりません",
-      "chooseFileAgain": "音声ファイルを再度選択します",
       "noBarGrid": "クリップには使用可能な小節 グリッドがありません",
       "tracksDoNotFit": "トラック {tracks} はチューニングまたはカポが異なるため、1 つのパートとして使用することはできません"
     },

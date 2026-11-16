@@ -106,7 +106,7 @@ export default {
         const parts = removed.parts.filter((part) => part.notes).map((part) => `${part.name} ${part.notes}`).join(", ");
         items.push(this.$t("trimEnd.items.notes", { count: removed.notes, parts }, removed.notes));
       }
-      const counted = [["lyricLines", removed.lyricLines], ["presetChanges", removed.presetChanges], ["lightCues", removed.lightCues], ["bars", removed.bars], ["syncPoints", removed.syncPoints]];
+      const counted = [["lyricLines", removed.lyricLines], ["presetChanges", removed.presetChanges], ["lightBlocks", removed.lightBlocks], ["bars", removed.bars], ["syncPoints", removed.syncPoints]];
       for (const [key, count] of counted) {
         if (count) items.push(this.$t(`trimEnd.items.${key}`, { count }, count));
       }

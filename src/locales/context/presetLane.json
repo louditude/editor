@@ -1,0 +1,17 @@
+{
+  "presetLane": {
+    "title": "Name of a part's preset lane (under the part's lane in PARTS): its sound presets as blocks. Short.",
+    "blockCount": "Under the preset lane's name: how many blocks (preset switches) it has.",
+    "blocksPicked": "Preset panel title after the part name when several preset blocks are picked.",
+    "plays": "Label before the part's preset buttons in the preset panel: the preset the picked blocks play.",
+    "usePreset": "Tooltip of a preset button: the picked blocks play that preset. {name} is the preset's name (song data).",
+    "split": "Button: split the picked preset block at the playhead.",
+    "splitHint": "Tooltip of Split; S is a key.",
+    "remove": "Button: delete the picked preset blocks.",
+    "removeHint": "Tooltip of Delete: the block before a deleted one plays on over its time. Delete is a key.",
+    "nothingToSplit": "Notice: S or Split with no preset block under the playhead.",
+    "atSections": "Tooltip of the button in a preset lane's head: a preset switch at the start of every song section (Intro, Verse, Chorus are the section names of the score, keep them).",
+    "atSectionsDone": "Notice after that button; {count} = new switches (at least one).",
+    "atSectionsNone": "Notice after that button when every section already starts a switch."
+  }
+}

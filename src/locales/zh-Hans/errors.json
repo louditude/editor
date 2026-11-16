@@ -9,7 +9,6 @@
       "noNotation": "Songsterr：轨道 {track} 没有符号",
       "noTracks": "未选择曲目",
       "clipNotFound": "在这首歌中找不到剪辑",
-      "chooseFileAgain": "再次选择音频文件",
       "noBarGrid": "该剪辑没有可用的条形网格",
       "tracksDoNotFit": "曲目 {tracks} 具有不同的调音或变调夹，不能成为一个声部"
     },

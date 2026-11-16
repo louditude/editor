@@ -7,6 +7,8 @@
  * required steps left, tests/song-checklist.js checks the rules.
  */
 
+import { countLightBlocks } from "../utils/lights.js";
+
 /** What audio a song is made from (New song's first question). */
 export const SONG_KINDS = Object.freeze(["stems", "split", "single"]);
 
@@ -59,7 +61,7 @@ export function readChecklistSnapshot(store) {
     hasCover: Boolean(store.getCoverImage()),
     hasPreview: Boolean(store.getPreviewAudio()),
     lyricsCount: store.getLyricsTracks().length,
-    lightCues: Object.values(lights).reduce((sum, track) => sum + (track?.color_timeline?.length || 0), 0),
+    lightBlocks: countLightBlocks(lights),
     // Only a guitar split reads the notes; the six stems do not depend on them.
     splitAgain: Boolean(source?.splitGuitars) && audioCount > 1 && source.beatsKey !== beatsKey(store.getBeats()),
   };
@@ -93,7 +95,7 @@ export function songChecklistSteps(snapshot) {
     // The preview is cut at save when none was picked (src/services/PreviewService.js).
     { id: "cover", optional: true, done: Boolean(s.hasCover && s.hasPreview) },
     { id: "lyrics", optional: true, done: s.lyricsCount > 0 },
-    { id: "lights", optional: true, done: s.lightCues > 3 },
+    { id: "lights", optional: true, done: s.lightBlocks > 3 },
   );
   return steps;
 }

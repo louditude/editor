@@ -1,0 +1,17 @@
+{
+  "presetLane": {
+    "title": "Presets",
+    "blockCount": "{count} block | {count} blocks",
+    "blocksPicked": "{count} block | {count} blocks",
+    "plays": "Plays",
+    "usePreset": "Play {name} in the picked blocks",
+    "split": "Split",
+    "splitHint": "Split at the playhead (S)",
+    "remove": "Delete",
+    "removeHint": "The block before plays on over its time (Delete)",
+    "nothingToSplit": "No preset block under the playhead to split.",
+    "atSections": "A switch at every song section (Intro, Verse, Chorus...): each keeps the preset that plays there",
+    "atSectionsDone": "{count} new switch, at a song section. | {count} new switches, at the song sections.",
+    "atSectionsNone": "No new switches: every section already starts one."
+  }
+}

@@ -61,8 +61,8 @@
       },
       "lights": {
         "title": "Luces del escenario",
-        "hint": "Por defecto, las luces laten con el pulso. Añade cambios de luz para variar los colores en el estribillo o en el solo.",
-        "action": "Editar luces"
+        "hint": "Por defecto las luces laten con el ritmo. Divide las pistas de LUCES en bloques para cambiar los colores en el estribillo o el solo.",
+        "action": "Mostrar las luces"
       }
     }
   }

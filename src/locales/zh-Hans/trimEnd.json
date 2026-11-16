@@ -13,7 +13,7 @@
       "notes": "{count} 个音符（{parts}）",
       "lyricLines": "{count} 行歌词",
       "presetChanges": "{count} 次预设切换",
-      "lightCues": "{count} 个灯光提示",
+      "lightBlocks": "{count} 个灯光块",
       "bars": "{count} 个小节",
       "syncPoints": "{count} 个同步点"
     },

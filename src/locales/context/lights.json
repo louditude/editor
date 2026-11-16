@@ -1,48 +1,55 @@
 {
   "lights": {
-    "title": "Title of the Lights dialog, where the song's stage-light cues are edited.",
     "tracks": {
-      "primary": "Name of the main stage-light group (one of three light columns). Short heading.",
-      "secondary": "Name of the second stage-light group. Short heading.",
-      "accent": "Name of the third stage-light group, used for accents. Short heading."
+      "primary": "Name of the main stage-light channel (a lane on the LIGHTS section and a heading in the panel). Short.",
+      "secondary": "Name of the second stage-light channel. Short.",
+      "accent": "Name of the third stage-light channel, used for accents. Short."
     },
-    "color": "Heading above the light's base color picker.",
-    "timeline": "Heading of the list of timed light cues (color / effect changes at a given second).",
-    "timeSeconds": "Field label: the time in the song, in seconds, when the cue starts.",
-    "newTimeSeconds": "Field label: the time for the cue that is about to be added.",
-    "source": "Field label: what drives the light in this cue (constant, pulsating, audio volume). Short.",
-    "sourceOption": "Field label: the option for the chosen source (speed, beats, audio track). Short.",
-    "brightness": "Slider label: brightness of the light in this cue.",
-    "percent": "Brightness value in percent. Use the language's usual spacing before %.",
-    "removeCue": "Tooltip of the delete button on one light cue.",
-    "addCue": "Button that adds a new timed light cue.",
-    "usePlaybackTime": "Button: take the time from the audio player below as the new cue's time.",
+    "palette": "Label before the song's colour swatches under the LIGHTS lanes: every colour used by a light block, once.",
+    "useColor": "Tooltip of a colour swatch: puts that colour on the picked light blocks. {hex} is a colour code like #FF0000.",
+    "pickColor": "Tooltip of a song colour swatch while no block is picked: picks every light block in that colour. {hex} is a colour code like #FF0000.",
+    "customColor": "Tooltip of the button that opens a colour picker; the picked light blocks take the colour as it moves.",
+    "fromCover": "Small button: take the palette colours from the song's cover picture.",
+    "fromSections": "Button in the LIGHTS section header: cut the lights at the song's sections. Short.",
+    "fromSectionsHint": "Tooltip of that button. Intro, Verse, Chorus are the score's section names (keep them); Primary and Secondary are the light channel names (lights.tracks).",
+    "fromSectionsDone": "Notice after that button; {count} = sections.",
+    "hint": "Help text under the LIGHTS lanes while no light block is picked: how to add, move, split, pick and delete blocks, and that the song colours are the blocks' colours. S, Shift and Delete are keys.",
+    "blocksPicked": "Panel heading when several light blocks are picked.",
+    "blockCount": "Under a light lane's name: how many blocks the lane has.",
+    "songEnd": "Shown as the end time of a light block that lasts to the end of the song.",
+    "source": "Field label: how the light of the block behaves (steady, pulsing, on the beat, following an audio track, off). Short.",
+    "sourceOption": "Field label: the option for the chosen behaviour (speed, which beats, which audio track). Short.",
+    "brightness": "Slider label: brightness of the block's light.",
+    "fade": "Slider label: how long the block's light takes to come in (fade in). Short.",
+    "fadeHint": "Tooltip of the fade slider.",
+    "seconds": "A duration in seconds; {value} is the number. Use the usual short unit.",
+    "cut": "Value of the fade slider at 0: the light changes at once, no fade. One short word.",
+    "split": "Button: split the light blocks at the playhead.",
+    "splitHint": "Tooltip of the Split button; S is the keyboard key.",
+    "remove": "Button: delete the picked light blocks.",
+    "nothingToSplit": "Message when Split finds no light block under the playhead.",
     "audioFallback": "Name for an audio track that has no description, with its number.",
     "sources": {
-      "disabled": "Light source option: the light is off.",
-      "constant": "Light source option: the light stays on without changes.",
-      "pulsating": "Light source option: the light pulses at a chosen speed.",
-      "pulsatingBpm": "Light source option: the light pulses with the song's beat. BPM = beats per minute, keep as is.",
-      "audioChannel": "Light source option: brightness follows the volume of one audio track of the song.",
-      "outputVolume": "Light source option: brightness follows the overall volume of the song."
+      "constant": "Light behaviour: stays on without changes.",
+      "pulse": "Light behaviour: pulses at a chosen speed.",
+      "beat": "Light behaviour: flashes on the song's beats.",
+      "track": "Light behaviour: brightness follows the volume of one audio track of the song.",
+      "off": "Light behaviour: the light is off."
     },
     "speeds": {
       "verySlow": "Pulse speed option (from slowest to fastest).",
-      "slower": "Pulse speed option, between Very Slow and Slow.",
-      "slow": "Pulse speed option.",
-      "medium": "Pulse speed option.",
-      "fast": "Pulse speed option.",
-      "faster": "Pulse speed option, between Fast and Very Fast.",
-      "veryFast": "Pulse speed option (fastest)."
+      "slower": "Pulse speed option (from slowest to fastest).",
+      "slow": "Pulse speed option (from slowest to fastest).",
+      "medium": "Pulse speed option (from slowest to fastest).",
+      "fast": "Pulse speed option (from slowest to fastest).",
+      "faster": "Pulse speed option (from slowest to fastest).",
+      "veryFast": "Pulse speed option (from slowest to fastest)."
     },
     "beats": {
-      "every": "Pulse option: the light pulses on every beat of the bar.",
-      "odd": "Pulse option: on beats 1 and 3 of the bar.",
-      "even": "Pulse option: on beats 2 and 4 of the bar."
-    },
-    "preview": {
-      "title": "Heading of the audio player used to pick cue times.",
-      "track": "Select label: the audio track played in the preview player."
+      "every": "Which beats flash: all of them.",
+      "odd": "Which beats flash: the 1st and 3rd beat of each bar.",
+      "even": "Which beats flash: the 2nd and 4th beat of each bar.",
+      "downbeat": "Which beats flash: only the first beat of each bar."
     }
   }
 }

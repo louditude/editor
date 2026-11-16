@@ -1,35 +1,40 @@
 {
   "lights": {
-    "title": "Licht",
-    "intro": "Richte Haupt-, Zweit- und Akzentlicht ein. Leg fest, wie jede Lichtgruppe reagiert, und füge zeitgesteuerte Farbwechsel hinzu.",
     "tracks": {
       "primary": "Hauptlicht",
       "secondary": "Zweitlicht",
       "accent": "Akzentlicht"
     },
-    "color": "Farbe",
-    "colorHint": "Nur der Farbton zählt: Das Spiel lässt ihn in voller Farbe leuchten. Wie hell, legst du bei jedem Lichtwechsel mit der Helligkeit fest.",
-    "timeline": "Farb-Zeitleiste",
-    "timelineHint": "Füge Einträge mit einer Zeit in Sekunden hinzu und wähle eine Farbe. Die Einträge laufen in aufsteigender Reihenfolge ab.",
-    "timeSeconds": "Zeit (Sekunden)",
-    "newTimeSeconds": "Neue Zeit (Sekunden)",
-    "source": "Quelle",
+    "palette": "Farben des Songs",
+    "useColor": "{hex} für die gewählten Blöcke",
+    "pickColor": "Alle Blöcke in {hex} auswählen",
+    "customColor": "Beliebige Farbe",
+    "fromCover": "Farben aus dem Cover",
+    "fromSections": "Nach Songteilen",
+    "fromSectionsHint": "Ein Block pro Songteil (Intro, Strophe, Refrain...) auf jeder Spur, mit dem Licht, das dort jetzt ist; im Refrain tauschen Haupt und Zweit die Farben",
+    "fromSectionsDone": "Das Licht ist an {count} Songteil geteilt. | Das Licht ist an {count} Songteilen geteilt.",
+    "hint": "Zieh auf einer Spur, um einen Block anzulegen; zieh einen Block oder seine Kanten, um ihn zu verschieben; Doppelklick teilt einen Block. Klick auf einen Block, um Farbe und Licht einzustellen (Shift wählt mehrere). S teilt die Spuren am Abspielkopf, Entf löscht die gewählten Blöcke. Die Farben des Songs sind die Farben aller Blöcke: Klick auf eine wählt alle Blöcke in ihr, um sie zusammen zu ändern. Esc oder ein Klick in eine Lücke hebt die Auswahl auf.",
+    "blocksPicked": "{count} Block | {count} Blöcke",
+    "blockCount": "{count} Block | {count} Blöcke",
+    "songEnd": "Songende",
+    "source": "Licht",
     "sourceOption": "Option",
-    "sourceOptionHint": "Wähle einen vorgeschlagenen Wert oder gib einen eigenen ein.",
     "brightness": "Helligkeit",
-    "percent": "{value} %",
-    "removeCue": "Lichtwechsel entfernen",
-    "noCues": "Noch keine Farbwechsel.",
-    "addCue": "Farbwechsel hinzufügen",
-    "usePlaybackTime": "Aktuelle Wiedergabezeit verwenden",
-    "audioFallback": "Audio {n}",
+    "fade": "Einblenden",
+    "fadeHint": "Wie lange der Block braucht, um aus dem Block davor zu kommen, oder nach einer Lücke aus dem Dunkel",
+    "seconds": "{value} s",
+    "cut": "harter Schnitt",
+    "split": "Teilen",
+    "splitHint": "Am Abspielkopf teilen (S)",
+    "remove": "Löschen",
+    "nothingToSplit": "Unter dem Abspielkopf liegt kein Lichtblock zum Teilen.",
+    "audioFallback": "Spur {n}",
     "sources": {
-      "disabled": "Aus",
-      "constant": "Konstant",
-      "pulsating": "Pulsierend",
-      "pulsatingBpm": "Pulsierend nach BPM",
-      "audioChannel": "Lautstärke einer Audiospur",
-      "outputVolume": "Gesamtlautstärke des Songs"
+      "constant": "Gleichmäßig",
+      "pulse": "Pulsieren",
+      "beat": "Im Takt",
+      "track": "Folgt einer Spur",
+      "off": "Aus"
     },
     "speeds": {
       "verySlow": "Sehr langsam",
@@ -42,21 +47,9 @@
     },
     "beats": {
       "every": "Jeder Schlag",
-      "odd": "Jeder ungerade Schlag (1,3)",
-      "even": "Jeder gerade Schlag (2,4)"
-    },
-    "preview": {
-      "title": "Audio-Vorschau",
-      "hint": "Wähle eine Audiospur und spiel sie ab, um genaue Zeitpunkte für deine Lichtwechsel zu erfassen.",
-      "track": "Audiospur für die Vorschau",
-      "noTracks": "Keine Audiospuren verfügbar",
-      "noTracksHint": "Lade Audiospuren ins Projekt, um die Vorschau abspielen zu können."
-    },
-    "errors": {
-      "negativeTime": "Gib als Zeit eine Zahl ab 0 ein.",
-      "pastSongEnd": "Der Song ist {seconds} s lang: Wähle eine frühere Zeit.",
-      "noTrackForCapture": "Wähle eine Audiospur, um die Zeit zu erfassen.",
-      "playerNotReady": "Der Audioplayer ist nicht bereit."
+      "odd": "Schläge 1 und 3",
+      "even": "Schläge 2 und 4",
+      "downbeat": "Erster Schlag im Takt"
     }
   }
 }

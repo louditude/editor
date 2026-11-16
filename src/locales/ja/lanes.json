@@ -3,7 +3,8 @@
     "sections": {
       "audio": "オーディオ",
       "parts": "パート",
-      "lyrics": "歌詞"
+      "lyrics": "歌詞",
+      "lights": "ライト"
     },
     "addTrack": "トラックを追加",
     "importPart": "パートを読み込む",

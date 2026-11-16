@@ -3,7 +3,8 @@
     "sections": {
       "audio": "音频",
       "parts": "声部",
-      "lyrics": "歌词"
+      "lyrics": "歌词",
+      "lights": "灯光"
     },
     "addTrack": "添加曲目",
     "importPart": "导入声部",

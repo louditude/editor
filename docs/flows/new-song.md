@@ -4,6 +4,9 @@ type: workflow
 status: stable
 code:
   - src/components/Modals/NewSong.vue
+  - src/components/AudioFileList.vue
+  - src/utils/audioFileRows.js
+  - tests/audio-file-rows.js
   - src/components/Modals/IntroModal.vue
   - src/components/SongChecklist.vue
   - src/components/Modals/PartTracks.vue
@@ -28,7 +31,7 @@ related:
   - flows/sync-points.md
   - flows/import-songsterr.md
   - flows/export.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-15 @ 510595f (+ uncommitted AudioFileList)
 ---
 
 # New Song (from your own audio)
@@ -57,6 +60,7 @@ last_verified: 2026-11-09 @ 72c5d73
    - `stems`: one row per file with an editable track name (the game shows it), the file name and its length, a remove cross, "n of 8 tracks". Names come from the file names without what all of them share (`trackNamesFromFiles`: "Radiohead - Creep - Drums.wav" → "Drums"); a name typed by the user is kept when files are added or removed. The handle at the left of a row drags it up or down (from 2 rows; pointer events with capture, so a row on the move is not a file to the drop area); the list's order is the order of the audio tracks in the song. Next needs 2–8 readable files, each with a name. One file only: "Add the other tracks too…" (the one-file choices are for that). Lengths more than 2 s apart: a warning only ("check that they come from the same mix").
    - `split` / `single`: one file; the track is named **Full song**, like the imports' mix.
    - Files that are not audio are skipped and listed; an unreadable file blocks Next until removed.
+   - The drop area and the rows are `AudioFileList.vue` (`v-model:rows`; rules in `src/utils/audioFileRows.js`, `tests/audio-file-rows.js`), shared with the Songsterr import's **Use my audio files** since 2026-11-15 (`flows/import-songsterr.md`); its texts stay under `newSong.files.*`.
 3. **Song title and artist.** Prefilled from the file names (`songFromFileNames`: "Artist - Title", "03 - Artist - Title"; with several files, what their names share), unless the user typed over them. As soon as both are set the album, year and cover are looked up (700 ms after the typing stops): `findAlbumAndCover` (`AlbumLookupService.js`) runs the Songsterr import's decision (`album-lookup.js`: iTunes + MusicBrainz / Cover Art Archive, Deezer only outside a page) with a 20 s limit and makes the cover a 512 px PNG. Found: the cover, "Album (year)", "Not this one" drops it. Not found: the cover can be added later in Song info.
 4. **Create song** adds the tracks in their order, sets title, artist, album, year and cover, gives the stage lights the cover's colours (`applyCoverColorsToLights`, as the imports do) and measures the song length. `App.newSongCreated` then hides the start page and picks the first track once the lanes exist (the lanes draw a waveform only when the active track changes after they mount).
 

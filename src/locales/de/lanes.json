@@ -3,7 +3,8 @@
     "sections": {
       "audio": "Audio",
       "parts": "Parts",
-      "lyrics": "Songtext"
+      "lyrics": "Songtext",
+      "lights": "Licht"
     },
     "addTrack": "Neue Spur",
     "importPart": "Part importieren",

@@ -189,23 +189,12 @@
             <v-radio :label="$t('importSongsterr.audioFromFile')" value="file"></v-radio>
           </v-radio-group>
 
+          <!-- One file (the mix) or the song's tracks, dropped or chosen, in the order they become audio tracks -->
           <template v-if="audioSource === 'file'">
-            <div class="d-flex align-center mt-2">
-              <v-text-field
-                :model-value="audioFileName"
-                :label="$t('importSongsterr.audioFile')"
-                :placeholder="$t('importSongsterr.notChosen')"
-                prepend-inner-icon="mdi-file-music-outline"
-                density="compact"
-                readonly
-                hide-details
-                :disabled="loading"
-              ></v-text-field>
-              <v-btn class="ml-2" variant="tonal" :disabled="loading" @click="pickAudioFile">{{ $t("importSongsterr.choose") }}</v-btn>
-            </div>
-            <p class="text-caption text-medium-emphasis mt-1">
-              {{ $t("importSongsterr.audioFileHint") }}
+            <p class="text-caption text-medium-emphasis mt-2 mb-2">
+              {{ $t("importSongsterr.audioFileHint", { max: maxAudioTracks }) }}
             </p>
+            <AudioFileList v-model:rows="audioRows" multiple :max-tracks="maxAudioTracks" :disabled="loading" />
           </template>
 
           <AdvancedSection v-else>
@@ -288,6 +277,9 @@ import { getSongsterrBridge, isElectronStemSplitAvailable } from '@/platform/ele
 import { INSTRUMENT_TYPE } from '@/constants/instrumentTypes';
 import AdvancedSection from '@/components/AdvancedSection.vue';
 import StemMoveOptions from '@/components/StemMoveOptions.vue';
+import AudioFileList from '@/components/AudioFileList.vue';
+import { MAX_GAME_AUDIO_TRACKS } from '@/constants/stemAudio';
+import { audioRowsReady } from '@/utils/audioFileRows';
 import { errorText, resultError } from '@/i18n/errors';
 import { markRaw } from 'vue';
 import { losesMost, mergesByBars, planBarMerge, suggestBarMerges, tracksFit } from '@/songsterr/barMerge';
@@ -345,7 +337,7 @@ function saveCookiesChoice(value) {
 const FEATURE_RANK = { official: 0, alternative: 1, backing: 2, solo: 3, playthrough: 4 };
 
 export default {
-  components: { AdvancedSection, StemMoveOptions },
+  components: { AdvancedSection, StemMoveOptions, AudioFileList },
   props: {
     visible: {
       type: Boolean,
@@ -376,8 +368,8 @@ export default {
       splitGuitars: isElectronStemSplitAvailable(),
       stemMoves: {},
       audioSource: 'youtube',
-      audioFile: null,
-      audioFileName: '',
+      /** "Use my audio files": AudioFileList's rows ({ id, file, name, autoName, seconds }), in track order. */
+      audioRows: [],
       cookiesFromBrowser: loadCookiesChoice(),
       unsubscribeProgress: null,
     };
@@ -387,8 +379,15 @@ export default {
     cookieItems() {
       return COOKIE_ITEMS.map((item) => (item.value ? item : { ...item, title: this.$t('importSongsterr.cookiesNone') }));
     },
+    maxAudioTracks() {
+      return MAX_GAME_AUDIO_TRACKS;
+    },
+    /** Own audio as several tracks: they are the stems already, nothing to split. */
+    ownTracks() {
+      return this.audioSource === 'file' && this.audioRows.length > 1;
+    },
     showStemSplitOption() {
-      return isElectronStemSplitAvailable();
+      return isElectronStemSplitAvailable() && !this.ownTracks;
     },
     /** Guitar parts being imported: "Split guitars by part" needs two or more. */
     guitarParts() {
@@ -520,7 +519,7 @@ export default {
       }));
     },
     canImport() {
-      if (this.audioSource === 'file' && !this.audioFile) return false;
+      if (this.audioSource === 'file' && !audioRowsReady(this.audioRows, { multiple: true, maxTracks: this.maxAudioTracks })) return false;
       return this.parts.length > 0 && !this.partsError && Boolean(this.videoId);
     },
   },
@@ -691,19 +690,6 @@ export default {
         this.installing = false;
       }
     },
-    async pickAudioFile() {
-      this.error = null;
-      try {
-        const result = await this.bridge().pickAudioFile();
-        if (!result?.ok) throw resultError(result, this.$t('importSongsterr.fileDialogFailed'));
-        if (result.file) {
-          this.audioFile = result.file;
-          this.audioFileName = result.name || result.file;
-        }
-      } catch (error) {
-        this.error = errorText(error);
-      }
-    },
     async loadOverview() {
       if (!this.url.trim() || this.loading) return;
       this.loading = true;
@@ -788,9 +774,10 @@ export default {
           partIds,
           barMerges,
           videoId: this.videoId,
+          // Own files stay here: the import adds them as they are (main reads no path of the renderer's).
           audio:
             this.audioSource === 'file'
-              ? { source: 'file', file: this.audioFile }
+              ? { source: 'file' }
               : { source: 'youtube', cookiesFromBrowser: this.cookiesFromBrowser || undefined },
         });
         if (prepared?.cancelled) return;
@@ -799,6 +786,11 @@ export default {
         this.$emit('confirm', {
           prepared,
           parts,
+          // One file is the "Full song"; several keep their names and the order of the list.
+          audioFiles:
+            this.audioSource === 'file'
+              ? this.audioRows.map((row) => ({ file: row.file, name: this.audioRows.length > 1 ? row.name.trim() : '' }))
+              : null,
           splitStems: this.showStemSplitOption && this.splitStems,
           splitGuitars: this.showStemSplitOption && this.splitStems && this.guitarParts.length >= 2 && this.splitGuitars,
           stemMoves: this.showStemSplitOption && this.splitStems ? this.stemMoves : {},
@@ -835,8 +827,7 @@ export default {
       this.splitGuitars = isElectronStemSplitAvailable();
       this.stemMoves = {};
       this.audioSource = 'youtube';
-      this.audioFile = null;
-      this.audioFileName = '';
+      this.audioRows = [];
       this.cookiesFromBrowser = loadCookiesChoice();
     },
   },

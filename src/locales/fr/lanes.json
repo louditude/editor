@@ -3,7 +3,8 @@
     "sections": {
       "audio": "Audio",
       "parts": "Parties",
-      "lyrics": "Paroles"
+      "lyrics": "Paroles",
+      "lights": "Lumières"
     },
     "addTrack": "Ajouter",
     "importPart": "Importer",

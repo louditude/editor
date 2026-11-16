@@ -22,7 +22,7 @@ related:
   - formats/preset-chain.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted)
+last_verified: 2026-11-13 @ 915441f (+ uncommitted light blocks, game ADR 0100)
 ---
 
 # Game Integration Contract
@@ -123,11 +123,12 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 
 | Editor value | Game behavior |
 |---|---|
-| `color` `#RRGGBB` | Parsed with `FColor::FromHex` (6 or 8 hex digits, else white), then used as a hue only: `UEffectsSubsystem::NormalizeLightHue` scales the brightest channel to 1 (2026-10-12; before, a dark color capped the lamps). Lamp intensity = cue `brightness` × the source. |
-| `source` `disabled` / `constant` / `puls` / `puls_bpm` / `audio_channel` | Implemented. `puls` param clamped 0–6; `puls_bpm` param clamped 0–3 (`"3"` = downbeat, game-only). |
-| `source` `output_volume` | Rewritten to `constant`. |
-| `time < 0` | Entry dropped. |
-| empty `color_timeline` | Track default timeline used. |
+| `<channel>.blocks[]` (since 2026-11-13, game ADR 0100) | `FLightBlock`s, sorted, overlaps cut, empty dropped (as `normalizeLightBlocks`). The block under the song time lights the channel; a gap is dark |
+| block `color` `#RRGGBB` | Parsed with `FColor::FromHex` (6 or 8 hex digits, else white), then used as a hue only: `UEffectsSubsystem::NormalizeLightHue` scales the brightest channel to 1. Lamp intensity = `brightness` × the source |
+| block `source` `disabled` / `constant` / `puls` / `puls_bpm` / `audio_channel` | Implemented. `puls` param clamped 0–6; `puls_bpm` 0–3 (`"3"` = downbeat). An unknown source = steady |
+| block `fade` | Linear RGB crossfade from the touching block before (it keeps its source) or from dark, `LightBlockFadeIn`. The editor's lanes draw the same (`src/utils/lights.js`) |
+| `start < 0`, `end <= start` | Block dropped |
+| no `blocks` (also the old `color_timeline` format) | The game's default for that channel; an empty `blocks` = dark |
 
 ## Identity & hashing
 

@@ -19,7 +19,7 @@ related:
   - flows/sync-points.md
   - integration/game-contract.md
   - reference/chord-names.md
-last_verified: 2026-11-12 @ 915441f
+last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
 ---
 
 # notesN.json (Arrangement Notes)
@@ -54,7 +54,7 @@ A group = all notes that start at the same time (all staves of the track are mer
 | `left`, `top`, `height` | number | always | Sheet v1 cursor box (CSS pixels of the old DOM capture, `top` minus 36 px for the `html5` engine; rows drift). Imports since 2026-09-30 write `0`: the sheet layout is `sheet{i}.json` (`formats/sheet-json.md`), matched to the groups by `originalTime`. |
 | `chordName` | string | where a chord starts | Chord name (`reference/chord-names.md`): the score's chord at or before this group, put on the first group at or after it (3 ms tolerance) and before the next chord, so a chord on a rest or a held note shows on the next note. A name repeated in the same bar is omitted. Keys parts name the sounding chord; a guitar off E standard or with a capo names its shape with the sounding chord in brackets, `G (F)`. ASCII only (`Bb`, `F#m7b5`). A bass other than the root follows a slash, found names included (`Gm/F`; in brackets too, `Em/D (Fm/Eb)`). Before 2026-11-06 the name sat only on its own beat's group and was lost on rests. |
 | `chordDetected` | bool | when `true` | The `chordName` was found from the notes, not written by a person. The game does not read it yet. |
-| `section` | string | bar has a section marker | `masterBar.section.text`. |
+| `section` | string | bar has a section marker | `masterBar.section.text`, on every group of the marked bar. The song's sections (`songSections`, `flows/preset-lanes.md` § Song sections) and the preview's first chorus come from it. |
 | `weight` | number | non-cursor groups | Visual weight: `1` single simple note equal to the previous single note, `3` chord or new simple note, `6` single non-simple note (bend/harmonic/slide). |
 | `hidden` | bool | when `true` | Repeated chord: not first in the bar, >1 note, same string/fret set as the previous group, all notes simple. Never on drum hits. |
 | `fretMute` | bool | when `true` | Chord (>1 note) where every note is `muted`. |

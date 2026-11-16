@@ -2,7 +2,7 @@
   "content": {
     "clearSync": {
       "title": "Effacer tous les points de synchro ?",
-      "text": "Le point de synchro est supprimé, et les notes, les temps et les paroles calées sur la partition reviennent là où la partition les plaçait. Action irréversible. | Les {count} points de synchro sont supprimés, et les notes, les temps et les paroles calées sur la partition reviennent là où la partition les plaçait. Action irréversible.",
+      "text": "Le point de synchro est supprimé, et les notes, les temps, les paroles calées sur la partition, les blocs de lumière et les changements de preset reviennent là où la partition les plaçait. Action irréversible. | Les {count} points de synchro sont supprimés, et les notes, les temps, les paroles calées sur la partition, les blocs de lumière et les changements de preset reviennent là où la partition les plaçait. Action irréversible.",
       "keep": "Le garder | Les garder",
       "confirm": "Effacer la synchro"
     },

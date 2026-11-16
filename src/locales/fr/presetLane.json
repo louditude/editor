@@ -1,0 +1,17 @@
+{
+  "presetLane": {
+    "title": "Presets",
+    "blockCount": "{count} bloc | {count} blocs",
+    "blocksPicked": "{count} bloc | {count} blocs",
+    "plays": "Joue",
+    "usePreset": "Jouer {name} dans les blocs choisis",
+    "split": "Couper",
+    "splitHint": "Couper à la tête de lecture (S)",
+    "remove": "Supprimer",
+    "removeHint": "Le bloc d'avant continue sur son temps (Suppr)",
+    "nothingToSplit": "Aucun bloc de preset sous la tête de lecture à couper.",
+    "atSections": "Un changement à chaque partie du morceau (Intro, Couplet, Refrain...) : chacune garde le preset qui y joue",
+    "atSectionsDone": "{count} nouveau changement, à une partie du morceau. | {count} nouveaux changements, aux parties du morceau.",
+    "atSectionsNone": "Aucun nouveau changement : chaque partie en commence déjà un."
+  }
+}

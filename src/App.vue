@@ -5,7 +5,6 @@
         @new-project="newProject"
         @open-project="openProject"
         @edit-project="editProject"
-        @edit-lights="editLights"
         @save-project="saveProject"
         @toggle-checklist="toggleChecklist"
         @debug-timing="showDebugTiming = true"
@@ -13,7 +12,8 @@
     />
     <!-- Lanes, waveform and sheet; the song checklist on the right (docs/architecture/ui-theme.md) -->
     <div v-if="hasAudioTracks" class="workspace" :class="{ 'has-checklist': checklistOpen }">
-      <AppContent :selected-audio="activeAudioId"
+      <AppContent ref="content"
+                  :selected-audio="activeAudioId"
                   :selected-instrument="activeInstrumentId"
                   @edit-audio="openEditAudio"
                   @import-audio="openImportAudio"
@@ -71,7 +71,6 @@
     <StemSplit ref="stemSplit" />
 
     <EditInstrument :visible="showEditInstrumentModal" :instrumentIndex="selectedInstrument" @close="closeEditInstrument" @open-part="openGeneratedPart" />
-    <EditLights v-model:visible="showEditLights" />
     <EditLyrics v-model:visible="showEditLyrics" />
     <v-dialog v-model="showDebugTiming" max-width="1400px" fullscreen>
       <v-card>
@@ -132,7 +131,6 @@ import NewSong from "@/components/Modals/NewSong.vue";
 import ImportInstrument from "@/components/Modals/ImportInstrument.vue";
 import PartTracks from "@/components/Modals/PartTracks.vue";
 import EditInstrument from "@/components/Modals/EditInstrument.vue";
-import EditLights from "@/components/Modals/EditLights.vue";
 import EditLyrics from "@/components/Modals/EditLyrics.vue";
 import ImportPsarc from "@/components/Modals/ImportPsarc.vue";
 import StartBeatShift from "@/components/Modals/StartBeatShift.vue";
@@ -166,7 +164,7 @@ const ImportSongsterr = process.env.VUE_APP_EDITION === "full"
   : null;
 
 export default {
-  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, SplitByNotes, MergeTracks, TrimEnd, EditInstrument, IntroModal, NewSong, EditProject, ImportAudio, ImportInstrument, PartTracks, ImportPsarc, StartBeatShift, FullVersionOnly, StemSplit, EditLights, EditLyrics, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
+  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, SplitByNotes, MergeTracks, TrimEnd, EditInstrument, IntroModal, NewSong, EditProject, ImportAudio, ImportInstrument, PartTracks, ImportPsarc, StartBeatShift, FullVersionOnly, StemSplit, EditLyrics, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
   data() {
     return {
       projectStore: projectStore,
@@ -196,7 +194,6 @@ export default {
       showImportPsarc: false,
       psarcInitialFile: null,
       showImportSongsterr: false,
-      showEditLights: false,
       showEditLyrics: false,
       showDebugTiming: false,
       showDebugColors: false,
@@ -232,7 +229,7 @@ export default {
     },
     anyDialogOpen() {
       return this.showEditAudioModal || this.showEditProject || this.showEditInstrumentModal || this.showImportAudio || this.showNewSong
-        || this.showImportInstrument || this.showPartTracks || this.showImportPsarc || this.showImportSongsterr || this.showEditLights
+        || this.showImportInstrument || this.showPartTracks || this.showImportPsarc || this.showImportSongsterr
         || this.showEditLyrics || this.showLoading || this.splitByNotesIndex > -1 || this.mergeTracksIndex > -1
         || this.trimEndAt > -1;
     },
@@ -370,8 +367,9 @@ export default {
     editProject() {
       this.showEditProject = true;
     },
+    /** Header / checklist -> Lights: the LIGHTS lanes under the parts (docs/flows/lighting-authoring.md). */
     editLights() {
-      this.showEditLights = true;
+      this.$refs.content?.revealLights();
     },
     async saveProject() {
       if (!(await this.confirmStemSplitStop("saveWithMix"))) return;
@@ -564,7 +562,7 @@ export default {
     closeImportSongsterr() {
       this.showImportSongsterr = false;
     },
-    async handleSongsterrImport({ prepared, parts, splitStems, splitGuitars = false, stemMoves = {} }) {
+    async handleSongsterrImport({ prepared, parts, audioFiles = null, splitStems, splitGuitars = false, stemMoves = {} }) {
       this.closeImportSongsterr();
       this.loadingMessage = '';
       this.showLoading = true;
@@ -574,6 +572,7 @@ export default {
         const imported = await importSongsterr({
           prepared,
           parts,
+          audioFiles,
           hooks: this.$platform.psarcImport,
           onProgress: (message) => {
             this.loadingMessage = message;
@@ -584,8 +583,8 @@ export default {
         }
         // The recording's A4 from the tab's description ("A = 446 Hz"), for every part (game ADR 0088)
         if (Number(prepared?.song?.a4) > 0) projectStore.setSongA4(prepared.song.a4);
-        // The song checklist: a split song gets "Split into instruments", the others keep their one track.
-        projectStore.setSongKind(splitStems ? "split" : "single");
+        // The song checklist: a split song gets "Split into instruments", own tracks are stems, the others keep one track.
+        projectStore.setSongKind(audioFiles?.length > 1 ? "stems" : splitStems ? "split" : "single");
         if (splitStems) this.startStemSplit(imported, { splitGuitars, stemMoves });
         askAboutFoundChords(imported.chords);
       } catch (error) {

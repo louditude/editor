@@ -1,62 +1,55 @@
 {
   "lights": {
-    "title": "Lights",
-    "intro": "Configure primary, secondary, and accent lights. Choose how every track reacts and add color cues by time.",
     "tracks": {
       "primary": "Primary",
       "secondary": "Secondary",
       "accent": "Accent"
     },
-    "color": "Color",
-    "colorHint": "Only the hue counts: the game lights it at full color. Set how bright with each cue's Brightness.",
-    "timeline": "Color timeline",
-    "timelineHint": "Add entries with time in seconds and pick a color. Entries run in ascending order.",
-    "timeSeconds": "Time (seconds)",
-    "newTimeSeconds": "New time (seconds)",
-    "source": "Source",
-    "sourceOption": "Source option",
-    "sourceOptionHint": "Pick a suggested value or type your own.",
+    "palette": "Song colours",
+    "useColor": "Use {hex} on the picked blocks",
+    "pickColor": "Pick every block in {hex}",
+    "customColor": "Any colour",
+    "fromCover": "Colours from the cover",
+    "fromSections": "From song sections",
+    "fromSectionsHint": "A block per song section (Intro, Verse, Chorus...) on every lane, with the light it has there now; in a chorus Primary and Secondary swap colours",
+    "fromSectionsDone": "The lights are cut at {count} section. | The lights are cut at {count} sections.",
+    "hint": "Drag on a lane to add a block; drag a block or its edges to move it; double-click a block to split it. Click a block to set its colour and light (Shift adds more). S splits the lanes at the playhead, Delete removes the picked blocks. The song colours are the colours of all blocks: click one to pick every block in it and change them together. Esc or a click in a gap un-picks.",
+    "blocksPicked": "{count} block | {count} blocks",
+    "blockCount": "{count} block | {count} blocks",
+    "songEnd": "end of song",
+    "source": "Light",
+    "sourceOption": "Option",
     "brightness": "Brightness",
-    "percent": "{value}%",
-    "removeCue": "Remove cue",
-    "noCues": "No color cues yet.",
-    "addCue": "Add color cue",
-    "usePlaybackTime": "Use current playback time",
-    "audioFallback": "Audio {n}",
+    "fade": "Fade in",
+    "fadeHint": "How long the block takes to come in from the block before it, or from dark after a gap",
+    "seconds": "{value} s",
+    "cut": "cut",
+    "split": "Split",
+    "splitHint": "Split at the playhead (S)",
+    "remove": "Delete",
+    "nothingToSplit": "No light block under the playhead to split.",
+    "audioFallback": "Track {n}",
     "sources": {
-      "disabled": "Disabled",
-      "constant": "Constant",
-      "pulsating": "Pulsating",
-      "pulsatingBpm": "Pulsating by BPM",
-      "audioChannel": "Audio Channel Volume",
-      "outputVolume": "Output audio volume"
+      "constant": "Steady",
+      "pulse": "Pulse",
+      "beat": "On the beat",
+      "track": "Follows a track",
+      "off": "Off"
     },
     "speeds": {
-      "verySlow": "Very Slow",
+      "verySlow": "Very slow",
       "slower": "Slower",
       "slow": "Slow",
       "medium": "Medium",
       "fast": "Fast",
       "faster": "Faster",
-      "veryFast": "Very Fast"
+      "veryFast": "Very fast"
     },
     "beats": {
-      "every": "Every Beat",
-      "odd": "Every Odd Beat (1,3)",
-      "even": "Every Even Beat (2,4)"
-    },
-    "preview": {
-      "title": "Audio Preview",
-      "hint": "Pick an audio track and play it to capture precise timestamps for your light cues.",
-      "track": "Preview audio track",
-      "noTracks": "No audio tracks available",
-      "noTracksHint": "Load audio tracks in the project to enable preview playback."
-    },
-    "errors": {
-      "negativeTime": "Please enter a non-negative number for time.",
-      "pastSongEnd": "The song is {seconds} s long: choose an earlier time.",
-      "noTrackForCapture": "Select an audio track to capture time.",
-      "playerNotReady": "Audio player is not ready."
+      "every": "Every beat",
+      "odd": "Beats 1 and 3",
+      "even": "Beats 2 and 4",
+      "downbeat": "First beat of the bar"
     }
   }
 }

@@ -11,12 +11,12 @@ related:
   - architecture/process-model.md
   - formats/sngzip.md
   - integration/game-contract.md
-last_verified: 2026-11-12 @ 915441f
+last_verified: 2026-11-13 @ 915441f (+ uncommitted light blocks, game ADR 0100)
 ---
 
 # Music Editor Overview
 
-Louditude Editor is the content tool for the UE rhythm/instrument game in the parent folder. It builds one song package — the **`.sngzip`** — from audio and notation: notes timed to the audio, sheet images, a 30 s preview, cover, per-arrangement effect presets, loudness targets, and stage-lighting cues. The game loads these files from its `Mods/` folder. Separate git repo, nested inside the game checkout (`music-editor/`).
+Louditude Editor is the content tool for the UE rhythm/instrument game in the parent folder. It builds one song package — the **`.sngzip`** — from audio and notation: notes timed to the audio, sheet images, a 30 s preview, cover, per-arrangement effect presets, loudness targets, and stage-lighting blocks. The game loads these files from its `Mods/` folder. Separate git repo, nested inside the game checkout (`music-editor/`).
 
 ## Features
 
@@ -31,7 +31,7 @@ Louditude Editor is the content tool for the UE rhythm/instrument game in the pa
 | Waveform + sheet + note cursor playback, metronome, piano preview | `AppContent.vue`, `src/composables/`, `src/utils/playbackScheduler.js` (clicks and notes scheduled ahead in time with the song) | `flows/sync-points.md` |
 | Manual sync points (stretch notes/beats onto audio) | `AppContent.vue`, `src/utils/timeScaling.js` | `flows/sync-points.md` |
 | Instrument settings: audio links, difficulty, tuning/capo, presets with activation times, loudness curve | `EditInstrument.vue`, `PresetChainEditor.vue` | `formats/preset-chain.md` |
-| Lighting (primary/secondary/accent cues), auto colors from cover | `EditLights.vue`, `colorExtractor.js` | `flows/lighting-authoring.md` |
+| Lighting: blocks per channel (primary / secondary / accent) on the LIGHTS lanes, drawn as the game lights them; palette from the cover | `LaneLights.vue`, `LightBlockPanel.vue`, `src/utils/lights.js`, `colorExtractor.js` | `flows/lighting-authoring.md` |
 | Project info, the song's A4 (Hz, every part), cover, 30 s preview generation (from project audio, a mix of all tracks, or an upload) | `EditProject.vue`, `previewAudio.js` | `flows/export.md` |
 | Save/open `.sngzip` | `EditorService.js` | `flows/export.md` |
 | Debug panels (score timing, color extraction) | `DebugScoreTiming.vue`, `DebugColorExtractor.vue` | — |

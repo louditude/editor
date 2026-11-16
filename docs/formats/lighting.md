@@ -3,91 +3,89 @@ title: Lighting Data (manifestMeta.lights)
 type: reference
 status: stable
 code:
+  - src/utils/lights.js
   - src/store/project.js
-  - src/components/Modals/EditLights.vue
   - src/types/project.d.ts
   - src/utils/colorExtractor.js
+  - src/utils/songSections.js
 related:
   - formats/sngzip.md
   - flows/lighting-authoring.md
   - integration/game-contract.md
-last_verified: 2026-11-12 @ 915441f
+last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
 ---
 
 # Lighting Data (manifestMeta.lights)
 
-Stage-light cues stored in `manifest.json` → `manifestMeta.lights`. Three fixed light tracks, each with a base color and a time-ordered list of cues.
+The song's stage light, stored in `manifest.json` → `manifestMeta.lights`: three channels (`primary`, `secondary`, `accent`), each a list of **blocks**. A block lights its channel from its start to its end with its own colour, source, brightness and fade; between blocks the channel is dark. The channels are independent: their blocks need not line up. Since 2026-11-13 (game ADR 0100); before, one colour per track and a `color_timeline` of cues.
 
-**Producer:** `EditLights.vue` (`saveLights` → `projectStore.updateMeta({ lights })`); PSARC import sets the three colors from the cover (`extractAndAssignColors`). All writes go through `normalizeLights` in `src/store/project.js`.
-**Consumer:** game `ParseProjectLightsFromManifestMeta` in `SongDataParser.cpp` (library/light parse) → `UEffectsSubsystem`.
-**Versioning:** none. Types: `ProjectLights`, `LightTrack`, `LightTimelineEntry` in `src/types/project.d.ts`.
+**Producer:** the LIGHTS lanes and their panel (`flows/lighting-authoring.md`); PSARC import and the album lookup recolour from the cover (`recolorLights`). All writes go through `normalizeLights` (`src/utils/lights.js`, called by `projectStore.updateMeta`).
+**Consumer:** game `FSongDataParser::ParseManifestLight` → `UEffectsSubsystem` (game `Systems/StageLighting.md`).
+**Versioning:** none. Types: `ProjectLights`, `LightTrack`, `LightBlock` in `src/types/project.d.ts`.
 
 ## Structure
 
-`lights` = `{ primary: LightTrack, secondary: LightTrack, accent: LightTrack }`. All three keys are always written.
+`lights` = `{ primary: { blocks: LightBlock[] }, secondary: {...}, accent: {...} }`. All keys are always written.
 
-### LightTrack
+- The song's colours are not stored: they are the colours of all blocks (`usedLightColors`: each once, primary's first, in time order). A `palette` key from a save of 2026-11-13 is dropped on load.
 
-| Field | Type | Meaning |
-|---|---|---|
-| `color` | string | Base color `#RRGGBB`. Missing/empty → `#FFFFFF` on normalize. **The game uses only its hue**: it scales it so the brightest channel is full, so `#5E1769` lights like `#BF2ED6`. How bright the lamps get is the cue's `brightness` (since game 2026-10-12). |
-| `color_timeline` | entry[] | Cues, sorted ascending by `time` on normalize. |
-
-### Timeline entry
-
-A cue is active from its `time` until the next cue of the same track.
+### LightBlock
 
 | Field | Type | Meaning |
 |---|---|---|
-| `time` | number | Start, seconds. Entries with a non-finite `time` are dropped. |
-| `source` | string | Modulation mode (below). Empty → `"disabled"`. |
-| `source_param` | string | Mode parameter. **Always a string**, also for numbers (`"0"`). |
-| `brightness` | number | 0–1, clamped. Missing/NaN → `0.75`. |
+| `start` | number | Seconds, ≥ 0. A block without a finite start ≥ 0 is dropped |
+| `end` | number or null | Seconds; `null` = to the end of the song. Cut to the next block's start; a block with `end <= start` is dropped |
+| `color` | string | `#RRGGBB`. **Only the hue counts**: the game scales it so its brightest channel is full (`#5E1769` lights like `#BF2ED6`); how bright is `brightness` |
+| `source` | string | Modulation (below). Unknown / empty → `"disabled"` |
+| `source_param` | string | The source's option. **Always a string** (`"0"`) |
+| `brightness` | number | 0–1, clamped. Missing / NaN → 0.75 |
+| `fade` | number | Seconds the block takes to come in, 0 = a cut. From the block right before it when that one ends where this starts (1 ms), which keeps its own source while it fades out; after a gap from dark. At most the block's length and `MAX_LIGHT_FADE` (8 s) |
 
 ### `source` values
 
-| `source` | Meaning | `source_param` (UI options) |
+| `source` | Meaning | `source_param` |
 |---|---|---|
 | `disabled` | Light off | `"0"` |
-| `constant` | Steady brightness | `"0"` |
-| `puls` | Free-running pulse | `"0"` Very Slow, `"1"` Slower, `"2"` Slow, `"3"` Medium, `"4"` Fast, `"5"` Faster, `"6"` Very Fast |
-| `puls_bpm` | Pulse on the beat grid (`_beats`) | `"0"` every beat, `"1"` odd beats (1, 3), `"2"` even beats (2, 4) |
-| `audio_channel` | Follows the level of one audio track | Index into `manifest.audios` as a string (`"0"`, `"1"`, …) |
-| `output_volume` | Follows total output volume | `"0"` |
+| `constant` | Steady | `"0"` |
+| `puls` | Free-running sine pulse on the song time | `"0"` very slow (12 s) … `"6"` very fast (0.34 s), `PULS_PERIODS` |
+| `puls_bpm` | A flash on the beat grid (`_beats`) that dies away until the next | `"0"` every beat, `"1"` odd beats, `"2"` even beats, `"3"` the downbeat |
+| `audio_channel` | Follows the level of one audio track | Index into `manifest.audios` (`"0"`, `"1"`, …) |
 
-Game-side semantics worth knowing when authoring:
-
-- `puls_bpm` also accepts `"3"` = **downbeat** (first beat of each bar, from `_beats` `data[0]`). The game supports it; the editor UI does **not** offer it — enter it only by editing the JSON.
-- `output_volume` is not implemented in the game; the parser rewrites it to `constant`.
+`output_volume` is gone (2026-11-13: it never worked in the game).
 
 ## Defaults
 
-`createDefaultLights()` in `src/store/project.js` (new project, or `lights` missing/invalid):
+`createDefaultLights(colors)` (a new song, `lights` missing, or a channel without `blocks`, also the old cue format): one block per channel over the whole song, brightness 0.75:
 
-| Track | Color | Cue at `time: 0` |
+| Channel | Colour | Source |
 |---|---|---|
-| `primary` | `#F6C68D` | `puls`, `"0"`, 0.75 |
-| `secondary` | `#FFFFFF` | `puls`, `"3"`, 0.75 |
-| `accent` | `#FFFFFF` | `audio_channel`, `"0"`, 0.75 |
+| `primary` | colour 1 (`#F6C68D`, `DEFAULT_LIGHT_PALETTE`) | `puls "0"` |
+| `secondary` | colour 2 (`#FFFFFF`) | `puls "3"` |
+| `accent` | colour 3 (`#CF0031`) | `puls_bpm "3"` |
 
-> [!GOTCHA] The game's own defaults (used when `lights` is absent from a mod) differ for `accent`: `constant` instead of `audio_channel`. The editor always writes `lights`, so this only matters for hand-made archives.
+An empty `blocks` array is a channel that stays dark, not the default.
+
+> [!GOTCHA] The game's own defaults (a mod without `lights`) are the same sources but a white accent. The editor always writes `lights`.
 
 ## Example
 
 ```json
 {
-  "primary":   { "color": "#EEDD22", "color_timeline": [
-      { "time": 0,    "source": "puls_bpm",      "source_param": "0", "brightness": 0.75 },
-      { "time": 45.2, "source": "audio_channel", "source_param": "0", "brightness": 1 } ] },
-  "secondary": { "color": "#FFFFFF", "color_timeline": [
-      { "time": 0, "source": "constant", "source_param": "0", "brightness": 0.5 } ] },
-  "accent":    { "color": "#FF00AA", "color_timeline": [
-      { "time": 10, "source": "puls_bpm", "source_param": "3", "brightness": 1 } ] }
+  "primary": { "blocks": [
+      { "start": 0, "end": 45.2, "color": "#EEDD22", "source": "puls_bpm", "source_param": "0", "brightness": 0.75, "fade": 0 },
+      { "start": 45.2, "end": null, "color": "#FF00AA", "source": "constant", "source_param": "0", "brightness": 1, "fade": 2 } ] },
+  "secondary": { "blocks": [
+      { "start": 0, "end": null, "color": "#FFFFFF", "source": "puls", "source_param": "3", "brightness": 0.5, "fade": 0 } ] },
+  "accent": { "blocks": [] }
 }
 ```
 
 ## Validation & edge cases
 
-- `audio_channel` indices are remapped when an audio track is deleted (`remapInstrumentAudioIdsAfterAudioDeleted`, since 2026-10-23): later tracks − 1, the deleted track → `"0"`. Merge tracks and Split by notes move them as well (`projectStore.remapAudioIds`, since 2026-11-12): a cue on a merged track follows the merged one, a cue on a split track the first new track. Packages saved before may still point at the wrong track: re-check their cues.
-- Stems are added in the order Drums, Bass, Vocals, Guitar, Piano, Other (`STEM_AUDIO_ROLE_ORDER`, `architecture/stem-engine.md`), so `audio_channel "0"` = drums in a split project.
-- A track whose timeline ends up empty falls back to the game default timeline for that track.
+- `normalizeLightBlocks` sorts by start, cuts overlaps, drops empty blocks and shortens a fade to its block, the same rules as the game's parser.
+- `audio_channel` indices follow the audio tracks (`remapLightAudioIds`): a delete shifts later tracks down and points blocks on the deleted track at `"0"`; Merge tracks and Split by notes move them too (`projectStore.remapAudioIds`).
+- Stems are added in the order Drums, Bass, Vocals, Guitar, Piano, Other (`architecture/stem-engine.md`), so `audio_channel "0"` = drums in a split song.
+- Trim end (`trimLightBlocks`, `flows/trim-end.md`): blocks that start at or after the end go, an open block or one past the end ends there.
+- `lightsFromSections(lights, sections)`: one block per song section on every channel with the light it has there (a section in a gap takes the block before, else the first, else the default), cuts; in a chorus primary and secondary swap the colours of the last section before it that is not a chorus. The same lights when there are no sections (`flows/lighting-authoring.md`).
+- A sync-point move maps the starts and ends through the notes' warp (`mapLightTimes`, `flows/sync-points.md`); open ends stay open, fades stay inside their blocks.
+- New colours for the song (`recolorLights`, Colours from the cover, PSARC import, album lookup): the song's n-th colour becomes the cover's n-th, in every block; colours past the cover's list stay. `replaceLightColor(lights, from, to)` changes one colour in every block.

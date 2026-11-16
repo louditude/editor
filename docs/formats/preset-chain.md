@@ -10,6 +10,7 @@ code:
   - public/keys-previews/
   - src/store/project.js
   - src/utils/presetLoudness.js
+  - src/utils/presetBlocks.js
   - docs/effects.json
   - docs/rocksmith_effects_mapping.json
   - docs/rocksmith_drive_bounds.json
@@ -19,7 +20,7 @@ related:
   - integration/game-contract.md
   - testing/psarc-tone-stats.md
   - testing/tone-mapping-check.md
-last_verified: 2026-11-13 @ 915441f (+ uncommitted keys presets by GM program, game ADR 0099)
+last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
 ---
 
 # Instrument Presets & Preset Chain JSON
@@ -106,3 +107,4 @@ Array of 428 entries: `{ source, type, destination, knobs, knobs_fixed, value_ma
 - Coverage over a real library: `tools/psarc-tone-stats` (`testing/psarc-tone-stats.md`) lists every gear key and knob the tones use, with counts and value quantiles. Owner's library 2026-10-02: 410 gear keys, all mapped; unmapped knobs `DI_Amp_TubePre_MidFreq`, `Bass_Amp_HT300B_LoShift` / `_MidFreq` / `_HiShift`, `Bass_Pedal_BassEQ8_16000` (values dropped).
 - An invalid `gearList` yields `{"Version":3,"Elements":[]}`.
 - Preset timestamps from PSARC import are shifted by the intro cut (`adjustPresetsForTrim`); a timestamp at 0 stays 0.
+- The part's Presets lane edits the timestamps as blocks (`flows/preset-lanes.md`, `presetBlocks` / `presetsFromBlocks`); a sync-point move and Clear all sync points move them with the notes (`flows/sync-points.md`, since 2026-11-14).

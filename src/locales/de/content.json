@@ -2,7 +2,7 @@
   "content": {
     "clearSync": {
       "title": "Alle Sync-Punkte löschen?",
-      "text": "Der Sync-Punkt wird entfernt, und Noten, Schläge und Songtext mit Noten-Timing springen an ihre Stelle aus der Notendatei zurück. Das lässt sich nicht rückgängig machen. | Alle {count} Sync-Punkte werden entfernt, und Noten, Schläge und Songtext mit Noten-Timing springen an ihre Stelle aus der Notendatei zurück. Das lässt sich nicht rückgängig machen.",
+      "text": "Der Sync-Punkt wird entfernt, und Noten, Schläge, Songtext mit Noten-Timing, Lichtblöcke und Preset-Wechsel springen an ihre Stelle aus der Notendatei zurück. Das lässt sich nicht rückgängig machen. | Alle {count} Sync-Punkte werden entfernt, und Noten, Schläge, Songtext mit Noten-Timing, Lichtblöcke und Preset-Wechsel springen an ihre Stelle aus der Notendatei zurück. Das lässt sich nicht rückgängig machen.",
       "keep": "Behalten | Behalten",
       "confirm": "Sync löschen"
     },

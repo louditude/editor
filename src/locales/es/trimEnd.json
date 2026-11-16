@@ -13,7 +13,7 @@
       "notes": "{count} nota ({parts}) | {count} notas ({parts})",
       "lyricLines": "{count} línea de letra | {count} líneas de letra",
       "presetChanges": "{count} cambio de preset | {count} cambios de preset",
-      "lightCues": "{count} señal de luz | {count} señales de luz",
+      "lightBlocks": "{count} bloque de luz | {count} bloques de luz",
       "bars": "{count} compás | {count} compases",
       "syncPoints": "{count} punto de sincronización | {count} puntos de sincronización"
     },

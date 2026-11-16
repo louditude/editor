@@ -1,0 +1,17 @@
+{
+  "presetLane": {
+    "title": "预设",
+    "blockCount": "{count} 个块",
+    "blocksPicked": "{count} 个块",
+    "plays": "使用",
+    "usePreset": "在选中的块中使用 {name}",
+    "split": "拆分",
+    "splitHint": "在播放头处拆分 (S)",
+    "remove": "删除",
+    "removeHint": "前一个块在它的时间里继续 (Delete)",
+    "nothingToSplit": "播放头下没有可拆分的预设块。",
+    "atSections": "在歌曲的每个段落 (Intro、Verse、Chorus...) 处切换：每段保留该处正在使用的预设",
+    "atSectionsDone": "在段落处新增 {count} 个切换。",
+    "atSectionsNone": "没有新的切换：每个段落已经以切换开始。"
+  }
+}

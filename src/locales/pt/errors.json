@@ -9,7 +9,6 @@
       "noNotation": "Songsterr: sem notação para a faixa {track}",
       "noTracks": "Nenhuma faixa selecionada",
       "clipNotFound": "Clipe não encontrado nesta música",
-      "chooseFileAgain": "Escolha o arquivo de áudio novamente",
       "noBarGrid": "O clipe não possui grade de compasso utilizável",
       "tracksDoNotFit": "As faixas {tracks} possuem afinações ou capos diferentes e não podem ser uma só parte"
     },

@@ -1,4 +1,5 @@
 import * as lamejs from "@breezystack/lamejs";
+import { isChorusSection } from "./songSections.js";
 
 // Preview clips are always 30 seconds long and encoded to 128 kbps MP3.
 const PREVIEW_DURATION_SECONDS = 30;
@@ -430,12 +431,8 @@ export async function processExistingPreviewMp3(file) {
  * @returns {number|null}
  */
 export function suggestPreviewStartSeconds(instruments) {
-    // "Pre-Chorus" / "Post-Chorus" sit next to the chorus but are not it
-    // (Songsterr marks e.g. "[P] Pre-Chorus" 8 bars before "[C] Chorus").
-    const isChorus = (section) => {
-        const text = String(section || "").toLowerCase();
-        return /chorus|refrain/.test(text) && !/(pre|post)[\s-]?chorus/.test(text);
-    };
+    // "Pre-Chorus" / "Post-Chorus" sit next to the chorus but are not it (isChorusSection).
+    const isChorus = isChorusSection;
     let chorus = null;
     (instruments || []).forEach((instrument) => {
         (instrument?.notes || []).forEach((group) => {

@@ -1,0 +1,17 @@
+{
+  "presetLane": {
+    "title": "Presets",
+    "blockCount": "{count} bloco | {count} blocos",
+    "blocksPicked": "{count} bloco | {count} blocos",
+    "plays": "Toca",
+    "usePreset": "Tocar {name} nos blocos escolhidos",
+    "split": "Dividir",
+    "splitHint": "Dividir no cursor (S)",
+    "remove": "Apagar",
+    "removeHint": "O bloco anterior continua no tempo dele (Delete)",
+    "nothingToSplit": "Não há bloco de preset sob o cursor para dividir.",
+    "atSections": "Uma troca em cada seção da música (Intro, Verso, Refrão...): cada uma mantém o preset que toca ali",
+    "atSectionsDone": "{count} troca nova, numa seção. | {count} trocas novas, nas seções.",
+    "atSectionsNone": "Nenhuma troca nova: cada seção já começa uma."
+  }
+}

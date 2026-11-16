@@ -39,7 +39,7 @@ function song() {
       { syllables: [{ text: 'two', time: 9.5, duration: 1, originalTime: 9.5, originalDuration: 1 }, { text: 'three', time: 10.5, duration: 1 }] },
       { syllables: [{ text: 'four', time: 11, duration: 1 }] },
     ] }] },
-    lights: { primary: { color: '#FFFFFF', color_timeline: [{ time: 0 }, { time: 9 }, { time: 10 }] }, accent: { color: '#FF00AA', color_timeline: [{ time: 10.0002 }] } },
+    lights: { primary: { blocks: [{ start: 0, end: 9 }, { start: 9, end: 12, fade: 3 }, { start: 12, end: null }] }, accent: { blocks: [{ start: 10.0002, end: null }] } },
   };
 }
 
@@ -60,7 +60,7 @@ const before = JSON.stringify(original);
 const preview = trimPreview(original, 10);
 assert(JSON.stringify(original) === before, 'the preview changed the song');
 assert(preview.notes === 3 && preview.parts[0].notes === 3, `preview notes ${preview.notes}`);
-assert(preview.presetChanges === 2 && preview.lightCues === 2 && preview.syncPoints === 1 && preview.lyricLines === 1, `preview ${JSON.stringify(preview)}`);
+assert(preview.presetChanges === 2 && preview.lightBlocks === 2 && preview.syncPoints === 1 && preview.lyricLines === 1, `preview ${JSON.stringify(preview)}`);
 assert(preview.bars === 1, `preview bars ${preview.bars}`);
 
 // The trim itself
@@ -86,12 +86,13 @@ assert(data.syncPoints.length === 1 && data.syncPoints[0].start === 4, 'sync poi
 
 const lines = data.lyrics.tracks[0].lines;
 assert(lines.length === 2 && lines[1].syllables.length === 1 && near(lines[1].syllables[0].duration, 0.5) && near(lines[1].syllables[0].originalDuration, 0.5), `lyrics ${JSON.stringify(lines)}`);
-assert(data.lights.primary.color_timeline.length === 2 && data.lights.accent.color_timeline.length === 0, 'light cues (1 ms tolerance)');
+assert(data.lights.primary.blocks.length === 2 && data.lights.accent.blocks.length === 0, 'light blocks (1 ms tolerance)');
+assert(data.lights.primary.blocks[1].end === 10 && data.lights.primary.blocks[1].fade === 1, `a block over the end ends there, its fade fits: ${JSON.stringify(data.lights.primary.blocks[1])}`);
 
 // A trim past every item removes nothing
 const untouched = song();
 const none = trimSongData(untouched, 60).removed;
-assert(!none.notes && !none.presetChanges && !none.lightCues && !none.syncPoints && !none.lyricLines && !none.bars, 'a trim past the end removed something');
+assert(!none.notes && !none.presetChanges && !none.lightBlocks && !none.syncPoints && !none.lyricLines && !none.bars, 'a trim past the end removed something');
 assert(JSON.stringify(untouched) === before, 'a trim past the end changed the song');
 
 console.log('song-trim: all checks passed');

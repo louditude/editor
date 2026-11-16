@@ -41,7 +41,8 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `flows/piano-from-guitar.md` | workflow | Generate piano part (Part window of a guitar part): two hands from the guitar track, Map / Remove guitar techniques, octave choice |
 | `flows/sync-points.md` | workflow | Manual/auto sync points, start-beat shift |
 | `flows/trim-end.md` | workflow | Trim end (transport): every audio track cut at a new end, notes, lyrics, preset changes, light cues, bars and sync points after it removed, song length set |
-| `flows/lighting-authoring.md` | workflow | Lights dialog, cover colors |
+| `flows/lighting-authoring.md` | workflow | LIGHTS lanes: blocks, palette, fades, lights by song sections |
+| `flows/preset-lanes.md` | workflow | A part's Presets lane: switches as blocks, by song sections; the song's sections from the score |
 | `flows/export.md` | workflow | Save/open `.sngzip`, preview, song length, `fix-mods-previews`, `song-length-refresh` |
 | `integration/game-contract.md` | reference | Field-by-field map of what the game consumes |
 | `reference/third-party-licences.md` | reference | `third-party-notices.txt` built from the bundle, the licence rule of the build, LGPL and stem models, open licence questions |

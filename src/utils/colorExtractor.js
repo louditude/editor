@@ -553,7 +553,7 @@ export async function extractColorsFromImageDebug(imageSource, colorCount = 10) 
 /**
  * Extracts colors from the cover and updates lights in projectStore
  * @param {string|HTMLImageElement|Blob} coverImage - Cover (URL, Image element or Blob)
- * @returns {Promise<Object>} Object with colors {primary, secondary, accent}
+ * @returns {Promise<Object>} Object with colors {primary, secondary, accent} and `palette` (up to 6)
  */
 export async function extractAndAssignColors(coverImage) {
   console.log('[color-extractor] Starting color extraction from cover');
@@ -563,7 +563,9 @@ export async function extractAndAssignColors(coverImage) {
     const result = {
       primary: colors[0] || '#F6C68D',
       secondary: colors[1] || '#FFFFFF',
-      accent: colors[2] || '#FFFFFF'
+      accent: colors[2] || '#FFFFFF',
+      // The song's light palette (docs/formats/lighting.md): the first six colours of the cover
+      palette: colors.slice(0, 6)
     };
     
     console.log('[color-extractor] Final result:', result);
@@ -575,7 +577,8 @@ export async function extractAndAssignColors(coverImage) {
     const fallback = {
       primary: '#F6C68D',
       secondary: '#FFFFFF',
-      accent: '#FFFFFF'
+      accent: '#FFFFFF',
+      palette: []
     };
     console.log('[color-extractor] Using default colors:', fallback);
     return fallback;

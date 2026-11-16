@@ -10,12 +10,13 @@ code:
   - src/services/start-beat-shift.js
   - src/components/Modals/StartBeatShift.vue
   - src/store/project.js
+  - src/utils/songSections.js
 related:
   - flows/import-psarc.md
   - formats/notes-json.md
   - formats/sngzip.md
   - testing/psarc-verify.md
-last_verified: 2026-10-29 @ b93c446
+last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
 ---
 
 # Sync Points & Start-Beat Shift
@@ -33,7 +34,7 @@ Imported notes are timed by the score's tempo map; the audio rarely matches it e
 - In `[leftBorder, oldStart)` → linearly mapped to `[leftBorder, newStart)`; in `(oldStart, rightBorder]` → to `(newStart, rightBorder]`.
 - Edge mode: when a border equals the global min/max note time, that side is shifted instead of stretched.
 
-`scaleAllInstrumentNotes` applies it to every instrument's group `time`, note `time`/`duration` (via start and end), and `measures`. `scaleBeats` applies it to every `_beats[].data` value. Both mutate in place. Manual sync (`AppContent.moveNotes`) also calls `scaleLyrics` (`src/services/LyricsService.js`), which moves only lyrics tracks with `timing: "score"`; PSARC lyrics are already in audio time and stay put (`formats/lyrics.md`).
+`scaleAllInstrumentNotes` applies it to every instrument's group `time`, note `time`/`duration` (via start and end), and `measures`. `scaleBeats` applies it to every `_beats[].data` value. Both mutate in place. Manual sync (`AppContent.moveNotes`) also calls `scaleLyrics` (`src/services/LyricsService.js`), which moves only lyrics tracks with `timing: "score"`; PSARC lyrics are already in audio time and stay put (`formats/lyrics.md`). Since 2026-11-14 (owner: "if we move sync points, the light timing moves; and the preset switches") it also moves the light blocks' starts and ends (`mapLightTimes`) and every part's preset switches (`mapPresetTimes`, `projectStore.setInstrumentPresets`) with the same `rescaleTime`; a time at 0 stays at 0 (the first block, the first preset), an open end stays open. The imports' automatic sync (`applyPsarcSyncPoints`, Songsterr `computeSyncPoints`) does not: their switches and lights are already on the recording.
 
 ## Manual workflow (`AppContent.vue`)
 
@@ -41,7 +42,7 @@ Imported notes are timed by the score's tempo map; the audio rarely matches it e
    With no part picked it adds nothing and says "Pick a part first: click it in PARTS. Sync lines its notes up with the audio, so play the song and listen to both." (owner: without the original notes there is nothing to sync by).
 2. Drag the point. `pointMoved` computes borders = nearest other sync points (or the min/max note times) and puts a move outside them back ("A sync point cannot move past its neighbours", a snackbar; a bare "Wrong action" alert before 2026-10-29).
 3. Notes, measures and beats in both neighboring segments are rescaled; `start` is updated.
-4. **Remove sync points** drops the anchors but keeps the current timing. **Clear all sync points** restores `notes ← notesOriginal` and `_beats ← _beatsOriginal`.
+4. **Remove sync points** drops the anchors but keeps the current timing. **Clear all sync points** restores `notes ← notesOriginal` and `_beats ← _beatsOriginal`; the light blocks and the preset switches go back with the notes (`unsyncMap`: synced group `time` → `originalTime` of the part with the most groups, piecewise linear, shifted before the first and after the last group; since 2026-11-14). The confirm dialog names them.
 
 The first point therefore shifts everything before/after it; each additional point divides the timeline into independently stretched segments.
 

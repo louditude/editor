@@ -61,8 +61,8 @@
       },
       "lights": {
         "title": "Éclairage de scène",
-        "hint": "Par défaut, les lumières pulsent sur le temps. Ajoutez des repères pour changer les couleurs au refrain ou au solo.",
-        "action": "Modifier l’éclairage"
+        "hint": "Par défaut, les lumières pulsent avec le rythme. Coupez les pistes LUMIÈRES en blocs pour changer les couleurs au refrain ou au solo.",
+        "action": "Voir les lumières"
       }
     }
   }

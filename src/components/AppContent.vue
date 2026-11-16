@@ -73,7 +73,7 @@
       <template v-for="row in laneRows" :key="row.key">
         <div v-if="row.kind === 'section'" class="lanes__section" :style="{ gridRow: row.row }">
           <span class="lt-caption">{{ row.title }}</span>
-          <v-btn v-if="row.action" size="x-small" variant="text" :prepend-icon="row.icon" :disabled="row.disabled" @click="$emit(row.action)">
+          <v-btn v-if="row.action" size="x-small" variant="text" :prepend-icon="row.icon" :disabled="row.disabled" :title="row.actionTitle" @click="onSectionAction(row)">
             {{ row.actionLabel }}
           </v-btn>
         </div>
@@ -81,7 +81,7 @@
           <div
             class="lane__head"
             :class="[`lane--${row.kind}`, { 'is-active': row.active }]"
-            :style="{ gridRow: row.row, '--lane-color': row.color }"
+            :style="{ gridRow: row.row, '--lane-color': row.kind === 'light' ? lightDotColors[row.channel] : row.color }"
             @click="selectLane(row)"
             @dblclick="openLane(row)"
           >
@@ -116,12 +116,24 @@
               </div>
             </div>
             <v-btn
+              v-if="row.editEvent"
               icon="mdi-pencil"
               variant="text"
               size="x-small"
               class="lane__edit"
               :title="row.editTitle"
               @click.stop="$emit(row.editEvent, row.index)"
+            ></v-btn>
+            <!-- A switch at every song section (Intro, Verse, Chorus...), each keeps the preset that plays there -->
+            <v-btn
+              v-if="row.kind === 'presets'"
+              icon="mdi-view-column-outline"
+              variant="text"
+              size="x-small"
+              class="lane__edit"
+              :title="$t('presetLane.atSections')"
+              :disabled="!songSectionList.length"
+              @click.stop="presetsAtSections(row.index)"
             ></v-btn>
           </div>
           <div
@@ -142,6 +154,34 @@
               :revision="notesRevision"
             />
             <LaneLyrics v-else-if="row.kind === 'lyrics'" :track="row.track" :start="viewStart" :end="viewEnd" />
+            <LaneLights
+              v-else-if="row.kind === 'light'"
+              :blocks="lights[row.channel].blocks"
+              :start="viewStart"
+              :end="viewEnd"
+              :duration="duration"
+              :beats="lightBeats"
+              :selected="selectedLightIndices(row.channel)"
+              :source-labels="lightSourceLabels"
+              :default-color="DEFAULT_LIGHT_PALETTE[LIGHT_CHANNELS.indexOf(row.channel)]"
+              @select="selectLightBlock(row.channel, $event)"
+              @change="changeLightBlocks(row.channel, $event)"
+              @seek="lightGapClick"
+            />
+            <LanePresets
+              v-else-if="row.kind === 'presets'"
+              :blocks="row.blocks"
+              :presets="row.presets"
+              :start="viewStart"
+              :end="viewEnd"
+              :duration="duration"
+              :beats="lightBeats"
+              :sections="sectionStarts"
+              :selected="selectedPresetIndices(row.index)"
+              @select="selectPresetBlock(row.index, $event)"
+              @change="changePresetBlocks(row.index, $event)"
+              @seek="lightGapClick"
+            />
           </div>
         </template>
       </template>
@@ -171,6 +211,34 @@
         <div v-show="playheadLeft !== null" class="lanes__playhead" :style="{ left: `${playheadLeft}%` }"></div>
       </div>
     </div>
+
+    <!-- The picked preset blocks of a part (docs/flows/preset-lanes.md) -->
+    <PresetBlockPanel
+      v-if="pickedPresetBlocks.length"
+      :part-name="presetPanelPartName"
+      :presets="presetPanelPresets"
+      :picked="pickedPresetBlocks"
+      :format-time="formatTime"
+      @set-preset="setPickedPreset"
+      @split="splitPresetsAtPlayhead"
+      @remove="removePickedPresetBlocks"
+    />
+
+    <!-- The picked light blocks and the song's colours, under the LIGHTS lanes (docs/flows/lighting-authoring.md) -->
+    <LightBlockPanel
+      ref="lightPanel"
+      :colors="lightColors"
+      :picked="pickedLights"
+      :audio-names="audioNames"
+      :has-cover="hasCover"
+      :duration="duration"
+      :format-time="formatTime"
+      @patch="patchLightBlocks"
+      @split="splitLightsAtPlayhead"
+      @remove="removeLightBlocks"
+      @pick-color="pickLightColor"
+      @palette-from-cover="lightPaletteFromCover"
+    />
 
     <!-- The part's sheet with the playback cursor -->
     <div v-if="selectedInstrument > -1 && sheetImageUrls.length" class="sheet lt-panel">
@@ -218,7 +286,16 @@ import {
   getAudioElement,
   prefetchWaveforms,
 } from "@/composables/useWaveform";
-import { scaleAllInstrumentNotes, scaleBeats } from "@/utils/timeScaling";
+import { rescaleTime, scaleAllInstrumentNotes, scaleBeats } from "@/utils/timeScaling";
+import { mapLightTimes, mapPresetTimes, songSections } from "@/utils/songSections";
+import {
+  presetBlocks,
+  presetBlocksAtSections,
+  presetsFromBlocks,
+  removePresetBlocks,
+  setPresetOfBlocks,
+  splitPresetBlock,
+} from "@/utils/presetBlocks";
 import { scaleLyrics } from "@/services/LyricsService";
 import { createPianoService } from "@/composables/usePiano";
 import { DRUM_PIECES } from "@/services/drums/drumHits";
@@ -242,13 +319,29 @@ const INSTRUMENT_TYPE_KEY = Object.freeze({
 });
 import LaneNotes from "@/components/lanes/LaneNotes.vue";
 import LaneLyrics from "@/components/lanes/LaneLyrics.vue";
+import LaneLights from "@/components/lanes/LaneLights.vue";
+import LightBlockPanel from "@/components/lanes/LightBlockPanel.vue";
+import LanePresets from "@/components/lanes/LanePresets.vue";
+import PresetBlockPanel from "@/components/lanes/PresetBlockPanel.vue";
+import {
+  DEFAULT_LIGHT_PALETTE,
+  LIGHT_CHANNELS,
+  evalLightTrack,
+  flattenBeats,
+  lightsFromSections,
+  linearToSrgb255,
+  recolorLights,
+  splitLightBlock,
+  usedLightColors,
+} from "@/utils/lights";
+import { extractAndAssignColors } from "@/utils/colorExtractor";
 import TabularText from "@/components/TabularText.vue";
 import { isFullEdition } from "@/platform/edition";
 import { isElectronStemSplitAvailable } from "@/platform/electronShell";
 import { isFullFeatureLocked } from "@/platform/fullVersionGate";
 
 export default /** @type {any} */ (defineComponent({
-  components: { LaneWaveform, LaneNotes, LaneLyrics, TabularText },
+  components: { LaneWaveform, LaneNotes, LaneLyrics, LaneLights, LightBlockPanel, LanePresets, PresetBlockPanel, TabularText },
   props: ["selectedAudio", "selectedInstrument"],
   emits: ["edit-audio", "import-audio", "import-instrument", "edit-instrument", "edit-lyrics", "split-audio", "split-audio-by-notes", "merge-audio", "trim-end"],
   data() {
@@ -295,6 +388,10 @@ export default /** @type {any} */ (defineComponent({
       syncingZoomFromPeaks: false,
       sheetImageUrls: [],
       sheetRenderKey: 0,
+      /** Picked light blocks: [{ channel, index }] */
+      lightSelection: [],
+      /** Picked preset blocks: one part's block indices (presetBlocks of its presets). */
+      presetSelection: { part: -1, indices: [] },
     }
   },
   computed: {
@@ -354,6 +451,20 @@ export default /** @type {any} */ (defineComponent({
           editEvent: "edit-instrument",
           editTitle: this.$t("lanes.editPart"),
         });
+        // Its sound presets as blocks, like the lights (owner, 2026-11-14): one block per switch
+        if (instrument.presets?.length) {
+          const blocks = presetBlocks(instrument.presets);
+          push({
+            kind: "presets",
+            key: `pr-${index}`,
+            index,
+            title: this.$t("presetLane.title"),
+            subtitle: this.$t("presetLane.blockCount", { count: blocks.length }, blocks.length),
+            blocks,
+            presets: instrument.presets,
+            color: instrumentColor(instrument.type),
+          });
+        }
       });
       const lyrics = projectStore.getLyricsTracks();
       push({ kind: "section", key: "s-lyrics", title: this.$t("lanes.sections.lyrics"), action: "edit-lyrics", actionLabel: lyrics.length ? this.$t("lanes.edit") : this.$t("lanes.add"), icon: lyrics.length ? "mdi-pencil" : "mdi-plus" });
@@ -369,10 +480,99 @@ export default /** @type {any} */ (defineComponent({
           editTitle: this.$t("lanes.editLyrics"),
         });
       });
+      push({
+        kind: "section",
+        key: "s-lights",
+        title: this.$t("lanes.sections.lights"),
+        action: "lights-from-sections",
+        actionLabel: this.$t("lights.fromSections"),
+        actionTitle: this.$t("lights.fromSectionsHint"),
+        icon: "mdi-view-column-outline",
+        disabled: !this.songSectionList.length,
+      });
+      LIGHT_CHANNELS.forEach((channel) => {
+        const count = this.lights[channel].blocks.length;
+        push({
+          kind: "light",
+          key: `li-${channel}`,
+          channel,
+          title: this.$t(`lights.tracks.${channel}`),
+          subtitle: this.$t("lights.blockCount", { count }, count),
+        });
+      });
       return rows;
     },
     laneRowCount() {
       return this.laneRows.length;
+    },
+    /** The song's sections from the parts' section markers (notes move in place: notesRevision). */
+    songSectionList() {
+      void this.notesRevision;
+      return songSections(projectStore.getInstruments());
+    },
+    sectionStarts() {
+      return this.songSectionList.map((section) => section.start);
+    },
+    presetPanelPart() {
+      return projectStore.getInstruments()[this.presetSelection.part] || null;
+    },
+    presetPanelPartName() {
+      return this.presetPanelPart?.name || this.$t("lanes.partFallback", { n: this.presetSelection.part + 1 });
+    },
+    presetPanelPresets() {
+      return this.presetPanelPart?.presets || [];
+    },
+    /** The picked preset blocks that still exist: [{ index, block }] */
+    pickedPresetBlocks() {
+      const blocks = presetBlocks(this.presetPanelPresets);
+      return this.presetSelection.indices.filter((index) => blocks[index]).map((index) => ({ index, block: blocks[index] }));
+    },
+    /** The song's lights (always normalized by the store). */
+    lights() {
+      return projectStore._manifestMeta.lights;
+    },
+    lightBeats() {
+      return flattenBeats(projectStore.getBeats());
+    },
+    /** Each light lane's dot: the channel's light at the playhead. */
+    lightDotColors() {
+      const out = {};
+      LIGHT_CHANNELS.forEach((channel) => {
+        const [r, g, b] = linearToSrgb255(evalLightTrack(this.lights[channel].blocks, this.playTime, this.lightBeats));
+        out[channel] = `rgb(${r}, ${g}, ${b})`;
+      });
+      return out;
+    },
+    LIGHT_CHANNELS() {
+      return LIGHT_CHANNELS;
+    },
+    DEFAULT_LIGHT_PALETTE() {
+      return DEFAULT_LIGHT_PALETTE;
+    },
+    /** The song's colours: the colours of all blocks of all lanes. */
+    lightColors() {
+      return usedLightColors(this.lights);
+    },
+    lightSourceLabels() {
+      return {
+        constant: this.$t("lights.sources.constant"),
+        puls: this.$t("lights.sources.pulse"),
+        puls_bpm: this.$t("lights.sources.beat"),
+        audio_channel: this.$t("lights.sources.track"),
+        disabled: this.$t("lights.sources.off"),
+      };
+    },
+    /** The picked blocks that still exist: [{ channel, index, block }] */
+    pickedLights() {
+      return this.lightSelection
+        .map(({ channel, index }) => ({ channel, index, block: this.lights[channel]?.blocks[index] }))
+        .filter((item) => item.block);
+    },
+    audioNames() {
+      return projectStore.getAudios().map((audio) => audio.description || "");
+    },
+    hasCover() {
+      return Boolean(projectStore.getCoverImage());
     },
     audioLaneCount() {
       return this.laneRows.filter((row) => row.kind === "audio").length;
@@ -651,6 +851,12 @@ export default /** @type {any} */ (defineComponent({
       const borders = { leftBorder: LeftBorder, rightBorder: RightBorder, oldStart, newStart };
       scaleAllInstrumentNotes(instruments, borders, this.minNoteV, this.maxNoteV);
       scaleLyrics(projectStore.getLyrics(), borders, this.minNoteV, this.maxNoteV);
+      // The light blocks and the preset switches follow the notes (owner, 2026-11-14); what starts at 0 stays there
+      const move = (time) => (time <= 0.001 ? time : rescaleTime(time, borders, this.minNoteV, this.maxNoteV));
+      projectStore.updateMeta({ lights: mapLightTimes(this.lights, LIGHT_CHANNELS, move) });
+      instruments.forEach((instrument, index) => {
+        if (instrument.presets?.length) projectStore.setInstrumentPresets(index, mapPresetTimes(instrument.presets, move));
+      });
       this.initWatchLoop();
     },
     moveBeats(LeftBorder, RightBorder, oldStart, newStart) {
@@ -1131,6 +1337,7 @@ export default /** @type {any} */ (defineComponent({
     /** Double click: the lane's settings, like its pencil (lyrics already open on a click). */
     openLane(row) {
       if (row.kind === "audio" || row.kind === "part") this.$emit(row.editEvent, row.index);
+      else if (row.kind === "presets") this.$emit("edit-instrument", row.index);
     },
     showNotice(text) {
       this.notice = { open: true, text };
@@ -1142,15 +1349,181 @@ export default /** @type {any} */ (defineComponent({
       // m:ss.s with the language's decimal separator (a comma in uk / de / es / fr / ru).
       return `${minutes}:${rest.toFixed(1).padStart(4, "0").replace(".", decimalSeparator())}`;
     },
-    /** Space plays / pauses, unless typing or a dialog is open. */
+    /**
+     * Space plays / pauses; with light blocks picked Delete removes them and Esc un-picks them; S splits the lights at
+     * the playhead.
+     * Not while typing or with a dialog open.
+     */
     onKeyDown(event) {
-      if (event.code !== "Space" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
       const target = event.target;
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(target.tagName))) return;
-      if (document.querySelector(".v-overlay--active")) return;
-      if (!this.hasWaveform) return;
-      event.preventDefault();
-      this.playPause();
+      // A dialog or menu is open (a notice at the bottom is not: it would block S right after a button that says what it did)
+      if (document.querySelector(".v-overlay--active:not(.v-snackbar)")) return;
+      if (event.code === "Space") {
+        if (!this.hasWaveform) return;
+        event.preventDefault();
+        this.playPause();
+      } else if ((event.code === "Delete" || event.code === "Backspace") && this.pickedPresetBlocks.length) {
+        event.preventDefault();
+        this.removePickedPresetBlocks();
+      } else if ((event.code === "Delete" || event.code === "Backspace") && this.pickedLights.length) {
+        event.preventDefault();
+        this.removeLightBlocks();
+      } else if (event.code === "KeyS") {
+        event.preventDefault();
+        if (this.pickedPresetBlocks.length) this.splitPresetsAtPlayhead();
+        else this.splitLightsAtPlayhead();
+      } else if (event.code === "Escape" && (this.lightSelection.length || this.presetSelection.indices.length)) {
+        this.clearPicks();
+      }
+    },
+    /** A click in a light or preset lane's gap: nothing picked any more, and the playhead goes there. */
+    lightGapClick(time) {
+      this.clearPicks();
+      this.seekTo(time);
+    },
+    clearPicks() {
+      this.lightSelection = [];
+      this.presetSelection = { part: -1, indices: [] };
+    },
+    selectedLightIndices(channel) {
+      return this.lightSelection.filter((item) => item.channel === channel).map((item) => item.index);
+    },
+    /** A click on a light block: pick it alone, or with Shift add / take it away. */
+    selectLightBlock(channel, { index, add }) {
+      const picked = this.lightSelection.some((item) => item.channel === channel && item.index === index);
+      this.presetSelection = { part: -1, indices: [] };
+      if (!add) this.lightSelection = [{ channel, index }];
+      else if (picked) this.lightSelection = this.lightSelection.filter((item) => !(item.channel === channel && item.index === index));
+      else this.lightSelection = [...this.lightSelection, { channel, index }];
+    },
+    /** Writes `channel`'s blocks (the store normalizes them) and picks block `select`. */
+    changeLightBlocks(channel, { blocks, select }) {
+      projectStore.updateMeta({ lights: { ...this.lights, [channel]: { blocks } } });
+      this.lightSelection = Number.isInteger(select) ? [{ channel, index: select }] : [];
+    },
+    /** A change from the panel, for every picked block. */
+    patchLightBlocks(patch) {
+      const lights = JSON.parse(JSON.stringify(this.lights));
+      this.pickedLights.forEach(({ channel, index }) => Object.assign(lights[channel].blocks[index], patch));
+      projectStore.updateMeta({ lights });
+    },
+    /** S / Split: the blocks under the playhead split there, on the picked blocks' lanes, or on all three. */
+    splitLightsAtPlayhead() {
+      const channels = this.pickedLights.length ? [...new Set(this.pickedLights.map((item) => item.channel))] : LIGHT_CHANNELS;
+      const lights = { ...this.lights };
+      const selection = [];
+      channels.forEach((channel) => {
+        const split = splitLightBlock(lights[channel].blocks, this.playTime);
+        if (!split) return;
+        lights[channel] = { blocks: split.blocks };
+        selection.push({ channel, index: split.index });
+      });
+      if (!selection.length) {
+        this.showNotice(this.$t("lights.nothingToSplit"));
+        return;
+      }
+      projectStore.updateMeta({ lights });
+      this.lightSelection = selection;
+    },
+    /** The picked blocks go: their time is dark. */
+    removeLightBlocks() {
+      const gone = new Set(this.pickedLights.map(({ channel, index }) => `${channel}:${index}`));
+      const lights = { ...this.lights };
+      LIGHT_CHANNELS.forEach((channel) => {
+        lights[channel] = { blocks: lights[channel].blocks.filter((_, index) => !gone.has(`${channel}:${index}`)) };
+      });
+      projectStore.updateMeta({ lights });
+      this.lightSelection = [];
+    },
+    /** A song colour clicked with nothing picked: every block in it is picked, to change them together. */
+    pickLightColor(hex) {
+      this.presetSelection = { part: -1, indices: [] };
+      const selection = [];
+      LIGHT_CHANNELS.forEach((channel) => {
+        this.lights[channel].blocks.forEach((block, index) => {
+          if (block.color === hex) selection.push({ channel, index });
+        });
+      });
+      this.lightSelection = selection;
+    },
+    /** The cover's colours become the song's: its first colour takes the cover's first, and so on. */
+    async lightPaletteFromCover() {
+      const cover = projectStore.getCoverImage();
+      if (!cover) return;
+      const colors = await extractAndAssignColors(cover);
+      if (colors.palette?.length) projectStore.updateMeta({ lights: recolorLights(this.lights, colors.palette) });
+    },
+    /** LIGHTS -> From song sections: a block per section on every channel, primary and secondary swap in a chorus. */
+    applyLightsFromSections() {
+      const sections = this.songSectionList;
+      if (!sections.length) return;
+      projectStore.updateMeta({ lights: lightsFromSections(this.lights, sections) });
+      this.lightSelection = [];
+      this.showNotice(this.$t("lights.fromSectionsDone", { count: sections.length }, sections.length));
+    },
+    onSectionAction(row) {
+      if (row.action === "lights-from-sections") this.applyLightsFromSections();
+      else this.$emit(row.action);
+    },
+    selectedPresetIndices(part) {
+      return this.presetSelection.part === part ? this.presetSelection.indices : [];
+    },
+    /** A click on a preset block: pick it alone, or with Shift add / take it away (one part at a time). */
+    selectPresetBlock(part, { index, add }) {
+      this.lightSelection = [];
+      const indices = this.presetSelection.part === part ? this.presetSelection.indices : [];
+      if (!add) this.presetSelection = { part, indices: [index] };
+      else if (indices.includes(index)) this.presetSelection = { part, indices: indices.filter((item) => item !== index) };
+      else this.presetSelection = { part, indices: [...indices, index] };
+    },
+    /** Writes part `part`'s switches from `blocks` and picks `select` (block indices). */
+    writePresetBlocks(part, blocks, select = []) {
+      const instrument = projectStore.getInstruments()[part];
+      if (!instrument) return;
+      projectStore.setInstrumentPresets(part, presetsFromBlocks(instrument.presets, blocks));
+      this.presetSelection = select.length ? { part, indices: select } : { part: -1, indices: [] };
+    },
+    changePresetBlocks(part, { blocks, select }) {
+      this.writePresetBlocks(part, blocks, Number.isInteger(select) ? [select] : []);
+    },
+    setPickedPreset(preset) {
+      const { part, indices } = this.presetSelection;
+      this.writePresetBlocks(part, setPresetOfBlocks(presetBlocks(this.presetPanelPresets), indices, preset), indices);
+    },
+    splitPresetsAtPlayhead() {
+      const { part } = this.presetSelection;
+      const split = splitPresetBlock(presetBlocks(this.presetPanelPresets), this.playTime, this.duration || Infinity);
+      if (!split) {
+        this.showNotice(this.$t("presetLane.nothingToSplit"));
+        return;
+      }
+      this.writePresetBlocks(part, split.blocks, [split.index]);
+    },
+    /** The picked blocks go: the block before each plays on. */
+    removePickedPresetBlocks() {
+      const { part, indices } = this.presetSelection;
+      this.writePresetBlocks(part, removePresetBlocks(presetBlocks(this.presetPanelPresets), indices));
+    },
+    /** A switch at every song section start, each keeping the preset that plays there. */
+    presetsAtSections(part) {
+      const instrument = projectStore.getInstruments()[part];
+      if (!instrument || !this.songSectionList.length) return;
+      const before = presetBlocks(instrument.presets);
+      const after = presetBlocksAtSections(before, this.songSectionList);
+      this.writePresetBlocks(part, after);
+      const added = after.length - before.length;
+      this.showNotice(added ? this.$t("presetLane.atSectionsDone", { count: added }, added) : this.$t("presetLane.atSectionsNone"));
+    },
+    /** Click in a light lane's gap: the playhead goes there. */
+    seekTo(time) {
+      const peaks = getWaveform();
+      if (peaks) peaks.player.seek(Math.min(time, peaks.player.getDuration() || time));
+    },
+    /** Header -> Lights, checklist -> Lights: the LIGHTS lanes come into view. */
+    revealLights() {
+      this.$refs.lightPanel?.$el?.scrollIntoView({ behavior: "smooth", block: "center" });
     },
     scheduleZoomRedraw() {
       if (this.zoomDebounceTimer) {
@@ -1350,6 +1723,45 @@ export default /** @type {any} */ (defineComponent({
 .lane__head.lane--lyrics,
 .lane__body.lane--lyrics {
   height: 36px;
+}
+/* A part's preset lane sits under it, indented, in its colour (docs/flows/preset-lanes.md) */
+.lane__head.lane--presets,
+.lane__body.lane--presets {
+  height: 30px;
+}
+.lane__head.lane--presets {
+  padding-left: 32px;
+}
+.lane__head.lane--presets .lane__dot {
+  width: 6px;
+  height: 6px;
+  background: color-mix(in srgb, var(--lane-color) 60%, transparent);
+}
+.lane__head.lane--presets .lane__names {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.lane__head.lane--presets .lane__name {
+  font-size: 13px;
+}
+.lane__head.lane--presets .lane__edit {
+  opacity: 0.8;
+}
+.lane__body.lane--presets {
+  cursor: default;
+}
+.lane__head.lane--light,
+.lane__body.lane--light {
+  height: 40px;
+}
+/* A light lane's dot is the channel's light at the playhead */
+.lane__head.lane--light .lane__dot {
+  background: var(--lane-color);
+  box-shadow: 0 0 8px var(--lane-color);
+}
+.lane__body.lane--light {
+  cursor: default;
 }
 .lane__head:hover,
 .lane__head:hover + .lane__body,

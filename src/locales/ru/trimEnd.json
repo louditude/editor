@@ -13,7 +13,7 @@
       "notes": "{count} нота ({parts}) | {count} ноты ({parts}) | {count} нот ({parts})",
       "lyricLines": "{count} строка текста | {count} строки текста | {count} строк текста",
       "presetChanges": "{count} смена пресета | {count} смены пресетов | {count} смен пресетов",
-      "lightCues": "{count} световой сигнал | {count} световых сигнала | {count} световых сигналов",
+      "lightBlocks": "{count} блок света | {count} блока света | {count} блоков света",
       "bars": "{count} такт | {count} такта | {count} тактов",
       "syncPoints": "{count} точка синхронизации | {count} точки синхронизации | {count} точек синхронизации"
     },

@@ -1,0 +1,17 @@
+{
+  "presetLane": {
+    "title": "プリセット",
+    "blockCount": "{count} ブロック",
+    "blocksPicked": "{count} ブロック",
+    "plays": "使用中",
+    "usePreset": "選択したブロックで {name} を使う",
+    "split": "分割",
+    "splitHint": "再生位置で分割 (S)",
+    "remove": "削除",
+    "removeHint": "前のブロックがその時間も続きます (Delete)",
+    "nothingToSplit": "再生位置に分割できるプリセットのブロックがありません。",
+    "atSections": "曲のセクション (Intro、Verse、Chorus など) ごとに切り替えを置き、それぞれその時のプリセットを保ちます",
+    "atSectionsDone": "セクションに {count} 個の切り替えを追加しました。",
+    "atSectionsNone": "新しい切り替えはありません。どのセクションも既に切り替えで始まっています。"
+  }
+}

@@ -23,69 +23,14 @@
       <!-- 2. The files -->
       <v-card-text v-else-if="step === 'files'">
         <p class="mb-3">{{ isStems ? $t("newSong.files.introStems", { max: maxTracks }) : $t("newSong.files.introOne") }}</p>
-        <div
-          class="new-song__drop"
-          :class="{ 'is-dragging': dragging }"
-          @dragover.prevent="dragging = true"
-          @dragleave.prevent="dragging = false"
-          @drop.prevent="onDrop"
-        >
-          <v-icon icon="mdi-tray-arrow-down" size="32"></v-icon>
-          <span>{{ isStems ? $t("newSong.files.dropMany") : $t("newSong.files.dropOne") }}</span>
-          <v-btn color="primary" variant="flat" @click="chooseFiles">
-            {{ isStems ? $t("newSong.files.chooseMany") : (rows.length ? $t("newSong.files.chooseOther") : $t("newSong.files.chooseOne")) }}
-          </v-btn>
-        </div>
-
-        <div v-if="rows.length" ref="rows" class="new-song__rows">
-          <div v-for="(row, index) in rows" :key="row.id" class="new-song__row" :class="{ 'is-moving': row.id === movingRowId }">
-            <span
-              v-if="isStems && rows.length > 1"
-              class="new-song__row-handle"
-              :title="$t('newSong.files.dragToReorder')"
-              @pointerdown.prevent="startRowMove($event, row)"
-              @pointermove="moveRow"
-              @pointerup="endRowMove"
-              @pointercancel="endRowMove"
-            >
-              <v-icon icon="mdi-drag-vertical" size="22"></v-icon>
-            </span>
-            <span class="new-song__row-number">{{ index + 1 }}</span>
-            <v-text-field
-              v-if="isStems"
-              v-model="row.name"
-              :aria-label="$t('newSong.files.trackName')"
-              :placeholder="$t('newSong.files.trackName')"
-              density="compact"
-              variant="outlined"
-              hide-details
-              class="new-song__row-name"
-            ></v-text-field>
-            <span class="new-song__row-file" :title="row.file.name">
-              {{ row.file.name }}
-              <span class="new-song__row-length">{{ row.seconds === null ? "…" : formatLength(row.seconds) }}</span>
-            </span>
-            <v-btn
-              icon="mdi-close"
-              variant="text"
-              size="small"
-              :title="$t('newSong.files.remove')"
-              @click="removeRow(index)"
-            ></v-btn>
-          </div>
-          <div v-if="isStems" class="new-song__count" :class="{ 'is-over': rows.length > maxTracks }">
-            {{ $t("newSong.files.count", { count: rows.length, max: maxTracks }) }}
-          </div>
-        </div>
-
-        <p v-for="problem in fileProblems" :key="problem" class="new-song__problem">
-          <v-icon icon="mdi-alert-outline" size="18"></v-icon>
-          {{ problem }}
-        </p>
-        <p v-if="lengthWarning" class="new-song__warning">
-          <v-icon icon="mdi-information-outline" size="18"></v-icon>
-          {{ lengthWarning }}
-        </p>
+        <AudioFileList
+          v-model:rows="rows"
+          :multiple="isStems"
+          :min-tracks="isStems ? 2 : 1"
+          :max-tracks="isStems ? maxTracks : 1"
+          :too-few-text="$t('newSong.files.onlyOne')"
+          @files-changed="guessSong"
+        />
       </v-card-text>
 
       <!-- 3. Title, artist, cover -->
@@ -127,27 +72,19 @@
 
 <script>
 import { projectStore } from "@/store/project";
-import { openFilesDialog } from "@/utils/domHelpers";
+import AudioFileList from "@/components/AudioFileList.vue";
 import { MAX_GAME_AUDIO_TRACKS } from "@/constants/stemAudio";
-import { audioFileSeconds, refreshSongLength } from "@/services/SongLengthService";
+import { refreshSongLength } from "@/services/SongLengthService";
 import { findAlbumAndCover, applyCoverColorsToLights } from "@/services/AlbumLookupService";
-import { trackNamesFromFiles, songFromFileNames } from "@/utils/newSongNames";
+import { songFromFileNames } from "@/utils/newSongNames";
+import { audioRowsReady } from "@/utils/audioFileRows";
 import { FULL_FEATURES, requireFullVersion } from "@/platform/fullVersionGate";
 
-const AUDIO_ACCEPT = ".mp3,.wav,.ogg,.flac,.m4a,audio/*";
-const AUDIO_EXTENSIONS = /\.(mp3|wav|ogg|flac|m4a)$/i;
-/** Tracks of one mix are the same length; more apart than this is worth a word. */
-const LENGTH_TOLERANCE_SECONDS = 2;
 /** Wait for the typing to stop before asking the album services. */
 const SEARCH_DELAY_MS = 700;
 
-let nextRowId = 1;
-
-function isAudioFile(file) {
-  return Boolean(file) && (String(file.type).startsWith("audio/") || AUDIO_EXTENSIONS.test(file.name));
-}
-
 export default {
+  components: { AudioFileList },
   props: {
     visible: { type: Boolean, default: false },
   },
@@ -157,12 +94,8 @@ export default {
       step: "kind",
       /** stems | split | single */
       kind: "",
-      /** { id, file, name, seconds (null while measuring, NaN when unreadable), autoName } */
+      /** AudioFileList's rows: { id, file, name, autoName, seconds (null while measuring, NaN when unreadable) } */
       rows: [],
-      dragging: false,
-      /** The row being moved by its handle (id), null when none. */
-      movingRowId: null,
-      skipped: [],
       title: "",
       artist: "",
       /** The title / artist the files suggested: replaced when other files are picked, unless typed over. */
@@ -197,35 +130,8 @@ export default {
         { id: "single", icon: "mdi-file-music-outline", title: this.$t("newSong.kind.single"), hint: this.$t("newSong.kind.singleHint") },
       ];
     },
-    unreadable() {
-      return this.rows.filter((row) => Number.isNaN(row.seconds));
-    },
-    fileProblems() {
-      const problems = [];
-      if (this.skipped.length) problems.push(this.$t("newSong.files.notAudio", { files: this.skipped.join(", ") }));
-      for (const row of this.unreadable) problems.push(this.$t("newSong.files.unreadable", { file: row.file.name }));
-      if (this.isStems && this.rows.length > this.maxTracks) {
-        problems.push(this.$t("newSong.files.tooMany", { max: this.maxTracks, extra: this.rows.length - this.maxTracks }, this.rows.length - this.maxTracks));
-      }
-      if (this.isStems && this.rows.length === 1) problems.push(this.$t("newSong.files.onlyOne"));
-      if (this.isStems && this.rows.some((row) => !row.name.trim())) problems.push(this.$t("newSong.files.nameMissing"));
-      return problems;
-    },
-    lengthWarning() {
-      const lengths = this.rows.map((row) => row.seconds).filter((seconds) => Number.isFinite(seconds));
-      if (!this.isStems || lengths.length < 2) return "";
-      const shortest = Math.min(...lengths);
-      const longest = Math.max(...lengths);
-      if (longest - shortest <= LENGTH_TOLERANCE_SECONDS) return "";
-      return this.$t("newSong.files.lengthsDiffer", { shortest: this.formatLength(shortest), longest: this.formatLength(longest) });
-    },
     filesReady() {
-      if (this.rows.some((row) => row.seconds === null)) return false;
-      if (this.unreadable.length) return false;
-      if (this.isStems) {
-        return this.rows.length >= 2 && this.rows.length <= this.maxTracks && this.rows.every((row) => row.name.trim());
-      }
-      return this.rows.length === 1;
+      return audioRowsReady(this.rows, { multiple: this.isStems, minTracks: this.isStems ? 2 : 1, maxTracks: this.maxTracks });
     },
   },
   watch: {
@@ -251,74 +157,9 @@ export default {
     pickKind(kind) {
       // Light: the split needs the desktop Full edition; the dialog says so and the choice stays open.
       if (kind === "split" && !requireFullVersion(FULL_FEATURES.stemSplit)) return;
-      if (kind !== this.kind) {
-        this.rows = [];
-        this.skipped = [];
-      }
+      if (kind !== this.kind) this.rows = [];
       this.kind = kind;
       this.step = "files";
-    },
-    async chooseFiles() {
-      const files = await openFilesDialog({ accept: AUDIO_ACCEPT });
-      if (files.length) this.addFiles(this.isStems ? files : files.slice(0, 1));
-    },
-    onDrop(event) {
-      this.dragging = false;
-      const files = Array.from(event.dataTransfer?.files || []);
-      if (files.length) this.addFiles(this.isStems ? files : files.slice(0, 1));
-    },
-    addFiles(files) {
-      this.skipped = files.filter((file) => !isAudioFile(file)).map((file) => file.name);
-      const audio = files.filter(isAudioFile);
-      if (!audio.length) return;
-      if (!this.isStems) this.rows = [];
-      for (const file of audio) {
-        this.rows.push({ id: nextRowId++, file, name: "", autoName: "", seconds: null });
-        // The reactive copy: a change to the plain object would not redraw the row.
-        const row = this.rows[this.rows.length - 1];
-        audioFileSeconds(file)
-          .then((seconds) => {
-            row.seconds = seconds;
-          })
-          .catch((error) => {
-            console.warn("[new-song] unreadable audio", file.name, error);
-            row.seconds = NaN;
-          });
-      }
-      this.renameRows();
-      this.guessSong();
-    },
-    removeRow(index) {
-      this.rows.splice(index, 1);
-      this.renameRows();
-      this.guessSong();
-    },
-    // Pointer events, not HTML drag and drop: a row on the move must not look like a file to the drop zone.
-    startRowMove(event, row) {
-      if (event.button !== 0) return;
-      this.movingRowId = row.id;
-      event.currentTarget.setPointerCapture(event.pointerId);
-    },
-    moveRow(event) {
-      if (this.movingRowId === null) return;
-      const from = this.rows.findIndex((row) => row.id === this.movingRowId);
-      const others = [...this.$refs.rows.querySelectorAll(".new-song__row")].filter((_, index) => index !== from);
-      const to = others.filter((element) => {
-        const box = element.getBoundingClientRect();
-        return event.clientY > box.top + box.height / 2;
-      }).length;
-      if (to !== from) this.rows.splice(to, 0, ...this.rows.splice(from, 1));
-    },
-    endRowMove() {
-      this.movingRowId = null;
-    },
-    /** Names from the file names; one the user typed is kept. */
-    renameRows() {
-      const names = trackNamesFromFiles(this.rows.map((row) => row.file.name));
-      this.rows.forEach((row, index) => {
-        if (!row.name || row.name === row.autoName) row.name = names[index];
-        row.autoName = names[index];
-      });
     },
     guessSong() {
       const guess = songFromFileNames(this.rows.map((row) => row.file.name));
@@ -405,11 +246,6 @@ export default {
         this.creating = false;
       }
     },
-    formatLength(seconds) {
-      if (!Number.isFinite(seconds)) return "";
-      const whole = Math.round(seconds);
-      return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
-    },
   },
 };
 </script>
@@ -459,95 +295,6 @@ export default {
 }
 .new-song__kind-arrow {
   color: var(--lt-text-faint);
-}
-.new-song__drop {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 22px 16px;
-  border: 2px dashed var(--lt-line-strong);
-  border-radius: var(--lt-radius);
-  color: var(--lt-text-dim);
-  text-align: center;
-  transition: border-color var(--lt-fast) var(--lt-ease), background-color var(--lt-fast) var(--lt-ease);
-}
-.new-song__drop.is-dragging {
-  border-color: var(--lt-paint-right);
-  background: rgba(130, 0, 130, 0.18);
-}
-.new-song__rows {
-  margin-top: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.new-song__row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.new-song__row.is-moving {
-  border-radius: var(--lt-radius);
-  background: var(--lt-card-hover);
-}
-.new-song__row-handle {
-  display: flex;
-  margin-right: -8px;
-  color: var(--lt-text-faint);
-  cursor: grab;
-  touch-action: none;
-}
-.new-song__row.is-moving .new-song__row-handle {
-  color: var(--lt-text);
-  cursor: grabbing;
-}
-.new-song__row-number {
-  width: 20px;
-  text-align: right;
-  color: var(--lt-text-faint);
-}
-.new-song__row-name {
-  flex: 0 0 200px;
-}
-.new-song__row-file {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--lt-text-dim);
-}
-.new-song__row-length {
-  margin-left: 8px;
-  color: var(--lt-text-faint);
-}
-.new-song__count {
-  margin-top: 4px;
-  text-align: right;
-  font-size: 13px;
-  color: var(--lt-text-faint);
-}
-.new-song__count.is-over {
-  color: var(--lt-modified);
-}
-.new-song__problem,
-.new-song__warning {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 10px;
-  font-size: 14px;
-}
-.new-song__problem {
-  color: var(--lt-modified);
-}
-.new-song__warning {
-  color: var(--lt-text-dim);
-}
-.new-song__problem .v-icon,
-.new-song__warning .v-icon {
-  margin-top: 2px;
 }
 .new-song__cover {
   display: flex;

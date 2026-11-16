@@ -3,7 +3,8 @@
     "sections": {
       "audio": "Аудио",
       "parts": "Партии",
-      "lyrics": "Текст"
+      "lyrics": "Текст",
+      "lights": "Свет"
     },
     "addTrack": "Добавить",
     "importPart": "Импорт",

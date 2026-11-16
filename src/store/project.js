@@ -4,6 +4,8 @@ import { INSTRUMENT_TYPE, INSTRUMENT_TYPE_NAME } from "@/constants/instrumentTyp
 import { STANDARD_A4, clampSongA4 } from "@/constants/songPitch";
 import { hasBothHands, splitHandsByPitch, swapHands } from "@/services/pianoPart/hands";
 import { serializeLoudnessAdjust } from "@/utils/loudnessAdjust";
+import { LIGHT_CHANNELS, createDefaultLights, normalizeLights, remapLightAudioIds } from "@/utils/lights";
+import { mapLightTimes, mapPresetTimes, unsyncMap } from "@/utils/songSections";
 import { LYRICS_FILENAME, normalizeLyrics, normalizeLyricsTrack, resetLyricsToOriginal } from "@/services/LyricsService";
 
 function slugifyPresetCode(value, fallback) {
@@ -100,93 +102,6 @@ function normalizePresetList(presets) {
 
 function clonePresetList(presets) {
     return normalizePresetList(presets);
-}
-
-const DEFAULT_LIGHT_BRIGHTNESS = 0.75;
-
-function normalizeBrightness(value) {
-    const parsed = Number(value);
-    if (!Number.isFinite(parsed)) {
-        return DEFAULT_LIGHT_BRIGHTNESS;
-    }
-    if (parsed < 0) {
-        return 0;
-    }
-    if (parsed > 1) {
-        return 1;
-    }
-    return parsed;
-}
-
-function createDefaultLightTrack(color = "#FFFFFF", timeline = []) {
-    return {
-        color: typeof color === "string" ? color.trim() : "#FFFFFF",
-        color_timeline: normalizeColorTimeline(timeline),
-    };
-}
-
-function normalizeColorTimeline(list) {
-    if (!Array.isArray(list)) {
-        return [];
-    }
-    const normalized = [];
-    list.forEach((item) => {
-        if (!item || typeof item !== "object") {
-            return;
-        }
-        const timeCandidate = Number(item.time);
-        if (!Number.isFinite(timeCandidate)) {
-            return;
-        }
-        const source = typeof item.source === "string" ? item.source.trim() : "";
-        const sourceParam = typeof item.source_param === "string" ? item.source_param.trim() : "";
-        normalized.push({
-            time: timeCandidate,
-            source: source || "disabled",
-            source_param: sourceParam,
-            brightness: normalizeBrightness(item.brightness),
-        });
-    });
-    normalized.sort((a, b) => a.time - b.time);
-    return normalized;
-}
-
-function normalizeLightTrack(value) {
-    const defaults = createDefaultLightTrack();
-    if (!value || typeof value !== "object") {
-        return { ...defaults };
-    }
-    const color = typeof value.color === "string" ? value.color.trim() : "#FFFFFF";
-    return {
-        color: color || "#FFFFFF",
-        color_timeline: normalizeColorTimeline(value.color_timeline),
-    };
-}
-
-function createDefaultLights() {
-    return {
-        primary: createDefaultLightTrack("#F6C68D", [
-            { time: 0, source: "puls", source_param: "0", brightness: DEFAULT_LIGHT_BRIGHTNESS },
-        ]),
-        secondary: createDefaultLightTrack("#FFFFFF", [
-            { time: 0, source: "puls", source_param: "3", brightness: DEFAULT_LIGHT_BRIGHTNESS },
-        ]),
-        accent: createDefaultLightTrack("#FFFFFF", [
-            { time: 0, source: "audio_channel", source_param: "0", brightness: DEFAULT_LIGHT_BRIGHTNESS },
-        ]),
-    };
-}
-
-function normalizeLights(value) {
-    const defaults = createDefaultLights();
-    if (!value || typeof value !== "object") {
-        return defaults;
-    }
-    return {
-        primary: normalizeLightTrack(value.primary),
-        secondary: normalizeLightTrack(value.secondary),
-        accent: normalizeLightTrack(value.accent),
-    };
 }
 
 /** @param {unknown[]} arr */
@@ -439,6 +354,15 @@ export const projectStore =
                 });
             },
             clearAllSyncPoints() {
+                // The light blocks and the preset switches followed the notes (songSections.js): they go back with them.
+                const back = unsyncMap(this._instruments);
+                if (back) {
+                    const move = (time) => (time <= 0.001 ? time : back(time));
+                    this._manifestMeta.lights = normalizeLights(mapLightTimes(this._manifestMeta.lights, LIGHT_CHANNELS, move));
+                    this._instruments.forEach((instrument) => {
+                        if (instrument.presets?.length) instrument.presets = normalizePresetList(mapPresetTimes(instrument.presets, move));
+                    });
+                }
                 this._instruments.forEach((value, index) => {
                     this._instruments[index].notes = JSON.parse(JSON.stringify(this._instruments[index].notesOriginal));
                 });
@@ -514,6 +438,13 @@ export const projectStore =
                     this._instruments[index].loudnessAdjust = serializeLoudnessAdjust(loudnessAdjust);
                 }
             },
+            /** A part's presets with new switch times (the preset lane, a sync-point move). Normalized. */
+            setInstrumentPresets(index, presets) {
+                if (!this._instruments[index]) {
+                    return;
+                }
+                this._instruments[index].presets = normalizePresetList(presets);
+            },
             /**
              * Sets (finite number) or removes (anything else) `loudness` of every preset of an instrument.
              * @param {number} index  instrument index
@@ -565,18 +496,9 @@ export const projectStore =
                     }
                 });
                 this.remapLyricsAudioIdsAfterAudioDeleted(deletedIndex);
-                // Light cues that follow an audio track keep its index as text: shift them the same way;
+                // Light blocks that follow an audio track keep its index as text: shift them the same way;
                 // one that followed the deleted track falls back to track 0.
-                const lights = this._manifestMeta?.lights || {};
-                Object.values(lights).forEach((track) => {
-                    (track?.color_timeline || []).forEach((entry) => {
-                        if (entry?.source !== "audio_channel") return;
-                        const id = Number(entry.source_param);
-                        if (!Number.isInteger(id)) return;
-                        if (id === deletedIndex) entry.source_param = "0";
-                        else if (id > deletedIndex) entry.source_param = String(id - 1);
-                    });
-                });
+                remapLightAudioIds(this._manifestMeta?.lights, (id) => (id === deletedIndex ? [] : [id > deletedIndex ? id - 1 : id]));
                 const active = this.activeAudioID;
                 if (Number.isInteger(active)) {
                     if (active === deletedIndex) {
@@ -591,7 +513,7 @@ export const projectStore =
             /**
              * Audio tracks were merged or split (src/services/AudioTrackEditService.js): moves every reference to a
              * track index with `map(oldIndex) -> number[]` (the new indices; [] = the track is gone). Covers the
-             * parts' `audioIds` and loudness curve sources, the lyrics tracks, the light cues that follow a track
+             * parts' `audioIds` and loudness curve sources, the lyrics tracks, the light blocks that follow a track
              * (the first new index, else track 0) and the active track (the first new index).
              *
              * `changed`: old indices whose sound changed (the merged tracks, the split one). A part that played over
@@ -614,16 +536,7 @@ export const projectStore =
                 this._lyrics.tracks.forEach((track) => {
                     track.audioIds = move(track.audioIds);
                 });
-                const lights = this._manifestMeta?.lights || {};
-                Object.values(lights).forEach((track) => {
-                    (track?.color_timeline || []).forEach((entry) => {
-                        if (entry?.source !== "audio_channel") return;
-                        const id = Number(entry.source_param);
-                        if (!Number.isInteger(id)) return;
-                        const next = map(id) || [];
-                        entry.source_param = String(next.length ? next[0] : 0);
-                    });
-                });
+                remapLightAudioIds(this._manifestMeta?.lights, map);
                 const active = this.activeAudioID;
                 if (Number.isInteger(active)) {
                     const next = map(active) || [];

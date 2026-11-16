@@ -13,7 +13,7 @@
       "notes": "ノート {count} 個（{parts}）",
       "lyricLines": "歌詞 {count} 行",
       "presetChanges": "プリセット切り替え {count} 件",
-      "lightCues": "ライトキュー {count} 件",
+      "lightBlocks": "ライトブロック {count} 個",
       "bars": "{count} 小節",
       "syncPoints": "同期点 {count} 個"
     },

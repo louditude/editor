@@ -21,7 +21,6 @@
       <v-btn variant="text" prepend-icon="mdi-folder-open-outline" :title="compact ? $t('header.open') : undefined" @click="openProject"><span class="app-header__label">{{ $t("header.open") }}</span></v-btn>
       <template v-if="hasProject">
         <v-btn variant="text" prepend-icon="mdi-information-outline" :title="compact ? $t('header.songInfo') : undefined" @click="editProject"><span class="app-header__label">{{ $t("header.songInfo") }}</span></v-btn>
-        <v-btn variant="text" prepend-icon="mdi-lightbulb-on-outline" :title="compact ? $t('header.lights') : undefined" @click="editLights"><span class="app-header__label">{{ $t("header.lights") }}</span></v-btn>
         <v-btn
           variant="text"
           prepend-icon="mdi-format-list-checks"
@@ -56,7 +55,7 @@ import iconUrl from "@/assets/louditude-icon.png";
 
 export default {
   components: { LanguageMenu },
-  emits: ["new-project", "open-project", "edit-project", "edit-lights", "save-project", "toggle-checklist", "debug-timing", "debug-colors"],
+  emits: ["new-project", "open-project", "edit-project", "save-project", "toggle-checklist", "debug-timing", "debug-colors"],
   props: {
     checklistOpen: { type: Boolean, default: false },
   },
@@ -129,9 +128,6 @@ export default {
     },
     editProject() {
       this.$emit("edit-project");
-    },
-    editLights() {
-      this.$emit("edit-lights");
     },
     saveProject() {
       this.$emit("save-project");

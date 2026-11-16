@@ -13,6 +13,8 @@ import { importTrackToProject, resolveInstrumentTypeFromTrack } from "@/services
 import { applyImportChords } from "@/services/chords/ProjectChordService";
 import { readPsarcLyricsTracks } from "@/services/psarc-lyrics";
 import { extractAndAssignColors } from "@/utils/colorExtractor";
+import { lightsFromSections, recolorLights } from "@/utils/lights";
+import { songSections } from "@/utils/songSections";
 import { applyPsarcSyncPoints as computePsarcSyncPoints } from "@/services/psarc-sync-points";
 import { detectStartBeatShiftFromStarts, guessStartBeatShiftFromStarts, shiftSongEbeats } from "@/services/start-beat-shift";
 import { t } from "@/i18n/t";
@@ -418,23 +420,9 @@ export async function importPsarc({
     if (finalCoverDataUrl) {
       try {
         const colors = await extractAndAssignColors(finalCoverDataUrl);
-        const currentLights = projectStore.getMetaSnapshot().lights;
-        projectStore.updateMeta({
-          lights: {
-            primary: {
-              ...currentLights.primary,
-              color: colors.primary
-            },
-            secondary: {
-              ...currentLights.secondary,
-              color: colors.secondary
-            },
-            accent: {
-              ...currentLights.accent,
-              color: colors.accent
-            }
-          }
-        });
+        if (colors.palette?.length) {
+          projectStore.updateMeta({ lights: recolorLights(projectStore.getMetaSnapshot().lights, colors.palette) });
+        }
       } catch (e) {
         // Ignore cover color extraction failures: not critical for import.
       }
@@ -762,6 +750,9 @@ export async function importPsarc({
       audioIds: [],
     });
     lyricsTracks.forEach((track) => projectStore.addLyricsTrack(track));
+    // The lights cut at the song's sections, primary and secondary swapped in a chorus (owner, 2026-11-14)
+    const sections = songSections(projectStore.getInstruments());
+    if (sections.length > 1) projectStore.updateMeta({ lights: lightsFromSections(projectStore.getMetaSnapshot().lights, sections) });
     console.log("[psarc-import] lyrics", {
       tracks: lyricsTracks.map((t) => ({ name: t.name, lang: t.lang, lines: t.lines.length })),
     });

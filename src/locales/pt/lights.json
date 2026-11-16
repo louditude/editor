@@ -1,35 +1,40 @@
 {
   "lights": {
-    "title": "Luzes",
-    "intro": "Configure luzes primárias, secundárias e de destaque. Escolha como cada faixa reage e adicione dicas de cores de acordo com o tempo.",
     "tracks": {
-      "primary": "Primário",
-      "secondary": "Secundário",
+      "primary": "Primária",
+      "secondary": "Secundária",
       "accent": "Acento"
     },
-    "color": "Cor",
-    "colorHint": "Apenas a tonalidade conta: o jogo ilumina-o em cores. Defina o brilho de cada sugestão.",
-    "timeline": "Linha do tempo colorida",
-    "timelineHint": "Adicione entradas com tempo em segundos e escolha uma cor. As inscrições são executadas em ordem crescente.",
-    "timeSeconds": "Tempo (segundos)",
-    "newTimeSeconds": "Novo tempo (segundos)",
-    "source": "Fonte",
-    "sourceOption": "Opção de origem",
-    "sourceOptionHint": "Escolha um valor sugerido ou digite o seu próprio.",
+    "palette": "Cores da música",
+    "useColor": "Usar {hex} nos blocos escolhidos",
+    "pickColor": "Selecionar todos os blocos em {hex}",
+    "customColor": "Qualquer cor",
+    "fromCover": "Cores da capa",
+    "fromSections": "Por seções",
+    "fromSectionsHint": "Um bloco por seção da música (Intro, Verso, Refrão...) em cada faixa, com a luz que ela tem ali; no refrão Principal e Secundária trocam de cor",
+    "fromSectionsDone": "As luzes foram divididas em {count} seção. | As luzes foram divididas em {count} seções.",
+    "hint": "Arraste numa faixa para criar um bloco; arraste um bloco ou suas bordas para movê-lo; clique duas vezes num bloco para dividi-lo. Clique num bloco para definir a cor e a luz (Shift adiciona mais). S divide as faixas no cursor, Delete apaga os blocos escolhidos. As cores da música são as cores de todos os blocos: clique numa para selecionar todos os seus blocos e mudá-los juntos. Esc ou um clique num espaço vazio tira a seleção.",
+    "blocksPicked": "{count} bloco | {count} blocos",
+    "blockCount": "{count} bloco | {count} blocos",
+    "songEnd": "fim da música",
+    "source": "Luz",
+    "sourceOption": "Opção",
     "brightness": "Brilho",
-    "percent": "{value}%",
-    "removeCue": "Remover sugestão",
-    "noCues": "Ainda não há dicas de cores.",
-    "addCue": "Adicionar sugestão de cor",
-    "usePlaybackTime": "Usar o tempo de reprodução atual",
-    "audioFallback": "Áudio {n}",
+    "fade": "Entrada suave",
+    "fadeHint": "Quanto tempo o bloco leva para entrar a partir do bloco anterior, ou do escuro depois de um vazio",
+    "seconds": "{value} s",
+    "cut": "corte",
+    "split": "Dividir",
+    "splitHint": "Dividir no cursor (S)",
+    "remove": "Apagar",
+    "nothingToSplit": "Não há bloco de luz sob o cursor para dividir.",
+    "audioFallback": "Faixa {n}",
     "sources": {
-      "disabled": "Desativado",
-      "constant": "Constante",
-      "pulsating": "Pulsante",
-      "pulsatingBpm": "Pulsando por BPM",
-      "audioChannel": "Volume do canal de áudio",
-      "outputVolume": "Volume de áudio de saída"
+      "constant": "Fixa",
+      "pulse": "Pulso",
+      "beat": "No tempo",
+      "track": "Segue uma faixa",
+      "off": "Desligada"
     },
     "speeds": {
       "verySlow": "Muito lento",
@@ -41,22 +46,10 @@
       "veryFast": "Muito rápido"
     },
     "beats": {
-      "every": "Cada batida",
-      "odd": "Cada batida ímpar (1,3)",
-      "even": "Cada batida par (2,4)"
-    },
-    "preview": {
-      "title": "Pré-visualização de áudio",
-      "hint": "Escolha uma faixa de áudio e reproduza-a para capturar carimbos de data/hora precisos para seus sinais de luz.",
-      "track": "Visualizar faixa de áudio",
-      "noTracks": "Nenhuma faixa de áudio disponível",
-      "noTracksHint": "Carregue faixas de áudio no projeto para permitir a reprodução prévia."
-    },
-    "errors": {
-      "negativeTime": "Insira um número não negativo para o tempo.",
-      "pastSongEnd": "A música dura {seconds} s: escolha um ponto anterior.",
-      "noTrackForCapture": "Selecione uma trilha de áudio para capturar o tempo.",
-      "playerNotReady": "O reprodutor de áudio não está pronto."
+      "every": "Todo tempo",
+      "odd": "Tempos 1 e 3",
+      "even": "Tempos 2 e 4",
+      "downbeat": "Primeiro tempo do compasso"
     }
   }
 }

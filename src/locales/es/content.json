@@ -2,7 +2,7 @@
   "content": {
     "clearSync": {
       "title": "¿Borrar todos los puntos de sincronización?",
-      "text": "El punto de sincronización desaparece, y las notas, los tiempos y la letra en tiempo de partitura vuelven a su lugar en la partitura. No se puede deshacer. | Los {count} puntos de sincronización desaparecen, y las notas, los tiempos y la letra en tiempo de partitura vuelven a su lugar en la partitura. No se puede deshacer.",
+      "text": "El punto de sincronización desaparece, y las notas, los tiempos, la letra en tiempo de partitura, los bloques de luz y los cambios de preset vuelven a su lugar en la partitura. No se puede deshacer. | Los {count} puntos de sincronización desaparecen, y las notas, los tiempos, la letra en tiempo de partitura, los bloques de luz y los cambios de preset vuelven a su lugar en la partitura. No se puede deshacer.",
       "keep": "Conservarlo | Conservarlos",
       "confirm": "Borrar sincro"
     },
