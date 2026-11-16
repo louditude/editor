@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-11-11 @ 7a46c7c (+ uncommitted language expansion; file checks only, no build)
+last_verified: 2026-11-16 @ fd31310 (+ the owner approves every publish)
 ---
 
 # Desktop Updates & Publishing
@@ -94,7 +94,7 @@ Light: `https://editor.louditude.com` = `/var/www/louditude/editor`, the previou
 
 ## Publishing
 
-`npm run publish:editor -- --notes "What changed"` (agent runs it when the owner says to release the editor):
+`npm run publish:editor -- --notes "What changed"` (agent runs it when the owner says to release the editor). Before it runs, the owner approves the Russian list of changes and the English notes (the game's `Docs/Workflows/Release.md`, owner 2026-11-16):
 
 1. Preflight: `ssh mac2019` (else "wake MacBook Pro 2019"), `ssh louditude`, signing key. Channel `full`: clean tree; version = next patch (`--minor`, `--version X.Y.Z`), newer than the published one.
 2. `npm version` (full), lint, `test:updater`, `test:stem-apply`, `test:project-clear`, `test:lyrics`; a failure undoes the version bump.
