@@ -439,8 +439,7 @@
     "Knobs": [
       {"Name": "Gain", "Key": "Effect_OverDrive_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
       {"Name": "Tone", "Key": "Effect_OverDrive_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_OverDrive_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_OverDrive_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+      {"Name": "Level", "Key": "Effect_OverDrive_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 2, "EnumValues": []}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -480,8 +479,7 @@
     "Knobs": [
       {"Name": "Gain", "Key": "Effect_HeavyDistortion_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
       {"Name": "Tone", "Key": "Effect_HeavyDistortion_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_HeavyDistortion_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_HeavyDistortion_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+      {"Name": "Level", "Key": "Effect_HeavyDistortion_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 2, "EnumValues": []}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -495,8 +493,7 @@
     "Knobs": [
       {"Name": "Gain", "Key": "Effect_ClassicDistortion_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
       {"Name": "Tone", "Key": "Effect_ClassicDistortion_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_ClassicDistortion_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_ClassicDistortion_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+      {"Name": "Level", "Key": "Effect_ClassicDistortion_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 2, "EnumValues": []}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -510,8 +507,7 @@
     "Knobs": [
       {"Name": "Gain", "Key": "Effect_FirstStandardDistortion_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
       {"Name": "Tone", "Key": "Effect_FirstStandardDistortion_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_FirstStandardDistortion_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_FirstStandardDistortion_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+      {"Name": "Level", "Key": "Effect_FirstStandardDistortion_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 2, "EnumValues": []}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -525,8 +521,7 @@
     "Knobs": [
       {"Name": "Gain", "Key": "Effect_CustomOverdrive_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
       {"Name": "Tone", "Key": "Effect_CustomOverdrive_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_CustomOverdrive_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_CustomOverdrive_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+      {"Name": "Level", "Key": "Effect_CustomOverdrive_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 2, "EnumValues": []}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -540,8 +535,7 @@
     "Knobs": [
       {"Name": "Gain", "Key": "Effect_ArsenicDrive_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
       {"Name": "Tone", "Key": "Effect_ArsenicDrive_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_ArsenicDrive_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_ArsenicDrive_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+      {"Name": "Level", "Key": "Effect_ArsenicDrive_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 2, "EnumValues": []}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -795,18 +789,371 @@
     "DisplayName": "Boutique Overdrive Amp"
   },
   {
-    "Name": "Cabinet Base",
+    "Name": "American Open 2x12",
     "Type": "Cabinets",
     "Category": "Cabinet",
-    "Key": "Effect_CabinetBase",
+    "Key": "Effect_CabAmericanOpen212",
     "Knobs": [
-      {"Name": "MicType", "Key": "Effect_CabinetBase_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
-      {"Name": "MicPosition", "Key": "Effect_CabinetBase_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
-      {"Name": "LowCut", "Key": "Effect_CabinetBase_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
-      {"Name": "HighCut", "Key": "Effect_CabinetBase_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+      {"Name": "MicType", "Key": "Effect_CabAmericanOpen212_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabAmericanOpen212_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabAmericanOpen212_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabAmericanOpen212_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
     ],
     "Bass": false,
     "TypeEnum": 2,
-    "DisplayName": "Cabinet Base"
+    "DisplayName": "American Open 2x12"
+  },
+  {
+    "Name": "Bass Boutique 2x12",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabBassBoutique212",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabBassBoutique212_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabBassBoutique212_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabBassBoutique212_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabBassBoutique212_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": true,
+    "TypeEnum": 2,
+    "DisplayName": "Bass Boutique 2x12"
+  },
+  {
+    "Name": "Bass Classic 1x15",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabBassClassic115",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabBassClassic115_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabBassClassic115_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabBassClassic115_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabBassClassic115_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": true,
+    "TypeEnum": 2,
+    "DisplayName": "Bass Classic 1x15"
+  },
+  {
+    "Name": "Bass Combo 2x15",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabBassCombo215",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabBassCombo215_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabBassCombo215_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabBassCombo215_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabBassCombo215_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": true,
+    "TypeEnum": 2,
+    "DisplayName": "Bass Combo 2x15"
+  },
+  {
+    "Name": "Bass Modern 4x10",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabBassModern410",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabBassModern410_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabBassModern410_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabBassModern410_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabBassModern410_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": true,
+    "TypeEnum": 2,
+    "DisplayName": "Bass Modern 4x10"
+  },
+  {
+    "Name": "Bass Vintage 8x10",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabBassVintage810",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabBassVintage810_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabBassVintage810_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabBassVintage810_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabBassVintage810_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": true,
+    "TypeEnum": 2,
+    "DisplayName": "Bass Vintage 8x10"
+  },
+  {
+    "Name": "British Modern 4x12",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabBritishModern412",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabBritishModern412_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabBritishModern412_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabBritishModern412_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabBritishModern412_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 2,
+    "DisplayName": "British Modern 4x12"
+  },
+  {
+    "Name": "British Vintage 4x12",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabBritishVintage412",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabBritishVintage412_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabBritishVintage412_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabBritishVintage412_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabBritishVintage412_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 2,
+    "DisplayName": "British Vintage 4x12"
+  },
+  {
+    "Name": "California Closed 4x12",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabCaliforniaClosed412",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabCaliforniaClosed412_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabCaliforniaClosed412_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabCaliforniaClosed412_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabCaliforniaClosed412_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 2,
+    "DisplayName": "California Closed 4x12"
+  },
+  {
+    "Name": "Citrus 2x12",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabCitrus212",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabCitrus212_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabCitrus212_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabCitrus212_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabCitrus212_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 2,
+    "DisplayName": "Citrus 2x12"
+  },
+  {
+    "Name": "Citrus 4x12",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabCitrus412",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabCitrus412_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabCitrus412_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabCitrus412_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabCitrus412_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 2,
+    "DisplayName": "Citrus 4x12"
+  },
+  {
+    "Name": "High Gain 2x12",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabHighGain212",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabHighGain212_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabHighGain212_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabHighGain212_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabHighGain212_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 2,
+    "DisplayName": "High Gain 2x12"
+  },
+  {
+    "Name": "High Gain 4x12",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabHighGain412",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabHighGain412_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabHighGain412_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabHighGain412_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabHighGain412_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 2,
+    "DisplayName": "High Gain 4x12"
+  },
+  {
+    "Name": "Vintage Tweed 1x10",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabVintageTweed110",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabVintageTweed110_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabVintageTweed110_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabVintageTweed110_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabVintageTweed110_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 2,
+    "DisplayName": "Vintage Tweed 1x10"
+  },
+  {
+    "Name": "Vintage Tweed 1x12",
+    "Type": "Cabinets",
+    "Category": "Cabinet",
+    "Key": "Effect_CabVintageTweed112",
+    "Knobs": [
+      {"Name": "MicType", "Key": "Effect_CabVintageTweed112_MicType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 3.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Dynamic57", "Item2": "0"}, {"Item1": "Condenser", "Item2": "1"}, {"Item1": "Ribbon", "Item2": "2"}, {"Item1": "Tube", "Item2": "3"}]},
+      {"Name": "MicPosition", "Key": "Effect_CabVintageTweed112_MicPosition", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 1, "EnumValues": [{"Item1": "Cone", "Item2": "0"}, {"Item1": "Edge", "Item2": "1"}, {"Item1": "Off-Axis", "Item2": "2"}]},
+      {"Name": "LowCut", "Key": "Effect_CabVintageTweed112_LowCut", "UnitType": "Hz", "MinValue": 20.0, "MaxValue": 500.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 2, "EnumValues": []},
+      {"Name": "HighCut", "Key": "Effect_CabVintageTweed112_HighCut", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 20000.0, "ValueStep": 1.0, "DefaultValue": 20000.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 2,
+    "DisplayName": "Vintage Tweed 1x12"
+  },
+  {
+    "Name": "Arsenic Drive Stereo",
+    "Type": "Pedals",
+    "Category": "Distortion",
+    "Key": "Effect_ArsenicDriveStereo",
+    "Knobs": [
+      {"Name": "Gain", "Key": "Effect_ArsenicDriveStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
+      {"Name": "Tone", "Key": "Effect_ArsenicDriveStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
+      {"Name": "StereoSpread", "Key": "Effect_ArsenicDriveStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
+      {"Name": "Level", "Key": "Effect_ArsenicDriveStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Arsenic Drive Stereo"
+  },
+  {
+    "Name": "Classic Distortion Stereo",
+    "Type": "Pedals",
+    "Category": "Distortion",
+    "Key": "Effect_ClassicDistortionStereo",
+    "Knobs": [
+      {"Name": "Gain", "Key": "Effect_ClassicDistortionStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
+      {"Name": "Tone", "Key": "Effect_ClassicDistortionStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
+      {"Name": "StereoSpread", "Key": "Effect_ClassicDistortionStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
+      {"Name": "Level", "Key": "Effect_ClassicDistortionStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Classic Distortion Stereo"
+  },
+  {
+    "Name": "Custom Overdrive Stereo",
+    "Type": "Pedals",
+    "Category": "Distortion",
+    "Key": "Effect_CustomOverdriveStereo",
+    "Knobs": [
+      {"Name": "Gain", "Key": "Effect_CustomOverdriveStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
+      {"Name": "Tone", "Key": "Effect_CustomOverdriveStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
+      {"Name": "StereoSpread", "Key": "Effect_CustomOverdriveStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
+      {"Name": "Level", "Key": "Effect_CustomOverdriveStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Custom Overdrive Stereo"
+  },
+  {
+    "Name": "First Standard Distortion Stereo",
+    "Type": "Pedals",
+    "Category": "Distortion",
+    "Key": "Effect_FirstStandardDistortionStereo",
+    "Knobs": [
+      {"Name": "Gain", "Key": "Effect_FirstStandardDistortionStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
+      {"Name": "Tone", "Key": "Effect_FirstStandardDistortionStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
+      {"Name": "StereoSpread", "Key": "Effect_FirstStandardDistortionStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
+      {"Name": "Level", "Key": "Effect_FirstStandardDistortionStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "First Standard Distortion Stereo"
+  },
+  {
+    "Name": "Fuzzy Stereo",
+    "Type": "Pedals",
+    "Category": "Distortion",
+    "Key": "Effect_FuzzyStereo",
+    "Knobs": [
+      {"Name": "Gain", "Key": "Effect_FuzzyStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
+      {"Name": "Tone", "Key": "Effect_FuzzyStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
+      {"Name": "StereoSpread", "Key": "Effect_FuzzyStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
+      {"Name": "Level", "Key": "Effect_FuzzyStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Fuzzy Stereo"
+  },
+  {
+    "Name": "Heavy Distortion Stereo",
+    "Type": "Pedals",
+    "Category": "Distortion",
+    "Key": "Effect_HeavyDistortionStereo",
+    "Knobs": [
+      {"Name": "Gain", "Key": "Effect_HeavyDistortionStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
+      {"Name": "Tone", "Key": "Effect_HeavyDistortionStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
+      {"Name": "StereoSpread", "Key": "Effect_HeavyDistortionStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
+      {"Name": "Level", "Key": "Effect_HeavyDistortionStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Heavy Distortion Stereo"
+  },
+  {
+    "Name": "OverDrive Stereo",
+    "Type": "Pedals",
+    "Category": "Distortion",
+    "Key": "Effect_OverDriveStereo",
+    "Knobs": [
+      {"Name": "Gain", "Key": "Effect_OverDriveStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
+      {"Name": "Tone", "Key": "Effect_OverDriveStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
+      {"Name": "StereoSpread", "Key": "Effect_OverDriveStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
+      {"Name": "Level", "Key": "Effect_OverDriveStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "OverDrive Stereo"
+  },
+  {
+    "Name": "Studio Graphic EQ",
+    "Type": "Racks",
+    "Category": "EQ",
+    "Key": "Effect_StudioGraphicEQ",
+    "Knobs": [
+      {"Name": "BassGain", "Key": "Effect_StudioGraphicEQ_BassGain", "UnitType": "dB", "MinValue": -5.0, "MaxValue": 8.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 0, "EnumValues": []},
+      {"Name": "BassFreq", "Key": "Effect_StudioGraphicEQ_BassFreq", "UnitType": "Hz", "MinValue": 65.0, "MaxValue": 440.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 1, "EnumValues": []},
+      {"Name": "LoMidGain", "Key": "Effect_StudioGraphicEQ_LoMidGain", "UnitType": "dB", "MinValue": -7.0, "MaxValue": 9.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
+      {"Name": "LoMidFreq", "Key": "Effect_StudioGraphicEQ_LoMidFreq", "UnitType": "Hz", "MinValue": 200.0, "MaxValue": 1401.0, "ValueStep": 1.0, "DefaultValue": 500.0, "Index": 3, "EnumValues": []},
+      {"Name": "MidGain", "Key": "Effect_StudioGraphicEQ_MidGain", "UnitType": "dB", "MinValue": -12.0, "MaxValue": 6.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 4, "EnumValues": []},
+      {"Name": "MidFreq", "Key": "Effect_StudioGraphicEQ_MidFreq", "UnitType": "Hz", "MinValue": 350.0, "MaxValue": 4600.0, "ValueStep": 1.0, "DefaultValue": 1000.0, "Index": 5, "EnumValues": []},
+      {"Name": "HiMidGain", "Key": "Effect_StudioGraphicEQ_HiMidGain", "UnitType": "dB", "MinValue": -12.0, "MaxValue": 10.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 6, "EnumValues": []},
+      {"Name": "HiMidFreq", "Key": "Effect_StudioGraphicEQ_HiMidFreq", "UnitType": "Hz", "MinValue": 1500.0, "MaxValue": 9800.0, "ValueStep": 1.0, "DefaultValue": 3000.0, "Index": 7, "EnumValues": []},
+      {"Name": "TrebleGain", "Key": "Effect_StudioGraphicEQ_TrebleGain", "UnitType": "dB", "MinValue": -12.0, "MaxValue": 7.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 8, "EnumValues": []},
+      {"Name": "TrebleFreq", "Key": "Effect_StudioGraphicEQ_TrebleFreq", "UnitType": "Hz", "MinValue": 2200.0, "MaxValue": 16600.0, "ValueStep": 1.0, "DefaultValue": 6000.0, "Index": 9, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 3,
+    "DisplayName": "Studio Graphic EQ"
+  },
+  {
+    "Name": "Synth Filter",
+    "Type": "Pedals",
+    "Category": "Filter",
+    "Key": "Effect_SynthFilter",
+    "Knobs": [
+      {"Name": "Sensitivity", "Key": "Effect_SynthFilter_Sensitivity", "UnitType": "number", "MinValue": 1.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 75.0, "Index": 0, "EnumValues": []},
+      {"Name": "Attack", "Key": "Effect_SynthFilter_Attack", "UnitType": "ms", "MinValue": 10.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
+      {"Name": "Release", "Key": "Effect_SynthFilter_Release", "UnitType": "ms", "MinValue": 10.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 160.0, "Index": 2, "EnumValues": []},
+      {"Name": "FilterType", "Key": "Effect_SynthFilter_FilterType", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 1.0, "Index": 3, "EnumValues": [{"Item1": "LPF", "Item2": "0"}, {"Item1": "BPF", "Item2": "1"}, {"Item1": "HPF", "Item2": "2"}]},
+      {"Name": "Resonance", "Key": "Effect_SynthFilter_Resonance", "UnitType": "number", "MinValue": 1.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 36.0, "Index": 4, "EnumValues": []},
+      {"Name": "Mix", "Key": "Effect_SynthFilter_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 5, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Synth Filter"
   }
 ]

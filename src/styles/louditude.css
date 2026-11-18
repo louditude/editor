@@ -176,6 +176,22 @@ body,
 .v-field {
   border-radius: 6px !important;
 }
+/* Switches as the game's preset editor draws them (MusicUITheme Presets|Switch: SwitchOffColor 0.16, SwitchBorderColor
+   0.35 linear = #6f6f6f / #a0a0a0 sRGB, SwitchThumbColor white). Vuetify's off state (surface-variant at 60 % under a
+   surface-bright thumb) vanished on the dark cards: off read as nothing until hovered (owner, 2026-11-18). On keeps the
+   switch's colour class (bg-primary etc. are !important). */
+.v-switch .v-switch__track {
+  opacity: 1;
+  background-color: #6f6f6f;
+  box-shadow: inset 0 0 0 1px #a0a0a0;
+}
+.v-switch .v-selection-control--dirty .v-switch__track {
+  box-shadow: none;
+}
+.v-switch .v-switch__thumb {
+  background-color: #ffffff;
+  color: #1d1a19;
+}
 
 /* ---- Scroll bars (Theme.cpp FLookAndFeel: thin, grey on dark) ---- */
 * {

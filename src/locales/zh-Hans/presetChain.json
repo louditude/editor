@@ -22,6 +22,12 @@
     "keysCustomHint": "你自己的预设：在游戏的预设编辑器中使用“复制为文本”，然后粘贴到这里。",
     "keysOwn": "自定义",
     "keysCustom": "自定义预设",
+    "toneSound": "音色",
+    "tonePick": "选择预设",
+    "toneCustom": "自定义预设",
+    "toneHint": "出厂预设之一：音箱头、箱体和效果。修改下面的效果，把它变成你自己的。",
+    "toneCustomHint": "你自己的或修改过的预设。选择一个出厂预设即可从它重新开始。",
+    "toneEmptyHint": "还没有预设：游戏会使用玩家自己的默认预设。选择一个，从它开始。",
     "playPreview": "试听",
     "stopPreview": "停止",
     "families": {

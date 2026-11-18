@@ -7,6 +7,7 @@ code:
   - src/utils/effectsRegistry.js
   - src/components/PresetChainEditor.vue
   - src/components/Modals/EditInstrument.vue
+  - src/components/AdvancedSection.vue
   - public/keys-previews/
   - src/store/project.js
   - src/utils/presetLoudness.js
@@ -20,7 +21,7 @@ related:
   - integration/game-contract.md
   - testing/psarc-tone-stats.md
   - testing/tone-mapping-check.md
-last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
+last_verified: 2026-11-18 @ 27abc2b (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced)
 ---
 
 # Instrument Presets & Preset Chain JSON
@@ -74,11 +75,11 @@ Both live in `docs/` and are imported by code via the `@/../docs/...` alias. The
 
 ### `docs/effects.json` → `src/utils/effectsRegistry.js`
 
-Array of 52 effects: `{ Name, DisplayName, Type, Category, Key, Knobs[], Bass, TypeEnum }`. Each knob: `{ Name, Key, UnitType, MinValue, MaxValue, ValueStep, DefaultValue, Index, EnumValues }`.
+Array of 77 effects, the same as the game registers (`GameControllerEffectRegistration.cpp`; 2026-11-18: the 15 cabinets, the seven `*Stereo` drive pedals, Studio Graphic EQ and Synth Filter were missing and showed as "Unknown effect" in the factory presets; mono drive pedals had a `StereoSpread` knob only the `*Stereo` ones have; the never-registered `CabinetBase` stub removed). `npm run test:effects` (`tests/effects-registry.js`) fails when an effect of the game or a template's effect / knob is missing. `{ Name, DisplayName, Type, Category, Key, Knobs[], Bass, TypeEnum }`. Each knob: `{ Name, Key, UnitType, MinValue, MaxValue, ValueStep, DefaultValue, Index, EnumValues }`.
 
 - Chain ID = `Key` with `Effect_` replaced by `DspEffect_` (`Effect_StudioCompressor` → `DspEffect_StudioCompressor`).
 - Param name = last `_`-segment of the knob `Key` (`Effect_AcousticEmulator_MidShift` → `MidShift`).
-- `getEffectsForInstrument(type)`: guitar (`1`) gets effects with `Bass: false`, bass (`2`) gets `Bass: true`, piano (`0`) gets none. The keys editor (since 2026-11-13) picks a **Sound** from the game's keys presets (`KEYS_PRESETS`, by family, ▶ plays `public/keys-previews/<Id>.mp3`) or **Custom** (the chain as JSON). The pick shows which preset a chain is by comparing the parsed JSON; an empty chain is the Grand Piano. Picking emits `keys-preset` ({ key, name } or null for Custom); `EditInstrument.vue` names the preset (when it had a default or a preset's name) and writes or drops the template link (`template`, `templateVersion`, `templatePedals`, `templateHash`).
+- `getEffectsForInstrument(type)`: guitar (`1`) gets effects with `Bass: false`, bass (`2`) gets `Bass: true`, piano (`0`) gets none. The keys editor (since 2026-11-13) picks a **Sound** from the game's keys presets (`KEYS_PRESETS`, by family, ▶ plays `public/keys-previews/<Id>.mp3`) or **Custom** (the chain as JSON). The pick shows which preset a chain is by comparing the parsed JSON; an empty chain is the Grand Piano. Since 2026-11-18 (owner: "let guitar and bass pick a default preset, one of the ones I tuned, like the piano") the guitar and bass editor starts with a **Sound** list too: the owner's templates from `src/songsterr/tones.js` (`toneTemplatesFor`: guitar Clean, Clean (neck), Drive, Distortion, Fuzz, Acoustic, Ambient, Tremolo; bass Bass, Bass (pick), Bass (drive); the same chains the Songsterr import writes). Picking one replaces the chain (`buildTemplateCode`, no track-name pedals); the effect cards below stay editable, and any edit shows **Custom** (a list entry that cannot be picked: an edited, imported or pasted chain, also a template with pedals). An empty chain shows no pick (the player's default preset plays in the game). No previews: the guitar DSP has no offline renderer like the keys' `LtVstRender`. Picking a keys preset or a guitar / bass template emits `template-preset` ({ key, name }, or null for keys Custom); `EditInstrument.vue` names the preset (when it had a default or a template's name, `isTemplatePresetName`) and writes or drops the template link (`template`, `templateVersion`, `templatePedals`, `templateHash`). In the Part dialog the presets sit in a folded **Presets** section (its toggle lists their names) and **Advanced** opens with the window (owner, 2026-11-18; both reset at every opening).
 - `getDefaultDspParams(chainId)`: knob `DefaultValue`s, used when adding an effect in the UI.
 
 ### `docs/rocksmith_effects_mapping.json` → `src/utils/rocksmithGearToPresetChain.js`

@@ -22,6 +22,12 @@
     "keysCustomHint": "Your own preset: in the game's preset editor use Copy as Text and paste it here.",
     "keysOwn": "Your own",
     "keysCustom": "Custom",
+    "toneSound": "Sound",
+    "tonePick": "Pick a preset",
+    "toneCustom": "Custom",
+    "toneHint": "One of the factory presets: amp, cabinet and effects. Change the effects below to make it your own.",
+    "toneCustomHint": "Your own or an edited preset. Pick a factory preset to start from it again.",
+    "toneEmptyHint": "No preset yet: the game plays the player's own default preset. Pick one to start from it.",
     "playPreview": "Listen",
     "stopPreview": "Stop",
     "families": {

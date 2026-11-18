@@ -22,6 +22,12 @@
     "keysCustomHint": "Dein eigenes Preset: Im Preset-Editor des Spiels „Als Text kopieren“ wählen und hier einfügen.",
     "keysOwn": "Eigene",
     "keysCustom": "Eigenes",
+    "toneSound": "Sound",
+    "tonePick": "Preset wählen",
+    "toneCustom": "Eigenes",
+    "toneHint": "Eines der Werks-Presets: Verstärker, Box und Effekte. Ändere die Effekte unten, um es zu deinem zu machen.",
+    "toneCustomHint": "Ein eigenes oder bearbeitetes Preset. Wähle ein Werks-Preset, um wieder davon auszugehen.",
+    "toneEmptyHint": "Noch kein Preset: Das Spiel nutzt das Standard-Preset des Spielers. Wähle eines, um davon auszugehen.",
     "playPreview": "Anhören",
     "stopPreview": "Stopp",
     "families": {

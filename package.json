@@ -38,7 +38,8 @@
     "test:loudness-adjust": "node --import ./tests/alias-register.mjs tests/loudness-adjust.js",
     "test:song-trim": "node tests/song-trim.js",
     "test:lights": "node tests/lights.js",
-    "test:song-sections": "node tests/song-sections.js"
+    "test:song-sections": "node tests/song-sections.js",
+    "test:effects": "node tests/effects-registry.js"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.2",

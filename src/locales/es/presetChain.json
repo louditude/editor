@@ -22,6 +22,12 @@
     "keysCustomHint": "Tu propio preset: en el editor de presets del juego usa «Copiar como texto» y pégalo aquí.",
     "keysOwn": "Propios",
     "keysCustom": "Personalizado",
+    "toneSound": "Sonido",
+    "tonePick": "Elige un preset",
+    "toneCustom": "Personalizado",
+    "toneHint": "Uno de los presets de fábrica: amplificador, pantalla y efectos. Cambia los efectos de abajo para hacerlo tuyo.",
+    "toneCustomHint": "Un preset tuyo o modificado. Elige un preset de fábrica para empezar de nuevo desde él.",
+    "toneEmptyHint": "Aún no hay preset: el juego usa el preset predeterminado del jugador. Elige uno para empezar desde él.",
     "playPreview": "Escuchar",
     "stopPreview": "Detener",
     "families": {

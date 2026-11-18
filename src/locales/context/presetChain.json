@@ -22,6 +22,12 @@
     "keysCustomHint": "Hint when Custom is picked. 'Copy as Text' is the name of a menu item in the game: use the game's own translation if there is one.",
     "keysOwn": "Group heading in the list above the Custom entry: presets the user made.",
     "keysCustom": "List entry: a preset of the user's own (pasted as JSON).",
+    "toneSound": "Label of the drop-down list of factory presets of a guitar or bass part (amp, cabinet and effects).",
+    "tonePick": "Placeholder of that list when the part's preset is still empty.",
+    "toneCustom": "List entry shown (not pickable) when the preset is none of the factory presets: edited, imported or pasted.",
+    "toneHint": "Hint under the list when a factory preset is picked. 'Below' is the list of the preset's effects.",
+    "toneCustomHint": "Hint when the preset is none of the factory presets.",
+    "toneEmptyHint": "Hint when the preset is empty: the game then plays the player's own default preset for the instrument.",
     "playPreview": "Tooltip of the play button that plays a preset's preview.",
     "stopPreview": "Tooltip of the same button while the preview plays.",
     "families": {

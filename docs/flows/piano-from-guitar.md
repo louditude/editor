@@ -18,7 +18,7 @@ related:
   - architecture/project-store.md
   - formats/notes-json.md
   - reference/chord-names.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-18 @ 27abc2b (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced)
 ---
 
 # Piano Part from a Guitar Part

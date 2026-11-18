@@ -32,7 +32,7 @@ related:
   - architecture/process-model.md
   - flows/sync-points.md
   - flows/lighting-authoring.md
-last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
+last_verified: 2026-11-18 @ 27abc2b (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced)
 ---
 
 # UI Theme, Layout & Song Checklist
@@ -82,7 +82,9 @@ Owner, 2026-10-29: one word per thing. **Part** = a playable part for one instru
 
 **Questions name their answers** (owner, 2026-11-09: people could not tell what OK and Cancel meant). No browser `confirm()`: `askQuestion({ title, message, confirm, cancel })` (`src/services/askQuestion.js`) shows `QuestionDialog.vue`, mounted once in `App.vue`, and resolves `true` for the action button. `confirm` is the action in words (Start a new song, Delete part, Remove sync points), `cancel` is what the other answer leaves you with (Keep editing, Keep part, Don't import). Esc or a click outside is the `cancel` answer. The desktop app's native close question has the same kind of buttons (Close the editor / Keep editing). `alert()` stays for messages with a single button.
 
-Settings most songs never need sit under a closed **Advanced** (`AdvancedSection.vue`, `v-show`, so a canvas inside stays drawable): Import PSARC's "Cut the silence before the music" and "Start beat shift"; Import part's "Hide dynamics marks"; the Part dialog's audio track references and loudness curve; Songsterr's "YouTube cookies".
+**Switches** (`louditude.css`, 2026-11-18, owner: "off you cannot tell on from off until you hover") look like the game's preset editor switch (`MusicUITheme` Presets|Switch): off = a grey track (`#6f6f6f`, rim `#a0a0a0`) with a small white thumb, on = the switch's colour with a full white thumb. Vuetify's own off state (surface-variant at 60 % under a surface-bright thumb) disappeared on the dark cards.
+
+Settings most songs never need sit under a closed **Advanced** (`AdvancedSection.vue`, `v-show`, so a canvas inside stays drawable): Import PSARC's "Cut the silence before the music" and "Start beat shift"; Import part's "Hide dynamics marks"; Songsterr's "YouTube cookies". The Part dialog is the exception (owner, 2026-11-18): its **Advanced** (audio track references, loudness curve, level) opens with the window (`default-open`), and its presets (timing player, preset cards, Add preset) sit in a closed **Presets** section whose toggle names them (`summary`); both start that way at every opening (`:key` on the window's opening count).
 
 ## Song checklist
 

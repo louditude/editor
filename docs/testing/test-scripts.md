@@ -11,7 +11,7 @@ code:
 related:
   - testing/psarc-verify.md
   - getting-started.md
-last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
+last_verified: 2026-11-18 @ 27abc2b (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced)
 ---
 
 # Test Scripts
@@ -25,6 +25,7 @@ No test framework: every test is a plain Node script using `assert` (or manual l
 | `npm run test:project-clear` | `tests/project-store-clear.js` (with `--import ./tests/alias-register.mjs`) | `projectStore.clear()` resets beats, sync points, instruments; `initializeBeatsIfEmpty` works afterwards | Working (no fixtures) |
 | `npm run test:lyrics [psarc...]` | `tests/lyrics.js` (with `--import ./tests/alias-register.mjs`) | `LyricsService`: RS vocals markup, line grouping, line editing, typed text and timing by hand, sync scaling/reset/shift, display-line rule, score lyrics via alphaTex + headless tickCache. With PSARC paths: reads their vocals/jvocals via `psarc-lyrics.js` | Working (no fixtures; PSARC args optional) |
 | `npm run test:song-sections` | `tests/song-sections.js` (plain Node) | Song sections from the parts' markers (a marked bar is one start, all parts merged), lights from sections (chorus swap, stable when run twice), preset blocks ↔ timestamps and their edits, switches at sections, the sync warp of lights and switches, the way back on Clear sync (`flows/preset-lanes.md`) | Working, no fixtures (2026-11-14) |
+| `npm run test:effects` | `tests/effects-registry.js` (plain Node) | `docs/effects.json` holds every effect and knob of the guitar / bass templates (`tones.js`) and, with the game repo around, exactly the effects the game registers (`../Source/Louditude/Private/UI/GameControllerEffectRegistration.cpp`); knob keys and indices well-formed (`formats/preset-chain.md`) | Working, no fixtures (2026-11-18) |
 | `npm run test:lights` | `tests/lights.js` (plain Node) | Song lights (`src/utils/lights.js`, `formats/lighting.md`): normalize (sort, overlaps cut, empty dropped, fade fits, old cue format → defaults, empty = dark), find and fade with the same numbers as the game's `Louditude.Lighting.Blocks.*`, `puls` / `puls_bpm` modulation, the lane edits (split, move with clamping, resize, add in a gap, boundary), trim, audio remap, recolor | Working, no fixtures (2026-11-13) |
 | `npm run test:song-trim` | `tests/song-trim.js` (plain Node) | Trim end on the song data (`src/utils/songTrim.js`): groups / notes after the end go, notes ringing over it are cut with their bend curve, `notesOriginal` and `_beatsOriginal` lose the same items, measures, preset changes, loudness curve, beats, sync points, lyrics, light blocks (1 ms tolerance; an open block or one past the end ends there), the dialog's preview changes nothing, a trim past every item changes nothing; `parseSongTime` | Working, no fixtures (2026-11-13) |
 | `npm run test:loudness-adjust` | `tests/loudness-adjust.js` (with `--import ./tests/alias-register.mjs`) | `src/utils/loudnessAdjust.js` (defaults, clamping, the target formula) and the store: a new or old part saves no `loudnessAdjust`, an adjusted one round-trips through the manifest, back to neutral drops it | Working (no fixtures) |

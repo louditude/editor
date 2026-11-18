@@ -63,8 +63,28 @@
       </v-expansion-panels>
     </template>
 
-    <!-- Guitar / Bass: visual editor -->
+    <!-- Guitar / Bass: one of the owner's templates as a start (tones.js), then the visual editor -->
     <template v-else>
+      <v-select
+        :model-value="selectedTone"
+        :items="toneItems"
+        item-title="title"
+        item-value="value"
+        :label="$t('presetChain.toneSound')"
+        :placeholder="$t('presetChain.tonePick')"
+        persistent-placeholder
+        variant="outlined"
+        density="comfortable"
+        hide-details
+        class="mb-2"
+        @update:model-value="pickTone"
+      >
+        <template #item="{ props: itemProps, item }">
+          <v-list-item v-bind="itemProps" :disabled="item.raw.disabled" />
+        </template>
+      </v-select>
+      <p class="text-caption text-medium-emphasis mb-3">{{ toneHint }}</p>
+
       <div v-if="parseError" class="mb-3">
         <v-alert type="warning" density="compact" class="mb-2">
           {{ $t("presetChain.invalidJson", { error: parseError }) }}
@@ -231,11 +251,14 @@ import {
   getDefaultDspParams,
 } from "@/utils/effectsRegistry";
 import { KEYS_FAMILIES, KEYS_PRESETS } from "@/songsterr/keysPresets";
-import { buildTemplateCode } from "@/songsterr/tones";
+import { buildTemplateCode, toneTemplatesFor } from "@/songsterr/tones";
 import { getAssetBaseUrl } from "@/utils/assetBaseUrl";
 
 /** The keys picker's entry for a chain that is none of the game's presets (one the user made in the game). */
 const CUSTOM_KEYS = "__custom__";
+
+/** The guitar / bass picker's entry for a chain that is no template (edited, imported, pasted): shown, not pickable. */
+const CUSTOM_TONE = "__custom_tone__";
 
 /** A chain as comparable text: the same preset whatever its spacing. */
 function chainKey(code) {
@@ -334,9 +357,9 @@ export default {
       default: 1,
     },
   },
-  // keys-preset: { key, name } of the keys preset just picked, or null for Custom (EditInstrument names the preset and
-  // keeps its template link for tools/preset-refresh)
-  emits: ["update:modelValue", "keys-preset"],
+  // template-preset: { key, name } of the keys preset or guitar / bass template just picked, or null for keys Custom
+  // (EditInstrument names the preset and keeps its template link for tools/preset-refresh)
+  emits: ["update:modelValue", "template-preset"],
   data() {
     return {
       elements: [],
@@ -368,6 +391,32 @@ export default {
       items.push({ title: this.$t("presetChain.keysCustom"), value: CUSTOM_KEYS, preview: false });
       return items;
     },
+    /** The templates of this part's instrument (bass parts get the bass ones), each with its chain as comparable text. */
+    toneTemplates() {
+      return toneTemplatesFor(this.instrumentType === 2 ? "bass" : "guitar").map((template) => ({
+        ...template,
+        chain: chainKey(buildTemplateCode(template.key)),
+      }));
+    },
+    /** The template the chain is, Custom for any other chain, null for an empty one (the player's default preset plays). */
+    selectedTone() {
+      const code = (this.modelValue || "").trim();
+      if (!code) return null;
+      const chain = chainKey(code);
+      return this.toneTemplates.find((template) => template.chain === chain)?.key ?? CUSTOM_TONE;
+    },
+    toneItems() {
+      const items = this.toneTemplates.map((template) => ({ title: template.name, value: template.key }));
+      if (this.selectedTone === CUSTOM_TONE) {
+        items.push({ title: this.$t("presetChain.toneCustom"), value: CUSTOM_TONE, disabled: true });
+      }
+      return items;
+    },
+    toneHint() {
+      if (this.selectedTone === null) return this.$t("presetChain.toneEmptyHint");
+      if (this.selectedTone === CUSTOM_TONE) return this.$t("presetChain.toneCustomHint");
+      return this.$t("presetChain.toneHint");
+    },
     availableEffects() {
       return getEffectsForInstrument(this.instrumentType);
     },
@@ -397,14 +446,22 @@ export default {
       if (value === CUSTOM_KEYS) {
         // Keep the chain as a start: the user pastes or edits their own
         this.customKeys = true;
-        this.$emit("keys-preset", null);
+        this.$emit("template-preset", null);
         return;
       }
       const preset = KEYS_PRESETS.find((p) => p.id === value);
       if (!preset) return;
       this.customKeys = false;
       this.$emit("update:modelValue", buildTemplateCode(preset.key));
-      this.$emit("keys-preset", { key: preset.key, name: preset.name });
+      this.$emit("template-preset", { key: preset.key, name: preset.name });
+    },
+    /** A guitar / bass template replaces the chain; its effects stay editable below. */
+    pickTone(key) {
+      const template = this.toneTemplates.find((t) => t.key === key);
+      if (!template) return;
+      this.rawOverride = null;
+      this.$emit("update:modelValue", buildTemplateCode(template.key));
+      this.$emit("template-preset", { key: template.key, name: template.name });
     },
     togglePreview(id) {
       if (this.previewPlaying === id) {

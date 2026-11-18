@@ -16,7 +16,7 @@ related:
   - testing/psarc-verify.md
   - testing/bend-refresh.md
   - testing/psarc-tone-stats.md
-last_verified: 2026-10-23 @ 3f402f6
+last_verified: 2026-11-18 @ 27abc2b (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced)
 ---
 
 # Preset Refresh Tools
@@ -84,4 +84,4 @@ node music-editor/tools/preset-loudness-refresh/cli.mjs --apply         # write 
 
 > [!GOTCHA] A re-imported part may get its presets in another order or count. The game keys preset overrides by arrangement hash + preset index, so an override of such a song can point to another preset. The same-tones rule of `psarc-tone-refresh` avoids it for the songs it changes.
 
-> [!GOTCHA] `templateHash` is the hash of `code` as written. Any edit of the chain in the Part dialog, even a revert to the same values with another key order, counts as edited and is kept.
+> [!GOTCHA] `templateHash` is the hash of `code` as written. Any edit of the chain in the Part dialog, even a revert to the same values with another key order, counts as edited and is kept. Picking a template in the Part dialog's **Sound** list (since 2026-11-18, `formats/preset-chain.md`) writes a fresh link (current `TEMPLATES_VERSION`, no pedals, the new hash), so such a preset is refreshed like an imported one until it is edited.

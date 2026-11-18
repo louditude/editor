@@ -82,8 +82,10 @@
         </div>
 
         <!-- Presets Section (drum parts have no tone presets) -->
+        <!-- Presets, folded by default (owner, 2026-11-18): the summary names them -->
         <template v-if="hasPresets">
         <v-divider class="my-4"></v-divider>
+        <AdvancedSection :key="`presets-${openCount}`" :label="$t('editPart.presets')" :summary="presetsSummary">
         <h3 class="text-h6">{{ $t("editPart.presetTiming") }}</h3>
         <p class="text-body-2 mb-3">
           {{ $t("editPart.presetTimingHelp") }}
@@ -109,7 +111,6 @@
         </div>
 
         <v-divider class="my-4"></v-divider>
-        <h3 class="text-h6">{{ $t("editPart.presets") }}</h3>
         <div
             v-for="(preset, index) in presets"
             :key="index"
@@ -137,7 +138,7 @@
                 v-model="preset.code"
                 :instrument-type="type"
                 class="mb-3"
-                @keys-preset="onKeysPreset(preset, $event)"
+                @template-preset="onTemplatePreset(preset, $event)"
             />
             <div class="mb-3">
               <div class="text-body-2 font-weight-medium mb-2">{{ $t("editPart.timestamps") }}</div>
@@ -194,8 +195,10 @@
           <v-icon left icon="mdi-plus"></v-icon>
           {{ $t("editPart.addPreset") }}
         </v-btn>
+        </AdvancedSection>
         </template>
-        <AdvancedSection>
+        <!-- Open by default (owner, 2026-11-18) -->
+        <AdvancedSection :key="`advanced-${openCount}`" default-open>
           <v-select
               :label="$t('editPart.audioReferences')"
               :items="audioOptions"
@@ -329,8 +332,7 @@ import { decimalSeparator, formatNumber } from "@/i18n";
 import GuitarTuningSelector from "@/components/GuitarTuningSelector.vue";
 import PresetChainEditor from "@/components/PresetChainEditor.vue";
 import AdvancedSection from "@/components/AdvancedSection.vue";
-import { KEYS_PRESETS } from "@/songsterr/keysPresets";
-import { TEMPLATES_VERSION, templateCodeHash } from "@/songsterr/tones";
+import { TEMPLATES_VERSION, isTemplatePresetName, templateCodeHash } from "@/songsterr/tones";
 import GeneratePianoPart from "@/components/Modals/GeneratePianoPart.vue";
 import { countHands, HAND_SPLIT_MIDI } from "@/services/pianoPart/hands";
 import { askQuestion } from "@/services/askQuestion";
@@ -398,6 +400,8 @@ export default {
       showGeneratePiano: false,
       // Hand edits made on Save, in order ("swap" / "splitByPitch"): Cancel leaves the notes alone.
       handsActions: [],
+      // Counts the window's openings: the Presets and Advanced sections start folded / open again each time.
+      openCount: 0,
       FALLBACK_TARGET_LUFS,
       INSTRUMENT_TYPE,
       LOUDNESS_ADJUST_OFFSET,
@@ -440,6 +444,10 @@ export default {
         }
       });
       return counts;
+    },
+    /** The folded Presets section's summary: the presets' names. */
+    presetsSummary() {
+      return this.presets.map((preset, index) => (preset.name || "").trim() || `Preset ${index + 1}`).join(", ");
     },
     /** Drum parts play no tone preset chain. */
     hasPresets() {
@@ -533,6 +541,7 @@ export default {
         this.manualMixPercent = Math.round(adjust.manualMix * 100);
         this.manualLufsUnset = !instrument.loudnessAdjust;
         this.handsActions = [];
+        this.openCount += 1;
         this.$nextTick(() => this.drawLoudnessCurve());
       } else {
         this.revokeAudioPreviewUrl();
@@ -736,10 +745,11 @@ export default {
       this.$emit("close");
     },
     /**
-     * A keys preset picked in the preset editor: the preset takes its name when it had a default or a keys preset's name,
-     * and the template link the Songsterr import writes (tools/preset-refresh); Custom drops the link.
+     * A keys preset or a guitar / bass template picked in the preset editor: the preset takes its name when it had a
+     * default or a template's name, and the template link the Songsterr import writes (tools/preset-refresh); keys
+     * Custom drops the link.
      */
-    onKeysPreset(preset, picked) {
+    onTemplatePreset(preset, picked) {
       const kept = { ...(preset.kept || {}) };
       delete kept.template;
       delete kept.templateVersion;
@@ -747,7 +757,7 @@ export default {
       delete kept.templateHash;
       if (picked) {
         const name = (preset.name || "").trim();
-        if (!name || /^Preset \d+$/.test(name) || KEYS_PRESETS.some((p) => p.name === name)) preset.name = picked.name;
+        if (!name || /^Preset \d+$/.test(name) || isTemplatePresetName(name)) preset.name = picked.name;
         Object.assign(kept, {
           template: picked.key,
           templateVersion: TEMPLATES_VERSION,
