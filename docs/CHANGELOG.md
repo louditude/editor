@@ -2,10 +2,12 @@
 title: Changelog
 type: meta
 status: stable
-last_verified: 2026-11-18 @ 27abc2b (+ uncommitted guitar / bass Sound picker)
+last_verified: 2026-11-18 @ 1f44a9d
 ---
 
 # Changelog
+
+- 2026-11-18 [Release] **0.3.1 published, Full and Light** (owner approved the change list and the notes): the guitar / bass Sound list, Presets folded and Advanced open, every game effect known, readable off switches. Checked: lint, `test:effects` / `test:updater` / `test:stem-apply` / `test:project-clear` / `test:lyrics` / `test:lights` / `test:song-sections`, the server check of the publish (manifest, installers, the Light build carries 0.3.1). Not run: the update from an installed 0.3.0, a Sound pick heard in the game — architecture/updates.md
 
 - 2026-11-18 [UI] **Switches readable when off** (owner: "the toggle's OFF position looks such that you cannot see whether it is on or off until you hover"). Vuetify's off track (surface-variant at 60 %) and thumb (surface-bright) were both nearly the dark card's colour. Now as the game's preset editor switch (`MusicUITheme` Presets|Switch): grey track with a light rim and a white thumb when off, the switch colour with a white thumb when on (`src/styles/louditude.css`). Checked: screenshots of the Part dialog's Bypass (off and on) and Manual level switches in the Light dev editor — architecture/ui-theme.md
 
