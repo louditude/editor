@@ -14,7 +14,7 @@ related:
   - architecture/process-model.md
   - architecture/stem-engine.md
   - testing/test-scripts.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-22 @ 0fa1701 (+ uncommitted: --light-only, the Import CDLC card, game ADR 0117)
 ---
 
 # How to Run, Build and Package the Editor
@@ -39,7 +39,7 @@ last_verified: 2026-11-09 @ 72c5d73
 | `npm run pack:stage` | `build:full` → `scripts/make-pack.mjs` → the app pack in `.pack/app-pack` (`architecture/updates.md`) |
 | `npm run electron:pack:win` | `pack:stage` → NSIS installer `release/Louditude-Editor-<version>-win-x64.exe` (local test build; releases go through `publish:editor`) |
 | `npm run electron:pack:mac` | On a Mac: `pack:stage` → `scripts/pack-mac.mjs` → one universal app (Intel + Apple silicon), ad-hoc signed, in `release/mac/Louditude-Editor-<version>-universal.dmg` |
-| `npm run publish:editor -- --notes "…"` | Release: next version, commit + tag, Windows installer here, DMG on MacBook Pro 2019, signed pack + installers + Light web editor uploaded (`architecture/updates.md` § Publishing) |
+| `npm run publish:editor -- --light-only --notes "…"` | Release of the Light web editor alone: next version, commit + tag, checks, upload to `editor.louditude.com`. A full release (Windows installer here, DMG on MacBook Pro 2019, signed pack + installers + Light) is refused until the Full edition's own host is wired in (game ADR 0117; `architecture/updates.md` § Publishing) |
 | `npm run lint` | ESLint via Vue CLI |
 
 3. Full edition with stems, dev or packaged: nothing to prepare. The first stem split asks to download the engine (≈ 1 GB, ≈ 3.6 GB with NVIDIA GPU acceleration) into `~/.cache/music-editor/stem-engine/`; `npm run test:stems` does the same from the command line.
@@ -51,7 +51,7 @@ electron-builder config lives in `package.json` → `build`: `appId com.louditud
 
 - App opens with the intro dialog (Open / New / Import PSARC).
 - Full edition: PSARC import step 2 shows "Split mix into stems (Drums, Bass, Vocals, Guitar, Piano, Other)". `npm run test:stems` passes.
-- Light edition: the start screen shows **Import Songsterr** and PSARC step 2 shows the stems checkbox, both with a lock; using either opens "Full version only" with a link to `https://louditude.com/full-editor`, the full editor's download page.
+- Light edition: the start screen shows one **Import CDLC** card ("Or from online services · Full version only") in place of the PSARC and Songsterr cards; a click opens "Full version only" with a link to `https://louditude.com/full-editor`, the main site's page that links to the desktop editor (`architecture/process-model.md` § Locked Full features).
 - `npm run test:project-clear` passes; `node tools/psarc-verify/verify.mjs` passes on the local corpus.
 
 ## Pitfalls

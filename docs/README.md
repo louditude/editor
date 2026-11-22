@@ -2,7 +2,7 @@
 title: Music Editor Documentation
 type: meta
 status: stable
-last_verified: 2026-11-13 @ 915441f (+ uncommitted)
+last_verified: 2026-11-22 @ 0fa1701 (+ uncommitted: updates row, game ADR 0117)
 ---
 
 # Music Editor Documentation
@@ -22,7 +22,7 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `overview.md` | overview | Features, stack, repo map, glossary |
 | `getting-started.md` | workflow | npm scripts, editions, packaging |
 | `architecture/process-model.md` | system | Light/Full editions, platform adapters, Electron main/preload, IPC |
-| `architecture/updates.md` | system | Desktop updates: shell + signed app pack from dl.louditude.com, update window, crash guard; `publish:editor` (pack, Windows + Mac installers, Light web editor), rollback, keys |
+| `architecture/updates.md` | system | Desktop updates: shell + signed app pack (moving from dl.louditude.com to the editor's own host, game ADR 0117), update window, crash guard; `publish:editor` (`--light-only` now; pack, Windows + Mac installers, Light web editor once the host is wired in), rollback, keys |
 | `architecture/stem-engine.md` | system | Stem separation: engine installed on demand, BS-RoFormer SW / Demucs 6s, probe and model choice, background split, IPC |
 | `architecture/project-store.md` | system | `projectStore` state/API (no undo since 2026-10-29) |
 | `architecture/localization.md` | system | The editor's languages (en, es, de, fr, it, uk, pl, tr, pt, ja, ko, zh-Hans, zh-Hant, ru): vue-i18n messages per namespace, language choice, coded errors from Node-side code, main process and updater texts, `npm run check:i18n` |
