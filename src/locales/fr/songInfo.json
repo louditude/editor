@@ -52,7 +52,8 @@
       "unknownError": "erreur inconnue",
       "notMeasured": "La durée du morceau n’a pas pu être mesurée d’après l’audio : elle reste inchangée.",
       "tracksDiffer": "Les pistes audio n’ont pas la même durée ({list}) : le morceau se termine avec la plus longue.",
-      "notesAfterEnd": "Partie « {part} » : {count} note à partir de {from} commence après la fin de l’audio ({end}), le jeu arrête le morceau avant. Vérifiez les points de synchro. | Partie « {part} » : {count} notes à partir de {from} commencent après la fin de l’audio ({end}), le jeu arrête le morceau avant. Vérifiez les points de synchro."
+      "notesAfterEnd": "Partie « {part} » : {count} note à partir de {from} commence après la fin de l’audio ({end}), le jeu arrête le morceau avant. Vérifiez les points de synchro. | Partie « {part} » : {count} notes à partir de {from} commencent après la fin de l’audio ({end}), le jeu arrête le morceau avant. Vérifiez les points de synchro.",
+      "beforeStart": "{count} note ou syllabe des paroles se trouve avant 0:00, là où l’audio commence. Faites glisser le premier point de synchro vers la droite pour y remédier. | {count} notes ou syllabes des paroles se trouvent avant 0:00, là où l’audio commence. Faites glisser le premier point de synchro vers la droite pour y remédier."
     },
     "findCover": {
       "button": "Chercher la pochette",

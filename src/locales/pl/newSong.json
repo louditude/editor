@@ -1,0 +1,49 @@
+{
+  "newSong": {
+    "stepOf": "Krok {step} z {count}",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "create": "Stwórz utwór",
+    "kind": {
+      "title": "Jakie masz pliki audio?",
+      "stems": "Osobne ścieżki dla każdego instrumentu",
+      "stemsHint": "Perkusja, bas, gitary i wokal w osobnych plikach, maksymalnie {max} ścieżek",
+      "split": "Jeden plik: rozdziel go na instrumenty",
+      "splitHint": "Edytor sam oddzieli perkusję, bas, gitary, klawisze i wokal. To zajmie kilka minut, a potem gra będzie mogła wyciszać partię, którą grasz.",
+      "single": "Jeden plik: zostaw go tak, jak jest",
+      "singleHint": "Najprostszy sposób. W grze usłyszysz oryginalną partię razem ze swoją grą."
+    },
+    "files": {
+      "titleStems": "Dodaj ścieżki",
+      "titleOne": "Dodaj plik utworu",
+      "introStems": "Dodaj od razu wszystkie ścieżki utworu, maksymalnie {max}. Muszą pochodzić z tego samego miksu i zaczynać się w tym samym momencie. Nazwij każdą ścieżkę: gra pokazuje tę nazwę na liście ścieżek.",
+      "introOne": "MP3, WAV, OGG, FLAC lub M4A.",
+      "dropMany": "Upuść pliki tutaj",
+      "dropOne": "Upuść plik tutaj",
+      "chooseMany": "Wybierz pliki",
+      "chooseOne": "Wybierz plik",
+      "chooseOther": "Wybierz inny plik",
+      "trackName": "Nazwa ścieżki",
+      "remove": "Usuń",
+      "dragToReorder": "Przeciągnij, aby zmienić kolejność",
+      "count": "Ścieżki: {count} z {max}",
+      "notAudio": "To nie są pliki audio, pominięto: {files}",
+      "unreadable": "Nie można odczytać pliku „{file}”. Usuń go lub wybierz inny plik.",
+      "tooMany": "Gra odtwarza maksymalnie {max} ścieżek. Usuń {extra} ścieżkę. | Gra odtwarza maksymalnie {max} ścieżek. Usuń {extra} ścieżki. | Gra odtwarza maksymalnie {max} ścieżek. Usuń {extra} ścieżek.",
+      "onlyOne": "Dodaj też pozostałe ścieżki. Jeśli masz tylko jeden plik, wróć i wybierz jedną z opcji z jednym plikiem.",
+      "nameMissing": "Każda ścieżka musi mieć nazwę.",
+      "lengthsDiffer": "Ścieżki mają różną długość (od {shortest} do {longest}). Ścieżki jednego utworu mają zwykle tę samą długość: sprawdź, czy pochodzą z tego samego miksu."
+    },
+    "info": {
+      "title": "Tytuł i wykonawca",
+      "intro": "Gra pokazuje je na liście utworów, a plik utworu dostaje od nich nazwę.",
+      "searching": "Wyszukiwanie albumu i okładki…",
+      "albumYear": "{album} ({year})",
+      "foundHint": "Znaleziono album i okładkę. Możesz je później zmienić w oknie „Dane utworu”.",
+      "foundNoCover": "Znaleziono album, ale bez okładki. Możesz ją dodać później w oknie „Dane utworu”.",
+      "notThisOne": "To nie ten",
+      "notFound": "Nie znaleziono albumu ani okładki. Okładkę możesz dodać później w oknie „Dane utworu”.",
+      "typeToSearch": "Wpisz tytuł i wykonawcę: edytor znajdzie album i okładkę."
+    }
+  }
+}

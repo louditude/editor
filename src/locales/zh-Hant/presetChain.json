@@ -1,0 +1,45 @@
+{
+  "presetChain": {
+    "presetJson": "音色 JSON",
+    "presetJsonHint": "序列化的音色效果鏈 JSON",
+    "rawJson": "原始 JSON",
+    "invalidJson": "無效的 JSON：{error}",
+    "fixJson": "請修正 JSON 或貼上有效的音色",
+    "bypass": "Bypass",
+    "synthNotEditable": "合成器：{id}（參數無法編輯）",
+    "unknownEffect": "未知效果：{id}",
+    "synthName": "合成器：{id}",
+    "unknownName": "未知：{id}",
+    "addEffect": "新增效果",
+    "units": {
+      "percent": "{value}%",
+      "decibel": "{value} dB",
+      "hertz": "{value} Hz",
+      "milliseconds": "{value} 毫秒"
+    },
+    "keysSound": "音源",
+    "keysHint": "遊戲內建的鍵盤音色之一：樂器與它的效果，音量與 Grand Piano 相同。▶ 可播放簡短試聽。",
+    "keysCustomHint": "您自己的音色：在遊戲的音色編輯器中使用「複製為文字」，再貼到這裡。",
+    "keysOwn": "自己的音色",
+    "keysCustom": "自訂",
+    "toneSound": "音色",
+    "tonePick": "選擇音色",
+    "toneCustom": "自訂",
+    "toneHint": "出廠音色之一：音箱、箱體和效果。修改下方的效果，就能變成您自己的音色。",
+    "toneCustomHint": "您自己的或修改過的音色。選擇出廠音色即可重新從它開始。",
+    "toneEmptyHint": "還沒有音色：遊戲會使用玩家自己的預設音色。選擇一個音色作為起點。",
+    "playPreview": "試聽",
+    "stopPreview": "停止",
+    "families": {
+      "Pianos": "鋼琴",
+      "ElectricPianos": "電鋼琴",
+      "Organs": "風琴",
+      "StringsChoir": "弦樂與合唱",
+      "Pads": "襯底音色",
+      "Brass": "銅管",
+      "Leads": "主奏音色",
+      "Bass": "貝斯",
+      "BellsMallets": "鐘琴與槌擊樂器"
+    }
+  }
+}

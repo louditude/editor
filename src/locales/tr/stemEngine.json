@@ -1,0 +1,20 @@
+{
+  "stemEngine": {
+    "install": {
+      "starting": "Başlatılıyor",
+      "installer": "Hazırlanıyor (tek seferlik kurulum)",
+      "python": "Bileşenler hazırlanıyor",
+      "engine": "Kanal ayırıcı indiriliyor ({variant})",
+      "verify": "Neredeyse bitti",
+      "bestModel": "En iyi kalite modeli indiriliyor",
+      "fastModel": "Hızlı model indiriliyor",
+      "ready": "Hazır"
+    },
+    "variants": {
+      "nvidiaGpu": "NVIDIA GPU hızlandırma",
+      "cpu": "CPU",
+      "appleSilicon": "Apple silicon GPU",
+      "intelMac": "Intel Mac"
+    }
+  }
+}

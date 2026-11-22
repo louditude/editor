@@ -1,0 +1,55 @@
+{
+  "lights": {
+    "tracks": {
+      "primary": "Główne",
+      "secondary": "Dodatkowe",
+      "accent": "Akcentowe"
+    },
+    "palette": "Kolory utworu",
+    "useColor": "Nadaj kolor {hex} wybranym blokom",
+    "pickColor": "Wybierz wszystkie bloki w kolorze {hex}",
+    "customColor": "Dowolny kolor",
+    "fromCover": "Kolory z okładki",
+    "fromSections": "Z sekcji utworu",
+    "fromSectionsHint": "Blok na każdą sekcję utworu (Intro, Verse, Chorus…) na każdym pasie, ze światłem, jakie jest tam teraz; w sekcjach Chorus Główne i Dodatkowe zamieniają się kolorami",
+    "fromSectionsDone": "Podzielono światła w {count} sekcji. | Podzielono światła w {count} sekcjach. | Podzielono światła w {count} sekcjach.",
+    "hint": "Przeciągnij po pasie, aby dodać blok; przeciągnij blok lub jego krawędzie, aby go przesunąć; kliknij blok dwukrotnie, aby go podzielić. Kliknij blok, aby ustawić jego kolor i światło (Shift dodaje kolejne). S dzieli pasy w miejscu kursora, Delete usuwa wybrane bloki. Kolory utworu to kolory wszystkich bloków: kliknij jeden, aby wybrać wszystkie bloki w tym kolorze i zmienić je razem. Esc lub kliknięcie w pustym miejscu usuwa zaznaczenie.",
+    "blocksPicked": "{count} blok | {count} bloki | {count} bloków",
+    "blockCount": "{count} blok | {count} bloki | {count} bloków",
+    "songEnd": "koniec utworu",
+    "source": "Światło",
+    "sourceOption": "Opcja",
+    "brightness": "Jasność",
+    "fade": "Narastanie",
+    "fadeHint": "Ile czasu blok potrzebuje, by wejść po poprzednim bloku albo z ciemności po przerwie",
+    "seconds": "{value} s",
+    "cut": "cięcie",
+    "split": "Podziel",
+    "splitHint": "Podziel w miejscu kursora (S)",
+    "remove": "Usuń",
+    "nothingToSplit": "Pod kursorem nie ma bloku świateł do podzielenia.",
+    "audioFallback": "Ścieżka {n}",
+    "sources": {
+      "constant": "Stałe",
+      "pulse": "Pulsowanie",
+      "beat": "W rytm",
+      "track": "Podąża za ścieżką",
+      "off": "Wyłączone"
+    },
+    "speeds": {
+      "verySlow": "Bardzo wolno",
+      "slower": "Wolniej",
+      "slow": "Wolno",
+      "medium": "Średnio",
+      "fast": "Szybko",
+      "faster": "Szybciej",
+      "veryFast": "Bardzo szybko"
+    },
+    "beats": {
+      "every": "Każda miara",
+      "odd": "Miary 1 i 3",
+      "even": "Miary 2 i 4",
+      "downbeat": "Pierwsza miara taktu"
+    }
+  }
+}

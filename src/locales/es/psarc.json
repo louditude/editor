@@ -9,7 +9,6 @@
       "readingLyrics": "Leyendo la letra"
     },
     "errors": {
-      "twoFilesNeedsSongs": "El modo de dos archivos necesita songs.psarc como fuente de audio",
       "noRawBytes": "Los bytes en bruto del PSARC no están disponibles",
       "noTracksInGp5": "No se encontraron pistas en el archivo GP5"
     }

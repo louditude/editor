@@ -1,0 +1,73 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr：404 {url}",
+      "httpError": "Songsterr：HTTP {status} {url}",
+      "requestFailed": "Songsterr：請求失敗 {url}",
+      "emptyLink": "Songsterr 連結是空的",
+      "badLink": "無法解析 Songsterr 連結：{link}",
+      "noNotation": "Songsterr：音軌 {track} 沒有樂譜",
+      "noTracks": "未選擇任何音軌",
+      "clipNotFound": "這首歌曲中找不到這段影片",
+      "noBarGrid": "這段影片沒有可用的小節格線",
+      "tracksDoNotFit": "音軌 {tracks} 的調音或移調夾不同，無法合併成一個聲部"
+    },
+    "ffmpeg": {
+      "notZip": "ffmpeg：下載的檔案不是 zip",
+      "zipCompression": "ffmpeg：不支援的 zip 壓縮方式 {method}",
+      "noBinary": "ffmpeg：下載內容中沒有 ffmpeg 執行檔",
+      "noBuild": "ffmpeg：沒有適用於 {platform} 的版本",
+      "httpError": "ffmpeg：HTTP {status}",
+      "checksum": "ffmpeg：下載的檔案與檢查碼不符",
+      "missing": "未安裝 FFmpeg（從 Songsterr 匯入 > 安裝，或將 ffmpeg 加入 PATH）",
+      "failed": "ffmpeg 已結束，結束代碼 {code}：{detail}"
+    },
+    "ytDlp": {
+      "noBuild": "yt-dlp：沒有適用於 {platform} 平台的版本",
+      "httpError": "yt-dlp：HTTP {status}",
+      "missing": "找不到 yt-dlp。請再匯入一次：編輯器會自動下載它。",
+      "downloadFailed": "無法下載 yt-dlp：{detail}。請檢查網路連線後再試一次。",
+      "cannotStart": "yt-dlp 已下載，但無法在這台電腦上啟動：{detail}",
+      "noFfmpeg": "未安裝 FFmpeg：沒有它，yt-dlp 無法產生 mp3（從 Songsterr 匯入 > 安裝，或將 ffmpeg 加入 PATH）",
+      "failed": "yt-dlp 已結束，結束代碼 {code}。{detail}",
+      "failedNoDetail": "yt-dlp 已結束，結束代碼 {code}。",
+      "forbidden": "yt-dlp 已結束，結束代碼 {code}。{detail} 看起來是 403 錯誤；請使用瀏覽器 Cookie 重試（匯入對話方塊：YouTube Cookie；CLI：--cookies firefox）。",
+      "forbiddenNoDetail": "yt-dlp 已結束，結束代碼 {code}。看起來是 403 錯誤；請使用瀏覽器 Cookie 重試（匯入對話方塊：YouTube Cookie；CLI：--cookies firefox）。"
+    },
+    "stemEngine": {
+      "gpuTooOld": "{gpu} 太舊，無法用 GPU 分離；改用 CPU。",
+      "oldDriver": "請更新 NVIDIA 驅動程式（{driver} 比 {minDriver} 舊），才能在 {gpu} 上分離；目前先使用 CPU。",
+      "unsupported": "{platform} 不支援音軌分離。",
+      "downloadFailed": "無法下載 {file}：\n{details}",
+      "noUvBuild": "沒有適用於 {platform} 的 uv 版本",
+      "uvUnpackFailed": "無法解壓縮 uv：{detail}",
+      "uvMissing": "壓縮檔中缺少 uv 執行檔",
+      "ffmpegMissing": "引擎套件中缺少 ffmpeg",
+      "uvFailed": "{command} 失敗：\n{detail}",
+      "notInstalled": "尚未安裝分軌引擎。",
+      "crashed": "分軌引擎當機（0xC0000005，通常是記憶體不足）",
+      "exited": "分軌引擎已結束，結束代碼 {code}",
+      "noFfmpeg": "找不到 FFmpeg。請安裝它，並確認 `ffmpeg` 在 PATH 中。",
+      "alreadyInstalling": "分軌引擎正在安裝中。",
+      "invalidAudio": "無效的音訊緩衝區",
+      "unknownJob": "未知的分軌工作",
+      "stemsFirst": "請先分離歌曲的音軌",
+      "twoGuitarParts": "分離吉他至少需要兩個吉他聲部",
+      "twoParts": "依音符分離至少需要兩個聲部"
+    },
+    "psarc": {
+      "invalidMagic": "無效的 PSARC 識別碼：應為 {expected}，實際為 {got}",
+      "compression": "不支援的壓縮方式：{method}",
+      "tocDecryption": "PSARC 目錄解密失敗。",
+      "noSng": "PSARC 中沒有 SNG 項目",
+      "noManifestForSong": "songKey {songKey} 沒有資訊清單項目",
+      "noManifestForIdentifier": "識別碼 {identifier} 沒有資訊清單項目",
+      "noTracksProduced": "PSARC 沒有產生任何音軌",
+      "invalidXml": "無效的 Rocksmith XML：沒有歌曲根元素"
+    },
+    "sng": {
+      "tooSmall": "SNG 檔案太小：至少需要 8 個位元組",
+      "invalidMagic": "無效的 SNG 檔案：識別碼應為 {expected}，實際為 {got}"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "음악 폰트를 불러오지 못했습니다 ({family}). 이대로면 악보에 빈 상자가 표시됩니다",
+      "pageEncoding": "악보 페이지 인코딩에 실패했습니다"
+    }
+  }
+}

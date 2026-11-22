@@ -1,0 +1,24 @@
+{
+  "importPart": {
+    "title": "Import partii",
+    "scoreFile": "Plik partytury (GP, GP5, GPX, GP3, GP4, MusicXML)",
+    "trackFallback": "Ścieżka {n}",
+    "hideDynamics": "Ukryj oznaczenia dynamiki w nutach (p, mf, f…)",
+    "continue": "Dalej",
+    "errors": {
+      "wrongMusicXml": "Nieprawidłowy plik MusicXML",
+      "readMusicXmlFailed": "Nie udało się odczytać pliku MusicXML",
+      "noTracks": "W pliku nie znaleziono ścieżek",
+      "parseFailed": "Nie udało się przetworzyć pliku: {error}",
+      "importFailed": "Nie udało się zaimportować partii: {error}"
+    },
+    "introFile": "Plik Guitar Pro lub MusicXML z nutami utworu (tabulaturą). Każda zaznaczona ścieżka stanie się partią w grze.",
+    "introTracks": "Zaznacz ścieżki, które chcesz grać. Wokal i ścieżki bez nut są na początku odznaczone.",
+    "noNotes": "brak nut",
+    "alreadyPart": "już jest partią",
+    "importCount": "Importuj {count} partię | Importuj {count} partie | Importuj {count} partii",
+    "progress": "Partia {index} z {count}: {name}",
+    "type": "Typ",
+    "bothHands": "obie ręce"
+  }
+}

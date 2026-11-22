@@ -4,10 +4,7 @@
     "stepFile": "1. Datei wählen",
     "stepSong": "2. Song wählen",
     "chooseFile": ".psarc-Datei wählen",
-    "chooseSongsFile": "songs.psarc wählen",
     "loadedEntries": "{n} Eintrag geladen. | {n} Einträge geladen.",
-    "twoFilesLoaded": "Zwei-Dateien-Modus aktiv. Haupt-PSARC und songs.psarc geladen.",
-    "twoFilesNeedSongs": "Zwei-Dateien-Modus aktiv. Lade songs.psarc, um fortzufahren.",
     "selectSong": "Wähle einen Song aus dem Archiv.",
     "noSongs": "Keine Songs gefunden.",
     "splitStems": "Mix in Stems aufteilen (Drums, Bass, Vocals, Guitar, Piano, Other)",
@@ -17,8 +14,7 @@
     "import": "Importieren",
     "errors": {
       "loadFile": "PSARC-Datei konnte nicht geladen werden",
-      "secondFileName": "Im Zwei-Dateien-Modus muss die zweite Datei genau songs.psarc heißen",
-      "loadSongsFile": "songs.psarc konnte nicht geladen werden",
+      "gameArchive": "Diese Datei gehört zu einer Spielinstallation, ist kein Song und kann nicht importiert werden.",
       "readSongList": "Songliste konnte nicht gelesen werden",
       "loadSongData": "Songdaten konnten nicht geladen werden"
     }

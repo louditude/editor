@@ -1,0 +1,16 @@
+{
+  "psarc": {
+    "progress": {
+      "readingSong": "곡을 읽는 중",
+      "convertingAudio": "오디오를 변환하는 중",
+      "readingTones": "톤을 읽는 중",
+      "buildingNotation": "악보를 만드는 중",
+      "importingTrack": "트랙 가져오는 중: {name} ({index}/{count})",
+      "readingLyrics": "가사를 읽는 중"
+    },
+    "errors": {
+      "noRawBytes": "PSARC 원본 바이트를 사용할 수 없습니다",
+      "noTracksInGp5": "GP5 파일에서 트랙을 찾을 수 없습니다"
+    }
+  }
+}

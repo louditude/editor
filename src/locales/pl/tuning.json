@@ -1,0 +1,8 @@
+{
+  "tuning": {
+    "preset": "Strój",
+    "custom": "Własny",
+    "string": "Struna {n}",
+    "capo": "Kapodaster"
+  }
+}

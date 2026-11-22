@@ -63,6 +63,12 @@ body {
   overflow-x: hidden;
 }
 
+/* Korean wraps between words (at spaces), not between any two syllables. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 body::before {
   content: "";
   position: fixed;

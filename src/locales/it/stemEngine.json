@@ -1,0 +1,20 @@
+{
+  "stemEngine": {
+    "install": {
+      "starting": "Avvio",
+      "installer": "Preparazione (configurazione una tantum)",
+      "python": "Preparazione dei componenti",
+      "engine": "Download del separatore di tracce ({variant})",
+      "verify": "Quasi fatto",
+      "bestModel": "Download del modello di qualità migliore",
+      "fastModel": "Download del modello veloce",
+      "ready": "Tutto pronto"
+    },
+    "variants": {
+      "nvidiaGpu": "Accelerazione GPU NVIDIA",
+      "cpu": "CPU",
+      "appleSilicon": "GPU Apple silicon",
+      "intelMac": "Mac Intel"
+    }
+  }
+}

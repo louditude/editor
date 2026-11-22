@@ -1,0 +1,65 @@
+{
+  "songInfo": {
+    "title": "歌曲資訊",
+    "artist": "藝人",
+    "songTitle": "歌名",
+    "album": "專輯",
+    "year": "年份",
+    "length": "長度",
+    "lengthHint": "依音軌測量：遊戲會在這裡結束歌曲",
+    "a4": "錄音的 A4 音高",
+    "a4Hint": "與 440 Hz 相差 {cents} 音分。所有聲部都會使用；遊戲會詢問玩家要保留，還是將歌曲重新調音到 440 Hz。可輸入小數，例如 451.6",
+    "a4HintStandard": "標準音高。如果錄音的 A4 有偏差，請輸入它的音高（可輸入小數，例如 451.6）：遊戲會詢問玩家要保留，還是將歌曲重新調音到 440 Hz",
+    "lengthValue": "{length}（{seconds} 秒）",
+    "noAudioYet": "還沒有音訊",
+    "credits": "製作名單",
+    "coverImage": "封面圖片",
+    "preview": {
+      "heading": "試聽音訊",
+      "help": "從專案的音訊或上傳的 MP3 剪出 30 秒的試聽片段。起點預設在第一段副歌；可用滑桿或播放器調整。",
+      "source": "試聽來源",
+      "uploadSource": "試聽來源（MP3）",
+      "mixOfAllTracks": "所有音軌的混音（{count}）",
+      "uploadMp3": "上傳 MP3……",
+      "useCurrentTime": "使用目前時間",
+      "startInfo": "試聽起點：{start} 秒（片段長度 {length} 秒）",
+      "generate": "產生試聽",
+      "remove": "移除試聽",
+      "status": {
+        "uploadToCreate": "請上傳 MP3 以建立試聽片段。",
+        "mixing": "正在混合歌曲的音軌……",
+        "noChorus": "未標記副歌——從歌曲三分之一處開始。",
+        "startAtChorus": "起點已設在第一段副歌。",
+        "prepareFailed": "無法準備歌曲的音訊。",
+        "existing": "已有試聽片段。再次產生即可取代。",
+        "chooseMp3": "請選擇 MP3 檔案。",
+        "mustBeMp3": "試聽來源必須是 MP3 檔案。",
+        "needsWebAudio": "試聽需要 Web Audio 支援。",
+        "processing": "正在處理來源音訊……",
+        "empty": "音訊檔案似乎是空的。",
+        "playToChoose": "請播放上傳的音訊以選擇試聽起點。",
+        "readFailed": "無法讀取音訊檔案。",
+        "startSet": "試聽起點已設為 {start} 秒。",
+        "pickSourceFirst": "請先選擇試聽來源。",
+        "generating": "正在產生試聽……",
+        "ready": "試聽已就緒。可在下方聆聽；儲存後即會保留。",
+        "generateFailed": "無法產生試聽。",
+        "removed": "試聽已移除。請儲存以保留變更。"
+      }
+    },
+    "lengthWarnings": {
+      "unreadable": "無法讀取音訊「{name}」（{error}）。",
+      "unknownError": "未知錯誤",
+      "notMeasured": "無法從音訊測量歌曲長度：維持原值。",
+      "tracksDiffer": "音軌長度不同（{list}）：歌曲會隨最長的音軌結束。",
+      "notesAfterEnd": "聲部「{part}」：從 {from} 起有 {count} 個音符在音訊結束（{end}）之後才開始，遊戲會在音符出現前就結束歌曲。請檢查同步點。",
+      "beforeStart": "0:00（音訊開始處）之前有 {count} 個音符或歌詞音節。將第一個同步點往右拖即可移回。"
+    },
+    "findCover": {
+      "button": "尋找封面",
+      "found": "專輯「{album}」的封面。請儲存以保留。",
+      "noCover": "找到專輯「{album}」，但沒有封面。",
+      "notFound": "找不到「{artist} – {title}」的相關結果。"
+    }
+  }
+}

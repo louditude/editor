@@ -1,0 +1,28 @@
+{
+  "trimEnd": {
+    "title": "Przytnij koniec",
+    "intro": "Utwór skończy się w podanym niżej czasie: każda ścieżka audio zostanie tam ucięta, a nuty, tekst, zmiany presetów, zmiany świateł, takty i punkty synchronizacji po nim zostaną usunięte. Długość utworu będzie równa temu czasowi.",
+    "length": "Obecna długość utworu: {length}",
+    "measuring": "Mierzenie długości utworu…",
+    "end": "Nowy koniec (m:ss.ss)",
+    "fade": "Wyciszenie (s)",
+    "cut": "Z końca zostanie ucięte: {cut}.",
+    "removed": "Usunięte po nowym końcu: {items}.",
+    "nothingElse": "Po nim nie ma nic innego: ucięty zostanie tylko dźwięk.",
+    "items": {
+      "notes": "{count} nuta ({parts}) | {count} nuty ({parts}) | {count} nut ({parts})",
+      "lyricLines": "{count} wers tekstu | {count} wersy tekstu | {count} wersów tekstu",
+      "presetChanges": "{count} zmiana presetu | {count} zmiany presetu | {count} zmian presetu",
+      "lightBlocks": "{count} blok świateł | {count} bloki świateł | {count} bloków świateł",
+      "bars": "{count} takt | {count} takty | {count} taktów",
+      "syncPoints": "{count} punkt synchronizacji | {count} punkty synchronizacji | {count} punktów synchronizacji"
+    },
+    "noUndo": "Przycięcia nie można cofnąć. Plik utworu zmieni się dopiero po zapisaniu.",
+    "invalidEnd": "Wpisz czas od {min} do {max}, np. 3:41.50, albo w sekundach.",
+    "invalidFade": "Od 0 do {max} s.",
+    "notMeasured": "Nie udało się zmierzyć długości utworu na podstawie dźwięku.",
+    "trim": "Przytnij",
+    "changed": "Ścieżki audio zmieniły się podczas cięcia: niczego nie przycięto.",
+    "failed": "Nie udało się przyciąć utworu"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fullVersion": {
+    "title": "Yalnızca tam sürümde",
+    "notInLight": "Üzgünüz, {feature} Light sürümünde kullanılamıyor.",
+    "thisFeature": "bu özellik",
+    "download": "Tam sürümü web sitemizden indirebilirsiniz: {site}.",
+    "openSite": "Web sitesini aç",
+    "features": {
+      "songsterrImport": "Songsterr içe aktarma",
+      "psarcImport": "Rocksmith PSARC içe aktarma",
+      "stemSplit": "Miksi stem'lere ayırma"
+    }
+  }
+}

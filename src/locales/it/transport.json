@@ -1,0 +1,19 @@
+{
+  "transport": {
+    "play": "Riproduci (Space)",
+    "pause": "Pausa (Space)",
+    "addSync": "Sincronizza",
+    "addSyncHint": "Segna dove inizia nell’audio una battuta della parte scelta",
+    "volume": {
+      "audio": "Audio",
+      "audioHint": "Volume della traccia audio",
+      "part": "Parte",
+      "partHint": "Volume dell’anteprima della parte",
+      "click": "Click",
+      "clickHint": "Volume del metronomo"
+    },
+    "clearSync": "Azzera sincronia ({count})",
+    "trimEnd": "Taglia la fine",
+    "trimEndHint": "Taglia il brano al cursore: l’audio, le note e tutto ciò che viene dopo"
+  }
+}

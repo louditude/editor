@@ -1,0 +1,14 @@
+{
+  "editor": {
+    "errors": {
+      "noFileSelected": "Nie wybrano pliku.",
+      "notAFile": "To nie jest plik.",
+      "notAProject": "To nie jest projekt Louditude.",
+      "titleRequired": "Do zapisania potrzebny jest tytuł utworu.",
+      "audioRequired": "Do zapisania potrzebna jest co najmniej jedna ścieżka audio z wczytanym plikiem.",
+      "manifestMissing": "Brak pliku manifestu.",
+      "manifestInvalid": "Plik manifestu zawiera nieprawidłowy JSON.",
+      "manifestNoMeta": "W manifeście brakuje wymaganych metadanych."
+    }
+  }
+}

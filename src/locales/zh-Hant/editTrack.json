@@ -1,0 +1,8 @@
+{
+  "editTrack": {
+    "title": "音軌",
+    "trackName": "音軌名稱",
+    "download": "下載",
+    "fallbackName": "音軌 {n}"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "lights": {
+    "tracks": {
+      "primary": "메인",
+      "secondary": "서브",
+      "accent": "악센트"
+    },
+    "palette": "곡 색상",
+    "useColor": "선택한 블록에 {hex} 적용",
+    "pickColor": "{hex} 색의 블록 모두 선택",
+    "customColor": "직접 색 선택",
+    "fromCover": "커버 색상",
+    "fromSections": "곡 섹션별로",
+    "fromSectionsHint": "모든 레인에서 곡 섹션(Intro, Verse, Chorus...)마다 블록을 만들고, 그 위치의 현재 조명을 사용합니다. Chorus에서는 메인과 서브의 색이 서로 바뀝니다",
+    "fromSectionsDone": "조명을 섹션 {count}개로 나누었습니다.",
+    "hint": "레인에서 드래그하면 블록이 추가되고, 블록이나 그 가장자리를 드래그하면 옮겨지며, 블록을 더블클릭하면 나뉩니다. 블록을 클릭해 색과 조명을 정하세요 (Shift로 추가 선택). S는 재생 위치에서 레인을 분할하고, Delete는 선택한 블록을 삭제합니다. 곡 색상은 모든 블록의 색입니다: 하나를 클릭하면 그 색의 블록이 모두 선택되어 함께 바꿀 수 있습니다. Esc를 누르거나 빈 곳을 클릭하면 선택이 해제됩니다.",
+    "blocksPicked": "블록 {count}개",
+    "blockCount": "블록 {count}개",
+    "songEnd": "곡 끝",
+    "source": "조명",
+    "sourceOption": "옵션",
+    "brightness": "밝기",
+    "fade": "페이드인",
+    "fadeHint": "앞 블록에서, 또는 빈 구간 뒤의 어둠에서 이 블록으로 넘어오는 데 걸리는 시간",
+    "seconds": "{value}초",
+    "cut": "즉시",
+    "split": "분할",
+    "splitHint": "재생 위치에서 분할 (S)",
+    "remove": "삭제",
+    "nothingToSplit": "재생 위치에 분할할 조명 블록이 없습니다.",
+    "audioFallback": "트랙 {n}",
+    "sources": {
+      "constant": "고정",
+      "pulse": "펄스",
+      "beat": "박자에 맞춰",
+      "track": "트랙 따라가기",
+      "off": "꺼짐"
+    },
+    "speeds": {
+      "verySlow": "매우 느림",
+      "slower": "더 느림",
+      "slow": "느림",
+      "medium": "보통",
+      "fast": "빠름",
+      "faster": "더 빠름",
+      "veryFast": "매우 빠름"
+    },
+    "beats": {
+      "every": "매 박",
+      "odd": "1박과 3박",
+      "even": "2박과 4박",
+      "downbeat": "마디의 첫 박"
+    }
+  }
+}

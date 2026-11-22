@@ -11,6 +11,7 @@ import { refreshPresetLoudness } from "@/services/PresetLoudnessService";
 import { refreshSongLength } from "@/services/SongLengthService";
 import { ensurePreview } from "@/services/PreviewService";
 import { songLengthWarnings } from "@/utils/songLength";
+import { beforeZeroWarnings, itemsBeforeZero } from "@/utils/syncPointLimits";
 import { t } from "@/i18n/t";
 import {
     AUDIO_FILENAME_PREFIX,
@@ -150,6 +151,13 @@ async function buildProjectZipFromStore() {
 
     // manifestMeta.seconds = the length of the audio: the game ends the song there (game T-259)
     const warnings = songLengthWarnings(await refreshSongLength(), projectStore.getInstruments());
+    // Notes, beats or lyrics before 0:00 (the first sync point dragged left before 2026-11-20, game T-355): said,
+    // saved as they are.
+    warnings.push(...beforeZeroWarnings(itemsBeforeZero({
+        instruments: projectStore.getInstruments(),
+        beats: projectStore.getBeats(),
+        lyrics: projectStore.getLyrics(),
+    })));
 
     if (!projectStore.getVolumes().length) {
         const audioBlobs = audios

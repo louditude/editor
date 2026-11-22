@@ -1,0 +1,8 @@
+{
+  "tuning": {
+    "preset": "Accordatura",
+    "custom": "Personalizzata",
+    "string": "Corda {n}",
+    "capo": "Capotasto"
+  }
+}

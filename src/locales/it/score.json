@@ -1,0 +1,12 @@
+{
+  "score": {
+    "errors": {
+      "notLoaded": "Spartito non caricato",
+      "unavailable": "Impossibile caricare lo spartito, oppure tickCache non è disponibile",
+      "trackNotFound": "Traccia {n} non trovata",
+      "tracksNotFound": "Tracce {list} non trovate",
+      "loadTimeout": "Tempo scaduto nel caricamento dello spartito (30 s)",
+      "loadFailed": "Impossibile caricare lo spartito: {error}"
+    }
+  }
+}

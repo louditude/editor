@@ -1,0 +1,12 @@
+{
+  "importTrack": {
+    "title": "新增音軌",
+    "upload": "上傳音軌",
+    "trackName": "音軌名稱（完整混音、貝斯、吉他、鋼琴……）",
+    "import": "匯入",
+    "errors": {
+      "notAudio": "請選擇音訊檔案：MP3、WAV、OGG、FLAC 或 M4A。",
+      "unreadable": "無法讀取這個音訊檔案：{error}"
+    }
+  }
+}

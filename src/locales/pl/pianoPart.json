@@ -1,0 +1,41 @@
+{
+  "pianoPart": {
+    "button": "Wygeneruj partię pianina",
+    "title": "Partia pianina z gitary",
+    "intro": "Tworzy nową partię pianina z tej partii gitary: te same nuty i rytm, podzielone na dwie ręce na środkowym C, z tym samym dźwiękiem i synchronizacją. Niezapisane zmiany w oknie partii przepadną.",
+    "checking": "Odczytywanie partii gitary…",
+    "octave": "Oktawa",
+    "octaveUp": "Oktawę wyżej (tak zapisuje się nuty gitarowe)",
+    "octaveSounding": "Tak, jak brzmi gitara (oktawę niżej)",
+    "techniquesFound": "Ta partia używa technik gitarowych:",
+    "noTechniques": "Ta partia nie używa technik gitarowych.",
+    "techniquesQuestion": "Co partia pianina ma z nimi zrobić?",
+    "map": "Przenieś na pianino",
+    "mapHint": "Bend staje się przednutką do wysokości po bendzie, flażolet dźwiękiem, który brzmi, palm mute staccato, tremolo picking tremolem. Slide, wibrato, hammer-on, pull-off i reszta stają się zwykłymi nutami.",
+    "remove": "Usuń",
+    "removeHint": "Każda nuta zostaje na wysokości z chwytu, bez techniki.",
+    "deadNotes": "Stłumione nuty są pomijane: nie mają wysokości.",
+    "generate": "Wygeneruj",
+    "partName": "Pianino ({name})",
+    "count": "{name}: {n}",
+    "techniques": {
+      "bend": "Bendy",
+      "harmonic": "Flażolety",
+      "palmMute": "Palm mute",
+      "tremolo": "Tremolo picking",
+      "slide": "Slide",
+      "vibrato": "Wibrato",
+      "hammerPull": "Hammer-on / pull-off",
+      "tap": "Tapping",
+      "slapPop": "Slap / pop",
+      "letRing": "Let ring",
+      "deadNote": "Stłumione nuty"
+    },
+    "errors": {
+      "notGuitar": "Partię pianina można utworzyć tylko z partii gitary.",
+      "noScore": "Projekt nie ma pliku partytury, z którego można utworzyć partię pianina.",
+      "trackNotFound": "Plik partytury projektu nie zawiera ścieżki tej partii (partia pochodzi z innego pliku).",
+      "failed": "Nie udało się utworzyć partii pianina: {error}"
+    }
+  }
+}

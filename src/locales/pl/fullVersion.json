@@ -1,0 +1,14 @@
+{
+  "fullVersion": {
+    "title": "Tylko w pełnej wersji",
+    "notInLight": "Niestety, wersja Light nie obsługuje {feature}.",
+    "thisFeature": "tej funkcji",
+    "download": "Pełną wersję pobierzesz z naszej strony: {site}.",
+    "openSite": "Otwórz stronę",
+    "features": {
+      "songsterrImport": "importu z Songsterr",
+      "psarcImport": "importu z Rocksmith PSARC",
+      "stemSplit": "rozdzielania miksu na stemy"
+    }
+  }
+}

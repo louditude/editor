@@ -1,0 +1,8 @@
+{
+  "tuning": {
+    "preset": "Akort",
+    "custom": "Özel",
+    "string": "Tel {n}",
+    "capo": "Kapo"
+  }
+}

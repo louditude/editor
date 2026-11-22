@@ -1,0 +1,24 @@
+{
+  "importPart": {
+    "title": "匯入聲部",
+    "scoreFile": "樂譜檔案（GP、GP5、GPX、GP3、GP4、MusicXML）",
+    "trackFallback": "音軌 {n}",
+    "hideDynamics": "在樂譜上隱藏力度記號（p、mf、f……）",
+    "continue": "繼續",
+    "errors": {
+      "wrongMusicXml": "MusicXML 檔案錯誤",
+      "readMusicXmlFailed": "無法讀取 MusicXML 檔案",
+      "noTracks": "檔案中找不到音軌",
+      "parseFailed": "無法解析檔案：{error}",
+      "importFailed": "無法匯入聲部：{error}"
+    },
+    "introFile": "含有歌曲音符（TAB 譜）的 Guitar Pro 或 MusicXML 檔案。您勾選的每條音軌都會成為遊戲中的一個聲部。",
+    "introTracks": "勾選您想在遊戲中演奏的音軌。人聲和沒有音符的音軌預設不勾選。",
+    "noNotes": "無音符",
+    "alreadyPart": "已是聲部",
+    "importCount": "匯入 {count} 個聲部",
+    "progress": "聲部 {index} / {count}：{name}",
+    "type": "類型",
+    "bothHands": "雙手"
+  }
+}

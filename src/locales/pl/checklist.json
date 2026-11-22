@@ -1,0 +1,69 @@
+{
+  "checklist": {
+    "title": "Lista kontrolna utworu",
+    "requiredDone": "Wymagane kroki: {count}",
+    "hide": "Ukryj listę kontrolną",
+    "optional": "opcjonalny",
+    "save": "Zapisz utwór",
+    "saveHint": "Zapisuje plik .sngzip; umieść go w folderze Mods gry.",
+    "items": {
+      "info": {
+        "title": "Tytuł i wykonawca",
+        "hint": "Gra pokazuje je na liście utworów, a plik dostaje od nich nazwę.",
+        "action": "Edytuj dane utworu"
+      },
+      "audio": {
+        "title": "Audio",
+        "hint": {
+          "stems": "Twoje ścieżki, po jednej na instrument. Dodawaj je, zmieniaj ich nazwy lub usuwaj je na pasach po lewej.",
+          "split": "Cały utwór w jednym pliku. Edytor rozdzieli go na instrumenty, gdy nuty będą zgrane w czasie (późniejszy krok).",
+          "single": "Cały utwór w jednym pliku. W grze oryginalna partia gra razem z twoją."
+        },
+        "action": "Dodaj ścieżkę audio"
+      },
+      "parts": {
+        "title": "Plik z nutami",
+        "hint": "Plik Guitar Pro lub MusicXML z nutami utworu (tabulaturą). Zaznacz ścieżki, które chcesz grać: każda stanie się partią w grze.",
+        "action": "Importuj nuty",
+        "actionMore": "Importuj więcej partii"
+      },
+      "checkParts": {
+        "title": "Sprawdź partie",
+        "hint": "Edytor nazwał każdą partię i wybrał jej poziom trudności i brzmienie. Otwórz partię, aby to zmienić.",
+        "hintNoParts": "Najpierw zaimportuj nuty: potem każdą partię można otworzyć tutaj."
+      },
+      "link": {
+        "title": "Partie i ich ścieżki",
+        "hint": "Gdy grasz daną partię, gra ścisza jej ścieżki, więc słyszysz siebie, a nie nagranie. Wybierz ścieżki dla każdej partii.",
+        "action": "Wybierz ścieżki"
+      },
+      "sync": {
+        "title": "Nuty w rytmie",
+        "hint": "Odtwórz utwór z metronomem. Zatrzymaj go na mierze, w której nuty rozjeżdżają się z nagraniem, naciśnij „{addSync}” i przeciągnij zielony znacznik na uderzenie. Zacznij od pierwszej nuty, potem dodawaj punkt wszędzie tam, gdzie nuty znów się rozjeżdżają."
+      },
+      "split": {
+        "title": "Rozdziel na instrumenty",
+        "hint": "Edytor oddzieli perkusję, bas, wokal, gitary i klawisze, żeby gra mogła wyciszać partię, którą grasz. Gitary rozróżnia po nutach: najpierw zsynchronizuj nuty.",
+        "hintDone": "Utwór jest rozdzielony na instrumenty. Każda partia zastępuje swoją ścieżkę.",
+        "hintAgain": "Synchronizacja zmieniła się po podziale. Rozdziel ponownie, aby ścieżki gitar podążały za nutami.",
+        "action": "Rozdziel",
+        "actionAgain": "Rozdziel ponownie"
+      },
+      "cover": {
+        "title": "Okładka i fragment",
+        "hint": "Lista utworów pokazuje okładkę i odtwarza fragment, gdy utwór jest zaznaczony. Jeśli nie ma fragmentu, edytor wytnie go z utworu przy zapisie.",
+        "action": "Dodaj okładkę i fragment"
+      },
+      "lyrics": {
+        "title": "Tekst",
+        "hint": "Wersy pokazywane w trakcie utworu. Zaimportuj je z partytury, PSARC lub zwykłego tekstu.",
+        "action": "Edytuj tekst"
+      },
+      "lights": {
+        "title": "Światła sceny",
+        "hint": "Domyślnie światła pulsują w rytm. Podziel pasy ŚWIATŁA na bloki, aby zmieniać kolory w refrenie lub solówce.",
+        "action": "Pokaż światła"
+      }
+    }
+  }
+}

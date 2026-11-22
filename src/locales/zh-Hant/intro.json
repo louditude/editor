@@ -1,0 +1,25 @@
+{
+  "intro": {
+    "product": "歌曲編輯器",
+    "tagline": "音訊、聲部、歌詞和舞台燈光，整合成一個遊戲用的歌曲檔案。",
+    "open": {
+      "title": "開啟歌曲",
+      "text": "您之前儲存的 .sngzip"
+    },
+    "new": {
+      "title": "新歌曲",
+      "text": "需要一個 MP3，以及 Guitar Pro 或 MusicXML 檔案"
+    },
+    "psarc": {
+      "title": "匯入 PSARC",
+      "text": "Rocksmith 2014 歌曲"
+    },
+    "songsterr": {
+      "title": "從 Songsterr 匯入",
+      "text": "從連結取得 TAB 譜和音訊"
+    },
+    "dropHint": "或將 .sngzip 或 .psarc 檔案拖放到任何地方",
+    "dropOverlay": "拖放 .sngzip 或 .psarc 檔案",
+    "licences": "第三方授權"
+  }
+}

@@ -39,6 +39,7 @@
     "test:song-trim": "node tests/song-trim.js",
     "test:lights": "node tests/lights.js",
     "test:song-sections": "node tests/song-sections.js",
+    "test:sync-points": "node tests/sync-point-limits.js",
     "test:effects": "node tests/effects-registry.js"
   },
   "dependencies": {

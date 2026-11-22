@@ -8,7 +8,9 @@
     },
     "notices": {
       "pickPartFirst": "Pick a part first: click it in {section}. Sync lines its notes up with the audio, so play the song and listen to both.",
-      "syncPointBlocked": "A sync point cannot move past its neighbours: it went back."
+      "syncPointBlocked": "A sync point cannot move past its neighbours: it went back.",
+      "syncPointGap": "Sync points stay at least {ms} ms apart.",
+      "syncPointZero": "The first sync point stops here: any further left, a note or lyric would go before 0:00."
     }
   }
 }

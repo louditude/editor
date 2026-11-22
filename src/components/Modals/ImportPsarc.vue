@@ -18,29 +18,11 @@
             :disabled="loading"
             @update:model-value="onFileSelected"
           ></v-file-input>
-          <v-file-input
-            v-if="isTwoFilesMode"
-            v-model="selectedSongsFile"
-            :label="$t('importPsarc.chooseSongsFile')"
-            accept=".psarc"
-            prepend-icon=""
-            prepend-inner-icon="mdi-file-music"
-            show-size
-            class="mt-2"
-            :disabled="loading"
-            @update:model-value="onSongsFileSelected"
-          ></v-file-input>
           <v-alert v-if="error" type="error" density="compact" class="mt-2">
             {{ error }}
           </v-alert>
-          <v-alert v-else-if="psarc && !isTwoFilesMode" type="success" density="compact" class="mt-2">
+          <v-alert v-else-if="psarc" type="success" density="compact" class="mt-2">
             {{ $t("importPsarc.loadedEntries", psarc.entries.length) }}
-          </v-alert>
-          <v-alert v-else-if="psarc && isTwoFilesMode && songsPsarc" type="success" density="compact" class="mt-2">
-            {{ $t("importPsarc.twoFilesLoaded") }}
-          </v-alert>
-          <v-alert v-else-if="psarc && isTwoFilesMode && !songsPsarc" type="warning" density="compact" class="mt-2">
-            {{ $t("importPsarc.twoFilesNeedSongs") }}
           </v-alert>
           <v-progress-linear v-if="loading" indeterminate class="mt-2"></v-progress-linear>
         </template>
@@ -142,6 +124,7 @@
 
 <script>
 import { readPsarc, getSongsFromPsarc, getSongMetadata, getCoverDdsFromPsarc } from '@/psarc';
+import { isGameArchiveName } from '@/psarc/game-archives';
 import { ddsToPngDataUrl } from '@/utils/ddsToPng';
 import { isFullEdition } from '@/platform/edition';
 import { isElectronStemSplitAvailable } from '@/platform/electronShell';
@@ -176,9 +159,6 @@ export default {
       error: null,
       psarc: null,
       psarcRawBytes: null, // Store raw PSARC bytes for GP5 conversion
-      isTwoFilesMode: false,
-      selectedSongsFile: null,
-      songsPsarc: null,
       songList: [],
       selectedSongKey: null,
       songMetadata: null,
@@ -199,9 +179,7 @@ export default {
       return isFullFeatureLocked();
     },
     canGoToStep2() {
-      if (!this.psarc) return false;
-      if (!this.isTwoFilesMode) return true;
-      return Boolean(this.songsPsarc);
+      return Boolean(this.psarc);
     },
     selectedSong() {
       if (!this.selectedSongKey || !this.songList.length) return null;
@@ -214,6 +192,13 @@ export default {
     guitarPartNames() {
       return (this.selectedSong?.arrangements || []).filter((name) => guitarArrangementCount([name])).join(', ');
     },
+  },
+  mounted() {
+    // Loaded on demand (App.vue): the dialog can mount already open, with a dropped file.
+    if (this.visible && this.initialFile) {
+      this.selectedFile = this.initialFile;
+      this.onFileSelected(this.initialFile);
+    }
   },
   watch: {
     visible(val) {
@@ -244,9 +229,6 @@ export default {
       this.error = null;
       this.psarc = null;
       this.psarcRawBytes = null;
-      this.isTwoFilesMode = false;
-      this.selectedSongsFile = null;
-      this.songsPsarc = null;
       this.songList = [];
       this.selectedSongKey = null;
       this.songMetadata = null;
@@ -260,45 +242,20 @@ export default {
     async onFileSelected(files) {
       this.error = null;
       this.psarc = null;
-      this.psarcRawBytes = null;
-      this.isTwoFilesMode = false;
-      this.selectedSongsFile = null;
-      this.songsPsarc = null;
       const file = Array.isArray(files) ? files[0] : files;
       if (!file) return;
+      // The game's own archives are refused before they are read (game ADR 0114).
+      if (isGameArchiveName(file.name)) {
+        this.error = this.$t('importPsarc.errors.gameArchive');
+        return;
+      }
       this.loading = true;
       try {
         const buffer = await file.arrayBuffer();
         this.psarcRawBytes = buffer; // Store raw bytes for GP5 conversion
-        const result = await readPsarc(buffer);
-        this.psarc = result;
-        const normalizedName = String(file.name || '').toLowerCase();
-        this.isTwoFilesMode = normalizedName === 'rs1compatibilitydlc_p.psarc';
+        this.psarc = await readPsarc(buffer);
       } catch (e) {
         this.error = errorText(e, this.$t('importPsarc.errors.loadFile'));
-      } finally {
-        this.loading = false;
-      }
-    },
-    async onSongsFileSelected(files) {
-      this.error = null;
-      this.songsPsarc = null;
-      const file = Array.isArray(files) ? files[0] : files;
-      if (!file) return;
-
-      const normalizedName = String(file.name || '').toLowerCase();
-      if (normalizedName !== 'songs.psarc') {
-        this.error = this.$t('importPsarc.errors.secondFileName');
-        return;
-      }
-
-      this.loading = true;
-      try {
-        const buffer = await file.arrayBuffer();
-        const result = await readPsarc(buffer);
-        this.songsPsarc = result;
-      } catch (e) {
-        this.error = errorText(e, this.$t('importPsarc.errors.loadSongsFile'));
       } finally {
         this.loading = false;
       }
@@ -351,8 +308,6 @@ export default {
           splitGuitars: this.stemSplitAvailable && this.splitStems && this.guitarPartCount >= 2 ? this.splitGuitars : false,
           stemMoves: this.stemSplitAvailable && this.splitStems ? this.stemMoves : {},
           startBeatShift: Math.trunc(Number(this.startBeatShift) || 0),
-          twoFilesMode: this.isTwoFilesMode,
-          audioPsarc: this.isTwoFilesMode ? this.songsPsarc : null,
         });
         this.close();
       } catch (e) {

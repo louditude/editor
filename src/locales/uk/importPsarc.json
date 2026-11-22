@@ -4,10 +4,7 @@
     "stepFile": "1. Файл",
     "stepSong": "2. Пісня",
     "chooseFile": "Вибрати файл .psarc",
-    "chooseSongsFile": "Вибрати файл songs.psarc",
     "loadedEntries": "Завантажено {n} запис. | Завантажено {n} записи. | Завантажено {n} записів.",
-    "twoFilesLoaded": "Режим двох файлів увімкнено. Основний PSARC і songs.psarc завантажено.",
-    "twoFilesNeedSongs": "Режим двох файлів увімкнено. Щоб продовжити, завантажте songs.psarc.",
     "selectSong": "Виберіть пісню з архіву.",
     "noSongs": "Пісень не знайдено.",
     "splitStems": "Розділити мікс на стеми (Drums, Bass, Vocals, Guitar, Piano, Other)",
@@ -17,8 +14,7 @@
     "import": "Імпортувати",
     "errors": {
       "loadFile": "Не вдалося завантажити файл PSARC",
-      "secondFileName": "У режимі двох файлів другий файл має називатися саме songs.psarc",
-      "loadSongsFile": "Не вдалося завантажити файл songs.psarc",
+      "gameArchive": "Цей файл — частина встановлення гри, а не пісня, тому його не можна імпортувати.",
       "readSongList": "Не вдалося прочитати список пісень",
       "loadSongData": "Не вдалося завантажити дані пісні"
     }

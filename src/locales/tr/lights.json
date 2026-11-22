@@ -1,0 +1,55 @@
+{
+  "lights": {
+    "tracks": {
+      "primary": "Ana",
+      "secondary": "İkincil",
+      "accent": "Vurgu"
+    },
+    "palette": "Şarkı renkleri",
+    "useColor": "Seçili bloklara {hex} rengini uygula",
+    "pickColor": "{hex} renkli tüm blokları seç",
+    "customColor": "Herhangi bir renk",
+    "fromCover": "Kapaktan renkler",
+    "fromSections": "Şarkı bölümlerinden",
+    "fromSectionsHint": "Her şeritte şarkının her bölümü (Intro, Verse, Chorus…) için, o bölümdeki ışığıyla bir blok; Chorus bölümlerinde Ana ve İkincil renklerini değiş tokuş eder",
+    "fromSectionsDone": "Işıklar {count} bölümde kesildi. | Işıklar {count} bölümde kesildi.",
+    "hint": "Blok eklemek için bir şeritte sürükleyin; taşımak için bloğu ya da kenarlarını sürükleyin; bölmek için bloğa çift tıklayın. Rengini ve ışığını ayarlamak için bir bloğa tıklayın (Shift ile seçime blok ekleyin). S şeritleri oynatma imlecinde böler, Delete seçili blokları siler. Şarkı renkleri tüm blokların renkleridir: o renkteki tüm blokları seçip birlikte değiştirmek için birine tıklayın. Esc ya da boş bir yere tıklamak seçimi kaldırır.",
+    "blocksPicked": "{count} blok | {count} blok",
+    "blockCount": "{count} blok | {count} blok",
+    "songEnd": "şarkı sonu",
+    "source": "Işık",
+    "sourceOption": "Seçenek",
+    "brightness": "Parlaklık",
+    "fade": "Geçiş",
+    "fadeHint": "Bloğun önceki bloktan ya da bir boşluktan sonra karanlıktan gelmesinin ne kadar sürdüğü",
+    "seconds": "{value} sn",
+    "cut": "anında",
+    "split": "Böl",
+    "splitHint": "Oynatma imlecinde böl (S)",
+    "remove": "Sil",
+    "nothingToSplit": "Oynatma imlecinin altında bölünecek ışık bloğu yok.",
+    "audioFallback": "Kanal {n}",
+    "sources": {
+      "constant": "Sabit",
+      "pulse": "Nabız",
+      "beat": "Vuruşta",
+      "track": "Kanalı izler",
+      "off": "Kapalı"
+    },
+    "speeds": {
+      "verySlow": "Çok yavaş",
+      "slower": "Daha yavaş",
+      "slow": "Yavaş",
+      "medium": "Orta",
+      "fast": "Hızlı",
+      "faster": "Daha hızlı",
+      "veryFast": "Çok hızlı"
+    },
+    "beats": {
+      "every": "Her vuruş",
+      "odd": "1. ve 3. vuruş",
+      "even": "2. ve 4. vuruş",
+      "downbeat": "Ölçünün ilk vuruşu"
+    }
+  }
+}

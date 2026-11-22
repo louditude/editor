@@ -1,0 +1,41 @@
+{
+  "pianoPart": {
+    "button": "產生鋼琴聲部",
+    "title": "從吉他產生鋼琴聲部",
+    "intro": "從這個吉他聲部建立新的鋼琴聲部：相同的音符和節奏，以中央 C 分成左右手，使用相同的音訊和同步。聲部視窗中未儲存的變更會被捨棄。",
+    "checking": "正在讀取吉他聲部……",
+    "octave": "八度",
+    "octaveUp": "高一個八度（依吉他記譜方式）",
+    "octaveSounding": "依吉他實際發聲（低一個八度）",
+    "techniquesFound": "這個聲部使用了吉他技巧：",
+    "noTechniques": "這個聲部沒有使用吉他技巧。",
+    "techniquesQuestion": "鋼琴聲部要如何處理這些技巧？",
+    "map": "轉換成鋼琴",
+    "mapHint": "推弦會變成滑向推弦後音高的倚音，泛音變成實際發出的音高，悶音變成斷奏，輪撥變成震音。滑音、揉弦、搥弦等其他技巧都會變成一般音符。",
+    "remove": "移除",
+    "removeHint": "每個音符都保留按格的音高，不含技巧。",
+    "deadNotes": "消音會被略過：它們沒有音高。",
+    "generate": "產生",
+    "partName": "鋼琴（{name}）",
+    "count": "{name}：{n}",
+    "techniques": {
+      "bend": "推弦",
+      "harmonic": "泛音",
+      "palmMute": "悶音",
+      "tremolo": "輪撥",
+      "slide": "滑音",
+      "vibrato": "揉弦",
+      "hammerPull": "搥弦／勾弦",
+      "tap": "點弦",
+      "slapPop": "拍弦／拉弦",
+      "letRing": "持續延音",
+      "deadNote": "消音"
+    },
+    "errors": {
+      "notGuitar": "只有吉他聲部才能產生鋼琴聲部。",
+      "noScore": "這個專案沒有可用來產生鋼琴聲部的樂譜檔案。",
+      "trackNotFound": "專案的樂譜檔案中沒有這個聲部的音軌（這個聲部來自其他檔案）。",
+      "failed": "無法產生鋼琴聲部：{error}"
+    }
+  }
+}

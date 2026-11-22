@@ -201,8 +201,6 @@
 <script>
 import { projectStore } from "@/store/project";
 import { scoreService } from "@/services/ScoreService";
-import { readPsarc, getSongsFromPsarc } from "@/psarc";
-import { readPsarcLyricsTracks } from "@/services/psarc-lyrics";
 import { openFileDialog } from "@/utils/domHelpers";
 import { askQuestion } from "@/services/askQuestion";
 import { FULL_FEATURES, requireFullVersion } from "@/platform/fullVersionGate";
@@ -224,6 +222,11 @@ import {
   lyricsTrackFromText,
   setLineTiming,
 } from "@/services/LyricsService";
+
+// Full edition only: the Light build carries no PSARC / SNG code at all (game ADR 0114), like the song import in App.vue.
+const loadPsarcLyrics = process.env.VUE_APP_EDITION === "full"
+  ? () => Promise.all([import("@/psarc"), import("@/services/psarc-lyrics"), import("@/psarc/game-archives")])
+  : null;
 
 function deepClone(value) {
   return JSON.parse(JSON.stringify(value));
@@ -545,11 +548,17 @@ export default {
       }
     },
     async pickPsarcFile() {
-      if (!requireFullVersion(FULL_FEATURES.psarcImport)) return;
+      if (!requireFullVersion(FULL_FEATURES.psarcImport) || !loadPsarcLyrics) return;
       const file = await openFileDialog({ accept: ".psarc" });
       if (!file) return;
       this.importing = true;
       try {
+        const [{ readPsarc, getSongsFromPsarc }, { readPsarcLyricsTracks }, { isGameArchiveName }] = await loadPsarcLyrics();
+        // The game's own archives are refused, as in the song import (game ADR 0114).
+        if (isGameArchiveName(file.name)) {
+          alert(this.$t("importPsarc.errors.gameArchive"));
+          return;
+        }
         const psarc = await readPsarc(await file.arrayBuffer());
         const songs = await getSongsFromPsarc(psarc);
         const item =

@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "Czcionka nutowa „{family}” nie jest wczytana; nuty pokazałyby puste prostokąty",
+      "pageEncoding": "Nie udało się zakodować strony nut"
+    }
+  }
+}

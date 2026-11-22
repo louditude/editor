@@ -1,0 +1,49 @@
+{
+  "newSong": {
+    "stepOf": "Adım {step} / {count}",
+    "back": "Geri",
+    "next": "İleri",
+    "create": "Şarkıyı oluştur",
+    "kind": {
+      "title": "Elinizde nasıl bir ses kaydı var?",
+      "stems": "Her enstrüman için ayrı kanallar",
+      "stemsHint": "Davul, bas, gitarlar ve vokal ayrı dosyalarda, en fazla {max} kanal",
+      "split": "Tek dosya: enstrümanlara ayır",
+      "splitHint": "Editör davulu, bası, gitarları, klavyeyi ve vokali sizin için ayırır. Birkaç dakika sürer; sonra oyun çaldığınız partisyonu susturabilir.",
+      "single": "Tek dosya: olduğu gibi kalsın",
+      "singleHint": "En basit yol. Oyunda orijinal partisyonu kendi çaldığınızla birlikte duyarsınız."
+    },
+    "files": {
+      "titleStems": "Kanalları ekleyin",
+      "titleOne": "Şarkı dosyasını ekleyin",
+      "introStems": "Şarkının tüm kanallarını tek seferde ekleyin, en fazla {max}. Hepsi aynı miksten gelmeli ve aynı anda başlamalı. Her kanala bir ad verin: oyun onu kanal listesinde gösterir.",
+      "introOne": "MP3, WAV, OGG, FLAC veya M4A.",
+      "dropMany": "Dosyaları buraya bırakın",
+      "dropOne": "Dosyayı buraya bırakın",
+      "chooseMany": "Dosyaları seç",
+      "chooseOne": "Dosya seç",
+      "chooseOther": "Başka dosya seç",
+      "trackName": "Kanal adı",
+      "remove": "Kaldır",
+      "dragToReorder": "Sırayı değiştirmek için sürükleyin",
+      "count": "{count} / {max} kanal",
+      "notAudio": "Ses dosyası değil, atlandı: {files}",
+      "unreadable": "“{file}” okunamıyor. Kaldırın ya da başka bir dosya seçin.",
+      "tooMany": "Oyun en fazla {max} kanal çalar. {extra} kanal kaldırın. | Oyun en fazla {max} kanal çalar. {extra} kanal kaldırın.",
+      "onlyOne": "Diğer kanalları da ekleyin. Yalnızca tek dosyanız varsa geri dönüp tek dosyalı seçeneklerden birini seçin.",
+      "nameMissing": "Her kanalın bir adı olmalı.",
+      "lengthsDiffer": "Kanalların uzunlukları farklı ({shortest} ile {longest} arası). Bir şarkının kanalları genellikle aynı uzunluktadır: aynı miksten geldiklerini kontrol edin."
+    },
+    "info": {
+      "title": "Şarkı adı ve sanatçı",
+      "intro": "Oyunun şarkı listesi bunları gösterir; şarkı dosyası da bunlara göre adlandırılır.",
+      "searching": "Albüm ve kapak aranıyor…",
+      "albumYear": "{album} ({year})",
+      "foundHint": "Albüm ve kapak bulundu. Bunları daha sonra Şarkı bilgileri penceresinde değiştirebilirsiniz.",
+      "foundNoCover": "Albüm bulundu ama kapak yok. Daha sonra Şarkı bilgileri penceresinde bir kapak ekleyebilirsiniz.",
+      "notThisOne": "Bu değil",
+      "notFound": "Albüm ya da kapak bulunamadı. Daha sonra Şarkı bilgileri penceresinde bir kapak ekleyebilirsiniz.",
+      "typeToSearch": "Şarkı adını ve sanatçıyı yazın: editör albümü ve kapağı bulur."
+    }
+  }
+}

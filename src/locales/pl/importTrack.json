@@ -1,0 +1,12 @@
+{
+  "importTrack": {
+    "title": "Dodaj ścieżkę audio",
+    "upload": "Wybierz plik audio",
+    "trackName": "Nazwa ścieżki (pełny miks, bas, gitara, pianino…)",
+    "import": "Importuj",
+    "errors": {
+      "notAudio": "Wybierz plik audio: MP3, WAV, OGG, FLAC lub M4A.",
+      "unreadable": "Nie można odczytać tego pliku audio: {error}"
+    }
+  }
+}

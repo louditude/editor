@@ -1,0 +1,14 @@
+{
+  "mergeTracks": {
+    "title": "Kanalları birleştir",
+    "intro": "İşaretli kanalları tek kanalda karıştırır; örneğin bir ayırma kötü sonuç verdiğinde. Birleşen kanal ilkinin yerini alır.",
+    "name": "Birleşen kanalın adı",
+    "partsPlayOver": "{parts} birleşen kanalın üzerinde çalacak. | {parts} birleşen kanalın üzerinde çalacak.",
+    "noParts": "Henüz bu kanalların üzerinde çalan bir partisyon yok.",
+    "partly": "{parts} bu kanalların yalnızca bazılarının üzerinde çalıyordu: oyunda artık birleşen kanalın tamamını kısıyor. “{action}” adımında kontrol edin. | {parts} bu kanalların yalnızca bazılarının üzerinde çalıyordu: oyunda artık birleşen kanalın tamamını kısıyorlar. “{action}” adımında kontrol edin.",
+    "noUndo": "Birleştirme geri alınamaz: sesi yeniden ayırmak için birleşen kanalda “{action}” düğmesini kullanın.",
+    "merge": "{count} kanalı birleştir | {count} kanalı birleştir",
+    "changed": "Kanallar karıştırılırken değişti: hiçbir şey birleştirilmedi.",
+    "failed": "Kanallar birleştirilemedi"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "intro": {
+    "product": "곡 에디터",
+    "tagline": "오디오, 파트, 가사, 무대 조명을 게임용 곡 파일 하나에 담습니다.",
+    "open": {
+      "title": "곡 열기",
+      "text": "전에 저장한 .sngzip 파일"
+    },
+    "new": {
+      "title": "새 곡",
+      "text": "MP3 파일과 Guitar Pro 또는 MusicXML 파일이 필요합니다"
+    },
+    "psarc": {
+      "title": "PSARC 가져오기",
+      "text": "Rocksmith 2014 곡"
+    },
+    "songsterr": {
+      "title": "Songsterr 가져오기",
+      "text": "링크로 타브와 오디오 가져오기"
+    },
+    "dropHint": "또는 .sngzip / .psarc 파일을 아무 곳에나 끌어다 놓으세요",
+    "dropOverlay": ".sngzip / .psarc 파일을 놓으세요",
+    "licences": "서드파티 라이선스"
+  }
+}

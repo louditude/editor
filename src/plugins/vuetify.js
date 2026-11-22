@@ -5,7 +5,7 @@ import '@/styles/louditude.css'
 
 // Vuetify
 import { createVuetify } from 'vuetify'
-import { en, es, de, fr, uk, pt, ja, zhHans, ru } from 'vuetify/locale'
+import { en, es, de, fr, it, uk, pl, tr, pt, ja, ko, zhHans, zhHant, ru } from 'vuetify/locale'
 import { currentLanguage, onLanguageChange } from '@/i18n'
 
 /**
@@ -44,7 +44,7 @@ const vuetify = createVuetify({
   locale: {
     locale: currentLanguage(),
     fallback: 'en',
-    messages: { en, es, de, fr, uk, pt, ja, 'zh-Hans': zhHans, ru },
+    messages: { en, es, de, fr, it, uk, pl, tr, pt, ja, ko, 'zh-Hans': zhHans, 'zh-Hant': zhHant, ru },
   },
   theme: {
     defaultTheme: 'louditude',

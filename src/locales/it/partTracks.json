@@ -1,0 +1,11 @@
+{
+  "partTracks": {
+    "title": "Quale parte suona su quali tracce?",
+    "intro": "Quando suoni una parte, il gioco abbassa le sue tracce, così senti quello che suoni tu invece della registrazione. Scegli le tracce su cui suona ogni parte.",
+    "part": "Parte",
+    "tracks": "Le sue tracce",
+    "noTrack": "Nessuna traccia",
+    "unlinkedNote": "{count} parte non ha tracce: nel gioco la sua parte originale suonerà insieme a quella del giocatore. | {count} parti non hanno tracce: nel gioco le loro parti originali suoneranno insieme a quella del giocatore.",
+    "save": "Salva"
+  }
+}

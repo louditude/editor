@@ -1,0 +1,16 @@
+{
+  "updateTitle": "正在將 Louditude Editor 更新至 {version}",
+  "installerTitle": "Louditude Editor {version} 需要新的安裝程式",
+  "installerStatus": "請下載並安裝，然後重新啟動編輯器。在那之前，目前的版本仍可繼續使用。",
+  "checkingFiles": "正在檢查檔案……",
+  "copyingFiles": "正在複製檔案……",
+  "progress": "{done} / {total} MB",
+  "starting": "正在啟動……",
+  "startingCurrent": "正在啟動目前的版本……",
+  "failed": "更新失敗（{message}）。正在啟動目前的版本……",
+  "skip": "略過",
+  "downloadInstaller": "下載安裝程式",
+  "continue": "繼續",
+  "couldNotStart": "編輯器無法啟動。\n\n{message}",
+  "filesMissing": "編輯器檔案遺失。請重新安裝 Louditude Editor。"
+}

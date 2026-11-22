@@ -1,0 +1,16 @@
+{
+  "songsterr": {
+    "progress": {
+      "coverAndAlbum": "커버와 앨범",
+      "loadingScore": "악보를 불러오는 중",
+      "part": "파트 {index}/{count}: {name}",
+      "fittingBars": "녹음에 마디를 맞추는 중",
+      "cuttingPreview": "미리 듣기를 자르는 중"
+    },
+    "errors": {
+      "nothingPrepared": "Songsterr 가져오기: 준비된 것이 없습니다",
+      "noParts": "Songsterr 가져오기: 선택한 파트가 없습니다",
+      "trackNotInScore": "파트 “{name}”: 악보에서 트랙을 찾을 수 없습니다"
+    }
+  }
+}

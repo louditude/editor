@@ -1,0 +1,32 @@
+{
+  "lanes": {
+    "sections": {
+      "audio": "Ses",
+      "parts": "Partisyonlar",
+      "lyrics": "Sözler",
+      "lights": "Işıklar"
+    },
+    "addTrack": "Kanal ekle",
+    "importPart": "İçe aktar",
+    "edit": "Düzenle",
+    "add": "Ekle",
+    "trackFallback": "Kanal {n}",
+    "editTrack": "Kanalı düzenle",
+    "splitIntoStems": "Stem'lere ayır",
+    "pickAudio": "Çalışacağınız ses kanalını seçin.",
+    "partFallback": "Partisyon {n}",
+    "partType": "Partisyon",
+    "partSubtitle": "{type} · {count} nota | {type} · {count} nota",
+    "instrumentTypes": {
+      "piano": "Piyano",
+      "guitar": "Gitar",
+      "bass": "Bas",
+      "drums": "Davul"
+    },
+    "editPart": "Partisyonu düzenle",
+    "lyricsSubtitle": "{count} satır | {count} satır",
+    "editLyrics": "Sözleri düzenle",
+    "splitByNotes": "Notalara göre ayır",
+    "mergeTracks": "Kanalları birleştir"
+  }
+}

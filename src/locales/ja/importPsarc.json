@@ -4,10 +4,7 @@
     "stepFile": "1. ファイルを選択します",
     "stepSong": "2. 曲を選択する",
     "chooseFile": ".psarc ファイルを選択してください",
-    "chooseSongsFile": "songs.psarcファイルを選択してください",
     "loadedEntries": "{n} エントリがロードされました。",
-    "twoFilesLoaded": "2 ファイル モードが有効になりました。メイン PSARC と songs.psarc がロードされました。",
-    "twoFilesNeedSongs": "2 ファイル モードが有効になりました。続行するには songs.psarc をロードしてください。",
     "selectSong": "アーカイブから曲を選択します。",
     "noSongs": "曲が見つかりませんでした。",
     "splitStems": "ミックスを個別の楽器トラックに分割します (ドラム、ベース、ボーカル、ギター、ピアノ、その他)",
@@ -17,8 +14,7 @@
     "import": "インポート",
     "errors": {
       "loadFile": "PSARCファイルのロードに失敗しました",
-      "secondFileName": "2 ファイル モードでは、2 番目のファイルは正確に songs.psarc でなければなりません",
-      "loadSongsFile": "songs.psarcファイルのロードに失敗しました",
+      "gameArchive": "このファイルはゲームのインストールの一部で、曲ではないためインポートできません。",
       "readSongList": "曲リストの読み込みに失敗しました",
       "loadSongData": "曲データの読み込みに失敗しました"
     }

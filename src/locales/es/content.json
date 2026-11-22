@@ -8,7 +8,9 @@
     },
     "notices": {
       "pickPartFirst": "Primero elige una parte: haz clic en ella en {section}. La sincronización alinea sus notas con el audio, así que reproduce la canción y escucha ambos.",
-      "syncPointBlocked": "Un punto de sincronización no puede rebasar a sus vecinos: volvió a su sitio."
+      "syncPointBlocked": "Un punto de sincronización no puede rebasar a sus vecinos: volvió a su sitio.",
+      "syncPointGap": "Los puntos de sincronización quedan a {ms} ms como mínimo entre sí.",
+      "syncPointZero": "El primer punto de sincronización se detiene aquí: más a la izquierda, una nota o la letra quedarían antes de 0:00."
     }
   }
 }

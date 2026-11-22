@@ -1,0 +1,16 @@
+{
+  "psarc": {
+    "progress": {
+      "readingSong": "Odczytywanie utworu",
+      "convertingAudio": "Konwertowanie dźwięku",
+      "readingTones": "Odczytywanie presetów",
+      "buildingNotation": "Tworzenie zapisu nutowego",
+      "importingTrack": "Importowanie: {name} ({index} z {count})",
+      "readingLyrics": "Odczytywanie tekstu"
+    },
+    "errors": {
+      "noRawBytes": "Surowe bajty PSARC są niedostępne",
+      "noTracksInGp5": "W pliku GP5 nie znaleziono ścieżek"
+    }
+  }
+}

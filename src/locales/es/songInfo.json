@@ -52,7 +52,8 @@
       "unknownError": "error desconocido",
       "notMeasured": "No se pudo medir la duración de la canción a partir del audio: se dejó como estaba.",
       "tracksDiffer": "Las pistas de audio tienen duraciones distintas ({list}): la canción termina con la más larga.",
-      "notesAfterEnd": "Parte «{part}»: {count} nota desde {from} empieza después del final del audio ({end}); el juego detiene la canción antes. Revisa los puntos de sincronización. | Parte «{part}»: {count} notas desde {from} empiezan después del final del audio ({end}); el juego detiene la canción antes. Revisa los puntos de sincronización."
+      "notesAfterEnd": "Parte «{part}»: {count} nota desde {from} empieza después del final del audio ({end}); el juego detiene la canción antes. Revisa los puntos de sincronización. | Parte «{part}»: {count} notas desde {from} empiezan después del final del audio ({end}); el juego detiene la canción antes. Revisa los puntos de sincronización.",
+      "beforeStart": "{count} nota o sílaba de la letra está antes de 0:00, donde empieza el audio. Arrastra el primer punto de sincronización a la derecha para que vuelva. | {count} notas o sílabas de la letra están antes de 0:00, donde empieza el audio. Arrastra el primer punto de sincronización a la derecha para que vuelvan."
     },
     "findCover": {
       "button": "Buscar portada",

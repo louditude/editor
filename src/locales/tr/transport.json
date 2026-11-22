@@ -1,0 +1,19 @@
+{
+  "transport": {
+    "play": "Oynat (Space)",
+    "pause": "Duraklat (Space)",
+    "addSync": "Senkron ekle",
+    "addSyncHint": "Seçili partisyonun bir ölçüsünün seste nerede başladığını işaretleyin",
+    "volume": {
+      "audio": "Ses",
+      "audioHint": "Ses kanalı seviyesi",
+      "part": "Partisyon",
+      "partHint": "Partisyon önizlemesinin sesi",
+      "click": "Metronom",
+      "clickHint": "Metronom sesi"
+    },
+    "clearSync": "Senkronu sil ({count})",
+    "trimEnd": "Sonu kırp",
+    "trimEndHint": "Şarkıyı imleçte keser: ses, notalar ve sonrasındaki her şey"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "media": {
+    "errors": {
+      "noAudioForLoudness": "라우드니스를 분석할 오디오가 없습니다.",
+      "decodedAudioEmpty": "디코딩된 오디오가 비어 있습니다."
+    }
+  }
+}

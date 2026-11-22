@@ -1,0 +1,56 @@
+{
+  "app": {
+    "processing": "Elaborazione…",
+    "stopSplit": {
+      "newSong": "Interrompere la separazione e iniziare un nuovo brano?",
+      "openSong": "Interrompere la separazione e aprire un altro brano?",
+      "saveWithMix": "Salvare ora con il mix completo? Salva di nuovo quando gli stem saranno aggiunti.",
+      "newSongButton": "Interrompi e inizia un nuovo brano",
+      "openSongButton": "Interrompi e apri un altro brano",
+      "saveWithMixButton": "Salva con il mix completo",
+      "keepButton": "Continua la separazione",
+      "waitButton": "Aspetta gli stem"
+    },
+    "closeSong": {
+      "newSong": "Il brano «{title}» verrà chiuso e tutto ciò che non hai salvato andrà perso.",
+      "openSong": "Il brano «{title}» verrà chiuso e tutto ciò che non hai salvato andrà perso.",
+      "newSongTitle": "Iniziare un nuovo brano?",
+      "newSongButton": "Inizia un nuovo brano",
+      "openSongTitle": "Aprire un altro brano?",
+      "openSongButton": "Apri un altro brano"
+    },
+    "confirmImportClearsSync": "Confermi? Tutti i punti di sincronia verranno rimossi. Le note e le posizioni dei movimenti torneranno ai valori predefiniti.",
+    "savedWithWarnings": "Il brano è stato salvato. Controlla:\n\n{warnings}",
+    "errors": {
+      "openFailed": "Impossibile aprire il brano: {error}",
+      "saveFailed": "Il brano non è stato salvato: {error}",
+      "songsterrImportFailed": "Importazione da Songsterr non riuscita: {error}",
+      "psarcImportFailed": "Importazione PSARC non riuscita: {error}",
+      "unknown": "Errore sconosciuto"
+    },
+    "keepEditing": "Continua a modificare",
+    "importClearsSyncButton": "Rimuovi i punti di sincronia",
+    "dontImport": "Non importare",
+    "draft": {
+      "title": "Salvare come bozza?",
+      "noParts": "Il gioco non può ancora suonare questo brano: non ha parti.\n\nPassi mancanti:\n{steps}\n\nSalvalo ora e riapri il file nell’editor più tardi per continuare.",
+      "unfinished": "Passi mancanti:\n{steps}\n\nIl gioco può suonare il brano, ma potrebbe non essere ancora giusto. Salvalo ora e riapri il file nell’editor più tardi per continuare.",
+      "save": "Salva bozza"
+    },
+    "splitSync": {
+      "title": "Le note corrispondono alla registrazione?",
+      "noPoints": "Non hai ancora aggiunto nessun punto di sincronia.",
+      "onePoint": "Per ora il brano ha un solo punto di sincronia.",
+      "message": "Per distinguere le chitarre, l’editor segue le tue note: ogni parte di chitarra prende il suono che esegue le sue note. Se le note anticipano o ritardano rispetto alla registrazione, le chitarre si mescolano. Hai finito di sincronizzare?",
+      "split": "Sì, corrispondono — separa",
+      "syncFirst": "Prima sincronizza",
+      "messageNotes": "Per distinguere gli strumenti, l’editor segue le tue note: ogni parte prende il suono che esegue le sue note. Se le note anticipano o ritardano rispetto alla registrazione, le parti si mescolano. Hai finito di sincronizzare?"
+    },
+    "splitAgain": {
+      "title": "Separare di nuovo il brano?",
+      "message": "L’editor separa di nuovo la registrazione originale, così le tracce delle chitarre seguono le note come sono ora. Le nuove tracce sostituiscono quelle della prima separazione. Ci vuole qualche minuto.",
+      "confirm": "Separa di nuovo",
+      "cancel": "Non ora"
+    }
+  }
+}

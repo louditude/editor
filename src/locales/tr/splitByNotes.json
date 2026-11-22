@@ -1,0 +1,14 @@
+{
+  "splitByNotes": {
+    "title": "Notalara göre ayır",
+    "intro": "“{track}” kanalını partisyonların notalarına göre her partisyon için bir kanala ayırır: bir partisyonun notalarıyla eşleşen ses onun kanalına gider. Bu kanalda çalan partisyonları işaretleyin.",
+    "links": "İşaretlenen her partisyon daha sonra kendi yeni kanalının üzerinde çalar; bu kanalın üzerinde çalan diğer partisyonlar tüm yeni kanalların üzerinde çalar.",
+    "pickTwo": "En az iki partisyon işaretleyin.",
+    "result": "Bu kanal {count} kanal olur. | Bu kanal {count} kanal olur.",
+    "fewParts": "Notası olan en az iki gitar, bas veya piyano partisyonu gerekir: önce onları içe aktarın ({action}).",
+    "noRoom": "Oyun en fazla {max} ses kanalı çalar: bu şarkıda bir kanala daha yer yok. Önce bir kanalı birleştirin ya da silin.",
+    "how": "En iyi sonucu, yalnızca bu enstrümanları içeren bir kanalda (“{action}” ile elde edilen bir stem) ve notalar kayıtla aynı zamandayken verir. Davul partisyonları kullanılmaz.",
+    "rest": "Hiçbir partisyonun notalarıyla açıklanamayan ses, yer varsa kendi kanalını alır; yoksa yeni kanallar arasında paylaştırılır.",
+    "start": "Ayır"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "score": {
+    "errors": {
+      "notLoaded": "樂譜尚未載入",
+      "unavailable": "無法載入樂譜，或 tickCache 無法使用",
+      "trackNotFound": "找不到音軌 {n}",
+      "tracksNotFound": "找不到音軌 {list}",
+      "loadTimeout": "載入樂譜逾時（30 秒）",
+      "loadFailed": "無法載入樂譜：{error}"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "intro": {
+    "product": "Edytor utworów",
+    "tagline": "Dźwięk, partie, tekst i światła sceny w jednym pliku utworu dla gry.",
+    "open": {
+      "title": "Otwórz utwór",
+      "text": "Zapisany wcześniej plik .sngzip"
+    },
+    "new": {
+      "title": "Nowy utwór",
+      "text": "Potrzebujesz pliku MP3 i pliku Guitar Pro lub MusicXML"
+    },
+    "psarc": {
+      "title": "Import PSARC",
+      "text": "Utwór z Rocksmith 2014"
+    },
+    "songsterr": {
+      "title": "Import z Songsterr",
+      "text": "Taby i dźwięk z linku"
+    },
+    "dropHint": "lub upuść plik .sngzip albo .psarc w dowolnym miejscu",
+    "dropOverlay": "Upuść plik .sngzip lub .psarc",
+    "licences": "Licencje komponentów zewnętrznych"
+  }
+}

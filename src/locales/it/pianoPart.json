@@ -1,0 +1,41 @@
+{
+  "pianoPart": {
+    "button": "Genera parte di piano",
+    "title": "Parte di piano dalla chitarra",
+    "intro": "Crea una nuova parte di piano da questa parte di chitarra: stesse note e stesso ritmo, divisi in due mani al C centrale, sullo stesso audio e con la stessa sincronia. Le modifiche non salvate nella finestra Parte vengono scartate.",
+    "checking": "Lettura della parte di chitarra…",
+    "octave": "Ottava",
+    "octaveUp": "Un’ottava sopra (come si scrive la musica per chitarra)",
+    "octaveSounding": "Come suona la chitarra (un’ottava sotto)",
+    "techniquesFound": "Questa parte usa tecniche chitarristiche:",
+    "noTechniques": "Questa parte non usa tecniche chitarristiche.",
+    "techniquesQuestion": "Che cosa deve farne la parte di piano?",
+    "map": "Adatta al piano",
+    "mapHint": "Un bending diventa un’acciaccatura verso l’altezza del bending, un armonico la nota che suona, un palm mute uno staccato, il tremolo picking un tremolo. Slide, vibrato, hammer-on e il resto diventano note semplici.",
+    "remove": "Rimuovi",
+    "removeHint": "Ogni nota resta all’altezza del suo tasto, senza la tecnica.",
+    "deadNotes": "Le note stoppate vengono escluse: non hanno altezza.",
+    "generate": "Genera",
+    "partName": "Piano ({name})",
+    "count": "{name}: {n}",
+    "techniques": {
+      "bend": "Bending",
+      "harmonic": "Armonici",
+      "palmMute": "Palm mute",
+      "tremolo": "Tremolo picking",
+      "slide": "Slide",
+      "vibrato": "Vibrato",
+      "hammerPull": "Hammer-on / pull-off",
+      "tap": "Tapping",
+      "slapPop": "Slap / pop",
+      "letRing": "Let ring",
+      "deadNote": "Note stoppate"
+    },
+    "errors": {
+      "notGuitar": "Solo una parte di chitarra può generare una parte di piano.",
+      "noScore": "Il progetto non ha un file dello spartito da cui creare la parte di piano.",
+      "trackNotFound": "Il file dello spartito del progetto non contiene la traccia di questa parte (la parte viene da un altro file).",
+      "failed": "Impossibile creare la parte di piano: {error}"
+    }
+  }
+}

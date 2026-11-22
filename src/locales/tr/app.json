@@ -1,0 +1,56 @@
+{
+  "app": {
+    "processing": "İşleniyor…",
+    "stopSplit": {
+      "newSong": "Ayırmayı durdurup yeni bir şarkıya başlamak istiyor musunuz?",
+      "openSong": "Ayırmayı durdurup başka bir şarkı açmak istiyor musunuz?",
+      "saveWithMix": "Şimdi tam miksle kaydetmek istiyor musunuz? Stem'ler eklenince yeniden kaydedin.",
+      "newSongButton": "Durdur ve yeni şarkı başlat",
+      "openSongButton": "Durdur ve başka şarkı aç",
+      "saveWithMixButton": "Tam miksle kaydet",
+      "keepButton": "Ayırmaya devam et",
+      "waitButton": "Stem'leri bekle"
+    },
+    "closeSong": {
+      "newSong": "“{title}” kapatılacak ve kaydetmediğiniz her şey kaybolacak.",
+      "openSong": "“{title}” kapatılacak ve kaydetmediğiniz her şey kaybolacak.",
+      "newSongTitle": "Yeni bir şarkı başlatılsın mı?",
+      "newSongButton": "Yeni şarkı başlat",
+      "openSongTitle": "Başka bir şarkı açılsın mı?",
+      "openSongButton": "Başka şarkı aç"
+    },
+    "confirmImportClearsSync": "Emin misiniz? Tüm senkron noktaları silinecek. Notaların ve vuruşların konumları varsayılan değerlerine dönecek.",
+    "savedWithWarnings": "Şarkı kaydedildi. Lütfen şunları kontrol edin:\n\n{warnings}",
+    "errors": {
+      "openFailed": "Şarkı açılamadı: {error}",
+      "saveFailed": "Şarkı kaydedilmedi: {error}",
+      "songsterrImportFailed": "Songsterr içe aktarma başarısız oldu: {error}",
+      "psarcImportFailed": "PSARC içe aktarılamadı: {error}",
+      "unknown": "Bilinmeyen hata"
+    },
+    "keepEditing": "Düzenlemeye devam et",
+    "importClearsSyncButton": "Senkron noktalarını sil",
+    "dontImport": "İçe aktarmaktan vazgeç",
+    "draft": {
+      "title": "Taslak olarak kaydedilsin mi?",
+      "noParts": "Oyun bu şarkıyı henüz çalamaz: hiç partisyonu yok.\n\nKalan adımlar:\n{steps}\n\nŞimdi kaydedin; devam etmek için dosyayı daha sonra editörde açın.",
+      "unfinished": "Kalan adımlar:\n{steps}\n\nOyun şarkıyı çalabilir ama şarkı henüz doğru olmayabilir. Şimdi kaydedin; devam etmek için dosyayı daha sonra editörde açın.",
+      "save": "Taslağı kaydet"
+    },
+    "splitSync": {
+      "title": "Notalar kayıtla örtüşüyor mu?",
+      "noPoints": "Henüz hiç senkron noktası eklemediniz.",
+      "onePoint": "Şarkıda şimdilik yalnızca bir senkron noktası var.",
+      "message": "Gitarları birbirinden ayırmak için editör notalarınızı izler: her gitar partisyonu, kendi notalarını çalan sesi alır. Notalar kaydın önüne geçerse ya da geride kalırsa gitarlar karışır. Senkronlamayı bitirdiniz mi?",
+      "split": "Evet, örtüşüyor — ayır",
+      "syncFirst": "Önce senkronla",
+      "messageNotes": "Enstrümanları birbirinden ayırmak için editör notalarınızı izler: her partisyon, kendi notalarını çalan sesi alır. Notalar kaydın önüne geçerse ya da geride kalırsa partisyonlar karışır. Senkronlamayı bitirdiniz mi?"
+    },
+    "splitAgain": {
+      "title": "Şarkı yeniden ayrılsın mı?",
+      "message": "Editör orijinal kaydı yeniden ayırır; böylece gitar kanalları notaların şimdiki hâlini izler. Yeni kanallar ilk ayırmadan gelenlerin yerini alır. Birkaç dakika sürer.",
+      "confirm": "Yeniden ayır",
+      "cancel": "Şimdi değil"
+    }
+  }
+}

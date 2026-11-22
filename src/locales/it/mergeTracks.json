@@ -1,0 +1,14 @@
+{
+  "mergeTracks": {
+    "title": "Unisci tracce",
+    "intro": "Mixa le tracce spuntate in una sola, per esempio quando una separazione non è riuscita. La traccia unita prende il posto della prima.",
+    "name": "Nome della traccia unita",
+    "partsPlayOver": "{parts} suonerà sulla traccia unita. | {parts} suoneranno sulla traccia unita.",
+    "noParts": "Nessuna parte suona ancora su queste tracce.",
+    "partly": "{parts} suonava solo su alcune di queste tracce: ora nel gioco abbassa l’intera traccia unita. Controllala in {action}. | {parts} suonavano solo su alcune di queste tracce: ora nel gioco abbassano l’intera traccia unita. Controllale in {action}.",
+    "noUndo": "Un’unione non si può annullare: per separare di nuovo il suono, usa {action} sulla traccia unita.",
+    "merge": "Unisci {count} traccia | Unisci {count} tracce",
+    "changed": "Le tracce sono cambiate durante il mix: non è stato unito nulla.",
+    "failed": "Impossibile unire le tracce"
+  }
+}

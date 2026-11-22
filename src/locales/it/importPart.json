@@ -1,0 +1,24 @@
+{
+  "importPart": {
+    "title": "Importa parti",
+    "scoreFile": "File dello spartito (GP, GP5, GPX, GP3, GP4, MusicXML)",
+    "trackFallback": "Traccia {n}",
+    "hideDynamics": "Nascondi i segni dinamici sullo spartito (p, mf, f…)",
+    "continue": "Continua",
+    "errors": {
+      "wrongMusicXml": "File MusicXML errato",
+      "readMusicXmlFailed": "Impossibile leggere il file MusicXML",
+      "noTracks": "Nessuna traccia trovata nel file",
+      "parseFailed": "Impossibile interpretare il file: {error}",
+      "importFailed": "Impossibile importare la parte: {error}"
+    },
+    "introFile": "Un file Guitar Pro o MusicXML con le note del brano (tablature). Ogni traccia che spunti diventa una parte nel gioco.",
+    "introTracks": "Spunta le tracce che vuoi suonare nel gioco. La voce e le tracce senza note all’inizio non sono spuntate.",
+    "noNotes": "nessuna nota",
+    "alreadyPart": "già una parte",
+    "importCount": "Importa {count} parte | Importa {count} parti",
+    "progress": "Parte {index} di {count}: {name}",
+    "type": "Tipo",
+    "bothHands": "entrambe le mani"
+  }
+}

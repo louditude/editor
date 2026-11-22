@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "Il font musicale «{family}» non è caricato: lo spartito mostrerebbe caselle vuote",
+      "pageEncoding": "Codifica della pagina dello spartito non riuscita"
+    }
+  }
+}

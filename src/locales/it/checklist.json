@@ -1,0 +1,69 @@
+{
+  "checklist": {
+    "title": "Checklist del brano",
+    "requiredDone": "Obbligatori completati: {count}",
+    "hide": "Nascondi la checklist",
+    "optional": "facoltativo",
+    "save": "Salva il brano",
+    "saveHint": "Crea un file .sngzip: mettilo nella cartella Mods del gioco.",
+    "items": {
+      "info": {
+        "title": "Titolo e artista",
+        "hint": "La lista dei brani del gioco li mostra e il file prende il loro nome.",
+        "action": "Modifica info del brano"
+      },
+      "audio": {
+        "title": "Audio",
+        "hint": {
+          "stems": "Le tue tracce, una per strumento. Aggiungile, rinominale o rimuovile nelle corsie a sinistra.",
+          "split": "Tutto il brano in un solo file. L’editor lo separa in strumenti quando le note sono a tempo (un passo successivo).",
+          "single": "Tutto il brano in un solo file. Nel gioco la parte originale suona insieme alla tua."
+        },
+        "action": "Aggiungi traccia audio"
+      },
+      "parts": {
+        "title": "File delle note",
+        "hint": "Un file Guitar Pro o MusicXML con le note del brano (tablature). Spunta le tracce che vuoi suonare: ognuna diventa una parte nel gioco.",
+        "action": "Importa le note",
+        "actionMore": "Importa altre parti"
+      },
+      "checkParts": {
+        "title": "Controlla le parti",
+        "hint": "L’editor ha dato un nome a ogni parte e ne ha scelto difficoltà e suono. Apri una parte per cambiarli.",
+        "hintNoParts": "Prima importa le note: poi qui potrai aprire ogni parte."
+      },
+      "link": {
+        "title": "Parti e tracce",
+        "hint": "Quando suoni una parte, il gioco abbassa le sue tracce, così senti quello che suoni tu invece della registrazione. Scegli le tracce su cui suona ogni parte.",
+        "action": "Scegli le tracce"
+      },
+      "sync": {
+        "title": "Note a tempo",
+        "hint": "Riproduci il brano con il metronomo. Fermati su un movimento in cui le note si scostano dalla registrazione, premi {addSync} e trascina l’indicatore verde sul colpo. Parti dalla prima nota, poi aggiungi un punto ovunque le note si scostino di nuovo."
+      },
+      "split": {
+        "title": "Separa in strumenti",
+        "hint": "L’editor separa batteria, basso, voce, chitarre e tastiere, così il gioco può silenziare la parte che suoni. Distingue le chitarre dalle loro note: prima sincronizza le note.",
+        "hintDone": "Il brano è separato in strumenti. Ogni parte suona sulla propria traccia.",
+        "hintAgain": "Hai cambiato la sincronia dopo la separazione. Separa di nuovo, così le tracce delle chitarre seguono le note.",
+        "action": "Separa",
+        "actionAgain": "Separa di nuovo"
+      },
+      "cover": {
+        "title": "Copertina e anteprima",
+        "hint": "La lista dei brani mostra la copertina e riproduce l’anteprima quando il brano è selezionato. Senza anteprima, l’editor ne ricava una dal brano quando salvi.",
+        "action": "Aggiungi copertina e anteprima"
+      },
+      "lyrics": {
+        "title": "Testo",
+        "hint": "Le righe mostrate durante il brano. Importale dallo spartito, da un PSARC o da un testo semplice.",
+        "action": "Modifica il testo"
+      },
+      "lights": {
+        "title": "Luci del palco",
+        "hint": "Di base le luci pulsano a tempo. Dividi le corsie LUCI in blocchi per cambiare colore nel ritornello o nell’assolo.",
+        "action": "Mostra le luci"
+      }
+    }
+  }
+}

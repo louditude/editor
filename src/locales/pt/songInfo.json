@@ -52,7 +52,8 @@
       "unknownError": "erro desconhecido",
       "notMeasured": "A duração da música não pôde ser medida a partir do áudio: ela foi deixada como estava.",
       "tracksDiffer": "As faixas de áudio diferem em duração ({list}): a música termina com a mais longa.",
-      "notesAfterEnd": "Parte \"{part}\": A nota {count} de {from} começa após o término do áudio ({end}), o jogo para a música antes dela. Verifique os pontos de sincronização. | Parte \"{part}\": As notas {count} de {from} começam após o término do áudio ({end}), o jogo para a música antes delas. Verifique os pontos de sincronização."
+      "notesAfterEnd": "Parte \"{part}\": A nota {count} de {from} começa após o término do áudio ({end}), o jogo para a música antes dela. Verifique os pontos de sincronização. | Parte \"{part}\": As notas {count} de {from} começam após o término do áudio ({end}), o jogo para a música antes delas. Verifique os pontos de sincronização.",
+      "beforeStart": "{count} nota ou sílaba da letra está antes de 0:00, onde o áudio começa. Arraste o primeiro ponto de sincronização para a direita para corrigir isso. | {count} notas ou sílabas da letra estão antes de 0:00, onde o áudio começa. Arraste o primeiro ponto de sincronização para a direita para corrigir isso."
     },
     "findCover": {
       "button": "Encontre capa",

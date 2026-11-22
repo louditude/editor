@@ -1,0 +1,56 @@
+{
+  "app": {
+    "processing": "處理中……",
+    "stopSplit": {
+      "newSong": "要停止分離並開始新歌曲嗎？",
+      "openSong": "要停止分離並開啟其他歌曲嗎？",
+      "saveWithMix": "要先以完整混音儲存嗎？分軌加入後請再儲存一次。",
+      "newSongButton": "停止並開始新歌曲",
+      "openSongButton": "停止並開啟其他歌曲",
+      "saveWithMixButton": "以完整混音儲存",
+      "keepButton": "繼續分離",
+      "waitButton": "等待音軌分離"
+    },
+    "closeSong": {
+      "newSong": "「{title}」將會關閉，所有未儲存的內容都會遺失。",
+      "openSong": "「{title}」將會關閉，所有未儲存的內容都會遺失。",
+      "newSongTitle": "要開始新歌曲嗎？",
+      "newSongButton": "開始新歌曲",
+      "openSongTitle": "要開啟其他歌曲嗎？",
+      "openSongButton": "開啟其他歌曲"
+    },
+    "confirmImportClearsSync": "您確定嗎？所有同步點都會被移除，音符和拍點的位置會重設為預設值。",
+    "savedWithWarnings": "歌曲已儲存。請檢查：\n\n{warnings}",
+    "errors": {
+      "openFailed": "無法開啟歌曲：{error}",
+      "saveFailed": "歌曲未儲存：{error}",
+      "songsterrImportFailed": "無法從 Songsterr 匯入：{error}",
+      "psarcImportFailed": "無法匯入 PSARC：{error}",
+      "unknown": "未知錯誤"
+    },
+    "keepEditing": "繼續編輯",
+    "importClearsSyncButton": "移除同步點",
+    "dontImport": "不要匯入",
+    "draft": {
+      "title": "要儲存為草稿嗎？",
+      "noParts": "這首歌曲還無法在遊戲中遊玩：它沒有任何聲部。\n\n剩餘步驟：\n{steps}\n\n現在先儲存，之後再用編輯器開啟檔案繼續。",
+      "unfinished": "剩餘步驟：\n{steps}\n\n這首歌曲已經可以在遊戲中遊玩，但可能還不完全正確。現在先儲存，之後再用編輯器開啟檔案繼續。",
+      "save": "儲存草稿"
+    },
+    "splitSync": {
+      "title": "音符和錄音對得上嗎？",
+      "noPoints": "您還沒有新增任何同步點。",
+      "onePoint": "這首歌曲目前只有一個同步點。",
+      "message": "為了分辨各把吉他，編輯器會依照您的音符：每個吉他聲部會分到演奏其音符的聲音。如果音符比錄音快或慢，吉他就會混在一起。您完成同步了嗎？",
+      "split": "對得上，開始分離",
+      "syncFirst": "先同步",
+      "messageNotes": "為了分辨各個樂器，編輯器會依照您的音符：每個聲部會分到演奏其音符的聲音。如果音符比錄音快或慢，聲部就會混在一起。您完成同步了嗎？"
+    },
+    "splitAgain": {
+      "title": "要重新分離這首歌曲嗎？",
+      "message": "編輯器會重新分離原始錄音，讓吉他音軌依照目前的音符。新的音軌會取代第一次分離產生的音軌。這需要幾分鐘。",
+      "confirm": "重新分離",
+      "cancel": "先不要"
+    }
+  }
+}

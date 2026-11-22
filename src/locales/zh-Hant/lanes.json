@@ -1,0 +1,32 @@
+{
+  "lanes": {
+    "sections": {
+      "audio": "音訊",
+      "parts": "聲部",
+      "lyrics": "歌詞",
+      "lights": "燈光"
+    },
+    "addTrack": "新增音軌",
+    "importPart": "匯入聲部",
+    "edit": "編輯",
+    "add": "新增",
+    "trackFallback": "音軌 {n}",
+    "editTrack": "編輯音軌",
+    "splitIntoStems": "分離音軌",
+    "pickAudio": "請選擇要處理的音軌。",
+    "partFallback": "聲部 {n}",
+    "partType": "聲部",
+    "partSubtitle": "{type} · {count} 個音符",
+    "instrumentTypes": {
+      "piano": "鋼琴",
+      "guitar": "吉他",
+      "bass": "貝斯",
+      "drums": "爵士鼓"
+    },
+    "editPart": "編輯聲部",
+    "lyricsSubtitle": "{count} 行",
+    "editLyrics": "編輯歌詞",
+    "splitByNotes": "依音符分離",
+    "mergeTracks": "合併音軌"
+  }
+}

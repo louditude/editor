@@ -18,7 +18,7 @@ related:
   - architecture/project-store.md
   - formats/notes-json.md
   - reference/chord-names.md
-last_verified: 2026-11-18 @ 27abc2b (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced)
+last_verified: 2026-11-20 @ 9147859 (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
 ---
 
 # Piano Part from a Guitar Part

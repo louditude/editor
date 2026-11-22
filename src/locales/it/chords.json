@@ -1,0 +1,27 @@
+{
+  "chords": {
+    "found": {
+      "title": "Accordi ricavati dalle note",
+      "intro": "Dove lo spartito non indica accordi, l’editor li ha ricavati dalle note:",
+      "changes": "{n} cambio di accordo. | {n} cambi di accordo.",
+      "accuracy": "Gli accordi ricavati sono giusti circa quattro volte su cinque e quelli estesi risultano più semplici (C invece di Cadd9).",
+      "writtenStay": "Il nome di accordo scritto nello spartito resta comunque. | I {n} nomi di accordo scritti nello spartito restano comunque.",
+      "question": "Mostrare ai giocatori gli accordi ricavati? Le chitarre li mostrano nelle forme che suonano, le tastiere come suonano davvero. Puoi cambiarlo più tardi in Info brano.",
+      "keep": "Mostra ai giocatori",
+      "remove": "Non mostrare"
+    },
+    "songInfo": {
+      "heading": "Nomi degli accordi",
+      "help": "Le parti di chitarra e di tastiera mostrano l’accordo suonato. I nomi scritti nello spartito restano: le tastiere mostrano l’accordo reale, una chitarra la forma che suona, con accanto l’accordo reale quando l’accordatura o il capotasto lo spostano («G (F)» in D standard). Dove lo spartito non indica niente, l’editor può ricavare gli accordi dalle note. Le modifiche si applicano subito.",
+      "counts": "Ora: {written} scritti nello spartito, {detected} ricavati dalle note.",
+      "find": "Ricava gli accordi dalle note",
+      "removeFound": "Rimuovi gli accordi ricavati",
+      "done": "Fatto: {written} scritti, {detected} ricavati.",
+      "skipped": "{n} parte è rimasta com’era: la sua traccia non è nel file dello spartito. | {n} parti sono rimaste com’erano: le loro tracce non sono nel file dello spartito."
+    },
+    "errors": {
+      "noScore": "Il progetto non ha un file dello spartito da cui leggere gli accordi.",
+      "failed": "Impossibile aggiornare i nomi degli accordi: {error}"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "newSong": {
+    "stepOf": "Passo {step} di {count}",
+    "back": "Indietro",
+    "next": "Avanti",
+    "create": "Crea brano",
+    "kind": {
+      "title": "Che audio hai?",
+      "stems": "Tracce separate per ogni strumento",
+      "stemsHint": "Batteria, basso, chitarre e voce in file separati, fino a {max} tracce",
+      "split": "Un file: separalo in strumenti",
+      "splitHint": "L’editor separa per te batteria, basso, chitarre, tastiere e voce. Ci vuole qualche minuto, poi il gioco può silenziare la parte che suoni.",
+      "single": "Un file: lascialo così",
+      "singleHint": "Il modo più semplice. Nel gioco sentirai la parte originale insieme a quello che suoni tu."
+    },
+    "files": {
+      "titleStems": "Aggiungi le tracce",
+      "titleOne": "Aggiungi il file del brano",
+      "introStems": "Aggiungi tutte le tracce del brano insieme, fino a {max}. Devono venire dallo stesso mix e iniziare nello stesso istante. Dai un nome a ogni traccia: il gioco lo mostra nella lista delle tracce.",
+      "introOne": "MP3, WAV, OGG, FLAC o M4A.",
+      "dropMany": "Trascina qui i file",
+      "dropOne": "Trascina qui il file",
+      "chooseMany": "Scegli i file",
+      "chooseOne": "Scegli un file",
+      "chooseOther": "Scegli un altro file",
+      "trackName": "Nome della traccia",
+      "remove": "Rimuovi",
+      "dragToReorder": "Trascina per cambiare l’ordine",
+      "count": "Tracce: {count} di {max}",
+      "notAudio": "Non sono file audio, saltati: {files}",
+      "unreadable": "Impossibile leggere «{file}». Rimuovilo o scegli un altro file.",
+      "tooMany": "Il gioco riproduce fino a {max} tracce. Rimuovi {extra} traccia. | Il gioco riproduce fino a {max} tracce. Rimuovi {extra} tracce.",
+      "onlyOne": "Aggiungi anche le altre tracce. Se hai un solo file, torna indietro e scegli una delle opzioni con un file.",
+      "nameMissing": "Ogni traccia ha bisogno di un nome.",
+      "lengthsDiffer": "Le tracce hanno durate diverse (da {shortest} a {longest}). Di solito le tracce di un brano hanno la stessa durata: controlla che vengano dallo stesso mix."
+    },
+    "info": {
+      "title": "Titolo e artista del brano",
+      "intro": "La lista dei brani del gioco li mostra e il file del brano prende il loro nome.",
+      "searching": "Ricerca di album e copertina…",
+      "albumYear": "{album} ({year})",
+      "foundHint": "Album e copertina trovati. Puoi cambiarli più tardi in Info brano.",
+      "foundNoCover": "Album trovato, ma senza copertina. Puoi aggiungerne una più tardi in Info brano.",
+      "notThisOne": "Non è questo",
+      "notFound": "Nessun album o copertina trovati. Puoi aggiungere una copertina più tardi in Info brano.",
+      "typeToSearch": "Scrivi titolo e artista: l’editor trova album e copertina."
+    }
+  }
+}

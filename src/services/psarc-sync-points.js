@@ -12,6 +12,7 @@
  * stays importable from plain Node.
  */
 import { scaleAllInstrumentNotes, scaleBeats } from "../utils/timeScaling.js";
+import { MIN_SYNC_POINT_GAP_SECONDS } from "../utils/syncPointLimits.js";
 
 function isFiniteNumber(value) {
   return Number.isFinite(value);
@@ -91,8 +92,14 @@ function findMoveBorders(syncPoints, pointIndex, minValue, maxValue) {
   return { leftBorder, rightBorder };
 }
 
-function clamp(value, minValue, maxValue) {
-  return Math.min(Math.max(value, minValue), maxValue);
+/**
+ * Where a point moving from `oldStart` towards `desired` stops: at least the sync gap inside its borders (a point on
+ * a border squeezed the whole stretch to one time, T-355), and never past where it was in the other direction.
+ */
+function clampMove(desired, oldStart, leftBorder, rightBorder) {
+  if (desired < oldStart) return Math.min(oldStart, Math.max(desired, leftBorder + MIN_SYNC_POINT_GAP_SECONDS));
+  if (desired > oldStart) return Math.max(oldStart, Math.min(desired, rightBorder - MIN_SYNC_POINT_GAP_SECONDS));
+  return oldStart;
 }
 
 function roundDebug(value) {
@@ -103,7 +110,10 @@ function roundDebug(value) {
 
 function calcSafeScale(beforeLength, afterLength) {
   if (!isFiniteNumber(beforeLength) || !isFiniteNumber(afterLength)) return 1;
-  if (beforeLength <= 1e-6 || afterLength <= 1e-6) return 1;
+  // Nothing between the borders: nothing to stretch.
+  if (beforeLength <= 1e-6) return 1;
+  // A stretch squeezed to nothing puts every item in it on one time: the most extreme scale (it read as 1 before).
+  if (afterLength <= 1e-6) return Infinity;
   return afterLength / beforeLength;
 }
 
@@ -193,7 +203,7 @@ export function applyPsarcSyncPoints({ beats, instruments, originalMeasureStarts
     syncPoints.push({ start: oldStart, reg: null });
     const pointIndex = syncPoints.length - 1;
     const { leftBorder, rightBorder } = findMoveBorders(syncPoints, pointIndex, bounds.min, virtualTimelineMax);
-    const newStart = clamp(desiredStart, leftBorder, rightBorder);
+    const newStart = clampMove(desiredStart, oldStart, leftBorder, rightBorder);
     if (Math.abs(newStart - oldStart) <= 1e-9) continue;
 
     const oldLeftLen = oldStart - leftBorder;
@@ -268,7 +278,7 @@ export function applyPsarcSyncPoints({ beats, instruments, originalMeasureStarts
     const endPointIndex = syncPoints.length - 1;
     const { leftBorder, rightBorder } = findMoveBorders(syncPoints, endPointIndex, bounds.min, virtualTimelineMax);
     const oldStart = oldEndSyncStart;
-    const newStart = clamp(desiredEndSyncStart, leftBorder, rightBorder);
+    const newStart = clampMove(desiredEndSyncStart, oldStart, leftBorder, rightBorder);
 
     if (Math.abs(newStart - oldStart) > 1e-9) {
       const oldLeftLen = oldStart - leftBorder;

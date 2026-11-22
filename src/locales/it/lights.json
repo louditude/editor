@@ -1,0 +1,55 @@
+{
+  "lights": {
+    "tracks": {
+      "primary": "Principale",
+      "secondary": "Secondaria",
+      "accent": "Accento"
+    },
+    "palette": "Colori del brano",
+    "useColor": "Usa {hex} sui blocchi scelti",
+    "pickColor": "Scegli tutti i blocchi di colore {hex}",
+    "customColor": "Qualsiasi colore",
+    "fromCover": "Colori dalla copertina",
+    "fromSections": "Dalle sezioni del brano",
+    "fromSectionsHint": "Un blocco per ogni sezione del brano (Intro, Verse, Chorus…) su ogni corsia, con la luce che ha lì adesso; nei Chorus Principale e Secondaria si scambiano i colori",
+    "fromSectionsDone": "Le luci sono divise in {count} sezione. | Le luci sono divise in {count} sezioni.",
+    "hint": "Trascina su una corsia per aggiungere un blocco; trascina un blocco o i suoi bordi per spostarlo; fai doppio clic su un blocco per dividerlo. Clicca un blocco per impostarne colore e luce (Shift ne aggiunge altri). S divide le corsie alla testina, Delete rimuove i blocchi scelti. I colori del brano sono i colori di tutti i blocchi: cliccane uno per scegliere tutti i blocchi di quel colore e cambiarli insieme. Esc o un clic in uno spazio vuoto annulla la scelta.",
+    "blocksPicked": "{count} blocco | {count} blocchi",
+    "blockCount": "{count} blocco | {count} blocchi",
+    "songEnd": "fine del brano",
+    "source": "Luce",
+    "sourceOption": "Opzione",
+    "brightness": "Luminosità",
+    "fade": "Fade in",
+    "fadeHint": "Quanto tempo impiega il blocco a entrare dal blocco precedente, o dal buio dopo uno spazio vuoto",
+    "seconds": "{value} s",
+    "cut": "netto",
+    "split": "Dividi",
+    "splitHint": "Dividi alla testina (S)",
+    "remove": "Elimina",
+    "nothingToSplit": "Nessun blocco di luce da dividere sotto la testina.",
+    "audioFallback": "Traccia {n}",
+    "sources": {
+      "constant": "Fissa",
+      "pulse": "Pulsante",
+      "beat": "A tempo",
+      "track": "Segue una traccia",
+      "off": "Spenta"
+    },
+    "speeds": {
+      "verySlow": "Molto lenta",
+      "slower": "Più lenta",
+      "slow": "Lenta",
+      "medium": "Media",
+      "fast": "Veloce",
+      "faster": "Più veloce",
+      "veryFast": "Molto veloce"
+    },
+    "beats": {
+      "every": "Ogni movimento",
+      "odd": "Movimenti 1 e 3",
+      "even": "Movimenti 2 e 4",
+      "downbeat": "Primo movimento della battuta"
+    }
+  }
+}

@@ -1,13 +1,10 @@
 {
   "importPsarc": {
-    "title": "进口PSARC",
+    "title": "导入 PSARC",
     "stepFile": "1. 选择文件",
     "stepSong": "2.选择歌曲",
     "chooseFile": "选择 .psarc 文件",
-    "chooseSongsFile": "选择songs.psarc文件",
     "loadedEntries": "已加载 {n} 条目。",
-    "twoFilesLoaded": "启用两文件模式。主要加载PSARC和songs.psarc。",
-    "twoFilesNeedSongs": "启用两文件模式。请加载歌曲.psarc 以继续。",
     "selectSong": "从存档中选择一首歌曲。",
     "noSongs": "没有找到歌曲。",
     "splitStems": "将混音分割为独立的乐器轨道（鼓、贝斯、人声、吉他、钢琴、其他）",
@@ -17,8 +14,7 @@
     "import": "进口",
     "errors": {
       "loadFile": "无法加载 PSARC 文件",
-      "secondFileName": "在双文件模式下，第二个文件必须是songs.psarc",
-      "loadSongsFile": "无法加载歌曲.psarc 文件",
+      "gameArchive": "此文件属于游戏安装，不是歌曲，无法导入。",
       "readSongList": "读取歌曲列表失败",
       "loadSongData": "歌曲数据加载失败"
     }

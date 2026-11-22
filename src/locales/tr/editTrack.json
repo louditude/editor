@@ -1,0 +1,8 @@
+{
+  "editTrack": {
+    "title": "Ses kanalı",
+    "trackName": "Kanal adı",
+    "download": "İndir",
+    "fallbackName": "Ses {n}"
+  }
+}

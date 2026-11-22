@@ -1,0 +1,12 @@
+{
+  "score": {
+    "errors": {
+      "notLoaded": "Partytura nie jest wczytana",
+      "unavailable": "Nie udało się wczytać partytury lub tickCache jest niedostępny",
+      "trackNotFound": "Nie znaleziono ścieżki {n}",
+      "tracksNotFound": "Nie znaleziono ścieżek {list}",
+      "loadTimeout": "Przekroczono czas wczytywania partytury (30 s)",
+      "loadFailed": "Nie udało się wczytać partytury: {error}"
+    }
+  }
+}

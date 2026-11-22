@@ -1,0 +1,25 @@
+{
+  "intro": {
+    "product": "Editor di brani",
+    "tagline": "Audio, parti, testo e luci del palco in un unico file di brano per il gioco.",
+    "open": {
+      "title": "Apri brano",
+      "text": "Un .sngzip che hai salvato prima"
+    },
+    "new": {
+      "title": "Nuovo brano",
+      "text": "Ti servono un MP3 e un file Guitar Pro o MusicXML"
+    },
+    "psarc": {
+      "title": "Importa PSARC",
+      "text": "Un brano di Rocksmith 2014"
+    },
+    "songsterr": {
+      "title": "Importa da Songsterr",
+      "text": "Tablature e audio da un link"
+    },
+    "dropHint": "oppure trascina un file .sngzip o .psarc in qualsiasi punto",
+    "dropOverlay": "Rilascia il file .sngzip o .psarc",
+    "licences": "Licenze di terze parti"
+  }
+}

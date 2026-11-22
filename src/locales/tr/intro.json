@@ -1,0 +1,25 @@
+{
+  "intro": {
+    "product": "Şarkı editörü",
+    "tagline": "Ses, partisyonlar, sözler ve sahne ışıkları, oyun için tek bir şarkı dosyasında.",
+    "open": {
+      "title": "Şarkı aç",
+      "text": "Daha önce kaydettiğiniz bir .sngzip"
+    },
+    "new": {
+      "title": "Yeni şarkı",
+      "text": "Bir MP3 ve bir Guitar Pro ya da MusicXML dosyası gerekir"
+    },
+    "psarc": {
+      "title": "PSARC içe aktar",
+      "text": "Bir Rocksmith 2014 şarkısı"
+    },
+    "songsterr": {
+      "title": "Songsterr içe aktar",
+      "text": "Bir bağlantıdan tab ve ses"
+    },
+    "dropHint": "ya da herhangi bir yere .sngzip veya .psarc dosyası bırakın",
+    "dropOverlay": ".sngzip veya .psarc dosyasını bırakın",
+    "licences": "Üçüncü taraf lisansları"
+  }
+}

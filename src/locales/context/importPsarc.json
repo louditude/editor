@@ -4,10 +4,12 @@
     "stepFile": "Step chip at the top of the dialog. Keep short.",
     "stepSong": "Step chip at the top of the dialog: pick one song of the archive. Keep short.",
     "loadedEntries": "After a .psarc file was read: how many files the archive holds.",
-    "twoFilesLoaded": "\"Two-files mode\": an old Rocksmith pack whose audio sits in a second file named songs.psarc (a file name, do not translate).",
     "splitStems": "Checkbox. The names in brackets are the stems (separate audio tracks) the mix is split into; the tracks themselves keep these English names.",
     "splitGuitars": "Checkbox: one guitar track per guitar part; {parts} lists the arrangement names (song data, not translated).",
     "startBeatShift": "Advanced number field: move the first beat of the song by this many beats; 0 lets the editor decide.",
-    "import": "Main button of the dialog. Keep short."
+    "import": "Main button of the dialog. Keep short.",
+    "errors": {
+      "gameArchive": "Error when the chosen .psarc is an archive of a game's own installation (holds many songs), not a song file."
+    }
   }
 }

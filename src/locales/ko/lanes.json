@@ -1,0 +1,32 @@
+{
+  "lanes": {
+    "sections": {
+      "audio": "오디오",
+      "parts": "파트",
+      "lyrics": "가사",
+      "lights": "조명"
+    },
+    "addTrack": "트랙 추가",
+    "importPart": "파트 가져오기",
+    "edit": "편집",
+    "add": "추가",
+    "trackFallback": "트랙 {n}",
+    "editTrack": "트랙 편집",
+    "splitIntoStems": "스템으로 분리",
+    "pickAudio": "작업할 오디오 트랙을 선택하세요.",
+    "partFallback": "파트 {n}",
+    "partType": "파트",
+    "partSubtitle": "{type} · 노트 {count}개",
+    "instrumentTypes": {
+      "piano": "피아노",
+      "guitar": "기타",
+      "bass": "베이스",
+      "drums": "드럼"
+    },
+    "editPart": "파트 편집",
+    "lyricsSubtitle": "{count}줄",
+    "editLyrics": "가사 편집",
+    "splitByNotes": "노트 기준 분리",
+    "mergeTracks": "트랙 합치기"
+  }
+}

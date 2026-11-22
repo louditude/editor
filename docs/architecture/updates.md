@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-11-16 @ fd31310 (+ the owner approves every publish)
+last_verified: 2026-11-20 @ 9147859 (+ the owner approves every publish; Light key check, game ADR 0114)
 ---
 
 # Desktop Updates & Publishing
@@ -98,7 +98,7 @@ Light: `https://editor.louditude.com` = `/var/www/louditude/editor`, the previou
 
 1. Preflight: `ssh mac2019` (else "wake MacBook Pro 2019"), `ssh louditude`, signing key. Channel `full`: clean tree; version = next patch (`--minor`, `--version X.Y.Z`), newer than the published one.
 2. `npm version` (full), lint, `test:updater`, `test:stem-apply`, `test:project-clear`, `test:lyrics`; a failure undoes the version bump.
-3. `build:full` → `make-pack`; `build:light --dest .pack/light` (full).
+3. `build:full` → `make-pack`; `build:light --dest .pack/light` (full), then `scripts/check-light-bundle.mjs` fails the publish (bump undone) if the Light build holds a PSARC / SNG archive key (game ADR 0114, `architecture/process-model.md` § Editions).
 4. Full: commit `package.json` + lock as "Editor X: notes", tag `editor-vX` (not pushed).
 5. Sign the manifest, write `.pack/app-pack/pack.json`.
 6. In parallel: Windows NSIS here (`.pack/win.log`); on mac2019: tar of `package*.json`, `shell/`, `scripts/pack-mac.mjs`, `.pack/app-pack` (the pack byte for byte) → `~/net-test/editor-publish`, `npm ci --ignore-scripts` only when the lock changed, `caffeinate -i node scripts/pack-mac.mjs` with the portable Node (`.pack/mac.log`), DMG copied back. Both check that `app.asar` holds no `node_modules`.
@@ -140,4 +140,4 @@ Local server, pack with a changed `app.js`: 1.8 MB downloaded, the rest copied; 
 
 ## Updater languages (2026-11-11)
 
-The installed shell registry and `shell/locales/` include en / es / de / fr / uk / pt / ja / zh-Hans / ru, matching the renderer. `zh` / zh-CN / zh-SG use Simplified Chinese; explicit Traditional Chinese falls back to English. This source-only change was not packaged or published. See `architecture/localization.md` for the translation/font verification boundary.
+The installed shell registry and `shell/locales/` include the fourteen languages en / es / de / fr / it / uk / pl / tr / pt / ja / ko / zh-Hans / zh-Hant / ru (five added 2026-11-19), matching the renderer. `zh` / zh-CN / zh-SG use Simplified Chinese; zh-Hant / zh-TW / zh-HK / zh-MO use Traditional Chinese (before 2026-11-19 they fell back to English). This source-only change was not packaged or published. See `architecture/localization.md` for the translation/font verification boundary.

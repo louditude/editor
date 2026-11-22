@@ -30,7 +30,8 @@
       "unreadable": "Warning after saving. {name} = audio track name, {error} = the browser's error text (English).",
       "unknownError": "Placeholder when the browser gave no error text. Lower case, used inside parentheses.",
       "tracksDiffer": "Warning after saving. {list} = track names with their lengths, e.g. \"Drums 3:44.5, Vocals 3:40.1\".",
-      "notesAfterEnd": "Warning after saving. {part} = part name, {from} and {end} = times m:ss.s. Sync points = marks aligning notes to the audio."
+      "notesAfterEnd": "Warning after saving. {part} = part name, {from} and {end} = times m:ss.s. Sync points = marks aligning notes to the audio.",
+      "beforeStart": "Warning after saving (one bullet of a list). {count} = notes and lyric syllables together (beats before 0:00 are allowed: the score's empty lead-in bars). 0:00 = the start of the audio. Sync points = marks aligning notes to the audio; dragging the first one right moves everything before it later."
     },
     "findCover": {
       "button": "Button under the cover field of Song info: finds the album, year and cover by artist and title.",

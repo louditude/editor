@@ -61,8 +61,8 @@
     <ImportAudio :visible="showImportAudio" @close="closeImportAudio" @editProject="showEditProject = true" />
     <ImportInstrument :visible="showImportInstrument" @imported="afterImportInstrument" @close="closeImportInstrument" @loading="loading" @progress="loadingMessage = $event"/>
     <PartTracks :visible="showPartTracks" @close="showPartTracks = false" />
-    <ImportPsarc :visible="showImportPsarc" :initialFile="psarcInitialFile" @close="closeImportPsarc" @confirm="handlePsarcImport" />
-    <!-- :is, not a tag: the Light build has no ImportSongsterr and the tag warned on every render. -->
+    <!-- :is, not a tag: the Light build has no ImportPsarc / ImportSongsterr and the tag warned on every render. -->
+    <component :is="importPsarcComponent" v-if="importPsarcComponent" :visible="showImportPsarc" :initialFile="psarcInitialFile" @close="closeImportPsarc" @confirm="handlePsarcImport" />
     <component :is="importSongsterrComponent" v-if="songsterrEnabled" :visible="showImportSongsterr" @close="closeImportSongsterr" @confirm="handleSongsterrImport" />
     <StartBeatShift :visible="showStartBeatShift" :ratio="startBeatRatio" :guessBeats="startBeatGuess" @confirm="onStartBeatConfirm" @cancel="onStartBeatCancel" />
     <ChordsFound />
@@ -132,7 +132,6 @@ import ImportInstrument from "@/components/Modals/ImportInstrument.vue";
 import PartTracks from "@/components/Modals/PartTracks.vue";
 import EditInstrument from "@/components/Modals/EditInstrument.vue";
 import EditLyrics from "@/components/Modals/EditLyrics.vue";
-import ImportPsarc from "@/components/Modals/ImportPsarc.vue";
 import StartBeatShift from "@/components/Modals/StartBeatShift.vue";
 import FullVersionOnly from "@/components/Modals/FullVersionOnly.vue";
 import StemSplit from "@/components/StemSplit.vue";
@@ -140,15 +139,14 @@ import DebugScoreTiming from "@/components/DebugScoreTiming.vue";
 import DebugColorExtractor from "@/components/DebugColorExtractor.vue";
 import { editorService } from "@/EditorService";
 import { projectStore } from "@/store/project";
-import { importPsarc } from "@/services/PsarcImportService";
 import { defineAsyncComponent } from "vue";
 import { isElectronSongsterrAvailable } from "@/platform/electronShell";
 import { FULL_FEATURES, isFullFeatureLocked, requireFullVersion } from "@/platform/fullVersionGate";
 import { missingRequiredSteps, readChecklistSnapshot, songChecklistSteps } from "@/services/songChecklist";
 import { guitarPartsForSplit } from "@/stemEngine/guitarParts";
 
-// Full edition only. VUE_APP_EDITION is replaced at build time, so in the light
-// (browser) build this is `null` and the Songsterr modal never enters the bundle.
+// Full edition only. VUE_APP_EDITION is replaced at build time (vue.config.cjs names the edition of
+// every build), so in the light (browser) build this is `null` and the Songsterr modal never enters the bundle.
 /** The song checklist is open unless the user closed it (per browser / desktop profile). */
 const CHECKLIST_KEY = "louditude-editor.checklist-open";
 function readChecklistOpen() {
@@ -163,8 +161,20 @@ const ImportSongsterr = process.env.VUE_APP_EDITION === "full"
   ? defineAsyncComponent(() => import("@/components/Modals/ImportSongsterr.vue"))
   : null;
 
+// Full edition only, the same way: the Light build carries no PSARC / SNG code at all (no archive
+// keys on the public web editor; game ADR 0114). `publish:editor` refuses a Light build that has them.
+const ImportPsarc = process.env.VUE_APP_EDITION === "full"
+  ? defineAsyncComponent(() => import("@/components/Modals/ImportPsarc.vue"))
+  : null;
+const loadPsarcImportService = process.env.VUE_APP_EDITION === "full"
+  ? () => import("@/services/PsarcImportService")
+  : null;
+const loadSongsterrImportService = process.env.VUE_APP_EDITION === "full"
+  ? () => import("@/services/SongsterrImportService")
+  : null;
+
 export default {
-  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, SplitByNotes, MergeTracks, TrimEnd, EditInstrument, IntroModal, NewSong, EditProject, ImportAudio, ImportInstrument, PartTracks, ImportPsarc, StartBeatShift, FullVersionOnly, StemSplit, EditLyrics, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
+  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, SplitByNotes, MergeTracks, TrimEnd, EditInstrument, IntroModal, NewSong, EditProject, ImportAudio, ImportInstrument, PartTracks, StartBeatShift, FullVersionOnly, StemSplit, EditLyrics, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
   data() {
     return {
       projectStore: projectStore,
@@ -207,6 +217,9 @@ export default {
   computed: {
     importSongsterrComponent() {
       return ImportSongsterr;
+    },
+    importPsarcComponent() {
+      return ImportPsarc;
     },
     songsterrEnabled() {
       return Boolean(ImportSongsterr) && isElectronSongsterrAvailable();
@@ -568,7 +581,8 @@ export default {
       this.showLoading = true;
 
       try {
-        const { importSongsterr } = await import("@/services/SongsterrImportService");
+        if (!loadSongsterrImportService) return;
+        const { importSongsterr } = await loadSongsterrImportService();
         const imported = await importSongsterr({
           prepared,
           parts,
@@ -624,15 +638,15 @@ export default {
       splitStems = false,
       splitGuitars = false,
       stemMoves = {},
-      twoFilesMode = false,
-      audioPsarc = null,
       startBeatShift = 0
     }) {
+      if (!loadPsarcImportService) return;
       this.loadingMessage = '';
       this.showLoading = true;
       this.closeImportPsarc();
 
       try {
+        const { importPsarc } = await loadPsarcImportService();
         const imported = await importPsarc({
           psarc,
           psarcRawBytes,
@@ -641,8 +655,6 @@ export default {
           metadata: payloadMetadata,
           coverDataUrl,
           cutSilence,
-          twoFilesMode,
-          audioPsarc,
           startBeatShift,
           hooks: {
             ...this.$platform.psarcImport,

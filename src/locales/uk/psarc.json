@@ -9,7 +9,6 @@
       "readingLyrics": "Читання тексту"
     },
     "errors": {
-      "twoFilesNeedsSongs": "Режим двох файлів потребує songs.psarc як джерела аудіо",
       "noRawBytes": "Сирі байти PSARC недоступні",
       "noTracksInGp5": "У файлі GP5 не знайдено доріжок"
     }

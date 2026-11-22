@@ -17,18 +17,26 @@ related:
   - architecture/process-model.md
   - architecture/updates.md
   - architecture/stem-engine.md
-last_verified: 2026-11-18 @ 27abc2b (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced)
+last_verified: 2026-11-20 @ 9147859 (+ uncommitted: five more languages it / pl / tr / ko / zh-Hant, game ADR 0113; proofread by AI reviewers, 60 fixes; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
 ---
 
 # Localization (the editor's languages)
 
-Since 2026-10-29 (game `T-263`, owner; expanded 2026-11-11) the editor speaks the game's languages: English (the source), Spanish, German, French, Ukrainian, Portuguese, Japanese, Simplified Chinese and Russian, in both editions (the Light site and the Full desktop app). The rules are the game's (game repo `Docs/Systems/Localization.md`: interface translated normally, song data in Latin, musician jargon the way musicians say it, brands untouched); uk / ru address the user with the formal, capitalised "Vy" (owner 2026-10-29), de "du", es "tu", fr "vous", like the game. Translations are AI-made (first pass 2026-10-29), not yet reviewed by native speakers.
+Since 2026-10-29 (game `T-263`, owner; expanded 2026-11-11 and 2026-11-19) the editor speaks the game's fourteen languages: English (the source), Spanish, German, French, Italian, Ukrainian, Polish, Turkish, Portuguese, Japanese, Korean, Simplified Chinese, Traditional Chinese and Russian, in both editions (the Light site and the Full desktop app). The rules are the game's (game repo `Docs/Systems/Localization.md`: interface translated normally, song data in Latin, musician jargon the way musicians say it, brands untouched); uk / ru address the user with the formal, capitalised "Vy" (owner 2026-10-29), de "du", es / it "tu", pl "ty", tr "siz", fr "vous", ko polite without 당신, zh-Hant 您, like the game. Translations are AI-made (first pass 2026-10-29), not yet reviewed by native speakers.
 
 ## Nine-language source expansion (2026-11-11)
 
 Shared order: English, Spanish, German, French, Ukrainian, Portuguese, Japanese, Simplified Chinese, Russian (`en`, `es`, `de`, `fr`, `uk`, `pt`, `ja`, `zh-Hans`, `ru`). The new three contain all 813 English messages and 14 updater messages. Machine-translated drafts were corrected for notation/score, parts/tracks, stems, effect terminology and guitar techniques; native review is still needed. Portuguese uses neutral Brazilian wording, Japanese polite instructions, Chinese Simplified characters.
 
-The loader accepts script-tag directories (`zh-Hans`). System-language mapping accepts Simplified Chinese tags and excludes explicit Traditional Chinese tags; regional Portuguese/Japanese tags use their base language. Vuetify includes pt/ja/zhHans. The shell uses the same list and loads its new JSON dictionaries. Only source files changed: no build, package, publish or Electron UI verification. The installed shell picks these up with a later installer. Game pending check #350 and T-327 cover font fallback/layout; `check:i18n -- --strict --no-fonts` passed (syntax, keys, placeholders, plurals), with font coverage explicitly skipped. The normal check still checks actual Oswald glyph coverage and will report CJK gaps until fallback-font validation is implemented.
+The loader accepts script-tag directories (`zh-Hans`). System-language mapping accepts Simplified Chinese tags and (until 2026-11-19, § Five more languages) excluded explicit Traditional Chinese tags; regional Portuguese/Japanese tags use their base language. Vuetify includes pt/ja/zhHans. The shell uses the same list and loads its new JSON dictionaries. Only source files changed: no build, package, publish or Electron UI verification. The installed shell picks these up with a later installer. Game pending check #350 and T-327 cover font fallback/layout; `check:i18n -- --strict --no-fonts` passed (syntax, keys, placeholders, plurals), with font coverage explicitly skipped. The normal check still checks actual Oswald glyph coverage and will report CJK gaps until fallback-font validation is implemented.
+
+## Five more languages (2026-11-19)
+
+Italian, Polish, Turkish, Korean and Traditional Chinese (game ADR 0113, owner: "more languages, by AI"). Shared order now `en`, `es`, `de`, `fr`, `it`, `uk`, `pl`, `tr`, `pt`, `ja`, `ko`, `zh-Hans`, `zh-Hant`, `ru` (`src/i18n/languages.js`, `shell/main.cjs`, `check-locales.mjs`). Each new language has all 905 messages in 42 namespaces, the 14 updater texts (`shell/locales/<lang>.json`) and an editor glossary (`tools/i18n/glossary.<lang>.md`), translated by one AI agent per language against the game's new glossary. Plurals: it / tr `one | other`, pl `one | few | many` (the `slavic` rule), ko / zh-Hant one form. Vuetify's own `it`, `pl`, `tr`, `ko` and `zhHant` (registered as `zh-Hant`). System language: `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` → `zh-Hant` (before: English), other Chinese → `zh-Hans`, in the renderer (`supportedLanguage`) and the installed shell. Korean wraps between words (`:lang(ko) { word-break: keep-all }` in `src/styles/louditude.css`: the start page broke "가져오기" between syllables). `check-locales.mjs` no longer looks for CJK and Hangul characters in Oswald (`SYSTEM_FONT_RANGES`): the font stack ends in `sans-serif`, so the system's CJK font draws them, as it did for ja / zh-Hans.
+
+Checked 2026-11-20: `node tools/i18n/check-locales.mjs` complete for all fourteen (only the 28 known "▶" lines of `presetChain.keysHint`, two per language, English included); `npx eslint --no-fix` on the changed files; the dev server's start page in ko, pl, zh-Hant, tr, it in headless Chrome (no page error, `<html lang>` follows). Not run: the main screen and dialogs in the new languages, the Electron shell and its update window, a native reader.
+
+Proofread 2026-11-20: an AI reviewer per language read every message next to the English (60 fixes, see the changelog). With one plural form (ko, zh-Hant, ja, zh-Hans) the sentence must also read right for 1: no "all {count}" or "they" bound to the number. Stale English notes to fix in `src/locales/context`: `errors.ytDlp.missing` (no command in the text), `editPart.hands.help` (the game translates "Play a Song"; use its name), `checklist.items.lights.hint` ("Cues" not in the text).
 
 ## Language choice
 
@@ -45,7 +53,7 @@ The switch is live: every text comes from `$t` in templates or computed properti
 - `src/locales/<lang>/<namespace>.json`, each holding `{ "<namespace>": { ... } }` (namespaces per area: `header`, `transport`, `lanes`, `checklist`, `editPart`, `pianoPart`, `importSongsterr`, `newSong`, `partTracks`, `stems`, `mergeTracks`, `splitByNotes`, `chords`, `errors`, …; `common` for shared words). `src/i18n/index.js` merges them per language (`import.meta.webpackContext`: the package is an ES module, so webpack's `require.context` is not defined). English: 908 messages (2026-11-14: `presetLane`, lights By song sections).
 - `src/locales/context/<namespace>.json`: translator notes, same keys (where a text shows, what a word means, tight places). Not loaded by the app.
 - vue-i18n 11, composition mode with `$t` injected. A key missing in a language shows English (`fallbackLocale`, no console warning).
-- **Plurals**: forms are the language's CLDR categories in order, `one | other` for en / de / es / fr / pt (es / fr "many" → other), `one | few | many` for uk / ru (`pluralRule`); ja / zh-Hans use one `other` branch; `$t(key, n)` or `$t(key, { n, name }, n)`.
+- **Plurals**: forms are the language's CLDR categories in order, `one | other` for en / de / es / fr / it / pt / tr (es / fr / it "many" → other), `one | few | many` for uk / ru / pl (`pluralRule`); ja / ko / zh-Hans / zh-Hant use one `other` branch; `$t(key, n)` or `$t(key, { n, name }, n)`.
 - **Syntax**: `{name}` placeholders; a literal `@ { } | $` is written `{'@'}`. Inline markup in a sentence uses `<i18n-t keypath scope="global">` with named slots.
 - **Numbers**: `formatNumber(value, digits)` and `decimalSeparator()` (`src/i18n/index.js`) for decimals on screen (the transport time `m:ss.s`, lyric times, knob values, lengths): a comma in uk / de / es / fr / ru.
 - **Vuetify's own texts** (close buttons, "No data") switch with it (`vuetify/locale`, `src/plugins/vuetify.js`).
@@ -74,10 +82,10 @@ Labels differ in length per language: `AppHeader` measures itself and, when the 
 | Check | How |
 |---|---|
 | No English left in a template, no missing key | ESLint `@intlify/vue-i18n/no-raw-text` and `no-missing-keys` (package.json; `npx eslint --no-fix --ext .js,.vue src`). Debug components are exempt |
-| Translations | `npm run check:i18n` (`tools/i18n/check-locales.mjs`): same keys as English (missing ones listed; `--strict` fails on them), placeholders kept, plural form counts, every message compiles, every character in Oswald Medium / Bold, `shell-texts.cjs` = `en/shell.json`, updater files, context notes point at real keys |
+| Translations | `npm run check:i18n` (`tools/i18n/check-locales.mjs`): same keys as English (missing ones listed; `--strict` fails on them), placeholders kept, plural form counts, every message compiles, every character in Oswald Medium / Bold (CJK and Hangul skipped: the system font draws them), `shell-texts.cjs` = `en/shell.json`, updater files, context notes point at real keys |
 | Glossaries | `tools/i18n/glossary.<lang>.md`: the editor's own terms (part, audio track, sync point, lane, stems, checklist, sheet…); the game's `tools/localization/glossary.<lang>.md` wins where both speak |
 
-**Adding text**: put the English into the namespace file (and a context note when it is short or ambiguous), use `$t` / `t()`, then translate the new keys for all eight non-English languages against the glossaries and run `npm run check:i18n`.
+**Adding text**: put the English into the namespace file (and a context note when it is short or ambiguous), use `$t` / `t()`, then translate the new keys for all thirteen non-English languages against the glossaries and run `npm run check:i18n`.
 
 ## Gotchas
 

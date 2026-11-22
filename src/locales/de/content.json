@@ -8,7 +8,9 @@
     },
     "notices": {
       "pickPartFirst": "Wähle zuerst einen Part: Klick ihn unter {section} an. Sync richtet seine Noten am Audio aus, also spiel den Song ab und hör auf beides.",
-      "syncPointBlocked": "Ein Sync-Punkt kann nicht an seinen Nachbarn vorbei: Er ist zurückgesprungen."
+      "syncPointBlocked": "Ein Sync-Punkt kann nicht an seinen Nachbarn vorbei: Er ist zurückgesprungen.",
+      "syncPointGap": "Sync-Punkte bleiben mindestens {ms} ms auseinander.",
+      "syncPointZero": "Der erste Sync-Punkt stoppt hier: Weiter links kämen Noten oder Songtext vor 0:00."
     }
   }
 }

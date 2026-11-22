@@ -1,0 +1,11 @@
+{
+  "splitStems": {
+    "title": "Stem'lere ayır",
+    "intro": "“{track}” kanalını Drums, Bass, Vocals, Guitar, Piano ve Other olarak ayırır. Stem'ler bu kanalın yerini alır ve her partisyon kendi stem'ine bağlanır. Editör stem'ler hazır olana kadar bekler (durdurabilirsiniz).",
+    "splitGuitars": "Gitarları partisyona göre ayır",
+    "splitGuitarsParts": "Gitarları partisyona göre ayır ({parts})",
+    "needsTwoGuitars": "Notası olan en az iki gitar partisyonu gerekir: önce onları içe aktarın ({action}).",
+    "start": "Başlat",
+    "thisTrack": "Adsız"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "startBeatShift": {
+    "title": "Başlangıç ölçüsü kaymış",
+    "explanation": "Şarkının başlangıç ölçüsü müzikten kaymış görünüyor (ilk ölçü sıkışmış, oran {ratio}). Notalar doğru duyuluyor ama ölçü ızgarası ve metronom kayıyor.",
+    "question": "Izgara kaydırılsın mı? Kaç tam vuruş:",
+    "beats": "Kaydır (vuruş)",
+    "leave": "Olduğu gibi bırak",
+    "shift": "Kaydır"
+  }
+}

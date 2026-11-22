@@ -25,7 +25,7 @@ related:
   - flows/import-notation.md
   - flows/piano-from-guitar.md
   - architecture/sheet-render.md
-last_verified: 2026-11-09 @ 72c5d73
+last_verified: 2026-11-20 @ 9147859 (+ uncommitted: App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
 ---
 
 # Chord Names

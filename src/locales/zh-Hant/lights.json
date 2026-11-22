@@ -1,0 +1,55 @@
+{
+  "lights": {
+    "tracks": {
+      "primary": "主燈",
+      "secondary": "副燈",
+      "accent": "重點燈"
+    },
+    "palette": "歌曲顏色",
+    "useColor": "為選取的區塊套用 {hex}",
+    "pickColor": "選取所有 {hex} 的區塊",
+    "customColor": "任意顏色",
+    "fromCover": "從封面取色",
+    "fromSections": "依歌曲段落",
+    "fromSectionsHint": "在每條軌道上為每個歌曲段落（Intro、Verse、Chorus……）建立一個區塊，沿用該處目前的燈光；在 Chorus 中，主燈與副燈會互換顏色",
+    "fromSectionsDone": "燈光已依 {count} 個段落切分。",
+    "hint": "在軌道上拖曳可新增區塊；拖曳區塊或其邊緣可移動；按兩下區塊可將其分割。按一下區塊可設定顏色和燈光（按住 Shift 可加選）。S 會在播放位置分割各軌道，Delete 會移除選取的區塊。歌曲顏色就是所有區塊的顏色：按一下某個顏色即可選取該色的所有區塊，一起修改。按 Esc 或按一下空白處可取消選取。",
+    "blocksPicked": "{count} 個區塊",
+    "blockCount": "{count} 個區塊",
+    "songEnd": "歌曲結尾",
+    "source": "燈光",
+    "sourceOption": "選項",
+    "brightness": "亮度",
+    "fade": "淡入",
+    "fadeHint": "區塊從前一個區塊，或在空白之後從黑暗中亮起所需的時間",
+    "seconds": "{value} 秒",
+    "cut": "立即",
+    "split": "分割",
+    "splitHint": "在播放位置分割（S）",
+    "remove": "刪除",
+    "nothingToSplit": "播放位置下沒有可分割的燈光區塊。",
+    "audioFallback": "音軌 {n}",
+    "sources": {
+      "constant": "恆亮",
+      "pulse": "脈動",
+      "beat": "隨拍子閃",
+      "track": "跟隨音軌",
+      "off": "關閉"
+    },
+    "speeds": {
+      "verySlow": "非常慢",
+      "slower": "較慢",
+      "slow": "慢",
+      "medium": "中等",
+      "fast": "快",
+      "faster": "較快",
+      "veryFast": "非常快"
+    },
+    "beats": {
+      "every": "每一拍",
+      "odd": "第 1、3 拍",
+      "even": "第 2、4 拍",
+      "downbeat": "每小節第一拍"
+    }
+  }
+}

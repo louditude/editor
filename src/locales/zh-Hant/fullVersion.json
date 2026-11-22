@@ -1,0 +1,14 @@
+{
+  "fullVersion": {
+    "title": "僅限 Full 版",
+    "notInLight": "抱歉，Light 版不提供{feature}。",
+    "thisFeature": "這項功能",
+    "download": "您可以在我們的網站下載 Full 版：{site}。",
+    "openSite": "開啟網站",
+    "features": {
+      "songsterrImport": "從 Songsterr 匯入",
+      "psarcImport": "從 Rocksmith PSARC 匯入",
+      "stemSplit": "將混音分離成各樂器音軌"
+    }
+  }
+}

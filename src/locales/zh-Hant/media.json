@@ -1,0 +1,8 @@
+{
+  "media": {
+    "errors": {
+      "noAudioForLoudness": "沒有提供可做響度分析的音訊。",
+      "decodedAudioEmpty": "解碼後的音訊是空的。"
+    }
+  }
+}

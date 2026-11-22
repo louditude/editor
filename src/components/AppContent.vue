@@ -287,6 +287,7 @@ import {
   prefetchWaveforms,
 } from "@/composables/useWaveform";
 import { rescaleTime, scaleAllInstrumentNotes, scaleBeats } from "@/utils/timeScaling";
+import { MIN_SYNC_POINT_GAP_SECONDS, earliestMovedTime, syncPointDrop } from "@/utils/syncPointLimits";
 import { mapLightTimes, mapPresetTimes, songSections } from "@/utils/songSections";
 import {
   presetBlocks,
@@ -761,14 +762,10 @@ export default /** @type {any} */ (defineComponent({
         return;
       }
       const currentTime = peaks.player.getCurrentTime();
-      let allow = true;
       const syncPoints = projectStore.getMultiSyncPoints() || [];
-      syncPoints.forEach((value) => {
-        if (value.start === currentTime) {
-          allow = false;
-        }
-      });
-      if (!allow) {
+      // Two points stay apart (T-355): one on top of another squeezes everything between them onto one time.
+      if (syncPoints.some((value) => Math.abs(value.start - currentTime) < MIN_SYNC_POINT_GAP_SECONDS)) {
+        this.showNotice(this.$t("content.notices.syncPointGap", { ms: Math.round(MIN_SYNC_POINT_GAP_SECONDS * 1000) }));
         return;
       }
       const nextIndex = syncPoints.length;
@@ -815,30 +812,49 @@ export default /** @type {any} */ (defineComponent({
       }
 
       const oldStart = syncPoints[syncIndex].start;
-      const newStart = point.time;
 
-      let LeftBorder = this.minNoteV;
-      let RightBorder = this.maxNoteV;
-
+      // The neighbour points; none before it = the first point, none after it = the last.
+      let left = null;
+      let right = null;
       syncPoints.forEach((borderPoint, borderIndex) => {
         if (borderIndex === syncIndex) {
           return;
         }
         const currentBorderStart = borderPoint.start;
-        if (currentBorderStart < oldStart && LeftBorder < currentBorderStart) {
-          LeftBorder = currentBorderStart;
+        if (currentBorderStart < oldStart && (left === null || currentBorderStart > left)) {
+          left = currentBorderStart;
         }
-        if (currentBorderStart > oldStart && RightBorder > currentBorderStart) {
-          RightBorder = currentBorderStart;
+        if (currentBorderStart > oldStart && (right === null || currentBorderStart < right)) {
+          right = currentBorderStart;
         }
       });
 
-      if (newStart < LeftBorder || newStart > RightBorder) {
+      // T-355 (docs/flows/sync-points.md § Limits): a gap to each neighbour; the first point shifts everything
+      // before it, so dragged left it stops where the earliest note or lyric reaches 0:00 (the beat grid does not
+      // hold it: empty lead-in bars may go before 0:00).
+      const earliest =
+        left === null
+          ? earliestMovedTime({ instruments: projectStore.getInstruments(), lyrics: projectStore.getLyrics() })
+          : null;
+      const drop = syncPointDrop(point.time, { oldStart, left, right, earliest });
+      if (drop.refused) {
         this.showNotice(this.$t("content.notices.syncPointBlocked"));
         this.rerenderInstrument();
         return;
       }
+      if (drop.stop === "gap") {
+        this.showNotice(this.$t("content.notices.syncPointGap", { ms: Math.round(MIN_SYNC_POINT_GAP_SECONDS * 1000) }));
+      } else if (drop.stop === "zero") {
+        this.showNotice(this.$t("content.notices.syncPointZero"));
+      }
+      const newStart = drop.time;
+      if (Math.abs(newStart - oldStart) <= 1e-9) {
+        this.rerenderInstrument();
+        return;
+      }
 
+      const LeftBorder = left ?? this.minNoteV;
+      const RightBorder = right ?? this.maxNoteV;
       this.moveNotes(LeftBorder, RightBorder, oldStart, newStart);
       this.moveBeats(LeftBorder, RightBorder, oldStart, newStart);
 

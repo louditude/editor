@@ -1,0 +1,11 @@
+{
+  "partTracks": {
+    "title": "Która partia zastępuje które ścieżki?",
+    "intro": "Gdy grasz daną partię, gra ścisza jej ścieżki, więc słyszysz siebie, a nie nagranie. Wybierz ścieżki dla każdej partii.",
+    "part": "Partia",
+    "tracks": "Jej ścieżki",
+    "noTrack": "Brak ścieżki",
+    "unlinkedNote": "{count} partia nie ma ścieżki: w grze jej oryginał zabrzmi razem z tym, co zagra gracz. | {count} partie nie mają ścieżki: w grze ich oryginały zabrzmią razem z tym, co zagra gracz. | {count} partii nie ma ścieżki: w grze ich oryginały zabrzmią razem z tym, co zagra gracz.",
+    "save": "Zapisz"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "presetLane": {
+    "title": "Preset",
+    "blockCount": "{count} blocco | {count} blocchi",
+    "blocksPicked": "{count} blocco | {count} blocchi",
+    "plays": "Suona",
+    "usePreset": "Usa {name} nei blocchi scelti",
+    "split": "Dividi",
+    "splitHint": "Dividi alla testina (S)",
+    "remove": "Elimina",
+    "removeHint": "Il blocco precedente continua a suonare al suo posto (Delete)",
+    "nothingToSplit": "Nessun blocco di preset da dividere sotto la testina.",
+    "atSections": "Un cambio a ogni sezione del brano (Intro, Verse, Chorus…): ognuno mantiene il preset che suona lì",
+    "atSectionsDone": "{count} nuovo cambio, a una sezione del brano. | {count} nuovi cambi, alle sezioni del brano.",
+    "atSectionsNone": "Nessun nuovo cambio: ogni sezione ne inizia già uno."
+  }
+}

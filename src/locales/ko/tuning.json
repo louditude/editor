@@ -1,0 +1,8 @@
+{
+  "tuning": {
+    "preset": "튜닝 프리셋",
+    "custom": "사용자 지정",
+    "string": "{n}번 줄",
+    "capo": "카포"
+  }
+}

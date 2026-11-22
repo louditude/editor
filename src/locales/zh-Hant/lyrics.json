@@ -1,0 +1,68 @@
+{
+  "lyrics": {
+    "title": "歌詞",
+    "import": {
+      "button": "匯入",
+      "fromProjectScore": "從專案樂譜檔案",
+      "fromScoreFile": "從樂譜檔案（GP、GPX、MusicXML）……",
+      "fromPsarc": "從 Rocksmith PSARC……"
+    },
+    "empty": "還沒有歌詞。您可以手動輸入，或從 PSARC（人聲聲部）或含歌詞的樂譜檔案（Guitar Pro、MusicXML、Songsterr GP 匯出檔）匯入。",
+    "write": {
+      "button": "輸入歌詞",
+      "menuItem": "輸入或貼上文字……",
+      "title": "輸入歌詞",
+      "help": "每一列就是畫面上的一行。演唱時，一行中的字詞會依序亮起。",
+      "label": "歌詞",
+      "add": "新增歌詞"
+    },
+    "tap": {
+      "start": "設定各行時間",
+      "stop": "停止設定時間",
+      "hold": "演唱時按住",
+      "help": "播放歌曲，在每一行演唱期間按住 Space（或這個按鈕）。按一下某行的時間，即可回到那裡重新設定。",
+      "progress": "第 {n} 行，共 {total} 行",
+      "scoreTrack": "這些歌詞依照同步點，因此無法手動設定各行時間。"
+    },
+    "track": "歌詞軌",
+    "trackItem": "{n}. {name}",
+    "trackItemWithLanguage": "{n}. {name}（{lang}）",
+    "name": "名稱",
+    "language": "語言（en、ja-Latn）",
+    "vocalAudio": "人聲音軌",
+    "audioFallback": "音軌 {n}",
+    "timing": {
+      "score": "樂譜時間（依照同步點）",
+      "audio": "音訊時間（不受同步點影響）"
+    },
+    "lineCount": "{n} 行",
+    "syllableCount": "{n} 個音節",
+    "shiftSeconds": "偏移（秒）",
+    "shiftTrack": "整軌偏移",
+    "deleteTrack": "刪除歌詞軌",
+    "playPause": "播放 / 暫停",
+    "syntaxHelp": "音節以空格分隔。音節結尾加上 {dash} 會與下一個音節相連（{example} 會讀成「{joined}」）。單獨的 {slash} 會把一行斷開。改變音節數時，該行的時間會平均分配。",
+    "syntaxExample": "音- 樂",
+    "syntaxExampleJoined": "音樂",
+    "mergeNext": "與下一行合併",
+    "deleteLine": "刪除此行",
+    "confirmDeleteTrack": "要刪除歌詞軌「{name}」嗎？",
+    "noLyricsFound": "找不到歌詞。",
+    "confirmScoreTiming": "樂譜歌詞使用樂譜時間，會先移除所有同步點。要繼續嗎？",
+    "psarcTimingNotice": "PSARC 歌詞使用 Rocksmith 原始音訊的時間。如果這首歌曲的音訊經過剪輯或有所不同，請使用「{shiftTrack}」。",
+    "chooser": {
+      "chooseLine": "選擇歌詞行",
+      "chooseSong": "選擇歌曲",
+      "scoreLine": "{track} — 第 {line} 行（{count} 個音節）",
+      "nothingFound": "找不到含歌詞的內容。"
+    },
+    "errors": {
+      "scoreRead": "無法從樂譜讀取歌詞：{error}",
+      "psarcRead": "無法從 PSARC 讀取歌詞：{error}"
+    },
+    "deleteTrackButton": "刪除歌詞軌",
+    "keepTrackButton": "保留歌詞軌",
+    "scoreTimingButton": "移除同步點",
+    "keepSyncPointsButton": "不要新增歌詞"
+  }
+}

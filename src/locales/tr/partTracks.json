@@ -1,0 +1,11 @@
+{
+  "partTracks": {
+    "title": "Hangi partisyon hangi kanalın üzerinde çalar?",
+    "intro": "Bir partisyonu çaldığınızda oyun onun kanallarını kısar; böylece kaydı değil kendinizi duyarsınız. Her partisyonun çaldığı kanalları seçin.",
+    "part": "Partisyon",
+    "tracks": "Kanalları",
+    "noTrack": "Kanal yok",
+    "unlinkedNote": "{count} partisyonun kanalı yok: oyunda orijinal partisyonu oyuncununkiyle birlikte duyulur. | {count} partisyonun kanalı yok: oyunda orijinal partisyonları oyuncununkiyle birlikte duyulur.",
+    "save": "Kaydet"
+  }
+}

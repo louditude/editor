@@ -1,0 +1,11 @@
+{
+  "stemMoves": {
+    "hint": "Podział może pomylić jeden instrument z innym. Zaznacz, czego nie ma w utworze: nie dostanie ścieżki, a jego dźwięk trafi tam, gdzie wybierzesz.",
+    "no": {
+      "guitar": "W tym utworze nie ma gitary",
+      "bass": "W tym utworze nie ma basu",
+      "piano": "W tym utworze nie ma pianina"
+    },
+    "moveTo": "Przenieś jego dźwięk do"
+  }
+}

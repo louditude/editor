@@ -1,0 +1,45 @@
+{
+  "presetChain": {
+    "presetJson": "Preset JSON",
+    "presetJsonHint": "Preset zincirinin serileştirilmiş JSON metni",
+    "rawJson": "Ham JSON",
+    "invalidJson": "Geçersiz JSON: {error}",
+    "fixJson": "JSON metnini düzeltin ya da geçerli bir preset yapıştırın",
+    "bypass": "Bypass",
+    "synthNotEditable": "Synth: {id} (parametreler düzenlenemez)",
+    "unknownEffect": "Bilinmeyen efekt: {id}",
+    "synthName": "Synth: {id}",
+    "unknownName": "Bilinmeyen: {id}",
+    "addEffect": "Efekt ekle",
+    "units": {
+      "percent": "%{value}",
+      "decibel": "{value} dB",
+      "hertz": "{value} Hz",
+      "milliseconds": "{value} ms"
+    },
+    "keysSound": "Ses",
+    "keysHint": "Oyunun klavye presetlerinden biri: enstrüman ve efektleri, Grand Piano ile aynı ses seviyesinde. ▶ kısa bir önizleme çalar.",
+    "keysCustomHint": "Kendi presetiniz: oyunun preset düzenleyicisinde “Metin olarak kopyala” komutunu kullanın ve buraya yapıştırın.",
+    "keysOwn": "Kendi presetleriniz",
+    "keysCustom": "Özel",
+    "toneSound": "Ses",
+    "tonePick": "Bir preset seçin",
+    "toneCustom": "Özel",
+    "toneHint": "Hazır presetlerden biri: amfi, kabin ve efektler. Kendinize göre uyarlamak için aşağıdaki efektleri değiştirin.",
+    "toneCustomHint": "Kendi presetiniz ya da düzenlenmiş bir preset. Yeniden hazır bir presetten başlamak için birini seçin.",
+    "toneEmptyHint": "Henüz preset yok: oyun, oyuncunun kendi varsayılan presetini çalar. Bir presetten başlamak için birini seçin.",
+    "playPreview": "Dinle",
+    "stopPreview": "Durdur",
+    "families": {
+      "Pianos": "Piyanolar",
+      "ElectricPianos": "Elektrikli piyanolar",
+      "Organs": "Orglar",
+      "StringsChoir": "Yaylılar ve koro",
+      "Pads": "Pad'ler",
+      "Brass": "Nefesliler",
+      "Leads": "Lead'ler",
+      "Bass": "Bas",
+      "BellsMallets": "Çanlar ve mallet'ler"
+    }
+  }
+}

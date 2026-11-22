@@ -1,0 +1,14 @@
+{
+  "editor": {
+    "errors": {
+      "noFileSelected": "선택한 파일이 없습니다.",
+      "notAFile": "파일이 아닙니다.",
+      "notAProject": "Louditude 프로젝트가 아닙니다.",
+      "titleRequired": "저장하려면 프로젝트 제목이 필요합니다.",
+      "audioRequired": "프로젝트를 저장하려면 파일을 불러온 오디오 트랙이 하나 이상 필요합니다.",
+      "manifestMissing": "매니페스트 파일이 없습니다.",
+      "manifestInvalid": "매니페스트 파일이 올바른 JSON 형식이 아닙니다.",
+      "manifestNoMeta": "매니페스트에 필요한 메타데이터가 없습니다."
+    }
+  }
+}

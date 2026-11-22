@@ -1,0 +1,49 @@
+{
+  "newSong": {
+    "stepOf": "第 {step} 步，共 {count} 步",
+    "back": "返回",
+    "next": "下一步",
+    "create": "建立歌曲",
+    "kind": {
+      "title": "您有什麼樣的音訊？",
+      "stems": "每種樂器各自分開的音軌",
+      "stemsHint": "鼓、貝斯、吉他和人聲各在不同檔案，最多 {max} 條音軌",
+      "split": "一個檔案：分離成各樂器",
+      "splitHint": "編輯器會幫您分離出鼓、貝斯、吉他、鍵盤和人聲。需要幾分鐘，之後遊戲就能把您演奏的聲部靜音。",
+      "single": "一個檔案：保持原樣",
+      "singleHint": "最簡單的方式。在遊戲中，您會同時聽到原曲的聲部和自己的演奏。"
+    },
+    "files": {
+      "titleStems": "新增音軌",
+      "titleOne": "新增歌曲檔案",
+      "introStems": "一次新增歌曲的所有音軌，最多 {max} 條。它們必須來自同一個混音，並在同一時刻開始。請為每條音軌命名：遊戲會在音軌列表中顯示名稱。",
+      "introOne": "MP3、WAV、OGG、FLAC 或 M4A。",
+      "dropMany": "將檔案拖放到這裡",
+      "dropOne": "將檔案拖放到這裡",
+      "chooseMany": "選擇檔案",
+      "chooseOne": "選擇檔案",
+      "chooseOther": "選擇其他檔案",
+      "trackName": "音軌名稱",
+      "remove": "移除",
+      "dragToReorder": "拖曳以調整順序",
+      "count": "{count} / {max} 條音軌",
+      "notAudio": "不是音訊檔案，已略過：{files}",
+      "unreadable": "無法讀取「{file}」。請移除它或選擇其他檔案。",
+      "tooMany": "遊戲最多播放 {max} 條音軌。請移除 {extra} 條音軌。",
+      "onlyOne": "請把其他音軌也加進來。如果您只有一個檔案，請返回並選擇單一檔案的選項。",
+      "nameMissing": "每條音軌都需要名稱。",
+      "lengthsDiffer": "這些音軌的長度不同（{shortest} 到 {longest}）。同一首歌曲的音軌通常一樣長：請確認它們來自同一個混音。"
+    },
+    "info": {
+      "title": "歌名與藝人",
+      "intro": "遊戲的歌曲列表會顯示這兩項，歌曲檔案也會依此命名。",
+      "searching": "正在尋找專輯和封面……",
+      "albumYear": "{album}（{year}）",
+      "foundHint": "已找到專輯和封面。之後可以在「歌曲資訊」中更改。",
+      "foundNoCover": "已找到專輯，但沒有封面。之後可以在「歌曲資訊」中新增。",
+      "notThisOne": "不是這個",
+      "notFound": "找不到專輯或封面。之後可以在「歌曲資訊」中新增封面。",
+      "typeToSearch": "請輸入歌名和藝人：編輯器會找出專輯和封面。"
+    }
+  }
+}

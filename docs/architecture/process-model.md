@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - architecture/project-store.md
   - getting-started.md
-last_verified: 2026-11-15 @ 510595f (+ uncommitted: songsterr:pick-audio removed)
+last_verified: 2026-11-20 @ 9147859 (+ uncommitted: songsterr:pick-audio removed; the Light build carries no PSARC / SNG / Songsterr importer code, game ADR 0114)
 ---
 
 # Process Model, Editions & Platform Adapters
@@ -57,15 +57,15 @@ The editor is one Vue 3 + Vuetify 3 single-page app built in two **editions** fr
 
 | | Light | Full |
 |---|---|---|
-| Build | `npm run build` / `serve` | `npm run build:full` / `serve:full` (`--mode full` loads `.env.full` → `VUE_APP_EDITION=full`; `build:full` sets `NODE_ENV=production`: a custom mode defaults to development, so the Full edition shipped Vue's development build until 2026-10-23, 7.8 MB of vendor code with dev warnings instead of 2.9 MB) |
+| Build | `npm run build` / `serve` (`vue.config.cjs` sets `VUE_APP_EDITION=light` when nothing else did) | `npm run build:full` / `serve:full` (`--mode full` loads `.env.full` → `VUE_APP_EDITION=full`; `build:full` sets `NODE_ENV=production`: a custom mode defaults to development, so the Full edition shipped Vue's development build until 2026-10-23, 7.8 MB of vendor code with dev warnings instead of 2.9 MB) |
 | Runs in | Browser (`editor.louditude.com`, published with the Full edition) | Electron: the installed shell runs the newest app pack (`architecture/updates.md`) |
 | Version | Next to the name in the header (`AppHeader.vue`, kept visible on a narrow window) and in the window / tab title `Louditude Editor <version>` (`VUE_APP_VERSION`, set in `vue.config.cjs` from `EDITOR_VERSION` or `package.json`) | same |
 | Source maps | none (`productionSourceMap: false`; the Light site published them with the full sources until 2026-10-23) | none |
 | `publicPath` | `/` by default; `EDITOR_PUBLIC_PATH` can set `/editor/` for the public site | `./` for `build` (file:// loading); `/` for `serve` (see `vue.config.cjs`) |
 | Adapters | `createWebAdapters` | `createDesktopAdapters` |
-| Import PSARC | button shown like any other (a click, a dropped `.psarc` or Lyrics → Import → "From Rocksmith PSARC…" opens "Full version only"); the importer code stays in the bundle | available |
+| Import PSARC | button shown like any other (a click, a dropped `.psarc` or Lyrics → Import → "From Rocksmith PSARC…" opens "Full version only"); since 2026-11-20 none of the importer code is in the build (`src/psarc/`, `src/sng/` and their archive keys; game ADR 0114), `publish:editor` checks it (`scripts/check-light-bundle.mjs`) | `ImportPsarc.vue`, `PsarcImportService` and the lyrics importer load on demand (`App.importPsarcComponent`, `loadPsarcImportService`; `EditLyrics.vue` `loadPsarcLyrics`) |
 | PSARC "Split mix into stems" / "Split guitars by part" | shown unchecked and enabled (a click opens "Full version only", never toggles) | shown when `isFullEdition() && isElectronStemSplitAvailable()` |
-| Import Songsterr | button shown like any other (a click opens "Full version only"); the modal and the importer are not in the bundle, and `App.vue` renders no `<ImportSongsterr>` (it did, with an undefined component: a Vue warning on every start) | `ImportSongsterr.vue` loaded with `defineAsyncComponent` only when `VUE_APP_EDITION === "full"` (`App.importSongsterrComponent`); button shown when `isElectronSongsterrAvailable()` |
+| Import Songsterr | button shown like any other (a click opens "Full version only"); the modal and the importer are not in the build (until 2026-11-20 they were, as lazy chunks on the site: see the gotcha below), and `App.vue` renders no `<ImportSongsterr>` (it did, with an undefined component: a Vue warning on every start) | `ImportSongsterr.vue` loaded with `defineAsyncComponent` only when `VUE_APP_EDITION === "full"` (`App.importSongsterrComponent`), `SongsterrImportService` through `loadSongsterrImportService`; button shown when `isElectronSongsterrAvailable()` |
 | Toolbar exit / debug buttons | Website link; debug buttons hidden | Debug buttons; no website link |
 
 ## Locked Full features (Light edition)
@@ -78,9 +78,11 @@ Owner's request (2026-10-11): Full features are not hidden in the browser build,
 | **Import PSARC** (start screen, a `.psarc` dropped on it, lyrics import from a PSARC) | `IntroModal.vue` prop `psarcLocked`, `App.openImportPsarc` / `onDropPsarc`, `EditLyrics.vue` `psarcLocked` / `pickPsarcFile` | `requireFullVersion(FULL_FEATURES.psarcImport)` before the modal / file dialog (owner 2026-10-23: "close PSARC import in Light like Songsterr") |
 | **Split mix into stems** (PSARC step 2) | `ImportPsarc.vue` `stemSplitLocked`, `onStemSplitClick` | click captured on the checkbox; `requireFullVersion(FULL_FEATURES.stemSplit)`, `preventDefault` keeps it unchecked |
 
-`requireFullVersion(feature)` returns `true` in the Full edition (the caller goes on); in Light it opens the dialog through the reactive `fullVersionPrompt` and returns `false`. Only the controls are shown; the gated code stays where it was (the Songsterr modal and importer are still out of the Light bundle). The debug buttons (Debug Timing / Debug Colors) are developer tools and stay hidden in Light. A Full build without the Electron bridge (`serve:full` in a browser) still hides these controls: they are not locked there, just unavailable.
+`requireFullVersion(feature)` returns `true` in the Full edition (the caller goes on); in Light it opens the dialog through the reactive `fullVersionPrompt` and returns `false`. Only the controls are shown; the importers themselves (PSARC, SNG, Songsterr) are not in the Light build at all (owner 2026-11-20, game ADR 0114): the Light site is public, and the PSARC / SNG archive keys must not be served from it. The debug buttons (Debug Timing / Debug Colors) are developer tools and stay hidden in Light. A Full build without the Electron bridge (`serve:full` in a browser) still hides these controls: they are not locked there, just unavailable.
 
 Since 2026-10-29 (owner) a locked control looks like any other: **no lock icon, not dimmed, not disabled**; only the click tells (the dialog itself keeps its lock icon). New locked feature: add its name to `FULL_FEATURES`, show the control when `isFullFeatureLocked()`, keep it enabled, and call `requireFullVersion` before the feature runs (for a toggle, cancel the click so it never changes state).
+
+> [!GOTCHA] Full-only code is left out with `process.env.VUE_APP_EDITION === "full" ? () => import(…) : null`: webpack folds the condition and never sees the `import()`. That works only when the variable is defined. Without it (the Light build before 2026-11-20) Vue CLI's `process.env` object has no `VUE_APP_EDITION`, the condition stays a run-time check, and every Full-only module still lands on the site as a lazy chunk (the Songsterr modal did in 0.3.1; the PSARC / SNG code and keys were even in `app.js`, imported statically). `vue.config.cjs` therefore always names the edition, and `scripts/check-light-bundle.mjs` fails the publish when a key shows up in the Light build. A new Full-only importer: same pattern, never a plain `import`, never an unconditional `import()`.
 
 > [!GOTCHA] Do not lock a toggle by ignoring `update:model-value`: the model stays `false`, Vue does not re-render, and the native checkbox stays visibly ticked. Cancel the click instead (`@click.capture` + `preventDefault`, as in `ImportPsarc.vue`).
 

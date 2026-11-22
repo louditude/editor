@@ -1,0 +1,14 @@
+{
+  "mergeTracks": {
+    "title": "Scal ścieżki",
+    "intro": "Miksuje zaznaczone ścieżki w jedną, np. gdy podział się nie udał. Scalona ścieżka zajmuje miejsce pierwszej.",
+    "name": "Nazwa scalonej ścieżki",
+    "partsPlayOver": "Partia {parts} będzie zastępować scaloną ścieżkę. | Partie {parts} będą zastępować scaloną ścieżkę. | Partie {parts} będą zastępować scaloną ścieżkę.",
+    "noParts": "Żadna partia nie zastępuje jeszcze tych ścieżek.",
+    "partly": "Partia {parts} zastępowała tylko część tych ścieżek: w grze ścisza teraz całą scaloną ścieżkę. Sprawdź to w kroku „{action}”. | Partie {parts} zastępowały tylko część tych ścieżek: w grze ściszają teraz całą scaloną ścieżkę. Sprawdź je w kroku „{action}”. | Partie {parts} zastępowały tylko część tych ścieżek: w grze ściszają teraz całą scaloną ścieżkę. Sprawdź je w kroku „{action}”.",
+    "noUndo": "Scalenia nie można cofnąć: aby znów rozdzielić dźwięk, użyj na scalonej ścieżce przycisku „{action}”.",
+    "merge": "Scal {count} ścieżkę | Scal {count} ścieżki | Scal {count} ścieżek",
+    "changed": "Ścieżki zmieniły się podczas miksowania: niczego nie scalono.",
+    "failed": "Nie udało się scalić ścieżek"
+  }
+}

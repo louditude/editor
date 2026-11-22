@@ -1,0 +1,24 @@
+{
+  "importPart": {
+    "title": "Partisyonları içe aktar",
+    "scoreFile": "Nota dosyası (GP, GP5, GPX, GP3, GP4, MusicXML)",
+    "trackFallback": "Kanal {n}",
+    "hideDynamics": "Nota sayfasında dinamik işaretlerini gizle (p, mf, f…)",
+    "continue": "Devam",
+    "errors": {
+      "wrongMusicXml": "Hatalı MusicXML dosyası",
+      "readMusicXmlFailed": "MusicXML dosyası okunamadı",
+      "noTracks": "Dosyada kanal bulunamadı",
+      "parseFailed": "Dosya çözümlenemedi: {error}",
+      "importFailed": "Partisyon içe aktarılamadı: {error}"
+    },
+    "introFile": "Şarkının notalarını (tab) içeren bir Guitar Pro veya MusicXML dosyası. İşaretlediğiniz her kanal oyunda bir partisyon olur.",
+    "introTracks": "Oyunda çalmak istediğiniz kanalları işaretleyin. Vokal ve notasız kanallar işaretsiz başlar.",
+    "noNotes": "nota yok",
+    "alreadyPart": "zaten partisyon",
+    "importCount": "{count} partisyonu içe aktar | {count} partisyonu içe aktar",
+    "progress": "Partisyon {index} / {count}: {name}",
+    "type": "Tür",
+    "bothHands": "iki el"
+  }
+}

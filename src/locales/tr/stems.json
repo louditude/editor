@@ -1,0 +1,71 @@
+{
+  "stems": {
+    "title": "Stem'lere ayır",
+    "titleInstalling": "Stem ayırma kuruluyor",
+    "titleProbing": "Bu bilgisayar ölçülüyor",
+    "titleFailed": "Stem ayırma başarısız oldu",
+    "setupDownload": "Stem'lere ayırmak için tek seferlik bir indirme gerekir: {size} ({variant}). Kullanıcı klasörünüzde saklanır ve her şarkı için kullanılır.",
+    "installAmount": "{done} / {total}",
+    "probeIntro": "İki ayırma modelinin süresi şarkının birkaç saniyesi üzerinde ölçülüyor.",
+    "startingEngine": "Motor başlatılıyor",
+    "probeStep": "Model {step} / {steps}",
+    "bestQuality": "En iyi kalite",
+    "etaOnThisComputer": "Bu bilgisayarda {eta}",
+    "bestQualityHint": "Temiz gitar ve piyano. Gitarist çalarken klavye ve grubun geri kalanı miksin içinde kalır.",
+    "fast": "Hızlı",
+    "fastHint": "Aynı 6 stem, daha kaba: gitar, piyano ve geri kalanı birbirine karışır, kısık sesli piyano kaybolabilir.",
+    "previewLabel": "Gitardan {seconds} saniye dinleyin:",
+    "previewBest": "en iyi",
+    "previewFast": "hızlı",
+    "editorWaits": "Editör stem'ler hazır olana kadar bekler (durdurabilirsiniz).",
+    "lowMemory": "Büyük olasılıkla bilgisayarın belleği yetmedi.",
+    "lowMemoryAdvice": "Bellekte yer açmak için diğer programları (oyunlar, tarayıcı sekmeleri, DAW'lar) kapatın ve yeniden deneyin.",
+    "keepsFullMix": "Şarkı tam miksi korur.",
+    "download": "İndir",
+    "start": "Başlat",
+    "running": "Stem'lere ayrılıyor",
+    "runningHint": "Stem'ler hazır olunca tam miksin yerini alır. Editörü açık tutun.",
+    "stopGuitarSplit": "Gitar ayırmayı durdur",
+    "stopSplitting": "Ayırmayı durdur",
+    "thisSong": "Adsız",
+    "queued": "Önceki ayırmanın bitmesi bekleniyor",
+    "saving": "Stem'ler kaydediliyor",
+    "splittingGuitars": "Gitarlar partisyona göre ayrılıyor · %{percent}",
+    "progress": "%{percent} · {remaining} kaldı",
+    "busyRunning": "“{title}” şarkısının stem'leri hâlâ hazırlanıyor ({remaining} kaldı).",
+    "busySetup": "“{title}” şarkısının stem'leri için kurulum yapılıyor.",
+    "added": "Stem'ler “{title}” şarkısına eklendi.",
+    "dropped": "“{title}” şarkısının stem'leri atıldı: şarkı artık açık değil.",
+    "guitarNotes": {
+      "stopped": "Gitar ayırma durduruldu: gitarlar tek kanalda kalır.",
+      "fewParts": "Gitarlar tek kanalda kalır: şarkıda notası olan ikiden az gitar partisyonu var.",
+      "noRoom": "Gitarlar tek kanalda kalır: şarkıda başka ses kanalına yer yok.",
+      "failed": "Gitarlar tek kanalda kalır: {error}",
+      "tracks": "Gitar kanalı: {names}. | Gitar kanalları: {names}."
+    },
+    "unknownError": "Bilinmeyen hata",
+    "duration": {
+      "underMinute": "bir dakikadan az",
+      "minutes": "yaklaşık {minutes} dk",
+      "hours": "yaklaşık {hours} sa",
+      "hoursMinutes": "yaklaşık {hours} sa {minutes} dk"
+    },
+    "megabytes": "{value} MB",
+    "gigabytes": "{value} GB",
+    "errors": {
+      "missingStems": "Stem ayırma şu stem'i döndürmedi: {stems} | Stem ayırma şu stem'leri döndürmedi: {stems}",
+      "noGuitarTracks": "Gitar ayırma hiç kanal döndürmedi"
+    },
+    "notesSplit": {
+      "title": "Notalara göre ayır",
+      "titleFailed": "Notalara göre ayırma başarısız oldu",
+      "keepsTrack": "“{track}” kanalı olduğu gibi kalır.",
+      "running": "“{track}” notalara göre ayrılıyor",
+      "runningHint": "Yeni kanallar hazır olunca “{track}” kanalının yerini alır. Editörü açık tutun.",
+      "progress": "Notalara göre ayrılıyor · %{percent}",
+      "saving": "Yeni kanallar kaydediliyor",
+      "added": "“{track}” kanalı şunlara ayrıldı: {names}.",
+      "dropped": "“{track}” kanalının ayrılması iptal edildi: kanal artık şarkıda yok."
+    }
+  }
+}

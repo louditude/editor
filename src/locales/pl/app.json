@@ -1,0 +1,56 @@
+{
+  "app": {
+    "processing": "Przetwarzanie…",
+    "stopSplit": {
+      "newSong": "Przerwać i zacząć nowy utwór?",
+      "openSong": "Przerwać i otworzyć inny utwór?",
+      "saveWithMix": "Zapisać teraz z pełnym miksem? Zapisz ponownie, gdy stemy zostaną dodane.",
+      "newSongButton": "Przerwij i zacznij nowy utwór",
+      "openSongButton": "Przerwij i otwórz inny utwór",
+      "saveWithMixButton": "Zapisz z pełnym miksem",
+      "keepButton": "Rozdzielaj dalej",
+      "waitButton": "Poczekaj na stemy"
+    },
+    "closeSong": {
+      "newSong": "Utwór „{title}” zostanie zamknięty, a wszystko, czego nie zapisano, przepadnie.",
+      "openSong": "Utwór „{title}” zostanie zamknięty, a wszystko, czego nie zapisano, przepadnie.",
+      "newSongTitle": "Zacząć nowy utwór?",
+      "newSongButton": "Zacznij nowy utwór",
+      "openSongTitle": "Otworzyć inny utwór?",
+      "openSongButton": "Otwórz inny utwór"
+    },
+    "confirmImportClearsSync": "Na pewno? Wszystkie punkty synchronizacji zostaną usunięte. Pozycje nut i miar wrócą do wartości domyślnych.",
+    "savedWithWarnings": "Utwór zapisano. Sprawdź:\n\n{warnings}",
+    "errors": {
+      "openFailed": "Nie udało się otworzyć utworu: {error}",
+      "saveFailed": "Utwór nie został zapisany: {error}",
+      "songsterrImportFailed": "Nie udało się zaimportować z Songsterr: {error}",
+      "psarcImportFailed": "Nie udało się zaimportować PSARC: {error}",
+      "unknown": "Nieznany błąd"
+    },
+    "keepEditing": "Edytuj dalej",
+    "importClearsSyncButton": "Usuń punkty synchronizacji",
+    "dontImport": "Nie importuj",
+    "draft": {
+      "title": "Zapisać jako szkic?",
+      "noParts": "Tego utworu nie da się jeszcze zagrać w grze: nie ma partii.\n\nPozostałe kroki:\n{steps}\n\nZapisz go teraz, a później otwórz plik w edytorze, aby kontynuować.",
+      "unfinished": "Pozostałe kroki:\n{steps}\n\nUtwór da się już zagrać w grze, ale może jeszcze nie być dopracowany. Zapisz go teraz, a później otwórz plik w edytorze, aby kontynuować.",
+      "save": "Zapisz szkic"
+    },
+    "splitSync": {
+      "title": "Czy nuty pasują do nagrania?",
+      "noPoints": "Nie ma jeszcze żadnych punktów synchronizacji.",
+      "onePoint": "Utwór ma na razie tylko jeden punkt synchronizacji.",
+      "message": "Aby rozróżnić gitary, edytor kieruje się twoimi nutami: każda partia gitary dostaje dźwięk, który gra jej nuty. Jeśli nuty wyprzedzają nagranie lub się za nim spóźniają, gitary się pomieszają. Czy synchronizacja jest skończona?",
+      "split": "Tak, pasują — rozdziel",
+      "syncFirst": "Najpierw zsynchronizuj",
+      "messageNotes": "Aby rozróżnić instrumenty, edytor kieruje się twoimi nutami: każda partia dostaje dźwięk, który gra jej nuty. Jeśli nuty wyprzedzają nagranie lub się za nim spóźniają, partie się pomieszają. Czy synchronizacja jest skończona?"
+    },
+    "splitAgain": {
+      "title": "Rozdzielić utwór ponownie?",
+      "message": "Edytor ponownie rozdzieli oryginalne nagranie, tak aby ścieżki gitar podążały za obecnymi nutami. Nowe ścieżki zastąpią te z pierwszego podziału. To zajmie kilka minut.",
+      "confirm": "Rozdziel ponownie",
+      "cancel": "Nie teraz"
+    }
+  }
+}

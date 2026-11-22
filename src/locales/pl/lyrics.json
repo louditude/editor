@@ -1,0 +1,68 @@
+{
+  "lyrics": {
+    "title": "Tekst",
+    "import": {
+      "button": "Importuj",
+      "fromProjectScore": "Z pliku partytury projektu",
+      "fromScoreFile": "Z pliku partytury (GP, GPX, MusicXML)…",
+      "fromPsarc": "Z pliku Rocksmith PSARC…"
+    },
+    "empty": "Brak tekstu. Napisz go ręcznie albo zaimportuj z PSARC (aranżacja wokalu) lub z pliku partytury z tekstem (Guitar Pro, MusicXML, eksport GP z Songsterr).",
+    "write": {
+      "button": "Napisz tekst",
+      "menuItem": "Napisz lub wklej tekst…",
+      "title": "Napisz tekst",
+      "help": "Jeden wiersz to jeden wers na ekranie. Słowa wersu wypełniają się po kolei, gdy jest śpiewany.",
+      "label": "Tekst",
+      "add": "Dodaj tekst"
+    },
+    "tap": {
+      "start": "Ustaw czasy wersów",
+      "stop": "Zakończ ustawianie",
+      "hold": "Trzymaj w trakcie śpiewu",
+      "help": "Odtwórz utwór i przytrzymuj Space (lub ten przycisk) tak długo, jak śpiewany jest każdy wers. Kliknij czas wersu, aby wrócić i powtórzyć od tego miejsca.",
+      "progress": "Wers {n} z {total}",
+      "scoreTrack": "Ten tekst podąża za punktami synchronizacji, więc czasów jego wersów nie można ustawić ręcznie."
+    },
+    "track": "Ścieżka",
+    "trackItem": "{n}. {name}",
+    "trackItemWithLanguage": "{n}. {name} ({lang})",
+    "name": "Nazwa",
+    "language": "Język (en, ja-Latn)",
+    "vocalAudio": "Ścieżka wokalu",
+    "audioFallback": "Audio {n}",
+    "timing": {
+      "score": "Czas partytury (podąża za punktami synchronizacji)",
+      "audio": "Czas nagrania (punkty synchronizacji go nie przesuwają)"
+    },
+    "lineCount": "{n} wers | {n} wersy | {n} wersów",
+    "syllableCount": "{n} sylaba | {n} sylaby | {n} sylab",
+    "shiftSeconds": "Przesunięcie (s)",
+    "shiftTrack": "Przesuń ścieżkę",
+    "deleteTrack": "Usuń ścieżkę",
+    "playPause": "Odtwórz / pauza",
+    "syntaxHelp": "Sylaby oddziela się spacjami. {dash} na końcu sylaby łączy ją z następną ({example} czyta się jako „{joined}”). Osobny {slash} dzieli wers. Zmiana liczby sylab rozkłada czas wersu równomiernie.",
+    "syntaxExample": "dzie- więć",
+    "syntaxExampleJoined": "dziewięć",
+    "mergeNext": "Połącz z następnym wersem",
+    "deleteLine": "Usuń wers",
+    "confirmDeleteTrack": "Usunąć ścieżkę tekstu „{name}”?",
+    "noLyricsFound": "Nie znaleziono tekstu.",
+    "confirmScoreTiming": "Tekst z partytury używa czasu partytury. Najpierw zostaną usunięte wszystkie punkty synchronizacji. Kontynuować?",
+    "psarcTimingNotice": "Tekst z PSARC używa czasu oryginalnego dźwięku z Rocksmith. Jeśli dźwięk tego utworu jest przycięty lub inny, użyj „{shiftTrack}”.",
+    "chooser": {
+      "chooseLine": "Wybierz wers tekstu",
+      "chooseSong": "Wybierz utwór",
+      "scoreLine": "{track} — wers {line} ({count} sylaba) | {track} — wers {line} ({count} sylaby) | {track} — wers {line} ({count} sylab)",
+      "nothingFound": "Nie znaleziono niczego z tekstem."
+    },
+    "errors": {
+      "scoreRead": "Nie można odczytać tekstu z partytury: {error}",
+      "psarcRead": "Nie można odczytać tekstu z PSARC: {error}"
+    },
+    "deleteTrackButton": "Usuń ścieżkę",
+    "keepTrackButton": "Zostaw ścieżkę",
+    "scoreTimingButton": "Usuń punkty synchronizacji",
+    "keepSyncPointsButton": "Nie dodawaj tekstu"
+  }
+}

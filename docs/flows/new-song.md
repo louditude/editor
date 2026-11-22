@@ -31,7 +31,7 @@ related:
   - flows/sync-points.md
   - flows/import-songsterr.md
   - flows/export.md
-last_verified: 2026-11-15 @ 510595f (+ uncommitted AudioFileList)
+last_verified: 2026-11-20 @ 9147859 (+ uncommitted AudioFileList; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
 ---
 
 # New Song (from your own audio)

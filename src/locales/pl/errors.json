@@ -1,0 +1,73 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr: 404 {url}",
+      "httpError": "Songsterr: HTTP {status} {url}",
+      "requestFailed": "Songsterr: żądanie nie powiodło się {url}",
+      "emptyLink": "Pusty link do Songsterr",
+      "badLink": "Nie udało się odczytać linku do Songsterr: {link}",
+      "noNotation": "Songsterr: brak zapisu nutowego dla ścieżki {track}",
+      "noTracks": "Nie wybrano ścieżek",
+      "clipNotFound": "Nie znaleziono klipu w tym utworze",
+      "noBarGrid": "Klip nie ma użytecznej siatki taktów",
+      "tracksDoNotFit": "Ścieżki {tracks} mają różne stroje lub kapodastry i nie mogą być jedną partią"
+    },
+    "ffmpeg": {
+      "notZip": "ffmpeg: pobrany plik nie jest archiwum zip",
+      "zipCompression": "ffmpeg: nieobsługiwana kompresja zip {method}",
+      "noBinary": "ffmpeg: w pobranym pliku nie ma programu ffmpeg",
+      "noBuild": "ffmpeg: brak wersji dla {platform}",
+      "httpError": "ffmpeg: HTTP {status}",
+      "checksum": "ffmpeg: pobrany plik nie zgadza się z sumą kontrolną",
+      "missing": "FFmpeg nie jest zainstalowany (Import z Songsterr > Zainstaluj albo ffmpeg w PATH)",
+      "failed": "ffmpeg zakończył działanie z kodem {code}: {detail}"
+    },
+    "ytDlp": {
+      "noBuild": "yt-dlp: brak wersji dla platformy {platform}",
+      "httpError": "yt-dlp: HTTP {status}",
+      "missing": "Nie znaleziono yt-dlp. Spróbuj zaimportować ponownie: edytor sam go pobierze.",
+      "downloadFailed": "Nie udało się pobrać yt-dlp: {detail}. Sprawdź połączenie i spróbuj ponownie.",
+      "cannotStart": "yt-dlp został pobrany, ale nie uruchamia się na tym komputerze: {detail}",
+      "noFfmpeg": "FFmpeg nie jest zainstalowany: bez niego yt-dlp nie utworzy pliku mp3 (Import z Songsterr > Zainstaluj albo ffmpeg w PATH)",
+      "failed": "yt-dlp zakończył działanie z kodem {code}. {detail}",
+      "failedNoDetail": "yt-dlp zakończył działanie z kodem {code}.",
+      "forbidden": "yt-dlp zakończył działanie z kodem {code}. {detail} Wygląda na błąd 403; spróbuj ponownie z plikami cookie przeglądarki (okno importu: Pliki cookie YouTube; CLI: --cookies firefox).",
+      "forbiddenNoDetail": "yt-dlp zakończył działanie z kodem {code}. Wygląda na błąd 403; spróbuj ponownie z plikami cookie przeglądarki (okno importu: Pliki cookie YouTube; CLI: --cookies firefox)."
+    },
+    "stemEngine": {
+      "gpuTooOld": "Karta {gpu} jest za stara do rozdzielania na GPU; używany jest CPU.",
+      "oldDriver": "Zaktualizuj sterownik NVIDIA ({driver} jest starszy niż {minDriver}), aby rozdzielać na karcie {gpu}; na razie używany jest CPU.",
+      "unsupported": "Rozdzielanie na stemy nie jest dostępne na platformie {platform}.",
+      "downloadFailed": "Nie udało się pobrać {file}:\n{details}",
+      "noUvBuild": "Brak wersji uv dla {platform}",
+      "uvUnpackFailed": "Nie udało się rozpakować uv: {detail}",
+      "uvMissing": "W archiwum uv brakuje programu uv",
+      "ffmpegMissing": "W pakietach silnika brakuje ffmpeg",
+      "uvFailed": "Polecenie {command} nie powiodło się:\n{detail}",
+      "notInstalled": "Silnik stemów nie jest zainstalowany.",
+      "crashed": "silnik stemów przestał działać (0xC0000005, często brak pamięci)",
+      "exited": "silnik stemów zakończył działanie z kodem {code}",
+      "noFfmpeg": "Nie znaleziono FFmpeg. Zainstaluj go i upewnij się, że `ffmpeg` jest w PATH.",
+      "alreadyInstalling": "Silnik stemów jest już instalowany.",
+      "invalidAudio": "Nieprawidłowy bufor audio",
+      "unknownJob": "Nieznane zadanie silnika stemów",
+      "stemsFirst": "Najpierw rozdziel utwór na stemy",
+      "twoGuitarParts": "Podział gitary wymaga co najmniej dwóch partii gitary",
+      "twoParts": "Podział wg nut wymaga co najmniej dwóch partii"
+    },
+    "psarc": {
+      "invalidMagic": "Nieprawidłowa sygnatura PSARC: oczekiwano {expected}, jest {got}",
+      "compression": "Nieobsługiwana kompresja: {method}",
+      "tocDecryption": "Nie udało się odszyfrować spisu zawartości (TOC) PSARC.",
+      "noSng": "Brak wpisu SNG w PSARC",
+      "noManifestForSong": "Brak wpisów manifestu dla songKey {songKey}",
+      "noManifestForIdentifier": "Brak wpisów manifestu dla identyfikatora {identifier}",
+      "noTracksProduced": "Nie utworzono ścieżek z PSARC",
+      "invalidXml": "Nieprawidłowy XML Rocksmith: brak elementu głównego song"
+    },
+    "sng": {
+      "tooSmall": "Plik SNG jest za mały: musi mieć co najmniej 8 bajtów",
+      "invalidMagic": "Nieprawidłowy plik SNG: oczekiwano sygnatury {expected}, jest {got}"
+    }
+  }
+}

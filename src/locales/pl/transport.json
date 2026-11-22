@@ -1,0 +1,19 @@
+{
+  "transport": {
+    "play": "Odtwórz (Space)",
+    "pause": "Pauza (Space)",
+    "addSync": "Synchronizuj",
+    "addSyncHint": "Zaznacz, gdzie w nagraniu zaczyna się takt wybranej partii",
+    "volume": {
+      "audio": "Audio",
+      "audioHint": "Głośność ścieżki audio",
+      "part": "Partia",
+      "partHint": "Głośność dźwięku partii",
+      "click": "Klik",
+      "clickHint": "Głośność metronomu"
+    },
+    "clearSync": "Usuń synchronizację ({count})",
+    "trimEnd": "Przytnij koniec",
+    "trimEndHint": "Utnij utwór w miejscu kursora: dźwięk, nuty i wszystko, co jest dalej"
+  }
+}

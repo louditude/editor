@@ -336,8 +336,6 @@ function applyPsarcSyncPoints(originalMeasureStarts) {
  * @param {Object} params.metadata - Optional metadata
  * @param {string} params.coverDataUrl - Optional cover image data URL
  * @param {boolean} params.cutSilence - Whether to cut silence (default: true)
- * @param {boolean} params.twoFilesMode - Whether import uses a second PSARC for audio
- * @param {Object|null} params.audioPsarc - Optional second PSARC used for audio files
  * @param {import('@/platform/types.js').PsarcImportHooks} [params.hooks] Platform lifecycle hooks (from `$platform.psarcImport`); must not reference Electron inside this module.
  * @param {(message: string) => void} [params.onProgress] current step, for the "Processing..." dialog
  * @returns {Promise<{ mixFile: File|null, songKey: string }>} the "Full song" track (input of a stem split, made afterwards by src/components/StemSplit.vue)
@@ -350,8 +348,6 @@ export async function importPsarc({
   metadata: payloadMetadata,
   coverDataUrl,
   cutSilence = true,
-  twoFilesMode = false,
-  audioPsarc = null,
   startBeatShift = 0,
   hooks = {},
   onProgress,
@@ -475,19 +471,12 @@ export async function importPsarc({
       });
     }
 
-    // Get full song MP3 and preview MP3.
-    // In two-files mode we still parse song data from main PSARC,
-    // but audio (.wem) is read from songs.psarc.
-    if (twoFilesMode && !audioPsarc) {
-      throw new Error(t("psarc.errors.twoFilesNeedsSongs"));
-    }
-    const audioSourcePsarc = (twoFilesMode && audioPsarc) ? audioPsarc : psarc;
-    const { mainWemId, previewWemId, mainVolumeDb } = await getWemIdsForSong(psarc, songKey, audioSourcePsarc);
+    // Get full song MP3 and preview MP3 (audio comes from the same archive as the song data).
+    const { mainWemId, previewWemId, mainVolumeDb } = await getWemIdsForSong(psarc, songKey);
     console.log("[psarc-import] mainVolumeDb for presets", {
       songKey,
       mainVolumeDb,
       mainVolumeDbType: typeof mainVolumeDb,
-      twoFilesMode,
       willUseAsTrackVolumeDb: mainVolumeDb ?? 0,
     });
     onProgress?.(t("psarc.progress.convertingAudio"));
@@ -500,13 +489,12 @@ export async function importPsarc({
     let importedMainMp3DurationSeconds = null;
     if (mainWemId != null) {
       audioPromises.push(
-        findWemInArchive(audioSourcePsarc, mainWemId).then(async (mainWem) => {
+        findWemInArchive(psarc, mainWemId).then(async (mainWem) => {
           const mainBuf = mainWem?.buf || null;
           if (mainBuf && mainBuf.length > 0) {
             console.log("[psarc-import] main wem resolved", {
               wemId: mainWemId,
               path: mainWem?.name || null,
-              source: twoFilesMode ? "songs.psarc" : "main psarc",
             });
             const detection = await wemToMp3WithIntroDetection(mainBuf, codebook, {
               threshold: 0.02,
@@ -566,7 +554,6 @@ export async function importPsarc({
                 audioFile,
                 mp3Blob,
                 cutSilence,
-                twoFilesMode,
               });
             }
 
@@ -582,7 +569,6 @@ export async function importPsarc({
           } else {
             console.warn("[psarc-import] main wem not found in archive", {
               wemId: mainWemId,
-              source: twoFilesMode ? "songs.psarc" : "main psarc",
             });
           }
         })
@@ -593,13 +579,12 @@ export async function importPsarc({
     
     if (previewWemId != null) {
       audioPromises.push(
-        findWemInArchive(audioSourcePsarc, previewWemId, { preview: true }).then(async (previewWem) => {
+        findWemInArchive(psarc, previewWemId, { preview: true }).then(async (previewWem) => {
           const previewBuf = previewWem?.buf || null;
           if (previewBuf && previewBuf.length > 0) {
             console.log("[psarc-import] preview wem resolved", {
               wemId: previewWemId,
               path: previewWem?.name || null,
-              source: twoFilesMode ? "songs.psarc" : "main psarc",
             });
             const previewMp3Blob = await wemToMp3(previewBuf, codebook);
             const rawPreviewFile = new File([previewMp3Blob], 'preview.mp3', { type: 'audio/mpeg' });
@@ -618,7 +603,6 @@ export async function importPsarc({
           } else {
             console.warn("[psarc-import] preview wem not found in archive", {
               wemId: previewWemId,
-              source: twoFilesMode ? "songs.psarc" : "main psarc",
             });
           }
         })

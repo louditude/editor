@@ -1,0 +1,71 @@
+{
+  "stems": {
+    "title": "Separa in stem",
+    "titleInstalling": "Configurazione della separazione degli stem",
+    "titleProbing": "Misurazione di questo computer",
+    "titleFailed": "Separazione degli stem non riuscita",
+    "setupDownload": "La separazione in stem richiede un download una tantum di {size} ({variant}). Viene conservato nella tua cartella utente e usato per ogni brano.",
+    "installAmount": "{done} di {total}",
+    "probeIntro": "Cronometraggio di entrambi i modelli di separazione su qualche secondo del brano.",
+    "startingEngine": "Avvio del motore",
+    "probeStep": "Modello {step} di {steps}",
+    "bestQuality": "Qualità migliore",
+    "etaOnThisComputer": "{eta} su questo computer",
+    "bestQualityHint": "Chitarra e piano puliti. Quando il chitarrista suona, le tastiere e il resto della band restano nel mix.",
+    "fast": "Veloce",
+    "fastHint": "Gli stessi 6 stem, più grezzi: chitarra, piano e il resto si mescolano tra loro, il piano a basso volume può perdersi.",
+    "previewLabel": "Ascolta {seconds} s della chitarra:",
+    "previewBest": "migliore",
+    "previewFast": "veloce",
+    "editorWaits": "L’editor aspetta che gli stem siano pronti (puoi interromperlo).",
+    "lowMemory": "Molto probabilmente il computer ha esaurito la memoria.",
+    "lowMemoryAdvice": "Chiudi gli altri programmi (giochi, schede del browser, DAW) per liberare memoria e riprova.",
+    "keepsFullMix": "Il brano mantiene il mix completo.",
+    "download": "Scarica",
+    "start": "Avvia",
+    "running": "Separazione in stem",
+    "runningHint": "Gli stem sostituiscono il mix completo quando sono pronti. Tieni aperto l’editor.",
+    "stopGuitarSplit": "Interrompi la separazione delle chitarre",
+    "stopSplitting": "Interrompi la separazione",
+    "thisSong": "questo brano",
+    "queued": "In attesa che finisca la separazione precedente",
+    "saving": "Salvataggio degli stem",
+    "splittingGuitars": "Separazione delle chitarre per parte · {percent} %",
+    "progress": "{percent} % · mancano {remaining}",
+    "busyRunning": "Gli stem per «{title}» sono ancora in preparazione (mancano {remaining}).",
+    "busySetup": "La separazione degli stem per «{title}» è in fase di configurazione.",
+    "added": "Stem aggiunti a «{title}».",
+    "dropped": "Gli stem per «{title}» sono stati scartati: il brano non è più aperto.",
+    "guitarNotes": {
+      "stopped": "La separazione delle chitarre è stata interrotta: le chitarre restano in una sola traccia.",
+      "fewParts": "Le chitarre restano in una sola traccia: il brano ha meno di due parti di chitarra con note.",
+      "noRoom": "Le chitarre restano in una sola traccia: il brano non ha spazio per altre tracce audio.",
+      "failed": "Le chitarre restano in una sola traccia: {error}",
+      "tracks": "Traccia di chitarra: {names}. | Tracce di chitarra: {names}."
+    },
+    "unknownError": "Errore sconosciuto",
+    "duration": {
+      "underMinute": "meno di un minuto",
+      "minutes": "circa {minutes} min",
+      "hours": "circa {hours} h",
+      "hoursMinutes": "circa {hours} h {minutes} min"
+    },
+    "megabytes": "{value} MB",
+    "gigabytes": "{value} GB",
+    "errors": {
+      "missingStems": "La separazione non ha restituito lo stem {stems} | La separazione non ha restituito gli stem {stems}",
+      "noGuitarTracks": "La separazione delle chitarre non ha restituito tracce"
+    },
+    "notesSplit": {
+      "title": "Separa per note",
+      "titleFailed": "Separazione per note non riuscita",
+      "keepsTrack": "«{track}» resta com’era.",
+      "running": "Separazione di «{track}» per note",
+      "runningHint": "Le nuove tracce sostituiscono «{track}» quando sono pronte. Tieni aperto l’editor.",
+      "progress": "Separazione per note · {percent} %",
+      "saving": "Salvataggio delle nuove tracce",
+      "added": "«{track}» è stata separata in: {names}.",
+      "dropped": "La separazione di «{track}» è stata scartata: la traccia non è più nel brano."
+    }
+  }
+}

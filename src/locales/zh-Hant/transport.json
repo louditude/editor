@@ -1,0 +1,19 @@
+{
+  "transport": {
+    "play": "播放（Space）",
+    "pause": "暫停（Space）",
+    "addSync": "新增同步點",
+    "addSyncHint": "標記所選聲部的某個小節在音訊中的起點",
+    "volume": {
+      "audio": "音訊",
+      "audioHint": "音軌音量",
+      "part": "聲部",
+      "partHint": "聲部試聽音量",
+      "click": "節拍器",
+      "clickHint": "節拍器音量"
+    },
+    "clearSync": "清除同步（{count}）",
+    "trimEnd": "修剪結尾",
+    "trimEndHint": "在游標處剪斷歌曲：之後的音訊、音符和所有內容"
+  }
+}

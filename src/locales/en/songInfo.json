@@ -52,7 +52,8 @@
       "unknownError": "unknown error",
       "notMeasured": "The song length could not be measured from the audio: it was left as it was.",
       "tracksDiffer": "The audio tracks differ in length ({list}): the song ends with the longest one.",
-      "notesAfterEnd": "Part \"{part}\": {count} note from {from} starts after the audio ends ({end}), the game stops the song before it. Check the sync points. | Part \"{part}\": {count} notes from {from} start after the audio ends ({end}), the game stops the song before them. Check the sync points."
+      "notesAfterEnd": "Part \"{part}\": {count} note from {from} starts after the audio ends ({end}), the game stops the song before it. Check the sync points. | Part \"{part}\": {count} notes from {from} start after the audio ends ({end}), the game stops the song before them. Check the sync points.",
+      "beforeStart": "{count} note or lyric syllable is before 0:00, where the audio starts. Drag the first sync point right to bring it back. | {count} notes or lyric syllables are before 0:00, where the audio starts. Drag the first sync point right to bring them back."
     },
     "findCover": {
       "button": "Find cover",

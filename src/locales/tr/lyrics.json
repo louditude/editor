@@ -1,0 +1,68 @@
+{
+  "lyrics": {
+    "title": "Şarkı sözleri",
+    "import": {
+      "button": "İçe aktar",
+      "fromProjectScore": "Projenin nota dosyasından",
+      "fromScoreFile": "Nota dosyasından (GP, GPX, MusicXML)…",
+      "fromPsarc": "Rocksmith PSARC dosyasından…"
+    },
+    "empty": "Henüz söz yok. Elle yazın ya da bir PSARC dosyasından (Vocals partisyonu) veya sözleri olan bir nota dosyasından (Guitar Pro, MusicXML, Songsterr GP dışa aktarımı) içe aktarın.",
+    "write": {
+      "button": "Söz yaz",
+      "menuItem": "Metni yaz ya da yapıştır…",
+      "title": "Söz yaz",
+      "help": "Metin kutusundaki her satır ekranda bir söz satırıdır. Satırın kelimeleri, satır söylenirken birbiri ardına dolar.",
+      "label": "Sözler",
+      "add": "Sözleri ekle"
+    },
+    "tap": {
+      "start": "Satırları zamanla",
+      "stop": "Zamanlamayı bitir",
+      "hold": "Söylenirken basılı tut",
+      "help": "Şarkıyı oynatın ve her satır söylendiği sürece Space tuşunu (ya da bu düğmeyi) basılı tutun. Oradan itibaren yeniden yapmak için bir satırın zamanına tıklayın.",
+      "progress": "Satır {n} / {total}",
+      "scoreTrack": "Bu sözler senkron noktalarını izler, bu yüzden satırları elle zamanlanamaz."
+    },
+    "track": "Söz kanalı",
+    "trackItem": "{n}. {name}",
+    "trackItemWithLanguage": "{n}. {name} ({lang})",
+    "name": "Ad",
+    "language": "Dil (en, ja-Latn)",
+    "vocalAudio": "Vokal sesi",
+    "audioFallback": "Ses {n}",
+    "timing": {
+      "score": "Nota zamanı (senkron noktalarını izler)",
+      "audio": "Ses zamanı (senkron noktaları onu taşımaz)"
+    },
+    "lineCount": "{n} satır | {n} satır",
+    "syllableCount": "{n} hece | {n} hece",
+    "shiftSeconds": "Kaydır (sn)",
+    "shiftTrack": "Kanalı kaydır",
+    "deleteTrack": "Kanalı sil",
+    "playPause": "Oynat / duraklat",
+    "syntaxHelp": "Heceler boşlukla ayrılır. Sondaki {dash} heceyi bir sonrakine bağlar ({example} “{joined}” olarak okunur). Tek başına duran {slash} satırı böler. Hece sayısını değiştirmek satırın süresini eşit olarak dağıtır.",
+    "syntaxExample": "şar- kı",
+    "syntaxExampleJoined": "şarkı",
+    "mergeNext": "Sonraki satırla birleştir",
+    "deleteLine": "Satırı sil",
+    "confirmDeleteTrack": "“{name}” söz kanalı silinsin mi?",
+    "noLyricsFound": "Söz bulunamadı.",
+    "confirmScoreTiming": "Nota dosyasındaki sözler nota zamanlamasını kullanır. Önce tüm senkron noktaları silinecek. Devam edilsin mi?",
+    "psarcTimingNotice": "PSARC sözleri orijinal Rocksmith ses zamanlamasını kullanır. Bu şarkının sesi kesildiyse ya da farklıysa “{shiftTrack}” düğmesini kullanın.",
+    "chooser": {
+      "chooseLine": "Bir söz satırı seçin",
+      "chooseSong": "Bir şarkı seçin",
+      "scoreLine": "{track} — satır {line} ({count} hece) | {track} — satır {line} ({count} hece)",
+      "nothingFound": "Sözü olan hiçbir şey bulunamadı."
+    },
+    "errors": {
+      "scoreRead": "Sözler nota dosyasından okunamıyor: {error}",
+      "psarcRead": "Sözler PSARC dosyasından okunamıyor: {error}"
+    },
+    "deleteTrackButton": "Kanalı sil",
+    "keepTrackButton": "Kanal kalsın",
+    "scoreTimingButton": "Senkron noktalarını sil",
+    "keepSyncPointsButton": "Sözleri eklemekten vazgeç"
+  }
+}

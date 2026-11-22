@@ -1,0 +1,17 @@
+{
+  "presetLane": {
+    "title": "Presetler",
+    "blockCount": "{count} blok | {count} blok",
+    "blocksPicked": "{count} blok | {count} blok",
+    "plays": "Çalan",
+    "usePreset": "Seçili bloklarda {name} presetini çal",
+    "split": "Böl",
+    "splitHint": "Oynatma imlecinde böl (S)",
+    "remove": "Sil",
+    "removeHint": "Önceki blok onun süresi boyunca çalmaya devam eder (Delete)",
+    "nothingToSplit": "Oynatma imlecinin altında bölünecek preset bloğu yok.",
+    "atSections": "Her şarkı bölümünde (Intro, Verse, Chorus…) bir geçiş: her biri orada çalan preseti korur",
+    "atSectionsDone": "Bir şarkı bölümünde {count} yeni geçiş. | Şarkı bölümlerinde {count} yeni geçiş.",
+    "atSectionsNone": "Yeni geçiş yok: her bölüm zaten bir geçişle başlıyor."
+  }
+}

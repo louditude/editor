@@ -1,0 +1,14 @@
+{
+  "fullVersion": {
+    "title": "Solo nella versione Full",
+    "notInLight": "Spiacenti, {feature} non è disponibile nella versione Light.",
+    "thisFeature": "questa funzione",
+    "download": "Puoi scaricare la versione Full dal nostro sito: {site}.",
+    "openSite": "Apri il sito",
+    "features": {
+      "songsterrImport": "l’importazione da Songsterr",
+      "psarcImport": "l’importazione da Rocksmith PSARC",
+      "stemSplit": "la separazione del mix in stem"
+    }
+  }
+}

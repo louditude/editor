@@ -1,0 +1,19 @@
+{
+  "transport": {
+    "play": "재생 (Space)",
+    "pause": "일시 정지 (Space)",
+    "addSync": "싱크 추가",
+    "addSyncHint": "선택한 파트의 마디가 오디오에서 시작하는 위치를 표시합니다",
+    "volume": {
+      "audio": "오디오",
+      "audioHint": "오디오 트랙 음량",
+      "part": "파트",
+      "partHint": "파트 미리 듣기 음량",
+      "click": "클릭",
+      "clickHint": "메트로놈 음량"
+    },
+    "clearSync": "싱크 지우기 ({count})",
+    "trimEnd": "끝 자르기",
+    "trimEndHint": "커서 위치에서 곡을 자릅니다: 그 뒤의 오디오, 노트 등 모든 것"
+  }
+}

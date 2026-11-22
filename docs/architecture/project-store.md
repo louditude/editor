@@ -12,7 +12,7 @@ related:
   - formats/sngzip.md
   - flows/sync-points.md
   - flows/export.md
-last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
+last_verified: 2026-11-20 @ 9147859 (+ uncommitted light blocks, preset lanes and song sections; the sync point limits, game T-355)
 ---
 
 # Project Store & History
@@ -73,7 +73,7 @@ last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes an
 
 ## No undo
 
-The editor has no undo / redo (owner, 2026-10-29: removed). `HistoryService` snapshotted notes, measures and sync points but was never switched on (`historyActive` stayed `false`), so the transport's Undo / Redo did nothing; it was deleted with the store's `historyStates`, `currentHistoryRecord`, `clearHistory()` and `applyInstrumentSnapshot()`. The one destructive sync action, Clear sync, asks first (`flows/sync-points.md`).
+The editor has no undo / redo (owner, 2026-10-29: removed). `HistoryService` snapshotted notes, measures and sync points but was never switched on (`historyActive` stayed `false`), so the transport's Undo / Redo did nothing; it was deleted with the store's `historyStates`, `currentHistoryRecord`, `clearHistory()` and `applyInstrumentSnapshot()`. The one destructive sync action, Clear sync, asks first (`flows/sync-points.md`). Since 2026-11-20 (game `T-355`) a sync point drop can no longer put everything between two points on one time: points stay 50 ms apart, and the first point dragged left stops where the earliest note, beat or score lyric reaches 0:00 (`src/utils/syncPointLimits.js`, `flows/sync-points.md` § Limits).
 
 ## Gotchas
 

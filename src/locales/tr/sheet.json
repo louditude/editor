@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "“{family}” müzik yazı tipi yüklenmedi; nota sayfasında boş kutular görünürdü",
+      "pageEncoding": "Nota sayfası kodlanamadı"
+    }
+  }
+}

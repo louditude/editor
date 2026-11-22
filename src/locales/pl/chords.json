@@ -1,0 +1,27 @@
+{
+  "chords": {
+    "found": {
+      "title": "Akordy rozpoznane z nut",
+      "intro": "Tam, gdzie partytura nie podaje akordów, edytor rozpoznał je z nut:",
+      "changes": "{n} zmiana akordu. | {n} zmiany akordów. | {n} zmian akordów.",
+      "accuracy": "Rozpoznane akordy są trafne mniej więcej cztery razy na pięć, a akordy rozszerzone wychodzą prostsze (C zamiast Cadd9).",
+      "writtenStay": "{n} nazwa akordu zapisana w partyturze zostaje tak czy inaczej. | {n} nazwy akordów zapisane w partyturze zostają tak czy inaczej. | {n} nazw akordów zapisanych w partyturze zostaje tak czy inaczej.",
+      "question": "Pokazać graczom rozpoznane akordy? Gitary pokazują je w chwytach, które grają, klawisze tak, jak brzmią. Możesz to później zmienić w oknie „Dane utworu”.",
+      "keep": "Pokaż graczom",
+      "remove": "Nie pokazuj"
+    },
+    "songInfo": {
+      "heading": "Nazwy akordów",
+      "help": "Partie gitary i klawiszy pokazują grany akord. Nazwy zapisane w partyturze zostają: klawisze pokazują brzmiący akord, gitara chwyt, który gra, a obok brzmiący akord, gdy strój lub kapodaster go przesuwa („G (F)” w stroju Standard D). Tam, gdzie partytura nic nie podaje, edytor może rozpoznać akordy z nut. Zmiany działają od razu.",
+      "counts": "Teraz z partytury: {written}, rozpoznane z nut: {detected}.",
+      "find": "Rozpoznaj akordy z nut",
+      "removeFound": "Usuń rozpoznane akordy",
+      "done": "Gotowe. Z partytury: {written}, rozpoznane: {detected}.",
+      "skipped": "{n} partia została bez zmian: jej ścieżki nie ma w pliku partytury. | {n} partie zostały bez zmian: ich ścieżek nie ma w pliku partytury. | {n} partii zostało bez zmian: ich ścieżek nie ma w pliku partytury."
+    },
+    "errors": {
+      "noScore": "Projekt nie ma pliku partytury, z którego można odczytać akordy.",
+      "failed": "Nie udało się zaktualizować nazw akordów: {error}"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "trimEnd": {
+    "title": "Sonu kırp",
+    "intro": "Şarkı aşağıdaki zamanda bitecek: her ses kanalı orada kesilir; ondan sonraki notalar, sözler, preset değişimleri, ışık değişimleri, ölçüler ve senkron noktaları silinir. Şarkının süresi bu zaman olur.",
+    "length": "Şarkının şu anki süresi: {length}",
+    "measuring": "Şarkının süresi ölçülüyor…",
+    "end": "Yeni bitiş (d:ss.ss)",
+    "fade": "Fade out (saniye)",
+    "cut": "Sondan {cut} kesilecek.",
+    "removed": "Yeni bitişten sonra silinenler: {items}.",
+    "nothingElse": "Ondan sonra zamanlanmış başka bir şey yok: yalnızca ses kesilir.",
+    "items": {
+      "notes": "{count} nota ({parts}) | {count} nota ({parts})",
+      "lyricLines": "{count} söz satırı | {count} söz satırı",
+      "presetChanges": "{count} preset değişimi | {count} preset değişimi",
+      "lightBlocks": "{count} ışık bloğu | {count} ışık bloğu",
+      "bars": "{count} ölçü | {count} ölçü",
+      "syncPoints": "{count} senkron noktası | {count} senkron noktası"
+    },
+    "noUndo": "Kırpma geri alınamaz. Şarkı dosyası yalnızca kaydettiğinizde değişir.",
+    "invalidEnd": "{min} ile {max} arasında bir zaman yazın, örneğin 3:41.50 ya da saniye olarak.",
+    "invalidFade": "0 ile {max} saniye arası.",
+    "notMeasured": "Şarkının süresi sesten ölçülemedi.",
+    "trim": "Kırp",
+    "changed": "Ses kanalları kesilirken değişti: hiçbir şey kırpılmadı.",
+    "failed": "Şarkı kırpılamadı"
+  }
+}

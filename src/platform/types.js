@@ -29,7 +29,6 @@
  * @property {File} audioFile Full song MP3 (the project's "Full song" track).
  * @property {Blob} mp3Blob Same bytes as `audioFile` (for engines that prefer a blob).
  * @property {boolean} cutSilence
- * @property {boolean} twoFilesMode
  *
  * @typedef {object} PsarcImportCompleteContext
  * @property {string} songKey

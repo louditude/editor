@@ -1,0 +1,65 @@
+{
+  "songInfo": {
+    "title": "Dane utworu",
+    "artist": "Wykonawca",
+    "songTitle": "Tytuł",
+    "album": "Album",
+    "year": "Rok",
+    "length": "Długość",
+    "lengthHint": "Zmierzona na podstawie ścieżek audio: w tym miejscu gra kończy utwór",
+    "a4": "A4 nagrania",
+    "a4Hint": "{cents} ct od 440 Hz. Używa go każda partia; gra pyta gracza, czy zostawić ten strój, czy przestroić utwór na 440 Hz. Można podać ułamki, np. 451.6",
+    "a4HintStandard": "Strój standardowy. Jeśli A4 nagrania jest inne, wpisz je (można podać ułamki, np. 451.6): gra zapyta wtedy gracza, czy zostawić ten strój, czy przestroić utwór na 440 Hz",
+    "lengthValue": "{length} ({seconds} s)",
+    "noAudioYet": "Nie ma jeszcze dźwięku",
+    "credits": "Autorzy",
+    "coverImage": "Okładka",
+    "preview": {
+      "heading": "Fragment do odsłuchu",
+      "help": "Wytnij 30-sekundowy fragment z dźwięku projektu albo z wybranego pliku MP3. Domyślnie zaczyna się od pierwszego refrenu; zmień początek suwakiem lub odtwarzaczem.",
+      "source": "Źródło fragmentu",
+      "uploadSource": "Źródło fragmentu (MP3)",
+      "mixOfAllTracks": "Miks wszystkich ścieżek ({count}) | Miks wszystkich ścieżek ({count}) | Miks wszystkich ścieżek ({count})",
+      "uploadMp3": "Wybierz MP3…",
+      "useCurrentTime": "Użyj bieżącego czasu",
+      "startInfo": "Początek fragmentu: {start} s (długość {length} s)",
+      "generate": "Wytnij fragment",
+      "remove": "Usuń fragment",
+      "status": {
+        "uploadToCreate": "Wybierz plik MP3, aby utworzyć fragment.",
+        "mixing": "Miksowanie ścieżek utworu…",
+        "noChorus": "Nie oznaczono refrenu — początek w jednej trzeciej utworu.",
+        "startAtChorus": "Początek ustawiony na pierwszy refren.",
+        "prepareFailed": "Nie udało się przygotować dźwięku utworu.",
+        "existing": "Fragment już istnieje. Wytnij go ponownie, aby go zastąpić.",
+        "chooseMp3": "Wybierz plik MP3.",
+        "mustBeMp3": "Źródłem fragmentu musi być plik MP3.",
+        "needsWebAudio": "Fragment wymaga obsługi Web Audio.",
+        "processing": "Przetwarzanie dźwięku źródłowego…",
+        "empty": "Plik audio wydaje się pusty.",
+        "playToChoose": "Odtwórz wybrany dźwięk, aby ustalić początek fragmentu.",
+        "readFailed": "Nie udało się odczytać pliku audio.",
+        "startSet": "Początek fragmentu ustawiony na {start} s.",
+        "pickSourceFirst": "Najpierw wybierz źródło fragmentu.",
+        "generating": "Wycinanie fragmentu…",
+        "ready": "Fragment gotowy. Możesz go posłuchać poniżej; „Zapisz” go zachowa.",
+        "generateFailed": "Nie udało się utworzyć fragmentu.",
+        "removed": "Fragment usunięty. Zapisz, aby zachować zmianę."
+      }
+    },
+    "lengthWarnings": {
+      "unreadable": "Nie udało się odczytać dźwięku „{name}” ({error}).",
+      "unknownError": "nieznany błąd",
+      "notMeasured": "Nie udało się zmierzyć długości utworu na podstawie dźwięku: pozostała bez zmian.",
+      "tracksDiffer": "Ścieżki audio mają różną długość ({list}): utwór kończy się razem z najdłuższą.",
+      "notesAfterEnd": "Partia „{part}”: {count} nuta od {from} zaczyna się po końcu dźwięku ({end}), gra zatrzyma utwór przed nią. Sprawdź punkty synchronizacji. | Partia „{part}”: {count} nuty od {from} zaczynają się po końcu dźwięku ({end}), gra zatrzyma utwór przed nimi. Sprawdź punkty synchronizacji. | Partia „{part}”: {count} nut od {from} zaczyna się po końcu dźwięku ({end}), gra zatrzyma utwór przed nimi. Sprawdź punkty synchronizacji.",
+      "beforeStart": "{count} nuta lub sylaba tekstu jest przed 0:00, gdzie zaczyna się nagranie. Przeciągnij pierwszy punkt synchronizacji w prawo, aby to naprawić. | {count} nuty lub sylaby tekstu są przed 0:00, gdzie zaczyna się nagranie. Przeciągnij pierwszy punkt synchronizacji w prawo, aby to naprawić. | {count} nut lub sylab tekstu jest przed 0:00, gdzie zaczyna się nagranie. Przeciągnij pierwszy punkt synchronizacji w prawo, aby to naprawić."
+    },
+    "findCover": {
+      "button": "Znajdź okładkę",
+      "found": "Okładka albumu „{album}”. Zapisz, aby ją zachować.",
+      "noCover": "Znaleziono album „{album}”, ale bez okładki.",
+      "notFound": "Nic nie znaleziono dla „{artist} – {title}”."
+    }
+  }
+}

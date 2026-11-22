@@ -1,0 +1,22 @@
+{
+  "importPsarc": {
+    "title": "Import PSARC",
+    "stepFile": "1. Wybierz plik",
+    "stepSong": "2. Wybierz utwór",
+    "chooseFile": "Wybierz plik .psarc",
+    "loadedEntries": "Wczytano {n} wpis. | Wczytano {n} wpisy. | Wczytano {n} wpisów.",
+    "selectSong": "Wybierz utwór z archiwum.",
+    "noSongs": "Nie znaleziono utworów.",
+    "splitStems": "Rozdziel miks na stemy (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "Rozdziel gitary według partii ({parts})",
+    "cutSilence": "Wytnij ciszę przed muzyką (zalecane)",
+    "startBeatShift": "Przesunięcie pierwszej miary (miary, 0 = auto)",
+    "import": "Importuj",
+    "errors": {
+      "loadFile": "Nie udało się wczytać pliku PSARC",
+      "gameArchive": "Ten plik jest częścią instalacji gry, a nie utworem, więc nie można go zaimportować.",
+      "readSongList": "Nie udało się odczytać listy utworów",
+      "loadSongData": "Nie udało się wczytać danych utworu"
+    }
+  }
+}

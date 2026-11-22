@@ -1,0 +1,16 @@
+{
+  "psarc": {
+    "progress": {
+      "readingSong": "正在讀取歌曲",
+      "convertingAudio": "正在轉換音訊",
+      "readingTones": "正在讀取音色",
+      "buildingNotation": "正在建立樂譜",
+      "importingTrack": "正在匯入 {name}（{index} / {count}）",
+      "readingLyrics": "正在讀取歌詞"
+    },
+    "errors": {
+      "noRawBytes": "無法取得 PSARC 原始位元組",
+      "noTracksInGp5": "GP5 檔案中找不到音軌"
+    }
+  }
+}

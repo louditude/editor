@@ -1,0 +1,12 @@
+{
+  "importTrack": {
+    "title": "Ses kanalı ekle",
+    "upload": "Kanal yükle",
+    "trackName": "Kanal adı (Tam miks, Bas, Gitar, Piyano…)",
+    "import": "İçe aktar",
+    "errors": {
+      "notAudio": "Bir ses dosyası seçin: MP3, WAV, OGG, FLAC veya M4A.",
+      "unreadable": "Bu ses dosyası okunamıyor: {error}"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "presetChain": {
+    "presetJson": "JSON presetu",
+    "presetJsonHint": "Łańcuch efektów presetu jako JSON",
+    "rawJson": "Surowy JSON",
+    "invalidJson": "Nieprawidłowy JSON: {error}",
+    "fixJson": "Popraw JSON lub wklej prawidłowy preset",
+    "bypass": "Bypass",
+    "synthNotEditable": "Syntezator: {id} (parametrów nie można edytować)",
+    "unknownEffect": "Nieznany efekt: {id}",
+    "synthName": "Syntezator: {id}",
+    "unknownName": "Nieznany: {id}",
+    "addEffect": "Dodaj efekt",
+    "units": {
+      "percent": "{value}%",
+      "decibel": "{value} dB",
+      "hertz": "{value} Hz",
+      "milliseconds": "{value} ms"
+    },
+    "keysSound": "Brzmienie",
+    "keysHint": "Jeden z presetów klawiszy z gry: instrument i jego efekty, tak głośny jak Grand Piano. ▶ odtwarza krótki fragment.",
+    "keysCustomHint": "Twój własny preset: w edytorze presetów w grze użyj „Kopiuj jako tekst” i wklej go tutaj.",
+    "keysOwn": "Twoje",
+    "keysCustom": "Własny",
+    "toneSound": "Brzmienie",
+    "tonePick": "Wybierz preset",
+    "toneCustom": "Własny",
+    "toneHint": "Jeden z presetów fabrycznych: wzmacniacz, kolumna i efekty. Zmień efekty poniżej, aby stał się twój.",
+    "toneCustomHint": "Twój własny lub zmieniony preset. Wybierz preset fabryczny, aby zacząć od niego od nowa.",
+    "toneEmptyHint": "Brak presetu: gra użyje domyślnego presetu gracza. Wybierz któryś, aby od niego zacząć.",
+    "playPreview": "Posłuchaj",
+    "stopPreview": "Zatrzymaj",
+    "families": {
+      "Pianos": "Fortepiany",
+      "ElectricPianos": "Pianina elektryczne",
+      "Organs": "Organy",
+      "StringsChoir": "Smyczki i chór",
+      "Pads": "Pady",
+      "Brass": "Dęte blaszane",
+      "Leads": "Leady",
+      "Bass": "Bas",
+      "BellsMallets": "Dzwonki i sztabkowe"
+    }
+  }
+}

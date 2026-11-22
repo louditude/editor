@@ -1,0 +1,8 @@
+{
+  "media": {
+    "errors": {
+      "noAudioForLoudness": "Loudness analizi için ses verilmedi.",
+      "decodedAudioEmpty": "Çözülen ses boş."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "stems": {
+    "title": "Rozdziel na stemy",
+    "titleInstalling": "Konfiguracja rozdzielania na stemy",
+    "titleProbing": "Test szybkości komputera",
+    "titleFailed": "Rozdzielanie na stemy nie powiodło się",
+    "setupDownload": "Rozdzielanie na stemy wymaga jednorazowego pobrania {size} ({variant}). Pliki zostaną w twoim folderze użytkownika i będą używane dla każdego utworu.",
+    "installAmount": "{done} z {total}",
+    "probeIntro": "Mierzenie czasu obu modeli rozdzielania na kilku sekundach utworu.",
+    "startingEngine": "Uruchamianie silnika",
+    "probeStep": "Model {step} z {steps}",
+    "bestQuality": "Najlepsza jakość",
+    "etaOnThisComputer": "{eta} na tym komputerze",
+    "bestQualityHint": "Czysta gitara i pianino. Gdy grasz na gitarze, klawisze i reszta zespołu zostają w miksie.",
+    "fast": "Szybki",
+    "fastHint": "Te same 6 stemów, ale mniej dokładnie: gitara, pianino i reszta przenikają się nawzajem, ciche pianino może zniknąć.",
+    "previewLabel": "Posłuchaj {seconds} s gitary:",
+    "previewBest": "najlepszy",
+    "previewFast": "szybki",
+    "editorWaits": "Edytor czeka, aż stemy będą gotowe (możesz to przerwać).",
+    "lowMemory": "Najprawdopodobniej komputerowi zabrakło pamięci.",
+    "lowMemoryAdvice": "Zamknij inne programy (gry, karty przeglądarki, programy DAW), aby zwolnić pamięć, i spróbuj ponownie.",
+    "keepsFullMix": "Utwór zachowuje pełny miks.",
+    "download": "Pobierz",
+    "start": "Rozpocznij",
+    "running": "Rozdzielanie na stemy",
+    "runningHint": "Stemy zastąpią pełny miks, gdy będą gotowe. Nie zamykaj edytora.",
+    "stopGuitarSplit": "Przerwij podział gitar",
+    "stopSplitting": "Przerwij rozdzielanie",
+    "thisSong": "Bez tytułu",
+    "queued": "Oczekiwanie na zakończenie poprzedniego podziału",
+    "saving": "Zapisywanie stemów",
+    "splittingGuitars": "Rozdzielanie gitar według partii · {percent} %",
+    "progress": "{percent} % · pozostało {remaining}",
+    "busyRunning": "Stemy utworu „{title}” wciąż powstają (pozostało {remaining}).",
+    "busySetup": "Trwa przygotowanie stemów utworu „{title}”.",
+    "added": "Dodano stemy do utworu „{title}”.",
+    "dropped": "Stemy utworu „{title}” odrzucono: utwór nie jest już otwarty.",
+    "guitarNotes": {
+      "stopped": "Podział gitar przerwano: gitary zostają na jednej ścieżce.",
+      "fewParts": "Gitary zostają na jednej ścieżce: utwór ma mniej niż dwie partie gitary z nutami.",
+      "noRoom": "Gitary zostają na jednej ścieżce: w utworze nie ma miejsca na więcej ścieżek audio.",
+      "failed": "Gitary zostają na jednej ścieżce: {error}",
+      "tracks": "Ścieżka gitary: {names}. | Ścieżki gitar: {names}. | Ścieżki gitar: {names}."
+    },
+    "unknownError": "Nieznany błąd",
+    "duration": {
+      "underMinute": "poniżej minuty",
+      "minutes": "ok. {minutes} min",
+      "hours": "ok. {hours} godz.",
+      "hoursMinutes": "ok. {hours} godz. {minutes} min"
+    },
+    "megabytes": "{value} MB",
+    "gigabytes": "{value} GB",
+    "errors": {
+      "missingStems": "Rozdzielanie nie zwróciło stemu {stems} | Rozdzielanie nie zwróciło stemów {stems} | Rozdzielanie nie zwróciło stemów {stems}",
+      "noGuitarTracks": "Podział gitar nie zwrócił ścieżek"
+    },
+    "notesSplit": {
+      "title": "Podział wg nut",
+      "titleFailed": "Podział wg nut nie powiódł się",
+      "keepsTrack": "Ścieżka „{track}” zostaje bez zmian.",
+      "running": "Dzielenie ścieżki „{track}” wg nut",
+      "runningHint": "Nowe ścieżki zastąpią ścieżkę „{track}”, gdy będą gotowe. Nie zamykaj edytora.",
+      "progress": "Dzielenie wg nut · {percent} %",
+      "saving": "Zapisywanie nowych ścieżek",
+      "added": "Ścieżkę „{track}” podzielono na: {names}.",
+      "dropped": "Podział ścieżki „{track}” odrzucono: tej ścieżki nie ma już w utworze."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "lanes": {
+    "sections": {
+      "audio": "Audio",
+      "parts": "Partie",
+      "lyrics": "Tekst",
+      "lights": "Światła"
+    },
+    "addTrack": "Dodaj ścieżkę",
+    "importPart": "Importuj partię",
+    "edit": "Edytuj",
+    "add": "Dodaj",
+    "trackFallback": "Ścieżka {n}",
+    "editTrack": "Edytuj ścieżkę",
+    "splitIntoStems": "Rozdziel na stemy",
+    "pickAudio": "Wybierz ścieżkę audio do pracy.",
+    "partFallback": "Partia {n}",
+    "partType": "Partia",
+    "partSubtitle": "{type} · {count} nuta | {type} · {count} nuty | {type} · {count} nut",
+    "instrumentTypes": {
+      "piano": "Pianino",
+      "guitar": "Gitara",
+      "bass": "Bas",
+      "drums": "Perkusja"
+    },
+    "editPart": "Edytuj partię",
+    "lyricsSubtitle": "{count} wers | {count} wersy | {count} wersów",
+    "editLyrics": "Edytuj tekst",
+    "splitByNotes": "Podziel wg nut",
+    "mergeTracks": "Scal ścieżki"
+  }
+}

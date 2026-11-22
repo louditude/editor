@@ -1,0 +1,20 @@
+{
+  "stemEngine": {
+    "install": {
+      "starting": "시작하는 중",
+      "installer": "준비 중 (최초 1회 설정)",
+      "python": "구성 요소 준비 중",
+      "engine": "트랙 분리 엔진 다운로드 중 ({variant})",
+      "verify": "거의 완료",
+      "bestModel": "최고 품질 모델 다운로드 중",
+      "fastModel": "빠른 모델 다운로드 중",
+      "ready": "준비 완료"
+    },
+    "variants": {
+      "nvidiaGpu": "NVIDIA GPU 가속",
+      "cpu": "CPU",
+      "appleSilicon": "Apple 실리콘 GPU",
+      "intelMac": "Intel Mac"
+    }
+  }
+}

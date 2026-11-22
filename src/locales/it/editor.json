@@ -1,0 +1,14 @@
+{
+  "editor": {
+    "errors": {
+      "noFileSelected": "Nessun file selezionato.",
+      "notAFile": "Non è un file.",
+      "notAProject": "Non è un progetto Louditude.",
+      "titleRequired": "Per salvare serve il titolo del progetto.",
+      "audioRequired": "Per salvare il progetto serve almeno una traccia audio con un file caricato.",
+      "manifestMissing": "Manca il file manifest.",
+      "manifestInvalid": "Il file manifest non è un JSON valido.",
+      "manifestNoMeta": "Nel manifest mancano metadati obbligatori."
+    }
+  }
+}

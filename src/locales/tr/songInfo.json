@@ -1,0 +1,65 @@
+{
+  "songInfo": {
+    "title": "Şarkı bilgileri",
+    "artist": "Sanatçı",
+    "songTitle": "Şarkı adı",
+    "album": "Albüm",
+    "year": "Yıl",
+    "length": "Süre",
+    "lengthHint": "Ses kanallarından ölçüldü: oyun şarkıyı burada bitirir",
+    "a4": "Kaydın A4 frekansı",
+    "a4Hint": "440 Hz'den {cents} sent fark. Her partisyon bunu kullanır; oyun, oyuncuya bunu korumak mı yoksa şarkıyı 440 Hz'e yeniden akort etmek mi istediğini sorar. Ondalık kullanılabilir, örn. 451,6",
+    "a4HintStandard": "Standart akort frekansı. Kaydın A4 değeri farklıysa onu yazın (ondalık kullanılabilir, örn. 451,6): oyun bu durumda oyuncuya bunu korumak mı yoksa şarkıyı 440 Hz'e yeniden akort etmek mi istediğini sorar",
+    "lengthValue": "{length} ({seconds} sn)",
+    "noAudioYet": "Henüz ses yok",
+    "credits": "Emeği geçenler",
+    "coverImage": "Kapak görseli",
+    "preview": {
+      "heading": "Önizleme sesi",
+      "help": "Projenin sesinden ya da yüklenen bir MP3 dosyasından 30 saniyelik bir önizleme kesin. Başlangıç varsayılan olarak ilk nakarattır; kaydırıcıyla ya da oynatıcıyla ayarlayın.",
+      "source": "Önizleme kaynağı",
+      "uploadSource": "Önizleme kaynağı (MP3)",
+      "mixOfAllTracks": "Tüm kanalların miksi ({count}) | Tüm kanalların miksi ({count})",
+      "uploadMp3": "MP3 yükle…",
+      "useCurrentTime": "Şu anki zamanı kullan",
+      "startInfo": "Önizleme başlangıcı: {start} sn (klip uzunluğu {length} sn)",
+      "generate": "Önizleme oluştur",
+      "remove": "Önizlemeyi kaldır",
+      "status": {
+        "uploadToCreate": "Önizleme oluşturmak için bir MP3 yükleyin.",
+        "mixing": "Şarkının kanalları karıştırılıyor…",
+        "noChorus": "İşaretli nakarat yok — şarkının üçte birinden başlanıyor.",
+        "startAtChorus": "Başlangıç ilk nakarata ayarlandı.",
+        "prepareFailed": "Şarkının sesi hazırlanamadı.",
+        "existing": "Mevcut bir önizleme var. Değiştirmek için yeniden oluşturun.",
+        "chooseMp3": "Lütfen bir MP3 dosyası seçin.",
+        "mustBeMp3": "Önizleme kaynağı bir MP3 dosyası olmalı.",
+        "needsWebAudio": "Önizleme için Web Audio desteği gerekir.",
+        "processing": "Kaynak ses işleniyor…",
+        "empty": "Ses dosyası boş görünüyor.",
+        "playToChoose": "Önizleme başlangıcını seçmek için yüklenen sesi oynatın.",
+        "readFailed": "Ses dosyası okunamadı.",
+        "startSet": "Önizleme başlangıcı {start} sn olarak ayarlandı.",
+        "pickSourceFirst": "Önce bir önizleme kaynağı seçin.",
+        "generating": "Önizleme oluşturuluyor…",
+        "ready": "Önizleme hazır. Aşağıda dinleyebilirsiniz; Kaydet onu korur.",
+        "generateFailed": "Önizleme oluşturulamadı.",
+        "removed": "Önizleme kaldırıldı. Değişikliği korumak için kaydedin."
+      }
+    },
+    "lengthWarnings": {
+      "unreadable": "“{name}” ses kanalı okunamadı ({error}).",
+      "unknownError": "bilinmeyen hata",
+      "notMeasured": "Şarkının süresi sesten ölçülemedi: olduğu gibi bırakıldı.",
+      "tracksDiffer": "Ses kanallarının uzunlukları farklı ({list}): şarkı en uzun olanla biter.",
+      "notesAfterEnd": "“{part}” partisyonu: {from} zamanındaki {count} nota ses bittikten ({end}) sonra başlıyor; oyun şarkıyı ondan önce durdurur. Senkron noktalarını kontrol edin. | “{part}” partisyonu: {from} zamanından itibaren {count} nota ses bittikten ({end}) sonra başlıyor; oyun şarkıyı bunlardan önce durdurur. Senkron noktalarını kontrol edin.",
+      "beforeStart": "{count} nota veya söz hecesi 0:00’dan, yani sesin başladığı yerden önce duruyor. Geri getirmek için ilk senkron noktasını sağa sürükleyin. | {count} nota veya söz hecesi 0:00’dan, yani sesin başladığı yerden önce duruyor. Geri getirmek için ilk senkron noktasını sağa sürükleyin."
+    },
+    "findCover": {
+      "button": "Kapak bul",
+      "found": "“{album}” albümünün kapağı. Korumak için kaydedin.",
+      "noCover": "“{album}” albümü bulundu ama kapağı yok.",
+      "notFound": "“{artist} – {title}” için hiçbir şey bulunamadı."
+    }
+  }
+}

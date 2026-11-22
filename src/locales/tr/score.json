@@ -1,0 +1,12 @@
+{
+  "score": {
+    "errors": {
+      "notLoaded": "Nota dosyası yüklenmedi",
+      "unavailable": "Nota dosyası yüklenemedi ya da tickCache kullanılamıyor",
+      "trackNotFound": "Kanal {n} bulunamadı",
+      "tracksNotFound": "Kanallar bulunamadı: {list}",
+      "loadTimeout": "Nota dosyası yüklenirken zaman aşımı (30 sn)",
+      "loadFailed": "Nota dosyası yüklenemedi: {error}"
+    }
+  }
+}

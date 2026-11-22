@@ -1,0 +1,16 @@
+{
+  "songsterr": {
+    "progress": {
+      "coverAndAlbum": "封面和專輯",
+      "loadingScore": "正在載入樂譜",
+      "part": "聲部 {index}/{count}：{name}",
+      "fittingBars": "正在將小節對齊錄音",
+      "cuttingPreview": "正在剪輯試聽片段"
+    },
+    "errors": {
+      "nothingPrepared": "從 Songsterr 匯入：沒有準備任何內容",
+      "noParts": "從 Songsterr 匯入：未選擇任何聲部",
+      "trackNotInScore": "聲部「{name}」：在樂譜中找不到音軌"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "header": {
+    "product": "Editor",
+    "editSongInfo": "Modifica info del brano",
+    "new": "Nuovo",
+    "open": "Apri",
+    "songInfo": "Info brano",
+    "checklist": "Checklist",
+    "save": "Salva",
+    "untitledSong": "Brano senza titolo"
+  }
+}

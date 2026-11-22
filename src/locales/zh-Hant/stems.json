@@ -1,0 +1,71 @@
+{
+  "stems": {
+    "title": "分離音軌",
+    "titleInstalling": "正在準備音軌分離",
+    "titleProbing": "正在測試這台電腦",
+    "titleFailed": "音軌分離失敗",
+    "setupDownload": "分離音軌需要一次性下載 {size}（{variant}）。檔案會存放在您的使用者資料夾，所有歌曲都會使用。",
+    "installAmount": "{done} / {total}",
+    "probeIntro": "正在用歌曲中的幾秒鐘測試兩種分離模型的速度。",
+    "startingEngine": "正在啟動引擎",
+    "probeStep": "模型 {step} / {steps}",
+    "bestQuality": "最佳品質",
+    "etaOnThisComputer": "這台電腦：{eta}",
+    "bestQualityHint": "吉他和鋼琴很乾淨。吉他手演奏時，鍵盤和樂團的其他部分會留在混音中。",
+    "fast": "快速",
+    "fastHint": "同樣是 6 條分軌，但較粗糙：吉他、鋼琴和其他部分會互相滲入，小聲的鋼琴可能會消失。",
+    "previewLabel": "試聽 {seconds} 秒的吉他：",
+    "previewBest": "最佳",
+    "previewFast": "快速",
+    "editorWaits": "編輯器會等到分軌完成（您可以停止）。",
+    "lowMemory": "很可能是電腦記憶體不足。",
+    "lowMemoryAdvice": "請關閉其他程式（遊戲、瀏覽器分頁、DAW）以釋放記憶體，然後再試一次。",
+    "keepsFullMix": "歌曲保留完整混音。",
+    "download": "下載",
+    "start": "開始",
+    "running": "正在分離音軌",
+    "runningHint": "分軌完成後會取代完整混音。請保持編輯器開啟。",
+    "stopGuitarSplit": "停止分離吉他",
+    "stopSplitting": "停止分離",
+    "thisSong": "這首歌曲",
+    "queued": "正在等待上一次分離完成",
+    "saving": "正在儲存分軌",
+    "splittingGuitars": "正在依聲部分離吉他 · {percent}%",
+    "progress": "{percent}% · 剩餘{remaining}",
+    "busyRunning": "「{title}」的分軌仍在製作中（剩餘{remaining}）。",
+    "busySetup": "正在為「{title}」準備分軌。",
+    "added": "已將分軌加入「{title}」。",
+    "dropped": "「{title}」的分軌已捨棄：這首歌曲已不再開啟。",
+    "guitarNotes": {
+      "stopped": "吉他分離已停止：吉他保留在同一條音軌。",
+      "fewParts": "吉他保留在同一條音軌：這首歌曲有音符的吉他聲部少於兩個。",
+      "noRoom": "吉他保留在同一條音軌：這首歌曲已沒有空間再加音軌。",
+      "failed": "吉他保留在同一條音軌：{error}",
+      "tracks": "吉他音軌：{names}。"
+    },
+    "unknownError": "未知錯誤",
+    "duration": {
+      "underMinute": "不到一分鐘",
+      "minutes": "約 {minutes} 分鐘",
+      "hours": "約 {hours} 小時",
+      "hoursMinutes": "約 {hours} 小時 {minutes} 分鐘"
+    },
+    "megabytes": "{value} MB",
+    "gigabytes": "{value} GB",
+    "errors": {
+      "missingStems": "音軌分離沒有傳回這些分軌：{stems}",
+      "noGuitarTracks": "吉他分離沒有傳回任何音軌"
+    },
+    "notesSplit": {
+      "title": "依音符分離",
+      "titleFailed": "依音符分離失敗",
+      "keepsTrack": "「{track}」維持原樣。",
+      "running": "正在依音符分離「{track}」",
+      "runningHint": "新的音軌完成後會取代「{track}」。請保持編輯器開啟。",
+      "progress": "正在依音符分離 · {percent}%",
+      "saving": "正在儲存新的音軌",
+      "added": "「{track}」已分離成：{names}。",
+      "dropped": "「{track}」的分離已捨棄：這條音軌已不在歌曲中。"
+    }
+  }
+}

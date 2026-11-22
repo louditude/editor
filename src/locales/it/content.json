@@ -1,0 +1,16 @@
+{
+  "content": {
+    "clearSync": {
+      "title": "Rimuovere tutti i punti di sincronia?",
+      "text": "Il punto di sincronia viene rimosso e note, movimenti, testo legato allo spartito, blocchi di luce e cambi di preset tornano dove li aveva messi lo spartito. L’operazione non si può annullare. | Tutti i {count} punti di sincronia vengono rimossi e note, movimenti, testo legato allo spartito, blocchi di luce e cambi di preset tornano dove li aveva messi lo spartito. L’operazione non si può annullare.",
+      "keep": "Tienilo | Tienili",
+      "confirm": "Azzera sincronia"
+    },
+    "notices": {
+      "pickPartFirst": "Prima scegli una parte: cliccala in {section}. La sincronia allinea le sue note all’audio, quindi riproduci il brano e ascolta entrambi.",
+      "syncPointBlocked": "Un punto di sincronia non può superare quelli vicini: è tornato indietro.",
+      "syncPointGap": "I punti di sincronia restano ad almeno {ms} ms l’uno dall’altro.",
+      "syncPointZero": "Il primo punto di sincronia si ferma qui: più a sinistra, una nota o il testo finirebbero prima di 0:00."
+    }
+  }
+}

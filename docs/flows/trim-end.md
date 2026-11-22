@@ -18,7 +18,7 @@ related:
   - formats/lighting.md
   - flows/sync-points.md
   - architecture/project-store.md
-last_verified: 2026-11-13 @ 915441f (+ uncommitted)
+last_verified: 2026-11-20 @ 9147859 (+ uncommitted; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
 ---
 
 # Trim the End of a Song

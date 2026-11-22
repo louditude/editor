@@ -1,0 +1,24 @@
+{
+  "importPart": {
+    "title": "파트 가져오기",
+    "scoreFile": "악보 파일 (GP, GP5, GPX, GP3, GP4, MusicXML)",
+    "trackFallback": "트랙 {n}",
+    "hideDynamics": "악보에서 셈여림표 숨기기 (p, mf, f…)",
+    "continue": "계속",
+    "errors": {
+      "wrongMusicXml": "잘못된 MusicXML 파일",
+      "readMusicXmlFailed": "MusicXML 파일을 읽지 못했습니다",
+      "noTracks": "파일에서 트랙을 찾을 수 없습니다",
+      "parseFailed": "파일을 해석하지 못했습니다: {error}",
+      "importFailed": "파트를 가져오지 못했습니다: {error}"
+    },
+    "introFile": "곡의 노트(타브)가 담긴 Guitar Pro 또는 MusicXML 파일입니다. 체크한 각 트랙이 게임의 파트가 됩니다.",
+    "introTracks": "게임에서 연주할 트랙을 체크하세요. 보컬 트랙과 노트가 없는 트랙은 처음에 체크되어 있지 않습니다.",
+    "noNotes": "노트 없음",
+    "alreadyPart": "이미 파트로 있음",
+    "importCount": "파트 {count}개 가져오기",
+    "progress": "파트 {index}/{count}: {name}",
+    "type": "종류",
+    "bothHands": "양손"
+  }
+}

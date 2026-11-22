@@ -1,0 +1,17 @@
+{
+  "presetLane": {
+    "title": "Presety",
+    "blockCount": "{count} blok | {count} bloki | {count} bloków",
+    "blocksPicked": "{count} blok | {count} bloki | {count} bloków",
+    "plays": "Preset",
+    "usePreset": "Użyj presetu {name} w wybranych blokach",
+    "split": "Podziel",
+    "splitHint": "Podziel w miejscu kursora (S)",
+    "remove": "Usuń",
+    "removeHint": "Poprzedni blok gra dalej w jego czasie (Delete)",
+    "nothingToSplit": "Pod kursorem nie ma bloku presetu do podzielenia.",
+    "atSections": "Przełączenie na początku każdej sekcji utworu (Intro, Verse, Chorus…): każde zachowuje preset, który tam gra",
+    "atSectionsDone": "{count} nowe przełączenie na początku sekcji utworu. | {count} nowe przełączenia na początku sekcji utworu. | {count} nowych przełączeń na początku sekcji utworu.",
+    "atSectionsNone": "Brak nowych przełączeń: każda sekcja już zaczyna się od przełączenia."
+  }
+}

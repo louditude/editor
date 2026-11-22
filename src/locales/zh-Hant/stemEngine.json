@@ -1,0 +1,20 @@
+{
+  "stemEngine": {
+    "install": {
+      "starting": "正在啟動",
+      "installer": "正在準備（一次性設定）",
+      "python": "正在準備元件",
+      "engine": "正在下載音軌分離器（{variant}）",
+      "verify": "快完成了",
+      "bestModel": "正在下載最佳品質模型",
+      "fastModel": "正在下載快速模型",
+      "ready": "就緒"
+    },
+    "variants": {
+      "nvidiaGpu": "NVIDIA GPU 加速",
+      "cpu": "CPU",
+      "appleSilicon": "Apple 晶片 GPU",
+      "intelMac": "Intel Mac"
+    }
+  }
+}

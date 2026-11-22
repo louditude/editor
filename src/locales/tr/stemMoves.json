@@ -1,0 +1,11 @@
+{
+  "stemMoves": {
+    "hint": "Ayırma bir enstrümanı başka biriyle karıştırabilir. Şarkıda olmayanı işaretleyin: ona kanal verilmez ve sesi seçtiğiniz yere gider.",
+    "no": {
+      "guitar": "Bu şarkıda gitar yok",
+      "bass": "Bu şarkıda bas yok",
+      "piano": "Bu şarkıda piyano yok"
+    },
+    "moveTo": "Sesini şuraya taşı"
+  }
+}

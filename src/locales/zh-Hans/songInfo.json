@@ -52,7 +52,8 @@
       "unknownError": "未知错误",
       "notMeasured": "歌曲长度无法从音频中测量：它保持原样。",
       "tracksDiffer": "音轨长度不同 ({list})：歌曲以最长的一首结束。",
-      "notesAfterEnd": "“{part}”声部：{count} 音符从 {from} 开始，音频结束后（{end}），游戏停止它们之前的歌曲。检查同步点。"
+      "notesAfterEnd": "“{part}”声部：{count} 音符从 {from} 开始，音频结束后（{end}），游戏停止它们之前的歌曲。检查同步点。",
+      "beforeStart": "0:00（音频开始处）之前有 {count} 个音符或歌词音节。把第一个同步点向右拖即可移回。"
     },
     "findCover": {
       "button": "寻找封面",

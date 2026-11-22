@@ -8,7 +8,9 @@
     },
     "notices": {
       "pickPartFirst": "Choisissez d’abord une partie : cliquez dessus dans {section}. La synchro aligne ses notes sur l’audio, alors lancez le morceau et écoutez les deux.",
-      "syncPointBlocked": "Un point de synchro ne peut pas dépasser ses voisins : il est revenu en place."
+      "syncPointBlocked": "Un point de synchro ne peut pas dépasser ses voisins : il est revenu en place.",
+      "syncPointGap": "Les points de synchro restent à au moins {ms} ms les uns des autres.",
+      "syncPointZero": "Le premier point de synchro s’arrête ici : plus à gauche, une note ou les paroles passeraient avant 0:00."
     }
   }
 }

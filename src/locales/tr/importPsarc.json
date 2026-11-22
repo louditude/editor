@@ -1,0 +1,22 @@
+{
+  "importPsarc": {
+    "title": "PSARC içe aktar",
+    "stepFile": "1. Dosya seç",
+    "stepSong": "2. Şarkı seç",
+    "chooseFile": ".psarc dosyası seç",
+    "loadedEntries": "{n} girdi yüklendi. | {n} girdi yüklendi.",
+    "selectSong": "Arşivden bir şarkı seçin.",
+    "noSongs": "Şarkı bulunamadı.",
+    "splitStems": "Miksi stem'lere ayır (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "Gitarları partisyona göre ayır ({parts})",
+    "cutSilence": "Müzikten önceki sessizliği kes (önerilen)",
+    "startBeatShift": "Başlangıç vuruşu kaydırma (vuruş, 0 = otomatik)",
+    "import": "İçe aktar",
+    "errors": {
+      "loadFile": "PSARC dosyası yüklenemedi",
+      "gameArchive": "Bu dosya bir oyun kurulumunun parçasıdır, şarkı değildir ve içe aktarılamaz.",
+      "readSongList": "Şarkı listesi okunamadı",
+      "loadSongData": "Şarkı verileri yüklenemedi"
+    }
+  }
+}

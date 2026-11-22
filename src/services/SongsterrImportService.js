@@ -166,7 +166,6 @@ export async function importSongsterr({
       audioFile,
       mp3Blob: audioFile,
       cutSilence: false,
-      twoFilesMode: false,
     });
   }
 

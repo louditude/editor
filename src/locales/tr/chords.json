@@ -1,0 +1,27 @@
+{
+  "chords": {
+    "found": {
+      "title": "Notalardan bulunan akorlar",
+      "intro": "Nota dosyasının akor adı vermediği yerlerde editör akorları notalardan çıkardı:",
+      "changes": "{n} akor değişimi. | {n} akor değişimi.",
+      "accuracy": "Bulunan akorlar yaklaşık beşte dört oranında doğrudur; genişletilmiş akorlar daha sade çıkar (Cadd9 yerine C).",
+      "writtenStay": "Nota dosyasında yazılı {n} akor adı her durumda kalır. | Nota dosyasında yazılı {n} akor adı her durumda kalır.",
+      "question": "Bulunan akorlar oyunculara gösterilsin mi? Gitarlar onları çaldıkları şekillerle, klavye ise duyulduğu gibi gösterir. Bunu daha sonra Şarkı bilgileri penceresinde değiştirebilirsiniz.",
+      "keep": "Oyunculara göster",
+      "remove": "Gösterme"
+    },
+    "songInfo": {
+      "heading": "Akor adları",
+      "help": "Gitar ve klavye partisyonları çalınan akoru gösterir. Nota dosyasında yazılı adlar korunur: klavye duyulan akoru, gitar çaldığı şekli gösterir; akort ya da kapo akoru kaydırıyorsa duyulan akor yanında durur (D Standart akortta “G (F)”). Nota dosyasının ad vermediği yerlerde editör akorları notalardan çıkarabilir. Değişiklikler hemen uygulanır.",
+      "counts": "Şu an: {written} tanesi nota dosyasında yazılı, {detected} tanesi notalardan bulundu.",
+      "find": "Akorları notalardan bul",
+      "removeFound": "Bulunan akorları kaldır",
+      "done": "Tamam: {written} yazılı, {detected} bulundu.",
+      "skipped": "{n} partisyon olduğu gibi bırakıldı: kanalı nota dosyasında yok. | {n} partisyon olduğu gibi bırakıldı: kanalları nota dosyasında yok."
+    },
+    "errors": {
+      "noScore": "Projede akorların okunacağı bir nota dosyası yok.",
+      "failed": "Akor adları güncellenemedi: {error}"
+    }
+  }
+}

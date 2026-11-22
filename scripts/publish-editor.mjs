@@ -22,6 +22,7 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 
+import { assertLightHasNoKeys } from './check-light-bundle.mjs';
 import { listPack, makePack, packDir } from './make-pack.mjs';
 import { root } from './pack-files.mjs';
 
@@ -382,7 +383,11 @@ async function publish(args) {
     const files = makePack(version);
 
     step('Light build');
-    if (channel === 'full') vueBuild(version, ['--dest', '.pack/light'], { EDITOR_PUBLIC_PATH: '/' });
+    if (channel === 'full') {
+      vueBuild(version, ['--dest', '.pack/light'], { EDITOR_PUBLIC_PATH: '/' });
+      // The public web editor carries no PSARC / SNG code (game ADR 0114).
+      assertLightHasNoKeys(path.join(root, '.pack', 'light'));
+    }
   } catch (error) {
     if (bumped) {
       fs.writeFileSync(path.join(root, 'package.json'), previousPkg);

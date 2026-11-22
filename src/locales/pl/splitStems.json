@@ -1,0 +1,11 @@
+{
+  "splitStems": {
+    "title": "Rozdziel na stemy",
+    "intro": "Rozdziela ścieżkę „{track}” na Drums, Bass, Vocals, Guitar, Piano i Other. Stemy zastępują tę ścieżkę, a każda partia zostaje przypisana do swojego stemu. Edytor czeka, aż będą gotowe (możesz to przerwać).",
+    "splitGuitars": "Rozdziel gitary według partii",
+    "splitGuitarsParts": "Rozdziel gitary według partii ({parts})",
+    "needsTwoGuitars": "Potrzebne są co najmniej dwie partie gitary z nutami: najpierw je zaimportuj („{action}”).",
+    "start": "Rozpocznij",
+    "thisTrack": "Bez nazwy"
+  }
+}

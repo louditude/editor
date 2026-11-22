@@ -1,0 +1,14 @@
+{
+  "splitByNotes": {
+    "title": "Separa per note",
+    "intro": "Separa «{track}» in una traccia per ogni parte, in base alle note delle parti: il suono che corrisponde alle note di una parte va nella sua traccia. Spunta le parti che suonano in questa traccia.",
+    "links": "Poi ogni parte spuntata suona sulla propria nuova traccia; qualsiasi altra parte che suonava su questa traccia suona su tutte quelle nuove.",
+    "pickTwo": "Spunta almeno due parti.",
+    "result": "Questa traccia diventa {count} traccia. | Questa traccia diventa {count} tracce.",
+    "fewParts": "Servono almeno due parti di chitarra, basso o piano con note: prima importale ({action}).",
+    "noRoom": "Il gioco riproduce al massimo {max} tracce audio: questo brano non ha spazio per un’altra. Prima unisci o elimina una traccia.",
+    "how": "Funziona meglio su una traccia che contiene solo questi strumenti (uno stem da {action}) quando le note sono a tempo con la registrazione. Le parti di batteria non vengono usate.",
+    "rest": "Il suono che non corrisponde alle note di nessuna parte riceve una traccia propria se c’è spazio; altrimenti viene distribuito tra le nuove tracce.",
+    "start": "Separa"
+  }
+}

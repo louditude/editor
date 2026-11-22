@@ -1,0 +1,73 @@
+{
+  "errors": {
+    "songsterr": {
+      "notFound": "Songsterr: 404 {url}",
+      "httpError": "Songsterr: HTTP {status} {url}",
+      "requestFailed": "Songsterr: richiesta non riuscita {url}",
+      "emptyLink": "Link di Songsterr vuoto",
+      "badLink": "Impossibile interpretare il link di Songsterr: {link}",
+      "noNotation": "Songsterr: nessuna notazione per la traccia {track}",
+      "noTracks": "Nessuna traccia selezionata",
+      "clipNotFound": "Clip non trovata in questo brano",
+      "noBarGrid": "La clip non ha una griglia delle battute utilizzabile",
+      "tracksDoNotFit": "Le tracce {tracks} hanno accordature o capotasti diversi e non possono formare una sola parte"
+    },
+    "ffmpeg": {
+      "notZip": "ffmpeg: il download non è uno zip",
+      "zipCompression": "ffmpeg: compressione zip non supportata {method}",
+      "noBinary": "ffmpeg: nessun eseguibile ffmpeg nel download",
+      "noBuild": "ffmpeg: nessuna build per {platform}",
+      "httpError": "ffmpeg: HTTP {status}",
+      "checksum": "ffmpeg: il download non corrisponde al suo checksum",
+      "missing": "FFmpeg non è installato (Importa da Songsterr > Installa, oppure ffmpeg nel PATH)",
+      "failed": "ffmpeg è terminato con il codice {code}: {detail}"
+    },
+    "ytDlp": {
+      "noBuild": "yt-dlp: nessuna build per la piattaforma {platform}",
+      "httpError": "yt-dlp: HTTP {status}",
+      "missing": "yt-dlp non trovato. Riprova l’importazione: l’editor lo scarica da solo.",
+      "downloadFailed": "Impossibile scaricare yt-dlp: {detail}. Controlla la connessione e riprova.",
+      "cannotStart": "yt-dlp è stato scaricato ma non si avvia su questo computer: {detail}",
+      "noFfmpeg": "FFmpeg non è installato: senza di esso yt-dlp non può creare un mp3 (Importa da Songsterr > Installa, oppure ffmpeg nel PATH)",
+      "failed": "yt-dlp è terminato con il codice {code}. {detail}",
+      "failedNoDetail": "yt-dlp è terminato con il codice {code}.",
+      "forbidden": "yt-dlp è terminato con il codice {code}. {detail} Sembra un errore 403: riprova con i cookie del browser (finestra di importazione: cookie di YouTube; CLI: --cookies firefox).",
+      "forbiddenNoDetail": "yt-dlp è terminato con il codice {code}. Sembra un errore 403: riprova con i cookie del browser (finestra di importazione: cookie di YouTube; CLI: --cookies firefox)."
+    },
+    "stemEngine": {
+      "gpuTooOld": "La GPU {gpu} è troppo vecchia per la separazione: viene usata la CPU.",
+      "oldDriver": "Aggiorna il driver NVIDIA ({driver} è più vecchio di {minDriver}) per separare con {gpu}; per ora viene usata la CPU.",
+      "unsupported": "La separazione degli stem non è disponibile su {platform}.",
+      "downloadFailed": "Impossibile scaricare {file}:\n{details}",
+      "noUvBuild": "Nessuna build di uv per {platform}",
+      "uvUnpackFailed": "Impossibile estrarre uv: {detail}",
+      "uvMissing": "Eseguibile uv mancante nel suo archivio",
+      "ffmpegMissing": "ffmpeg manca nei pacchetti del motore",
+      "uvFailed": "{command} non riuscito:\n{detail}",
+      "notInstalled": "Il motore degli stem non è installato.",
+      "crashed": "il motore degli stem si è chiuso in modo anomalo (0xC0000005, spesso per memoria insufficiente)",
+      "exited": "il motore degli stem è terminato con il codice {code}",
+      "noFfmpeg": "FFmpeg non trovato. Installalo e assicurati che `ffmpeg` sia nel PATH.",
+      "alreadyInstalling": "L’installazione del motore degli stem è già in corso.",
+      "invalidAudio": "Buffer audio non valido",
+      "unknownJob": "Operazione sugli stem sconosciuta",
+      "stemsFirst": "Prima separa il brano in stem",
+      "twoGuitarParts": "Per separare la chitarra servono almeno due parti di chitarra",
+      "twoParts": "Per separare in base alle note servono almeno due parti"
+    },
+    "psarc": {
+      "invalidMagic": "Magic PSARC non valido: atteso {expected}, trovato {got}",
+      "compression": "Compressione non supportata: {method}",
+      "tocDecryption": "Decrittazione del TOC del PSARC non riuscita.",
+      "noSng": "Nessuna voce SNG nel PSARC",
+      "noManifestForSong": "Nessuna voce manifest per songKey {songKey}",
+      "noManifestForIdentifier": "Nessuna voce manifest per l’identificatore {identifier}",
+      "noTracksProduced": "Nessuna traccia prodotta dal PSARC",
+      "invalidXml": "XML di Rocksmith non valido: manca la radice song"
+    },
+    "sng": {
+      "tooSmall": "File SNG troppo piccolo: deve avere almeno 8 byte",
+      "invalidMagic": "File SNG non valido: magic number atteso {expected}, trovato {got}"
+    }
+  }
+}

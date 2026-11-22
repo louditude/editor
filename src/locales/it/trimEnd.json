@@ -1,0 +1,28 @@
+{
+  "trimEnd": {
+    "title": "Taglia la fine",
+    "intro": "Il brano finirà al tempo qui sotto: ogni traccia audio viene tagliata lì, e note, testo, cambi di preset, cambi di luce, battute e punti di sincronia successivi vengono rimossi. La durata del brano diventa questo tempo.",
+    "length": "Durata attuale del brano: {length}",
+    "measuring": "Misurazione della durata del brano…",
+    "end": "Nuova fine (m:ss,ss)",
+    "fade": "Fade out (secondi)",
+    "cut": "Verranno tagliati {cut} dalla fine.",
+    "removed": "Elementi rimossi dopo la nuova fine: {items}.",
+    "nothingElse": "Dopo non c’è nient’altro di temporizzato: viene tagliato solo l’audio.",
+    "items": {
+      "notes": "{count} nota ({parts}) | {count} note ({parts})",
+      "lyricLines": "{count} riga del testo | {count} righe del testo",
+      "presetChanges": "{count} cambio di preset | {count} cambi di preset",
+      "lightBlocks": "{count} blocco di luce | {count} blocchi di luce",
+      "bars": "{count} battuta | {count} battute",
+      "syncPoints": "{count} punto di sincronia | {count} punti di sincronia"
+    },
+    "noUndo": "Il taglio non si può annullare. Il file del brano cambia solo quando lo salvi.",
+    "invalidEnd": "Scrivi un tempo tra {min} e {max}, come 3:41,50, oppure in secondi.",
+    "invalidFade": "Da 0 a {max} secondi.",
+    "notMeasured": "Impossibile misurare la durata del brano dall’audio.",
+    "trim": "Taglia",
+    "changed": "Le tracce audio sono cambiate durante il taglio: non è stato tagliato nulla.",
+    "failed": "Impossibile tagliare il brano"
+  }
+}

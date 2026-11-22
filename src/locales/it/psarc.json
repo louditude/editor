@@ -1,0 +1,16 @@
+{
+  "psarc": {
+    "progress": {
+      "readingSong": "Lettura del brano",
+      "convertingAudio": "Conversione dell’audio",
+      "readingTones": "Lettura dei preset",
+      "buildingNotation": "Creazione della notazione",
+      "importingTrack": "Importazione di {name} ({index} di {count})",
+      "readingLyrics": "Lettura del testo"
+    },
+    "errors": {
+      "noRawBytes": "Byte grezzi del PSARC non disponibili",
+      "noTracksInGp5": "Nessuna traccia trovata nel file GP5"
+    }
+  }
+}

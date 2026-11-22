@@ -1,0 +1,45 @@
+{
+  "presetChain": {
+    "presetJson": "프리셋 JSON",
+    "presetJsonHint": "직렬화된 프리셋 체인 JSON",
+    "rawJson": "원본 JSON",
+    "invalidJson": "잘못된 JSON: {error}",
+    "fixJson": "JSON을 고치거나 올바른 프리셋을 붙여넣으세요",
+    "bypass": "바이패스",
+    "synthNotEditable": "신스: {id} (파라미터 편집 불가)",
+    "unknownEffect": "알 수 없는 이펙트: {id}",
+    "synthName": "신스: {id}",
+    "unknownName": "알 수 없음: {id}",
+    "addEffect": "이펙트 추가",
+    "units": {
+      "percent": "{value}%",
+      "decibel": "{value} dB",
+      "hertz": "{value} Hz",
+      "milliseconds": "{value} ms"
+    },
+    "keysSound": "사운드",
+    "keysHint": "게임의 건반 프리셋 중 하나입니다: 악기와 이펙트, 음량은 Grand Piano와 같습니다. ▶ 버튼으로 짧은 미리 듣기를 재생합니다.",
+    "keysCustomHint": "내 프리셋: 게임의 프리셋 편집기에서 ‘텍스트로 복사’를 사용한 다음 여기에 붙여넣으세요.",
+    "keysOwn": "내 프리셋",
+    "keysCustom": "사용자 지정",
+    "toneSound": "사운드",
+    "tonePick": "프리셋 선택",
+    "toneCustom": "사용자 지정",
+    "toneHint": "기본 제공 프리셋 중 하나입니다: 앰프, 캐비닛, 이펙트. 아래 이펙트를 바꿔 나만의 프리셋으로 만드세요.",
+    "toneCustomHint": "직접 만들거나 수정한 프리셋입니다. 기본 제공 프리셋을 선택하면 거기서 다시 시작합니다.",
+    "toneEmptyHint": "아직 프리셋이 없습니다: 게임은 플레이어의 기본 프리셋을 사용합니다. 하나를 선택해 거기서 시작하세요.",
+    "playPreview": "미리 듣기",
+    "stopPreview": "정지",
+    "families": {
+      "Pianos": "피아노",
+      "ElectricPianos": "일렉트릭 피아노",
+      "Organs": "오르간",
+      "StringsChoir": "스트링 & 콰이어",
+      "Pads": "패드",
+      "Brass": "브라스",
+      "Leads": "리드",
+      "Bass": "베이스",
+      "BellsMallets": "벨 & 말렛"
+    }
+  }
+}

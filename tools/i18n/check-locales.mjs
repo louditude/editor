@@ -3,9 +3,10 @@
  *
  * - every language has English's keys (missing ones are listed: the editor shows English for them) and no others;
  * - a message keeps English's `{placeholders}`, and a plural message has the language's number of forms
- *   (one | other; uk / ru one | few | many: src/i18n/languages.js);
+ *   (one | other; uk / ru / pl one | few | many; ja / ko / zh one form: src/i18n/languages.js);
  * - every message compiles (vue-i18n syntax: a literal `@ { } | $` must be written `{'@'}`);
- * - every character is in Oswald Medium and Bold (the UI font; src/assets/fonts);
+ * - every character is in Oswald Medium and Bold (the UI font; src/assets/fonts), except CJK and Hangul, which the
+ *   system's fallback font draws (Oswald has none; the font stack ends in sans-serif);
  * - the main process's English (electron/shell-texts.cjs) equals src/locales/en/shell.json;
  * - the updater's texts (shell/locales/<lang>.json) have English's keys and placeholders;
  * - translator notes (src/locales/context) point at existing keys.
@@ -19,8 +20,8 @@ import { baseCompile } from "@intlify/message-compiler";
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const LANGUAGES = ["en", "es", "de", "fr", "uk", "pt", "ja", "zh-Hans", "ru"];
-const PLURAL_FORMS = { en: 2, de: 2, es: 2, fr: 2, uk: 3, ru: 3, pt: 2, ja: 1, "zh-Hans": 1 };
+const LANGUAGES = ["en", "es", "de", "fr", "it", "uk", "pl", "tr", "pt", "ja", "ko", "zh-Hans", "zh-Hant", "ru"];
+const PLURAL_FORMS = { en: 2, de: 2, es: 2, fr: 2, it: 2, uk: 3, ru: 3, pl: 3, tr: 2, pt: 2, ja: 1, ko: 1, "zh-Hans": 1, "zh-Hant": 1 };
 const strict = process.argv.includes("--strict");
 
 const problems = [];
@@ -136,10 +137,14 @@ const fonts = ["Oswald-Medium.ttf", "Oswald-Bold.ttf"].map((name) => ({
   codepoints: fontCodepoints(path.join(root, "src", "assets", "fonts", name)),
 }));
 
+/** Hangul, CJK punctuation / kana / ideographs, full-width forms: drawn by the system's CJK font, not Oswald. */
+const SYSTEM_FONT_RANGES = [[0x1100, 0x11ff], [0x2e80, 0x9fff], [0xa960, 0xa97f], [0xac00, 0xd7ff], [0xf900, 0xfaff], [0xfe30, 0xfe4f], [0xff00, 0xffef]];
+
 function checkCharacters(where, text) {
   if (process.argv.includes("--no-fonts")) return;
   for (const char of String(text)) {
     const code = char.codePointAt(0);
+    if (SYSTEM_FONT_RANGES.some(([low, high]) => code >= low && code <= high)) continue;
     if (code < 0x20 || char === " ") continue;
     fonts.forEach((font) => {
       if (!font.codepoints.has(code)) {

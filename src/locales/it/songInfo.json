@@ -1,0 +1,65 @@
+{
+  "songInfo": {
+    "title": "Info brano",
+    "artist": "Artista",
+    "songTitle": "Titolo",
+    "album": "Album",
+    "year": "Anno",
+    "length": "Durata",
+    "lengthHint": "Misurata dalle tracce audio: il gioco termina il brano qui",
+    "a4": "A4 della registrazione",
+    "a4Hint": "{cents} cent rispetto a 440 Hz. Lo usano tutte le parti; il gioco chiede al giocatore se tenerlo o riaccordare il brano a 440 Hz. Decimali ammessi, es. 451,6",
+    "a4HintStandard": "Intonazione standard. Se la registrazione è diversa, scrivi il suo A4 (decimali ammessi, es. 451,6): il gioco chiederà al giocatore se tenerlo o riaccordare il brano a 440 Hz",
+    "lengthValue": "{length} ({seconds} s)",
+    "noAudioYet": "Ancora nessun audio",
+    "credits": "Crediti",
+    "coverImage": "Immagine di copertina",
+    "preview": {
+      "heading": "Anteprima audio",
+      "help": "Ricava un’anteprima di 30 secondi dall’audio del progetto o da un MP3 caricato. Di base l’inizio è sul primo ritornello; regolalo con il cursore o con il lettore.",
+      "source": "Fonte dell’anteprima",
+      "uploadSource": "Fonte dell’anteprima (MP3)",
+      "mixOfAllTracks": "Mix di tutte le tracce ({count}) | Mix di tutte le tracce ({count})",
+      "uploadMp3": "Carica MP3…",
+      "useCurrentTime": "Usa la posizione attuale",
+      "startInfo": "Inizio dell’anteprima: {start} s (durata della clip {length} s)",
+      "generate": "Genera anteprima",
+      "remove": "Rimuovi anteprima",
+      "status": {
+        "uploadToCreate": "Carica un MP3 per creare un’anteprima.",
+        "mixing": "Mix delle tracce del brano…",
+        "noChorus": "Nessun ritornello segnato — inizio a un terzo del brano.",
+        "startAtChorus": "Inizio impostato sul primo ritornello.",
+        "prepareFailed": "Impossibile preparare l’audio del brano.",
+        "existing": "C’è già un’anteprima. Generala di nuovo per sostituirla.",
+        "chooseMp3": "Scegli un file MP3.",
+        "mustBeMp3": "La fonte dell’anteprima deve essere un file MP3.",
+        "needsWebAudio": "L’anteprima richiede il supporto di Web Audio.",
+        "processing": "Elaborazione dell’audio di origine…",
+        "empty": "Il file audio sembra vuoto.",
+        "playToChoose": "Riproduci l’audio caricato per scegliere l’inizio dell’anteprima.",
+        "readFailed": "Impossibile leggere il file audio.",
+        "startSet": "Inizio dell’anteprima impostato a {start} s.",
+        "pickSourceFirst": "Prima scegli una fonte per l’anteprima.",
+        "generating": "Generazione dell’anteprima…",
+        "ready": "Anteprima pronta. Puoi ascoltarla qui sotto; salva per conservarla.",
+        "generateFailed": "Impossibile generare l’anteprima.",
+        "removed": "Anteprima rimossa. Salva per confermare la modifica."
+      }
+    },
+    "lengthWarnings": {
+      "unreadable": "Impossibile leggere l’audio «{name}» ({error}).",
+      "unknownError": "errore sconosciuto",
+      "notMeasured": "Impossibile misurare la durata del brano dall’audio: è rimasta com’era.",
+      "tracksDiffer": "Le tracce audio hanno durate diverse ({list}): il brano finisce con la più lunga.",
+      "notesAfterEnd": "Parte «{part}»: {count} nota da {from} inizia dopo la fine dell’audio ({end}), il gioco ferma il brano prima. Controlla i punti di sincronia. | Parte «{part}»: {count} note da {from} iniziano dopo la fine dell’audio ({end}), il gioco ferma il brano prima. Controlla i punti di sincronia.",
+      "beforeStart": "{count} nota o sillaba del testo è prima di 0:00, dove inizia l’audio. Trascina a destra il primo punto di sincronia per rimediare. | {count} note o sillabe del testo sono prima di 0:00, dove inizia l’audio. Trascina a destra il primo punto di sincronia per rimediare."
+    },
+    "findCover": {
+      "button": "Trova copertina",
+      "found": "Copertina dell’album «{album}». Salva per conservarla.",
+      "noCover": "Trovato l’album «{album}», ma senza copertina.",
+      "notFound": "Nessun risultato per «{artist} – {title}»."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "sheet": {
+    "errors": {
+      "fontNotLoaded": "音樂字型「{family}」尚未載入；樂譜會顯示成空白方框",
+      "pageEncoding": "樂譜頁面編碼失敗"
+    }
+  }
+}

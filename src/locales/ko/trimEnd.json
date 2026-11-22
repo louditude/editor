@@ -1,0 +1,28 @@
+{
+  "trimEnd": {
+    "title": "끝 자르기",
+    "intro": "곡이 아래 시간에서 끝납니다: 모든 오디오 트랙을 그 지점에서 자르고, 그 뒤의 노트, 가사, 프리셋 전환, 조명 큐, 마디, 싱크 포인트를 삭제합니다. 곡 길이는 이 시간이 됩니다.",
+    "length": "현재 곡 길이: {length}",
+    "measuring": "곡 길이를 재는 중…",
+    "end": "새 끝 시간 (m:ss.ss)",
+    "fade": "페이드아웃 (초)",
+    "cut": "끝에서 {cut}만큼 잘립니다.",
+    "removed": "새 끝 이후 삭제되는 항목: {items}.",
+    "nothingElse": "그 뒤에는 시간이 정해진 다른 항목이 없습니다: 오디오만 자릅니다.",
+    "items": {
+      "notes": "노트 {count}개 ({parts})",
+      "lyricLines": "가사 {count}줄",
+      "presetChanges": "프리셋 전환 {count}개",
+      "lightBlocks": "조명 블록 {count}개",
+      "bars": "{count}마디",
+      "syncPoints": "싱크 포인트 {count}개"
+    },
+    "noUndo": "자르기는 되돌릴 수 없습니다. 곡 파일은 저장할 때만 바뀝니다.",
+    "invalidEnd": "{min}에서 {max} 사이의 시간을 3:41.50처럼 입력하거나 초 단위로 입력하세요.",
+    "invalidFade": "0에서 {max}초까지.",
+    "notMeasured": "오디오에서 곡 길이를 잴 수 없습니다.",
+    "trim": "자르기",
+    "changed": "자르는 동안 오디오 트랙이 바뀌어서 아무것도 자르지 않았습니다.",
+    "failed": "곡을 자르지 못했습니다"
+  }
+}

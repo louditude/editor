@@ -8,7 +8,9 @@
     },
     "notices": {
       "pickPartFirst": "首先选择一个声部：在{section}中单击它。同步将其音符与音频对齐，因此播放歌曲并聆听两者。",
-      "syncPointBlocked": "同步点无法越过其邻居：它会返回。"
+      "syncPointBlocked": "同步点无法越过其邻居：它会返回。",
+      "syncPointGap": "同步点之间至少相隔 {ms} 毫秒。",
+      "syncPointZero": "第一个同步点停在这里：再往左，音符或歌词就会跑到 0:00 之前。"
     }
   }
 }

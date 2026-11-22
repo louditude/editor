@@ -1,0 +1,17 @@
+{
+  "presetLane": {
+    "title": "音色",
+    "blockCount": "{count} 個區塊",
+    "blocksPicked": "{count} 個區塊",
+    "plays": "使用",
+    "usePreset": "在選取的區塊中使用 {name}",
+    "split": "分割",
+    "splitHint": "在播放位置分割（S）",
+    "remove": "刪除",
+    "removeHint": "前一個區塊會延續到這段時間（Delete）",
+    "nothingToSplit": "播放位置下沒有可分割的音色區塊。",
+    "atSections": "在每個歌曲段落（Intro、Verse、Chorus……）設定切換點：每段保留該處正在使用的音色",
+    "atSectionsDone": "已在歌曲段落新增 {count} 個切換點。",
+    "atSectionsNone": "沒有新增切換點：每個段落都已經有切換點。"
+  }
+}

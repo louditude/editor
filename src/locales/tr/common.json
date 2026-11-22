@@ -1,0 +1,17 @@
+{
+  "common": {
+    "language": "Dil",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "ok": "Tamam",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "apply": "Uygula",
+    "back": "Geri",
+    "next": "İleri",
+    "done": "Bitti",
+    "retry": "Tekrar dene",
+    "yes": "Evet",
+    "no": "Hayır"
+  }
+}

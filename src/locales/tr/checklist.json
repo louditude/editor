@@ -1,0 +1,69 @@
+{
+  "checklist": {
+    "title": "Şarkı kontrol listesi",
+    "requiredDone": "{count} zorunlu adım tamam",
+    "hide": "Kontrol listesini gizle",
+    "optional": "opsiyonel",
+    "save": "Şarkıyı kaydet",
+    "saveHint": "Bir .sngzip dosyası yazar; onu oyunun Mods klasörüne koyun.",
+    "items": {
+      "info": {
+        "title": "Şarkı adı ve sanatçı",
+        "hint": "Oyunun şarkı listesi bunları gösterir; dosya da bunlara göre adlandırılır.",
+        "action": "Şarkı bilgilerini düzenle"
+      },
+      "audio": {
+        "title": "Ses",
+        "hint": {
+          "stems": "Her enstrüman için bir tane olmak üzere kanallarınız. Onları soldaki şeritlerde ekleyin, yeniden adlandırın ya da kaldırın.",
+          "split": "Şarkının tamamı tek dosyada. Notalar zamana oturunca (sonraki bir adım) editör onu enstrümanlara ayırır.",
+          "single": "Şarkının tamamı tek dosyada. Oyunda orijinal partisyon sizinkiyle birlikte çalar."
+        },
+        "action": "Ses kanalı ekle"
+      },
+      "parts": {
+        "title": "Nota dosyası",
+        "hint": "Şarkının notalarını (tab) içeren bir Guitar Pro veya MusicXML dosyası. Çalmak istediğiniz kanalları işaretleyin: her biri oyunda bir partisyon olur.",
+        "action": "Notaları içe aktar",
+        "actionMore": "Başka partisyon içe aktar"
+      },
+      "checkParts": {
+        "title": "Partisyonları kontrol edin",
+        "hint": "Editör her partisyona bir ad verdi, zorluğunu ve sesini seçti. Bunları değiştirmek için bir partisyonu açın.",
+        "hintNoParts": "Önce notaları içe aktarın: ardından her partisyon buradan açılabilir."
+      },
+      "link": {
+        "title": "Partisyonlar ve kanalları",
+        "hint": "Bir partisyonu çaldığınızda oyun onun kanallarını kısar; böylece kaydı değil kendinizi duyarsınız. Her partisyonun çaldığı kanalları seçin.",
+        "action": "Kanalları seç"
+      },
+      "sync": {
+        "title": "Notalar zamanında",
+        "hint": "Şarkıyı metronomla oynatın. Notaların kayıttan kaydığı bir vuruşta durdurun, {addSync} düğmesine basın ve yeşil işareti kayıtta duyulan vuruşun üzerine sürükleyin. İlk notadan başlayın, sonra notalar her yeniden kaydığında bir nokta daha ekleyin."
+      },
+      "split": {
+        "title": "Enstrümanlara ayırın",
+        "hint": "Editör davulu, bası, vokali, gitarları ve klavyeyi ayırır; böylece oyun çaldığınız partisyonu susturabilir. Gitarları notalarına göre ayırt eder: önce notaları senkronlayın.",
+        "hintDone": "Şarkı enstrümanlara ayrıldı. Her partisyon kendi kanalının üzerinde çalar.",
+        "hintAgain": "Ayırmadan sonra senkronu değiştirdiniz. Gitar kanalları notaları izlesin diye yeniden ayırın.",
+        "action": "Ayır",
+        "actionAgain": "Yeniden ayır"
+      },
+      "cover": {
+        "title": "Kapak ve önizleme",
+        "hint": "Şarkı listesi, şarkı seçiliyken kapağı gösterir ve önizlemeyi çalar. Önizleme yoksa editör kaydederken şarkıdan bir tane keser.",
+        "action": "Kapak ve önizleme ekle"
+      },
+      "lyrics": {
+        "title": "Şarkı sözleri",
+        "hint": "Şarkı boyunca gösterilen satırlar. Onları nota dosyasından, bir PSARC dosyasından ya da düz metinden içe aktarın.",
+        "action": "Sözleri düzenle"
+      },
+      "lights": {
+        "title": "Sahne ışıkları",
+        "hint": "Varsayılan olarak ışıklar vuruşla birlikte yanıp söner. Nakaratta ya da soloda renkleri değiştirmek için IŞIKLAR şeritlerini bloklara bölün.",
+        "action": "Işıkları göster"
+      }
+    }
+  }
+}

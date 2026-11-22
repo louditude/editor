@@ -1,0 +1,45 @@
+{
+  "presetChain": {
+    "presetJson": "JSON del preset",
+    "presetJsonHint": "Catena del preset serializzata in JSON",
+    "rawJson": "JSON grezzo",
+    "invalidJson": "JSON non valido: {error}",
+    "fixJson": "Correggi il JSON o incolla un preset valido",
+    "bypass": "Bypass",
+    "synthNotEditable": "Synth: {id} (parametri non modificabili)",
+    "unknownEffect": "Effetto sconosciuto: {id}",
+    "synthName": "Synth: {id}",
+    "unknownName": "Sconosciuto: {id}",
+    "addEffect": "Aggiungi effetto",
+    "units": {
+      "percent": "{value}%",
+      "decibel": "{value} dB",
+      "hertz": "{value} Hz",
+      "milliseconds": "{value} ms"
+    },
+    "keysSound": "Suono",
+    "keysHint": "Uno dei preset per tastiera del gioco: lo strumento e i suoi effetti, forte quanto il Grand Piano. ▶ riproduce una breve anteprima.",
+    "keysCustomHint": "Il tuo preset: nell’editor dei preset del gioco usa «Copia come testo» e incollalo qui.",
+    "keysOwn": "I tuoi",
+    "keysCustom": "Personalizzato",
+    "toneSound": "Suono",
+    "tonePick": "Scegli un preset",
+    "toneCustom": "Personalizzato",
+    "toneHint": "Uno dei preset di fabbrica: amplificatore, cassa ed effetti. Cambia gli effetti qui sotto per renderlo tuo.",
+    "toneCustomHint": "Un preset tuo o modificato. Scegli un preset di fabbrica per ripartire da quello.",
+    "toneEmptyHint": "Ancora nessun preset: il gioco usa il preset predefinito del giocatore. Scegline uno per partire da quello.",
+    "playPreview": "Ascolta",
+    "stopPreview": "Ferma",
+    "families": {
+      "Pianos": "Pianoforti",
+      "ElectricPianos": "Piani elettrici",
+      "Organs": "Organi",
+      "StringsChoir": "Archi e coro",
+      "Pads": "Pad",
+      "Brass": "Ottoni",
+      "Leads": "Lead",
+      "Bass": "Bassi",
+      "BellsMallets": "Campane e percussioni"
+    }
+  }
+}

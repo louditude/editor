@@ -32,7 +32,7 @@ related:
   - architecture/process-model.md
   - flows/sync-points.md
   - flows/lighting-authoring.md
-last_verified: 2026-11-18 @ 27abc2b (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced)
+last_verified: 2026-11-20 @ 9147859 (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
 ---
 
 # UI Theme, Layout & Song Checklist
@@ -108,4 +108,4 @@ Part colours, checked 2026-11-02 on the dev server in headless Chrome (Insignifi
 
 ## New language dependencies (2026-11-11)
 
-Vuetify built-in messages now include Portuguese, Japanese and Simplified Chinese (`pt`, `ja`, `zhHans`, registered as `zh-Hans`), in the shared language order. CJK glyph fallback/layout is not visually verified; styles/font files were not changed in this source-only task. See `architecture/localization.md`.
+Vuetify built-in messages now include Portuguese, Japanese and Simplified Chinese (`pt`, `ja`, `zhHans`, registered as `zh-Hans`), and since 2026-11-19 Italian, Polish, Turkish, Korean and Traditional Chinese (`it`, `pl`, `tr`, `ko`, `zhHant` as `zh-Hant`), in the shared language order. Korean wraps between words (`:lang(ko) { word-break: keep-all }`, `src/styles/louditude.css`); CJK and Hangul come from the system font after Oswald. CJK glyph fallback/layout is not visually verified; styles/font files were not changed in this source-only task. See `architecture/localization.md`.

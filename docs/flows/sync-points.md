@@ -6,6 +6,7 @@ code:
   - src/components/AppContent.vue
   - src/composables/useWaveform.js
   - src/utils/timeScaling.js
+  - src/utils/syncPointLimits.js
   - src/services/psarc-sync-points.js
   - src/services/start-beat-shift.js
   - src/components/Modals/StartBeatShift.vue
@@ -16,7 +17,7 @@ related:
   - formats/notes-json.md
   - formats/sngzip.md
   - testing/psarc-verify.md
-last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
+last_verified: 2026-11-20 @ 9147859 (+ uncommitted light blocks, preset lanes and song sections; the sync point limits, game T-355; the beat grid no longer holds the first point)
 ---
 
 # Sync Points & Start-Beat Shift
@@ -39,21 +40,40 @@ Imported notes are timed by the score's tempo map; the audio rarely matches it e
 ## Manual workflow (`AppContent.vue`)
 
 1. Pick a part (its lane in PARTS) and play: the part's preview sounds with the audio, so the notes are heard against the recording. Seek to the moment a bar/note should start; **Add sync** in the transport (`placeSyncPoint`, always shown since 2026-10-29; before it appeared only with a part picked) adds a Peaks.js point `sync-<n>` (green handle and line, no label) at the current time and appends `{ start }`.
-   With no part picked it adds nothing and says "Pick a part first: click it in PARTS. Sync lines its notes up with the audio, so play the song and listen to both." (owner: without the original notes there is nothing to sync by).
-2. Drag the point. `pointMoved` computes borders = nearest other sync points (or the min/max note times) and puts a move outside them back ("A sync point cannot move past its neighbours", a snackbar; a bare "Wrong action" alert before 2026-10-29).
+   With no part picked it adds nothing and says "Pick a part first: click it in PARTS. Sync lines its notes up with the audio, so play the song and listen to both." (owner: without the original notes there is nothing to sync by). Closer than 50 ms to another point it adds nothing and says "Sync points stay at least 50 ms apart." (§ Limits; before 2026-11-20 only a point at exactly the same time was refused, silently).
+2. Drag the point. `pointMoved` finds its neighbour points (none before it: the first point, none after it: the last) and asks `syncPointDrop` (`src/utils/syncPointLimits.js`) where it lands: a drop past a neighbour goes back ("A sync point cannot move past its neighbours: it went back.", a snackbar; a bare "Wrong action" alert before 2026-10-29), a drop closer than 50 ms to a neighbour stops 50 ms from it, the first point dragged left stops where the earliest note, beat or lyric reaches 0:00 (§ Limits). The borders of the stretch are the neighbours, or `minNoteV` / `maxNoteV` (∓9999999, edge mode below) on a side without one.
 3. Notes, measures and beats in both neighboring segments are rescaled; `start` is updated.
 4. **Remove sync points** drops the anchors but keeps the current timing. **Clear all sync points** restores `notes ← notesOriginal` and `_beats ← _beatsOriginal`; the light blocks and the preset switches go back with the notes (`unsyncMap`: synced group `time` → `originalTime` of the part with the most groups, piecewise linear, shifted before the first and after the last group; since 2026-11-14). The confirm dialog names them.
 
-The first point therefore shifts everything before/after it; each additional point divides the timeline into independently stretched segments.
+The first point therefore shifts everything before/after it (dragged left, only as far as 0:00 for the earliest item, § Limits); each additional point divides the timeline into independently stretched segments.
 
 ## Automatic workflow (PSARC, `applyPsarcSyncPoints`)
 
 Pure function in `src/services/psarc-sync-points.js`, shared verbatim with `tools/psarc-verify` (do not fork it). Input: current `beats`, `instruments`, and `originalMeasureStarts` (true audio time of each bar, from RS2014 ebeats, already trimmed/shifted by the import).
 
-1. For bar `i` in `0 … min(importedBars, sourceBars) − 1`: add a sync point at the current bar start, then move it to `originalMeasureStarts[i]`, clamped between its neighbors.
-2. Skip the move if any segment would be scaled by more than **3×** (**10×** in the last 8 bars).
+1. For bar `i` in `0 … min(importedBars, sourceBars) − 1`: add a sync point at the current bar start, then move it to `originalMeasureStarts[i]`, clamped to 50 ms inside its borders (the neighbour points, or the timeline's ends; `clampMove`, never past where it was in the other direction). Until 2026-11-20 the clamp was inclusive: a bar whose audio time equals the previous bar's (or comes before it) put its point on the neighbour and squeezed the bar before it to nothing.
+2. Skip the move if any segment would be scaled by more than **3×** (**10×** in the last 8 bars). A segment squeezed to nothing counts as infinitely scaled (`calcSafeScale`; until 2026-11-20 it read as 1×, no stretch, and passed); an empty segment (the point on its border) still counts as 1×.
 3. Add an end point after the last bar and move it to the source end (limit 20×) so the tail is stretched too.
 4. Return `{ beats, instruments, syncPoints }`; the store adapter saves beats and sync points (`reg: null`).
+
+## Limits (`src/utils/syncPointLimits.js`, 2026-11-20, game `T-355`)
+
+A read-only code review found a sync point dropped exactly on its neighbour (the same pixel) accepted: the strict check let it through, and every note, beat, lyric, light block and preset switch between the two points went to one time. There is no undo, so only **Clear sync** (all sync work) got them apart. One pixel short squeezed them to a pixel (reversible by dragging back). The imports' automatic sync (`applyPsarcSyncPoints`, PSARC and Songsterr) could do the same. And the first point dragged left moved notes, beats and lyrics before 0:00 (lights and presets were already held at 0, `mapLightTimes` / `mapPresetTimes`).
+
+| Rule | Where | What the author sees |
+|---|---|---|
+| Two points stay **50 ms** apart (`MIN_SYNC_POINT_GAP_SECONDS`): a few pixels at the usual zoom, far below a beat, so the stretch between them can always be dragged back | `syncPointDrop`, `placeSyncPoint`, `applyPsarcSyncPoints` (`clampMove`; the PSARC and the Songsterr import) | A drop on or near a neighbour stops 50 ms from it: "Sync points stay at least 50 ms apart." Add sync closer than 50 ms to a point adds nothing, same notice. Twin points can no longer come from a drag. |
+| A drop past a neighbour is refused | `syncPointDrop` (`refused`) | As before: the point goes back, "A sync point cannot move past its neighbours: it went back." |
+| The first point dragged left stops where the earliest note or score-timed lyric syllable reaches 0:00 (owner, 2026-11-20). The beat grid and empty groups (bar stops, section marks) do not hold it: the score's empty lead-in bars may go before 0:00 (owner, the same day: "the first bar can be moved out"; the game leaves those bars out and counts in to the first bar that starts at 0:00 or holds a note, `../Docs/Systems/PlaybackAndHighway.md`). Everything before the first point shifts with it (edge mode), so the stop is `oldStart − earliest`. Items after it stretch between the new place and the next point and stay after it, so they never limit it | `earliestMovedTime`, `syncPointDrop` (`stop: "zero"`) | The point stops there on release: "The first sync point stops here: any further left, a note or lyric would go before 0:00." |
+| Items already before 0:00 (older edits) do not hold the point (one such item would lock it for good) and are not squeezed or moved, in the editor or in the game (owner) | `earliestMovedTime` leaves them out | The save counts the notes and syllables among them (any lyrics timing; beats before 0:00 are counted but not warned about) and still saves: "3 notes or lyric syllables are before 0:00, where the audio starts. Drag the first sync point right to bring them back." (`itemsBeforeZero`, `beforeZeroWarnings`, `flows/export.md`) |
+
+The stop applies when the point is released: Peaks.js has no drag bound for one point (its `dragBoundFunc` is internal to the points layer), so the marker follows the mouse and snaps back to the limit on release. A point of an older project already closer than 50 ms to a neighbour stays where it is when dragged towards it, and moves freely away from it. A time up to 1 ms before 0:00 counts as 0:00 (`BEFORE_ZERO_TOLERANCE_SECONDS`, rounding).
+
+Not chosen for items before 0:00 (owner, 2026-11-20): squeezing them into the start (dragged right again they stay squeezed), and moving them to 0:00 in the game at load (piles them into one moment, in the count-in before the music).
+
+> [!GOTCHA] Until the evening of 2026-11-20 beats counted for the 0:00 stop. A score's beat grid usually starts at 0:00 (its first bar at 0 s), so the first point never went left of where it was added, and a score with a longer lead-in than the recording could not be shifted earlier at all. Now only notes and score-timed lyrics hold it (`tests/sync-point-limits.js` § Empty lead-in bars).
+
+Tests: `npm run test:sync-points` (`tests/sync-point-limits.js`): the gap on both sides, refusal past a neighbour, the first point's 0:00 stop with notes and score lyrics (audio lyrics do not move; the beat grid and bar stops do not hold it: two empty lead-in bars go before 0:00 and are not warned about), items before 0:00 left alone and counted, a drop on a neighbour leaving the notes between apart and reversible, and the PSARC auto-sync with two bars on one audio time, a bar going back and a bar 10 ms after the previous one.
 
 ## Start-beat shift (`src/services/start-beat-shift.js`)
 
@@ -90,7 +110,7 @@ The waveform (`createWaveform` in `src/composables/useWaveform.js`) is a Peaks.j
 
 ## Pitfalls
 
-> [!GOTCHA] There is no undo (removed 2026-10-29; it never worked). A bad drag is fixed by dragging back, or by **Clear sync (n)**: at the right end of the transport, away from Add sync, shown only with sync points, and it asks first ("Clear all sync points? … This cannot be undone.", Keep them / Clear sync).
+> [!GOTCHA] There is no undo (removed 2026-10-29; it never worked). A bad drag is fixed by dragging back (since 2026-11-20 a drop can no longer put everything between two points on one time, § Limits), or by **Clear sync (n)**: at the right end of the transport, away from Add sync, shown only with sync points, and it asks first ("Clear all sync points? … This cannot be undone.", Keep them / Clear sync).
 
 > [!GOTCHA] **Clear all sync points** restores notes and beats but not `instrument.measures`, which stay at their synced values.
 

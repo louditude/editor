@@ -1,0 +1,14 @@
+{
+  "editor": {
+    "errors": {
+      "noFileSelected": "未選擇檔案。",
+      "notAFile": "不是檔案。",
+      "notAProject": "不是 Louditude 專案。",
+      "titleRequired": "儲存前必須填寫歌名。",
+      "audioRequired": "至少需要一條已載入檔案的音軌才能儲存歌曲。",
+      "manifestMissing": "缺少資訊清單檔案。",
+      "manifestInvalid": "資訊清單檔案不是有效的 JSON。",
+      "manifestNoMeta": "資訊清單缺少必要的中繼資料。"
+    }
+  }
+}

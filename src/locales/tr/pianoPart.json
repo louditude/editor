@@ -1,0 +1,41 @@
+{
+  "pianoPart": {
+    "button": "Piyano partisyonu oluştur",
+    "title": "Gitardan piyano partisyonu",
+    "intro": "Bu gitar partisyonundan yeni bir piyano partisyonu yapar: aynı notalar ve ritim, orta C'den iki ele bölünmüş, aynı ses ve senkronla. Partisyon penceresindeki kaydedilmemiş değişiklikler atılır.",
+    "checking": "Gitar partisyonu okunuyor…",
+    "octave": "Oktav",
+    "octaveUp": "Bir oktav yukarı (gitar müziğinin yazıldığı gibi)",
+    "octaveSounding": "Gitarın duyulduğu gibi (bir oktav aşağıda)",
+    "techniquesFound": "Bu partisyon gitar teknikleri kullanıyor:",
+    "noTechniques": "Bu partisyon gitar tekniği kullanmıyor.",
+    "techniquesQuestion": "Piyano partisyonu bunlarla ne yapsın?",
+    "map": "Piyanoya uyarla",
+    "mapHint": "Bend, bükülen sese giden bir süs notasına; armonik, duyulan sesine; palm mute, staccato'ya; tremolo picking, tremoloya dönüşür. Slide, vibrato, hammer-on ve diğerleri düz nota olur.",
+    "remove": "Kaldır",
+    "removeHint": "Her nota, teknik olmadan, basılan perdedeki sesinde kalır.",
+    "deadNotes": "Ölü notalar dışarıda bırakılır: belirli bir ses yükseklikleri yoktur.",
+    "generate": "Oluştur",
+    "partName": "Piyano ({name})",
+    "count": "{name}: {n}",
+    "techniques": {
+      "bend": "Bend'ler",
+      "harmonic": "Armonikler",
+      "palmMute": "Palm mute'lar",
+      "tremolo": "Tremolo picking",
+      "slide": "Slide'lar",
+      "vibrato": "Vibrato",
+      "hammerPull": "Hammer-on / pull-off",
+      "tap": "Tapping",
+      "slapPop": "Slap / pop",
+      "letRing": "Let ring",
+      "deadNote": "Ölü notalar"
+    },
+    "errors": {
+      "notGuitar": "Piyano partisyonu yalnızca bir gitar partisyonundan yapılabilir.",
+      "noScore": "Projede piyano partisyonunun yapılacağı bir nota dosyası yok.",
+      "trackNotFound": "Projenin nota dosyasında bu partisyonun kanalı yok (partisyon başka bir dosyadan geldi).",
+      "failed": "Piyano partisyonu yapılamadı: {error}"
+    }
+  }
+}

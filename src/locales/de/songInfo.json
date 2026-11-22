@@ -52,7 +52,8 @@
       "unknownError": "unbekannter Fehler",
       "notMeasured": "Die Songlänge konnte nicht aus dem Audio gemessen werden: Sie bleibt unverändert.",
       "tracksDiffer": "Die Audiospuren sind unterschiedlich lang ({list}): Der Song endet mit der längsten.",
-      "notesAfterEnd": "Part „{part}“: {count} Note ab {from} beginnt nach dem Ende des Audios ({end}), das Spiel beendet den Song vorher. Prüfe die Sync-Punkte. | Part „{part}“: {count} Noten ab {from} beginnen nach dem Ende des Audios ({end}), das Spiel beendet den Song vorher. Prüfe die Sync-Punkte."
+      "notesAfterEnd": "Part „{part}“: {count} Note ab {from} beginnt nach dem Ende des Audios ({end}), das Spiel beendet den Song vorher. Prüfe die Sync-Punkte. | Part „{part}“: {count} Noten ab {from} beginnen nach dem Ende des Audios ({end}), das Spiel beendet den Song vorher. Prüfe die Sync-Punkte.",
+      "beforeStart": "{count} Note oder Textsilbe liegt vor 0:00, wo das Audio beginnt. Zieh den ersten Sync-Punkt nach rechts, um das zu beheben. | {count} Noten oder Textsilben liegen vor 0:00, wo das Audio beginnt. Zieh den ersten Sync-Punkt nach rechts, um das zu beheben."
     },
     "findCover": {
       "button": "Cover suchen",

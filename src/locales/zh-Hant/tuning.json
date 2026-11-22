@@ -1,0 +1,8 @@
+{
+  "tuning": {
+    "preset": "調音方式",
+    "custom": "自訂",
+    "string": "第 {n} 弦",
+    "capo": "移調夾"
+  }
+}

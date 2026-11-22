@@ -9,7 +9,6 @@
       "readingLyrics": "读歌词"
     },
     "errors": {
-      "twoFilesNeedsSongs": "两个文件模式需要songs.psarc作为音频源",
       "noRawBytes": "PSARC 原始字节不可用",
       "noTracksInGp5": "GP5 文件中未找到曲目"
     }
