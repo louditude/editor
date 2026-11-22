@@ -2,8 +2,9 @@
   "fullVersion": {
     "title": "Yalnızca tam sürümde",
     "notInLight": "Üzgünüz, {feature} Light sürümünde kullanılamıyor.",
+    "free": "Bu özellik tam sürümde var. Tam sürüm tamamen ücretsizdir, ancak PC’nize veya Mac’inize kurmanız gerekir.",
     "thisFeature": "bu özellik",
-    "download": "Tam sürümü web sitemizden indirebilirsiniz: {site}.",
+    "download": "Web sitemizden indirebilirsiniz: {site}.",
     "openSite": "Web sitesini aç",
     "features": {
       "cdlcImport": "CDLC içe aktarma",

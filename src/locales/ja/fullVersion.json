@@ -2,8 +2,9 @@
   "fullVersion": {
     "title": "フルバージョンのみ",
     "notInLight": "申し訳ありませんが、{feature} はライト バージョンでは利用できません。",
+    "free": "この機能はフルバージョンで使えます。フルバージョンは完全無料ですが、PC または Mac へのインストールが必要です。",
     "thisFeature": "この機能",
-    "download": "フルバージョンは弊社 Web サイト {site} からダウンロードできます。",
+    "download": "弊社 Web サイト {site} からダウンロードできます。",
     "openSite": "ウェブサイトを開く",
     "features": {
       "cdlcImport": "CDLC のインポート",

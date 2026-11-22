@@ -2,8 +2,9 @@
   "fullVersion": {
     "title": "僅限 Full 版",
     "notInLight": "抱歉，Light 版不提供{feature}。",
+    "free": "此功能包含在 Full 版中。Full 版完全免費，但需要安裝到您的電腦或 Mac 上。",
     "thisFeature": "這項功能",
-    "download": "您可以在我們的網站下載 Full 版：{site}。",
+    "download": "您可以在我們的網站下載：{site}。",
     "openSite": "開啟網站",
     "features": {
       "cdlcImport": "CDLC 匯入",

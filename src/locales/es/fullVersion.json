@@ -2,8 +2,9 @@
   "fullVersion": {
     "title": "Solo en la versión Full",
     "notInLight": "Lo sentimos, {feature} no está disponible en la versión Light.",
+    "free": "Esta función forma parte de la versión Full. La versión Full es totalmente gratuita, pero hay que instalarla en tu PC o Mac.",
     "thisFeature": "esta función",
-    "download": "Puedes descargar la versión Full en nuestra web: {site}.",
+    "download": "Descárgala desde nuestra web: {site}.",
     "openSite": "Abrir la web",
     "features": {
       "cdlcImport": "la importación de CDLC",

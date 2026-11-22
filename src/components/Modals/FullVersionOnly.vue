@@ -9,6 +9,7 @@
         <i18n-t keypath="fullVersion.notInLight" tag="p" class="mb-2" scope="global">
           <template #feature><strong>{{ featureName }}</strong></template>
         </i18n-t>
+        <p class="mb-2">{{ $t("fullVersion.free") }}</p>
         <i18n-t keypath="fullVersion.download" tag="p" scope="global">
           <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -- an address -->
           <template #site><a :href="fullEditorUrl" target="_blank" rel="noopener">louditude.com/full-editor</a></template>
