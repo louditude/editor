@@ -6,8 +6,7 @@
     "download": "フルバージョンは弊社 Web サイト {site} からダウンロードできます。",
     "openSite": "ウェブサイトを開く",
     "features": {
-      "songsterrImport": "Songsterr からインポート",
-      "psarcImport": "Rocksmith PSARC からインポート",
+      "externalImport": "CDLC またはオンラインサービスからインポート",
       "stemSplit": "ミックスを独立した楽器トラックに分割する"
     }
   }

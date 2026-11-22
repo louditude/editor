@@ -8,6 +8,7 @@
       "fromPsarc": "Depuis un PSARC Rocksmith…"
     },
     "empty": "Pas encore de paroles. Écrivez-les à la main ou importez-les depuis un PSARC (arrangement de chant) ou un fichier de partition avec paroles (Guitar Pro, MusicXML, export GP de Songsterr).",
+    "emptyLight": "Pas encore de paroles. Écrivez-les à la main ou importez-les depuis un fichier de partition avec paroles (Guitar Pro, MusicXML).",
     "write": {
       "button": "Écrire les paroles",
       "menuItem": "Écrire ou coller le texte…",

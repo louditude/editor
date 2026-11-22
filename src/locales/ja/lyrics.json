@@ -8,6 +8,7 @@
       "fromPsarc": "Rocksmith PSARC から…"
     },
     "empty": "まだ歌詞はありません。手書きするか、PSARC (ボーカルアレンジメント) または歌詞付きのスコアファイル (Guitar Pro、MusicXML、Songsterr GP エクスポート) からインポートします。",
+    "emptyLight": "まだ歌詞はありません。手書きするか、歌詞付きのスコアファイル (Guitar Pro、MusicXML) からインポートします。",
     "write": {
       "button": "歌詞を書く",
       "menuItem": "テキストを書くか貼り付けます…",

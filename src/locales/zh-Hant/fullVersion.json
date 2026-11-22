@@ -6,8 +6,7 @@
     "download": "您可以在我們的網站下載 Full 版：{site}。",
     "openSite": "開啟網站",
     "features": {
-      "songsterrImport": "從 Songsterr 匯入",
-      "psarcImport": "從 Rocksmith PSARC 匯入",
+      "externalImport": "從 CDLC 或線上服務匯入",
       "stemSplit": "將混音分離成各樂器音軌"
     }
   }

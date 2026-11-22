@@ -18,8 +18,14 @@
       "title": "Import Songsterr",
       "text": "Tablatures et audio depuis un lien"
     },
+    "external": {
+      "title": "Import CDLC",
+      "text": "Ou depuis des services en ligne · Version Full uniquement"
+    },
     "dropHint": "ou déposez un fichier .sngzip ou .psarc n’importe où",
+    "dropHintLight": "ou déposez un fichier .sngzip n’importe où",
     "dropOverlay": "Déposez un fichier .sngzip ou .psarc",
+    "dropOverlayLight": "Déposez un fichier .sngzip",
     "licences": "Licences tierces"
   }
 }

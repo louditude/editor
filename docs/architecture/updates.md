@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-11-20 @ 9147859 (+ the owner approves every publish; Light key check, game ADR 0114)
+last_verified: 2026-11-22 @ 7926d63 (+ uncommitted: --light-only, Full publishing held until its own host, game ADR 0115)
 ---
 
 # Desktop Updates & Publishing
@@ -94,11 +94,15 @@ Light: `https://editor.louditude.com` = `/var/www/louditude/editor`, the previou
 
 ## Publishing
 
+> [!IMPORTANT] Since 2026-11-22 (game ADR 0115, `T-345`) the Full edition moves off `dl.louditude.com` to its own host, and until that host is wired in, `publish-editor.mjs` refuses a full publish and a rollback (`FULL_HOST_READY = false`, `requireFullHost`). Only `--light-only` runs. The Full steps below describe the command as it was and as it will be with the new upload target.
+
+`npm run publish:editor -- --light-only --notes "What changed"`: the Light web editor alone. Clean tree, next patch version (`--version`, `--minor` work), lint and the `test:stem-apply` / `test:project-clear` / `test:lyrics` tests, `build:light --dest .pack/light`, `assertLightIsClean` (no archive key and no Rocksmith / Songsterr / PSARC word outside an identifier, `scripts/check-light-bundle.mjs`), commit "Editor X (Light only): notes" + tag `editor-vX` (not pushed), one tar with `light/` → `sudo install-editor.sh light full X`, which swaps `editor` ↔ `editor.prev` and writes nothing under `dl.`; then the version check of the live `app.<hash>.js`. No pack, installers, Mac build or Discord post. Same owner approval as any publish.
+
 `npm run publish:editor -- --notes "What changed"` (agent runs it when the owner says to release the editor). Before it runs, the owner approves the Russian list of changes and the English notes (the game's `Docs/Workflows/Release.md`, owner 2026-11-16):
 
 1. Preflight: `ssh mac2019` (else "wake MacBook Pro 2019"), `ssh louditude`, signing key. Channel `full`: clean tree; version = next patch (`--minor`, `--version X.Y.Z`), newer than the published one.
 2. `npm version` (full), lint, `test:updater`, `test:stem-apply`, `test:project-clear`, `test:lyrics`; a failure undoes the version bump.
-3. `build:full` → `make-pack`; `build:light --dest .pack/light` (full), then `scripts/check-light-bundle.mjs` fails the publish (bump undone) if the Light build holds a PSARC / SNG archive key (game ADR 0114, `architecture/process-model.md` § Editions).
+3. `build:full` → `make-pack`; `build:light --dest .pack/light` (full), then `scripts/check-light-bundle.mjs` fails the publish (bump undone) if the Light build holds a PSARC / SNG archive key or names Rocksmith, Songsterr or PSARC outside an identifier (game ADR 0114, ADR 0115; `architecture/process-model.md` § Editions).
 4. Full: commit `package.json` + lock as "Editor X: notes", tag `editor-vX` (not pushed).
 5. Sign the manifest, write `.pack/app-pack/pack.json`.
 6. In parallel: Windows NSIS here (`.pack/win.log`); on mac2019: tar of `package*.json`, `shell/`, `scripts/pack-mac.mjs`, `.pack/app-pack` (the pack byte for byte) → `~/net-test/editor-publish`, `npm ci --ignore-scripts` only when the lock changed, `caffeinate -i node scripts/pack-mac.mjs` with the portable Node (`.pack/mac.log`), DMG copied back. Both check that `app.asar` holds no `node_modules`.

@@ -31,28 +31,36 @@
             <span class="intro__card-title">{{ $t("intro.new.title") }}</span>
             <span class="intro__card-text">{{ $t("intro.new.text") }}</span>
           </button>
-          <button type="button" class="intro__card" @click="importPsarc">
+          <!-- Light names no other product (game ADR 0115): one card stands for the desktop imports -->
+          <button v-if="light" type="button" class="intro__card" @click="importPsarc">
             <v-icon icon="mdi-guitar-electric" size="34"></v-icon>
-            <span class="intro__card-title">{{ $t("intro.psarc.title") }}</span>
-            <span class="intro__card-text">{{ $t("intro.psarc.text") }}</span>
+            <span class="intro__card-title">{{ $t("intro.external.title") }}</span>
+            <span class="intro__card-text">{{ $t("intro.external.text") }}</span>
           </button>
-          <button v-if="showSongsterr" type="button" class="intro__card" @click="importSongsterr">
-            <v-icon icon="mdi-cloud-download-outline" size="34"></v-icon>
-            <span class="intro__card-title">{{ $t("intro.songsterr.title") }}</span>
-            <span class="intro__card-text">{{ $t("intro.songsterr.text") }}</span>
-          </button>
+          <template v-else>
+            <button type="button" class="intro__card" @click="importPsarc">
+              <v-icon icon="mdi-guitar-electric" size="34"></v-icon>
+              <span class="intro__card-title">{{ $t("intro.psarc.title") }}</span>
+              <span class="intro__card-text">{{ $t("intro.psarc.text") }}</span>
+            </button>
+            <button v-if="showSongsterr" type="button" class="intro__card" @click="importSongsterr">
+              <v-icon icon="mdi-cloud-download-outline" size="34"></v-icon>
+              <span class="intro__card-title">{{ $t("intro.songsterr.title") }}</span>
+              <span class="intro__card-text">{{ $t("intro.songsterr.text") }}</span>
+            </button>
+          </template>
         </div>
 
         <div class="intro__drop-hint">
           <v-icon icon="mdi-tray-arrow-down" size="18"></v-icon>
-          {{ $t("intro.dropHint") }}
+          {{ $t(light ? "intro.dropHintLight" : "intro.dropHint") }}
         </div>
         <a class="intro__licences" :href="noticesUrl" target="_blank" rel="noopener">{{ $t("intro.licences") }}</a>
       </div>
 
       <div v-if="dragging" class="drop-overlay">
         <v-icon icon="mdi-tray-arrow-down" size="48"></v-icon>
-        {{ $t("intro.dropOverlay") }}
+        {{ $t(light ? "intro.dropOverlayLight" : "intro.dropOverlay") }}
       </div>
     </div>
   </v-dialog>
@@ -61,6 +69,7 @@
 <script>
 import LanguageMenu from "@/components/LanguageMenu.vue";
 import iconUrl from "@/assets/louditude-icon.png";
+import { isLightEdition } from "@/platform/edition";
 
 export default {
   components: { LanguageMenu },
@@ -71,8 +80,8 @@ export default {
       default: true
     },
     /**
-     * Full (desktop) edition with the Songsterr bridge, or Light. In Light the PSARC and Songsterr cards look
-     * like the others; App answers the click (and a dropped .psarc) with the "Full version only" dialog.
+     * Full (desktop) edition with the Songsterr bridge. Light shows one CDLC card instead of the PSARC and
+     * Songsterr cards; App answers its click (and a dropped .psarc) with the "Full version only" dialog.
      */
     showSongsterr: {
       type: Boolean,
@@ -82,6 +91,7 @@ export default {
   data() {
     return {
       iconUrl,
+      light: isLightEdition(),
       isVisible: this.visible,
       dragging: false,
     };

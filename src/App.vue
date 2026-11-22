@@ -547,7 +547,7 @@ export default {
       this.showImportInstrument = false;
     },
     openImportPsarc() {
-      if (!requireFullVersion(FULL_FEATURES.psarcImport)) return;
+      if (!requireFullVersion(FULL_FEATURES.externalImport)) return;
       this.psarcInitialFile = null;
       this.showIntroModal = false;
       this.showImportPsarc = true;
@@ -562,13 +562,13 @@ export default {
       this.loadProjectFile(file);
     },
     onDropPsarc(file) {
-      if (!requireFullVersion(FULL_FEATURES.psarcImport)) return;
+      if (!requireFullVersion(FULL_FEATURES.externalImport)) return;
       this.psarcInitialFile = file;
       this.showIntroModal = false;
       this.showImportPsarc = true;
     },
     openImportSongsterr() {
-      if (!requireFullVersion(FULL_FEATURES.songsterrImport)) return;
+      if (!requireFullVersion(FULL_FEATURES.externalImport)) return;
       this.showIntroModal = false;
       this.showImportSongsterr = true;
     },
@@ -602,7 +602,7 @@ export default {
         if (splitStems) this.startStemSplit(imported, { splitGuitars, stemMoves });
         askAboutFoundChords(imported.chords);
       } catch (error) {
-        console.error('Songsterr import error:', error);
+        console.error('Online tab import error:', error);
         this.dropFailedImport();
         alert(this.$t("app.errors.songsterrImportFailed", { error: error.message || this.$t("app.errors.unknown") }));
       } finally {
@@ -668,7 +668,7 @@ export default {
         if (splitStems) this.startStemSplit(imported, { splitGuitars, stemMoves });
         askAboutFoundChords(imported.chords);
       } catch (error) {
-        console.error('PSARC import error:', error);
+        console.error('Song archive import error:', error);
         this.dropFailedImport();
         alert(this.$t("app.errors.psarcImportFailed", { error: error.message || this.$t("app.errors.unknown") }));
       } finally {

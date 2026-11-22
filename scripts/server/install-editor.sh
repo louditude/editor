@@ -2,6 +2,7 @@
 # Installs an editor publish uploaded to /tmp/louditude-editor on the VPS (run with sudo by
 # scripts/publish-editor.mjs; docs/architecture/updates.md § Server).
 #   install-editor.sh publish|rollback full|test VERSION
+#   install-editor.sh light full VERSION      (publish-editor.mjs --light-only: the web editor alone)
 # Order: blobs, installers, stable installer links, manifest (atomic), Light site, prune.
 set -euo pipefail
 
@@ -12,9 +13,28 @@ SRC=/tmp/louditude-editor
 DL=/srv/louditude/dl/editor
 WEB=/var/www/louditude
 
-[[ "$ACTION" =~ ^(publish|rollback)$ ]] || { echo "unknown action $ACTION" >&2; exit 1; }
+[[ "$ACTION" =~ ^(publish|rollback|light)$ ]] || { echo "unknown action $ACTION" >&2; exit 1; }
 [[ "$CHANNEL" =~ ^(full|test)$ ]] || { echo "unknown channel $CHANNEL" >&2; exit 1; }
 [[ "$VERSION" =~ ^[0-9A-Za-z.+-]+$ ]] || { echo "bad version $VERSION" >&2; exit 1; }
+
+# The new Light build goes live; the one it replaces stays as editor.prev.
+swap_light() {
+  rm -rf "$WEB/editor.new"
+  cp -r "$SRC/light" "$WEB/editor.new"
+  chmod -R u=rwX,go=rX "$WEB/editor.new"
+  rm -rf "$WEB/editor.prev"
+  [ -d "$WEB/editor" ] && mv "$WEB/editor" "$WEB/editor.prev"
+  mv "$WEB/editor.new" "$WEB/editor"
+}
+
+# Light only: nothing is written under dl. (game ADR 0115: the Full edition has its own host).
+if [ "$ACTION" = light ]; then
+  [ -d "$SRC/light" ] || { echo "no light/ in the upload" >&2; exit 1; }
+  swap_light
+  rm -rf "$SRC"
+  echo "installed: light $VERSION"
+  exit 0
+fi
 
 install -d -m 755 "$DL" "$DL/files" "$DL/installers" "$DL/$CHANNEL" "$DL/$CHANNEL/history"
 
@@ -49,12 +69,7 @@ install -m 644 "$SRC/manifest.json" "$DL/$CHANNEL/.manifest.json.tmp"
 mv -f "$DL/$CHANNEL/.manifest.json.tmp" "$DL/$CHANNEL/manifest.json"
 
 if [ "$ACTION" = publish ] && [ -d "$SRC/light" ]; then
-  rm -rf "$WEB/editor.new"
-  cp -r "$SRC/light" "$WEB/editor.new"
-  chmod -R u=rwX,go=rX "$WEB/editor.new"
-  rm -rf "$WEB/editor.prev"
-  [ -d "$WEB/editor" ] && mv "$WEB/editor" "$WEB/editor.prev"
-  mv "$WEB/editor.new" "$WEB/editor"
+  swap_light
 fi
 # Rollback: the previous Light build comes back and the bad one is dropped, so a second rollback
 # (a retry) leaves Light alone instead of swapping the bad build back in.

@@ -7,6 +7,10 @@
  * It reads every 16+ byte `new Uint8Array([...])` literal of the importers' sources (no key is copied here)
  * and fails when a built file holds the first bytes of one, as minified decimals or as hex.
  *
+ * Light also names no other product (game ADR 0115): the words in BANNED_WORDS may not stand as words in
+ * any built file (texts are stripped by scripts/light-locales.cjs). Identifiers that only contain one, such
+ * as `openImportSongsterr`, are not words and pass; "CDLC" is allowed.
+ *
  *   node scripts/check-light-bundle.mjs [dir]     (default .pack/light; exit code 1 on a hit)
  * `publish:editor` runs it right after the Light build.
  */
@@ -57,6 +61,40 @@ export function findArchiveKeys(dir) {
   return hits;
 }
 
+/** Product names the Light edition never shows, as written in texts (case-sensitive, whole words). */
+export const BANNED_WORDS = ['Rocksmith', 'Songsterr', 'PSARC'];
+
+/** `file: …context…` for every banned word standing as a word in a built file of `dir`. */
+export function findBannedWords(dir) {
+  if (!fs.existsSync(dir)) throw new Error(`${dir} does not exist`);
+  // Not inside an identifier; a word right after an escaped newline or tab (`\nPSARC` in a string) still counts.
+  const pattern = new RegExp(String.raw`(?:(?<![A-Za-z0-9_$])|(?<=\\[nt]))(${BANNED_WORDS.join('|')})(?![A-Za-z0-9_$])`, 'g');
+  const hits = [];
+  for (const file of filesUnder(dir)) {
+    const text = fs.readFileSync(file, 'latin1');
+    for (const match of text.matchAll(pattern)) {
+      const around = text.slice(Math.max(0, match.index - 40), match.index + match[0].length + 40).replace(/\s+/g, ' ');
+      hits.push(`${path.relative(dir, file)}: …${around}…`);
+    }
+  }
+  return hits;
+}
+
+/** Throws when the Light build in `dir` names another product (game ADR 0115). */
+export function assertLightNamesNoProduct(dir) {
+  const hits = findBannedWords(dir);
+  if (hits.length) {
+    const shown = hits.slice(0, 12).join('\n  ');
+    throw new Error(`the Light build names ${BANNED_WORDS.join(' / ')} (game ADR 0115), ${hits.length} time(s):\n  ${shown}`);
+  }
+}
+
+/** Both Light checks: no archive key, no other product's name. */
+export function assertLightIsClean(dir) {
+  assertLightHasNoKeys(dir);
+  assertLightNamesNoProduct(dir);
+}
+
 /** Throws when the Light build in `dir` carries an importer key. */
 export function assertLightHasNoKeys(dir) {
   const hits = findArchiveKeys(dir);
@@ -68,8 +106,8 @@ export function assertLightHasNoKeys(dir) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dir = path.resolve(root, process.argv[2] || '.pack/light');
   try {
-    assertLightHasNoKeys(dir);
-    console.log(`OK: no PSARC / SNG keys in ${dir}`);
+    assertLightIsClean(dir);
+    console.log(`OK: no PSARC / SNG keys and no ${BANNED_WORDS.join(' / ')} in ${dir}`);
   } catch (error) {
     console.error(`FAIL: ${error.message}`);
     process.exit(1);

@@ -57,6 +57,7 @@
       "lyrics": {
         "title": "Paroles",
         "hint": "Lignes affichées pendant le morceau. Importez-les depuis la partition, un PSARC ou du texte brut.",
+        "hintLight": "Lignes affichées pendant le morceau. Importez-les depuis la partition ou du texte brut.",
         "action": "Modifier les paroles"
       },
       "lights": {

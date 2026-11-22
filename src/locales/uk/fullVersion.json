@@ -6,8 +6,7 @@
     "download": "Повну версію можна завантажити на нашому сайті: {site}.",
     "openSite": "Відкрити сайт",
     "features": {
-      "songsterrImport": "імпорт із Songsterr",
-      "psarcImport": "імпорт із Rocksmith PSARC",
+      "externalImport": "імпорт із CDLC чи онлайн-сервісів",
       "stemSplit": "розділення міксу на стеми"
     }
   }

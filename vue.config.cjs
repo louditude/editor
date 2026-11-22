@@ -34,6 +34,17 @@ module.exports = defineConfig({
 		}
   },
   
+  // The Light build leaves the Full-only messages out of the translation files (game ADR 0115).
+  chainWebpack: (config) => {
+    if (process.env.VUE_APP_EDITION !== 'full') {
+      config.module
+        .rule('light-locales')
+        .test(/[\\/]src[\\/]locales[\\/][a-z]{2}(?:-[A-Za-z]+)?[\\/][\w-]+\.json$/)
+        .use('light-locales')
+        .loader(require.resolve('./scripts/light-locales.cjs'))
+    }
+  },
+
   configureWebpack: (config) => {
     config.plugins.push(new AlphaTabWebPackPlugin({
       // Webpack worker chunks break under Electron file:// (importScripts resolves to dist/js/js/...).

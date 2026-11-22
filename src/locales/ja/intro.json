@@ -18,8 +18,14 @@
       "title": "Songsterrをインポート",
       "text": "ギタータブ譜とリンクからの音声"
     },
+    "external": {
+      "title": "CDLC のインポート",
+      "text": "またはオンラインサービスから · フルバージョンのみ"
+    },
     "dropHint": "または、.sngzip または .psarc ファイルを任意の場所にドロップします",
+    "dropHintLight": "または、.sngzip ファイルを任意の場所にドロップします",
     "dropOverlay": ".sngzip または .psarc ファイルをドロップします",
+    "dropOverlayLight": ".sngzip ファイルをドロップします",
     "licences": "サードパーティライセンス"
   }
 }

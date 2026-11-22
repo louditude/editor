@@ -8,6 +8,7 @@
       "fromPsarc": "来自 Rocksmith PSARC..."
     },
     "empty": "还没有歌词。手写它们，或者从 PSARC（人声编曲）或带有歌词的乐谱文件（Guitar Pro、MusicXML、Songsterr GP 导出）导入它们。",
+    "emptyLight": "还没有歌词。手写它们，或者从带有歌词的乐谱文件（Guitar Pro、MusicXML）导入它们。",
     "write": {
       "button": "写歌词",
       "menuItem": "写入或粘贴文本...",

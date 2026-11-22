@@ -8,6 +8,7 @@ code:
   - src/i18n/t.js
   - src/i18n/errors.js
   - src/locales/
+  - scripts/light-locales.cjs
   - src/components/LanguageMenu.vue
   - electron/shell-texts.cjs
   - shell/locales/
@@ -17,7 +18,7 @@ related:
   - architecture/process-model.md
   - architecture/updates.md
   - architecture/stem-engine.md
-last_verified: 2026-11-20 @ 9147859 (+ uncommitted: five more languages it / pl / tr / ko / zh-Hant, game ADR 0113; proofread by AI reviewers, 60 fixes; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
+last_verified: 2026-11-22 @ 7926d63 (+ uncommitted: Full-only messages stripped from the Light build, new Light texts in all 14 languages, game ADR 0115)
 ---
 
 # Localization (the editor's languages)
@@ -51,6 +52,7 @@ The switch is live: every text comes from `$t` in templates or computed properti
 ## Messages
 
 - `src/locales/<lang>/<namespace>.json`, each holding `{ "<namespace>": { ... } }` (namespaces per area: `header`, `transport`, `lanes`, `checklist`, `editPart`, `pianoPart`, `importSongsterr`, `newSong`, `partTracks`, `stems`, `mergeTracks`, `splitByNotes`, `chords`, `errors`, …; `common` for shared words). `src/i18n/index.js` merges them per language (`import.meta.webpackContext`: the package is an ES module, so webpack's `require.context` is not defined). English: 908 messages (2026-11-14: `presetLane`, lights By song sections).
+- **Full-only messages never reach the Light build** (since 2026-11-22, game ADR 0115: the public site names no other product). Whole namespaces (`importPsarc`, `psarc`, `importSongsterr`, `songsterr`, `shell`) are left out of the Light `webpackContext` in `src/i18n/index.js`; single keys of shared namespaces (`intro.psarc`, `lyrics.empty`, `errors.songsterr`, …) are deleted per file by the webpack loader `scripts/light-locales.cjs` (`FULL_ONLY_NAMESPACES`, `FULL_ONLY_KEYS`; `vue.config.cjs` applies it to every non-Full build). Where Light still needs the text, it has its own neutral key next to the Full one: `intro.external`, `intro.dropHintLight` / `intro.dropOverlayLight`, `lyrics.emptyLight`, `checklist.items.lyrics.hintLight`; `fullVersion.features.externalImport` replaces `psarcImport` / `songsterrImport`. A new Full-only text: add its key or namespace to the lists (and the namespace to the `index.js` regular expression); never list a key Light code reads, or Light shows the key path. `scripts/check-light-bundle.mjs` proves the built site.
 - `src/locales/context/<namespace>.json`: translator notes, same keys (where a text shows, what a word means, tight places). Not loaded by the app.
 - vue-i18n 11, composition mode with `$t` injected. A key missing in a language shows English (`fallbackLocale`, no console warning).
 - **Plurals**: forms are the language's CLDR categories in order, `one | other` for en / de / es / fr / it / pt / tr (es / fr / it "many" → other), `one | few | many` for uk / ru / pl (`pluralRule`); ja / ko / zh-Hans / zh-Hant use one `other` branch; `$t(key, n)` or `$t(key, { n, name }, n)`.

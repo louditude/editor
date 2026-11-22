@@ -18,8 +18,14 @@
       "title": "Songsterr içe aktar",
       "text": "Bir bağlantıdan tab ve ses"
     },
+    "external": {
+      "title": "CDLC içe aktar",
+      "text": "Ya da çevrimiçi hizmetlerden · Yalnızca tam sürümde"
+    },
     "dropHint": "ya da herhangi bir yere .sngzip veya .psarc dosyası bırakın",
+    "dropHintLight": "ya da herhangi bir yere .sngzip dosyası bırakın",
     "dropOverlay": ".sngzip veya .psarc dosyasını bırakın",
+    "dropOverlayLight": ".sngzip dosyasını bırakın",
     "licences": "Üçüncü taraf lisansları"
   }
 }

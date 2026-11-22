@@ -8,6 +8,7 @@
       "fromPsarc": "From Rocksmith PSARC…"
     },
     "empty": "No lyrics yet. Write them by hand, or import them from a PSARC (vocals arrangement) or from a score file with lyrics (Guitar Pro, MusicXML, Songsterr GP export).",
+    "emptyLight": "No lyrics yet. Write them by hand, or import them from a score file with lyrics (Guitar Pro, MusicXML).",
     "write": {
       "button": "Write lyrics",
       "menuItem": "Write or paste the text…",

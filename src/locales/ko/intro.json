@@ -18,8 +18,14 @@
       "title": "Songsterr 가져오기",
       "text": "링크로 타브와 오디오 가져오기"
     },
+    "external": {
+      "title": "CDLC 가져오기",
+      "text": "또는 온라인 서비스에서 · Full 버전 전용"
+    },
     "dropHint": "또는 .sngzip / .psarc 파일을 아무 곳에나 끌어다 놓으세요",
+    "dropHintLight": "또는 .sngzip 파일을 아무 곳에나 끌어다 놓으세요",
     "dropOverlay": ".sngzip / .psarc 파일을 놓으세요",
+    "dropOverlayLight": ".sngzip 파일을 놓으세요",
     "licences": "서드파티 라이선스"
   }
 }

@@ -11,7 +11,7 @@ code:
 related:
   - testing/psarc-verify.md
   - getting-started.md
-last_verified: 2026-11-20 @ 9147859 (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced; Light key check; test:sync-points, a bar-merge case, game T-355)
+last_verified: 2026-11-22 @ 7926d63 (+ uncommitted: the Light check also refuses product names, game ADR 0115)
 ---
 
 # Test Scripts
@@ -22,7 +22,7 @@ No test framework: every test is a plain Node script using `assert` (or manual l
 
 | Command | Script | Covers | State |
 |---|---|---|---|
-| `node scripts/check-light-bundle.mjs [dir]` | `scripts/check-light-bundle.mjs` (also run by `publish:editor` on `.pack/light`) | The Light build holds no PSARC / SNG archive key (reads the key arrays from `src/psarc/psarc.js`, `src/sng/sng-decrypt.js`; game ADR 0114) | Works (2026-11-20: the 0.3.1 Light fails it, the new build passes) |
+| `node scripts/check-light-bundle.mjs [dir]` | `scripts/check-light-bundle.mjs` (also run by `publish:editor` on `.pack/light`) | The Light build holds no PSARC / SNG archive key (reads the key arrays from `src/psarc/psarc.js`, `src/sng/sng-decrypt.js`; game ADR 0114) and no `Rocksmith`, `Songsterr` or `PSARC` as a whole word outside an identifier (case-sensitive; each hit printed with its context; "CDLC" allowed; game ADR 0115) | Works (2026-11-22: the 0.3.1 Light held the three words 69 / 394 / 510 times and fails it; the new build passes) |
 | `npm run test:project-clear` | `tests/project-store-clear.js` (with `--import ./tests/alias-register.mjs`) | `projectStore.clear()` resets beats, sync points, instruments; `initializeBeatsIfEmpty` works afterwards | Working (no fixtures) |
 | `npm run test:lyrics [psarc...]` | `tests/lyrics.js` (with `--import ./tests/alias-register.mjs`) | `LyricsService`: RS vocals markup, line grouping, line editing, typed text and timing by hand, sync scaling/reset/shift, display-line rule, score lyrics via alphaTex + headless tickCache. With PSARC paths: reads their vocals/jvocals via `psarc-lyrics.js` | Working (no fixtures; PSARC args optional) |
 | `npm run test:sync-points` | `tests/sync-point-limits.js` (plain Node) | Sync point limits (`src/utils/syncPointLimits.js`, game `T-355`): 50 ms gap to each neighbour, refusal past one, the first point's stop where the earliest note or score lyric reaches 0:00 (audio lyrics, beats, bar stops and items already before 0:00 left out; empty lead-in bars go before 0:00), a drop on a neighbour keeps the notes between apart and drags back, the save's count of items before 0:00, and the PSARC auto-sync's gap (two bars on one audio time, a bar going back) (`flows/sync-points.md` § Limits) | Working, no fixtures (2026-11-20) |

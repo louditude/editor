@@ -8,6 +8,7 @@
       "fromPsarc": "Aus Rocksmith-PSARC…"
     },
     "empty": "Noch kein Songtext. Schreib ihn von Hand oder importiere ihn aus einer PSARC (Gesangs-Arrangement) oder aus einer Notendatei mit Text (Guitar Pro, MusicXML, Songsterr-GP-Export).",
+    "emptyLight": "Noch kein Songtext. Schreib ihn von Hand oder importiere ihn aus einer Notendatei mit Text (Guitar Pro, MusicXML).",
     "write": {
       "button": "Text schreiben",
       "menuItem": "Text schreiben oder einfügen…",

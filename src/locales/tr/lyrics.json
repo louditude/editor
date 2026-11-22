@@ -8,6 +8,7 @@
       "fromPsarc": "Rocksmith PSARC dosyasından…"
     },
     "empty": "Henüz söz yok. Elle yazın ya da bir PSARC dosyasından (Vocals partisyonu) veya sözleri olan bir nota dosyasından (Guitar Pro, MusicXML, Songsterr GP dışa aktarımı) içe aktarın.",
+    "emptyLight": "Henüz söz yok. Elle yazın ya da sözleri olan bir nota dosyasından (Guitar Pro, MusicXML) içe aktarın.",
     "write": {
       "button": "Söz yaz",
       "menuItem": "Metni yaz ya da yapıştır…",

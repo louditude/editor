@@ -6,8 +6,7 @@
     "download": "Pełną wersję pobierzesz z naszej strony: {site}.",
     "openSite": "Otwórz stronę",
     "features": {
-      "songsterrImport": "importu z Songsterr",
-      "psarcImport": "importu z Rocksmith PSARC",
+      "externalImport": "importu z CDLC lub serwisów online",
       "stemSplit": "rozdzielania miksu na stemy"
     }
   }

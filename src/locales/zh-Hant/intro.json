@@ -18,8 +18,14 @@
       "title": "從 Songsterr 匯入",
       "text": "從連結取得 TAB 譜和音訊"
     },
+    "external": {
+      "title": "匯入 CDLC",
+      "text": "或從線上服務匯入 · 僅限 Full 版"
+    },
     "dropHint": "或將 .sngzip 或 .psarc 檔案拖放到任何地方",
+    "dropHintLight": "或將 .sngzip 檔案拖放到任何地方",
     "dropOverlay": "拖放 .sngzip 或 .psarc 檔案",
+    "dropOverlayLight": "拖放 .sngzip 檔案",
     "licences": "第三方授權"
   }
 }

@@ -6,8 +6,7 @@
     "download": "Vous pouvez télécharger la version Full sur notre site : {site}.",
     "openSite": "Ouvrir le site",
     "features": {
-      "songsterrImport": "l’import depuis Songsterr",
-      "psarcImport": "l’import de PSARC Rocksmith",
+      "externalImport": "l’import depuis un CDLC ou des services en ligne",
       "stemSplit": "la séparation du mix en stems"
     }
   }

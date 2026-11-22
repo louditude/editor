@@ -57,6 +57,7 @@
       "lyrics": {
         "title": "Şarkı sözleri",
         "hint": "Şarkı boyunca gösterilen satırlar. Onları nota dosyasından, bir PSARC dosyasından ya da düz metinden içe aktarın.",
+        "hintLight": "Şarkı boyunca gösterilen satırlar. Onları nota dosyasından ya da düz metinden içe aktarın.",
         "action": "Sözleri düzenle"
       },
       "lights": {

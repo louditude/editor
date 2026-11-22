@@ -57,6 +57,7 @@
       "lyrics": {
         "title": "Letra",
         "hint": "Líneas que se muestran durante la canción. Impórtalas de la partitura, de un PSARC o de texto plano.",
+        "hintLight": "Líneas que se muestran durante la canción. Impórtalas de la partitura o de texto plano.",
         "action": "Editar letra"
       },
       "lights": {

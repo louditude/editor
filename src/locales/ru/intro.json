@@ -18,8 +18,14 @@
       "title": "Импорт Songsterr",
       "text": "Табы и аудио по ссылке"
     },
+    "external": {
+      "title": "Импорт CDLC",
+      "text": "Или из онлайн-сервисов · Только в полной версии"
+    },
     "dropHint": "или перетащите файл .sngzip или .psarc в любое место",
+    "dropHintLight": "или перетащите файл .sngzip в любое место",
     "dropOverlay": "Отпустите файл .sngzip или .psarc",
+    "dropOverlayLight": "Отпустите файл .sngzip",
     "licences": "Лицензии сторонних компонентов"
   }
 }

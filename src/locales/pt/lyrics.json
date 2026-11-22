@@ -8,6 +8,7 @@
       "fromPsarc": "De Rocksmith PSARC…"
     },
     "empty": "Nenhuma letra ainda. Escreva-as à mão ou importe-as de um PSARC (arranjo vocal) ou de um arquivo de partitura com letras (exportação Guitar Pro, MusicXML, Songsterr GP).",
+    "emptyLight": "Nenhuma letra ainda. Escreva-as à mão ou importe-as de um arquivo de partitura com letras (Guitar Pro, MusicXML).",
     "write": {
       "button": "Escreva letras",
       "menuItem": "Escreva ou cole o texto…",

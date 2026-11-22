@@ -11,7 +11,8 @@
           <v-list density="compact">
             <v-list-item :disabled="!hasProjectScore" @click="importFromScore(null)" :title="$t('lyrics.import.fromProjectScore')" />
             <v-list-item @click="pickScoreFile" :title="$t('lyrics.import.fromScoreFile')" />
-            <v-list-item @click="pickPsarcFile" :title="$t('lyrics.import.fromPsarc')" />
+            <!-- Full only: Light names no other product (game ADR 0115) -->
+            <v-list-item v-if="!light" @click="pickPsarcFile" :title="$t('lyrics.import.fromPsarc')" />
             <v-list-item @click="openWriteDialog" :title="$t('lyrics.write.menuItem')" />
           </v-list>
         </v-menu>
@@ -19,7 +20,7 @@
 
       <v-card-text style="max-height: 75vh">
         <template v-if="!tracks.length">
-          <p class="text-body-2 mb-3">{{ $t("lyrics.empty") }}</p>
+          <p class="text-body-2 mb-3">{{ $t(light ? "lyrics.emptyLight" : "lyrics.empty") }}</p>
           <v-btn color="primary" prepend-icon="mdi-pencil" @click="openWriteDialog">{{ $t("lyrics.write.button") }}</v-btn>
         </template>
 
@@ -204,6 +205,7 @@ import { scoreService } from "@/services/ScoreService";
 import { openFileDialog } from "@/utils/domHelpers";
 import { askQuestion } from "@/services/askQuestion";
 import { FULL_FEATURES, requireFullVersion } from "@/platform/fullVersionGate";
+import { isLightEdition } from "@/platform/edition";
 import { getWaveform, isPlaying } from "@/composables/useWaveform";
 import { decimalSeparator } from "@/i18n";
 import {
@@ -240,6 +242,7 @@ export default {
   emits: ["update:visible"],
   data() {
     return {
+      light: isLightEdition(),
       dialogVisible: false,
       lyrics: { tracks: [] },
       trackIndex: 0,
@@ -548,7 +551,7 @@ export default {
       }
     },
     async pickPsarcFile() {
-      if (!requireFullVersion(FULL_FEATURES.psarcImport) || !loadPsarcLyrics) return;
+      if (!requireFullVersion(FULL_FEATURES.externalImport) || !loadPsarcLyrics) return;
       const file = await openFileDialog({ accept: ".psarc" });
       if (!file) return;
       this.importing = true;
@@ -575,7 +578,7 @@ export default {
           alert(this.$t("lyrics.psarcTimingNotice", { shiftTrack: this.$t("lyrics.shiftTrack") }));
         }
       } catch (error) {
-        console.error("Lyrics import from PSARC failed:", error);
+        console.error("Lyrics import from a song archive failed:", error);
         alert(this.$t("lyrics.errors.psarcRead", { error: error.message || error }));
       } finally {
         this.importing = false;

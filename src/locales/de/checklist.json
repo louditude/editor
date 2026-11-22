@@ -57,6 +57,7 @@
       "lyrics": {
         "title": "Songtext",
         "hint": "Zeilen, die während des Songs angezeigt werden. Importiere sie aus der Notendatei, einer PSARC oder aus reinem Text.",
+        "hintLight": "Zeilen, die während des Songs angezeigt werden. Importiere sie aus der Notendatei oder aus reinem Text.",
         "action": "Songtext bearbeiten"
       },
       "lights": {

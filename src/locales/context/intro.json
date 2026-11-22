@@ -18,8 +18,14 @@
       "title": "Start page card title, in capitals. Songsterr = a tabs website, do not translate.",
       "text": "Card subtitle: imports tabs and audio from a Songsterr link."
     },
+    "external": {
+      "title": "Light (browser) edition only: the one start page card that stands for the desktop imports, in capitals. CDLC = custom songs made by players, do not translate.",
+      "text": "Card subtitle under the CDLC card: the import also takes songs from online services (not named on purpose), and it works only in the Full (desktop) version."
+    },
     "dropHint": "Line under the cards, lowercase start (continues the cards: \"…or drop a file\"). File extensions stay as they are.",
+    "dropHintLight": "Light edition version of dropHint: only .sngzip files can be dropped there.",
     "dropOverlay": "Big overlay text while a file is dragged over the page, in capitals.",
+    "dropOverlayLight": "Light edition version of dropOverlay: only a .sngzip file.",
     "licences": "Small link at the bottom of the start page, opens the list of third-party components and their licences."
   }
 }

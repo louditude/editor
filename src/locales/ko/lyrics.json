@@ -8,6 +8,7 @@
       "fromPsarc": "Rocksmith PSARC에서…"
     },
     "empty": "아직 가사가 없습니다. 직접 입력하거나, PSARC(보컬 파트) 또는 가사가 있는 악보 파일(Guitar Pro, MusicXML, Songsterr GP 내보내기)에서 가져오세요.",
+    "emptyLight": "아직 가사가 없습니다. 직접 입력하거나, 가사가 있는 악보 파일(Guitar Pro, MusicXML)에서 가져오세요.",
     "write": {
       "button": "가사 입력",
       "menuItem": "텍스트 입력 또는 붙여넣기…",

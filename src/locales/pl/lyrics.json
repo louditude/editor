@@ -8,6 +8,7 @@
       "fromPsarc": "Z pliku Rocksmith PSARC…"
     },
     "empty": "Brak tekstu. Napisz go ręcznie albo zaimportuj z PSARC (aranżacja wokalu) lub z pliku partytury z tekstem (Guitar Pro, MusicXML, eksport GP z Songsterr).",
+    "emptyLight": "Brak tekstu. Napisz go ręcznie albo zaimportuj z pliku partytury z tekstem (Guitar Pro, MusicXML).",
     "write": {
       "button": "Napisz tekst",
       "menuItem": "Napisz lub wklej tekst…",

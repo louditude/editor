@@ -8,12 +8,17 @@
  *   … --minor | --version 0.3.0                          another version
  *   … --channel test [--no-mac]                          test channel (no commit, tag or Light)
  *   … --rollback 0.2.0                                   full channel back to a published version
+ *   … --light-only                                       only the Light web editor (no pack, installers, Mac)
  *   … --init-keys                                        once: make the signing keys
  *
  * Channel full needs a clean music-editor tree; it bumps the version, commits it
  * ("Editor X: notes") and tags editor-vX. Nothing is pushed. A full release is posted to the
  * game's Discord when ~/.louditude/discord-webhooks.json has a webhook (a failed post only warns).
+ * --light-only also needs a clean tree and commits and tags the same way; it posts nothing.
  * Needs: ssh aliases `mac2019` and `louditude`, keys in ~/.louditude/keys/.
+ *
+ * Until the Full edition has its own host (game ADR 0115, T-345) only --light-only runs: the Full pack,
+ * its installers and rollbacks lived on dl.louditude.com, which no longer carries them.
  */
 import { execFileSync, spawn } from 'node:child_process';
 import crypto from 'node:crypto';
@@ -22,7 +27,7 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 
-import { assertLightHasNoKeys } from './check-light-bundle.mjs';
+import { assertLightIsClean } from './check-light-bundle.mjs';
 import { listPack, makePack, packDir } from './make-pack.mjs';
 import { root } from './pack-files.mjs';
 
@@ -31,6 +36,12 @@ const core = require('../shell/updater-core.cjs');
 
 /** The oldest shell (shell/main.cjs SHELL_VERSION) this pack runs on. Raise it with the shell. */
 const MIN_SHELL = 1;
+/**
+ * False until the Full edition's own host is wired in (game ADR 0115, T-345): the Full pack, installers and
+ * rollback history are gone from dl.louditude.com, so a full / test publish or a rollback would put the
+ * Full edition back on the game's server. Only --light-only runs meanwhile.
+ */
+const FULL_HOST_READY = false;
 const DL_URL = 'https://dl.louditude.com/editor';
 const LIGHT_URL = 'https://editor.louditude.com';
 const MAC_HOST = 'mac2019';
@@ -94,8 +105,10 @@ function parseArgs(argv) {
     else if (arg === '--no-mac') args.mac = false;
     else if (arg === '--rollback') args.rollback = value();
     else if (arg === '--init-keys') args.initKeys = true;
+    else if (arg === '--light-only') args.lightOnly = true;
     else fail(`unknown option ${arg}`);
   }
+  if (args.lightOnly && (args.channel !== 'full' || args.rollback)) fail('--light-only goes with neither --channel nor --rollback');
   if (!['full', 'test'].includes(args.channel)) fail('--channel is full or test');
   if (!args.mac && args.channel !== 'test') fail('a full publish needs MacBook Pro 2019 (--no-mac only with --channel test)');
   return args;
@@ -334,7 +347,77 @@ async function postToDiscord(version, notes, installers) {
 
 // ── Publish / rollback ──────────────────────────────────────────────────────
 
+function requireFullHost() {
+  if (!FULL_HOST_READY) {
+    fail('the Full edition is moving off dl.louditude.com to its own host (game ADR 0115, T-345): until then only --light-only publishes.');
+  }
+}
+
+/**
+ * --light-only: the Light web editor alone (game ADR 0115). Same version rule, tests, commit and tag as a full
+ * publish, so every live build has its tag; no app pack, installers, Mac build or Discord post.
+ */
+async function publishLight(args) {
+  if (!args.notes) fail('--notes "what changed" is required (the commit message of the release)');
+
+  step('Preflight');
+  checkSsh(VPS_HOST, 'the VPS (ssh louditude) is not reachable.');
+  const dirty = git('status', '--porcelain');
+  if (dirty) fail(`music-editor has uncommitted changes; commit them first:\n${dirty}`);
+  const pkg = readPkg();
+  const version = args.version || bump(pkg.version, args.minor);
+  const tag = `editor-v${version}`;
+  const retry = version === pkg.version && git('tag', '--list', tag) === tag && git('rev-list', '-n', '1', tag) === git('rev-parse', 'HEAD');
+  if (!retry && git('tag', '--list', tag)) fail(`tag ${tag} exists already`);
+  if (!retry && compareVersions(version, pkg.version) <= 0) fail(`${version} is not newer than ${pkg.version}`);
+  console.log(`Light ${version}`);
+
+  const previousPkg = fs.readFileSync(path.join(root, 'package.json'));
+  const previousLock = fs.readFileSync(path.join(root, 'package-lock.json'));
+  try {
+    if (!retry) {
+      run(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['version', version, '--no-git-tag-version', '--allow-same-version'], {
+        shell: process.platform === 'win32',
+      });
+    }
+    step('Tests');
+    node('node_modules/@vue/cli-service/bin/vue-cli-service.js', ['lint', '--no-fix']);
+    for (const test of ['tests/stem-apply.js', 'tests/project-store-clear.js', 'tests/lyrics.js']) {
+      run(process.execPath, ['--import', './tests/alias-register.mjs', test]);
+    }
+    step('Light build');
+    vueBuild(version, ['--dest', '.pack/light'], { EDITOR_PUBLIC_PATH: '/' });
+    assertLightIsClean(path.join(root, '.pack', 'light'));
+  } catch (error) {
+    if (!retry) {
+      fs.writeFileSync(path.join(root, 'package.json'), previousPkg);
+      fs.writeFileSync(path.join(root, 'package-lock.json'), previousLock);
+    }
+    fail(`${error.message}${retry ? '' : ' (version bump undone)'}`);
+  }
+
+  if (!retry) {
+    step(`Commit and tag ${tag}`);
+    capture('git', ['-C', root, 'add', 'package.json', 'package-lock.json']);
+    capture('git', ['-C', root, 'commit', '-m', `Editor ${version} (Light only): ${args.notes}`]);
+    capture('git', ['-C', root, 'tag', tag]);
+  }
+
+  step('Upload');
+  const uploadDir = path.join(stage, 'upload');
+  fs.rmSync(uploadDir, { recursive: true, force: true });
+  fs.mkdirSync(uploadDir, { recursive: true });
+  fs.cpSync(path.join(stage, 'light'), path.join(uploadDir, 'light'), { recursive: true });
+  upload(uploadDir, 'light', 'full', version);
+  fs.rmSync(uploadDir, { recursive: true, force: true });
+
+  step('Check');
+  await verifyLight(version);
+  console.log(`\nPublished Light ${version}: ${LIGHT_URL}\nNot pushed: git -C music-editor push && git -C music-editor push --tags when wanted.`);
+}
+
 async function publish(args) {
+  requireFullHost();
   const { channel } = args;
   const key = signingKey();
   if (!args.notes) fail('--notes "what changed" is required (shown in the update window)');
@@ -385,8 +468,8 @@ async function publish(args) {
     step('Light build');
     if (channel === 'full') {
       vueBuild(version, ['--dest', '.pack/light'], { EDITOR_PUBLIC_PATH: '/' });
-      // The public web editor carries no PSARC / SNG code (game ADR 0114).
-      assertLightHasNoKeys(path.join(root, '.pack', 'light'));
+      // The public web editor carries no PSARC / SNG code (game ADR 0114) and names no other product (ADR 0115).
+      assertLightIsClean(path.join(root, '.pack', 'light'));
     }
   } catch (error) {
     if (bumped) {
@@ -472,6 +555,7 @@ async function publish(args) {
 }
 
 async function rollback(args) {
+  requireFullHost();
   const key = signingKey();
   checkSsh(VPS_HOST, 'the VPS (ssh louditude) is not reachable.');
   const target = args.rollback;
@@ -499,4 +583,5 @@ async function rollback(args) {
 const args = parseArgs(process.argv.slice(2));
 if (args.initKeys) initKeys();
 else if (args.rollback) await rollback(args);
+else if (args.lightOnly) await publishLight(args);
 else await publish(args);
