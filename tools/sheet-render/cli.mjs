@@ -15,7 +15,8 @@
  * career data keep working. With --backup the original is copied there first.
  *
  * The score tracks of an arrangement come from `scoreTracks` when the manifest
- * has it, otherwise from the notes (detectScoreTracks).
+ * has it, otherwise from the notes (detectScoreTracks), in the arrangement's own
+ * score file: `instruments[i].scoreFile`, absent = `scoreFileName` (game T-363).
  */
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -26,8 +27,7 @@ import { loadScoreHeadless } from '../../src/songsterr/convert.js';
 import { ScoreDataExtractor } from '../../src/services/ScoreDataExtractor.js';
 import { renderSheetNode } from '../../src/services/sheet/sheetRenderNode.js';
 import { rebuildArrangementSheet } from '../../src/services/sheet/sheetRebuild.js';
-
-const SCORE_FILE_PATTERN = /\.(gp|gp3|gp4|gp5|gpx|xml|musicxml|mxl)$/i;
+import { partScoreFileName } from '../../src/utils/scoreFiles.js';
 const ALIASES_NOTE = 'Old song hash (MD5 of the .sngzip) -> new one after a tool rewrote the file '
   + '(tools/stem-converter, music-editor/tools/sheet-render). Read by USongLibrarySubsystem::ResolveSongHash.';
 
@@ -65,14 +65,18 @@ async function processSong(filePath, options, extractor) {
   const original = await fsp.readFile(filePath);
   const zip = await JSZip.loadAsync(original);
   const manifest = JSON.parse(await zip.file('manifest.json').async('string'));
-  const scoreName = (manifest.scoreFileName && zip.file(manifest.scoreFileName))
-    ? manifest.scoreFileName
-    : Object.keys(zip.files).find((name) => SCORE_FILE_PATTERN.test(name));
-  if (!scoreName) {
+  const entryNames = Object.keys(zip.files);
+  // Each arrangement's own score file (absent `scoreFile` = `scoreFileName`), each file loaded once.
+  const scoreNames = (manifest.instruments || []).map((instrument) => partScoreFileName(manifest, instrument, entryNames));
+  if (!scoreNames.some(Boolean)) {
     return { skipped: 'no score file' };
   }
-
-  const { score, tickCache } = loadScoreHeadless(await zip.file(scoreName).async('uint8array'));
+  const severalScores = new Set(scoreNames.filter(Boolean)).size > 1;
+  const loaded = new Map();
+  const scoreOf = async (name) => {
+    if (!loaded.has(name)) loaded.set(name, loadScoreHeadless(await zip.file(name).async('uint8array')));
+    return loaded.get(name);
+  };
   const ticksToSeconds = (tick, cache) => extractor.ticksToSeconds(tick, cache);
   const reports = [];
 
@@ -80,6 +84,12 @@ async function processSong(filePath, options, extractor) {
     const instrument = manifest.instruments[i];
     const notesFile = zip.file(`notes${i}.json`);
     if (!notesFile) continue;
+    const scoreName = scoreNames[i];
+    if (!scoreName) {
+      reports.push({ index: i, name: instrument.name, skipped: `score file ${instrument.scoreFile} missing` });
+      continue;
+    }
+    const { score, tickCache } = await scoreOf(scoreName);
     const payload = JSON.parse(await notesFile.async('string'));
 
     const result = await rebuildArrangementSheet({
@@ -90,7 +100,7 @@ async function processSong(filePath, options, extractor) {
       notes: payload.notes,
       render: renderSheetNode,
     });
-    reports.push({ index: i, name: instrument.name, ...result.report });
+    reports.push({ index: i, name: instrument.name, ...(severalScores ? { scoreName } : {}), ...result.report });
     if (!result.sheets) continue;
 
     Object.keys(zip.files)
@@ -148,7 +158,7 @@ async function main() {
           ? `skipped (${r.skipped})`
           : `tracks [${r.trackIndexes.join(', ')}]${r.detected ? ` detected ${(r.coverage * 100).toFixed(1)} %` : ''}, `
             + `${r.pages} pages, groups ${r.matchedGroups}/${r.groups}, notes ${r.matchedNotes}/${r.notes}`;
-        console.log(`        #${r.index} ${r.name}: ${line}`);
+        console.log(`        #${r.index} ${r.name}${r.scoreName ? ` [${r.scoreName}]` : ''}: ${line}`);
       }
       if (options.aliases && !options.dryRun && result.hashes.old !== result.hashes.new) {
         aliases[result.hashes.old] = result.hashes.new;

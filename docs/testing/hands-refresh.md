@@ -10,7 +10,7 @@ related:
   - formats/sngzip.md
   - integration/game-contract.md
   - testing/bend-refresh.md
-last_verified: 2026-11-07 @ 72c5d73
+last_verified: 2026-11-23 @ e57a38d (+ uncommitted: score file per part, game T-363)
 ---
 
 # Hands Refresh Tool
@@ -19,7 +19,7 @@ last_verified: 2026-11-07 @ 72c5d73
 
 **Prerequisites:**
 - `npm install`.
-- A score file in the package. Without one, the hands are split by pitch only.
+- A score file in the package: each part reads its own (`instruments[i].scoreFile`, absent = `scoreFileName`; game `T-363`). Without one, the hands are split by pitch only.
 
 ## Steps
 
@@ -29,7 +29,7 @@ node tools/hands-refresh/cli.mjs "../Mods/<song>.sngzip" --copy "hands test"    
 node tools/hands-refresh/cli.mjs ../Mods --backup ../Saved/ModsBackup/hands-<date> --aliases ../Mods/song-hash-aliases.json
 ```
 
-1. The tool loads the score headless (`loadScoreHeadless`). For every Piano part it extracts the part's score tracks (`instruments[i].scoreTracks`) again with `ScoreDataExtractor`:
+1. The tool loads each Piano part's score file headless, once per file (`loadScoreHeadless`). For every Piano part it extracts the part's score tracks (`instruments[i].scoreTracks`) again with `ScoreDataExtractor`:
    - A two-staff track gives each note its staff's hand: staff 0 is right, staff 1 is left.
    - Merged tracks get their hands from the track names, else from their pitch (`assignTrackHands`, the same rule as the import).
 2. The hand is copied onto the notes of `notes{i}.json`, both `notes` and `notesOriginal`. A note matches by score time (`originalTime`, ±1 ms) and MIDI pitch. A note left without a hand takes one by pitch (`finalizeHands`).

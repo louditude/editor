@@ -25,8 +25,8 @@ import { loadScoreHeadless } from '../../src/songsterr/convert.js';
 import { ScoreDataExtractor } from '../../src/services/ScoreDataExtractor.js';
 import { detectScoreTracks } from '../../src/services/sheet/sheetLayout.js';
 import { applyBendValues, hasBendSteps } from '../../src/services/bendCurve.js';
+import { partScoreFileName } from '../../src/utils/scoreFiles.js';
 
-const SCORE_FILE_PATTERN = /\.(gp|gp3|gp4|gp5|gpx|xml|musicxml|mxl)$/i;
 const ALIASES_NOTE = 'Old song hash (MD5 of the .sngzip) -> new one after a tool rewrote the file '
   + '(tools/stem-converter, music-editor/tools/sheet-render, music-editor/tools/bend-refresh). '
   + 'Read by USongLibrarySubsystem::ResolveSongHash.';
@@ -108,15 +108,20 @@ async function processSong(filePath, options, extractor) {
   const original = await fsp.readFile(filePath);
   const zip = await JSZip.loadAsync(original);
   const manifest = JSON.parse(await zip.file('manifest.json').async('string'));
-  const scoreName = (manifest.scoreFileName && zip.file(manifest.scoreFileName))
-    ? manifest.scoreFileName
-    : Object.keys(zip.files).find((name) => SCORE_FILE_PATTERN.test(name));
-  if (!scoreName) {
+  const entryNames = Object.keys(zip.files);
+  // Each part's own score file (absent `scoreFile` = `scoreFileName`, game T-363), each file loaded once.
+  const scoreNames = (manifest.instruments || []).map((instrument) => partScoreFileName(manifest, instrument, entryNames));
+  if (!scoreNames.some(Boolean)) {
     return { skipped: 'no score file' };
   }
-
-  const scoreBytes = await zip.file(scoreName).async('uint8array');
-  const { score, tickCache } = quietly(() => loadScoreHeadless(scoreBytes));
+  const loaded = new Map();
+  const scoreOf = async (name) => {
+    if (!loaded.has(name)) {
+      const scoreBytes = await zip.file(name).async('uint8array');
+      loaded.set(name, quietly(() => loadScoreHeadless(scoreBytes)));
+    }
+    return loaded.get(name);
+  };
   const ticksToSeconds = (tick, cache) => extractor.ticksToSeconds(tick, cache);
   const reports = [];
   let changedAny = false;
@@ -132,6 +137,11 @@ async function processSong(filePath, options, extractor) {
       report.skipped = instrument.type === 0 ? 'piano' : 'drums';
       continue;
     }
+    if (!scoreNames[i]) {
+      report.skipped = `score file ${instrument.scoreFile} missing`;
+      continue;
+    }
+    const { score, tickCache } = await scoreOf(scoreNames[i]);
     const notesText = await notesFile.async('string');
     const payload = JSON.parse(notesText);
 

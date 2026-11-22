@@ -5,8 +5,9 @@
  * - Imports call `applyImportChords` on the score they just loaded, before the parts are extracted, so
  *   the notes (`chordName`) and the sheets get the names.
  * - `refreshProjectChords` redoes it on the open project (Song info: Find chords / Remove found chords;
- *   the question after an import): the score file gets the names, every guitar / keys part its
- *   `chordName`s and freshly drawn sheets. Sync is kept: names attach by score time (`originalTime`).
+ *   the question after an import), one score file of the song at a time (each part keeps its own, game
+ *   T-363): the score files get the names, every guitar / keys part its `chordName`s and freshly drawn
+ *   sheets. Sync is kept: names attach by score time (`originalTime`).
  */
 import { projectStore } from '@/store/project';
 import { scoreService } from '@/services/ScoreService';
@@ -63,10 +64,13 @@ function scoreToFile(score) {
 /**
  * Capo the score's pitches lack, per score track: a Songsterr part keeps its capo on the part (frets
  * relative to the capo), a Guitar Pro file on the staff.
+ *
+ * @param {object} score - the loaded score file
+ * @param {string} scoreName - its name in the song: only the parts made from it count
  */
-export function extraCapoFromProject(score) {
+export function extraCapoFromProject(score, scoreName) {
   const capo = new Map();
-  projectStore.getInstruments().forEach((instrument) => {
+  partsOfScore(scoreName).forEach(({ instrument }) => {
     const partCapo = Number(instrument?.capo) || 0;
     if (!partCapo || !Array.isArray(instrument?.scoreTracks)) return;
     instrument.scoreTracks.forEach((index) => {
@@ -77,11 +81,18 @@ export function extraCapoFromProject(score) {
   return capo;
 }
 
-/** Parts of the project that can show chords and know their score tracks. */
-function chordParts(score) {
-  const count = score?.tracks?.length || 0;
+/** Parts made from the song's score file `scoreName`, with their index. */
+function partsOfScore(scoreName) {
   return projectStore.getInstruments()
-    .map((instrument, index) => ({ instrument, index, kind: chordKindOfType(instrument?.type) }))
+    .map((instrument, index) => ({ instrument, index }))
+    .filter(({ instrument }) => projectStore.getPartScore(instrument)?.name === scoreName);
+}
+
+/** Parts made from the score file `scoreName` that can show chords and know their tracks in `score`. */
+function chordParts(score, scoreName) {
+  const count = score?.tracks?.length || 0;
+  return partsOfScore(scoreName)
+    .map(({ instrument, index }) => ({ instrument, index, kind: chordKindOfType(instrument?.type) }))
     .filter(({ instrument, kind }) =>
       kind &&
       Array.isArray(instrument.scoreTracks) &&
@@ -116,45 +127,69 @@ function chordMarksOfTracks(score, tickCache, trackIndexes) {
   return marks;
 }
 
+/** Sums of the chord pass over several score files. */
+function addSummary(total, summary) {
+  total.tab += summary.tab;
+  total.shape += summary.shape;
+  total.detected += summary.detected;
+  summary.detectedNames.forEach((name) => {
+    if (!total.detectedNames.includes(name)) total.detectedNames.push(name);
+  });
+  total.written.push(...summary.written);
+  total.changed = total.changed || summary.changed;
+  total.key = total.key || summary.key;
+}
+
 /**
  * Chord names of the open project, done again: written names in each part's frame and, with `detect`,
- * chords found from the notes where nobody wrote any; without it found chords are removed.
+ * chords found from the notes where nobody wrote any; without it found chords are removed. Each score
+ * file of the song is loaded in turn with the parts made from it; a file that changed is replaced by its
+ * Guitar Pro 7 export (`score.gp5` becomes `score.gp`, `projectStore.replaceScoreFile`).
  *
  * @param {{ detect: boolean }} options
  * @returns {Promise<{ summary: object, parts: number, skipped: number }>} `skipped`: guitar / keys parts
- *   whose tracks are not in the score file (left as they were, except found names go on `detect: false`)
+ *   whose tracks are not in their score file (left as they were, except found names go on `detect: false`)
  */
 export async function refreshProjectChords({ detect }) {
-  const scoreFile = projectStore.getScoreFile();
-  if (!scoreFile) throw new Error(t('chords.errors.noScore'));
+  const scoreFiles = projectStore.getScoreFiles().slice();
+  if (!scoreFiles.length) throw new Error(t('chords.errors.noScore'));
 
+  const summary = emptySummary();
+  summary.written = [];
+  const done = new Set();
   try {
-    await scoreService.loader.loadScore(scoreFile, [-1]);
-    const score = scoreService.loader.getScore();
-    const tickCache = scoreService.loader.getApi()?.tickCache;
-    if (!score || !tickCache) throw new Error(t('chords.errors.noScore'));
+    for (const entry of scoreFiles) {
+      if (!partsOfScore(entry.name).some(({ instrument }) => chordKindOfType(instrument?.type))) continue;
+      await scoreService.loader.loadScore(entry.file, [-1]);
+      const score = scoreService.loader.getScore();
+      const tickCache = scoreService.loader.getApi()?.tickCache;
+      if (!score || !tickCache) throw new Error(t('chords.errors.noScore'));
 
-    const parts = chordParts(score);
-    const skipped = projectStore.getInstruments().filter((instrument) => chordKindOfType(instrument?.type)).length - parts.length;
-    const summary = applySongChords(score, {
-      targets: parts.map(({ instrument, kind }) => ({ trackIndexes: instrument.scoreTracks.slice(), kind })),
-      extraCapoByTrack: extraCapoFromProject(score),
-      detect,
-    });
+      const parts = chordParts(score, entry.name);
+      if (!parts.length) continue;
+      const fileSummary = applySongChords(score, {
+        targets: parts.map(({ instrument, kind }) => ({ trackIndexes: instrument.scoreTracks.slice(), kind })),
+        extraCapoByTrack: extraCapoFromProject(score, entry.name),
+        detect,
+      });
+      addSummary(summary, fileSummary);
 
-    for (const { instrument } of parts) {
-      const marks = chordMarksOfTracks(score, tickCache, instrument.scoreTracks);
-      // Score time: before sync, `originalTime` is the score's own time.
-      attachChordNames(instrument.notes, marks, { useOriginal: true });
-      if (Array.isArray(instrument.notesOriginal)) attachChordNames(instrument.notesOriginal, marks, { useOriginal: true });
-      const sheet = await scoreService.renderSheet(score, instrument.scoreTracks.slice(), instrument.type, tickCache);
-      instrument.sheets = sheet.sheets;
-      instrument.sheetLayout = sheet.sheetLayout;
+      for (const { instrument, index } of parts) {
+        const marks = chordMarksOfTracks(score, tickCache, instrument.scoreTracks);
+        // Score time: before sync, `originalTime` is the score's own time.
+        attachChordNames(instrument.notes, marks, { useOriginal: true });
+        if (Array.isArray(instrument.notesOriginal)) attachChordNames(instrument.notesOriginal, marks, { useOriginal: true });
+        const sheet = await scoreService.renderSheet(score, instrument.scoreTracks.slice(), instrument.type, tickCache);
+        instrument.sheets = sheet.sheets;
+        instrument.sheetLayout = sheet.sheetLayout;
+        done.add(index);
+      }
+
+      if (fileSummary.changed) projectStore.replaceScoreFile(entry.name, scoreToFile(score));
     }
 
     if (!detect) {
       // Parts the score cannot redo still lose their found names (their sheets keep them until re-imported).
-      const done = new Set(parts.map(({ index }) => index));
       projectStore.getInstruments().forEach((instrument, index) => {
         if (done.has(index)) return;
         [instrument?.notes, instrument?.notesOriginal].forEach((groups) =>
@@ -167,9 +202,9 @@ export async function refreshProjectChords({ detect }) {
       });
     }
 
-    if (summary.changed) projectStore.setScoreFile(scoreToFile(score), 'score.gp');
-    console.log('[chords] refresh', { detect, written: summary.tab, detected: summary.detected, parts: parts.length, skipped });
-    return { summary, parts: parts.length, skipped };
+    const skipped = projectStore.getInstruments().filter((instrument) => chordKindOfType(instrument?.type)).length - done.size;
+    console.log('[chords] refresh', { detect, written: summary.tab, detected: summary.detected, parts: done.size, skipped, files: scoreFiles.length });
+    return { summary, parts: done.size, skipped };
   } finally {
     scoreService.loader.clear();
   }

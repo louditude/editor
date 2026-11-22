@@ -22,7 +22,7 @@ related:
   - formats/preset-chain.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-11-13 @ 915441f (+ uncommitted light blocks, game ADR 0100)
+last_verified: 2026-11-23 @ e57a38d (+ uncommitted: score file per part, game T-363)
 ---
 
 # Game Integration Contract
@@ -69,7 +69,7 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | `preview.mp3` | R | Optional. |
 | `lyrics.json` | R | Optional. `FSongDataParser::ParseLyrics` reads `name`, `lang`, `audioIds`, syllable `text`/`join`/`time`/`duration`/`midi`; `timing`, `originalTime`, `originalDuration` are editor-only. Shown by the game's karaoke overlay. See `formats/lyrics.md`. |
 | `cover.png` | R | `USongLibrarySubsystem` cover lookup: first `.png/.jpg/.jpeg` entry whose name contains `cover`, `album` or `art` (or the name in `manifestMeta.cover` / `coverFile` / `coverPath`, which the editor never writes). |
-| score file (`score.gp5`, `music.xml`, …) | — | |
+| score files (`score.gp5`, `score2.gp`, `music.xml`, …) | planned | Every score file a part was made from (since 2026-11-23, game `T-363`; `formats/sngzip.md` § Score files). Not read yet; the game will render transposed sheets from a part's own score. |
 
 ### manifest.json
 
@@ -96,8 +96,10 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | `instruments[].loudnessAdjust` | R | `offsetDb`, `manual`, `manualLufs`, `manualMix` (`formats/sngzip.md` § loudnessAdjust): target = (1 − m) · (the game's leveling target + `offsetDb`) + m · `manualLufs`, m = `manualMix` only while `manual`. Absent = no change. Written by the editor since 2026-11-11; the game reads it since the same day (`FLoudnessAdjust`, applied in `UPerformanceSongPresetWatcher::ApplyLoudnessAutoLevel` after the presence offset, also on the idle target; values clamped to the dialog's ranges, `manual` only as a JSON `true`). |
 | `volumes` | — | Written by the editor, not read by the game. |
 | `_beats` | R | Each `data[k]` becomes an `FBeat`; `data[0]` is `bIsMainBeat`; array index = measure index. Effective tempo = beats/time span. |
-| `_beatsOriginal`, `_multiSyncPoints`, `scoreFileName` | — | |
-| `instruments[].scoreTracks` | — | Editor / tools only (re-rendering the sheet). |
+| `_beatsOriginal`, `_multiSyncPoints` | — | |
+| `scoreFileName` | planned | The song's first score file; parts without `scoreFile` were made from it. |
+| `instruments[].scoreFile` | planned | Since 2026-11-23 (game `T-363`): the archive entry of the part's score file. **Absent = `scoreFileName`** (every package saved before), so a reader needs no re-save. Editor / tools only today. |
+| `instruments[].scoreTracks` | planned | Editor / tools today (re-rendering the sheet): the part's tracks in its `scoreFile`. |
 | `instruments[].reviewed`, `instruments[].audioLinked`, `editor` | — | Editor only (the song checklist, `flows/new-song.md`). |
 
 ### notes{i}.json

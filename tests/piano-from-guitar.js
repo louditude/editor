@@ -26,6 +26,7 @@ import {
   exportScoreGp7,
   timeMapFromGroups,
 } from '../src/services/pianoPart/guitarToPiano.js';
+import { partScoreFileName } from '../src/utils/scoreFiles.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const extractor = new ScoreDataExtractor();
@@ -104,12 +105,12 @@ await check('techniques, remove, as sounding', techniqueScore, 0, { techniques: 
 for (const file of process.argv.slice(2)) {
   const zip = await JSZip.loadAsync(fs.readFileSync(file));
   const manifest = JSON.parse(await zip.file('manifest.json').async('string'));
-  const scoreName = manifest.scoreFileName && zip.file(manifest.scoreFileName)
-    ? manifest.scoreFileName
-    : Object.keys(zip.files).find((name) => /\.(gp|gp[345x]?|xml|musicxml)$/i.test(name));
-  const bytes = await zip.file(scoreName).async('uint8array');
   for (const [i, instrument] of (manifest.instruments || []).entries()) {
     if (instrument.type !== 1 || !instrument.scoreTracks?.length) continue;
+    // The part's own score file (absent `scoreFile` = `scoreFileName`).
+    const scoreName = partScoreFileName(manifest, instrument, Object.keys(zip.files));
+    if (!scoreName) continue;
+    const bytes = await zip.file(scoreName).async('uint8array');
     await check(`${path.basename(file)} #${i} ${instrument.name}`, bytes, instrument.scoreTracks[0], { techniques: 'map', octaveShift: 12 });
   }
 }

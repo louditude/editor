@@ -5,6 +5,7 @@ status: stable
 code:
   - src/components/Modals/ImportInstrument.vue
   - src/utils/scoreTracks.js
+  - src/utils/scoreFiles.js
   - src/services/ScoreImportService.js
   - src/services/ScoreService.js
   - src/services/ScoreLoaderService.js
@@ -22,7 +23,7 @@ related:
   - architecture/project-store.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-11-12 @ 915441f
+last_verified: 2026-11-23 @ e57a38d (+ uncommitted: score file per part, game T-363)
 ---
 
 # Guitar Pro / MusicXML Import
@@ -32,12 +33,12 @@ last_verified: 2026-11-12 @ 915441f
 
 ## Steps
 
-1. Lanes → PARTS "Import part" → `ImportInstrument.vue`. If the project already has a score file, the dialog parses it again and opens on its track list. The list is reset when the dialog closes: kept, the next open (another file, another project) listed the previous file's tracks and imported by their index (before 2026-10-23).
+1. Lanes → PARTS "Import part" → `ImportInstrument.vue`. If the song already has a score file, the dialog parses one again and opens on its track list: the selected part's score file, else the newest (since 2026-11-23, game `T-363`). **Back** returns to the file picker for a part from another file (before, an open song offered only its one score file). The list is reset when the dialog closes: kept, the next open (another file, another project) listed the previous file's tracks and imported by their index (before 2026-10-23).
 2. **Step 1 — file.** `parseTracks` lists tracks:
    - MusicXML: `DOMParser` over `<score-part>`; tuning per part via `Tuning.detect` (`src/utils/tuning.js`).
    - Other formats: `ScoreLoaderService.loadScore(arrayBuffer)` (AlphaTab); tuning from `track.staves[0].tuning`.
-3. **Step 2 — the tracks** (several at once since 2026-11-09, owner, game ADR 0084). One row per score track: a checkbox, its name, its type. The type comes from `scoreTrackRole` (`src/utils/scoreTracks.js`): percussion (alphaTab `isPercussion`; MusicXML: a part with `<unpitched>` notes) → Drums (`4`, hits: `formats/notes-json.md`), then the name, then the MIDI program, then the strings (6 → Guitar, 4 → Bass, otherwise Piano). The name goes first because alphaTab reports a made-up tuning for keyboards (Skyfall's piano hands came out as a guitar and a bass by strings alone). A row's type can be changed, except drums. Ticked at first: tracks with notes that the game can play (not vocals or strings), not already a part of this song. A track without notes cannot be ticked. A piano written as two tracks ("Piano (RH)", "Piano (LH)") is one row, "both hands" (`groupHandTracks`). "Hide dynamics" (MusicXML only, default on with a guitar or bass) strips `<dynamics>` blocks before import.
-4. **Import** (`finishImport`): the file is loaded with every track and the **chord pass** (`applyImportChords`, `reference/chord-names.md`) names the chosen guitar and keys tracks' chords (names written anywhere in the file, in the part's frame; chords found from the notes elsewhere). Then `importTrackToProject({ source: blobURL, trackIndex, trackIndexes, instrumentType, trackName, useLoadedScore: true })` makes each part from that loaded score (the name: the track's, numbered when it repeats; keyboards get no tuning), so its notes (`chordName`) and sheets carry the names, and `projectStore.setScoreFile(file)` (replaces any previous score file; a different file also clears the older parts' `scoreTracks`, see Pitfalls). A failed import shows "Could not import the part: …"; parts already made stay and the score file is kept for them, with none made it stays as it was. The score file stays the author's file (without our names; **Song info → Find chords** runs the pass again from it). The Part dialog no longer opens afterwards (2026-11-09): the first new part is picked, the song checklist's **Check the parts** opens each part. When chords were found the editor asks whether players see them (`ChordsFound.vue`).
+3. **Step 2 — the tracks** (several at once since 2026-11-09, owner, game ADR 0084). One row per score track: a checkbox, its name, its type. The type comes from `scoreTrackRole` (`src/utils/scoreTracks.js`): percussion (alphaTab `isPercussion`; MusicXML: a part with `<unpitched>` notes) → Drums (`4`, hits: `formats/notes-json.md`), then the name, then the MIDI program, then the strings (6 → Guitar, 4 → Bass, otherwise Piano). The name goes first because alphaTab reports a made-up tuning for keyboards (Skyfall's piano hands came out as a guitar and a bass by strings alone). A row's type can be changed, except drums. Ticked at first: tracks with notes that the game can play (not vocals or strings), not already a part of this song (the `scoreTracks` of the parts made from the same score file, found by its bytes: `projectStore.findScoreFile`). A track without notes cannot be ticked. A piano written as two tracks ("Piano (RH)", "Piano (LH)") is one row, "both hands" (`groupHandTracks`). "Hide dynamics" (MusicXML only, default on with a guitar or bass) strips `<dynamics>` blocks before import.
+4. **Import** (`finishImport`): the file is loaded with every track and the **chord pass** (`applyImportChords`, `reference/chord-names.md`) names the chosen guitar and keys tracks' chords (names written anywhere in the file, in the part's frame; chords found from the notes elsewhere). Then `importTrackToProject({ source: blobURL, trackIndex, trackIndexes, instrumentType, trackName, useLoadedScore: true })` makes each part from that loaded score (the name: the track's, numbered when it repeats; keyboards get no tuning), so its notes (`chordName`) and sheets carry the names, Before that the file joins the song's score files (`projectStore.addScoreFile`, `formats/sngzip.md` § Score files): a file with the same bytes as one the song has adds the parts to that file, another file is added as `score2.<ext>`, `score3.<ext>`… (the first keeps its own name), and each new part gets that name as its `scoreFile` (`importTrackToProject({ scoreFile })`). The older parts keep their own file. A failed import shows "Could not import the part: …"; parts already made stay with the file, with none made a newly added file is taken out again (`removeScoreFile`). The score file stays the author's file (without our names; **Song info → Find chords** runs the pass again from it). The Part dialog no longer opens afterwards (2026-11-09): the first new part is picked, the song checklist's **Check the parts** opens each part. When chords were found the editor asks whether players see them (`ChordsFound.vue`).
 
 ## What `importTrackToProject` does (`src/services/ScoreImportService.js`)
 
@@ -62,7 +63,7 @@ last_verified: 2026-11-12 @ 915441f
 
 > [!GOTCHA] Several techniques are lost or mis-written on the way to `notes.json` (HOPO on both notes, slide-in swapped and written as a slide out, harmonic / accent type lost, trill / ghost / let ring / whammy dropped; slide starts and bend positions were fixed 2026-09-29). Measured list: `testing/technique-test.md` and the game's `Docs/Reference/NoteImportPipeline.md` § Technique coverage.
 
-> [!GOTCHA] The project keeps one score file. Importing instrument B from another file makes the archive store only B's file; A's notes stay (they are already extracted) but its source score is gone, and `tools/sheet-render` cannot re-render A (its notes are not found in B's score: skipped). Since 2026-10-23 A's `scoreTracks` are cleared when B's file replaces A's, so the tool looks for A's notes instead of re-rendering B's tracks under A's index.
+> [!GOTCHA] Packages saved before 2026-11-23 kept one score file. A part imported from another file replaced it: the older parts kept their notes but lost their source score (their `scoreTracks` cleared since 2026-10-23), so `tools/sheet-render` skips them (their notes are not found in the newer file). Since 2026-11-23 (game `T-363`) every part keeps its own score file (`instruments[i].scoreFile`, absent = `scoreFileName`); such old parts get their source back only by importing them again from their file.
 
 > [!GOTCHA] Tempo and time signature come from the score. If the audio does not follow the score tempo exactly, align with sync points afterwards (`flows/sync-points.md`).
 

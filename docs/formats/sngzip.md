@@ -16,6 +16,7 @@ code:
   - src/services/PresetLoudnessService.js
   - src/services/SongLengthService.js
   - src/utils/songLength.js
+  - src/utils/scoreFiles.js
 related:
   - formats/notes-json.md
   - formats/lighting.md
@@ -24,7 +25,7 @@ related:
   - integration/game-contract.md
   - flows/export.md
   - architecture/sheet-render.md
-last_verified: 2026-11-13 @ 915441f (+ uncommitted)
+last_verified: 2026-11-23 @ e57a38d (+ uncommitted: score file per part, game T-363)
 ---
 
 # .sngzip Project Archive
@@ -33,7 +34,7 @@ The editor's only save format. A `.sngzip` is a plain **ZIP** archive holding on
 
 **Producer:** `buildProjectZipFromStore` in `src/EditorService.js` (called by `editorService.save`). Manifest body comes from `projectStore.getSaveObject` in `src/store/project.js`.
 **Consumers:** the editor itself (`parseProjectZip` + `projectStore.applyProjectObject`) and the UE game (`FSongDataParser` in the game repo, `Source/Louditude/Private/SongData/SongDataParser.cpp`). See `integration/game-contract.md` for what the game actually reads.
-**Versioning:** no format version field. `manifestMeta.version` is a user-editable *project* version (default `"1"`), used only in the file name. Compatibility is kept by tolerant readers (legacy `audioId`, legacy `music.xml`, legacy string presets).
+**Versioning:** no format version field. `manifestMeta.version` is a user-editable *project* version (default `"1"`), used only in the file name. Compatibility is kept by tolerant readers (legacy `audioId`, legacy `music.xml`, legacy string presets, a part without `scoreFile`).
 
 File name on save: `{artist} - {title} v{version}.sngzip` (characters `\/?%*:|"<>` replaced with `_`; empty → `Project`).
 
@@ -49,7 +50,7 @@ File name on save: `{artist} - {title} v{version}.sngzip` (characters `\/?%*:|"<
 | `cover.png` | no | cover data-URL, base64-decoded | 512x512 (`COVER_SIZE`) from every source: manual pick, PSARC, Songsterr. Stretched (no crop), nearest-neighbour (no smoothing). Bytes may actually be JPEG if the data-URL was `image/jpeg` (the name is always `cover.png`). |
 | `preview.mp3` | no | `_previewAudio` | 30 s clip, see `flows/export.md`. |
 | `lyrics.json` | no | `lyricsToSaveObject(projectStore._lyrics)` | Only when a track has lines. See `formats/lyrics.md`. |
-| score file | no | `_scoreFile` under `manifest.scoreFileName` | `score.gp5` after PSARC import; the original GP/MusicXML file after manual import. Legacy projects: `music.xml`. Editor-only (the game ignores it). |
+| score files | no | `projectStore.getSavedScoreFiles()`: every score file a part was made from | The first under `manifest.scoreFileName`, the others under the names the parts give (`instruments[i].scoreFile`): `score2.<ext>`, `score3.<ext>`… (since 2026-11-23, game `T-363`; see [Score files](#score-files)). `score.gp5` / `score.gp` after a PSARC import, `score.gp` after Songsterr, the author's own GP / MusicXML file after Import parts. Legacy projects: `music.xml`. Editor-only today (the game ignores them; it will render transposed sheets from them). |
 
 Save refuses to run (`ensureValidProjectState`) unless `manifestMeta.title` is non-empty and at least one audio track has a loaded file.
 
@@ -104,7 +105,8 @@ Array of strings: the description of each audio track. `audios[i]` ↔ `audio{i}
 | `difficulty` | number | `0` Very Easy … `4` Expert (`editorService.getDifficulty`). Preselected on import from the notes (`reference/difficulty-estimation.md`), editable in the Part dialog. Packages saved before 2026-09-28 usually hold `0`. |
 | `audioIds` | number[] | Sorted, unique indices into `audios`. Legacy readers accept a single `audioId` (`-1` = none). |
 | `sheets` | `{width,height}[]` | Page sizes of `sheet{i}_{j}.png`. |
-| `scoreTracks` | number[] | Editor-only (the game ignores it), since 2026-09-30: indices into the score file's tracks the part was made from (two for a merged piano). Written by the editor import (when the whole score was loaded), the Songsterr CLI and `tools/sheet-render`; used to re-render the sheet. |
+| `scoreTracks` | number[] | Editor-only (the game ignores it), since 2026-09-30: indices into the tracks of the part's score file (`scoreFile`) the part was made from (two for a merged piano). Written by the editor import (when the whole score was loaded), the Songsterr CLI and `tools/sheet-render`; used to re-render the sheet. |
+| `scoreFile` | string (optional) | Since 2026-11-23 (game `T-363`): the archive entry name of the score file the part was made from, e.g. `score.gp5`, `score2.gp`. **Absent = `scoreFileName`** (packages saved before; nothing to re-save). The editor writes it on every part that has a score. Editor-only today; the game will read it to render a part's sheet (transposed) from its own score. |
 | `reviewed` | bool | Editor-only, only `true` (since 2026-11-09): the part's window was opened, the checklist's "Check the parts". |
 | `audioLinked` | bool | Editor-only, only `true` (since 2026-11-09): the part went through "Parts and their tracks", also when left without a track. |
 | `presets` | object[] | Effect presets with activation times, see `formats/preset-chain.md`. Template presets of the Songsterr import also carry `template`, `templateVersion`, `templatePedals`, `templateHash` (editor / tools only, `flows/import-songsterr.md`). Each preset may carry `loudness`, see below. |
@@ -173,7 +175,17 @@ Mix envelope from `computeVolumes` in `src/utils/volumeAnalysis.js`: all audio t
 
 ### scoreFileName
 
-Entry name of the stored score file. Default `music.xml` when no score file is set.
+Entry name of the song's first score file (`null` without one). Parts without `scoreFile` were made from it.
+
+### Score files
+
+Since 2026-11-23 (game `T-363`) a song keeps **every** score file its parts were made from (`src/utils/scoreFiles.js`, the store's `_scoreFiles`). Before, it kept one: a part imported from another file replaced it, and the older parts kept their notes but lost their source (their sheets could not be rendered again; their `scoreTracks` were cleared since 2026-10-23).
+
+- **Names.** The first file keeps its own name (`score.gp5`, `score.gp`, `86505.gp`, the author's `My Song.gp`). Each later one is `score{N}.<its extension>`, `N` from 2, the first number no entry uses with any extension (`score2.gp`, `score3.musicxml`).
+- **Same file again.** A file with the same bytes as one the song has is not added twice: Import parts adds the new parts to that file (`projectStore.findScoreFile` / `addScoreFile`).
+- **Rewritten files.** Generate piano part and Find chords replace a part's file by its Guitar Pro 7 export. A file in another format than its name gets a new name with `.gp` (`score.gp5` → `score.gp`, or the next `score{N}.gp` when that is taken) and its parts follow (`replaceScoreFile`).
+- **Save.** Only files some part was made from are written; one no part uses any more is dropped. `scoreFileName` is the first written file. With no part linked to any file (all parts deleted, the score kept), the first file is kept as before. Every part with a score gets `scoreFile`.
+- **Readers.** A part's score: `scoreFile`, absent = `scoreFileName` (`partScoreFileName`). A `scoreFile` the archive lacks means the part has no score (its track numbers belong to that file).
 
 ## Loading (editor side)
 
@@ -183,13 +195,11 @@ Entry name of the stored score file. Default `music.xml` when no score file is s
 - Requires `notes{i}.json` for every instrument and `sheet{i}_{j}.png` for every declared sheet — a missing entry throws.
 - `cover.png` is re-wrapped as `data:image/png;base64,...`.
 - `lyrics.json` → `setLyrics` (normalized). Invalid JSON is logged and the lyrics are dropped; the project still loads.
-- Tries `scoreFileName`, then `music.xml`.
+- Loads the score files: `scoreFileName` (else the first entry that looks like a score, e.g. a legacy `music.xml`), then every part's `scoreFile`. A part whose `scoreFile` is missing from the archive loses its `scoreTracks` (found by its notes again).
 
 ## Validation & edge cases
 
 > [!GOTCHA] Audio indices must stay dense. The save loop skips `_audios[i]` without a file, which leaves a gap (`audio0`, `audio2`). The game assigns audio tracks by ZIP entry order, not by the number in the name, so a gap shifts every later track. See `integration/game-contract.md`.
-
-> [!GOTCHA] Only one score file per project. Importing another instrument from a different score file replaces `_scoreFile` (`setScoreFile`), so the archive keeps only the last one.
 
 > [!GOTCHA] Every re-save produces new ZIP bytes. The game's song identity is the MD5 of the whole `.sngzip`, so re-saving an unchanged song still gives it a new hash in the game.
 

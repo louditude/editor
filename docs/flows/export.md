@@ -23,7 +23,7 @@ related:
   - integration/game-contract.md
   - architecture/project-store.md
   - reference/chord-names.md
-last_verified: 2026-11-20 @ 9147859 (+ uncommitted; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114; the save warns about notes and lyrics before 0:00 (beats there are the score's empty lead-in bars, allowed), game T-355)
+last_verified: 2026-11-23 @ e57a38d (+ uncommitted: score file per part, game T-363)
 ---
 
 # Save / Open a Project (.sngzip)
@@ -40,7 +40,7 @@ last_verified: 2026-11-20 @ 9147859 (+ uncommitted; App.vue / import services: t
    - computes `volumes` if empty (`computeVolumes`, may take a few seconds on long songs);
    - computes `loudness` of every preset from the current timestamps (`refreshPresetLoudness`, `formats/sngzip.md`): each instrument's `loudnessCurveSource` stems are decoded once per session (cached per audio ids + File; a few seconds on the first save), a decode failure only logs a warning and leaves the field out;
    - a song without a preview gets one (`ensurePreview`, `src/services/PreviewService.js`, since 2026-11-09, game ADR 0084): the Songsterr import's rule, 30 s from 1 s before the first chorus, else a third into the song, from the one track or the mix of all (`mixAudioFilesToWav`). It stays in the project for the next save and never fails the save;
-   - writes `manifest.json`, `audio{i}.ogg` (non-Ogg sources are encoded first, `encodeStemToOgg`: a few seconds per stem on the first save, cached per source file after), score file, `notes{i}.json`, `sheet{i}_{j}.png`, `cover.png`, `preview.mp3` (layout: `formats/sngzip.md`), DEFLATE level 6 (JSZip's default is STORE: a package grew from 7.3 to 10.2 MB on open + save, `notes0.json` alone 1.35 MB, before 2026-10-23);
+   - writes `manifest.json`, `audio{i}.ogg` (non-Ogg sources are encoded first, `encodeStemToOgg`: a few seconds per stem on the first save, cached per source file after), the score files the parts were made from (`getSavedScoreFiles`; one no part uses any more is dropped, game `T-363`), `notes{i}.json`, `sheet{i}_{j}.png`, `cover.png`, `preview.mp3` (layout: `formats/sngzip.md`), DEFLATE level 6 (JSZip's default is STORE: a package grew from 7.3 to 10.2 MB on open + save, `notes0.json` alone 1.35 MB, before 2026-10-23);
    - `triggerDownload(blob, "<artist> - <title> v<version>.sngzip")`.
 3. Copy the file into the game's `Mods/` folder (any subfolder; the game scans `Mods/**/*.sngzip`).
 

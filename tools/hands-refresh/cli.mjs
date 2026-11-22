@@ -23,8 +23,8 @@ import { loadScoreHeadless } from '../../src/songsterr/convert.js';
 import { ScoreDataExtractor } from '../../src/services/ScoreDataExtractor.js';
 import { INSTRUMENT_TYPE } from '../../src/constants/instrumentTypes.js';
 import { assignTrackHands, countHands, finalizeHands, hasBothHands } from '../../src/services/pianoPart/hands.js';
+import { partScoreFileName } from '../../src/utils/scoreFiles.js';
 
-const SCORE_FILE_PATTERN = /\.(gp|gp3|gp4|gp5|gpx|xml|musicxml|mxl)$/i;
 const ALIASES_NOTE = 'Old song hash (MD5 of the .sngzip) -> new one after a tool rewrote the file '
   + '(tools/stem-converter, music-editor/tools/sheet-render, music-editor/tools/bend-refresh, music-editor/tools/hands-refresh). '
   + 'Read by USongLibrarySubsystem::ResolveSongHash.';
@@ -100,14 +100,16 @@ async function refreshSong(filePath, options, extractor) {
   const zip = await JSZip.loadAsync(original);
   const manifestText = await zip.file('manifest.json').async('string');
   const manifest = JSON.parse(manifestText);
-  const scoreName = (manifest.scoreFileName && zip.file(manifest.scoreFileName))
-    ? manifest.scoreFileName
-    : Object.keys(zip.files).find((name) => SCORE_FILE_PATTERN.test(name));
-  let loaded = null;
-  if (scoreName) {
-    const scoreBytes = await zip.file(scoreName).async('uint8array');
-    loaded = quietly(() => loadScoreHeadless(scoreBytes));
-  }
+  const entryNames = Object.keys(zip.files);
+  // Each part's own score file (absent `scoreFile` = `scoreFileName`, game T-363), each file loaded once.
+  const scores = new Map();
+  const scoreOf = async (name) => {
+    if (!scores.has(name)) {
+      const scoreBytes = await zip.file(name).async('uint8array');
+      scores.set(name, quietly(() => loadScoreHeadless(scoreBytes)));
+    }
+    return scores.get(name);
+  };
 
   const reports = [];
   let changedAny = false;
@@ -123,6 +125,8 @@ async function refreshSong(filePath, options, extractor) {
     const payload = JSON.parse(notesText);
 
     const trackIndexes = Array.isArray(instrument.scoreTracks) ? instrument.scoreTracks : [];
+    const scoreName = partScoreFileName(manifest, instrument, entryNames);
+    const loaded = scoreName ? await scoreOf(scoreName) : null;
     let hands = new Map();
     if (loaded && trackIndexes.length) {
       const extracted = extractHands(loaded.score, loaded.tickCache, trackIndexes, extractor);

@@ -59,6 +59,8 @@
         </template>
       </v-card-text>
       <v-card-actions>
+        <!-- Back to the file picker: a part from another score file (the song keeps every score file). -->
+        <v-btn v-if="step === 2" variant="text" @click="toStep1">{{ $t("common.back") }}</v-btn>
         <v-spacer></v-spacer>
         <v-btn @click="cancel">{{ $t("common.cancel") }}</v-btn>
         <v-btn v-if="step === 1" color="primary" @click="toStep2" :disabled="!musicXmlFile">
@@ -141,9 +143,12 @@ export default {
         // picked, another project) listed the old file's tracks and imported by their index.
         this.trackOptions = [];
       } else {
-        const existingScoreFile = projectStore.getScoreFile();
+        // Straight to the track list of a score of the song (parsed again: the list is reset on close): the selected
+        // part's score file, else the newest. Back picks another file.
+        const active = projectStore.getInstrumentByIndex(projectStore.getActiveInstrumentId());
+        const scoreFiles = projectStore.getScoreFiles();
+        const existingScoreFile = (active && projectStore.getPartScore(active)?.file) || scoreFiles[scoreFiles.length - 1]?.file;
         if(existingScoreFile) {
-          // Straight to the track list of the project's score (parsed again: the list is reset on close).
           this.musicXmlFile = existingScoreFile;
           this.toStep2();
         }
@@ -204,13 +209,16 @@ export default {
       return null;
     },
     /**
-     * The list's first ticks: playable tracks with notes, not a part of this song already (the project's own score
-     * file, parts that keep their track link).
+     * The list's first ticks: playable tracks with notes, not a part of this song already (parts made from this score
+     * file, `scoreName`: the song's score file with the same bytes, null when it is a new one).
      */
-    finishOptions(options, file) {
-      const sameScore = file === projectStore.getScoreFile();
+    finishOptions(options, scoreName) {
       const importedTracks = new Set(
-        sameScore ? projectStore.getInstruments().flatMap((instrument) => instrument.scoreTracks || []) : []
+        scoreName
+          ? projectStore.getInstruments()
+            .filter((instrument) => projectStore.getPartScore(instrument)?.name === scoreName)
+            .flatMap((instrument) => instrument.scoreTracks || [])
+          : []
       );
       const tracks = options.map((option) => {
         const role = scoreTrackRole({ name: option.title, isPercussion: option.isPercussion, program: option.program, stringCount: option.tuning.length });
@@ -230,6 +238,7 @@ export default {
         return;
       }
       this.trackOptions = [];
+      const scoreName = await projectStore.findScoreFile(file);
 
       const fileName = file.name.toLowerCase();
       const isMusicXml = fileName.endsWith('.xml') || fileName.endsWith('.musicxml');
@@ -282,7 +291,7 @@ export default {
               alert(this.$t("importPart.errors.wrongMusicXml"));
               this.musicXmlFile = null;
             } else {
-              this.trackOptions = this.finishOptions(options, file);
+              this.trackOptions = this.finishOptions(options, scoreName);
             }
             resolve();
           };
@@ -332,7 +341,7 @@ export default {
             alert(this.$t("importPart.errors.noTracks"));
             this.musicXmlFile = null;
           } else {
-            this.trackOptions = this.finishOptions(options, file);
+            this.trackOptions = this.finishOptions(options, scoreName);
           }
 
         } catch (error) {
@@ -346,6 +355,14 @@ export default {
       }
       // Dynamics marks (p, mf, f) mean nothing on a guitar or bass sheet: hidden by default when the file has one.
       this.hideDynamics = this.trackOptions.some((option) => option.type === INSTRUMENT_TYPE.GUITAR || option.type === INSTRUMENT_TYPE.BASS);
+    },
+    /** Back to the file picker. */
+    toStep1() {
+      this.musicXmlFile = null;
+      this.trackOptions = [];
+      this.originalXmlContent = null;
+      this.filteredXmlContent = null;
+      this.step = 1;
     },
     async toStep2() {
       if (!this.trackOptions.length && this.musicXmlFile) {
@@ -379,6 +396,10 @@ export default {
       this.$emit("close");
       this.$emit("loading", true);
 
+      // Every score file stays in the song (game T-363): the same bytes as one already there add parts to that
+      // file, another file is added as `score2.<ext>`…, and the parts keep the name of their own file.
+      const isNewScore = !(await projectStore.findScoreFile(scoreFile));
+      const scoreName = await projectStore.addScoreFile(scoreFile, scoreFile.name);
       let fileUrl = null;
       let chords = null;
       try {
@@ -399,6 +420,7 @@ export default {
             instrumentType: track.type,
             trackName: names[index],
             useLoadedScore: true,
+            scoreFile: scoreName,
           });
           // Keyboards have no strings; alphaTab reports a made-up guitar tuning.
           if (!isStringInstrumentType(track.type)) projectStore.getInstruments()[instrumentIndex].tuning = [];
@@ -414,16 +436,11 @@ export default {
         this.$emit("loading", false);
       }
       const added = projectStore.getInstruments().length - firstNew;
-      if (added <= 0) return;
-      // The project keeps one score file (may be GP, GP5, GPX, GP3, GP4 or MusicXML): the newest. Parts imported
-      // from the file it replaces lose their track link (`scoreTracks`), so a sheet re-render finds their tracks by
-      // the notes instead of reading the wrong tracks of the new file.
-      if (projectStore.getScoreFile() !== scoreFile) {
-        projectStore.getInstruments().slice(0, firstNew).forEach((instrument) => {
-          instrument.scoreTracks = [];
-        });
+      if (added <= 0) {
+        // No part made: a file the song did not have goes again.
+        if (isNewScore) projectStore.removeScoreFile(scoreName);
+        return;
       }
-      projectStore.setScoreFile(scoreFile, scoreFile.name);
       this.$emit("imported", { first: firstNew, count: added });
       askAboutFoundChords(chords);
     },

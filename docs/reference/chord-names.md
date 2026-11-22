@@ -25,7 +25,7 @@ related:
   - flows/import-notation.md
   - flows/piano-from-guitar.md
   - architecture/sheet-render.md
-last_verified: 2026-11-20 @ 9147859 (+ uncommitted: App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
+last_verified: 2026-11-23 @ e57a38d (+ uncommitted: score file per part, game T-363)
 ---
 
 # Chord Names
@@ -121,7 +121,7 @@ Kiss Me (capo 3) now reads `Eb | Ebmaj7 | Eb7 | Ebmaj7`, in the intro and in the
 | PSARC import | every guitar / keys arrangement | Same; `score.gp` replaces `score.gp5` when names changed |
 | Import part (GP / MusicXML) | the imported track | All tracks are loaded for the pass. The part's notes and sheets get the names; the score file stays the author's |
 | Generate piano part | the new piano track | The guitar's written names are moved to the piano (concert) |
-| Song info → **Chord names** | every guitar / keys part whose score tracks are in the score file | **Find chords** (`detect: true`) / **Remove found chords** (`detect: false`), see below |
+| Song info → **Chord names** | every guitar / keys part whose score tracks are in its own score file | **Find chords** (`detect: true`) / **Remove found chords** (`detect: false`), see below |
 
 `applyImportChords` never fails an import: an error is logged and the import goes on without names.
 
@@ -129,7 +129,7 @@ Kiss Me (capo 3) now reads `Eb | Ebmaj7 | Eb7 | Ebmaj7`, in the intro and in the
 
 When the pass found chords (`detected > 0`), `askAboutFoundChords` opens `ChordsFound.vue`: the first 14 found names, how many changes, a line on accuracy, how many written names stay, and **Show to players** / **Don't show**. Names people wrote are never asked about. **Don't show** runs `refreshProjectChords({ detect: false })`. The same buttons are in **Song info → Chord names**, with the counts of written and found names in the parts (`projectChordCounts`).
 
-`refreshProjectChords` loads the project's score file with every track, runs the pass and attaches the names to `notes` and `notesOriginal` by `originalTime` (score time, so sync points do not matter). It re-renders each part's sheets and saves the score file when it changed. A part whose tracks are not in the score file is skipped. With `detect: false`, its found names are still removed from the notes, but its sheets keep them until the part is imported again.
+`refreshProjectChords` goes through the song's score files one by one (each part keeps its own since 2026-11-23, game `T-363`): it loads a file with every track, runs the pass on the parts made from it (`extraCapoFromProject` over those parts) and attaches the names to `notes` and `notesOriginal` by `originalTime` (score time, so sync points do not matter). It re-renders each part's sheets and replaces a file that changed by its Guitar Pro 7 export (`replaceScoreFile`: `score.gp5` becomes `score.gp`, the parts follow). The counts add up over the files; the key is the first file's. A part whose tracks are not in its score file is skipped. With `detect: false`, its found names are still removed from the notes, but its sheets keep them until the part is imported again.
 
 ## The detector
 

@@ -31,6 +31,9 @@ export function resolveInstrumentTypeFromTrack(track, fallbackName = "") {
  *
  * `trackHands` ("R" / "L" / null per entry of `trackIndexes`): the hands the author picked for a keys part made of
  * several tracks (the Songsterr dialog); without it they come from the track names or the pitch.
+ *
+ * `scoreFile`: the name of the song's score file the track is in (projectStore.addScoreFile); null = the song's
+ * first score file.
  */
 export async function importTrackToProject({
   source,
@@ -44,6 +47,7 @@ export async function importTrackToProject({
   hz = 440,
   audioIds = [],
   useLoadedScore = false,
+  scoreFile = null,
 }) {
   const isMerged = Array.isArray(trackIndexes) && trackIndexes.length > 1;
   if (isMerged && !useLoadedScore) {
@@ -77,6 +81,7 @@ export async function importTrackToProject({
     {
       sheetLayout: result.sheetLayout,
       scoreTracks: result.scoreTracks,
+      scoreFile,
     }
   );
 

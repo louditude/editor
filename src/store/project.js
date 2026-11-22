@@ -7,6 +7,7 @@ import { serializeLoudnessAdjust } from "@/utils/loudnessAdjust";
 import { LIGHT_CHANNELS, createDefaultLights, normalizeLights, remapLightAudioIds } from "@/utils/lights";
 import { mapLightTimes, mapPresetTimes, unsyncMap } from "@/utils/songSections";
 import { LYRICS_FILENAME, normalizeLyrics, normalizeLyricsTrack, resetLyricsToOriginal } from "@/services/LyricsService";
+import { nextScoreFileName, partScoreFileName, primaryScoreFileName, sameScoreBytes, scoreFileExtension } from "@/utils/scoreFiles";
 
 function slugifyPresetCode(value, fallback) {
     if (typeof value === "string") {
@@ -163,9 +164,12 @@ export const projectStore =
             _beatsOriginal: [],
             _cover: null,
             _previewAudio: null,
-            _musicXml: null, // Deprecated: use _scoreFile instead
-            _scoreFile: null, // Score file (GP5, GPX, GP3, GP4, MusicXML)
-            _scoreFileName: null, // Score file name (e.g., 'score.gp5')
+            /**
+             * The song's score files (GP, GP5, GPX, GP3, GP4, MusicXML), in the order they came: [{ name, file }]. The
+             * first is the manifest's `scoreFileName`; a part's `scoreFile` names its own, null = the first
+             * (docs/formats/sngzip.md § Score files).
+             */
+            _scoreFiles: [],
 
             _volumes: [],
 
@@ -254,6 +258,8 @@ export const projectStore =
                     measures,
                     sheetLayout: sheetInfo.sheetLayout || null,
                     scoreTracks: Array.isArray(sheetInfo.scoreTracks) ? sheetInfo.scoreTracks : [],
+                    // The score file the part was made from (an entry of _scoreFiles), null = the song's first.
+                    scoreFile: typeof sheetInfo.scoreFile === "string" && sheetInfo.scoreFile ? sheetInfo.scoreFile : null,
                     // Song checklist (editor-only): the part's window was opened / its tracks were picked.
                     reviewed: false,
                     audioLinked: false,
@@ -321,25 +327,103 @@ export const projectStore =
             getPreviewAudio() {
                 return this._previewAudio || null;
             },
-            getMusicXml() {
-                return this._musicXml || null;
+            /** The song's score files, [{ name, file }], the first is the manifest's `scoreFileName`. */
+            getScoreFiles() {
+                return this._scoreFiles;
             },
-            setMusicXml(file) {
-                this._musicXml = file || null;
+            hasScoreFile() {
+                return this._scoreFiles.length > 0;
             },
-            getScoreFile() {
-                return this._scoreFile || this._musicXml || null;
+            /** The file of the score named `name`; without a name the song's first score file. */
+            getScoreFile(name = null) {
+                const entry = name ? this._scoreFiles.find((item) => item.name === name) : this._scoreFiles[0];
+                return entry ? entry.file : null;
             },
-            setScoreFile(file, fileName = null) {
-                this._scoreFile = file || null;
-                this._scoreFileName = fileName || (file ? file.name : null);
-                // Keep _musicXml for backward compatibility
-                if (file && (file.name.endsWith('.xml') || file.name.endsWith('.musicxml'))) {
-                    this._musicXml = file;
-                }
-            },
+            /** The name of the song's first score file (manifest `scoreFileName`), null without a score. */
             getScoreFileName() {
-                return this._scoreFileName || (this._scoreFile ? this._scoreFile.name : null) || 'music.xml';
+                return this._scoreFiles[0]?.name || null;
+            },
+            /** The score file a part was made from, { name, file }: its own, else the song's first; null without one. */
+            getPartScore(instrument) {
+                const name = instrument?.scoreFile;
+                const entry = name ? this._scoreFiles.find((item) => item.name === name) : this._scoreFiles[0];
+                return entry || null;
+            },
+            /** The only score file of the song (an import that starts the song over); null clears every score file. */
+            setScoreFile(file, fileName = null) {
+                this._scoreFiles = file ? [{ name: fileName || file.name || "score.gp", file }] : [];
+                this._instruments.forEach((instrument) => {
+                    instrument.scoreFile = null;
+                });
+            },
+            /** The name of the score file with the same bytes as `file`, null when the song has none. */
+            async findScoreFile(file) {
+                for (const entry of this._scoreFiles) {
+                    if (await sameScoreBytes(entry.file, file)) return entry.name;
+                }
+                return null;
+            },
+            /**
+             * Adds a score file; one with the same bytes is not added twice. The first file keeps its name, later
+             * ones are `score2.<ext>`, `score3.<ext>`… (the extension of `fileName` / `file.name`).
+             *
+             * @returns {Promise<string>} the entry's name (the existing one for the same bytes)
+             */
+            async addScoreFile(file, fileName = null) {
+                const existing = await this.findScoreFile(file);
+                if (existing) return existing;
+                const ownName = fileName || file?.name || "score.gp";
+                if (!this._scoreFiles.length) {
+                    // Parts already in a song without a score have no source: their track numbers are not this file's.
+                    this._instruments.forEach((instrument) => {
+                        if (!instrument.scoreFile) instrument.scoreTracks = [];
+                    });
+                }
+                const name = this._scoreFiles.length
+                    ? nextScoreFileName(this._scoreFiles.map((entry) => entry.name), scoreFileExtension(ownName))
+                    : ownName;
+                this._scoreFiles.push({ name, file });
+                return name;
+            },
+            /**
+             * New bytes for a score file (a Guitar Pro 7 export with chord names or an appended track). A file in
+             * another format than its name says gets a new name (`score.gp5` → `score.gp`, else `score2.gp`…) and the
+             * parts follow it.
+             *
+             * @returns {string} the entry's name now
+             */
+            replaceScoreFile(name, file) {
+                const entry = this._scoreFiles.find((item) => item.name === name);
+                if (!entry) return name;
+                entry.file = file;
+                const extension = scoreFileExtension(file?.name || name);
+                if (scoreFileExtension(name) === extension) return name;
+                const others = this._scoreFiles.filter((item) => item !== entry).map((item) => item.name.toLowerCase());
+                const sameBase = `${name.replace(/\.[^./\\]+$/, "")}.${extension}`;
+                entry.name = others.includes(sameBase.toLowerCase())
+                    ? nextScoreFileName([...others, name], extension)
+                    : sameBase;
+                this._instruments.forEach((instrument) => {
+                    if (instrument.scoreFile === name) instrument.scoreFile = entry.name;
+                });
+                return entry.name;
+            },
+            /** Drops a score file no part was made from (an import that made no part). */
+            removeScoreFile(name) {
+                const index = this._scoreFiles.findIndex((item) => item.name === name);
+                if (index < 0) return;
+                const used = this._instruments.some((instrument) =>
+                    instrument.scoreFile === name || (index === 0 && !instrument.scoreFile));
+                if (!used) this._scoreFiles.splice(index, 1);
+            },
+            /**
+             * The score files a save writes: those a part was made from, in their order (the first is the manifest's
+             * `scoreFileName`); with no part linked to any, the song's first score file is kept as before.
+             */
+            getSavedScoreFiles() {
+                const used = new Set(this._instruments.map((instrument) => this.getPartScore(instrument)?.name).filter(Boolean));
+                const kept = this._scoreFiles.filter((entry) => used.has(entry.name));
+                return kept.length || !this._scoreFiles.length ? kept : [this._scoreFiles[0]];
             },
             resetMeta() {
                 this.updateMeta({
@@ -630,12 +714,14 @@ export const projectStore =
                 return true;
             },
             getSaveObject: function() {
+                const scoreFiles = this.getSavedScoreFiles();
+                const partScoreName = (instrument) => this.getPartScore(instrument)?.name || null;
                 let audios = [];
                 this._audios.forEach(function(audio){
                     audios.push(audio.description);
                 });
                 let instruments = [];
-                this._instruments.forEach(function(instrument){
+                this._instruments.forEach((instrument) => {
                     /// sheets
                     let sheets = [];
                     if(instrument.sheets) {
@@ -663,6 +749,8 @@ export const projectStore =
                             // Editor-only: score tracks the part was made from (tools/sheet-render re-renders from them).
                             ...(Array.isArray(instrument.scoreTracks) && instrument.scoreTracks.length
                                 ? { scoreTracks: instrument.scoreTracks.slice() } : {}),
+                            // The score file the part was made from (game T-363; absent = `scoreFileName`).
+                            ...(partScoreName(instrument) ? { scoreFile: partScoreName(instrument) } : {}),
                             // Editor-only: the song checklist's "Check the parts" and "Which part plays over which track".
                             ...(instrument.reviewed ? { reviewed: true } : {}),
                             ...(instrument.audioLinked ? { audioLinked: true } : {}),
@@ -681,7 +769,7 @@ export const projectStore =
                     _beats: JSON.parse(JSON.stringify(this._beats)),
                     _beatsOriginal: JSON.parse(JSON.stringify(this._beatsOriginal)),
                     _multiSyncPoints: JSON.parse(JSON.stringify(this._multiSyncPoints)),
-                    scoreFileName: this.getScoreFileName(),
+                    scoreFileName: scoreFiles[0]?.name || null,
                     // Editor-only (the game ignores it): what audio the song was made from (the song checklist).
                     ...(this._songKind ? { editor: { kind: this._songKind } } : {}),
                 }
@@ -747,6 +835,7 @@ export const projectStore =
                         measures: trackJson.measures || [],
                         sheetLayout: null,
                         scoreTracks: Array.isArray(value.scoreTracks) ? value.scoreTracks : [],
+                        scoreFile: null, // set with the score files below
                         reviewed: value.reviewed === true,
                         audioLinked: value.audioLinked === true,
                     });
@@ -792,16 +881,22 @@ export const projectStore =
                 } else {
                     this.setPreviewAudio(null);
                 }
-                // Score file (GP5, GPX, GP3, GP4, MusicXML)
-                const scoreFileName = zipManifest.scoreFileName || 'music.xml';
-                if (content.files[scoreFileName]) {
-                    const scoreBlob = await content.files[scoreFileName].async("blob");
-                    const scoreFile = new File([scoreBlob], scoreFileName);
-                    this.setScoreFile(scoreFile, scoreFileName);
-                } else if (content.files['music.xml']) {
-                    // Backward compatibility: load music.xml if score file not found
-                    const musicxml = await content.files['music.xml'].async("blob");
-                    this.setScoreFile(new File([musicxml], 'music.xml'), 'music.xml');
+                // Score files (GP5, GPX, GP3, GP4, MusicXML): the first (`scoreFileName`), then each part's own
+                // (`instruments[i].scoreFile`, absent = the first).
+                const entryNames = Object.keys(content.files).filter((name) => !content.files[name].dir);
+                const scoreNames = [primaryScoreFileName(zipManifest, entryNames)];
+                zipManifest.instruments.forEach((value, i) => {
+                    if (!value.scoreFile) return;
+                    const name = partScoreFileName(zipManifest, value, entryNames);
+                    scoreNames.push(name);
+                    if (name) this._instruments[i].scoreFile = name;
+                    // A score file the package lacks: the part's track numbers mean nothing in the others.
+                    else this._instruments[i].scoreTracks = [];
+                });
+                for (const name of scoreNames) {
+                    if (!name || this._scoreFiles.some((entry) => entry.name === name)) continue;
+                    const scoreBlob = await content.files[name].async("blob");
+                    this._scoreFiles.push({ name, file: new File([scoreBlob], name) });
                 }
                 if (this.activeAudioID > -1) {
                     this.audioRevision++;
@@ -828,9 +923,7 @@ export const projectStore =
 
                 this.activeAudioID = null;
                 this.activeInstrumentID = null;
-                this._musicXml = null;
-                this._scoreFile = null;
-                this._scoreFileName = null;
+                this._scoreFiles = [];
                 this._previewAudio = null;
                 this._songKind = null;
                 this._splitSource = null;

@@ -18,7 +18,6 @@ import {
     NOTES_FILENAME_PREFIX,
     SHEET_FILENAME_PREFIX,
     COVER_FILENAME,
-    MUSIC_XML_FILENAME,
     DEFAULT_PROJECT_VERSION,
 } from "@/constants/project";
 
@@ -191,17 +190,10 @@ async function buildProjectZipFromStore() {
         zip.file(customName, content, { compression: "STORE" });
     }
 
-    // Score file (GP5, GPX, GP3, GP4, MusicXML)
-    const scoreFile = projectStore.getScoreFile();
-    if (scoreFile instanceof Blob) {
-        const scoreFileName = projectStore.getScoreFileName();
-        zip.file(scoreFileName, scoreFile);
-    } else {
-        // Backward compatibility: save music.xml if score file not set
-    const musicXml = projectStore.getMusicXml();
-    if (musicXml instanceof Blob) {
-        zip.file(MUSIC_XML_FILENAME, musicXml);
-        }
+    // Score files (GP, GP5, GPX, GP3, GP4, MusicXML): every one a part was made from, under the names the manifest
+    // gives (`scoreFileName`, `instruments[i].scoreFile`; docs/formats/sngzip.md § Score files).
+    for (const { name, file } of projectStore.getSavedScoreFiles()) {
+        if (file instanceof Blob) zip.file(name, file);
     }
 
     const instruments = projectStore.getInstruments();

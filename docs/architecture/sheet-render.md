@@ -17,7 +17,7 @@ related:
   - flows/import-notation.md
   - flows/import-songsterr.md
   - reference/chord-names.md
-last_verified: 2026-11-06 @ 72c5d73
+last_verified: 2026-11-23 @ e57a38d (+ uncommitted: score file per part, game T-363)
 ---
 
 # Sheet Render
@@ -49,7 +49,7 @@ Version 1 captured the editor's alphaTab DOM surface (`generateSheets` with html
 | Caller | Engine | Notes |
 |---|---|---|
 | `ScoreService.calculateData` / `calculateMergedData` (editor import, `flows/import-notation.md`) | `html5` | `renderSheet` renders and builds the layout; returns `sheets`, `sheetLayout`, `scoreTracks` for `projectStore.addInstrument` |
-| `writeSngzip` (`src/songsterr/sngzip.js`, Songsterr CLI) | `skia` | `renderArrangementSheets`; `extractArrangements` records `scoreTracks`. No alphaSkia (packaged app) → warning, no sheets |
+| `writeSngzip` (`src/songsterr/sngzip.js`, Songsterr CLI) | `skia` | `renderArrangementSheets`; `extractArrangements` records `scoreTracks`, every part gets `scoreFile` (the one Songsterr score). No alphaSkia (packaged app) → warning, no sheets |
 | `writeSongZip` (`tools/technique-test/song-builder.mjs`: technique test, detection test songs) | `skia` | instrument `i` = score track `i` |
 | `tools/sheet-render/cli.mjs` | `skia` | re-renders existing packages in place |
 
@@ -59,7 +59,7 @@ Version 1 captured the editor's alphaTab DOM surface (`generateSheets` with html
 node tools/sheet-render/cli.mjs <song.sngzip | folder> [...] [--backup <dir>] [--dry-run]
 ```
 
-Per arrangement: replaces `sheet{i}_*.png` and `manifest.instruments[i].sheets`, writes `sheet{i}.json` and `instruments[i].scoreTracks`, copies `notes{i}.json` and every other entry as they are. Audio entries are written stored (`STORE`), the rest deflated. The file's MD5 (the game's song hash) changes: `--aliases <Mods/song-hash-aliases.json>` adds old → new (`USongLibrarySubsystem::ResolveSongHash`). Prints per song the hashes and per arrangement the tracks (and the detection coverage), pages and matched groups / notes. Songs without a score file are skipped. Run 2026-09-30 on the game's `Mods/` (26 songs incl. the 7 Songsterr ones that had no sheets) and `Mods/DetectionTest/` (41) with `--aliases`: 127 arrangements, every group and note matched, `notes{i}.json` byte-identical; originals in the game's `Saved/ModsBackup/sheets-2026-09-30/`. Run 2026-10-01 on `Queens of the Stone Age - Auto Pilot v1.sngzip` (an editor import that had both `html5` bugs above) with `--aliases`; original in `Saved/ModsBackup/sheets-2026-10-01/`.
+Per arrangement, from its own score file (`instruments[i].scoreFile`, absent = `scoreFileName`, `partScoreFileName` in `src/utils/scoreFiles.js`; since 2026-11-23, game `T-363`; each file loaded once, its name printed after the part when the song has several; a `scoreFile` the package lacks skips the part): replaces `sheet{i}_*.png` and `manifest.instruments[i].sheets`, writes `sheet{i}.json` and `instruments[i].scoreTracks`, copies `notes{i}.json` and every other entry as they are. Audio entries are written stored (`STORE`), the rest deflated. The file's MD5 (the game's song hash) changes: `--aliases <Mods/song-hash-aliases.json>` adds old → new (`USongLibrarySubsystem::ResolveSongHash`). Prints per song the hashes and per arrangement the tracks (and the detection coverage), pages and matched groups / notes. Songs without a score file are skipped. Run 2026-11-23 with `--dry-run` on a copy of Frying Lightning (`score.gp5`, three parts) with a part added from `tools/technique-test/all-techniques.gp` by `tests/score-files.js` (saved as `score2.gp`, reloaded): all four parts matched every group and note of their own file (Lead 594/594, Rhythm 299/299, Bass 630/630 from `score.gp5`, Techniques 213/213 groups, 365/365 notes from `score2.gp`). Run 2026-09-30 on the game's `Mods/` (26 songs incl. the 7 Songsterr ones that had no sheets) and `Mods/DetectionTest/` (41) with `--aliases`: 127 arrangements, every group and note matched, `notes{i}.json` byte-identical; originals in the game's `Saved/ModsBackup/sheets-2026-09-30/`. Run 2026-10-01 on `Queens of the Stone Age - Auto Pilot v1.sngzip` (an editor import that had both `html5` bugs above) with `--aliases`; original in `Saved/ModsBackup/sheets-2026-10-01/`.
 
 ## Editor display
 

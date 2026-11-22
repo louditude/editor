@@ -42,6 +42,10 @@ export interface InstrumentTrack {
   audioIds: number[];
   presets: Array<InstrumentPreset>;
   measures: Array<number>;
+  /** Tracks of its score file the part was made from (manifest `scoreTracks`). */
+  scoreTracks?: number[];
+  /** Name of the score file the part was made from (manifest `scoreFile`); null / absent = the song's first. */
+  scoreFile?: string | null;
 }
 
 /** One light block of a channel (docs/formats/lighting.md). */
@@ -80,6 +84,8 @@ export interface ProjectSaveObject {
   _beats: Array<any>;
   _beatsOriginal: Array<any>;
   _multiSyncPoints: Array<SyncPoint>;
+  /** The song's first score file; parts without `scoreFile` were made from it. */
+  scoreFileName: string | null;
 }
 
 export type { ProjectMeta as ProjectMetaType };

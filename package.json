@@ -36,6 +36,7 @@
     "test:bar-merge": "node --import ./tests/alias-register.mjs tests/songsterr-bar-merge.js",
     "test:chords": "node --import ./tests/alias-register.mjs tests/chord-names.js",
     "test:loudness-adjust": "node --import ./tests/alias-register.mjs tests/loudness-adjust.js",
+    "test:score-files": "node --import ./tests/alias-register.mjs tests/score-files.js",
     "test:song-trim": "node tests/song-trim.js",
     "test:lights": "node tests/lights.js",
     "test:song-sections": "node tests/song-sections.js",

@@ -11,13 +11,13 @@ related:
   - flows/import-psarc.md
   - architecture/sheet-render.md
   - testing/test-scripts.md
-last_verified: 2026-10-01 @ e759cdb
+last_verified: 2026-11-23 @ e57a38d (+ uncommitted: score file per part, game T-363)
 ---
 
 # Bend Refresh Tool
 
 **When:** existing `.sngzip` packages were exported before the bend fixes of 2026-10-01 (game `T-159`, game `Docs/Decisions/0022-bend-curve-semantics.md`) and should get the current bend curves without a re-import. Symptoms: more rises on the game highway / bend monitor than the sheet shows, bends that reach their value only at the end of a long note, a peak with two labels.
-**Prerequisites:** `npm install`. The package has a score file (`manifest.scoreFileName` or any `.gp*` / MusicXML entry).
+**Prerequisites:** `npm install`. The package has a score file: each part reads its own (`instruments[i].scoreFile`, absent = `manifest.scoreFileName`, else any `.gp*` / MusicXML entry; game `T-363`). A part whose `scoreFile` is missing is skipped.
 
 ## Steps
 
@@ -26,7 +26,7 @@ node tools/bend-refresh/cli.mjs <song.sngzip | folder> [...] --dry-run --verbose
 node tools/bend-refresh/cli.mjs ../Mods --backup ../Saved/ModsBackup/bends-<date> --aliases ../Mods/song-hash-aliases.json
 ```
 
-1. Loads the score headless (`loadScoreHeadless`), extracts every score track of each string arrangement again with `ScoreDataExtractor` (raw Guitar Pro bend points, tied chains merged by `bendCurve.mergeTieChainBend`). Piano arrangements are skipped.
+1. Loads each part's score file headless once (`loadScoreHeadless`), extracts every score track of each string arrangement again with `ScoreDataExtractor` (raw Guitar Pro bend points, tied chains merged by `bendCurve.mergeTieChainBend`). Piano arrangements are skipped.
 2. Score tracks: manifest `instruments[i].scoreTracks`, else `detectScoreTracks` (needs ≥ 90 % of the notes).
 3. Copies `bend` / `bendValues` / `maxBend` onto every note of `notes{i}.json` (`notes` and `notesOriginal`) at the same score time (`originalTime`, ±1 ms), string and fret. Times, edits, weights, sheets and every other entry stay.
 4. Writes the package only when a `notes{i}.json` changed; prints per arrangement: matched notes, bent notes before → after, changed notes, bent notes without a match, the old → new arrangement hash. `--verbose` lists each changed curve (`position:step`).
