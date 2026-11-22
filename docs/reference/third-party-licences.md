@@ -14,7 +14,7 @@ related:
   - reference/formats-ported-code.md
   - architecture/stem-engine.md
   - architecture/updates.md
-last_verified: 2026-11-22 @ 7926d63 (+ uncommitted: Full-only STATIC entries, game ADR 0115)
+last_verified: 2026-11-22 @ 7926d63 (+ uncommitted: Full-only STATIC entries, game ADR 0117)
 ---
 
 # Third-Party Licences
@@ -24,7 +24,7 @@ The editor's own code is MIT. Everything else it ships keeps its licence, and ev
 ## How it works
 
 - `scripts/third-party-notices.cjs` (`ThirdPartyNoticesPlugin`, added in `vue.config.cjs` for `build` only) walks the modules that are really in a chunk, takes their npm packages, and writes name, version, licence, source link and the package's own licence files.
-- `STATIC` in the same file lists what does not come through npm: the RocksmithToTab port, ww2ogg, the vendored Songsterr converter, LAME and libvorbis inside `wasm-media-encoders`, the fonts. An entry marked `fullOnly` (the RocksmithToTab port and the Songsterr converter, whose code only the Full edition carries since game ADR 0114) is written only when `VUE_APP_EDITION` is `full`: the Light site's notices name no code it does not ship, and no other product (game ADR 0115).
+- `STATIC` in the same file lists what does not come through npm: the RocksmithToTab port, ww2ogg, the vendored Songsterr converter, LAME and libvorbis inside `wasm-media-encoders`, the fonts. An entry marked `fullOnly` (the RocksmithToTab port and the Songsterr converter, whose code only the Full edition carries since game ADR 0114) is written only when `VUE_APP_EDITION` is `full`: the Light site's notices name no code it does not ship, and no other product (game ADR 0117).
 - `third-party/` holds verbatim texts that no package carries: `RocksmithToTab-LICENSE.md`, `ww2ogg-COPYING`, `GPL-3.0.txt` (the LGPL-3.0 builds on it and must come with it).
 - `isAllowed` fails the build for a bundled package with no licence, or one outside `ALLOWED`. An SPDX expression passes when one side of an `OR` works. Test: `node tests/third-party-notices.js`.
 - The start page links to the file (`IntroModal.vue`, `intro.licences`). In Electron the link opens a plain window from the app pack's `dist/`.

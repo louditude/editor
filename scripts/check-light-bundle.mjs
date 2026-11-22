@@ -7,7 +7,7 @@
  * It reads every 16+ byte `new Uint8Array([...])` literal of the importers' sources (no key is copied here)
  * and fails when a built file holds the first bytes of one, as minified decimals or as hex.
  *
- * Light also names no other product (game ADR 0115): the words in BANNED_WORDS may not stand as words in
+ * Light also names no other product (game ADR 0117): the words in BANNED_WORDS may not stand as words in
  * any built file (texts are stripped by scripts/light-locales.cjs). Identifiers that only contain one, such
  * as `openImportSongsterr`, are not words and pass; "CDLC" is allowed.
  *
@@ -80,12 +80,12 @@ export function findBannedWords(dir) {
   return hits;
 }
 
-/** Throws when the Light build in `dir` names another product (game ADR 0115). */
+/** Throws when the Light build in `dir` names another product (game ADR 0117). */
 export function assertLightNamesNoProduct(dir) {
   const hits = findBannedWords(dir);
   if (hits.length) {
     const shown = hits.slice(0, 12).join('\n  ');
-    throw new Error(`the Light build names ${BANNED_WORDS.join(' / ')} (game ADR 0115), ${hits.length} time(s):\n  ${shown}`);
+    throw new Error(`the Light build names ${BANNED_WORDS.join(' / ')} (game ADR 0117), ${hits.length} time(s):\n  ${shown}`);
   }
 }
 

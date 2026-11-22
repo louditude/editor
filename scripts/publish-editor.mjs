@@ -17,7 +17,7 @@
  * --light-only also needs a clean tree and commits and tags the same way; it posts nothing.
  * Needs: ssh aliases `mac2019` and `louditude`, keys in ~/.louditude/keys/.
  *
- * Until the Full edition has its own host (game ADR 0115, T-345) only --light-only runs: the Full pack,
+ * Until the Full edition has its own host (game ADR 0117, T-345) only --light-only runs: the Full pack,
  * its installers and rollbacks lived on dl.louditude.com, which no longer carries them.
  */
 import { execFileSync, spawn } from 'node:child_process';
@@ -37,7 +37,7 @@ const core = require('../shell/updater-core.cjs');
 /** The oldest shell (shell/main.cjs SHELL_VERSION) this pack runs on. Raise it with the shell. */
 const MIN_SHELL = 1;
 /**
- * False until the Full edition's own host is wired in (game ADR 0115, T-345): the Full pack, installers and
+ * False until the Full edition's own host is wired in (game ADR 0117, T-345): the Full pack, installers and
  * rollback history are gone from dl.louditude.com, so a full / test publish or a rollback would put the
  * Full edition back on the game's server. Only --light-only runs meanwhile.
  */
@@ -349,12 +349,12 @@ async function postToDiscord(version, notes, installers) {
 
 function requireFullHost() {
   if (!FULL_HOST_READY) {
-    fail('the Full edition is moving off dl.louditude.com to its own host (game ADR 0115, T-345): until then only --light-only publishes.');
+    fail('the Full edition is moving off dl.louditude.com to its own host (game ADR 0117, T-345): until then only --light-only publishes.');
   }
 }
 
 /**
- * --light-only: the Light web editor alone (game ADR 0115). Same version rule, tests, commit and tag as a full
+ * --light-only: the Light web editor alone (game ADR 0117). Same version rule, tests, commit and tag as a full
  * publish, so every live build has its tag; no app pack, installers, Mac build or Discord post.
  */
 async function publishLight(args) {
@@ -468,7 +468,7 @@ async function publish(args) {
     step('Light build');
     if (channel === 'full') {
       vueBuild(version, ['--dest', '.pack/light'], { EDITOR_PUBLIC_PATH: '/' });
-      // The public web editor carries no PSARC / SNG code (game ADR 0114) and names no other product (ADR 0115).
+      // The public web editor carries no PSARC / SNG code (game ADR 0114) and names no other product (ADR 0117).
       assertLightIsClean(path.join(root, '.pack', 'light'));
     }
   } catch (error) {

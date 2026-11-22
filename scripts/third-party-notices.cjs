@@ -25,7 +25,7 @@ function oflText() {
 
 /**
  * Everything that is not an npm package in the bundle. `fullOnly`: code only the Full edition carries; the
- * Light build leaves it out, and so its notice (game ADR 0115: Light names no other product).
+ * Light build leaves it out, and so its notice (game ADR 0117: Light names no other product).
  */
 const STATIC = [
   {

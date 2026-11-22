@@ -15,7 +15,7 @@ import { isLightEdition } from './edition'
  */
 export const FULL_FEATURES = {
   // The PSARC and Songsterr imports, named together and without the product names: the Light
-  // edition never names them (game ADR 0115; scripts/check-light-bundle.mjs fails a build that does).
+  // edition never names them (game ADR 0117; scripts/check-light-bundle.mjs fails a build that does).
   externalImport: 'externalImport',
   stemSplit: 'stemSplit',
 }

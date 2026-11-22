@@ -109,7 +109,7 @@ def main():
     cuts = np.quantile(rs.y_hard, [0.10, 0.35, 0.65, 0.90])
     lvl = lambda v: np.digitize(v, cuts)
     # The training set sizes go into the header comment, not the model object: the object is part of the
-    # public Light bundle, comments are not (game ADR 0115).
+    # public Light bundle, comments are not (game ADR 0117).
     out, trained = {'version': 1, 'models': {}}, {}
     report = [f'level cuts (Rocksmith SongDiffHard quantiles 10/35/65/90 %): {np.round(cuts, 3).tolist()}']
 

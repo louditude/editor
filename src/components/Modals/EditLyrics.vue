@@ -11,7 +11,7 @@
           <v-list density="compact">
             <v-list-item :disabled="!hasProjectScore" @click="importFromScore(null)" :title="$t('lyrics.import.fromProjectScore')" />
             <v-list-item @click="pickScoreFile" :title="$t('lyrics.import.fromScoreFile')" />
-            <!-- Full only: Light names no other product (game ADR 0115) -->
+            <!-- Full only: Light names no other product (game ADR 0117) -->
             <v-list-item v-if="!light" @click="pickPsarcFile" :title="$t('lyrics.import.fromPsarc')" />
             <v-list-item @click="openWriteDialog" :title="$t('lyrics.write.menuItem')" />
           </v-list>

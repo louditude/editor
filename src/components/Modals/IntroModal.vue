@@ -31,7 +31,7 @@
             <span class="intro__card-title">{{ $t("intro.new.title") }}</span>
             <span class="intro__card-text">{{ $t("intro.new.text") }}</span>
           </button>
-          <!-- Light names no other product (game ADR 0115): one card stands for the desktop imports -->
+          <!-- Light names no other product (game ADR 0117): one card stands for the desktop imports -->
           <button v-if="light" type="button" class="intro__card" @click="importPsarc">
             <v-icon icon="mdi-guitar-electric" size="34"></v-icon>
             <span class="intro__card-title">{{ $t("intro.external.title") }}</span>

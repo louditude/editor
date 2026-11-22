@@ -154,7 +154,7 @@ export default {
           case "lyrics":
           case "lights":
             Object.assign(item, {
-              // Light names no other product (game ADR 0115): its lyrics hint leaves the PSARC out.
+              // Light names no other product (game ADR 0117): its lyrics hint leaves the PSARC out.
               hint: this.$t(step.id === "lyrics" && isLightEdition() ? "checklist.items.lyrics.hintLight" : `checklist.items.${step.id}.hint`),
               action: `edit-${step.id}`,
               actionLabel: this.$t(`checklist.items.${step.id}.action`),

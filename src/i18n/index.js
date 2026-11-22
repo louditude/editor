@@ -22,7 +22,7 @@ function deepMerge(target, source) {
 function loadMessages() {
   const messages = Object.fromEntries(LANGUAGES.map(({ code }) => [code, {}]));
   // The package is an ES module: webpack's `require.context` is not defined there. The Light build
-  // leaves the Full-only namespaces out (FULL_ONLY_NAMESPACES in scripts/light-locales.cjs, game ADR 0115);
+  // leaves the Full-only namespaces out (FULL_ONLY_NAMESPACES in scripts/light-locales.cjs, game ADR 0117);
   // webpack folds the edition test, so the other context is never built.
   const context = process.env.VUE_APP_EDITION === "full"
     ? import.meta.webpackContext("../locales", { recursive: true, regExp: /^\.\/[a-z]{2}(?:-[A-Za-z]+)?\/[\w-]+\.json$/ })

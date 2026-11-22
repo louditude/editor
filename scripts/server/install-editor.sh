@@ -27,7 +27,7 @@ swap_light() {
   mv "$WEB/editor.new" "$WEB/editor"
 }
 
-# Light only: nothing is written under dl. (game ADR 0115: the Full edition has its own host).
+# Light only: nothing is written under dl. (game ADR 0117: the Full edition has its own host).
 if [ "$ACTION" = light ]; then
   [ -d "$SRC/light" ] || { echo "no light/ in the upload" >&2; exit 1; }
   swap_light

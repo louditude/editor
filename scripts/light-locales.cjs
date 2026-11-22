@@ -1,6 +1,6 @@
 /**
  * Webpack loader for the Light (browser) build: drops the Full-only messages from the translation files,
- * so the public editor.louditude.com carries no text that names the desktop imports' sources (game ADR 0115).
+ * so the public editor.louditude.com carries no text that names the desktop imports' sources (game ADR 0117).
  *
  * - Whole Full-only namespaces never reach the Light bundle at all: `src/i18n/index.js` leaves their files
  *   out of the Light context (keep its regular expression in step with FULL_ONLY_NAMESPACES).
