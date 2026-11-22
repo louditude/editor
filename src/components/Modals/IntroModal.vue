@@ -31,12 +31,19 @@
             <span class="intro__card-title">{{ $t("intro.new.title") }}</span>
             <span class="intro__card-text">{{ $t("intro.new.text") }}</span>
           </button>
-          <!-- Light names no other product (game ADR 0117): one card stands for the desktop imports -->
-          <button v-if="light" type="button" class="intro__card" @click="importPsarc">
-            <v-icon icon="mdi-guitar-electric" size="34"></v-icon>
-            <span class="intro__card-title">{{ $t("intro.external.title") }}</span>
-            <span class="intro__card-text">{{ $t("intro.external.text") }}</span>
-          </button>
+          <!-- Light names no other product (game ADR 0117): the two desktop imports as CDLC and online services -->
+          <template v-if="light">
+            <button type="button" class="intro__card" @click="importPsarc">
+              <v-icon icon="mdi-guitar-electric" size="34"></v-icon>
+              <span class="intro__card-title">{{ $t("intro.cdlc.title") }}</span>
+              <span class="intro__card-text">{{ $t("intro.cdlc.text") }}</span>
+            </button>
+            <button type="button" class="intro__card" @click="importSongsterr">
+              <v-icon icon="mdi-cloud-download-outline" size="34"></v-icon>
+              <span class="intro__card-title">{{ $t("intro.online.title") }}</span>
+              <span class="intro__card-text">{{ $t("intro.online.text") }}</span>
+            </button>
+          </template>
           <template v-else>
             <button type="button" class="intro__card" @click="importPsarc">
               <v-icon icon="mdi-guitar-electric" size="34"></v-icon>

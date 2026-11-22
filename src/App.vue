@@ -547,7 +547,7 @@ export default {
       this.showImportInstrument = false;
     },
     openImportPsarc() {
-      if (!requireFullVersion(FULL_FEATURES.externalImport)) return;
+      if (!requireFullVersion(FULL_FEATURES.cdlcImport)) return;
       this.psarcInitialFile = null;
       this.showIntroModal = false;
       this.showImportPsarc = true;
@@ -562,13 +562,13 @@ export default {
       this.loadProjectFile(file);
     },
     onDropPsarc(file) {
-      if (!requireFullVersion(FULL_FEATURES.externalImport)) return;
+      if (!requireFullVersion(FULL_FEATURES.cdlcImport)) return;
       this.psarcInitialFile = file;
       this.showIntroModal = false;
       this.showImportPsarc = true;
     },
     openImportSongsterr() {
-      if (!requireFullVersion(FULL_FEATURES.externalImport)) return;
+      if (!requireFullVersion(FULL_FEATURES.onlineImport)) return;
       this.showIntroModal = false;
       this.showImportSongsterr = true;
     },

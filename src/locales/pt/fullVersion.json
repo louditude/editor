@@ -6,7 +6,8 @@
     "download": "Você pode baixar a versão completa em nosso site: {site}.",
     "openSite": "Abra o site",
     "features": {
-      "externalImport": "Importar de CDLC ou de serviços online",
+      "cdlcImport": "a importação de CDLC",
+      "onlineImport": "a importação de serviços online",
       "stemSplit": "Dividindo a mixagem em faixas de instrumentos isoladas"
     }
   }

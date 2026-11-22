@@ -14,9 +14,10 @@ import { isLightEdition } from './edition'
  * dialog names it in the current language (src/locales/en/fullVersion.json).
  */
 export const FULL_FEATURES = {
-  // The PSARC and Songsterr imports, named together and without the product names: the Light
-  // edition never names them (game ADR 0117; scripts/check-light-bundle.mjs fails a build that does).
-  externalImport: 'externalImport',
+  // The PSARC and Songsterr imports, named without the product names ("CDLC", "online services"): the
+  // Light edition never names them (game ADR 0117; scripts/check-light-bundle.mjs fails a build that does).
+  cdlcImport: 'cdlcImport',
+  onlineImport: 'onlineImport',
   stemSplit: 'stemSplit',
 }
 

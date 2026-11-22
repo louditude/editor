@@ -6,7 +6,8 @@
     "download": "Tam sürümü web sitemizden indirebilirsiniz: {site}.",
     "openSite": "Web sitesini aç",
     "features": {
-      "externalImport": "CDLC veya çevrimiçi hizmetlerden içe aktarma",
+      "cdlcImport": "CDLC içe aktarma",
+      "onlineImport": "çevrimiçi hizmetlerden içe aktarma",
       "stemSplit": "Miksi stem'lere ayırma"
     }
   }

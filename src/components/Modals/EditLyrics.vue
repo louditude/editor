@@ -551,7 +551,7 @@ export default {
       }
     },
     async pickPsarcFile() {
-      if (!requireFullVersion(FULL_FEATURES.externalImport) || !loadPsarcLyrics) return;
+      if (!requireFullVersion(FULL_FEATURES.cdlcImport) || !loadPsarcLyrics) return;
       const file = await openFileDialog({ accept: ".psarc" });
       if (!file) return;
       this.importing = true;

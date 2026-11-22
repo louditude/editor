@@ -6,7 +6,8 @@
     "download": "フルバージョンは弊社 Web サイト {site} からダウンロードできます。",
     "openSite": "ウェブサイトを開く",
     "features": {
-      "externalImport": "CDLC またはオンラインサービスからインポート",
+      "cdlcImport": "CDLC のインポート",
+      "onlineImport": "オンラインサービスからのインポート",
       "stemSplit": "ミックスを独立した楽器トラックに分割する"
     }
   }

@@ -18,9 +18,13 @@
       "title": "Import Songsterr",
       "text": "Tabs and audio from a link"
     },
-    "external": {
+    "cdlc": {
       "title": "Import CDLC",
-      "text": "Or from online services · Full version only"
+      "text": "A custom song file · Full version only"
+    },
+    "online": {
+      "title": "Import Online",
+      "text": "Tabs and audio from online services · Full version only"
     },
     "dropHint": "or drop a .sngzip or .psarc file anywhere",
     "dropHintLight": "or drop a .sngzip file anywhere",

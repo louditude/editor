@@ -6,7 +6,8 @@
     "download": "You can download the full version on our website: {site}.",
     "openSite": "Open the website",
     "features": {
-      "externalImport": "Import from CDLC or online services",
+      "cdlcImport": "CDLC import",
+      "onlineImport": "import from online services",
       "stemSplit": "Splitting the mix into stems"
     }
   }

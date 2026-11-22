@@ -14,7 +14,7 @@ related:
   - architecture/process-model.md
   - architecture/stem-engine.md
   - testing/test-scripts.md
-last_verified: 2026-11-22 @ 0fa1701 (+ uncommitted: --light-only, the Import CDLC card, game ADR 0117)
+last_verified: 2026-11-22 @ 0fa1701 (+ uncommitted: --light-only, the Import CDLC and Import Online cards, game ADR 0117)
 ---
 
 # How to Run, Build and Package the Editor
@@ -51,7 +51,7 @@ electron-builder config lives in `package.json` → `build`: `appId com.louditud
 
 - App opens with the intro dialog (Open / New / Import PSARC).
 - Full edition: PSARC import step 2 shows "Split mix into stems (Drums, Bass, Vocals, Guitar, Piano, Other)". `npm run test:stems` passes.
-- Light edition: the start screen shows one **Import CDLC** card ("Or from online services · Full version only") in place of the PSARC and Songsterr cards; a click opens "Full version only" with a link to `https://louditude.com/full-editor`, the main site's page that links to the desktop editor (`architecture/process-model.md` § Locked Full features).
+- Light edition: the start screen shows **Import CDLC** and **Import Online** cards ("… · Full version only") in place of the PSARC and Songsterr cards; a click opens "Full version only" with a link to `https://louditude.com/full-editor`, the main site's page that links to the desktop editor (`architecture/process-model.md` § Locked Full features).
 - `npm run test:project-clear` passes; `node tools/psarc-verify/verify.mjs` passes on the local corpus.
 
 ## Pitfalls

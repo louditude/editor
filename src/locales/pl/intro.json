@@ -18,9 +18,13 @@
       "title": "Import z Songsterr",
       "text": "Taby i dźwięk z linku"
     },
-    "external": {
+    "cdlc": {
       "title": "Import CDLC",
-      "text": "Lub z serwisów online · Tylko w pełnej wersji"
+      "text": "Plik z własnym utworem · Tylko w pełnej wersji"
+    },
+    "online": {
+      "title": "Import online",
+      "text": "Taby i dźwięk z serwisów online · Tylko w pełnej wersji"
     },
     "dropHint": "lub upuść plik .sngzip albo .psarc w dowolnym miejscu",
     "dropHintLight": "lub upuść plik .sngzip w dowolnym miejscu",

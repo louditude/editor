@@ -6,7 +6,8 @@
     "download": "{site} = a link showing the address louditude.com/full-editor (keep it as is).",
     "openSite": "Dialog button that opens the download page on the game's website.",
     "features": {
-      "externalImport": "Feature name used inside fullVersion.notInLight: importing a CDLC (a custom song file made by players, do not translate) or a song from online services (not named on purpose).",
+      "cdlcImport": "Feature name used inside fullVersion.notInLight: importing a CDLC (a custom song file made by players, do not translate).",
+      "onlineImport": "Feature name used inside fullVersion.notInLight: importing a song (tabs and audio) from online services, not named on purpose.",
       "stemSplit": "Feature name used inside fullVersion.notInLight. Stems = separate audio tracks per instrument."
     }
   }

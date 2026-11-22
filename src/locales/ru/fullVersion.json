@@ -6,7 +6,8 @@
     "download": "Полную версию можно скачать на нашем сайте: {site}.",
     "openSite": "Открыть сайт",
     "features": {
-      "externalImport": "Импорт из CDLC или онлайн-сервисов",
+      "cdlcImport": "Импорт CDLC",
+      "onlineImport": "Импорт из онлайн-сервисов",
       "stemSplit": "Разделение микса на стемы"
     }
   }

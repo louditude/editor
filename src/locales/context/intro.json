@@ -18,9 +18,13 @@
       "title": "Start page card title, in capitals. Songsterr = a tabs website, do not translate.",
       "text": "Card subtitle: imports tabs and audio from a Songsterr link."
     },
-    "external": {
-      "title": "Light (browser) edition only: the one start page card that stands for the desktop imports, in capitals. CDLC = custom songs made by players, do not translate.",
-      "text": "Card subtitle under the CDLC card: the import also takes songs from online services (not named on purpose), and it works only in the Full (desktop) version."
+    "cdlc": {
+      "title": "Light (browser) edition only: start page card for the desktop song-file import, in capitals. CDLC = custom songs made by players, do not translate.",
+      "text": "Card subtitle under the CDLC card: a custom song file; works only in the Full (desktop) version."
+    },
+    "online": {
+      "title": "Light (browser) edition only: start page card for the desktop import from online services (tabs and audio from the web; the services are not named on purpose), in capitals. Keep it short: four cards share one row.",
+      "text": "Card subtitle under the online import card; works only in the Full (desktop) version."
     },
     "dropHint": "Line under the cards, lowercase start (continues the cards: \"…or drop a file\"). File extensions stay as they are.",
     "dropHintLight": "Light edition version of dropHint: only .sngzip files can be dropped there.",

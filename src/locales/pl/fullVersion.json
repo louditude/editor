@@ -6,7 +6,8 @@
     "download": "Pełną wersję pobierzesz z naszej strony: {site}.",
     "openSite": "Otwórz stronę",
     "features": {
-      "externalImport": "importu z CDLC lub serwisów online",
+      "cdlcImport": "importu CDLC",
+      "onlineImport": "importu z serwisów online",
       "stemSplit": "rozdzielania miksu na stemy"
     }
   }

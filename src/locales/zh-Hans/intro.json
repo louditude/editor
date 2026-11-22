@@ -15,12 +15,16 @@
       "text": "Rocksmith 2014年歌曲"
     },
     "songsterr": {
-      "title": "进口Songsterr",
+      "title": "导入 Songsterr",
       "text": "吉他谱和音频（来自链接）"
     },
-    "external": {
+    "cdlc": {
       "title": "导入 CDLC",
-      "text": "或从在线服务导入 · 仅完整版"
+      "text": "自制歌曲文件 · 仅完整版"
+    },
+    "online": {
+      "title": "在线导入",
+      "text": "来自在线服务的吉他谱和音频 · 仅完整版"
     },
     "dropHint": "或将 .sngzip 或 .psarc 文件拖放到任何位置",
     "dropHintLight": "或将 .sngzip 文件拖放到任何位置",
