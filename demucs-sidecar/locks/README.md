@@ -7,6 +7,8 @@ venv with `uv pip sync --require-hashes` (`src/stemEngine/engine.js`, `VARIANTS`
 |---|---|---|---|
 | `win-x64-cuda.txt` | Windows x64, NVIDIA compute capability 7.5+ | 2.11.0+cu128 | `https://download.pytorch.org/whl/cu128` |
 | `win-x64-cpu.txt` | Windows x64, other GPUs | 2.11.0+cpu | `https://download.pytorch.org/whl/cpu` |
+| `linux-x64-cuda.txt` | Linux x64 (glibc), NVIDIA compute capability 7.5+ | 2.11.0+cu128 (CUDA libraries as `nvidia-*` wheels) | `https://download.pytorch.org/whl/cu128` |
+| `linux-x64-cpu.txt` | Linux x64 (glibc), other GPUs | 2.11.0+cpu | `https://download.pytorch.org/whl/cpu` |
 | `mac-arm64.txt` | macOS, Apple silicon | 2.11.0 | — |
 | `mac-x64.txt` | macOS, Intel | 2.2.2 (last Intel build), numpy < 2 | — |
 
@@ -24,6 +26,12 @@ uv pip compile locks/requirements.in --python-version 3.12 --python-platform x86
 uv pip compile locks/requirements.in --python-version 3.12 --python-platform x86_64-pc-windows-msvc --generate-hashes --no-header \
   --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match \
   --override locks/override-win-x64-cpu.txt -o locks/win-x64-cpu.txt
+uv pip compile locks/requirements.in --python-version 3.12 --python-platform x86_64-unknown-linux-gnu --generate-hashes --no-header \
+  --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match \
+  --override locks/override-linux-x64-cuda.txt -o locks/linux-x64-cuda.txt
+uv pip compile locks/requirements.in --python-version 3.12 --python-platform x86_64-unknown-linux-gnu --generate-hashes --no-header \
+  --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match \
+  --override locks/override-linux-x64-cpu.txt -o locks/linux-x64-cpu.txt
 uv pip compile locks/requirements.in --python-version 3.12 --python-platform aarch64-apple-darwin --generate-hashes --no-header \
   --override locks/override-mac-arm64.txt -o locks/mac-arm64.txt
 uv pip compile locks/requirements.in --python-version 3.12 --python-platform x86_64-apple-darwin --generate-hashes --no-header \

@@ -62,7 +62,8 @@ if (process.platform === "darwin") {
   fs.rmSync(folder, { recursive: true, force: true });
 }
 
-const binary = path.join(root, "third-party", "ffmpeg", win ? "win32-x64" : "darwin-universal", name);
+const binaryFolder = win ? "win32-x64" : process.platform === "linux" ? "linux-x64" : "darwin-universal";
+const binary = path.join(root, "third-party", "ffmpeg", binaryFolder, name);
 if (fs.existsSync(binary)) {
   const banner = execFileSync(binary, ["-hide_banner", "-buildconf"], { encoding: "utf8" });
   for (const flag of ["--enable-gpl", "--enable-version3", "--enable-nonfree"]) {

@@ -31,7 +31,7 @@ related:
   - flows/import-songsterr.md
   - integration/game-contract.md
   - getting-started.md
-last_verified: 2026-11-13 @ 915441f (+ uncommitted)
+last_verified: 2026-11-13 @ 915441f (+ uncommitted: Linux package sets linux-x64-cuda / -cpu, test:stems on the Linux laptop)
 ---
 
 # Stem Engine (stem separation)
@@ -67,7 +67,7 @@ Full edition only. Splits a song into six stems (Drums, Bass, Vocals, Guitar, Pi
 | `applyStemsToProject` | `src/services/StemApplyService.js` | Mix → stem tracks (Guitar or the guitar tracks), `audioIds`, active audio, `audioRevision` |
 | Split dialog | `src/components/Modals/SplitStems.vue` | "Split into stems" on the audio lane of a song's single track (`AppContent` emits `split-audio`, `App.openSplitStems` checks the edition); guitar split, `StemMoveOptions`; Start → `App.splitAudioTrack` starts `StemSplit` |
 | `demucs_sidecar` (`cli.py`, `models.py`, `roformer.py`, `audio_io.py`, `guitar_parts.py`) | `demucs-sidecar/` | Python side, run with the engine's venv Python |
-| Locks | `demucs-sidecar/locks/` | `win-x64-cuda`, `win-x64-cpu`, `mac-arm64`, `mac-x64` (`locks/README.md`) |
+| Locks | `demucs-sidecar/locks/` | `win-x64-cuda`, `win-x64-cpu`, `linux-x64-cuda`, `linux-x64-cpu`, `mac-arm64`, `mac-x64` (`locks/README.md`) |
 
 ## Flow after an import
 
@@ -183,11 +183,11 @@ Stderr: progress lines `STEM_EVENT {"event":"stage"|"progress"|"fallback",...}` 
 |---|---|---|
 | uv 0.12.21 | GitHub release, SHA-256 per platform | ~18 MB |
 | CPython 3.12.14 | `uv python install --no-bin --no-registry` (python-build-standalone; only in the engine folder: no `python3.12.exe` in `~/.local/bin`, no Windows registry entry, which uv adds by default; before 2026-11-08 installs got both) | ~30 MB |
-| venv + packages | `uv pip sync --require-hashes locks/<set>.txt`; torch from download.pytorch.org (Windows) or PyPI (macOS) | 0.19–0.27 GB; 2.88 GB with CUDA |
+| venv + packages | `uv pip sync --require-hashes locks/<set>.txt`; torch from download.pytorch.org (Windows, Linux) or PyPI (macOS) | 0.19–0.27 GB; 2.88 GB with CUDA (Windows), ≈ 3.6 GB with CUDA on Linux, where the CUDA libraries come as `nvidia-*` wheels (the venv: 6.6 GB) |
 | ffmpeg 7.1 | static build inside the `imageio-ffmpeg` 0.6.0 wheel (PyPI; part of the lock; the wrapper is BSD-2-Clause, the binary is not: `reference/third-party-licences.md`), hard-linked (else copied) to `<engine>/ffmpeg/ffmpeg[.exe]` | 21–31 MB, counted in the packages |
 | Weights | `MODEL_FILES`: SW from the python-audio-separator release, then two Hugging Face mirrors; htdemucs_6s from Meta's CDN; SHA-256 checked | 754 MB |
 
-- **Package set:** Windows with an NVIDIA GPU of compute capability ≥ 7.5 and driver ≥ 528.33 → `win-x64-cuda` (torch cu128); other Windows → `win-x64-cpu` with a note why — except when `nvidia-smi` gives no answer and a CUDA engine is installed: it stays (it falls back to the CPU by itself) instead of being swapped for the CPU set, a 2.9 GB reinstall after a driver update or a busy GPU (before 2026-10-23); macOS → `mac-arm64` (also when the editor runs as x64 under Rosetta, via `sysctl hw.optional.arm64`) or `mac-x64` (torch 2.2.2). Other platforms: unsupported.
+- **Package set:** Windows with an NVIDIA GPU of compute capability ≥ 7.5 and driver ≥ 528.33 → `win-x64-cuda` (torch cu128); other Windows → `win-x64-cpu` with a note why — except when `nvidia-smi` gives no answer and a CUDA engine is installed: it stays (it falls back to the CPU by itself) instead of being swapped for the CPU set, a 2.9 GB reinstall after a driver update or a busy GPU (before 2026-10-23); macOS → `mac-arm64` (also when the editor runs as x64 under Rosetta, via `sysctl hw.optional.arm64`) or `mac-x64` (torch 2.2.2). Linux x64 (game ADR 0119, 2026-11-23): the same rule as Windows with `nvidia-smi` → `linux-x64-cuda` / `linux-x64-cpu`, oldest driver 525.60 (CUDA 12.x minor-version compatibility on Linux). Other platforms: unsupported.
 - **State:** `engine.json` (`engineVersion`, `variant`, SHA-256 of the lock, `cudaWorks` from `info`). A changed lock or `ENGINE_VERSION`, or a missing `ffmpeg/` copy, re-syncs the venv; weights are kept.
 - **Progress:** bytes over the whole install; while uv installs packages the growth of its cache stands in for progress. The cache is deleted after a successful install (`UV_LINK_MODE=copy`).
 - **Overrides (tests, support):** `MUSIC_EDITOR_STEM_ENGINE_DIR` (install folder), `MUSIC_EDITOR_STEM_ENGINE_VARIANT` (force a package set), `MUSIC_EDITOR_STEM_AUTO_LIMIT_SECONDS` (the editor's auto-choice limit; `0` always shows the choice dialog, even on a fast computer).
@@ -228,4 +228,5 @@ Removes the mix track (`remapInstrumentAudioIdsAfterAudioDeleted`), appends the 
 - Dev (`npm run electron:dev`) uses the same engine folder and the repo's `demucs-sidecar/`.
 - `npm run test:stems` installs (if needed), checks that the engine's ffmpeg writes MP3, then probes and splits a synthesized signal with both models and once with a move, all on that ffmpeg; `npm run test:guitar-split` splits a synthesized two-guitar stem (Lead left, Rhythm right, 10 s in unison) and checks the three tracks, the part mapping and the sides; `npm run test:note-split` splits a synthesized bass + keys track by their notes and measures where the sound went; `npm run test:stem-apply` covers `applyStemsToProject` and the choice rule, `npm run test:audio-track-edit` the merge and the split by notes on the project (`testing/test-scripts.md`).
 
+- **Linux** (2026-11-23, game ADR 0119): `linux-x64-cuda` on the Linux test laptop (Ubuntu 24.04, GTX 1650 4 GB, driver 615.71): install from scratch (4.4 GB with the models), `npm run test:stems` OK, both models on CUDA: `htdemucs_6s` 6.4 s, `sw` 137.8 s for the 40 s test signal, `--move guitar=bass` OK. The packaged editor (the deb, Chromium sandbox on) driven over CDP: a PSARC (3:43) imported with **Split mix into stems** and **Split guitars by part**: measuring, splitting and the guitar split took 11.9 min in all, the song got Drums, Bass, Vocals, Lead, Rhythm, Piano, Other and the snackbar "Stems added … Guitar tracks: Lead, Rhythm"; `linux-x64-cpu` not installed.
 - **macOS** (2026-10-23, no FFmpeg or Python installed on either Mac): `mac-x64` on mac2019 (MacBook Pro 2019, macOS 15.6.1) and `mac-arm64` on macm1 (M1 Pro, macOS 15.2): install from scratch, `npm run test:stems`, the MPS-vs-CPU check (worst stem 96–99 dB on the Radeon, 104–111 dB on the M1), a 3:08 song probed and split with both models on the GPU. The packaged universal app (`npm run electron:pack:mac`) was driven on both Macs: PSARC import → download dialog (1.1 GB on the Intel Mac) → probe → six stems.

@@ -143,7 +143,7 @@ function audioExtension(file) {
 }
 
 /** Engine package sets (src/stemEngine/engine.js VARIANTS) -> stemEngine.variants.* */
-const VARIANT_KEYS = { "win-x64-cuda": "nvidiaGpu", "win-x64-cpu": "cpu", "mac-arm64": "appleSilicon", "mac-x64": "intelMac" };
+const VARIANT_KEYS = { "win-x64-cuda": "nvidiaGpu", "win-x64-cpu": "cpu", "linux-x64-cuda": "nvidiaGpu", "linux-x64-cpu": "cpu", "mac-arm64": "appleSilicon", "mac-x64": "intelMac" };
 
 /** Install steps with a label (stemEngine.install.*; `step` of engine.js installEngine's progress). */
 const INSTALL_STEPS = ["starting", "installer", "python", "engine", "verify", "bestModel", "fastModel", "ready"];

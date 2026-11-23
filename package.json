@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Louditude song editor (audio, notation, lighting)",
   "author": "The Louditude authors",
+  "homepage": "https://louditude.com",
   "main": "shell/main.cjs",
   "engines": {
     "node": ">=18"
@@ -20,6 +21,7 @@
     "pack:stage": "npm run build:full && node scripts/make-pack.mjs",
     "electron:pack:mac": "npm run pack:stage && node scripts/pack-mac.mjs",
     "electron:pack:win": "npm run pack:stage && electron-builder --win nsis --publish never",
+    "electron:pack:linux": "npm run pack:stage && electron-builder --linux deb AppImage --publish never",
     "publish:editor": "node scripts/publish-editor.mjs",
     "lint": "vue-cli-service lint",
     "check:i18n": "node tools/i18n/check-locales.mjs",
@@ -204,6 +206,28 @@
           "to": "ffmpeg"
         }
       ]
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "Audio",
+      "icon": "build/icons",
+      "artifactName": "Louditude-Editor-${version}-linux-${arch}.${ext}",
+      "executableName": "louditude-editor",
+      "maintainer": "The Louditude authors",
+      "extraResources": [
+        {
+          "from": "third-party/ffmpeg/linux-x64",
+          "to": "ffmpeg"
+        }
+      ]
+    },
+    "deb": {
+      "packageName": "louditude-editor",
+      "afterInstall": "build/linux/after-install.tpl",
+      "afterRemove": "build/linux/after-remove.tpl"
     },
     "nsis": {
       "oneClick": false,

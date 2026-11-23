@@ -6,6 +6,7 @@ code:
   - scripts/third-party-notices.cjs
   - third-party/
   - third-party/ffmpeg/build-ffmpeg.sh
+  - third-party/ffmpeg/build-ffmpeg-linux.sh
   - tests/bundled-ffmpeg.js
   - tests/third-party-notices.js
   - vue.config.cjs
@@ -14,7 +15,7 @@ related:
   - reference/formats-ported-code.md
   - architecture/stem-engine.md
   - architecture/updates.md
-last_verified: 2026-11-22 @ 7926d63 (+ uncommitted: Full-only STATIC entries, game ADR 0117)
+last_verified: 2026-11-22 @ 7926d63 (+ uncommitted: the Linux FFmpeg, build-ffmpeg-linux.sh; Full-only STATIC entries, game ADR 0117)
 ---
 
 # Third-Party Licences
@@ -38,7 +39,7 @@ The editor's own code is MIT. Everything else it ships keeps its licence, and ev
 The Full installers carry FFmpeg as a separate program in `resources/ffmpeg/`, so nobody has to install it. It is our own audio-only build of FFmpeg 7.1.2 with LAME 3.100, made by `third-party/ffmpeg/build-ffmpeg.sh`: no `--enable-gpl`, `--enable-version3` or `--enable-nonfree`, no video, LAME the only outside library. That makes it LGPL-2.1-or-later and small.
 
 - **Why not the `imageio-ffmpeg` binary:** the wheel's BSD-2-Clause covers its Python wrapper only. The binaries are GPL builds with x264 and x265 (49 to 88 MB), and the macOS x64 one is built with `--enable-nonfree`, which FFmpeg calls unredistributable. Measured 2026-10-30 from the three pinned wheels. Users may still download that copy from PyPI (the Songsterr dialog, the stem engine), but it must never go into an installer.
-- **What ships:** `third-party/ffmpeg/source/` holds the exact source archives, `COPYING.LGPLv2.1` and `LAME-COPYING` the licences; `third-party-notices.txt` lists both. The binaries are `third-party/ffmpeg/darwin-universal/ffmpeg` and `third-party/ffmpeg/win32-x64/ffmpeg.exe`.
+- **What ships:** `third-party/ffmpeg/source/` holds the exact source archives, `COPYING.LGPLv2.1` and `LAME-COPYING` the licences; `third-party-notices.txt` lists both. The binaries are `third-party/ffmpeg/darwin-universal/ffmpeg`, `third-party/ffmpeg/win32-x64/ffmpeg.exe` and `third-party/ffmpeg/linux-x64/ffmpeg` (2026-11-23, game ADR 0119: `build-ffmpeg-linux.sh`, the same sources and feature list read from `build-ffmpeg.sh`, built with gcc in the PC's `lt-build` WSL distro by the game repo's `tools/linux-build/build.sh ffmpeg`, linked fully static so no glibc version has to match; 5 MB).
 - **Build:** run the script on a Mac with Xcode, about 10 minutes. It compiles three targets and needs no installs: Windows comes from the portable llvm-mingw. Sources and tools are pinned by SHA-256.
 - **Guard:** `npm run test:ffmpeg` fails on a binary with a GPL or nonfree flag, or without `libmp3lame`. `scripts/pack-mac.mjs` and `scripts/publish-editor.mjs` stop when the binary is missing.
 

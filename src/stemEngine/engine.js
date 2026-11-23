@@ -36,6 +36,7 @@ const UV_ASSETS = {
   'win32-x64': { file: 'uv-x86_64-pc-windows-msvc.zip', sha256: '5d223efa0bf00208c3853246af09420419dfbd352536aa6bb8163d6170e23890' },
   'darwin-arm64': { file: 'uv-aarch64-apple-darwin.tar.gz', sha256: 'b88bda573e566ef9bced66b155fe0408626fbbc053aee1c30ba686f0728c9447' },
   'darwin-x64': { file: 'uv-x86_64-apple-darwin.tar.gz', sha256: '2b336763b396ec6afa20c5a8b083538ca7402445b868311979d740a4344c17d8' },
+  'linux-x64': { file: 'uv-x86_64-unknown-linux-gnu.tar.gz', sha256: '23f02075b652bb1df64178cfae41b5caf160822e720e2663568f3f5d63bc52c0' },
 };
 const UV_BYTES = 18e6;
 const PYTHON_BYTES = 30e6;
@@ -57,6 +58,21 @@ export const VARIANTS = {
     extraIndex: 'https://download.pytorch.org/whl/cpu',
     downloadBytes: 0.23e9,
     unpackedBytes: 0.84e9,
+    label: 'CPU',
+  },
+  // Linux: the same torch builds as Windows; the CUDA libraries come as nvidia-* wheels from PyPI (bigger than on Windows)
+  'linux-x64-cuda': {
+    lock: 'linux-x64-cuda.txt',
+    extraIndex: 'https://download.pytorch.org/whl/cu128',
+    downloadBytes: 3.6e9,
+    unpackedBytes: 7.0e9,
+    label: 'NVIDIA GPU acceleration',
+  },
+  'linux-x64-cpu': {
+    lock: 'linux-x64-cpu.txt',
+    extraIndex: 'https://download.pytorch.org/whl/cpu',
+    downloadBytes: 0.25e9,
+    unpackedBytes: 0.95e9,
     label: 'CPU',
   },
   'mac-arm64': { lock: 'mac-arm64.txt', extraIndex: null, downloadBytes: 0.19e9, unpackedBytes: 0.67e9, label: 'Apple silicon GPU' },
@@ -85,8 +101,8 @@ export const MODEL_FILES = {
 
 /** CUDA 12.8 builds of torch 2.11 run on compute capability 7.5+ (Turing and newer). */
 const MIN_COMPUTE_CAPABILITY = 7.5;
-/** Oldest Windows driver of CUDA 12.x minor-version compatibility. */
-const MIN_NVIDIA_DRIVER = 528.33;
+/** Oldest driver of CUDA 12.x minor-version compatibility, per platform. */
+const MIN_NVIDIA_DRIVER = process.platform === 'linux' ? 525.6 : 528.33;
 
 export function engineRoot() {
   return process.env.MUSIC_EDITOR_STEM_ENGINE_DIR || path.join(os.homedir(), '.cache', 'music-editor', 'stem-engine');
@@ -172,9 +188,9 @@ function abortError() {
   return error;
 }
 
-/** NVIDIA GPU via nvidia-smi (Windows), or null. */
+/** NVIDIA GPU via nvidia-smi (Windows, Linux), or null. */
 export async function detectNvidiaGpu() {
-  if (process.platform !== 'win32') return null;
+  if (process.platform !== 'win32' && process.platform !== 'linux') return null;
   try {
     const { code, stdout } = await run('nvidia-smi', ['--query-gpu=name,driver_version,compute_cap', '--format=csv,noheader'], {
       timeoutMs: 10000,
@@ -207,14 +223,15 @@ export async function pickVariant() {
   // Tests and support: force a package set (e.g. the CPU one on a machine with an NVIDIA GPU).
   const forced = process.env.MUSIC_EDITOR_STEM_ENGINE_VARIANT;
   if (forced && VARIANTS[forced]) return { variant: forced, gpu: null, note: null };
-  if (process.platform === 'win32' && process.arch === 'x64') {
+  if ((process.platform === 'win32' || process.platform === 'linux') && process.arch === 'x64') {
+    const system = process.platform === 'win32' ? 'win' : 'linux';
     const gpu = await detectNvidiaGpu();
     if (gpu && gpu.computeCapability >= MIN_COMPUTE_CAPABILITY && gpu.driver >= MIN_NVIDIA_DRIVER) {
-      return { variant: 'win-x64-cuda', gpu, note: null };
+      return { variant: `${system}-x64-cuda`, gpu, note: null };
     }
     if (gpu && gpu.computeCapability < MIN_COMPUTE_CAPABILITY) {
       return {
-        variant: 'win-x64-cpu',
+        variant: `${system}-x64-cpu`,
         gpu,
         note: `${gpu.name} is too old for GPU separation; the CPU is used.`,
         noteCode: 'stemEngine.gpuTooOld',
@@ -223,14 +240,14 @@ export async function pickVariant() {
     }
     if (gpu) {
       return {
-        variant: 'win-x64-cpu',
+        variant: `${system}-x64-cpu`,
         gpu,
         note: `Update the NVIDIA driver (${gpu.driver} is older than ${MIN_NVIDIA_DRIVER}) to separate on ${gpu.name}; the CPU is used for now.`,
         noteCode: 'stemEngine.oldDriver',
         noteParams: { driver: gpu.driver, minDriver: MIN_NVIDIA_DRIVER, gpu: gpu.name },
       };
     }
-    return { variant: 'win-x64-cpu', gpu, note: null };
+    return { variant: `${system}-x64-cpu`, gpu, note: null };
   }
   if (process.platform === 'darwin') {
     return { variant: (await isAppleSilicon()) ? 'mac-arm64' : 'mac-x64', gpu: null, note: null };
@@ -279,13 +296,13 @@ export async function engineStatus(sidecarDir) {
   // nvidia-smi can fail for a moment (a driver update, a busy GPU): keep the installed CUDA engine (it
   // falls back to the CPU by itself) instead of swapping it for the CPU set, a reinstall of gigabytes.
   if (
-    picked.variant === 'win-x64-cpu' &&
+    picked.variant?.endsWith('-x64-cpu') &&
     !picked.gpu &&
     !process.env.MUSIC_EDITOR_STEM_ENGINE_VARIANT &&
-    state?.variant === 'win-x64-cuda' &&
+    state?.variant === picked.variant.replace(/-cpu$/, '-cuda') &&
     fs.existsSync(p.venvPython)
   ) {
-    picked = { ...picked, variant: 'win-x64-cuda' };
+    picked = { ...picked, variant: state.variant };
   }
   const packagesReady =
     !!state &&
@@ -521,7 +538,7 @@ export async function installEngine(sidecarDir, { onProgress, signal } = {}) {
 
     report('verify', 'Checking the engine', 0, 'verify');
     const info = await runSidecar(sidecarDir, ['info'], { signal });
-    cudaWorks = status.variant === 'win-x64-cuda' ? info.device === 'cuda' : null;
+    cudaWorks = status.variant.endsWith('-cuda') ? info.device === 'cuda' : null;
     await fsp.writeFile(
       p.state,
       JSON.stringify(
