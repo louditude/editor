@@ -1,7 +1,7 @@
 'use strict'
 
 /**
- * Editor updates without Electron: signed manifests, pack choice, delta download, crash guard.
+ * Editor updates without Electron: signed manifests, mirrors, pack choice, delta download, crash guard.
  *
  * A pack is a folder that mirrors the repo layout (dist/, electron/, src/…, demucs-sidecar/)
  * plus `pack.json`, the signed manifest it was published with. Downloaded packs live in
@@ -91,6 +91,86 @@ async function fetchManifest({ baseUrl, channel, publicKeys, fetchImpl, timeoutM
   }
 }
 
+// ── Mirrors ─────────────────────────────────────────────────────────────────
+//
+// The editor's files live on a host of their own (game ADR 0117), and that host may change. The shell
+// asks the game site for the current list, then tries the last address that worked, then its built-in
+// list. A list needs no signature: every manifest and file is checked against our keys, so a wrong
+// address can only fail to serve (and an old manifest is refused by its serial, `decide`).
+
+const MAX_MIRRORS = 8
+
+/** `url` as a mirror base (no trailing slash), or null when it is not a plain http(s) address. */
+function mirrorUrl(url) {
+  if (typeof url !== 'string' || !url || url.length > 300) return null
+  let parsed
+  try {
+    parsed = new URL(url)
+  } catch {
+    return null
+  }
+  if (!['https:', 'http:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.search || parsed.hash) return null
+  return url.replace(/\/+$/, '')
+}
+
+/** The mirrors of the site's answer `{ "mirrors": [...] }`, valid ones only, at most MAX_MIRRORS. */
+function parseMirrorList(text) {
+  let data
+  try {
+    data = JSON.parse(text)
+  } catch {
+    return []
+  }
+  if (!data || !Array.isArray(data.mirrors)) return []
+  return data.mirrors.map(mirrorUrl).filter(Boolean).slice(0, MAX_MIRRORS)
+}
+
+/** The site's mirror list, or [] when the site does not answer in time or answers nonsense. */
+async function fetchSiteMirrors({ url, fetchImpl, timeoutMs = 3000 }) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    const response = await fetchImpl(`${url}?t=${Date.now()}`, { signal: controller.signal, cache: 'no-store' })
+    if (!response.ok) return []
+    return parseMirrorList(await response.text())
+  } catch {
+    return []
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/** The order to try: the site's list, the last mirror that worked, the built-in list; each once. */
+function mirrorOrder({ site = [], remembered = null, builtin = [] }) {
+  const order = []
+  for (const url of [...site, remembered, ...builtin]) {
+    const base = mirrorUrl(url)
+    if (base && !order.includes(base)) order.push(base)
+  }
+  return order
+}
+
+/**
+ * The channel manifest from the first mirror that serves a valid one: `{ body, text, baseUrl }`.
+ * A manifest older than `minSerial` (the newest this install has seen) counts as a failure too: that
+ * mirror no longer gets new versions, so the next one is asked. `onError(baseUrl, error)` hears each
+ * mirror that failed; throws when none worked.
+ */
+async function fetchManifestFromMirrors({ mirrors, channel, publicKeys, fetchImpl, timeoutMs = 4000, minSerial = 0, onError = () => {} }) {
+  const errors = []
+  for (const baseUrl of mirrors) {
+    try {
+      const { body, text } = await fetchManifest({ baseUrl, channel, publicKeys, fetchImpl, timeoutMs })
+      if (body.serial < minSerial) throw new Error(`stale manifest ${body.serial} (seen ${minSerial})`)
+      return { body, text, baseUrl }
+    } catch (error) {
+      onError(baseUrl, error)
+      errors.push(`${baseUrl}: ${error.name === 'AbortError' ? 'timed out' : error.message}`)
+    }
+  }
+  throw new Error(mirrors.length ? `no mirror answered (${errors.join('; ')})` : 'no mirror to ask')
+}
+
 // ── Local packs and state ───────────────────────────────────────────────────
 
 function readJson(file) {
@@ -129,6 +209,8 @@ function readState(packsDir) {
     seen,
     bad: Array.isArray(state.bad) ? state.bad.filter(Number.isSafeInteger) : [],
     launch: state.launch && Number.isSafeInteger(state.launch.serial) ? state.launch : null,
+    // The mirror the last manifest came from (shell 2).
+    mirror: mirrorUrl(state.mirror),
   }
 }
 
@@ -346,6 +428,11 @@ module.exports = {
   parseManifest,
   isSafePackPath,
   fetchManifest,
+  mirrorUrl,
+  parseMirrorList,
+  fetchSiteMirrors,
+  mirrorOrder,
+  fetchManifestFromMirrors,
   readPack,
   readState,
   writeState,

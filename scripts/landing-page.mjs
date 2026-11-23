@@ -1,0 +1,107 @@
+/**
+ * The Full editor's download page on its host (game ADR 0117) from landing/index.html: filled per release by
+ * scripts/publish-editor.mjs, previewed by hand with
+ *
+ *   node scripts/landing-page.mjs [out dir]          a sample page in .pack/landing-preview (open index.html)
+ *
+ * Docs: docs/architecture/updates.md § Download page.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { root } from './pack-files.mjs';
+
+export const LIGHT_URL = 'https://editor.louditude.com';
+export const GAME_URL = 'https://louditude.com';
+/** The app packs' folder on the host; the manifest's installer links are relative to it. */
+export const PACKS = 'editor';
+/** Public texts of a release (update window, download page, Discord) name no game, store or tab site (game ADR 0117). */
+export const BANNED_IN_RELEASE_TEXT = /\b(rocksmith|songsterr|psarc|ubisoft|official)\b/i;
+
+/** The page's path on the host: the root for channel full, test/ for the test channel. */
+export const landingPath = (channel) => (channel === 'full' ? 'index.html' : `${channel}/index.html`);
+
+const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+const PLATFORMS = {
+  win: ['Windows', 'Windows 10 or 11, 64-bit'],
+  mac: ['macOS', 'macOS 11 or newer, Intel and Apple silicon · <a href="#mac">How to open it on a Mac</a>'],
+  linux: ['Linux', 'Ubuntu, Debian and their relatives, 64-bit (.deb) · <a href="#linux">How to install it</a>'],
+};
+
+/**
+ * The page of a release (a manifest body). Its links are relative, so the whole host can be copied to another
+ * mirror as it is. `sizes` maps an installer's file name to its size in bytes. Throws on a banned word.
+ */
+export function renderLanding(body, sizes = {}) {
+  const prefix = body.channel === 'full' ? '' : '../';
+  const rows = Object.entries(PLATFORMS).map(([platform, [label, needs]]) => {
+    const link = (body.installers || {})[platform];
+    if (!link) return `                <div class="download-row"><span class="text-muted">${label}: not in this build.</span></div>`;
+    const name = path.posix.basename(link);
+    const size = sizes[name] ? `<span class="size">${Math.round(sizes[name] / 1048576)} MB</span>` : '';
+    return [
+      '                <div class="download-row">',
+      `                    <a class="btn btn-primary btn-lg" href="${escapeHtml(`${prefix}${PACKS}/${link}`)}">Download for ${label}</a>${size}`,
+      `                    <span class="needs">${needs}</span>`,
+      '                </div>',
+    ].join('\n');
+  });
+  const banner = body.channel === 'full'
+    ? ''
+    : '<div class="alert alert-warning test-banner"><span class="label label-dev">TEST</span> A test build, published to check a release before it goes out. <a href="../index.html">The current version</a></div>';
+  const created = new Date(body.created);
+  const fields = {
+    root: prefix,
+    v: String(body.serial),
+    version: escapeHtml(body.version),
+    date: created.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+    notes: escapeHtml(body.notes || ''),
+    downloads: rows.join('\n'),
+    testBanner: banner,
+    lightUrl: LIGHT_URL,
+    gameUrl: GAME_URL,
+    year: String(created.getUTCFullYear()),
+  };
+  const html = fs.readFileSync(path.join(root, 'landing', 'index.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (match, name) => {
+    if (!(name in fields)) throw new Error(`landing/index.html: unknown field ${match}`);
+    return fields[name];
+  });
+  const banned = BANNED_IN_RELEASE_TEXT.exec(html);
+  if (banned) throw new Error(`the download page names "${banned[1]}" (game ADR 0117)`);
+  return html;
+}
+
+/** Writes the page and landing/assets/ into `dir` as the host lays them out. */
+export function writeLanding(dir, body, sizes) {
+  const page = path.join(dir, ...landingPath(body.channel).split('/'));
+  fs.mkdirSync(path.dirname(page), { recursive: true });
+  fs.writeFileSync(page, renderLanding(body, sizes));
+  fs.cpSync(path.join(root, 'landing', 'assets'), path.join(dir, 'assets'), { recursive: true });
+  return page;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase()) {
+  const out = path.resolve(process.argv[2] || path.join(root, '.pack', 'landing-preview'));
+  const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+  const sample = (channel) => ({
+    channel,
+    version: channel === 'full' ? version : `${version}-test.1763800000`,
+    serial: 1763800000,
+    created: new Date().toISOString(),
+    notes: 'Sample notes: what changed in this version.\nA second line.',
+    installers: {
+      win: `installers/Louditude-Editor-${version}-win-x64.exe`,
+      mac: `installers/Louditude-Editor-${version}-universal.dmg`,
+      linux: `installers/Louditude-Editor-${version}-linux-amd64.deb`,
+    },
+  });
+  const sizes = {
+    [`Louditude-Editor-${version}-win-x64.exe`]: 118 * 1048576,
+    [`Louditude-Editor-${version}-universal.dmg`]: 236 * 1048576,
+    [`Louditude-Editor-${version}-linux-amd64.deb`]: 84 * 1048576,
+  };
+  console.log(writeLanding(out, sample('full'), sizes));
+  console.log(writeLanding(out, sample('test'), sizes));
+}

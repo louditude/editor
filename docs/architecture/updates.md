@@ -7,6 +7,9 @@ code:
   - scripts/pack-files.mjs
   - scripts/make-pack.mjs
   - scripts/publish-editor.mjs
+  - scripts/bunny-storage.mjs
+  - scripts/landing-page.mjs
+  - landing/
   - scripts/pack-mac.mjs
   - scripts/server/install-editor.sh
   - scripts/test-updater.mjs
@@ -18,23 +21,23 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-11-22 @ 7926d63 (+ uncommitted: --light-only, Full publishing held until its own host, game ADR 0117)
+last_verified: 2026-11-23 @ 027fa78 (shell 2 with mirrors, Full on Bunny, the Linux deb, game ADR 0117 / 0119; test channel published to Bunny and run from on Windows and Linux)
 ---
 
 # Desktop Updates & Publishing
 
-The installed Full edition is a **shell**: Electron plus a small loader (`shell/`). Everything else — the Vue build, the main-process code, the node-side `src/` modules, the stem engine's Python code — is an **app pack** the shell downloads from `dl.louditude.com` at start, checked against a manifest signed with our own Ed25519 key. Friends install once; after that each publish reaches them on their next start, with no Apple / Microsoft signing (owner, 2026-10-23: "no standard update procedures, signatures and the rest"). One command publishes the pack, both installers and the Light web editor. Owner decisions and alternatives: game repo `Docs/Decisions/0050-editor-updates-from-signed-pack.md`.
+The installed Full edition is a **shell**: Electron plus a small loader (`shell/`). Everything else — the Vue build, the main-process code, the node-side `src/` modules, the stem engine's Python code — is an **app pack** the shell downloads at start from the Full edition's own host (Bunny, `louditude-editor.b-cdn.net`, game ADR 0117) or another mirror, checked against a manifest signed with our own Ed25519 key. Users install once; after that each publish reaches them on their next start, with no Apple / Microsoft signing (owner, 2026-10-23: "no standard update procedures, signatures and the rest"). One command publishes the pack, the Windows, Mac and Linux installers and the download page to that host, and the Light web editor to `editor.louditude.com`. Owner decisions and alternatives: game repo `Docs/Decisions/0050-editor-updates-from-signed-pack.md`, `0117-full-editor-on-its-own-host.md`.
 
 ## Responsibilities
 
-- `shell/main.cjs` — `package.json` `main`. Pins `userData` to `<appData>/Louditude Editor`, holds the single-instance lock, checks the channel manifest, shows the update window, builds the new pack, then `require`s the best pack's `electron/main.cjs`. Dev (`electron .` without `LOUDITUDE_EDITOR_UPDATE_URL`) goes straight to `../electron/main.cjs`.
-- `shell/updater-core.cjs` — everything without Electron: manifest signing / checking, pack choice, delta install, crash guard, pruning. Tested by `npm run test:updater`.
+- `shell/main.cjs` — `package.json` `main`. Pins `userData` to `<appData>/Louditude Editor`, holds the single-instance lock, picks a mirror and checks the channel manifest, shows the update window, builds the new pack, then `require`s the best pack's `electron/main.cjs`. `SHELL_VERSION` 2 (mirrors, 2026-11-22). Dev (`electron .` without `LOUDITUDE_EDITOR_UPDATE_URL` / `LOUDITUDE_EDITOR_MIRRORS_URL`) goes straight to `../electron/main.cjs`.
+- `shell/updater-core.cjs` — everything without Electron: manifest signing / checking, the mirror list, pack choice, delta install, crash guard, pruning. Tested by `npm run test:updater`.
 - `shell/update.html` + `shell/update-preload.cjs` — the update window (sandboxed): progress, Skip; or "needs a new installer" with Download installer / Continue. Its texts and the shell's error boxes are in `shell/locales/<lang>.json`, in the language picked in the editor (`<userData>/editor-language.json`), else the system's (`architecture/localization.md`).
 - `shell/keys.cjs` — the two trusted public keys.
 - `scripts/pack-files.mjs`, `scripts/make-pack.mjs` — what goes into a pack, staged in `.pack/app-pack`.
-- `scripts/publish-editor.mjs` — the publish / rollback command; `scripts/server/install-editor.sh` runs on the VPS.
+- `scripts/publish-editor.mjs` — the publish / rollback command. `scripts/bunny-storage.mjs` talks to the Full host's Storage API; `scripts/landing-page.mjs` fills `landing/index.html` (the download page); `scripts/server/install-editor.sh` swaps the Light build on the VPS.
 
-**Not responsible for:** the stem engine download (→ `architecture/stem-engine.md`; it lives in `~/.cache/music-editor`, outside the packs), Light edition hosting config (game repo `tools/deploy/server/nginx/louditude.conf`).
+**Not responsible for:** the stem engine download (→ `architecture/stem-engine.md`; it lives in `~/.cache/music-editor`, outside the packs), Light edition hosting config (game repo `tools/deploy/server/nginx/louditude.conf`), the site's mirror list (game repo `website/`, `Docs/Reference/WebsiteApi.md` § Music Editor mirrors), the Bunny pull zone's settings (the owner's Bunny account, § Host).
 
 ## The app pack
 
@@ -54,13 +57,25 @@ About 25 MB, 72 files. `make-pack` fails when dist/ is not a Full build, a lock 
 
 ## Start-up (packaged shell)
 
-1. Packs: built-in `resources/app-pack` and the downloaded ones of the shell's channel in `%LOCALAPPDATA%\Louditude Editor\app-packs\<serial>` (Windows) / `~/Library/Application Support/Louditude Editor/app-packs/<serial>` (Mac). The highest serial not marked bad wins; a pack downloaded on another channel (a test run) is ignored. A **local build** (built-in pack without `pack.json`, from `electron:pack:*`) runs its own code and checks nothing, unless `LOUDITUDE_EDITOR_UPDATE_URL` or `LOUDITUDE_EDITOR_CHANNEL` is set.
-2. `GET https://dl.louditude.com/editor/<channel>/manifest.json?t=…` through an in-memory session (no HTTP cache), 4 s timeout. Channel `full` unless `LOUDITUDE_EDITOR_CHANNEL`.
+1. Packs: built-in `resources/app-pack` and the downloaded ones of the shell's channel in `%LOCALAPPDATA%\Louditude Editor\app-packs\<serial>` (Windows) / `~/Library/Application Support/Louditude Editor/app-packs/<serial>` (Mac) / `~/.config/Louditude Editor/app-packs/<serial>` (Linux). The highest serial not marked bad wins; a pack downloaded on another channel (a test run) is ignored. A **local build** (built-in pack without `pack.json`, from `electron:pack:*`) runs its own code and checks nothing, unless `LOUDITUDE_EDITOR_UPDATE_URL`, `LOUDITUDE_EDITOR_MIRRORS_URL` or `LOUDITUDE_EDITOR_CHANNEL` is set.
+2. The mirrors, in this order (§ Mirrors): the site's list, the last mirror that worked, the built-in one. For each, `GET <mirror>/<channel>/manifest.json?t=…` through an in-memory session (no HTTP cache), 4 s timeout; the first valid manifest not older than the newest serial already seen wins, and its mirror is remembered. Channel `full` unless `LOUDITUDE_EDITOR_CHANNEL`.
 3. `decide`: newer serial (and not below one already seen on that channel, not bad) → **update**; its `minShell` above `SHELL_VERSION` → **installer** window (link from the manifest, Continue keeps the current pack); else **none**.
-4. Update: the window shows "Updating Louditude Editor to X", the notes and "a of b MB". Each file is copied from a local pack when the same path has the same size and SHA-256, else downloaded from `/editor/files/<sha256>` (20 s stall timeout) and checked. All in `<serial>.part`, renamed when complete. Skip aborts and starts the current pack; closing the window quits; a failure shows for 2.5 s, then the current pack starts.
+4. Update: the window shows "Updating Louditude Editor to X", the notes and "a of b MB". Each file is copied from a local pack when the same path has the same size and SHA-256, else downloaded from `<mirror>/files/<sha256>` of the same mirror (20 s stall timeout) and checked. All in `<serial>.part`, renamed when complete. Skip aborts and starts the current pack; closing the window quits; a failure shows for 2.5 s, then the current pack starts.
 5. Launch: `state.json` gets `launch.pending`; the shell `require`s `<pack>/electron/main.cjs`. The editor window's creation closes the update window; its first `did-finish-load` clears `pending` and prunes packs (keeps the running one and the best one below it).
 
-No network, a bad signature, a server error: the log line and the best local pack. Log: `app-packs/updater.log` (200 KB, one `.old`).
+No network, a bad signature, a server error on every mirror: one log line per mirror and the best local pack. Log: `app-packs/updater.log` (200 KB, one `.old`).
+
+### Mirrors
+
+Shell 2 (game ADR 0117), so the editor survives losing its host:
+
+1. **The site's list**: `GET https://louditude.com/api/editor/mirrors?t=…`, 3 s timeout, `{ "mirrors": [...] }` from `FULL_EDITOR_MIRRORS` in the site's environment (game repo `Docs/Reference/WebsiteApi.md`). Asked first because it is how a move is announced: a remembered host that still answers but no longer gets new versions would hide the move.
+2. **The last mirror that worked**: `mirror` in `app-packs/state.json`, written with the manifest's serial. If the site has to drop the list, installed editors keep this one.
+3. **The built-in list**: `BUILTIN_MIRRORS` in `shell/main.cjs`, `https://louditude-editor.b-cdn.net/editor`. Changes only with a new installer.
+
+Duplicates are dropped; an address must be plain `http(s)://` without credentials, query or fragment, at most 300 characters; at most 8 come from the site (`mirrorUrl`, `parseMirrorList`, `mirrorOrder`). No signature on the list: every manifest and file is checked against `shell/keys.cjs`, so a wrong mirror can only fail to serve, and an old manifest (below the newest serial seen on the channel) is skipped like a dead mirror (`fetchManifestFromMirrors` `minSerial`), so a stale host cannot hold an install back. Moving the host = copy the host's tree to the new place (§ Host: every link in it is relative), put the new address first in `FULL_EDITOR_MIRRORS`, clear the site's config cache (game repo `Docs/Workflows/Deploy.md`), and set `FULL_EDITOR_URL` to the new download page.
+
+Test switches: `LOUDITUDE_EDITOR_UPDATE_URL` = that one mirror only, no list; `LOUDITUDE_EDITOR_MIRRORS_URL` = another list address (a local file server in tests).
 
 ### Crash guard
 
@@ -78,43 +93,51 @@ A launch whose window never loaded counts as a failure at the next start; two in
 | `minShell` | oldest `SHELL_VERSION` the pack runs on (`MIN_SHELL` in `publish-editor.mjs`) |
 | `notes`, `commit`, `created` | shown in the update window / for us |
 | `files[]` | `{ path, size, sha256 }`; paths with `..`, `\`, a drive or a leading `/`, and `pack.json`, are refused |
-| `installers` | `{ win, mac }` stable links for the installer window |
+| `installers` | `{ win, mac, linux }` installer paths relative to the mirror the manifest came from (`installers/Louditude-Editor-<version>-win-x64.exe`, `-universal.dmg`, `-linux-amd64.deb`), resolved by the shell for the installer window (by `process.platform`); `mac` / `linux` are missing in a `--no-mac` / `--no-linux` test publish. Shell 1 manifests carried absolute `dl.` links |
 
-## Server
+## Host
 
-| URL (`dl.louditude.com`) | What |
+The Full edition's files are on Bunny (game ADR 0117): Storage Zone `louditude-editor` (region Europe) behind the pull zone `https://louditude-editor.b-cdn.net`, in a Bunny account used only for this. `publish-editor.mjs` writes through the Storage API (`https://storage.bunnycdn.com/louditude-editor/<path>`, header `AccessKey` = the zone password, `Checksum` = the SHA-256, so a damaged upload is refused) with the password from `~/.louditude/bunny-full.json` (never in the repo; `scripts/bunny-storage.mjs`).
+
+| Path on the host | What |
 |---|---|
-| `/editor/files/<sha256>` | blobs of every kept pack, shared between versions (`Cache-Control: immutable`) |
-| `/editor/full/manifest.json`, `/editor/test/manifest.json` | current manifests (`no-cache`) |
+| `/index.html` | the download page of the current full version (§ Download page) |
+| `/test/index.html` | the same for the test channel |
+| `/assets/…` | the page's CSS (Bootstrap 3.4.1 + `landing.css`), icon, favicon (`landing/assets/`) |
+| `/editor/files/<sha256>` | blobs of every kept pack, shared between versions |
+| `/editor/full/manifest.json`, `/editor/test/manifest.json` | current manifests |
 | `/editor/<channel>/history/<version>.json` | last 3 manifests per channel (rollback) |
-| `/editor/Louditude-Editor-Setup.exe`, `/editor/Louditude-Editor.dmg` | stable links (symlinks) for friends; `/editor/test/…` for the test channel |
-| `/editor/installers/Louditude-Editor-<version>-win-x64.exe` / `-universal.dmg` | installers; the linked ones plus the 4 newest are kept |
+| `/editor/installers/Louditude-Editor-<version>-win-x64.exe` / `-universal.dmg` / `-linux-amd64.deb` | installers, versioned names (Storage has no symlinks; the page and the manifests link the version) |
 
-Light: `https://editor.louditude.com` = `/var/www/louditude/editor`, the previous publish in `editor.prev`; nginx sends `no-cache` (`index.html` names the hashed scripts and must never be stale).
+Every link inside the tree is relative, so a copy of it on another host works as it is (a VPS by IP, another zone). Prune after each publish: the current manifest and the 3 newest history manifests per channel are kept, with every blob and installer they name; the rest is deleted.
+
+Light: `https://editor.louditude.com` = `/var/www/louditude/editor` on the VPS, the previous publish in `editor.prev`; nginx sends `no-cache` (`index.html` names the hashed scripts and must never be stale). `dl.louditude.com/editor/*` answers 410 since 2026-11-22.
+
+### Download page
+
+`landing/index.html` is a template in the site's look (stock Bootstrap 3, the orange `#FD6F00`, the Dela Gothic One wordmark: game repo `website/public/css/site.css`); `scripts/landing-page.mjs` fills the version, date, notes, the Windows, macOS and Linux download buttons with sizes (from the Storage listing) and a test banner, and refuses a page or notes naming a game, a store or a tab site (`BANNED_IN_RELEASE_TEXT`: Rocksmith, Songsterr, PSARC, Ubisoft, "official"; release texts say "CDLC and tabs"). It has the Windows SmartScreen note, the Mac how-to (same steps as the game's Download page), the Linux `sudo apt install ./….deb` line, what the installed editor adds over Light, and links to Light and `louditude.com`. `<meta name="robots" content="noindex">`: people come from `louditude.com/full-editor`, not from search. `node scripts/landing-page.mjs` writes a sample to `.pack/landing-preview/`.
 
 ## Publishing
 
-> [!IMPORTANT] Since 2026-11-22 (game ADR 0117, `T-345`) the Full edition moves off `dl.louditude.com` to its own host, and until that host is wired in, `publish-editor.mjs` refuses a full publish and a rollback (`FULL_HOST_READY = false`, `requireFullHost`). Only `--light-only` runs. The Full steps below describe the command as it was and as it will be with the new upload target.
-
-`npm run publish:editor -- --light-only --notes "What changed"`: the Light web editor alone. Clean tree, next patch version (`--version`, `--minor` work), lint and the `test:stem-apply` / `test:project-clear` / `test:lyrics` tests, `build:light --dest .pack/light`, `assertLightIsClean` (no archive key and no Rocksmith / Songsterr / PSARC word outside an identifier, `scripts/check-light-bundle.mjs`), commit "Editor X (Light only): notes" + tag `editor-vX` (not pushed), one tar with `light/` → `sudo install-editor.sh light full X`, which swaps `editor` ↔ `editor.prev` and writes nothing under `dl.`; then the version check of the live `app.<hash>.js`. No pack, installers, Mac build or Discord post. Same owner approval as any publish.
+`npm run publish:editor -- --light-only --notes "What changed"`: the Light web editor alone. Clean tree, next patch version (`--version`, `--minor` work), lint and the `test:stem-apply` / `test:project-clear` / `test:lyrics` tests, `build:light --dest .pack/light`, `assertLightIsClean` (no archive key and no Rocksmith / Songsterr / PSARC word outside an identifier, `scripts/check-light-bundle.mjs`), commit "Editor X (Light only): notes" + tag `editor-vX` (not pushed), one tar with `light/` → `sudo install-editor.sh light X`, which swaps `editor` ↔ `editor.prev`; then the version check of the live `app.<hash>.js`. No pack, installers, Mac build or Discord post. Same owner approval as any publish.
 
 `npm run publish:editor -- --notes "What changed"` (agent runs it when the owner says to release the editor). Before it runs, the owner approves the Russian list of changes and the English notes (the game's `Docs/Workflows/Release.md`, owner 2026-11-16):
 
-1. Preflight: `ssh mac2019` (else "wake MacBook Pro 2019"), `ssh louditude`, signing key. Channel `full`: clean tree; version = next patch (`--minor`, `--version X.Y.Z`), newer than the published one.
+1. Preflight: notes free of banned words (§ Download page), `~/.louditude/bunny-full.json`, `ssh mac2019` (else "wake MacBook Pro 2019"), `ssh louditude` (full only), the WSL distro `lt-build` starts (unless `--no-linux`), signing key. Channel `full`: clean tree; version = next patch (`--minor`, `--version X.Y.Z`), newer than the one published on the host (read from Storage, not through the CDN).
 2. `npm version` (full), lint, `test:updater`, `test:stem-apply`, `test:project-clear`, `test:lyrics`; a failure undoes the version bump.
 3. `build:full` → `make-pack`; `build:light --dest .pack/light` (full), then `scripts/check-light-bundle.mjs` fails the publish (bump undone) if the Light build holds a PSARC / SNG archive key or names Rocksmith, Songsterr or PSARC outside an identifier (game ADR 0114, ADR 0117; `architecture/process-model.md` § Editions).
 4. Full: commit `package.json` + lock as "Editor X: notes", tag `editor-vX` (not pushed).
-5. Sign the manifest, write `.pack/app-pack/pack.json`.
-6. In parallel: Windows NSIS here (`.pack/win.log`); on mac2019: tar of `package*.json`, `shell/`, `scripts/pack-mac.mjs`, `.pack/app-pack` (the pack byte for byte) → `~/net-test/editor-publish`, `npm ci --ignore-scripts` only when the lock changed, `caffeinate -i node scripts/pack-mac.mjs` with the portable Node (`.pack/mac.log`), DMG copied back. Both check that `app.asar` holds no `node_modules`.
-7. Upload one tar (new blobs, installers, manifest, Light) → `sudo install-editor.sh`: blobs → installers → links → manifest (atomic `mv`) → Light swap → prune.
-8. Check: manifest serial and signature, installer sizes, the Light `app.<hash>.js` named in `index.html` carries the version.
-9. Full: post the release to the game's Discord server (`postToDiscord`): the version, the notes and links to both installers and the Light editor, through the webhook in `~/.louditude/discord-webhooks.json` (`editor`, else `builds`; game repo `Docs/Workflows/Release.md` § Discord). No webhook file = no post; a failed post only warns.
+5. Sign the manifest (`minShell` = `MIN_SHELL` 2), write `.pack/app-pack/pack.json`; render the download page once to catch a banned word before the builds.
+6. In parallel: Windows NSIS here (`.pack/win.log`); on mac2019: tar of `package*.json`, `shell/`, `scripts/pack-mac.mjs`, `.pack/app-pack` (the pack byte for byte) → `~/net-test/editor-publish`, `npm ci --ignore-scripts` only when the lock changed, `caffeinate -i node scripts/pack-mac.mjs` with the portable Node (`.pack/mac.log`), DMG copied back; in WSL `lt-build` (as root): the game repo's `tools/linux-build/build.sh editor-publish X` syncs `music-editor` and the staged `.pack/app-pack` into the distro's own disk, `npm ci` only when the lock changed, `electron-builder --linux deb` with the version (`.pack/linux.log`), the deb copied back to `.pack/linux/` (game ADR 0119). Windows and Mac check that `app.asar` holds no `node_modules`. Only the deb is published: the AppImage needs `--no-sandbox` on Ubuntu 23.10+, the deb writes an AppArmor profile instead (`getting-started.md`).
+7. Upload to the host, the manifest last so an editor that sees it finds everything: the blobs the host does not list yet (6 at a time) → installers → `history/<version>.json` → `manifest.json` → the download page and its assets. Full: then Light, one tar → `sudo install-editor.sh light X` on the VPS.
+8. Check: the manifest in Storage has the new serial and signature; the CDN serves it (a warning only: § Gotchas, CDN cache); installer sizes through the CDN; the Light `app.<hash>.js` named in `index.html` carries the version (full). Then prune the host (a failed prune only warns).
+9. Full: post the release to the game's Discord server (`postToDiscord`): the version, the notes, a link to the download page and one to the Light editor, through the webhook in `~/.louditude/discord-webhooks.json` (`editor`, else `builds`; game repo `Docs/Workflows/Release.md` § Discord). No webhook file = no post; a failed post only warns.
 
-`--channel test [--no-mac]`: no clean-tree rule, no commit / tag / Light; installers under `/editor/test/`. An installed shell started with `LOUDITUDE_EDITOR_CHANNEL=test` follows it.
+`--channel test [--no-mac] [--no-linux]`: no clean-tree rule, no commit / tag / Light; version `X.Y.Z-test.<serial>`, page at `/test/index.html`. An installed shell started with `LOUDITUDE_EDITOR_CHANNEL=test` follows it.
 
 A failure after the commit keeps commit and tag; `--version X` with the tag on `HEAD` retries the same version.
 
-`--rollback X`: the server's `history/X.json` re-signed with a new serial (so every shell takes it); Light goes back to `editor.prev` and the bad build is deleted (one step back only; a repeated rollback leaves Light as it is).
+`--rollback X`: the host's `full/history/X.json` re-signed with a new serial (so every shell takes it), written as the manifest and back into history, the download page shows X again; Light goes back to `editor.prev` and the bad build is deleted (`install-editor.sh light-rollback`; one step back only, a repeated rollback leaves Light as it is). `--rollback-light`: only that Light step.
 
 ### Keys
 
@@ -124,7 +147,7 @@ A failure after the commit keeps commit and tag; `--version X` with the tag on `
 
 - `files`: `shell/**`, `package.json`, `!**/node_modules/**/*` → `app.asar` ~32 KB; `npmRebuild: false`.
 - `extraResources`: `.pack/app-pack` → `resources/app-pack`.
-- `win.artifactName` `Louditude-Editor-${version}-win-${arch}.${ext}`, `mac.artifactName` `Louditude-Editor-${version}-${arch}.${ext}`, `nsis.guid` pinned to the GUID of the first appId, so a new installer still upgrades old installs after the appId changed to `com.louditude.editor` (2026-10-30).
+- `win.artifactName` `Louditude-Editor-${version}-win-${arch}.${ext}`, `mac.artifactName` `Louditude-Editor-${version}-${arch}.${ext}`, `linux.artifactName` `Louditude-Editor-${version}-linux-${arch}.${ext}` (deb arch `amd64`), `deb.packageName` `louditude-editor` (without it the package took `name` from `package.json`, `editor`, which is a Debian virtual package that nano and vim provide), `nsis.guid` pinned to the GUID of the first appId, so a new installer still upgrades old installs after the appId changed to `com.louditude.editor` (2026-10-30).
 - Installer ~89 MB (was ~245 MB with the old node_modules in the asar).
 - App icon: the exe's own icon (Explorer, shortcuts) lives in the shell, so it changes only with a new installer. The window and taskbar icon is set in `electron/main.cjs` from the pack's `dist/favicon.ico`, so it reaches installed editors with an update.
 
@@ -134,6 +157,8 @@ A failure after the commit keeps commit and tag; `--version X` with the tag on `
 
 > [!GOTCHA] The shell never registers `activate` and removes its `updater:*` IPC before handing over; it keeps an empty `window-all-closed` listener so closing the update window does not quit before the editor window exists (the pack's own listener quits on Windows / Linux).
 
+> [!GOTCHA] **CDN cache.** Out of the box the pull zone caches every file for 30 days at the edge and in the browser (`Cache-Control: public, max-age=2592000`, measured 2026-11-22) and **ignores the query string** (`manifest.json?t=1` and `?t=2` were both `CDN-Cache: HIT`), so the shell's `?t=<now>` and the page's `?v=<serial>` do not get past it: without Edge Rules a new manifest reaches installed editors only when the cached copy expires. Blobs and installers may stay cached (their names change with their content); manifests, pages and the page's CSS must not. The pull zone's Edge Rules (owner, Bunny dashboard: two rules, **Override Cache Time** `0` and **Override Browser Cache Time** `0`, each with the conditions File Extension `json`, `html`, `css` and Match Any), then one **Purge** of the pull zone, because the rules act only when a file is not in the cache yet. Links point to `/index.html`, not `/` (a folder address has no extension; `/test/` does serve its `index.html`). `publish-editor.mjs` warns when the CDN still serves the old manifest after a publish.
+
 > [!GOTCHA] Raise `SHELL_VERSION` (shell) and `MIN_SHELL` (publish) together whenever a pack needs the new shell — e.g. any Electron upgrade, since a pack runs on whatever Electron the installed shell has.
 
 > [!GOTCHA] A custom Vue CLI mode (`--mode full`) defaults to `NODE_ENV=development`. `build:full` and `publish:editor` set `NODE_ENV=production` (since 2026-10-23; the Full edition had shipped Vue's development build, unhashed `js/app.js`). Both editions are now minified with hashed names (`js/app.<hash>.js`) and no source maps; the minifier may fold the version into a longer string ("Louditude Editor 0.2.2"), so a check that looks for `"<version>"` only works where the code uses the version on its own (the Light build does).
@@ -141,6 +166,10 @@ A failure after the commit keeps commit and tag; `--version X` with the tag on `
 ## Measured (2026-10-23, Windows)
 
 Local server, pack with a changed `app.js`: 1.8 MB downloaded, the rest copied; the update window, then the editor titled with the new version; second start without the window (~2 s to the editor); unreachable server → the cached pack at once; `minShell` 2 → installer window, Continue → current pack; Skip mid-download → current pack, no `.part` left. From the downloaded pack the stem engine reported `ready` (same lock digest, no reinstall) and the Songsterr tools were found.
+
+## Measured (2026-11-22, Windows, the real host)
+
+`publish:editor --channel test` (with the Mac): 121 pack files (23.2 MB), the 88 MB exe and the 186 MB DMG uploaded to Bunny in a few minutes; the download page at `/test/index.html`. A scratch copy of the unpacked test build whose built-in pack was re-signed with a lower serial and lost `dist/index.html` and `dist/js/app.*.js`, with a local mirror list whose first entry was dead: the list was asked, the dead mirror failed at once (`net::ERR_UNSAFE_PORT`), the update came from Bunny in 5 s with the missing files downloaded, the editor window opened with the test version, `state.json` remembered the Bunny mirror. Then with the list address down: 2 s, the remembered mirror, `none`. Then with a first mirror that never answers (`10.255.255.1`): timed out after 4 s, Bunny next. Not run: the installer window with a relative link (`minShell` above the shell), an install from the DMG.
 
 ## Updater languages (2026-11-11)
 

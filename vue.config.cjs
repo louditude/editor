@@ -34,7 +34,7 @@ module.exports = defineConfig({
 		}
   },
   
-  // The Light build leaves the Full-only messages out of the translation files (game ADR 0115).
+  // The Light build leaves the Full-only messages out of the translation files (game ADR 0117).
   chainWebpack: (config) => {
     if (process.env.VUE_APP_EDITION !== 'full') {
       config.module

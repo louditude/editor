@@ -1,0 +1,110 @@
+<!doctype html>
+<!--
+  The Full editor's download page on its own host (game ADR 0117; docs/architecture/updates.md § Landing page).
+  A template: scripts/publish-editor.mjs fills the {{…}} fields and uploads it with the release.
+  Wording rule: "CDLC and tabs", never a game, a store or a tab site by name.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Music Editor · Louditude</title>
+<link rel="icon" href="{{root}}assets/favicon.ico?v={{v}}" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="{{root}}assets/icon-192.png?v={{v}}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
+<link rel="stylesheet" href="{{root}}assets/bootstrap.min.css?v={{v}}">
+<link rel="stylesheet" href="{{root}}assets/landing.css?v={{v}}">
+</head>
+<body>
+<nav class="navbar navbar-default navbar-static-top">
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="{{root}}index.html"><img class="brand-icon" src="{{root}}assets/icon-192.png?v={{v}}" alt="">louditude<span class="dot">.</span></a>
+        </div>
+        <ul class="nav navbar-nav navbar-right hidden-xs">
+            <li><a href="{{lightUrl}}" rel="noopener">Light editor <span class="external" aria-hidden="true">&#8599;</span></a></li>
+            <li><a href="{{gameUrl}}" rel="noopener">The game <span class="external" aria-hidden="true">&#8599;</span></a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="container">
+{{testBanner}}
+<div class="row">
+    <div class="col-md-8">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <h1>Music Editor</h1>
+                <div class="prose">
+                    <p>The Music Editor makes the songs for Louditude: import CDLC and tabs, check the notes, the lyrics and the timing, and save a song file the game opens with a double-click.</p>
+                    <p>It is free. It installs on Windows, macOS and Linux and updates itself every time it starts.</p>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="small-caps">Download</div>
+{{downloads}}
+            </div>
+            <div class="panel-body">
+                <div class="small-caps">Version {{version}} · {{date}}</div>
+                <div class="prose notes">{{notes}}</div>
+            </div>
+            <div class="panel-body prose">
+                <div class="small-caps">What the installed editor adds</div>
+                <ul>
+                    <li><strong>Import CDLC</strong>: a custom song file becomes a Louditude song, with its parts and lyrics.</li>
+                    <li><strong>Import online</strong>: tabs and audio from online services.</li>
+                    <li><strong>Split into stems</strong>: a mixed song becomes separate tracks for guitars, bass, drums, vocals and the rest.</li>
+                </ul>
+                <p class="entry-meta">Nothing to install: <a href="{{lightUrl}}" rel="noopener">the Light editor in your browser</a> opens song files and makes new ones, without these three.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="panel panel-default">
+            <div class="panel-heading"><h2 class="panel-title">Windows</h2></div>
+            <div class="panel-body prose">
+                <p>The installer is not signed yet, so Windows SmartScreen may say <em>Windows protected your PC</em>. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+            </div>
+        </div>
+        <div class="panel panel-default" id="mac">
+            <div class="panel-heading"><h2 class="panel-title">macOS</h2></div>
+            <div class="panel-body prose">
+                <p>The editor is not notarized by Apple yet, so macOS blocks it on the first start. Do this once:</p>
+                <ol>
+                    <li>Open the downloaded <code>.dmg</code> and drag the app to <strong>Applications</strong>.</li>
+                    <li>Open it from Applications. macOS says it cannot verify the app. Click <strong>Done</strong> (not <em>Move to Trash</em>).</li>
+                    <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to the line that says the app was blocked and click <strong>Open Anyway</strong>. Confirm with your password.</li>
+                    <li>On macOS 14 and older you can instead Control-click the app, choose <strong>Open</strong>, then <strong>Open</strong> again.</li>
+                </ol>
+                <p>If macOS still refuses it, run this in Terminal:</p>
+                <pre>xattr -dr com.apple.quarantine "/Applications/Louditude Editor.app"</pre>
+            </div>
+        </div>
+        <div class="panel panel-default" id="linux">
+            <div class="panel-heading"><h2 class="panel-title">Linux</h2></div>
+            <div class="panel-body prose">
+                <p>Open a terminal in the folder with the downloaded <code>.deb</code> and run:</p>
+                <pre>sudo apt install ./Louditude-Editor-*-linux-amd64.deb</pre>
+                <p>The editor then appears in your applications as <strong>Louditude Editor</strong>. To remove it: <code>sudo apt remove louditude-editor</code>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6">© {{year}} Louditude</div>
+            <div class="col-sm-6 text-right">
+                <a href="{{lightUrl}}" rel="noopener">Light editor</a>
+                <a href="{{gameUrl}}" rel="noopener">The game</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

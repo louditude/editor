@@ -14,7 +14,7 @@ related:
   - architecture/process-model.md
   - architecture/stem-engine.md
   - testing/test-scripts.md
-last_verified: 2026-11-22 @ 0fa1701 (+ uncommitted: --light-only, the Import CDLC and Import Online cards, game ADR 0117)
+last_verified: 2026-11-23 @ 027fa78 (electron:pack:linux built in WSL; publish:editor to Bunny with the Linux deb, game ADR 0117 / 0119)
 ---
 
 # How to Run, Build and Package the Editor
@@ -38,14 +38,15 @@ last_verified: 2026-11-22 @ 0fa1701 (+ uncommitted: --light-only, the Import CDL
 | `npm run electron:start` | Electron over the existing `dist/` (run `build:full` first; the shell passes straight through to `electron/main.cjs` in dev) |
 | `npm run pack:stage` | `build:full` → `scripts/make-pack.mjs` → the app pack in `.pack/app-pack` (`architecture/updates.md`) |
 | `npm run electron:pack:win` | `pack:stage` → NSIS installer `release/Louditude-Editor-<version>-win-x64.exe` (local test build; releases go through `publish:editor`) |
+| `npm run electron:pack:linux` | On Linux: `pack:stage` → `release/Louditude-Editor-<version>-linux-amd64.deb` and `…-linux-x86_64.AppImage` (needs `third-party/ffmpeg/linux-x64/ffmpeg`). Hand out the deb: its post-install (`build/linux/after-install.tpl`) writes an AppArmor profile that lets Chromium's sandbox create user namespaces; on Ubuntu 23.10+ the AppImage stops with "The SUID sandbox helper binary … is not configured correctly" unless started with `--no-sandbox`. Icons: `build/icons/` (game repo `tools/brand/make_icons.py`). From the Windows PC it runs in the `lt-build` WSL distro: the game repo's `tools/linux-build/build.sh editor` (game `Docs/Workflows/LinuxBuild.md`). Releases publish only the deb, built by `publish:editor` in the same WSL distro (`architecture/updates.md` § Publishing) |
 | `npm run electron:pack:mac` | On a Mac: `pack:stage` → `scripts/pack-mac.mjs` → one universal app (Intel + Apple silicon), ad-hoc signed, in `release/mac/Louditude-Editor-<version>-universal.dmg` |
-| `npm run publish:editor -- --light-only --notes "…"` | Release of the Light web editor alone: next version, commit + tag, checks, upload to `editor.louditude.com`. A full release (Windows installer here, DMG on MacBook Pro 2019, signed pack + installers + Light) is refused until the Full edition's own host is wired in (game ADR 0117; `architecture/updates.md` § Publishing) |
+| `npm run publish:editor -- --notes "…"` | Release: next version, commit + tag, checks, Windows installer here, DMG on MacBook Pro 2019 and the Linux deb in WSL `lt-build`, the signed pack, installers and download page to the Full edition's host (Bunny, game ADR 0117), the Light web editor to `editor.louditude.com`. `--light-only` = Light alone; `--channel test [--no-mac] [--no-linux]`, `--rollback X`, `--rollback-light` (`architecture/updates.md` § Publishing) |
 | `npm run lint` | ESLint via Vue CLI |
 
 3. Full edition with stems, dev or packaged: nothing to prepare. The first stem split asks to download the engine (≈ 1 GB, ≈ 3.6 GB with NVIDIA GPU acceleration) into `~/.cache/music-editor/stem-engine/`; `npm run test:stems` does the same from the command line.
 4. Packaging needs nothing per OS beyond electron-builder: only the sidecar's Python sources and lock files are shipped. The Mac app is built on a Mac (mac2019 builds it with a portable Node in `~/net-test/tools/` and `npm ci --ignore-scripts`, which skips the native build of the `canvas` dev dependency that only the tests use; electron-builder downloads its own Electron). It is ad-hoc signed, not notarized: on another Mac the first open is refused ("Apple could not verify…"); System Settings → Privacy & Security → **Open Anyway** opens it from then on.
 
-electron-builder config lives in `package.json` → `build`: `appId com.louditude.editor`, product "Louditude Editor", files = the shell only (`shell/**`, `package.json`, no `node_modules`); `extraResources` = the staged app pack (`.pack/app-pack` → `resources/app-pack`: `dist/`, `electron/`, the node-side `src/` modules, alphaTab, the sidecar's Python and lock files; see `architecture/updates.md`); output `release/`. The installed app updates itself from `dl.louditude.com` at start.
+electron-builder config lives in `package.json` → `build`: `appId com.louditude.editor`, product "Louditude Editor", files = the shell only (`shell/**`, `package.json`, no `node_modules`); `extraResources` = the staged app pack (`.pack/app-pack` → `resources/app-pack`: `dist/`, `electron/`, the node-side `src/` modules, alphaTab, the sidecar's Python and lock files; see `architecture/updates.md`); output `release/`. The installed app updates itself at start from the Full edition's host or another mirror (`architecture/updates.md` § Mirrors).
 
 ## Verify
 

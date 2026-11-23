@@ -1,14 +1,16 @@
 'use strict'
 
 /**
- * The installed app: Electron plus this loader. At start it asks the server for the editor's
- * channel manifest; when a newer pack is published it shows the update window, builds the pack
- * (local copies + downloaded blobs, every file checked against the signed manifest), then runs
- * the best pack's `electron/main.cjs`. Offline or on any error it runs what it has.
+ * The installed app: Electron plus this loader. At start it asks a mirror for the editor's channel
+ * manifest (the game site's mirror list, then the last mirror that worked, then BUILTIN_MIRRORS);
+ * when a newer pack is published it shows the update window, builds the pack (local copies + blobs
+ * from the same mirror, every file checked against the signed manifest), then runs the best pack's
+ * `electron/main.cjs`. Offline or on any error it runs what it has.
  *
  * Dev (`electron .` from the repo) skips all of this and runs ../electron/main.cjs, unless
- * LOUDITUDE_EDITOR_UPDATE_URL is set (then the built-in pack is .pack/app-pack).
- * Test switches: LOUDITUDE_EDITOR_CHANNEL (full | test), LOUDITUDE_EDITOR_UPDATE_URL,
+ * LOUDITUDE_EDITOR_UPDATE_URL or LOUDITUDE_EDITOR_MIRRORS_URL is set (then the built-in pack is
+ * .pack/app-pack). Test switches: LOUDITUDE_EDITOR_CHANNEL (full | test), LOUDITUDE_EDITOR_UPDATE_URL
+ * (this one mirror only, no list), LOUDITUDE_EDITOR_MIRRORS_URL (another mirror list),
  * LOUDITUDE_EDITOR_DATA_DIR (userData + packs in one scratch folder). Signatures are always checked.
  * Docs: docs/architecture/updates.md.
  */
@@ -19,10 +21,15 @@ const path = require('path')
 const core = require('./updater-core.cjs')
 const { PUBLIC_KEYS } = require('./keys.cjs')
 
-/** Bump when a pack needs something only a newer shell has (new Electron, loader change). */
-const SHELL_VERSION = 1
+/** Bump when a pack needs something only a newer shell has (new Electron, loader change). 2 = mirrors. */
+const SHELL_VERSION = 2
 const PRODUCT_NAME = 'Louditude Editor'
-const UPDATE_URL = (process.env.LOUDITUDE_EDITOR_UPDATE_URL || 'https://dl.louditude.com/editor').replace(/\/+$/, '')
+/** Where the editor's files are when the site's list and the remembered mirror both fail (game ADR 0117). */
+const BUILTIN_MIRRORS = ['https://louditude-editor.b-cdn.net/editor']
+/** The game site's current list, `{ "mirrors": [...] }`. */
+const MIRRORS_URL = process.env.LOUDITUDE_EDITOR_MIRRORS_URL || 'https://louditude.com/api/editor/mirrors'
+const UPDATE_URL = process.env.LOUDITUDE_EDITOR_UPDATE_URL ? core.mirrorUrl(process.env.LOUDITUDE_EDITOR_UPDATE_URL) : null
+const TEST_SWITCHES = ['LOUDITUDE_EDITOR_UPDATE_URL', 'LOUDITUDE_EDITOR_MIRRORS_URL', 'LOUDITUDE_EDITOR_CHANNEL']
 const CHANNEL = process.env.LOUDITUDE_EDITOR_CHANNEL || 'full'
 const IPC_CHANNELS = ['updater:skip', 'updater:continue', 'updater:open-installer']
 
@@ -131,7 +138,7 @@ function send(win, channel, payload) {
 }
 
 /** Shows the update window while the pack is built; resolves with the new pack, or null. */
-function runUpdate({ body, text, packsDir, localDirs }) {
+function runUpdate({ body, text, baseUrl, packsDir, localDirs }) {
   return new Promise((resolve) => {
     const controller = new AbortController()
     let finished = false
@@ -158,7 +165,7 @@ function runUpdate({ body, text, packsDir, localDirs }) {
         .installPack({
           body,
           text,
-          baseUrl: UPDATE_URL,
+          baseUrl,
           packsDir,
           localDirs,
           fetchImpl: updaterFetch(),
@@ -180,11 +187,21 @@ function runUpdate({ body, text, packsDir, localDirs }) {
   })
 }
 
+/** The installer link of the manifest: since shell 2 a path next to the manifest's mirror ("installers/…"). */
+function installerLink(body, baseUrl) {
+  const link = (body.installers || {})[{ darwin: 'mac', linux: 'linux' }[process.platform] || 'win']
+  try {
+    return link ? new URL(link, `${baseUrl}/`).href : ''
+  } catch {
+    return ''
+  }
+}
+
 /** The published pack needs a newer shell: offer the installer, then go on with the current pack. */
-function askForInstaller(body) {
+function askForInstaller(body, baseUrl) {
   return new Promise((resolve) => {
     let finished = false
-    const link = (body.installers || {})[process.platform === 'darwin' ? 'mac' : 'win'] || ''
+    const link = installerLink(body, baseUrl)
     const win = openUpdateWindow({ mode: 'installer', version: body.version, notes: body.notes || '', link })
     win.on('closed', () => {
       if (!finished) app.quit()
@@ -236,32 +253,43 @@ async function start({ packsDir, builtinDir }) {
   const candidates = core.candidatePacks({ builtinDir, packsDir, state, channel: CHANNEL })
   let pack = candidates[0]
   if (!pack) {
+    log(`no pack to run (built-in ${builtinDir})`)
     dialog.showErrorBox(PRODUCT_NAME, shellText('filesMissing'))
     app.exit(1)
     return
   }
   // A local build (electron:pack:*, never published) runs its own code; only a published
-  // installer updates, or a test run that names its server or channel.
+  // installer updates, or a test run that names its server, mirror list or channel.
   const localBuild = !core.readPack(builtinDir)?.channel
-  if (localBuild && !process.env.LOUDITUDE_EDITOR_UPDATE_URL && !process.env.LOUDITUDE_EDITOR_CHANNEL) {
+  if (localBuild && !TEST_SWITCHES.some((name) => process.env[name])) {
     log(`local build ${pack.version}: no update check`)
     launch(pack, candidates, packsDir, state)
     return
   }
   try {
-    const { body, text } = await core.fetchManifest({
-      baseUrl: UPDATE_URL,
+    const fetchImpl = updaterFetch()
+    const mirrors = UPDATE_URL
+      ? [UPDATE_URL]
+      : core.mirrorOrder({
+          site: await core.fetchSiteMirrors({ url: MIRRORS_URL, fetchImpl }),
+          remembered: state.mirror,
+          builtin: BUILTIN_MIRRORS,
+        })
+    const { body, text, baseUrl } = await core.fetchManifestFromMirrors({
+      mirrors,
       channel: CHANNEL,
       publicKeys: PUBLIC_KEYS,
-      fetchImpl: updaterFetch(),
+      fetchImpl,
+      minSerial: state.seen[CHANNEL] || 0,
+      onError: (mirror, error) => log(`mirror ${mirror}: ${error.name === 'AbortError' ? 'timed out' : error.message}`),
     })
     const decision = core.decide({ local: pack, body, state, shellVersion: SHELL_VERSION })
-    log(`running ${pack.version} (${pack.serial}); ${CHANNEL} has ${body.version} (${body.serial}): ${decision}`)
-    state = { ...state, seen: { ...state.seen, [CHANNEL]: Math.max(state.seen[CHANNEL] || 0, body.serial) } }
+    log(`running ${pack.version} (${pack.serial}); ${CHANNEL} at ${baseUrl} has ${body.version} (${body.serial}): ${decision}`)
+    state = { ...state, mirror: baseUrl, seen: { ...state.seen, [CHANNEL]: Math.max(state.seen[CHANNEL] || 0, body.serial) } }
     if (decision === 'update') {
-      pack = (await runUpdate({ body, text, packsDir, localDirs: candidates.map((p) => p.dir) })) || pack
+      pack = (await runUpdate({ body, text, baseUrl, packsDir, localDirs: candidates.map((p) => p.dir) })) || pack
     } else if (decision === 'installer') {
-      await askForInstaller(body)
+      await askForInstaller(body, baseUrl)
     }
   } catch (error) {
     log(`no update check: ${error.message}`)
@@ -305,7 +333,7 @@ function runShell() {
     })
 }
 
-if (!app.isPackaged && !process.env.LOUDITUDE_EDITOR_UPDATE_URL) {
+if (!app.isPackaged && !process.env.LOUDITUDE_EDITOR_UPDATE_URL && !process.env.LOUDITUDE_EDITOR_MIRRORS_URL) {
   require('../electron/main.cjs')
 } else {
   runShell()

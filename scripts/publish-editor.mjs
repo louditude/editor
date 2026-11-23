@@ -1,13 +1,16 @@
 /**
  * Publishes the editor in one go (docs/architecture/updates.md § Publishing):
  * the Full app pack every installed shell updates itself from, the Windows installer (built
- * here) and the universal Mac DMG (built on MacBook Pro 2019), and the Light web editor on
- * editor.louditude.com. Everything is signed with the pack key and uploaded to the VPS.
+ * here) and the universal Mac DMG (built on MacBook Pro 2019), and the Full download page go to
+ * the Full edition's own host (Bunny, game ADR 0117), with the Linux deb (built in the `lt-build` WSL distro by the
+ * game repo's tools/linux-build/build.sh, game ADR 0119); the Light web editor goes to
+ * editor.louditude.com on the VPS. The pack manifest is signed with the pack key.
  *
  *   npm run publish:editor -- --notes "What changed"     next patch version, channel full
  *   … --minor | --version 0.3.0                          another version
- *   … --channel test [--no-mac]                          test channel (no commit, tag or Light)
- *   … --rollback 0.2.0                                   full channel back to a published version
+ *   … --channel test [--no-mac] [--no-linux]             test channel (no commit, tag or Light)
+ *   … --rollback 0.2.0                                   full channel back to a published version, Light back one publish
+ *   … --rollback-light                                   only Light back one publish
  *   … --light-only                                       only the Light web editor (no pack, installers, Mac)
  *   … --init-keys                                        once: make the signing keys
  *
@@ -15,10 +18,8 @@
  * ("Editor X: notes") and tags editor-vX. Nothing is pushed. A full release is posted to the
  * game's Discord when ~/.louditude/discord-webhooks.json has a webhook (a failed post only warns).
  * --light-only also needs a clean tree and commits and tags the same way; it posts nothing.
- * Needs: ssh aliases `mac2019` and `louditude`, keys in ~/.louditude/keys/.
- *
- * Until the Full edition has its own host (game ADR 0117, T-345) only --light-only runs: the Full pack,
- * its installers and rollbacks lived on dl.louditude.com, which no longer carries them.
+ * Needs: ssh aliases `mac2019` and `louditude`, keys in ~/.louditude/keys/, the Bunny zone password in
+ * ~/.louditude/bunny-full.json (scripts/bunny-storage.mjs).
  */
 import { execFileSync, spawn } from 'node:child_process';
 import crypto from 'node:crypto';
@@ -27,27 +28,30 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 
+import { BUNNY_FILE, bunnyConfig, eachLimit, list as bunnyList, put as bunnyPut, putFile as bunnyPutFile, readText as bunnyRead, remove as bunnyRemove } from './bunny-storage.mjs';
 import { assertLightIsClean } from './check-light-bundle.mjs';
+import { BANNED_IN_RELEASE_TEXT, LIGHT_URL, PACKS, landingPath, renderLanding } from './landing-page.mjs';
 import { listPack, makePack, packDir } from './make-pack.mjs';
 import { root } from './pack-files.mjs';
 
 const require = createRequire(import.meta.url);
 const core = require('../shell/updater-core.cjs');
+const { PUBLIC_KEYS } = require('../shell/keys.cjs');
 
-/** The oldest shell (shell/main.cjs SHELL_VERSION) this pack runs on. Raise it with the shell. */
-const MIN_SHELL = 1;
+/** The oldest shell (shell/main.cjs SHELL_VERSION) this pack runs on. Raise it with the shell. 2 = mirrors. */
+const MIN_SHELL = 2;
 /**
- * False until the Full edition's own host is wired in (game ADR 0117, T-345): the Full pack, installers and
- * rollback history are gone from dl.louditude.com, so a full / test publish or a rollback would put the
- * Full edition back on the game's server. Only --light-only runs meanwhile.
+ * On the Full host the app packs are under PACKS ('editor'): `files/<sha256>`, `<channel>/manifest.json`,
+ * `<channel>/history/<version>.json`, `installers/Louditude-Editor-<version>-…`; the shell's mirror addresses
+ * end in that folder. The download page is at the root (landing-page.mjs).
+ * History manifests kept per channel; their blobs and installers stay too, so they can be rolled back to.
  */
-const FULL_HOST_READY = false;
-const DL_URL = 'https://dl.louditude.com/editor';
-const LIGHT_URL = 'https://editor.louditude.com';
+const KEEP_HISTORY = 3;
 const MAC_HOST = 'mac2019';
 const MAC_DIR = 'net-test/editor-publish';
 const MAC_PATH = '$HOME/net-test/tools/node-v22.20.0-darwin-x64/bin:/usr/bin:/bin:/usr/sbin:/sbin';
 const VPS_HOST = 'louditude';
+const LINUX_DISTRO = 'lt-build';
 const KEYS_DIR = path.join(os.homedir(), '.louditude', 'keys');
 const PRIMARY_KEY = path.join(KEYS_DIR, 'editor-pack-ed25519.pem');
 const BACKUP_KEY = path.join(KEYS_DIR, 'editor-pack-backup-ed25519.pem');
@@ -91,7 +95,7 @@ const node = (script, args, options) => run(process.execPath, [path.join(root, s
 const git = (...args) => capture('git', ['-C', root, ...args]);
 
 function parseArgs(argv) {
-  const args = { channel: 'full', mac: true };
+  const args = { channel: 'full', mac: true, linux: true };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     const value = () => {
@@ -103,7 +107,9 @@ function parseArgs(argv) {
     else if (arg === '--version') args.version = value();
     else if (arg === '--channel') args.channel = value();
     else if (arg === '--no-mac') args.mac = false;
+    else if (arg === '--no-linux') args.linux = false;
     else if (arg === '--rollback') args.rollback = value();
+    else if (arg === '--rollback-light') args.rollbackLight = true;
     else if (arg === '--init-keys') args.initKeys = true;
     else if (arg === '--light-only') args.lightOnly = true;
     else fail(`unknown option ${arg}`);
@@ -111,6 +117,7 @@ function parseArgs(argv) {
   if (args.lightOnly && (args.channel !== 'full' || args.rollback)) fail('--light-only goes with neither --channel nor --rollback');
   if (!['full', 'test'].includes(args.channel)) fail('--channel is full or test');
   if (!args.mac && args.channel !== 'test') fail('a full publish needs MacBook Pro 2019 (--no-mac only with --channel test)');
+  if (!args.linux && args.channel !== 'test') fail('a full publish builds the Linux deb (--no-linux only with --channel test)');
   return args;
 }
 
@@ -164,19 +171,98 @@ function bump(v, minor) {
   return minor ? `${major}.${min + 1}.0` : `${major}.${min}.${patch + 1}`;
 }
 
-async function publishedManifest(channel) {
-  const response = await fetch(`${DL_URL}/${channel}/manifest.json?t=${Date.now()}`, { cache: 'no-store' });
-  if (response.status === 404) return null;
-  if (!response.ok) fail(`could not read the ${channel} manifest: HTTP ${response.status}`);
-  const text = await response.text();
-  return core.parseManifest(text, require('../shell/keys.cjs').PUBLIC_KEYS, channel);
-}
-
 function checkSsh(host, message) {
   try {
     capture('ssh', ['-o', 'ConnectTimeout=6', '-o', 'BatchMode=yes', host, 'true']);
   } catch {
     fail(message);
+  }
+}
+
+// ── Full host (Bunny) ───────────────────────────────────────────────────────
+
+function bunny() {
+  const cfg = bunnyConfig();
+  if (!cfg) fail(`no Bunny credentials in ${BUNNY_FILE} (docs/architecture/updates.md § Host)`);
+  return cfg;
+}
+
+/** A channel's manifest straight from storage (not through the CDN cache), checked; null when there is none. */
+async function publishedManifest(cfg, channel) {
+  const text = await bunnyRead(cfg, `${PACKS}/${channel}/manifest.json`);
+  return text === null ? null : core.parseManifest(text, PUBLIC_KEYS, channel);
+}
+
+const landingUrl = (cfg, channel = 'full') => `${cfg.cdnUrl}/${landingPath(channel)}`;
+
+/** Sizes of the installers on the host, by file name. */
+async function installerSizes(cfg) {
+  const sizes = {};
+  for (const object of await bunnyList(cfg, `${PACKS}/installers`)) if (!object.IsDirectory) sizes[object.ObjectName] = object.Length;
+  return sizes;
+}
+
+/** The page and its assets (landing/assets/ → assets/). */
+async function uploadLanding(cfg, body) {
+  const html = renderLanding(body, await installerSizes(cfg));
+  const assets = path.join(root, 'landing', 'assets');
+  for (const name of fs.readdirSync(assets)) await bunnyPutFile(cfg, `assets/${name}`, path.join(assets, name));
+  await bunnyPut(cfg, landingPath(body.channel), html);
+}
+
+/**
+ * Keeps per channel the current manifest and the KEEP_HISTORY newest history manifests, the blobs and
+ * installers those use; removes the rest. Gives up (removes nothing) if a kept manifest cannot be read.
+ */
+async function pruneHost(cfg) {
+  const kept = [];
+  for (const channel of ['full', 'test']) {
+    const current = await bunnyRead(cfg, `${PACKS}/${channel}/manifest.json`);
+    if (current !== null) kept.push(current);
+    const history = (await bunnyList(cfg, `${PACKS}/${channel}/history`))
+      .filter((object) => !object.IsDirectory)
+      .sort((a, b) => String(b.LastChanged).localeCompare(String(a.LastChanged)));
+    for (const entry of history.slice(0, KEEP_HISTORY)) {
+      const text = await bunnyRead(cfg, `${PACKS}/${channel}/history/${entry.ObjectName}`);
+      if (text === null) return console.warn(`prune skipped: ${channel}/history/${entry.ObjectName} could not be read`);
+      kept.push(text);
+    }
+    for (const entry of history.slice(KEEP_HISTORY)) await bunnyRemove(cfg, `${PACKS}/${channel}/history/${entry.ObjectName}`);
+  }
+  if (!kept.length) return;
+  const blobs = new Set();
+  const installers = new Set();
+  for (const text of kept) {
+    const body = JSON.parse(JSON.parse(text).body);
+    for (const file of body.files) blobs.add(file.sha256);
+    for (const link of Object.values(body.installers || {})) installers.add(path.posix.basename(link));
+  }
+  const unused = (objects, keep) => objects.filter((object) => !object.IsDirectory && !keep.has(object.ObjectName)).map((object) => object.ObjectName);
+  const oldBlobs = unused(await bunnyList(cfg, `${PACKS}/files`), blobs);
+  const oldInstallers = unused(await bunnyList(cfg, `${PACKS}/installers`), installers);
+  await eachLimit(oldBlobs, 8, (name) => bunnyRemove(cfg, `${PACKS}/files/${name}`));
+  for (const name of oldInstallers) await bunnyRemove(cfg, `${PACKS}/installers/${name}`);
+  console.log(`host: ${blobs.size} blobs in use, ${oldBlobs.length} removed; ${oldInstallers.length} old installer(s) removed`);
+}
+
+/** Storage must hold the new manifest; the CDN should serve it too (its cache is set by the pull zone's Edge Rules). */
+async function verifyPublished(cfg, channel, serial, installers) {
+  const body = await publishedManifest(cfg, channel);
+  if (!body || body.serial !== serial) fail(`the Full host does not hold the new ${channel} manifest`);
+  const cdnUrl = `${cfg.cdnUrl}/${PACKS}/${channel}/manifest.json`;
+  try {
+    const response = await fetch(`${cdnUrl}?t=${Date.now()}`, { cache: 'no-store' });
+    const served = response.ok ? core.parseManifest(await response.text(), PUBLIC_KEYS, channel) : null;
+    if (!served || served.serial !== serial) {
+      console.warn(`warning: ${cdnUrl} still serves ${served ? served.version : `HTTP ${response.status}`}; installed editors see the new version once the CDN cache lets go (Edge Rules: docs/architecture/updates.md § Host).`);
+    }
+  } catch (error) {
+    console.warn(`warning: ${cdnUrl}: ${error.message}`);
+  }
+  for (const [url, file] of installers) {
+    const response = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+    const size = Number(response.headers.get('content-length'));
+    if (!response.ok || size !== fs.statSync(file).size) fail(`${url}: HTTP ${response.status}, ${size} bytes`);
   }
 }
 
@@ -214,6 +300,24 @@ function checkAsar(file) {
   const entries = asar.listPackage(file);
   if (entries.some((entry) => entry.includes('node_modules'))) throw new Error(`${file} contains node_modules`);
   if (fs.statSync(file).size > 1024 * 1024) throw new Error(`${file} is over 1 MB`);
+}
+
+/** `C:\a\b` → `/mnt/c/a/b` for WSL. */
+const wslPath = (file) => `/mnt/${file[0].toLowerCase()}${file.slice(2).replace(/\\/g, '/')}`;
+
+/**
+ * The Linux deb (game ADR 0119), built in the `lt-build` WSL distro from the staged app pack by the game repo's
+ * tools/linux-build/build.sh `editor-publish`. Only the deb: the AppImage needs --no-sandbox on Ubuntu 23.10+.
+ */
+async function buildLinux(version) {
+  const script = path.join(root, '..', 'tools', 'linux-build', 'build.sh');
+  if (!fs.existsSync(script)) throw new Error(`no ${script} (the game repo's Linux build)`);
+  await runAsync('wsl.exe', ['-d', LINUX_DISTRO, '-u', 'root', '--', 'bash', wslPath(script), 'editor-publish', version], {
+    logFile: path.join(stage, 'linux.log'),
+  });
+  const deb = path.join(stage, 'linux', `Louditude-Editor-${version}-linux-amd64.deb`);
+  if (!fs.existsSync(deb)) throw new Error(`Linux installer missing: ${deb}`);
+  return deb;
 }
 
 async function buildMac(version) {
@@ -256,15 +360,14 @@ async function buildMac(version) {
   return path.join(out, name);
 }
 
-// ── Upload ──────────────────────────────────────────────────────────────────
+// ── Light (VPS) ─────────────────────────────────────────────────────────────
 
-function serverBlobs() {
-  const listing = capture('ssh', [VPS_HOST, 'ls /srv/louditude/dl/editor/files 2>/dev/null || true']);
-  return new Set(listing.split(/\s+/).filter(Boolean));
-}
-
-/** Uploads `upload/` (files/, installers/, light/, manifest.json) and runs the server install. */
-function upload(uploadDir, action, channel, version) {
+/** Runs scripts/server/install-editor.sh on the VPS: `light` with .pack/light uploaded, or `light-rollback`. */
+function lightOnServer(action, version) {
+  const uploadDir = path.join(stage, 'upload');
+  fs.rmSync(uploadDir, { recursive: true, force: true });
+  fs.mkdirSync(uploadDir, { recursive: true });
+  if (action === 'light') fs.cpSync(path.join(stage, 'light'), path.join(uploadDir, 'light'), { recursive: true });
   fs.copyFileSync(path.join(root, 'scripts', 'server', 'install-editor.sh'), path.join(uploadDir, 'install-editor.sh'));
   const tar = path.join(stage, 'upload.tar');
   run(tarExe, ['-cf', tar, '-C', uploadDir, '.']);
@@ -278,19 +381,11 @@ function upload(uploadDir, action, channel, version) {
       'tar xf /tmp/louditude-editor.tar -C /tmp/louditude-editor',
       'rm /tmp/louditude-editor.tar',
       "sed -i 's/\\r$//' /tmp/louditude-editor/install-editor.sh",
-      `sudo bash /tmp/louditude-editor/install-editor.sh ${action} ${channel} ${version}`,
+      `sudo bash /tmp/louditude-editor/install-editor.sh ${action} ${version}`,
     ].join(' && '),
   ]);
-}
-
-async function verifyPublished(channel, serial, installers) {
-  const body = await publishedManifest(channel);
-  if (!body || body.serial !== serial) fail(`the server does not serve the new ${channel} manifest yet`);
-  for (const [url, file] of installers) {
-    const response = await fetch(url, { method: 'HEAD', cache: 'no-store' });
-    const size = Number(response.headers.get('content-length'));
-    if (!response.ok || size !== fs.statSync(file).size) fail(`${url}: HTTP ${response.status}, ${size} bytes`);
-  }
+  fs.rmSync(uploadDir, { recursive: true, force: true });
+  fs.rmSync(tar, { force: true });
 }
 
 /** The Light build names its scripts by content hash: find app.<hash>.js in index.html. */
@@ -307,7 +402,7 @@ async function verifyLight(version) {
  * Posts a full-channel release to the game's Discord server (game repo Docs/Workflows/Release.md § Discord).
  * Webhook from ~/.louditude/discord-webhooks.json ("editor", else "builds"); none = no post. Never throws.
  */
-async function postToDiscord(version, notes, installers) {
+async function postToDiscord(version, notes, downloadPage) {
   let url;
   try {
     const hooks = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.louditude', 'discord-webhooks.json'), 'utf8'));
@@ -316,17 +411,14 @@ async function postToDiscord(version, notes, installers) {
     // no webhooks file: nothing to post to
   }
   if (!url) return;
-  const names = { exe: 'Windows', dmg: 'macOS' };
-  const links = installers.map(([link]) => `[${names[link.split('.').pop()]}](${link})`);
-  links.push(`[Light, in the browser](${LIGHT_URL})`);
   const message = {
     allowed_mentions: { parse: [] },
     embeds: [{
       title: `Louditude Music Editor ${version}`,
-      url: LIGHT_URL,
+      url: downloadPage,
       description: notes.slice(0, 3500),
       color: 0xfd6f00, // the site's accent
-      fields: [{ name: 'Download', value: links.join(' · ') }],
+      fields: [{ name: 'Download', value: `[Windows, macOS and Linux](${downloadPage}) · [Light, in the browser](${LIGHT_URL})` }],
       footer: { text: 'Installed editors update at their next start.' },
       timestamp: new Date().toISOString(),
     }],
@@ -346,12 +438,6 @@ async function postToDiscord(version, notes, installers) {
 }
 
 // ── Publish / rollback ──────────────────────────────────────────────────────
-
-function requireFullHost() {
-  if (!FULL_HOST_READY) {
-    fail('the Full edition is moving off dl.louditude.com to its own host (game ADR 0117, T-345): until then only --light-only publishes.');
-  }
-}
 
 /**
  * --light-only: the Light web editor alone (game ADR 0117). Same version rule, tests, commit and tag as a full
@@ -404,12 +490,7 @@ async function publishLight(args) {
   }
 
   step('Upload');
-  const uploadDir = path.join(stage, 'upload');
-  fs.rmSync(uploadDir, { recursive: true, force: true });
-  fs.mkdirSync(uploadDir, { recursive: true });
-  fs.cpSync(path.join(stage, 'light'), path.join(uploadDir, 'light'), { recursive: true });
-  upload(uploadDir, 'light', 'full', version);
-  fs.rmSync(uploadDir, { recursive: true, force: true });
+  lightOnServer('light', version);
 
   step('Check');
   await verifyLight(version);
@@ -417,16 +498,25 @@ async function publishLight(args) {
 }
 
 async function publish(args) {
-  requireFullHost();
   const { channel } = args;
   const key = signingKey();
-  if (!args.notes) fail('--notes "what changed" is required (shown in the update window)');
+  if (!args.notes) fail('--notes "what changed" is required (shown in the update window and on the download page)');
+  const banned = BANNED_IN_RELEASE_TEXT.exec(args.notes);
+  if (banned) fail(`the notes name "${banned[1]}": release texts say "CDLC and tabs" (game ADR 0117)`);
 
   step('Preflight');
+  const cfg = bunny();
   if (args.mac) checkSsh(MAC_HOST, 'MacBook Pro 2019 is not reachable over SSH: wake it up (lid open, on the home Wi-Fi) and run again.');
-  checkSsh(VPS_HOST, 'the VPS (ssh louditude) is not reachable.');
+  if (channel === 'full') checkSsh(VPS_HOST, 'the VPS (ssh louditude) is not reachable.');
+  if (args.linux) {
+    try {
+      capture('wsl.exe', ['-d', LINUX_DISTRO, '-u', 'root', '--', 'true']);
+    } catch {
+      fail(`the WSL distro ${LINUX_DISTRO} does not start (game repo tools/linux-build/setup-wsl.sh)`);
+    }
+  }
   const dirty = git('status', '--porcelain');
-  const published = await publishedManifest('full');
+  const published = await publishedManifest(cfg, 'full');
   const pkg = readPkg();
   const serial = Math.floor(Date.now() / 1000);
 
@@ -463,7 +553,7 @@ async function publish(args) {
 
     step('Full build and app pack');
     vueBuild(version, ['--mode', 'full']);
-    const files = makePack(version);
+    makePack(version);
 
     step('Light build');
     if (channel === 'full') {
@@ -492,7 +582,9 @@ async function publish(args) {
     commit += '-dirty';
   }
 
-  const linkDir = channel === 'full' ? DL_URL : `${DL_URL}/${channel}`;
+  const exeName = `Louditude-Editor-${version}-win-x64.exe`;
+  const dmgName = `Louditude-Editor-${version}-universal.dmg`;
+  const debName = `Louditude-Editor-${version}-linux-amd64.deb`;
   const body = {
     format: core.FORMAT,
     product: core.PRODUCT,
@@ -504,84 +596,94 @@ async function publish(args) {
     commit,
     created: new Date().toISOString(),
     files: listPack(packDir),
-    installers: { win: `${linkDir}/Louditude-Editor-Setup.exe`, mac: `${linkDir}/Louditude-Editor.dmg` },
+    // Relative to the mirror the manifest came from (shell 2 resolves them), so they move with the files.
+    installers: {
+      win: `installers/${exeName}`,
+      ...(args.mac ? { mac: `installers/${dmgName}` } : {}),
+      ...(args.linux ? { linux: `installers/${debName}` } : {}),
+    },
   };
   const text = core.signManifest(body, key);
-  core.parseManifest(text, require('../shell/keys.cjs').PUBLIC_KEYS, channel);
+  core.parseManifest(text, PUBLIC_KEYS, channel);
   fs.writeFileSync(path.join(packDir, core.PACK_FILE), text);
+  renderLanding(body, {}); // the page's word check before hours of building
 
-  step(`Installers: Windows here${args.mac ? ', Mac on MacBook Pro 2019 (log: .pack/mac.log)' : ''}`);
-  fs.rmSync(path.join(stage, 'mac.log'), { force: true });
-  fs.rmSync(path.join(stage, 'win.log'), { force: true });
+  step(`Installers: Windows here${args.mac ? ', Mac on MacBook Pro 2019 (log: .pack/mac.log)' : ''}${args.linux ? `, Linux in WSL ${LINUX_DISTRO} (log: .pack/linux.log)` : ''}`);
+  for (const log of ['mac.log', 'win.log', 'linux.log']) fs.rmSync(path.join(stage, log), { force: true });
   let exe;
   let dmg;
+  let deb;
   try {
-    [exe, dmg] = await Promise.all([buildWindows(version), args.mac ? buildMac(version) : Promise.resolve(null)]);
+    [exe, dmg, deb] = await Promise.all([
+      buildWindows(version),
+      args.mac ? buildMac(version) : Promise.resolve(null),
+      args.linux ? buildLinux(version) : Promise.resolve(null),
+    ]);
   } catch (error) {
-    fail(`${error.message}\nLogs: .pack/win.log, .pack/mac.log.${channel === 'full' ? ` Commit and tag editor-v${version} stay; run again with --version ${version} to retry.` : ''}`);
+    fail(`${error.message}\nLogs: .pack/win.log, .pack/mac.log, .pack/linux.log.${channel === 'full' ? ` Commit and tag editor-v${version} stay; run again with --version ${version} to retry.` : ''}`);
   }
 
-  step('Upload');
-  const uploadDir = path.join(stage, 'upload');
-  fs.rmSync(uploadDir, { recursive: true, force: true });
-  fs.mkdirSync(path.join(uploadDir, 'files'), { recursive: true });
-  fs.mkdirSync(path.join(uploadDir, 'installers'));
-  const have = serverBlobs();
-  let newBytes = 0;
-  for (const file of body.files) {
-    if (have.has(file.sha256) || fs.existsSync(path.join(uploadDir, 'files', file.sha256))) continue;
-    fs.copyFileSync(path.join(packDir, file.path), path.join(uploadDir, 'files', file.sha256));
-    newBytes += file.size;
+  // Blobs, installers and history first, the manifest last: an editor that sees the manifest finds everything.
+  step(`Upload to the Full host (${cfg.cdnUrl})`);
+  const have = new Set((await bunnyList(cfg, `${PACKS}/files`)).map((object) => object.ObjectName));
+  const blobs = [...new Map(body.files.filter((file) => !have.has(file.sha256)).map((file) => [file.sha256, file])).values()];
+  console.log(`${body.files.length} pack files, ${blobs.length} new (${(blobs.reduce((sum, file) => sum + file.size, 0) / 1048576).toFixed(1)} MB)`);
+  await eachLimit(blobs, 6, (file) => bunnyPutFile(cfg, `${PACKS}/files/${file.sha256}`, path.join(packDir, file.path)));
+  const installers = [[exe, exeName], ...(dmg ? [[dmg, dmgName]] : []), ...(deb ? [[deb, debName]] : [])];
+  for (const [file, name] of installers) {
+    console.log(`uploading ${name} (${(fs.statSync(file).size / 1048576).toFixed(0)} MB)…`);
+    await bunnyPutFile(cfg, `${PACKS}/installers/${name}`, file);
   }
-  console.log(`${body.files.length} pack files, ${(newBytes / 1048576).toFixed(1)} MB new on the server`);
-  const installers = [[`${linkDir}/Louditude-Editor-Setup.exe`, exe]];
-  fs.copyFileSync(exe, path.join(uploadDir, 'installers', path.basename(exe)));
-  if (dmg) {
-    fs.copyFileSync(dmg, path.join(uploadDir, 'installers', path.basename(dmg)));
-    installers.push([`${linkDir}/Louditude-Editor.dmg`, dmg]);
+  await bunnyPut(cfg, `${PACKS}/${channel}/history/${version}.json`, text);
+  await bunnyPut(cfg, `${PACKS}/${channel}/manifest.json`, text);
+  await uploadLanding(cfg, body);
+
+  if (channel === 'full') {
+    step('Light on the VPS');
+    lightOnServer('light', version);
   }
-  fs.writeFileSync(path.join(uploadDir, 'manifest.json'), text);
-  if (channel === 'full') fs.cpSync(path.join(stage, 'light'), path.join(uploadDir, 'light'), { recursive: true });
-  upload(uploadDir, 'publish', channel, version);
 
   step('Check');
-  await verifyPublished(channel, serial, installers);
+  await verifyPublished(cfg, channel, serial, installers.map(([file, name]) => [`${cfg.cdnUrl}/${PACKS}/installers/${name}`, file]));
   if (channel === 'full') await verifyLight(version);
-  fs.rmSync(uploadDir, { recursive: true, force: true });
-  console.log(`\nPublished ${channel} ${version}.`);
-  for (const [url] of installers) console.log(`  ${url}`);
+  await pruneHost(cfg).catch((error) => console.warn(`prune failed, the release is fine: ${error.message}`));
+  console.log(`\nPublished ${channel} ${version}.\n  ${landingUrl(cfg, channel)}`);
   if (channel === 'full') console.log(`  ${LIGHT_URL}\nNot pushed: git -C music-editor push && git -C music-editor push --tags when wanted.`);
-  if (channel === 'full') await postToDiscord(version, args.notes, installers);
+  if (channel === 'full') await postToDiscord(version, args.notes, landingUrl(cfg));
 }
 
 async function rollback(args) {
-  requireFullHost();
   const key = signingKey();
+  const cfg = bunny();
   checkSsh(VPS_HOST, 'the VPS (ssh louditude) is not reachable.');
   const target = args.rollback;
   parseVersion(target);
-  let text;
-  try {
-    text = capture('ssh', [VPS_HOST, `cat /srv/louditude/dl/editor/full/history/${target}.json`]);
-  } catch {
-    fail(`${target} is not in the server history (the last 3 publishes are kept)`);
-  }
-  const old = core.parseManifest(text, require('../shell/keys.cjs').PUBLIC_KEYS, 'full');
+  const text = await bunnyRead(cfg, `${PACKS}/full/history/${target}.json`);
+  if (text === null) fail(`${target} is not in the host's history (the last ${KEEP_HISTORY} publishes are kept)`);
+  const old = core.parseManifest(text, PUBLIC_KEYS, 'full');
   const serial = Math.floor(Date.now() / 1000);
   const body = { ...old, serial, created: new Date().toISOString(), notes: old.notes };
-  const uploadDir = path.join(stage, 'upload');
-  fs.rmSync(uploadDir, { recursive: true, force: true });
-  fs.mkdirSync(uploadDir, { recursive: true });
-  fs.writeFileSync(path.join(uploadDir, 'manifest.json'), core.signManifest(body, key));
+  const signed = core.signManifest(body, key);
   step(`Rollback full to ${target}`);
-  upload(uploadDir, 'rollback', 'full', target);
-  await verifyPublished('full', serial, []);
-  fs.rmSync(uploadDir, { recursive: true, force: true });
+  await bunnyPut(cfg, `${PACKS}/full/history/${target}.json`, signed);
+  await bunnyPut(cfg, `${PACKS}/full/manifest.json`, signed);
+  await uploadLanding(cfg, body);
+  await verifyPublished(cfg, 'full', serial, []);
+  step('Light back one publish');
+  lightOnServer('light-rollback', target);
   console.log(`Full channel serves ${target} again (serial ${serial}); Light went back one publish.`);
+}
+
+async function rollbackLight() {
+  checkSsh(VPS_HOST, 'the VPS (ssh louditude) is not reachable.');
+  step('Light back one publish');
+  lightOnServer('light-rollback', 'previous');
+  console.log(`${LIGHT_URL} serves the Light build before the last publish.`);
 }
 
 const args = parseArgs(process.argv.slice(2));
 if (args.initKeys) initKeys();
+else if (args.rollbackLight) await rollbackLight();
 else if (args.rollback) await rollback(args);
 else if (args.lightOnly) await publishLight(args);
 else await publish(args);

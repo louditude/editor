@@ -1,6 +1,6 @@
 /**
  * shell/updater-core.cjs against a local HTTP server with throwaway keys: signed manifests,
- * delta downloads, tampered blobs, stalls, old serials, the shell version gate, the crash guard
+ * delta downloads, tampered blobs, stalls, old serials, the shell version gate, mirrors, the crash guard
  * and pruning. No Electron, no network.
  *
  *   npm run test:updater
@@ -166,6 +166,36 @@ try {
 
   // Offline.
   await throws('no server → error, caller runs what it has', () => core.fetchManifest({ ...opts, baseUrl: 'http://127.0.0.1:9/editor', timeoutMs: 1500 }));
+
+  // Mirrors (shell 2, game ADR 0117).
+  check('mirror list: valid http(s) only, no trailing slash, at most 8', JSON.stringify(core.parseMirrorList(JSON.stringify({
+    mirrors: ['https://a.example/editor/', 'ftp://b.example', 'javascript:alert(1)', 'https://u:p@c.example', 42, 'https://d.example/x?y=1', 'http://e.example/editor', ...Array.from({ length: 10 }, (_, i) => `https://m${i}.example`)],
+  }))) === JSON.stringify(['https://a.example/editor', 'http://e.example/editor', ...Array.from({ length: 6 }, (_, i) => `https://m${i}.example`)]));
+  check('mirror list: nonsense → empty', ['', 'null', '{"mirrors":"x"}', '[1]', '<html>'].every((t) => core.parseMirrorList(t).length === 0));
+  check('mirror order: site, remembered, built-in, each once', JSON.stringify(core.mirrorOrder({
+    site: ['https://s.example/editor', 'https://b.example/editor/'],
+    remembered: 'https://r.example/editor',
+    builtin: ['https://b.example/editor'],
+  })) === JSON.stringify(['https://s.example/editor', 'https://b.example/editor', 'https://r.example/editor']));
+  check('mirror order: no site list and no memory → built-in', JSON.stringify(core.mirrorOrder({ site: [], remembered: null, builtin: ['https://b.example/editor'] })) === '["https://b.example/editor"]');
+  const siteList = (body) => ({ ok: true, text: async () => body });
+  check('site list read from the answer', (await core.fetchSiteMirrors({ url: 'x', fetchImpl: async () => siteList(JSON.stringify({ mirrors: [baseUrl] })) }))[0] === baseUrl);
+  check('site down → empty list', (await core.fetchSiteMirrors({ url: 'http://127.0.0.1:9/api', fetchImpl: fetch, timeoutMs: 1500 })).length === 0);
+  check('site error page → empty list', (await core.fetchSiteMirrors({ url: 'x', fetchImpl: async () => ({ ok: false, text: async () => '{"mirrors":["https://a.example"]}' }) })).length === 0);
+  const deadMirror = 'http://127.0.0.1:9/editor';
+  const wrongMirror = `${baseUrl.replace(/\/editor$/, '')}/nothing`;
+  const failed = [];
+  const fromMirrors = await core.fetchManifestFromMirrors({ ...opts, mirrors: [deadMirror, wrongMirror, baseUrl], timeoutMs: 1500, onError: (m) => failed.push(m) });
+  check('dead and empty mirrors are skipped, the working one answers', fromMirrors.baseUrl === baseUrl && fromMirrors.body.serial === 200, `failed: ${failed.join(', ')}`);
+  check('each failed mirror is reported', failed.length === 2 && failed[0] === deadMirror && failed[1] === wrongMirror);
+  await throws('a mirror older than the newest seen is skipped', () => core.fetchManifestFromMirrors({ ...opts, mirrors: [baseUrl], minSerial: 250 }), /stale manifest 200/);
+  const otherSigned = { ...opts, publicKeys: [otherKey.pub] };
+  await throws('a mirror with a manifest signed by another key fails', () => core.fetchManifestFromMirrors({ ...otherSigned, mirrors: [baseUrl] }), /signature/);
+  await throws('no mirrors → error', () => core.fetchManifestFromMirrors({ ...opts, mirrors: [] }), /no mirror/);
+  core.writeState(packsDir, { ...core.readState(packsDir), mirror: `${baseUrl}/` });
+  check('the working mirror is remembered', core.readState(packsDir).mirror === baseUrl);
+  core.writeState(packsDir, { ...core.readState(packsDir), mirror: 'file:///etc/passwd' });
+  check('a remembered mirror that is not http(s) is dropped', core.readState(packsDir).mirror === null);
 
   // Crash guard.
   state = core.beginLaunch(state, 200);
