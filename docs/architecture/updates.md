@@ -171,6 +171,10 @@ Local server, pack with a changed `app.js`: 1.8 MB downloaded, the rest copied; 
 
 `publish:editor --channel test` (with the Mac): 121 pack files (23.2 MB), the 88 MB exe and the 186 MB DMG uploaded to Bunny in a few minutes; the download page at `/test/index.html`. A scratch copy of the unpacked test build whose built-in pack was re-signed with a lower serial and lost `dist/index.html` and `dist/js/app.*.js`, with a local mirror list whose first entry was dead: the list was asked, the dead mirror failed at once (`net::ERR_UNSAFE_PORT`), the update came from Bunny in 5 s with the missing files downloaded, the editor window opened with the test version, `state.json` remembered the Bunny mirror. Then with the list address down: 2 s, the remembered mirror, `none`. Then with a first mirror that never answers (`10.255.255.1`): timed out after 4 s, Bunny next. Not run: the installer window with a relative link (`minShell` above the shell), an install from the DMG.
 
+## Measured (2026-11-23, Linux, the real host)
+
+Ubuntu 24.04 laptop, the deb of a `--channel test` publish installed from Bunny with `apt install` (it replaced a hand-installed `editor` 0.3.2 package). Channel test: the shell asked Bunny (`none`, same serial) and opened the editor. Then Full 0.4.0 published and the same install started without `LOUDITUDE_EDITOR_CHANNEL`: `update` → `installed 0.4.0` → the editor started from `~/.config/Louditude Editor/app-packs/1795441068`, about 20 s with the download. The site's mirror list was not live yet, so the built-in Bunny address answered.
+
 ## Updater languages (2026-11-11)
 
 The installed shell registry and `shell/locales/` include the fourteen languages en / es / de / fr / it / uk / pl / tr / pt / ja / ko / zh-Hans / zh-Hant / ru (five added 2026-11-19), matching the renderer. `zh` / zh-CN / zh-SG use Simplified Chinese; zh-Hant / zh-TW / zh-HK / zh-MO use Traditional Chinese (before 2026-11-19 they fell back to English). This source-only change was not packaged or published. See `architecture/localization.md` for the translation/font verification boundary.
