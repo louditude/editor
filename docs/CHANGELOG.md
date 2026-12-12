@@ -7,6 +7,7 @@ last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range im
 
 # Changelog
 
+- 2026-12-12 [Release] **0.4.1 published, Full and Light** (owner approved the change list and the notes; tag `editor-v0.4.1`, not pushed), right after the game's 0.5.9-dev, which reads the extended-range parts: Windows, Mac and Linux installers and the pack on Bunny (13 of 126 files new, 2.4 MB), Light on `editor.louditude.com`, the Discord post. Checked from outside: the download page, the three installers, the Light version — architecture/updates.md
 - 2026-12-12 [UI] The Split / Merge tracks buttons of the active audio lane wrap a long label (Russian, German, French …) instead of drawing it outside their frame (`AppContent.vue`). Found in the packed 0.4.0 + changes build, which was driven over CDP: start page, a song opened, the Split, track and part dialogs, note speed 150 % saved into the manifest — architecture/ui-theme.md
 - 2026-12-11 [Parts] Added 7/8-string guitar and 5/6-string bass support to the notation and Songsterr imports, part settings and package round trip (game T-418). Strings is read-only, with presets filtered to the imported count. GP5 skips tracks over seven strings with a warning. Existing SNGZIP fields carry the tuning and the tab positions — `flows/import-notation.md`, `testing/test-scripts.md`.
 
