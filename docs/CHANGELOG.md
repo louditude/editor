@@ -7,6 +7,7 @@ last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range im
 
 # Changelog
 
+- 2026-12-12 [UI] The Split / Merge tracks buttons of the active audio lane wrap a long label (Russian, German, French …) instead of drawing it outside their frame (`AppContent.vue`). Found in the packed 0.4.0 + changes build, which was driven over CDP: start page, a song opened, the Split, track and part dialogs, note speed 150 % saved into the manifest — architecture/ui-theme.md
 - 2026-12-11 [Parts] Added 7/8-string guitar and 5/6-string bass support to the notation and Songsterr imports, part settings and package round trip (game T-418). Strings is read-only, with presets filtered to the imported count. GP5 skips tracks over seven strings with a warning. Existing SNGZIP fields carry the tuning and the tab positions — `flows/import-notation.md`, `testing/test-scripts.md`.
 
 - 2026-12-08 [UI] **The start page says which edition runs** (owner: "when the editor starts, the start window must say which version, Light or Full"). Under the logo: "SONG EDITOR · LIGHT 0.4.0" in the web editor, "SONG EDITOR · FULL 0.4.0" in the desktop app (`EDITION_NAME` in `src/platform/edition.js`, `IntroModal.vue`; the edition word brighter than "Song editor", the version small and faint as before). The name stays in Latin in every language, as the locales already write "Light" / "Full". Checked: lint; the dev server's start page in headless Chrome as Light and as Full. Not run: the Electron window, a packed build — architecture/ui-theme.md, architecture/process-model.md

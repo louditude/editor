@@ -2007,6 +2007,18 @@ export default /** @type {any} */ (defineComponent({
   gap: 6px;
   margin-top: 10px;
 }
+/* "Merge tracks" is wider than the lane head in half of the languages: it wraps instead of leaving its frame */
+.lane__tools .v-btn {
+  max-width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 4px 8px;
+}
+.lane__tools .v-btn .v-btn__content {
+  white-space: normal;
+  text-align: start;
+  line-height: 1.2;
+}
 .lane__name {
   font-size: 15px;
   white-space: nowrap;
