@@ -9,10 +9,11 @@ code:
   - scripts/test-updater.mjs
   - scripts/landing-page.mjs
   - package.json
+  - tests/extended-range.js
 related:
   - testing/psarc-verify.md
   - getting-started.md
-last_verified: 2026-11-23 @ 027fa78 (test:stems on Linux (linux-x64-cuda), test:ffmpeg checks the Linux binary on Linux; mirror tests, download page preview, game ADR 0117)
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # Test Scripts
@@ -66,6 +67,8 @@ No test framework: every test is a plain Node script using `assert` (or manual l
 The three MusicXML-era scripts (`test:tuning` → `tests/tuning.js`, `test:psarc` → `test-psarc-import.js`, `test:psarc-to-musicxml` → `test-psarc-to-musicxml.js`) were **deleted 2026-09-25**, along with their npm scripts and the `tests/tuning.js` fixture. They predated the GP5/AlphaTab pipeline and imported removed modules (`src/rs2014/index.js`, `src/psarc/psarc-to-musicxml-cli.js`); use `psarc-verify` and `test:project-clear` instead.
 
 Fixtures: `tests/test.json`. The repo holds no third-party songs: the sample exports (`notes0.json`, `test/input.xml`, `test/notes0.json`, `tmp_stem.mp3`) left it on 2026-10-30, see `tools/technique-test/` for an own score.
+
+Run `npm run test:extended-range` for notation/MusicXML and Songsterr track roles, the GP5 export limit, seven-string difficulty, and the seven-string guitar / five-string bass GP7-to-SNGZIP round trip. `test:bar-merge` refuses a seven-string and six-string merge, and `test:chords` checks extended tuning frames.
 
 ## Lint
 

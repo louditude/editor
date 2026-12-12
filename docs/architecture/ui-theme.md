@@ -28,11 +28,13 @@ code:
   - src/services/askQuestion.js
   - src/composables/useWaveform.js
   - src/constants/instrumentTypes.js
+  - src/components/GuitarTuningSelector.vue
+  - src/utils/partTuning.js
 related:
   - architecture/process-model.md
   - flows/sync-points.md
   - flows/lighting-authoring.md
-last_verified: 2026-11-20 @ 9147859 (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # UI Theme, Layout & Song Checklist
@@ -71,6 +73,8 @@ Owner decisions (2026-10-29 Q&A): lanes like a DAW; the atmosphere of the VST; *
    - Lyrics lanes: `LaneLyrics`, each line as a block with its text.
    - Light lanes: `LaneLights`, each channel drawn per pixel as the game lights it (a canvas, three samples per pixel), the picked blocks outlined white, the head's dot = the light at the playhead; drag to make / move / resize, double click or S to split, Delete. Under the lanes `LightBlockPanel` (a `lt-panel`): the palette swatches and the picked blocks' source, option, brightness and fade (`flows/lighting-authoring.md`).
 3. **Sheet**: the part's sheet images on the dark panel. Sheet v2 is white ink on transparent and is shown as is (it was inverted to black for the white page before); older sheets are inverted. The cursor is the paint at 45 %.
+
+Extended guitar and bass counts appear beside type labels on import and beside tuning names in the part lanes and settings. The part dialog has a read-only Strings field. It filters presets to the original string count and lets the author edit the tuning of each string.
 
 ## Track waveforms: decode queue
 

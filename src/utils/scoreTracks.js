@@ -13,23 +13,39 @@ const NAME_ROLES = [
   ["piano", /piano|\bkeys?\b|keyboard|organ|synth|rhodes|клав|пиан|піан|фортеп|орган|синт/i],
 ];
 
+/** Classify a sounding tuning in either string order. Programs use zero-based General MIDI. */
+export function isBassTuning(tuning, program) {
+  const hasProgram = Number.isInteger(program) && program >= 0;
+  if (hasProgram && program >= 32 && program <= 39) return true;
+  if (hasProgram && (program < 24 || program > 31)) return false;
+  if (!Array.isArray(tuning)) return false;
+  if (tuning.length === 4 || tuning.length === 5) return true;
+  return tuning.length === 6 && tuning.every(Number.isFinite)
+    && Math.min(...tuning) <= 28 && Math.max(...tuning) <= 48;
+}
+
 /**
- * @param {{ name?: string|null, isPercussion?: boolean, program?: number|null, stringCount?: number }} track
+ * @param {{ name?: string|null, isPercussion?: boolean, program?: number|null, tuning?: number[], stringCount?: number }} track
  *   program: General MIDI, 0-based. alphaTab reports a made-up tuning for keyboards, so strings come last.
  * @returns {"guitar"|"bass"|"piano"|"drums"|"vocals"|"other"}
  */
-export function scoreTrackRole({ name, isPercussion, program, stringCount = 0 }) {
+export function scoreTrackRole({ name, isPercussion, program, tuning, stringCount = tuning?.length ?? 0 }) {
   if (isPercussion) return "drums";
   const named = NAME_ROLES.find(([, pattern]) => pattern.test(String(name || "")));
-  if (named) return named[0];
-  if (Number.isInteger(program) && program >= 0) {
-    if (program >= 32 && program <= 39) return "bass";
-    if (program >= 24 && program <= 31) return stringCount === 4 ? "bass" : "guitar";
+  const namedRole = named?.[0];
+  if (namedRole === "vocals" || namedRole === "piano") return namedRole;
+  const hasProgram = Number.isInteger(program) && program >= 0;
+  if (isBassTuning(tuning ?? Array(stringCount), program)) return "bass";
+  if ((!hasProgram || (program >= 24 && program <= 31)) && stringCount >= 6 && stringCount <= 8) {
+    // Preserve a name-only fallback when the caller has no tuning. A six-string Bass VI needs a bass program.
+    return !tuning && namedRole === "bass" ? "bass" : "guitar";
+  }
+  if (namedRole && !(namedRole === "bass" && tuning?.length === 6 && !isBassTuning(tuning, null))) return namedRole;
+  if (hasProgram) {
+    if (program >= 24 && program <= 31) return "guitar";
     if (program <= 7 || (program >= 16 && program <= 23)) return "piano";
     return "other";
   }
-  if (stringCount === 6) return "guitar";
-  if (stringCount === 4) return "bass";
   return "piano";
 }
 

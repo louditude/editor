@@ -16,7 +16,7 @@ related:
   - integration/game-contract.md
   - flows/import-psarc.md
   - flows/import-songsterr.md
-last_verified: 2026-11-22 @ 7926d63 (+ uncommitted: trainedOn moved into the header comment)
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # Automatic Difficulty Estimation
@@ -124,6 +124,8 @@ Validation (`train_drums.py`, 5-fold CV grouped by song, 654 songs):
 The model agrees with each rater at least as well as they agree with each other, also when one rater is held out of the training. Dev songs (`Mods/DrumsDev`, game repo): Seven Nation Army Easy 17, Billie Jean Easy 19, Back In Black Easy 29, Can't Stop Medium 48, Enter Sandman Medium 58.
 
 > [!GOTCHA] Toms played as the time-keeping voice count as "around the kit" (`tom_frac`): Seven Nation Army (kick + floor tom) gets that criterion at 4/4 although the hands never move. The level is still Easy; `kit_move_ps` ignores a repeated piece, `tom_frac` does not.
+
+The extended-range fixture includes a seven-string chart whose notes exercise the difficulty estimator and return a finite rating.
 
 ## Validation
 

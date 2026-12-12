@@ -9,6 +9,24 @@
  */
 
 import { noteToMidi } from './note-helpers-node.js';
+import { isBassTuning } from './scoreTracks.js';
+
+const GUITAR_STANDARD_LOW = { 6: 40, 7: 35, 8: 30 };
+const BASS_STANDARD_LOW = { 4: 28, 5: 23, 6: 23 };
+
+export function musicXmlProgram(scorePart) {
+  const value = Number(scorePart?.getElementsByTagName('midi-program')[0]?.textContent);
+  return Number.isInteger(value) && value > 0 && value <= 128 ? value - 1 : null;
+}
+
+/** Apply a detected written-octave correction to the loaded tab before extracting pitches. */
+export function applyMusicXmlTuning(track, lowToHigh) {
+  if (!lowToHigh?.length) return;
+  const sounding = [...lowToHigh].reverse();
+  const staff = track?.staves.find((item) => item.tuning.length === sounding.length
+    && item.tuning.every((midi, index) => midi - 12 === sounding[index]));
+  if (staff) staff.stringTuning.tunings = sounding;
+}
 
 /**
  * Get DOMParser - works in browser and Node.js (with jsdom)
@@ -43,7 +61,7 @@ function extractGPComment(text) {
 /**
  * Parse Guitar Pro comment XML and extract staff-tuning elements
  * @param {string} gpXml - XML content from GP comment
- * @returns {Array<{line: number, step: string, octave: number}>} Array of tuning info
+ * @returns {Array<{line: number, step: string, octave: number, alter: number}>} Array of tuning info
  */
 function parseGPTuning(gpXml) {
   const tunings = [];
@@ -65,7 +83,8 @@ function parseGPTuning(gpXml) {
         const step = stepEl.textContent.trim();
         const octave = parseInt(octaveEl.textContent.trim(), 10);
         if (step && !isNaN(octave)) {
-          tunings.push({ line, step, octave });
+          const alter = Number(st.getElementsByTagName('tuning-alter')[0]?.textContent || 0);
+          tunings.push({ line, step, octave, alter });
         }
       }
     }
@@ -178,47 +197,14 @@ export class Tuning {
       throw new Error(`No tuning found for part "${trackID}"`);
     }
 
-    // Sort by line number
-    // For guitar (6 strings): descending (line 6→1) = highest to lowest string
-    // For bass (4 strings): ascending (line 1→4) = lowest to highest string
-    // But we want MIDI numbers from lowest to highest, so:
-    // - Guitar: sort descending by line, then reverse (line 6→1 becomes string 0→5, lowest→highest)
-    // - Bass: sort ascending by line (line 1→4 becomes string 0→3, lowest→highest)
-    const numStrings = tuning.length;
-    const isBass = numStrings === 4;
-    
-    tuning.sort((a, b) => {
-      return isBass ? a.line - b.line : b.line - a.line;
-    });
-
-    // Convert to MIDI numbers (tuning-alter in semitones: 1 = sharp, -1 = flat)
-    let midiTuning = tuning.map(({ step, octave, alter = 0 }) => {
-      const note = `${step}${octave}`;
-      return noteToMidi(note) + (alter || 0);
-    });
-
-    // For guitar, reverse to get lowest to highest (E2=40, A2=45, D3=50, G3=55, B3=59, E4=64)
-    // For bass, already correct (E1=28, A1=33, D2=38, G2=43)
-    if (!isBass && numStrings === 6) {
-      midiTuning.reverse();
-    }
-
-    // Check if written octaves are used (one octave too high)
-    // This is a common MusicXML convention where written octaves are one octave higher than sounding
-    // Standard guitar: lowest string E2=40, highest E4=64
-    // Standard bass: lowest string E1=28, highest G2=43
-    // Written octaves would be: guitar E3=52+, bass E2=40+
-    const lowestMidi = midiTuning[0];
-    
-    // Detect if written octaves are used:
-    // - Guitar: if lowest >= 52 (E3), likely written octaves
-    // - Bass: if lowest >= 40 (E2), likely written octaves (standard bass E1=28)
-    const likelyWrittenOctaves = 
-      (isBass && lowestMidi >= 40) || // Bass standard is E1=28, written would be E2=40+
-      (!isBass && numStrings === 6 && lowestMidi >= 52); // Guitar standard is E2=40, written would be E3=52+
-    
-    if (likelyWrittenOctaves) {
-      // Subtract one octave (12 semitones) to get actual sounding octaves
+    const scorePart = Array.from(doc.getElementsByTagName('score-part'))
+      .find(part => part.getAttribute('id') === trackID);
+    // Line 1 is the bottom tab line. Keep string order for reentrant tunings as well.
+    let midiTuning = tuning.sort((a, b) => a.line - b.line)
+      .map(({ step, octave, alter = 0 }) => noteToMidi(`${step}${octave}`) + (alter || 0));
+    const isBass = isBassTuning(midiTuning, musicXmlProgram(scorePart));
+    const standardLow = (isBass ? BASS_STANDARD_LOW : GUITAR_STANDARD_LOW)[midiTuning.length];
+    if (midiTuning[0] >= standardLow + 12) {
       midiTuning = midiTuning.map(m => m - 12);
     }
 

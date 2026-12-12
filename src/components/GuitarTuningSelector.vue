@@ -1,23 +1,34 @@
 <template>
   <v-row v-if="type === 1 || type === 2">
-    <v-col cols="12">
+    <v-col cols="12" sm="4">
+      <v-text-field
+          :label="$t('extendedRange.strings')"
+          :model-value="customTuning.length"
+          readonly
+      />
+    </v-col>
+    <v-col cols="12" sm="8">
       <v-select
           :label="$t('tuning.preset')"
           :items="tuningPresets"
           v-model="selectedPreset"
-          @update:model-value="handlePresetChange"
-      />
+          @update:model-value="handlePresetChange($event)"
+      >
+        <template #selection="{ item }">
+          {{ item.title }}<span v-if="extendedCount">&nbsp;· {{ $t("extendedRange.count", { count: extendedCount }, extendedCount) }}</span>
+        </template>
+      </v-select>
     </v-col>
 
     <v-col
-        v-for="(note, index) in displayedStrings.slice().reverse()"
+        v-for="(_, index) in customTuning"
         :key="index"
-        cols="2"
+        :cols="customTuning.length > 6 ? 3 : 2"
     >
       <v-select
-          :label="$t('tuning.string', { n: displayedStrings.length - index })"
+          :label="$t('tuning.string', { n: customTuning.length - index })"
           :items="readableNoteOptions"
-          v-model="customTuning[displayedStrings.length - index - 1]"
+          v-model="customTuning[customTuning.length - index - 1]"
           item-title="text"
           item-value="value"
           :disabled="selectedPreset !== 'Custom'"
@@ -41,6 +52,8 @@
 
 <script>
 import {projectStore} from "@/store/project";
+import { extendedStringCount, INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { matchingTuningPreset } from "@/utils/partTuning";
 
 export default {
   name: "GuitarTuningSelector",
@@ -62,29 +75,31 @@ export default {
       default: 0,
     },
   },
-  emits: ["update:tuning", "update:baseFrequency"],
+  emits: ["update"],
   data() {
     return {
       baseFrequency: this.currentBaseFrequency,
       capo: this.currentCapo,
-      selectedPreset: "EADGBE",
-      customTuning: Array(this.type === 1 ? 6 : 4).fill(null),
+      selectedPreset: "Custom",
+      customTuning: [],
       noteOptions: Array.from({ length: 128 }, (_, i) => i),
-      allPresets: this.type === 1 ? projectStore.allGuitarTunings: projectStore.allBassTunings
     };
   },
   computed: {
+    extendedCount() {
+      return extendedStringCount(this.type, this.customTuning);
+    },
+    allPresets() {
+      return this.type === INSTRUMENT_TYPE.BASS ? projectStore.allBassTunings : projectStore.allGuitarTunings;
+    },
     /** The preset names are data (they stay as they are); "Custom" is the code's value, shown translated. */
     tuningPresets() {
-      const presets = this.type === 1 ? projectStore.allGuitarTunings : this.type === 2 ? projectStore.allBassTunings : null;
-      if (!presets) return [];
       return [
-        ...Object.keys(presets).map((name) => ({ title: name, value: name })),
+        ...Object.keys(this.allPresets)
+          .filter((name) => this.allPresets[name].length === this.customTuning.length)
+          .map((name) => ({ title: name, value: name })),
         { title: this.$t("tuning.custom"), value: "Custom" },
       ];
-    },
-    displayedStrings() {
-      return this.type === 1 ? Array(6).fill(null) : this.type === 2 ? Array(4).fill(null) : [];
     },
     readableNoteOptions() {
       let out = this.noteOptions.map(midi => {
@@ -97,18 +112,11 @@ export default {
     },
   },
   methods: {
-    handlePresetChange() {
-      if (this.selectedPreset === "Custom") {
-        //this.customTuning = Array(this.displayedStrings.length).fill(null);
-      } else {
-        this.customTuning = this.getPresetTuning(this.selectedPreset);
+    handlePresetChange(preset) {
+      if (this.allPresets[preset]?.length === this.customTuning.length) {
+        this.customTuning = [...this.allPresets[preset]];
         this.updateSettings();
       }
-    },
-    /** A copy: the string selects write into customTuning, which must never be the shared preset. */
-    getPresetTuning(preset) {
-      const presets = this.allPresets;
-      return [...(presets[preset] || [])];
     },
     updateSettings() {
       let data = {
@@ -123,18 +131,9 @@ export default {
     tuning: {
       immediate: true,
       handler(newTuning) {
-        this.customTuning = Array.isArray(newTuning) ? [...newTuning] : [];
-        let found = false;
-        for (const [key, tun] of Object.entries(this.allPresets)) {
-          if(JSON.stringify(newTuning) === JSON.stringify(tun)) {
-            this.selectedPreset = key;
-            found = true;
-          }
-        }
-        if(!found) {
-          this.selectedPreset = "Custom";
-        }
-        /// selectedPreset
+        const fallback = this.type === INSTRUMENT_TYPE.BASS ? this.allPresets.EADG : this.allPresets.EADGBE;
+        this.customTuning = newTuning?.length ? [...newTuning] : [...fallback];
+        this.selectedPreset = matchingTuningPreset(this.allPresets, this.customTuning, this.selectedPreset) || "Custom";
       },
     },
     currentBaseFrequency: {
@@ -142,6 +141,9 @@ export default {
       handler(newFrequency) {
         this.baseFrequency = newFrequency;
       },
+    },
+    currentCapo(value) {
+      this.capo = value;
     },
   },
 };

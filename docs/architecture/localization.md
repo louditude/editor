@@ -18,7 +18,7 @@ related:
   - architecture/process-model.md
   - architecture/updates.md
   - architecture/stem-engine.md
-last_verified: 2026-11-22 @ 7926d63 (+ uncommitted: Full-only messages stripped from the Light build, new Light texts in all 14 languages, game ADR 0117)
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # Localization (the editor's languages)
@@ -59,6 +59,8 @@ The switch is live: every text comes from `$t` in templates or computed properti
 - **Syntax**: `{name}` placeholders; a literal `@ { } | $` is written `{'@'}`. Inline markup in a sentence uses `<i18n-t keypath scope="global">` with named slots.
 - **Numbers**: `formatNumber(value, digits)` and `decimalSeparator()` (`src/i18n/index.js`) for decimals on screen (the transport time `m:ss.s`, lyric times, knob values, lengths): a comma in uk / de / es / fr / ru.
 - **Vuetify's own texts** (close buttons, "No data") switch with it (`vuetify/locale`, `src/plugins/vuetify.js`).
+
+The `extendedRange` messages cover the read-only Strings field and the count label shown beside an extended part. The namespace ships in both editions.
 
 ## Code outside components
 

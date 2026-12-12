@@ -300,7 +300,8 @@ import {
 import { scaleLyrics } from "@/services/LyricsService";
 import { createPianoService } from "@/composables/usePiano";
 import { DRUM_PIECES } from "@/services/drums/drumHits";
-import { INSTRUMENT_TYPE, instrumentColor } from "@/constants/instrumentTypes";
+import { INSTRUMENT_TYPE, extendedStringCount, instrumentColor } from "@/constants/instrumentTypes";
+import { matchingTuningPreset } from "@/utils/partTuning";
 import { decimalSeparator } from "@/i18n";
 import { createMetronomeService } from "@/composables/useMetronome";
 import { findBeatBefore } from "@/services/sheet/sheetLayout";
@@ -440,12 +441,19 @@ export default /** @type {any} */ (defineComponent({
         // The part's name is song data (saved, shown in the game); the type is only a label here.
         const typeKey = INSTRUMENT_TYPE_KEY[instrument.type];
         const typeName = typeKey ? this.$t(`lanes.instrumentTypes.${typeKey}`) : "";
+        const count = extendedStringCount(instrument.type, instrument.tuning);
+        const details = [this.$t("lanes.partSubtitle", { type: typeName || this.$t("lanes.partType"), count: notes }, notes)];
+        if (count) {
+          const presets = instrument.type === INSTRUMENT_TYPE.BASS ? projectStore.allBassTunings : projectStore.allGuitarTunings;
+          details.push(matchingTuningPreset(presets, instrument.tuning) || this.$t("tuning.custom"),
+            this.$t("extendedRange.count", { count }, count));
+        }
         push({
           kind: "part",
           key: `p-${index}`,
           index,
           title: instrument.name || typeName || this.$t("lanes.partFallback", { n: index + 1 }),
-          subtitle: this.$t("lanes.partSubtitle", { type: typeName || this.$t("lanes.partType"), count: notes }, notes),
+          subtitle: details.join(" · "),
           instrument,
           color: instrumentColor(instrument.type),
           active: index === this.selectedInstrument,

@@ -1,0 +1,6 @@
+{
+  "extendedRange": {
+    "strings": "Label of the string count control in the guitar or bass tuning editor.",
+    "count": "A guitar or bass track's number of strings, beside its type or tuning name."
+  }
+}

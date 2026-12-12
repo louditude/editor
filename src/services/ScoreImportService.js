@@ -4,6 +4,7 @@ import { generateInstrumentLoudnessCurve } from "@/utils/loudnessAnalysis";
 import { suggestDifficultyLevel } from "@/services/difficulty/DifficultyEstimator";
 import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
 import { isPercussionTrack } from "@/services/drums/drumHits";
+import { scoreTrackRole } from "@/utils/scoreTracks";
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
@@ -11,9 +12,9 @@ function clone(value) {
 
 export function resolveInstrumentTypeFromTrack(track, fallbackName = "") {
   if (isPercussionTrack(track)) return INSTRUMENT_TYPE.DRUMS;
-  const trackName = String(track?.name || fallbackName || "").toLowerCase();
-  const hasFourStringTuning = track?.staves?.[0]?.tuning?.length === 4;
-  return hasFourStringTuning || trackName.includes("bass") ? 2 : 1;
+  const role = scoreTrackRole({ name: track?.name || fallbackName, program: track?.playbackInfo?.program,
+    tuning: track?.staves?.[0]?.tuning });
+  return role === "bass" ? INSTRUMENT_TYPE.BASS : INSTRUMENT_TYPE.GUITAR;
 }
 
 /**

@@ -23,7 +23,7 @@ related:
   - integration/game-contract.md
   - architecture/project-store.md
   - reference/chord-names.md
-last_verified: 2026-11-20 @ 9147859 (+ uncommitted; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114; the save warns about notes and lyrics before 0:00 (beats there are the score's empty lead-in bars, allowed), game T-355)
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # Save / Open a Project (.sngzip)
@@ -45,6 +45,8 @@ last_verified: 2026-11-20 @ 9147859 (+ uncommitted; App.vue / import services: t
 3. Copy the file into the game's `Mods/` folder (any subfolder; the game scans `Mods/**/*.sngzip`).
 
 `save()` returns `{ ok, error, warnings }`; a failure shows "The project was not saved: <reason>" (e.g. no title). Before 2026-10-23 errors were only logged and Save seemed to do nothing.
+
+SNGZIP preserves the tuning array and note positions of 7/8-string guitars and 5/6-string basses. The optional GP5 conversion has a seven-string track limit and logs skipped tracks.
 
 ## Open
 

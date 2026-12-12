@@ -2,10 +2,12 @@
 title: Changelog
 type: meta
 status: stable
-last_verified: 2026-11-22 @ 7926d63
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # Changelog
+
+- 2026-12-11 [Parts] Added 7/8-string guitar and 5/6-string bass support to the notation and Songsterr imports, part settings and package round trip (game T-418). Strings is read-only, with presets filtered to the imported count. GP5 skips tracks over seven strings with a warning. Existing SNGZIP fields carry the tuning and the tab positions — `flows/import-notation.md`, `testing/test-scripts.md`.
 
 - 2026-11-23 [Release] **Full 0.4.0 published on its own host, with Linux** (owner approved the change list and the notes, "release the Linux version right away"; tag `editor-v0.4.0`, not pushed): Windows installer, universal DMG and Linux deb, the pack and the download page on Bunny (`louditude-editor.b-cdn.net/index.html`), Light 0.4.0 on `editor.louditude.com`, the Discord post. Edge Rules checked first (`manifest.json` / `index.html` `max-age=0`, `CDN-Cache: BYPASS`). Checked: the live page lists all three with sizes, the installers answer 200 with their sizes through the CDN; on the Ubuntu laptop the test-channel install started on channel full updated itself from Bunny to 0.4.0 (`update` → `installed 0.4.0` → started from `app-packs/1795441068`, title "Louditude Editor 0.4.0"). Not checked: a fresh install from the Windows exe or the DMG — architecture/updates.md
 - 2026-11-23 [Build] **The Linux deb goes out with every publish** (owner: "release the Linux version right away", with Full 0.4.0). `publish:editor` builds the deb in the WSL distro `lt-build` in parallel with Windows and the Mac, from the staged app pack (game repo `tools/linux-build/build.sh editor-publish <version>`, `.pack/linux.log`), uploads it as `installers.linux`; the download page has a Linux button and an install box (`sudo apt install ./….deb`); the shell's installer window links the Linux installer on Linux; `--no-linux` for test publishes; the Discord post says "Windows, macOS and Linux". Only the deb: the AppImage needs `--no-sandbox` on Ubuntu 23.10+. The deb's package is `louditude-editor` (`deb.packageName`; it was `editor`, the name of a Debian virtual package). Checked: a test-channel publish with the deb (80 MB) to Bunny; on the Ubuntu 24.04 laptop the deb from Bunny replaced the hand-installed `editor` 0.3.2, the shell asked Bunny (`none`, same serial) and opened the editor; the download page lists Windows and Linux with sizes — architecture/updates.md, getting-started.md

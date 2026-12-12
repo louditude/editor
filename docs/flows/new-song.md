@@ -31,7 +31,7 @@ related:
   - flows/sync-points.md
   - flows/import-songsterr.md
   - flows/export.md
-last_verified: 2026-11-20 @ 9147859 (+ uncommitted AudioFileList; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # New Song (from your own audio)
@@ -97,6 +97,8 @@ Kind: `split` / `single` / `stems` from New song; the PSARC and Songsterr import
 **Split.** `Split` opens the lane's split dialog. Its Start, with "Split guitars by part" on and 0–1 sync points, asks "Do the notes match the recording?" first (`App.confirmSplitSync`; "Sync first" starts nothing). Six stems alone do not read the notes, so no question. After a split the mix stays in memory until the song is closed (`projectStore.getSplitSource()`, never saved); when a guitar split's bars have moved since (`beatsKey`), the step shows a refresh mark and **Split again** (`stem-engine.md`).
 
 **Save** (`App.confirmDraft`): required steps left → "Save as a draft?" listing them, and without parts "The game cannot play this song yet". A song without a preview gets one at save (`ensurePreview`, `flows/export.md`).
+
+The checklist handles extended guitar and bass parts through the same review and audio linking steps as the standard counts.
 
 ## Verify
 

@@ -24,7 +24,7 @@ related:
   - integration/game-contract.md
   - flows/export.md
   - architecture/sheet-render.md
-last_verified: 2026-11-13 @ 915441f (+ uncommitted)
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # .sngzip Project Archive
@@ -97,7 +97,7 @@ Array of strings: the description of each audio track. `audios[i]` ↔ `audio{i}
 |---|---|---|
 | `name` | string | Display name (defaults: `Piano` / `Guitar` / `Bass` / `Drums`; PSARC import uses the GP5 track name, e.g. `Lead`). |
 | `type` | number | `0` Piano, `1` Guitar, `2` Bass, `4` Drums (`src/constants/instrumentTypes.js`; drums since 2026-10-09, game `T-217`). No other values are produced. A drum part has `tuning: []`, no `presets`, and its notes are hits (`formats/notes-json.md`, "Drum hits"). |
-| `tuning` | number[] | Open-string MIDI notes without the capo, **thin → thick** (e.g. `[64,59,55,50,45,40]`): a note sounds `tuning[string] + capo + fret` (the game's rule). The score's staff tuning as it is; only a capo the score does not carry (Songsterr, `extraCapo`) lowers every value at import (`importTrackToProject`). |
+| `tuning` | number[] | Open-string MIDI notes without the capo, **thin → thick** (e.g. `[64,59,55,50,45,40]`): a note on one-based string `s` sounds `tuning[tuning.length - s] + capo + fret`. The array holds 6–8 guitar or 4–6 bass strings. An extra Songsterr capo lowers every stored open pitch, and notation import corrects a detected written octave. |
 | `hz` | number | The song's A4 in Hz, the pitch the recording is tuned to: `440`, or `440·2^(cents/1200)` from the RS2014 `CentOffset` on PSARC import, or what the author typed in **Song info → A4 of the recording** (two decimals, no musical limit: 441 stays 441; only 220–880 Hz, the game's tape range; since 2026-11-09, game ADR 0088), or on a Songsterr import the A4 the tab's author wrote in its description ("A = 446 Hz", `a4FromText`). One value for the whole song: Song info writes it to every part, and a part added at 440 to a song off 440 takes the song's. The game reads the guitar / bass parts first and asks the player to play the song as recorded or retuned to 440 Hz. |
 | `capo` | number | Capo fret, `0` = none. Frets in `notes{i}.json` count from it. From the score's staff (Guitar Pro, the PSARC GP5) plus a Songsterr part's capo. Packages imported from a PSARC or a Guitar Pro file with a capo before 2026-11-09 have `0` here (import: `flows/import-notation.md`). |
 | `hands` | bool | Only `true`, only on a Piano part whose notes carry both `hand` values (`formats/notes-json.md`; since 2026-11-07, game `T-303`). The game then asks which hands the player plays in Play a Song and an online practice. |

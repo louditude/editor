@@ -75,7 +75,7 @@
                   <v-select
                     v-if="row.importKinds.length > 1"
                     v-model="row.importAs"
-                    :items="row.importKinds.map((kind) => ({ value: kind, title: kindLabel(kind) }))"
+                    :items="row.importKinds.map((kind) => ({ value: kind, title: trackKindLabel(row, kind) }))"
                     item-title="title"
                     item-value="value"
                     :disabled="!row.checked || loading"
@@ -83,7 +83,7 @@
                     variant="underlined"
                     hide-details
                   ></v-select>
-                  <span v-else>{{ kindLabel(row.importAs) }}</span>
+                  <span v-else>{{ trackKindLabel(row, row.importAs) }}</span>
                 </td>
                 <td>
                   <!-- Keys only: which hand plays the track; "no hand" (the default) guesses nothing -->
@@ -274,7 +274,7 @@
 
 <script>
 import { getSongsterrBridge, isElectronStemSplitAvailable } from '@/platform/electronShell';
-import { INSTRUMENT_TYPE } from '@/constants/instrumentTypes';
+import { INSTRUMENT_TYPE, extendedStringCount } from '@/constants/instrumentTypes';
 import AdvancedSection from '@/components/AdvancedSection.vue';
 import StemMoveOptions from '@/components/StemMoveOptions.vue';
 import AudioFileList from '@/components/AudioFileList.vue';
@@ -545,6 +545,11 @@ export default {
   methods: {
     kindLabel(kind) {
       return KNOWN_KINDS.includes(kind) ? this.$t(`importSongsterr.kinds.${kind}`) : kind;
+    },
+    trackKindLabel(row, kind) {
+      const name = this.kindLabel(kind);
+      const count = extendedStringCount(TYPE_BY_KIND[kind], row.tuning);
+      return count ? `${name} · ${this.$t("extendedRange.count", { count }, count)}` : name;
     },
     trackLabel(row) {
       return `#${row.partId} ${row.role || row.instrument}`;

@@ -41,7 +41,7 @@
             <v-select
                 v-else
                 v-model="option.type"
-                :items="typeItems"
+                :items="trackTypeItems(option)"
                 :aria-label="$t('importPart.type')"
                 density="compact"
                 variant="plain"
@@ -79,9 +79,9 @@ import { scoreService } from "@/services/ScoreService";
 import { importTrackToProject } from "@/services/ScoreImportService";
 import { applyImportChords } from "@/services/chords/ProjectChordService";
 import { askAboutFoundChords } from "@/services/chords/chordQuestion";
-import { Tuning } from "@/utils/tuning";
+import { Tuning, applyMusicXmlTuning, musicXmlProgram } from "@/utils/tuning";
 import { isPercussionTrack } from "@/services/drums/drumHits";
-import { INSTRUMENT_TYPE, INSTRUMENT_TYPE_NAME, instrumentColor, isStringInstrumentType } from "@/constants/instrumentTypes";
+import { INSTRUMENT_TYPE, INSTRUMENT_TYPE_NAME, extendedStringCount, instrumentColor, isStringInstrumentType } from "@/constants/instrumentTypes";
 import { groupHandTracks, isPlayableRole, scoreTrackRole, typeForRole } from "@/utils/scoreTracks";
 import AdvancedSection from "@/components/AdvancedSection.vue";
 
@@ -164,11 +164,16 @@ export default {
     selectedTracks() {
       return this.trackOptions.filter((option) => option.selected && option.noteCount > 0);
     },
-    typeItems() {
-      return [INSTRUMENT_TYPE.GUITAR, INSTRUMENT_TYPE.BASS, INSTRUMENT_TYPE.PIANO].map((type) => ({ title: this.typeName(type), value: type }));
-    },
   },
   methods: {
+    trackTypeItems(option) {
+      return [INSTRUMENT_TYPE.GUITAR, INSTRUMENT_TYPE.BASS, INSTRUMENT_TYPE.PIANO].map((type) => {
+        const count = extendedStringCount(type, option.tuning);
+        const name = this.typeName(type);
+        const title = count ? `${name} · ${this.$t("extendedRange.count", { count }, count)}` : name;
+        return { title, value: type };
+      });
+    },
     cancel() {
       this.$emit("close");
     },
@@ -213,7 +218,7 @@ export default {
         sameScore ? projectStore.getInstruments().flatMap((instrument) => instrument.scoreTracks || []) : []
       );
       const tracks = options.map((option) => {
-        const role = scoreTrackRole({ name: option.title, isPercussion: option.isPercussion, program: option.program, stringCount: option.tuning.length });
+        const role = scoreTrackRole({ name: option.title, isPercussion: option.isPercussion, program: option.program, tuning: option.tuning });
         return { ...option, role, type: typeForRole(role) };
       });
       return groupHandTracks(tracks).map((option) => {
@@ -266,15 +271,13 @@ export default {
               const noteCount = part
                 ? Array.from(part.getElementsByTagName("note")).filter((note) => !note.getElementsByTagName("rest").length).length
                 : 0;
-              // <midi-program> counts from 1.
-              const midiProgram = Number(scorePart.getElementsByTagName("midi-program")[0]?.textContent);
               return {
                 title,
                 value: index,
                 tuning: isPercussion ? [] : tuning || [],
                 isPercussion,
                 noteCount,
-                program: Number.isInteger(midiProgram) && midiProgram > 0 ? midiProgram - 1 : null,
+                program: musicXmlProgram(scorePart),
               };
             });
 
@@ -369,7 +372,11 @@ export default {
     },
     async finishImport() {
       const scoreFile = this.musicXmlFile;
-      const tracks = this.selectedTracks.map((option) => ({ trackIndexes: [...option.trackIndexes], type: option.type }));
+      const tracks = this.selectedTracks.map((option) => ({
+        trackIndexes: [...option.trackIndexes],
+        type: option.type,
+        musicXmlTuning: this.isMusicXml && isStringInstrumentType(option.type) ? option.tuning : null,
+      }));
       const names = this.partNames(this.selectedTracks);
       const firstNew = projectStore.getInstruments().length;
       const fileForImport = this.isMusicXml && this.hideDynamics && this.originalXmlContent
@@ -386,8 +393,12 @@ export default {
         // Every track loaded: the chord pass reads them all (chord names written anywhere, notes for the
         // chords found). The parts get the names in their notes and sheets; the score file stays the author's.
         await scoreService.loader.loadScore(fileUrl, [-1]);
+        const score = scoreService.loader.getScore();
+        for (const { trackIndexes, musicXmlTuning } of tracks) {
+          applyMusicXmlTuning(score.tracks[trackIndexes[0]], musicXmlTuning);
+        }
         chords = applyImportChords(
-          scoreService.loader.getScore(),
+          score,
           tracks.map((track) => ({ trackIndexes: track.trackIndexes, type: track.type }))
         ).summary;
         for (const [index, track] of tracks.entries()) {

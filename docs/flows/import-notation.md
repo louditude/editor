@@ -22,7 +22,7 @@ related:
   - architecture/project-store.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-11-12 @ 915441f
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # Guitar Pro / MusicXML Import
@@ -36,8 +36,14 @@ last_verified: 2026-11-12 @ 915441f
 2. **Step 1 — file.** `parseTracks` lists tracks:
    - MusicXML: `DOMParser` over `<score-part>`; tuning per part via `Tuning.detect` (`src/utils/tuning.js`).
    - Other formats: `ScoreLoaderService.loadScore(arrayBuffer)` (AlphaTab); tuning from `track.staves[0].tuning`.
-3. **Step 2 — the tracks** (several at once since 2026-11-09, owner, game ADR 0084). One row per score track: a checkbox, its name, its type. The type comes from `scoreTrackRole` (`src/utils/scoreTracks.js`): percussion (alphaTab `isPercussion`; MusicXML: a part with `<unpitched>` notes) → Drums (`4`, hits: `formats/notes-json.md`), then the name, then the MIDI program, then the strings (6 → Guitar, 4 → Bass, otherwise Piano). The name goes first because alphaTab reports a made-up tuning for keyboards (Skyfall's piano hands came out as a guitar and a bass by strings alone). A row's type can be changed, except drums. Ticked at first: tracks with notes that the game can play (not vocals or strings), not already a part of this song. A track without notes cannot be ticked. A piano written as two tracks ("Piano (RH)", "Piano (LH)") is one row, "both hands" (`groupHandTracks`). "Hide dynamics" (MusicXML only, default on with a guitar or bass) strips `<dynamics>` blocks before import.
+3. **Step 2 — the tracks** (several at once since 2026-11-09, owner, game ADR 0084). One row per score track: a checkbox, its name, its type. The type comes from `scoreTrackRole` (`src/utils/scoreTracks.js`): percussion (alphaTab `isPercussion` or MusicXML unpitched notes), names for keys or vocals, and then the program and the open strings for guitar and bass. Labels show the extra string count. A row's type can be changed, except drums. Ticked at first: tracks with notes that the game can play (not vocals or strings), not already a part of this song. A track without notes cannot be ticked. A piano written as two tracks ("Piano (RH)", "Piano (LH)") is one row, "both hands" (`groupHandTracks`). "Hide dynamics" (MusicXML only, default on with a guitar or bass) strips `<dynamics>` blocks before import.
 4. **Import** (`finishImport`): the file is loaded with every track and the **chord pass** (`applyImportChords`, `reference/chord-names.md`) names the chosen guitar and keys tracks' chords (names written anywhere in the file, in the part's frame; chords found from the notes elsewhere). Then `importTrackToProject({ source: blobURL, trackIndex, trackIndexes, instrumentType, trackName, useLoadedScore: true })` makes each part from that loaded score (the name: the track's, numbered when it repeats; keyboards get no tuning), so its notes (`chordName`) and sheets carry the names, and `projectStore.setScoreFile(file)` (replaces any previous score file; a different file also clears the older parts' `scoreTracks`, see Pitfalls). A failed import shows "Could not import the part: …"; parts already made stay and the score file is kept for them, with none made it stays as it was. The score file stays the author's file (without our names; **Song info → Find chords** runs the pass again from it). The Part dialog no longer opens afterwards (2026-11-09): the first new part is picked, the song checklist's **Check the parts** opens each part. When chords were found the editor asks whether players see them (`ChordsFound.vue`).
+
+## Extended tunings
+
+`isBassTuning` is shared by notation, Guitar Pro conversion and Songsterr. A bass GM program wins for a string track. Without a program or with a guitar program, four and five strings count as bass and six strings count as bass when the lowest is at most MIDI 28 and the highest is at most 48. Seven and eight strings use the guitar family. A standard Bass VI (MIDI 28 to 52) requires a bass GM program to import as bass.
+
+MusicXML reads the open pitches by tab line from the thickest string. For each supported count it compares the first open pitch to that family's standard one octave up. In the notation import, the detected written octave is removed from matching AlphaTab staff tunings before pitch extraction. The manifest writes the effective tuning thinnest first. Keep the MusicXML MIDI program for a written-octave six-string bass so its tuning can be identified as bass before lowering it.
 
 ## What `importTrackToProject` does (`src/services/ScoreImportService.js`)
 

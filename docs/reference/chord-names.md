@@ -25,7 +25,7 @@ related:
   - flows/import-notation.md
   - flows/piano-from-guitar.md
   - architecture/sheet-render.md
-last_verified: 2026-11-20 @ 9147859 (+ uncommitted: App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # Chord Names
@@ -63,6 +63,8 @@ Each part shows the names in its own frame (`chordNameInFrame`):
 A written name in the part's own frame keeps the author's spelling. Other names are spelled from the song's key (`estimateKey`, Krumhansl–Kessler on note durations): the key signature's sharps or flats, other black keys flat, F# unless the key has two flats or more, and a minor key's leading tone always sharp (F#dim in G minor). Names are ASCII (`b`, `#`, `maj7`, `m7b5`, `dim`), because the game's fonts may lack Δ, ø or °.
 
 Bass parts and drums never show names. Bass notes still count as evidence.
+
+The same tuning frame works for seven- and eight-string guitar and five- and six-string bass. `test:chords` checks a seven-string guitar standard lowered by two semitones and a raised five-string bass.
 
 ## The song's timeline
 

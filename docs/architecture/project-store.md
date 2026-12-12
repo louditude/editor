@@ -12,7 +12,7 @@ related:
   - formats/sngzip.md
   - flows/sync-points.md
   - flows/export.md
-last_verified: 2026-11-20 @ 9147859 (+ uncommitted light blocks, preset lanes and song sections; the sync point limits, game T-355)
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # Project Store & History
@@ -70,6 +70,8 @@ last_verified: 2026-11-20 @ 9147859 (+ uncommitted light blocks, preset lanes an
 | `getSaveObject()` | Manifest object (see `formats/sngzip.md`), with `updatedAt` = now on every call |
 | `applyProjectObject(jszip)` | Loads a parsed archive (called by `editorService.loadProject`, which returns `{ ok, error }` like `save()`; `App.vue` shows the error). Missing `notes{i}.json` → the part opens without notes, a missing `sheet{i}_{n}.png` → that page is skipped, both with a console warning (a package that saved fine could not be reopened before 2026-10-23) |
 | `clear()` | Resets meta, tracks, instruments, beats, sync points, volumes, cover, preview, score; destroys the waveform |
+
+Guitar and bass preset lists include the extended standards and drop tunings from the game. The save object and project load keep the manifest tuning array and both sets of note groups at their stored counts. The owner confirmed that Strings is read-only in part settings (game T-418).
 
 ## No undo
 

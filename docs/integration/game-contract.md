@@ -22,7 +22,7 @@ related:
   - formats/preset-chain.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-11-13 @ 915441f (+ uncommitted light blocks, game ADR 0100)
+last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 ---
 
 # Game Integration Contract
@@ -129,6 +129,8 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | block `fade` | Linear RGB crossfade from the touching block before (it keeps its source) or from dark, `LightBlockFadeIn`. The editor's lanes draw the same (`src/utils/lights.js`) |
 | `start < 0`, `end <= start` | Block dropped |
 | no `blocks` (also the old `color_timeline` format) | The game's default for that channel; an empty `blocks` = dark |
+
+Seven- and eight-string guitar and five- and six-string bass use the existing manifest tuning and note string fields. For string parts, the game reverses the manifest array, then interprets note string 1 as the thickest.
 
 ## Identity & hashing
 

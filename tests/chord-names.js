@@ -3,7 +3,7 @@
  * whose name we do not read (docs/reference/chord-names.md). Run: node tests/chord-names.js
  */
 import assert from 'node:assert/strict';
-import { parseChordSymbol, qualityIntervals } from '../src/services/chords/chordSymbols.js';
+import { chordText, parseChordSymbol, qualityIntervals, tuningShift } from '../src/services/chords/chordSymbols.js';
 import { SHAPE_QUALITIES, chordFromPitches } from '../src/services/chords/chordShape.js';
 import { buildChordTimeline } from '../src/services/chords/songChords.js';
 
@@ -57,6 +57,15 @@ const STD = [40, 45, 50, 55, 59, 64];
 const shape = (frets, capo = 0) =>
   chordFromPitches(frets.flatMap((f, s) => (f === null ? [] : [STD[s] + capo + f])));
 const named = (c) => c && `${c.root}:${c.suffix}:${c.bass}`;
+
+check('shapes in the frame of extended guitar and bass tunings', () => {
+  const guitarShift = tuningShift([62, 57, 53, 48, 43, 38, 33]);
+  assert.equal(guitarShift, -2);
+  assert.equal(chordText(parseChordSymbol('D'), -guitarShift), 'E');
+  const bassShift = tuningShift([44, 39, 34, 29, 24], { bass: true });
+  assert.equal(bassShift, 1);
+  assert.equal(chordText(parseChordSymbol('F'), -bassShift), 'E');
+});
 
 check('shapes: open chords', () => {
   assert.equal(named(shape([null, 3, 2, 0, 1, 0])), '0::0'); // C

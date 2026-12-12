@@ -870,13 +870,21 @@ export const projectStore =
                 "D Standard": [62, 57, 53, 48, 43, 38], // Whole Step Down (D2 to D4)
                 "C Standard": [60, 55, 51, 46, 41, 36], // Two Steps Down (C2 to C4)
                 "Half Step Down": [63, 58, 54, 49, 44, 39], // Half Step Down (Eb2 to Eb4)
-                "Full Step Down": [62, 57, 53, 48, 43, 38]
+                "Full Step Down": [62, 57, 53, 48, 43, 38],
+                "7-String Standard": [64, 59, 55, 50, 45, 40, 35],
+                "7-String Drop A": [64, 59, 55, 50, 45, 40, 33],
+                "7-String A Standard": [62, 57, 53, 48, 43, 38, 33],
+                "8-String Standard": [64, 59, 55, 50, 45, 40, 35, 30],
+                "8-String Drop E": [64, 59, 55, 50, 45, 40, 35, 28],
             },
             allBassTunings: {
                 EADG: [43, 38, 33, 28], // Bass Standard (E1 to G2)
                 DADG: [43, 38, 33, 26], // Drop D Bass (D1 to G2)
                 "Open A": [50, 45, 38, 33], // Open A Bass (A1 to A3)
                 "Open D Bass": [43, 38, 33, 26], // Open D Bass (D1 to G2)
+                "5-String Bass Standard": [43, 38, 33, 28, 23],
+                "5-String Bass Drop A": [43, 38, 33, 28, 21],
+                "6-String Bass Standard": [48, 43, 38, 33, 28, 23],
             }
         })
 

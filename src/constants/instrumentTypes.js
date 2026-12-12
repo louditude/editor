@@ -40,3 +40,11 @@ export function instrumentColor(type) {
 export function isStringInstrumentType(type) {
   return type === INSTRUMENT_TYPE.GUITAR || type === INSTRUMENT_TYPE.BASS;
 }
+
+/** The count to show beside an extended guitar or bass part. */
+export function extendedStringCount(type, tuning) {
+  const count = tuning?.length ?? 0;
+  if (type === INSTRUMENT_TYPE.GUITAR && count > 6) return count;
+  if (type === INSTRUMENT_TYPE.BASS && count > 4) return count;
+  return 0;
+}
