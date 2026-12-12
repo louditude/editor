@@ -27,6 +27,17 @@
     "lyricsSubtitle": "{count} 行",
     "editLyrics": "編輯歌詞",
     "splitByNotes": "依音符分離",
-    "mergeTracks": "合併音軌"
+    "mergeTracks": "合併音軌",
+    "split": "分離",
+    "fragment": {
+      "hint": "在波形上按住 Shift 拖曳：選取一個片段，把它的聲音移到另一條音軌。",
+      "moveTo": "移到",
+      "clear": "取消選取",
+      "moved": "片段的聲音已移到「{track}」。按 Ctrl+Z（Cmd+Z）可復原。",
+      "changed": "移動片段期間音軌有所變更：未移動任何內容。",
+      "failed": "無法移動片段：{error}",
+      "undone": "已復原片段移動。",
+      "undoChanged": "無法復原：移動之後音軌已有變更。"
+    }
   }
 }

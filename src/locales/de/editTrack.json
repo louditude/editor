@@ -3,6 +3,9 @@
     "title": "Audiospur",
     "trackName": "Spurname",
     "download": "Herunterladen",
-    "fallbackName": "Audio {n}"
+    "fallbackName": "Audio {n}",
+    "mergeInto": "In Spur zusammenführen",
+    "merge": "Zusammenführen",
+    "mergeHint": "Der Klang dieser Spur kommt zu „{track}“, die Namen und Platz behält, und diese Spur verschwindet. Parts und Lyrics, die ihr zugeordnet waren, gehören jetzt zu „{track}“. Das Zusammenführen kann nicht rückgängig gemacht werden."
   }
 }

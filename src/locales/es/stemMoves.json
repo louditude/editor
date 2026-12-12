@@ -1,10 +1,12 @@
 {
   "stemMoves": {
-    "hint": "La separación puede confundir un instrumento con otro. Marca lo que la canción no tiene: no tendrá pista propia y su sonido irá donde elijas.",
+    "hint": "La separación puede confundir un instrumento con otro. Marca lo que no está o lo que no necesitas como pista: no tendrá pista propia y su sonido irá donde elijas. Other siempre se queda: marca todo menos la voz para extraer la voz.",
     "no": {
-      "guitar": "Esta canción no tiene guitarra",
-      "bass": "Esta canción no tiene bajo",
-      "piano": "Esta canción no tiene piano"
+      "drums": "Sin batería",
+      "bass": "Sin bajo",
+      "vocals": "Sin voz",
+      "guitar": "Sin guitarra",
+      "piano": "Sin piano"
     },
     "moveTo": "Mover su sonido a"
   }

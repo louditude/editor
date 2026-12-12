@@ -119,7 +119,7 @@ def _parse_moves(pairs: list[str]) -> dict[str, str]:
     """`["guitar=bass"]` -> {"guitar": "bass"}. A stem that gives its sound away cannot take any, so no chains."""
     moves = dict(pair.split("=", 1) if "=" in pair else (pair, "") for pair in pairs)
     for source, target in moves.items():
-        if source not in STEM_NAMES or target not in STEM_NAMES or source == target or target in moves:
+        if source not in STEM_NAMES or target not in STEM_NAMES or source in (target, "other") or target in moves:
             raise ValueError(f"bad stem move {source}={target}")
     return moves
 

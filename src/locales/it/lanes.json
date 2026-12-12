@@ -27,6 +27,17 @@
     "lyricsSubtitle": "{count} riga | {count} righe",
     "editLyrics": "Modifica il testo",
     "splitByNotes": "Separa per note",
-    "mergeTracks": "Unisci tracce"
+    "mergeTracks": "Unisci tracce",
+    "split": "Separa",
+    "fragment": {
+      "hint": "Maiusc + trascina sulla forma d’onda: scegli un frammento e sposta il suo suono in un’altra traccia.",
+      "moveTo": "Sposta in",
+      "clear": "Annulla la selezione",
+      "moved": "Il suono del frammento è passato in «{track}». Ctrl+Z (Cmd+Z) lo annulla.",
+      "changed": "Le tracce sono cambiate mentre il frammento veniva spostato: non è stato spostato nulla.",
+      "failed": "Impossibile spostare il frammento: {error}",
+      "undone": "Lo spostamento del frammento è stato annullato.",
+      "undoChanged": "Impossibile annullare: le tracce sono cambiate dopo lo spostamento."
+    }
   }
 }

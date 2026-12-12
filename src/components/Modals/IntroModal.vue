@@ -16,7 +16,12 @@
         <div class="intro__brand">
           <img class="intro__icon" :src="iconUrl" alt="" />
           <div class="lt-display intro__logo">Louditude</div>
-          <div class="intro__product">{{ $t("intro.product") }} <span v-if="version">{{ version }}</span></div>
+          <!-- Which edition is running, Light (the web editor) or Full (the desktop app): owner 2026-12-08 -->
+          <div class="intro__product">
+            {{ $t("intro.product") }}
+            <span class="intro__edition">{{ editionName }}</span>
+            <span v-if="version" class="intro__version">{{ version }}</span>
+          </div>
         </div>
         <p class="intro__tagline">{{ $t("intro.tagline") }}</p>
 
@@ -76,7 +81,7 @@
 <script>
 import LanguageMenu from "@/components/LanguageMenu.vue";
 import iconUrl from "@/assets/louditude-icon.png";
-import { isLightEdition } from "@/platform/edition";
+import { isLightEdition, EDITION_NAME } from "@/platform/edition";
 
 export default {
   components: { LanguageMenu },
@@ -98,6 +103,7 @@ export default {
   data() {
     return {
       iconUrl,
+      editionName: EDITION_NAME,
       light: isLightEdition(),
       isVisible: this.visible,
       dragging: false,
@@ -207,7 +213,16 @@ export default {
   text-transform: uppercase;
   color: var(--lt-text-dim);
 }
-.intro__product span {
+.intro__edition {
+  margin-left: 4px;
+  color: var(--lt-text);
+}
+.intro__edition::before {
+  content: "·";
+  margin-right: 0.5em;
+  color: var(--lt-text-faint);
+}
+.intro__version {
   margin-left: 6px;
   font-size: 14px;
   letter-spacing: 0.08em;

@@ -12,6 +12,7 @@ import { projectStore } from '@/store/project';
 import { scoreService } from '@/services/ScoreService';
 import { INSTRUMENT_TYPE } from '@/constants/instrumentTypes';
 import { exportScoreGp7 } from '@/services/pianoPart/guitarToPiano';
+import { sheetLyricSyllables } from '@/services/sheet/sheetLyrics';
 import { t } from '@/i18n/t';
 import { applySongChords } from './songChords.js';
 import { attachChordNames } from './chordAttach.js';
@@ -135,6 +136,8 @@ export async function refreshProjectChords({ detect }) {
     if (!score || !tickCache) throw new Error(t('chords.errors.noScore'));
 
     const parts = chordParts(score);
+    // The sheets are drawn again: they keep the song's lyrics (a Songsterr import's).
+    const sheetLyrics = sheetLyricSyllables(projectStore.getLyrics());
     const skipped = projectStore.getInstruments().filter((instrument) => chordKindOfType(instrument?.type)).length - parts.length;
     const summary = applySongChords(score, {
       targets: parts.map(({ instrument, kind }) => ({ trackIndexes: instrument.scoreTracks.slice(), kind })),
@@ -147,7 +150,9 @@ export async function refreshProjectChords({ detect }) {
       // Score time: before sync, `originalTime` is the score's own time.
       attachChordNames(instrument.notes, marks, { useOriginal: true });
       if (Array.isArray(instrument.notesOriginal)) attachChordNames(instrument.notesOriginal, marks, { useOriginal: true });
-      const sheet = await scoreService.renderSheet(score, instrument.scoreTracks.slice(), instrument.type, tickCache);
+      const sheet = await scoreService.renderSheet(score, instrument.scoreTracks.slice(), instrument.type, tickCache, {
+        lyrics: sheetLyrics,
+      });
       instrument.sheets = sheet.sheets;
       instrument.sheetLayout = sheet.sheetLayout;
     }

@@ -1,10 +1,12 @@
 {
   "stemMoves": {
-    "hint": "The split can mistake one instrument for another. Tick what the song does not have: it gets no track, and its sound goes where you choose.",
+    "hint": "The split can mistake one instrument for another. Tick what is not there or what you do not need as a track: it gets no track, and its sound goes where you choose. Other always stays: tick everything but the vocals to pull the vocals out.",
     "no": {
-      "guitar": "This song has no guitar",
-      "bass": "This song has no bass",
-      "piano": "This song has no piano"
+      "drums": "No drums",
+      "bass": "No bass",
+      "vocals": "No vocals",
+      "guitar": "No guitar",
+      "piano": "No piano"
     },
     "moveTo": "Move its sound to"
   }

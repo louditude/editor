@@ -66,6 +66,7 @@
       "saving": "Salvataggio delle nuove tracce",
       "added": "«{track}» è stata separata in: {names}.",
       "dropped": "La separazione di «{track}» è stata scartata: la traccia non è più nel brano."
-    }
+    },
+    "runningTrack": "Separazione di «{track}» in stem"
   }
 }

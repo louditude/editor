@@ -66,6 +66,7 @@
       "saving": "Enregistrement des nouvelles pistes",
       "added": "« {track} » est séparé en : {names}.",
       "dropped": "La séparation de « {track} » a été abandonnée : la piste n’est plus dans le morceau."
-    }
+    },
+    "runningTrack": "Séparation de « {track} » en stems"
   }
 }

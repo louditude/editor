@@ -66,6 +66,7 @@
       "saving": "Zapisywanie nowych ścieżek",
       "added": "Ścieżkę „{track}” podzielono na: {names}.",
       "dropped": "Podział ścieżki „{track}” odrzucono: tej ścieżki nie ma już w utworze."
-    }
+    },
+    "runningTrack": "Rozdzielanie ścieżki „{track}” na stemy"
   }
 }

@@ -27,6 +27,17 @@
     "lyricsSubtitle": "{count} wers | {count} wersy | {count} wersów",
     "editLyrics": "Edytuj tekst",
     "splitByNotes": "Podziel wg nut",
-    "mergeTracks": "Scal ścieżki"
+    "mergeTracks": "Scal ścieżki",
+    "split": "Podziel",
+    "fragment": {
+      "hint": "Shift + przeciągnij po fali: wybierz fragment i przenieś jego dźwięk na inną ścieżkę.",
+      "moveTo": "Przenieś do",
+      "clear": "Usuń zaznaczenie",
+      "moved": "Dźwięk fragmentu przeniesiono na ścieżkę „{track}”. Ctrl+Z (Cmd+Z) to cofa.",
+      "changed": "Ścieżki zmieniły się podczas przenoszenia fragmentu: niczego nie przeniesiono.",
+      "failed": "Nie udało się przenieść fragmentu: {error}",
+      "undone": "Cofnięto przeniesienie fragmentu.",
+      "undoChanged": "Nie można cofnąć: ścieżki zmieniły się od przeniesienia."
+    }
   }
 }

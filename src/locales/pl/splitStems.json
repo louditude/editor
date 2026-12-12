@@ -1,11 +1,16 @@
 {
   "splitStems": {
-    "title": "Rozdziel na stemy",
+    "title": "Podziel „{track}”",
     "intro": "Rozdziela ścieżkę „{track}” na Drums, Bass, Vocals, Guitar, Piano i Other. Stemy zastępują tę ścieżkę, a każda partia zostaje przypisana do swojego stemu. Edytor czeka, aż będą gotowe (możesz to przerwać).",
     "splitGuitars": "Rozdziel gitary według partii",
     "splitGuitarsParts": "Rozdziel gitary według partii ({parts})",
     "needsTwoGuitars": "Potrzebne są co najmniej dwie partie gitary z nutami: najpierw je zaimportuj („{action}”).",
     "start": "Rozpocznij",
-    "thisTrack": "Bez nazwy"
+    "thisTrack": "Bez nazwy",
+    "modeStemsHint": "Model stemów rozpoznaje perkusję, bas, wokal, gitarę, pianino i resztę. Partie nie są potrzebne.",
+    "modeNotesHint": "Jedna ścieżka na każdą zaznaczoną partię, według jej nut. Nuty muszą być zgrane z nagraniem.",
+    "introTrack": "Stemy zajmują miejsce ścieżki „{track}”; każda partia przypisana do niej zostaje przypisana do swojego stemu. Edytor czeka, aż będą gotowe (możesz to przerwać).",
+    "result": "Ścieżki: {tracks}.",
+    "noRoom": "Gra odtwarza maksymalnie {max} ścieżek audio; po tym podziale utwór miałby ich więcej ({count}). Zaznacz wyżej kolejne instrumenty, których nie ma, albo najpierw scal lub usuń którąś ścieżkę."
   }
 }

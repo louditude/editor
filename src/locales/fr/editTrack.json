@@ -3,6 +3,9 @@
     "title": "Piste audio",
     "trackName": "Nom de la piste",
     "download": "Télécharger",
-    "fallbackName": "Audio {n}"
+    "fallbackName": "Audio {n}",
+    "mergeInto": "Fusionner dans la piste",
+    "merge": "Fusionner",
+    "mergeHint": "Le son de cette piste s’ajoute à « {track} », qui garde son nom et sa place, et cette piste disparaît. Les parties et les paroles qui y étaient reliées sont reliées à « {track} ». Une fusion ne peut pas être annulée."
   }
 }

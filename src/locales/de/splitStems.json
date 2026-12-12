@@ -1,11 +1,16 @@
 {
   "splitStems": {
-    "title": "In Stems aufteilen",
+    "title": "„{track}“ aufteilen",
     "intro": "Teilt „{track}“ in Drums, Bass, Vocals, Guitar, Piano und Other auf. Die Stems ersetzen diese Spur, und jeder Part wird seinem Stem zugeordnet. Der Editor wartet, bis sie fertig sind (du kannst abbrechen).",
     "splitGuitars": "Gitarren nach Part aufteilen",
     "splitGuitarsParts": "Gitarren nach Part aufteilen ({parts})",
     "needsTwoGuitars": "Braucht zwei oder mehr Gitarren-Parts mit Noten: Importiere sie zuerst ({action}).",
     "start": "Starten",
-    "thisTrack": "Unbenannte Spur"
+    "thisTrack": "Unbenannte Spur",
+    "modeStemsHint": "Das Stem-Modell erkennt Schlagzeug, Bass, Gesang, Gitarre, Klavier und den Rest. Keine Parts nötig.",
+    "modeNotesHint": "Eine Spur pro angehaktem Part, anhand seiner Noten. Die Noten müssen im Takt mit der Aufnahme sein.",
+    "introTrack": "Die Stems treten an die Stelle von „{track}“; jeder Part, der ihr zugeordnet war, wird seinem eigenen Stem zugeordnet. Der Editor wartet, bis sie fertig sind (du kannst abbrechen).",
+    "result": "Spuren: {tracks}.",
+    "noRoom": "Das Spiel spielt höchstens {max} Audiospuren; nach dieser Aufteilung hätte der Song mehr ({count}). Hake oben weitere Instrumente als nicht vorhanden an oder führe zuerst Spuren zusammen bzw. lösche eine."
   }
 }

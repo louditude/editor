@@ -3,6 +3,9 @@
     "title": "Pista de audio",
     "trackName": "Nombre de la pista",
     "download": "Descargar",
-    "fallbackName": "Audio {n}"
+    "fallbackName": "Audio {n}",
+    "mergeInto": "Unir a la pista",
+    "merge": "Unir",
+    "mergeHint": "El sonido de esta pista se suma a «{track}», que conserva su nombre y su lugar, y esta pista desaparece. Las partes y la letra que apuntaban a ella pasan a «{track}». Una unión no se puede deshacer."
   }
 }

@@ -1,6 +1,5 @@
 {
   "splitByNotes": {
-    "title": "Nach Noten aufteilen",
     "intro": "Teilt „{track}“ anhand der Noten in eine Spur pro Part auf: Der Klang, der zu den Noten eines Parts passt, kommt in dessen Spur. Hake die Parts an, die in dieser Spur spielen.",
     "links": "Danach spielt jeder angehakte Part über seine eigene neue Spur; jeder andere Part, der über diese Spur spielte, spielt über alle neuen.",
     "pickTwo": "Hake mindestens zwei Parts an.",
@@ -8,7 +7,6 @@
     "fewParts": "Braucht zwei oder mehr Gitarren-, Bass- oder Klavier-Parts mit Noten: Importiere sie zuerst ({action}).",
     "noRoom": "Das Spiel spielt höchstens {max} Audiospuren: In diesem Song ist kein Platz für eine weitere. Führe zuerst Spuren zusammen oder lösche eine.",
     "how": "Klappt am besten mit einer Spur, die nur diese Instrumente enthält (ein Stem aus {action}), wenn die Noten im Takt der Aufnahme liegen. Drum-Parts werden nicht genutzt.",
-    "rest": "Klang, den die Noten keines Parts erklären, bekommt eine eigene Spur, wenn Platz ist; sonst wird er auf die neuen Spuren verteilt.",
-    "start": "Aufteilen"
+    "rest": "Klang, den die Noten keines Parts erklären, bekommt eine eigene Spur, wenn Platz ist; sonst wird er auf die neuen Spuren verteilt."
   }
 }

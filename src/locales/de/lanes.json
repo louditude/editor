@@ -27,6 +27,17 @@
     "lyricsSubtitle": "{count} Zeile | {count} Zeilen",
     "editLyrics": "Songtext bearbeiten",
     "splitByNotes": "Nach Noten aufteilen",
-    "mergeTracks": "Spuren zusammenführen"
+    "mergeTracks": "Spuren zusammenführen",
+    "split": "Aufteilen",
+    "fragment": {
+      "hint": "Umschalt + Ziehen auf der Wellenform: Wähle einen Ausschnitt und verschiebe seinen Klang in eine andere Spur.",
+      "moveTo": "Verschieben nach",
+      "clear": "Auswahl aufheben",
+      "moved": "Der Klang des Ausschnitts ist jetzt in „{track}“. Strg+Z (Cmd+Z) macht es rückgängig.",
+      "changed": "Die Spuren haben sich beim Verschieben geändert: Es wurde nichts verschoben.",
+      "failed": "Der Ausschnitt konnte nicht verschoben werden: {error}",
+      "undone": "Das Verschieben des Ausschnitts wurde rückgängig gemacht.",
+      "undoChanged": "Rückgängig nicht möglich: Die Spuren haben sich seit dem Verschieben geändert."
+    }
   }
 }

@@ -26,6 +26,30 @@
             item-value="value"
             outlined
         ></v-select>
+        <!-- The part's note speed on the game's 3D highway (utils/noteSpeed.js, game ADR 0121); drums have no highway -->
+        <div v-if="type !== INSTRUMENT_TYPE.DRUMS" class="mb-4">
+          <label class="text-caption d-block">{{ $t("editPart.noteSpeed") }}</label>
+          <v-slider
+              v-model="noteSpeedPercent"
+              :min="NOTE_SPEED.min * 100"
+              :max="NOTE_SPEED.max * 100"
+              :step="NOTE_SPEED.step * 100"
+              color="primary"
+              hide-details
+              density="compact"
+          >
+            <template #append>
+              <span class="text-caption" style="min-width:76px;text-align:right;display:inline-block">{{ $t("editPart.levelPercent", { value: noteSpeedPercent }) }}</span>
+              <v-btn
+                  size="small"
+                  variant="text"
+                  :disabled="noteSpeedPercent === 100"
+                  @click="noteSpeedPercent = 100"
+              >{{ $t("editPart.levelPercent", { value: 100 }) }}</v-btn>
+            </template>
+          </v-slider>
+          <div class="text-caption">{{ $t("editPart.noteSpeedHelp") }}</div>
+        </div>
         <GuitarTuningSelector v-if="type === 2 || type === 1"
                               :type="type"
                               :tuning="tuning"
@@ -348,6 +372,7 @@ import {
   adjustedLufs,
   normalizeLoudnessAdjust,
 } from "@/utils/loudnessAdjust";
+import { NOTE_SPEED, normalizeNoteSpeed } from "@/utils/noteSpeed";
 
 function slugifyPresetCode(value, fallback) {
   if (typeof value === "string") {
@@ -397,6 +422,8 @@ export default {
       manualMixPercent: 100,
       // The part had no loudnessAdjust when the window opened: the manual level starts from the curve's average.
       manualLufsUnset: true,
+      // The part's note speed in percent (utils/noteSpeed.js), stored on Save.
+      noteSpeedPercent: 100,
       showGeneratePiano: false,
       // Hand edits made on Save, in order ("swap" / "splitByPitch"): Cancel leaves the notes alone.
       handsActions: [],
@@ -406,6 +433,7 @@ export default {
       INSTRUMENT_TYPE,
       LOUDNESS_ADJUST_OFFSET,
       LOUDNESS_ADJUST_MANUAL,
+      NOTE_SPEED,
     };
   },
   computed: {
@@ -540,6 +568,7 @@ export default {
         this.manualLufs = adjust.manualLufs;
         this.manualMixPercent = Math.round(adjust.manualMix * 100);
         this.manualLufsUnset = !instrument.loudnessAdjust;
+        this.noteSpeedPercent = Math.round(normalizeNoteSpeed(instrument.noteSpeed) * 100);
         this.handsActions = [];
         this.openCount += 1;
         this.$nextTick(() => this.drawLoudnessCurve());
@@ -864,7 +893,8 @@ export default {
         sanitizedPresets,
         this.loudnessCurve,
         this.loudnessCurveSource,
-        this.loudnessAdjust
+        this.loudnessAdjust,
+        this.noteSpeedPercent / 100
       );
       this.handsActions.forEach((action) => projectStore.editInstrumentHands(instrumentIndex, action));
       this.handsActions = [];

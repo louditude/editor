@@ -66,6 +66,7 @@
       "saving": "Neue Spuren werden gespeichert",
       "added": "„{track}“ wurde aufgeteilt in: {names}.",
       "dropped": "Die Aufteilung von „{track}“ wurde verworfen: Die Spur ist nicht mehr im Song."
-    }
+    },
+    "runningTrack": "„{track}“ wird in Stems aufgeteilt"
   }
 }

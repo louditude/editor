@@ -1,6 +1,5 @@
 {
   "splitByNotes": {
-    "title": "Podziel wg nut",
     "intro": "Dzieli ścieżkę „{track}” na osobne ścieżki dla każdej partii według ich nut: dźwięk pasujący do nut partii trafia na jej ścieżkę. Zaznacz partie, które grają na tej ścieżce.",
     "links": "Potem każda zaznaczona partia zastępuje swoją nową ścieżkę; każda inna partia, która zastępowała tę ścieżkę, zastępuje wszystkie nowe.",
     "pickTwo": "Zaznacz co najmniej dwie partie.",
@@ -8,7 +7,6 @@
     "fewParts": "Potrzebne są co najmniej dwie partie gitary, basu lub pianina z nutami: najpierw je zaimportuj („{action}”).",
     "noRoom": "Gra odtwarza maksymalnie {max} ścieżek audio: w tym utworze nie ma miejsca na kolejną. Najpierw scal lub usuń którąś ścieżkę.",
     "how": "Działa najlepiej na ścieżce, na której są tylko te instrumenty (stem z „{action}”), gdy nuty zgadzają się w czasie z nagraniem. Partie perkusji nie są używane.",
-    "rest": "Dźwięk, którego nie wyjaśniają nuty żadnej partii, dostaje własną ścieżkę, jeśli jest miejsce; w przeciwnym razie zostaje rozdzielony między nowe ścieżki.",
-    "start": "Podziel"
+    "rest": "Dźwięk, którego nie wyjaśniają nuty żadnej partii, dostaje własną ścieżkę, jeśli jest miejsce; w przeciwnym razie zostaje rozdzielony między nowe ścieżki."
   }
 }

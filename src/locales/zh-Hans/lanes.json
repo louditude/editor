@@ -27,6 +27,17 @@
     "lyricsSubtitle": "{count}线",
     "editLyrics": "编辑歌词",
     "splitByNotes": "按音符分离",
-    "mergeTracks": "合并音轨"
+    "mergeTracks": "合并音轨",
+    "split": "分离",
+    "fragment": {
+      "hint": "在波形上按住 Shift 拖动：选中一个片段，把它的声音移到另一条音轨。",
+      "moveTo": "移到",
+      "clear": "取消选择",
+      "moved": "片段的声音已移到“{track}”。按 Ctrl+Z（Cmd+Z）可撤销。",
+      "changed": "移动片段时音轨发生了变化：没有移动任何内容。",
+      "failed": "无法移动片段：{error}",
+      "undone": "已撤销片段移动。",
+      "undoChanged": "无法撤销：移动之后音轨已发生变化。"
+    }
   }
 }

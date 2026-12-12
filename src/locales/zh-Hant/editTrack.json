@@ -3,6 +3,9 @@
     "title": "音軌",
     "trackName": "音軌名稱",
     "download": "下載",
-    "fallbackName": "音軌 {n}"
+    "fallbackName": "音軌 {n}",
+    "mergeInto": "合併到音軌",
+    "merge": "合併",
+    "mergeHint": "這條音軌的聲音會加到「{track}」（名稱與位置不變），這條音軌隨之移除。原本指向它的聲部和歌詞會改為指向「{track}」。合併無法復原。"
   }
 }

@@ -1,10 +1,12 @@
 {
   "stemMoves": {
-    "hint": "Die Trennung kann Instrumente verwechseln. Hake an, was der Song nicht hat: Es bekommt keine eigene Spur, und sein Klang landet, wo du willst.",
+    "hint": "Die Trennung kann Instrumente verwechseln. Hake an, was nicht vorhanden ist oder was du nicht als eigene Spur brauchst: Es bekommt keine Spur, und sein Klang landet, wo du willst. Other bleibt immer: Hake alles außer Gesang an, um den Gesang herauszulösen.",
     "no": {
-      "guitar": "Dieser Song hat keine Gitarre",
-      "bass": "Dieser Song hat keinen Bass",
-      "piano": "Dieser Song hat kein Piano"
+      "drums": "Kein Schlagzeug",
+      "bass": "Kein Bass",
+      "vocals": "Kein Gesang",
+      "guitar": "Keine Gitarre",
+      "piano": "Kein Klavier"
     },
     "moveTo": "Klang verschieben nach"
   }

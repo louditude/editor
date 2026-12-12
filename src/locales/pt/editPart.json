@@ -48,6 +48,8 @@
     "levelLufs": "{value} LUFS",
     "manualMix": "Parcela do nível manual",
     "levelPercent": "{value} %",
+    "noteSpeed": "Velocidade das notas em 3D",
+    "noteSpeedHelp": "A rapidez com que as notas chegam na visão 3D do jogo, multiplicada pela configuração Velocidade das notas do jogador. A visão mantém o comprimento: notas mais rápidas aparecem mais tarde. 100 % = o normal.",
     "levelExplained": "No jogo, a parte mira em (1 − parcela) × (seu nível normal + ajuste) + parcela × nível manual; a parcela só conta com Nível manual ligado. Azul = curva com o ajuste, laranja = nível manual, branco = a mistura.",
     "confirmDelete": "Excluir esta parte?",
     "confirmRemoveScore": "Remover também o arquivo de partitura carregado?",

@@ -12,7 +12,7 @@ related:
   - formats/sngzip.md
   - flows/lighting-authoring.md
   - integration/game-contract.md
-last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
+last_verified: 2026-12-07 @ 16f0e8f (+ uncommitted: Split on any track, Merge into, Move a fragment)
 ---
 
 # Lighting Data (manifestMeta.lights)
@@ -83,7 +83,7 @@ An empty `blocks` array is a channel that stays dark, not the default.
 ## Validation & edge cases
 
 - `normalizeLightBlocks` sorts by start, cuts overlaps, drops empty blocks and shortens a fade to its block, the same rules as the game's parser.
-- `audio_channel` indices follow the audio tracks (`remapLightAudioIds`): a delete shifts later tracks down and points blocks on the deleted track at `"0"`; Merge tracks and Split by notes move them too (`projectStore.remapAudioIds`).
+- `audio_channel` indices follow the audio tracks (`remapLightAudioIds`): a delete shifts later tracks down and points blocks on the deleted track at `"0"`; Merge tracks, Merge into, Split by notes and a track split into stems move them too (`projectStore.remapAudioIds`; a split track's blocks follow its first new track).
 - Stems are added in the order Drums, Bass, Vocals, Guitar, Piano, Other (`architecture/stem-engine.md`), so `audio_channel "0"` = drums in a split song.
 - Trim end (`trimLightBlocks`, `flows/trim-end.md`): blocks that start at or after the end go, an open block or one past the end ends there.
 - `lightsFromSections(lights, sections)`: one block per song section on every channel with the light it has there (a section in a gap takes the block before, else the first, else the default), cuts; in a chorus primary and secondary swap the colours of the last section before it that is not a chorus. The same lights when there are no sections (`flows/lighting-authoring.md`).

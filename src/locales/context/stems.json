@@ -38,6 +38,7 @@
       "progress": "Progress line; {percent} is a number.",
       "added": "Message after the split; {names} lists the new tracks' names (song data, English).",
       "dropped": "Message when the track was deleted while it was being split."
-    }
+    },
+    "runningTrack": "Caption of the full-screen progress while one audio track is split into stems. {track} is its name."
   }
 }

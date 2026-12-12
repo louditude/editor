@@ -89,23 +89,16 @@
             <div class="lane__names">
               <div class="lane__name" :title="row.title">{{ row.title }}</div>
               <div v-if="row.subtitle" class="lane__sub">{{ row.subtitle }}</div>
-              <v-btn
-                v-if="row.splittable"
-                size="small"
-                variant="outlined"
-                prepend-icon="mdi-call-split"
-                class="lane__split"
-                @click.stop="$emit('split-audio', row.index)"
-              >{{ $t("lanes.splitIntoStems") }}</v-btn>
               <!-- The active track's own edits (owner 2026-11-12): only its tall lane has room for the buttons. -->
-              <div v-if="row.notesSplittable || row.mergeable" class="lane__tools">
+              <div v-if="row.splittable || row.mergeable" class="lane__tools">
+                <!-- One Split for every track (owner 2026-12-06): the dialog asks into stems or by the parts' notes. -->
                 <v-btn
-                  v-if="row.notesSplittable"
+                  v-if="row.splittable"
                   size="small"
                   variant="outlined"
-                  prepend-icon="mdi-music-note-plus"
-                  @click.stop="$emit('split-audio-by-notes', row.index)"
-                >{{ $t("lanes.splitByNotes") }}</v-btn>
+                  prepend-icon="mdi-call-split"
+                  @click.stop="$emit('split-audio', row.index)"
+                >{{ $t("lanes.split") }}</v-btn>
                 <v-btn
                   v-if="row.mergeable"
                   size="small"
@@ -113,6 +106,7 @@
                   prepend-icon="mdi-call-merge"
                   @click.stop="$emit('merge-audio', row.index)"
                 >{{ $t("lanes.mergeTracks") }}</v-btn>
+                <div v-if="row.mergeable" class="lane__hint">{{ $t("lanes.fragment.hint") }}</div>
               </div>
             </div>
             <v-btn
@@ -189,9 +183,38 @@
       <!-- The active audio track: the Peaks waveform with the part's notes on top, in its lane's row -->
       <div class="lane__waveform" :style="{ gridRow: activeAudioRow }" v-show="selectedAudio > -1">
         <div ref="waveformWrapper" class="waveform-wrapper" :class="{ 'is-loading': waveformInitializing }">
-          <div class="waveform-main">
+          <div
+            ref="waveformMain"
+            class="waveform-main"
+            @pointerdown.capture="onFragmentPointerDown"
+            @mousedown.capture="swallowFragmentClick"
+            @mouseup.capture="swallowFragmentClick"
+            @click.capture="swallowFragmentClick"
+          >
             <div ref="zoomviewContainer" id="zoomview-container"></div>
             <canvas ref="notesCanvas" class="waveform-notes-canvas"></canvas>
+            <!-- Shift + drag picks a fragment to move into another track (owner 2026-12-06) -->
+            <div v-if="fragmentBox" class="waveform-fragment" :style="fragmentBox"></div>
+            <div v-if="fragment && !fragmentDrag" class="waveform-fragment-bar" :style="fragmentBarStyle">
+              <TabularText class="waveform-fragment-bar__time" :text="`${formatTime(fragment.start)} – ${formatTime(fragment.end)}`" />
+              <v-menu location="bottom start">
+                <template #activator="{ props }">
+                  <v-btn
+                    v-bind="props"
+                    size="small"
+                    variant="outlined"
+                    prepend-icon="mdi-swap-vertical"
+                    :loading="fragmentBusy"
+                    :disabled="!fragmentTargets.length"
+                  >{{ $t("lanes.fragment.moveTo") }}</v-btn>
+                </template>
+                <v-list density="compact">
+                  <!-- Track names are song data: shown as they are. -->
+                  <v-list-item v-for="target in fragmentTargets" :key="target.index" :title="target.title" @click="moveFragment(target)"></v-list-item>
+                </v-list>
+              </v-menu>
+              <v-btn icon="mdi-close" size="x-small" variant="text" :title="$t('lanes.fragment.clear')" :disabled="fragmentBusy" @click="fragment = null"></v-btn>
+            </div>
           </div>
           <div
             ref="waveformScrollbarContainer"
@@ -341,11 +364,14 @@ import TabularText from "@/components/TabularText.vue";
 import { isFullEdition } from "@/platform/edition";
 import { isElectronStemSplitAvailable } from "@/platform/electronShell";
 import { isFullFeatureLocked } from "@/platform/fullVersionGate";
+import { moveAudioFragment, undoAudioEdit } from "@/services/AudioTrackEditService";
+import { refreshLinkedLoudnessCurves } from "@/services/PresetLoudnessService";
+import { MIN_FRAGMENT_SECONDS } from "@/utils/fragmentMove";
 
 export default /** @type {any} */ (defineComponent({
   components: { LaneWaveform, LaneNotes, LaneLyrics, LaneLights, LightBlockPanel, LanePresets, PresetBlockPanel, TabularText },
   props: ["selectedAudio", "selectedInstrument"],
-  emits: ["edit-audio", "import-audio", "import-instrument", "edit-instrument", "edit-lyrics", "split-audio", "split-audio-by-notes", "merge-audio", "trim-end"],
+  emits: ["edit-audio", "import-audio", "import-instrument", "edit-instrument", "edit-lyrics", "split-audio", "merge-audio", "trim-end"],
   data() {
     return {
       // The time window on screen (seconds), shared by every lane
@@ -363,6 +389,12 @@ export default /** @type {any} */ (defineComponent({
       volMetronome: 0.6,
       confirmClearSync: false,
       notice: { open: false, text: "" },
+      /** The fragment picked on the waveform with Shift + drag, in seconds: { start, end }, null when none. */
+      fragment: null,
+      /** Set while Shift + drag picks it: { anchor } (the time the drag started at). */
+      fragmentDrag: null,
+      /** The picked fragment is being moved into another track. */
+      fragmentBusy: false,
       cursorHeight: "0px",
       cursorTop: "0px",
       cursorLeft: "0px",
@@ -404,6 +436,28 @@ export default /** @type {any} */ (defineComponent({
     audioRevision() {
       return projectStore.audioRevision;
     },
+    /** The picked fragment over the waveform: its place in the visible window, null when it is out of view. */
+    fragmentBox() {
+      const span = this.viewEnd - this.viewStart;
+      if (!this.fragment || !(span > 0)) return null;
+      const left = ((this.fragment.start - this.viewStart) / span) * 100;
+      const right = ((this.fragment.end - this.viewStart) / span) * 100;
+      if (right < 0 || left > 100) return null;
+      const from = Math.max(0, left);
+      return { left: `${from}%`, width: `${Math.max(0.1, Math.min(100, right) - from)}%` };
+    },
+    /** The bar sits at the fragment's start, inside the waveform. */
+    fragmentBarStyle() {
+      const span = this.viewEnd - this.viewStart;
+      const left = this.fragment && span > 0 ? ((this.fragment.start - this.viewStart) / span) * 100 : 0;
+      return { left: `clamp(6px, ${Math.max(0, Math.min(100, left))}%, calc(100% - 330px))` };
+    },
+    /** The tracks the picked fragment can move into: every other track with a file. */
+    fragmentTargets() {
+      return projectStore.getAudios()
+        .map((audio, index) => ({ index, file: audio.file, title: audio.description || this.$t("editTrack.fallbackName", { n: index + 1 }) }))
+        .filter((item) => item.index !== this.selectedAudio && item.file instanceof Blob);
+    },
     syncPointCount() {
       return (projectStore.getMultiSyncPoints() || []).length;
     },
@@ -425,10 +479,9 @@ export default /** @type {any} */ (defineComponent({
           title: audio.description || this.$t("lanes.trackFallback", { n: index + 1 }),
           file: audio.file,
           active: index === this.selectedAudio,
-          // Owner 2026-10-23 / 10-29: only a song's single full-mix track is split, from its lane.
-          splittable: audios.length === 1 && this.stemSplitShown && audio.file instanceof Blob,
-          // Split by notes (stem engine, Full; Light shows the Full-only dialog) and Merge (both editions).
-          notesSplittable: index === this.selectedAudio && this.stemSplitShown && audio.file instanceof Blob,
+          // Split, into stems or by notes, of any track (owner 2026-12-06; before: stems only for a song's single track):
+          // stem engine, Full; Light shows the Full-only dialog. Merge: both editions.
+          splittable: index === this.selectedAudio && this.stemSplitShown && audio.file instanceof Blob,
           mergeable: index === this.selectedAudio && audios.length >= 2 && audios.every((item) => item.file instanceof Blob),
           editEvent: "edit-audio",
           editTitle: this.$t("lanes.editTrack"),
@@ -607,10 +660,12 @@ export default /** @type {any} */ (defineComponent({
     },
     // Audio files replaced under the same index (stems for the mix): reload the waveform.
     audioRevision() {
+      this.fragment = null;
       this.rerenderFull();
     },
 
     selectedAudio(val){
+      this.fragment = null;
       this.rerenderFull();
     },
     selectedInstrument(){
@@ -1366,6 +1421,82 @@ export default /** @type {any} */ (defineComponent({
     showNotice(text) {
       this.notice = { open: true, text };
     },
+    /** The time under a point of the waveform (clamped to the view and the song), null without a waveform. */
+    waveformTimeAt(clientX) {
+      const container = this.$refs.zoomviewContainer;
+      const span = this.viewEnd - this.viewStart;
+      if (!container || !(span > 0)) return null;
+      const rect = container.getBoundingClientRect();
+      if (!(rect.width > 0)) return null;
+      const x = Math.min(Math.max(clientX - rect.left, 0), rect.width);
+      const time = this.viewStart + (x / rect.width) * span;
+      return Math.min(Math.max(time, 0), this.duration || time);
+    },
+    /**
+     * Shift + drag on the waveform picks a fragment (owner 2026-12-06). The press never reaches Peaks, so it neither
+     * seeks nor scrolls; a plain drag still scrolls and a click still seeks.
+     */
+    onFragmentPointerDown(event) {
+      if (!event.shiftKey || event.button !== 0 || !this.hasWaveform || this.fragmentBusy) return;
+      if (event.target?.closest?.(".waveform-fragment-bar")) return;
+      const anchor = this.waveformTimeAt(event.clientX);
+      if (anchor === null) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.fragmentDrag = { anchor };
+      this.fragment = { start: anchor, end: anchor };
+      const move = (e) => {
+        const time = this.waveformTimeAt(e.clientX);
+        if (time !== null) this.fragment = { start: Math.min(anchor, time), end: Math.max(anchor, time) };
+      };
+      const up = () => {
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", up);
+        window.removeEventListener("pointercancel", up);
+        this.fragmentDrag = null;
+        if (this.fragment && this.fragment.end - this.fragment.start < MIN_FRAGMENT_SECONDS) this.fragment = null;
+      };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", up);
+    },
+    /** The mouse events of a Shift + drag (or Shift + click) stay away from Peaks: no seek. */
+    swallowFragmentClick(event) {
+      if (event.target?.closest?.(".waveform-fragment-bar")) return;
+      if (event.shiftKey || this.fragmentDrag) event.stopPropagation();
+    },
+    /** "Move to": the picked fragment's sound leaves the active track for `target` (AudioTrackEditService). */
+    async moveFragment(target) {
+      if (!this.fragment || this.fragmentBusy) return;
+      const { start, end } = this.fragment;
+      this.fragmentBusy = true;
+      try {
+        const moved = await moveAudioFragment({ from: this.selectedAudio, to: target.index, start, end });
+        if (!moved) {
+          this.showNotice(this.$t("lanes.fragment.changed"));
+          return;
+        }
+        this.fragment = null;
+        // Parts over either track measured their loudness on the old sound.
+        refreshLinkedLoudnessCurves();
+        this.showNotice(this.$t("lanes.fragment.moved", { track: target.title }));
+      } catch (error) {
+        console.error("Moving the fragment failed:", error);
+        this.showNotice(this.$t("lanes.fragment.failed", { error: error?.message || String(error) }));
+      } finally {
+        this.fragmentBusy = false;
+      }
+    },
+    /** Ctrl+Z: the last fragment move goes back. */
+    undoFragmentMove() {
+      const result = undoAudioEdit();
+      if (result === "undone") {
+        refreshLinkedLoudnessCurves();
+        this.showNotice(this.$t("lanes.fragment.undone"));
+      } else if (result === "changed") {
+        this.showNotice(this.$t("lanes.fragment.undoChanged"));
+      }
+    },
     formatTime(seconds) {
       const value = Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
       const minutes = Math.floor(value / 60);
@@ -1379,11 +1510,24 @@ export default /** @type {any} */ (defineComponent({
      * Not while typing or with a dialog open.
      */
     onKeyDown(event) {
-      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
       const target = event.target;
+      const typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+      // Ctrl+Z (Cmd+Z): the last fragment move; typing undo stays with the text fields.
+      if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.code === "KeyZ" && !typing) {
+        if (projectStore.canUndoAudio() && !document.querySelector(".v-overlay--active:not(.v-snackbar)")) {
+          event.preventDefault();
+          this.undoFragmentMove();
+        }
+        return;
+      }
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(target.tagName))) return;
       // A dialog or menu is open (a notice at the bottom is not: it would block S right after a button that says what it did)
       if (document.querySelector(".v-overlay--active:not(.v-snackbar)")) return;
+      if (event.code === "Escape" && this.fragment && !this.fragmentBusy) {
+        this.fragment = null;
+        return;
+      }
       if (event.code === "Space") {
         if (!this.hasWaveform) return;
         event.preventDefault();
@@ -1823,8 +1967,38 @@ export default /** @type {any} */ (defineComponent({
   flex: 1;
   min-width: 0;
 }
-.lane__split {
-  margin-top: 10px;
+.lane__hint {
+  max-width: 180px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--lt-text-faint);
+}
+.waveform-fragment {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: rgba(207, 0, 49, 0.18);
+  border-left: 1px solid var(--lt-paint-right);
+  border-right: 1px solid var(--lt-paint-right);
+}
+.waveform-fragment-bar {
+  position: absolute;
+  top: 6px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 10px;
+  background: var(--lt-card-solid);
+  border: 1px solid var(--lt-line-strong);
+  border-radius: var(--lt-radius);
+}
+.waveform-fragment-bar__time {
+  font-size: 13px;
+  color: var(--lt-text);
+  white-space: nowrap;
 }
 .lane__tools {
   display: flex;

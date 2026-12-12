@@ -1,11 +1,16 @@
 {
   "splitStems": {
-    "title": "分离音轨",
+    "title": "分离“{track}”",
     "intro": "将“{track}”分离为 Drums、Bass、Vocals、Guitar、Piano 和 Other。分离后的音轨将替换原音轨，并分配给对应声部。编辑器会等待分离完成，您也可以中途停止。",
     "splitGuitars": "按声部拆分吉他",
     "splitGuitarsParts": "按声部拆分吉他 ({parts})",
     "needsTwoGuitars": "需要两个或更多带音符的吉他声部：首先导入它们 ({action})。",
     "start": "开始",
-    "thisTrack": "这首曲目"
+    "thisTrack": "这首曲目",
+    "modeStemsHint": "分轨模型能听出鼓、贝斯、人声、吉他、钢琴和其余部分。不需要声部。",
+    "modeNotesHint": "按勾选声部的音符，每个声部一条音轨。音符需要与录音对齐。",
+    "introTrack": "分离后的音轨将取代“{track}”，原本关联到它的每个声部会改为关联到自己的分轨。编辑器会等待分离完成，您也可以中途停止。",
+    "result": "音轨：{tracks}。",
+    "noRoom": "游戏最多播放 {max} 条音频轨；这样分离后歌曲的音轨会更多（{count}）。请在上方再勾选一些不存在的乐器，或先合并或删除一条音轨。"
   }
 }

@@ -3,6 +3,9 @@
     "title": "Faixa de áudio",
     "trackName": "Nome da faixa",
     "download": "Baixar",
-    "fallbackName": "Áudio {n}"
+    "fallbackName": "Áudio {n}",
+    "mergeInto": "Juntar com a faixa",
+    "merge": "Juntar",
+    "mergeHint": "O som desta faixa é somado a “{track}”, que mantém nome e posição, e esta faixa some. As partes e a letra que usavam esta faixa passam a usar “{track}”. Não é possível desfazer a junção."
   }
 }

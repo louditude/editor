@@ -6,7 +6,7 @@ import { projectStore } from '../src/store/project.js';
 import { applyStemsToProject } from '../src/services/StemApplyService.js';
 import { STEM_AUDIO_ROLE_ORDER, STEM_BASS, STEM_DRUMS, STEM_GUITAR, STEM_PIANO, STEM_VOCALS, guitarTrackBudget } from '../src/constants/stemAudio.js';
 import { guitarArrangementCount, guitarPartsForSplit } from '../src/stemEngine/guitarParts.js';
-import { setStemAbsent, stemMoveTargets } from '../src/stemEngine/stemMoves.js';
+import { STEM_MOVE_NAMES, setStemAbsent, stemMoveTargets } from '../src/stemEngine/stemMoves.js';
 import { INSTRUMENT_TYPE } from '../src/constants/instrumentTypes.js';
 import { BEST_QUALITY_AUTO_LIMIT_SECONDS, STEM_MODEL_BEST, STEM_MODEL_FAST, autoStemModel, formatDuration } from '../src/stemEngine/choice.js';
 
@@ -93,13 +93,28 @@ function testStemMoves() {
 
   let moves = setStemAbsent({}, 'guitar', true);
   assert(sameArray(moves, { guitar: 'other' }), 'a ticked stem starts on Other');
-  assert(sameArray(stemMoveTargets('guitar', moves), ['Bass', 'Piano', 'Other']), 'not to itself');
+  assert(sameArray(stemMoveTargets('guitar', moves), ['Drums', 'Bass', 'Vocals', 'Piano', 'Other']), 'not to itself');
   moves = { guitar: 'bass' };
-  assert(sameArray(stemMoveTargets('piano', moves), ['Bass', 'Other']), 'not to a stem that is gone');
+  assert(sameArray(stemMoveTargets('piano', moves), ['Drums', 'Bass', 'Vocals', 'Other']), 'not to a stem that is gone');
   moves = setStemAbsent(moves, 'bass', true);
   assert(sameArray(moves, { guitar: 'other', bass: 'other' }), 'a stem that goes away gives up what it took');
   assert(!stemMoveTargets('guitar', moves).includes('Bass'), 'gone stems are no target');
   assert(sameArray(setStemAbsent(moves, 'bass', false), { guitar: 'other' }), 'unticking drops the move');
+
+  // A vocal extract (owner 2026-12-06): everything but Vocals goes into Other; Other is never a source.
+  moves = ['drums', 'bass', 'guitar', 'piano'].reduce((next, stem) => setStemAbsent(next, stem, true), {});
+  assert(sameArray(stemMoveTargets('drums', moves), ['Vocals', 'Other']), `only Vocals and Other are left: ${stemMoveTargets('drums', moves)}`);
+  assert(!STEM_MOVE_NAMES.includes('other'), 'Other always stays');
+  const mixFile = new File([new Uint8Array([1])], 'mix.mp3', { type: 'audio/mpeg' });
+  projectStore.clear();
+  projectStore.addAudio(mixFile, 'Full song');
+  projectStore.addInstrument(INSTRUMENT_TYPE.DRUMS, [], [], [], [], 440, 0, 'Drums');
+  projectStore.addInstrument(INSTRUMENT_TYPE.BASS, [], [], [], [], 440, 0, 'Bass');
+  projectStore.addLyricsTrack({ name: 'Lyrics', lines: [{ syllables: [{ text: 'la', time: 1, duration: 0.5 }] }], audioIds: [0] });
+  applyStemsToProject({ stems: { vocals: new Uint8Array([2]), other: new Uint8Array([5]) }, mixFile, songKey: 'song', stemMoves: moves });
+  assert(sameArray(projectStore.getAudios().map((a) => a.description), ['Vocals', 'Other']), 'two tracks: Vocals and Other');
+  assert(sameArray(projectStore.getInstruments().map((inst) => inst.audioIds), [[1], [1]]), 'drums and bass play over Other');
+  assert(sameArray(projectStore.getLyricsTracks()[0].audioIds, [0]), 'lyrics over Vocals');
 }
 
 function testChoice() {

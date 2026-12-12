@@ -48,6 +48,8 @@
     "levelLufs": "{value} LUFS",
     "manualMix": "手動準位比例",
     "levelPercent": "{value}%",
+    "noteSpeed": "3D 音符速度",
+    "noteSpeedHelp": "遊戲 3D 視圖中音符飛來的速度，會與玩家自己的「音符速度」設定相乘。視圖長度不變，因此速度越快，音符出現得越晚。100% = 正常。",
     "levelExplained": "在遊戲中，聲部的目標準位 = (1 − 比例) × (平時準位 + 偏移) + 比例 × 手動準位；只有開啟「手動準位」時才計算比例。藍色 = 含偏移的曲線，橘色 = 手動準位，白色 = 混音。",
     "confirmDelete": "要刪除這個聲部嗎？",
     "confirmRemoveScore": "也要移除已載入的樂譜檔案嗎？",

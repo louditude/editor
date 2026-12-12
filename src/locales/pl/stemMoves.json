@@ -1,10 +1,12 @@
 {
   "stemMoves": {
-    "hint": "Podział może pomylić jeden instrument z innym. Zaznacz, czego nie ma w utworze: nie dostanie ścieżki, a jego dźwięk trafi tam, gdzie wybierzesz.",
+    "hint": "Podział może pomylić jeden instrument z innym. Zaznacz, czego nie ma lub czego nie potrzebujesz jako ścieżki: nie dostanie ścieżki, a jego dźwięk trafi tam, gdzie wybierzesz. Other zostaje zawsze: zaznacz wszystko oprócz wokalu, aby wydobyć wokal.",
     "no": {
-      "guitar": "W tym utworze nie ma gitary",
-      "bass": "W tym utworze nie ma basu",
-      "piano": "W tym utworze nie ma pianina"
+      "drums": "Bez perkusji",
+      "bass": "Bez basu",
+      "vocals": "Bez wokalu",
+      "guitar": "Bez gitary",
+      "piano": "Bez pianina"
     },
     "moveTo": "Przenieś jego dźwięk do"
   }

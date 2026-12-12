@@ -1,11 +1,16 @@
 {
   "splitStems": {
-    "title": "Stem'lere ayır",
+    "title": "“{track}” kanalını ayır",
     "intro": "“{track}” kanalını Drums, Bass, Vocals, Guitar, Piano ve Other olarak ayırır. Stem'ler bu kanalın yerini alır ve her partisyon kendi stem'ine bağlanır. Editör stem'ler hazır olana kadar bekler (durdurabilirsiniz).",
     "splitGuitars": "Gitarları partisyona göre ayır",
     "splitGuitarsParts": "Gitarları partisyona göre ayır ({parts})",
     "needsTwoGuitars": "Notası olan en az iki gitar partisyonu gerekir: önce onları içe aktarın ({action}).",
     "start": "Başlat",
-    "thisTrack": "Adsız"
+    "thisTrack": "Adsız",
+    "modeStemsHint": "Stem modeli davul, bas, vokal, gitar, piyano ve geri kalanı ayırt eder. Partisyon gerekmez.",
+    "modeNotesHint": "İşaretlenen her partisyon için notalarına göre bir kanal. Notalar kayıtla zamanlı olmalı.",
+    "introTrack": "Stem'ler “{track}” kanalının yerini alır; ona bağlı her partisyon kendi stem'ine bağlanır. Editör stem'ler hazır olana kadar bekler (durdurabilirsiniz).",
+    "result": "Kanallar: {tracks}.",
+    "noRoom": "Oyun en fazla {max} ses kanalı çalar; bu ayırmadan sonra şarkıda daha fazlası ({count}) olurdu. Yukarıda olmayan başka enstrümanları işaretleyin ya da önce bir kanalı birleştirin veya silin."
   }
 }

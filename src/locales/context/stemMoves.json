@@ -1,10 +1,12 @@
 {
   "stemMoves": {
-    "hint": "Small print above the checkboxes in the split and import dialogs. The split is the stem separation; a track is an audio track.",
+    "hint": "Above the \"No drums / No bass / …\" checkboxes. \"Other\" is the English name of the track with the rest of the sound: keep it.",
     "no": {
       "guitar": "Checkbox: the stem separation put something else into the Guitar stem; the song has no guitar.",
       "bass": "Checkbox: same for the Bass stem.",
-      "piano": "Checkbox: same for the Piano stem."
+      "piano": "Checkbox: same for the Piano stem.",
+      "drums": "Checkbox: the audio has no drums (or no drums track is wanted); its sound goes to the stem picked next to it.",
+      "vocals": "Checkbox, like \"No drums\"."
     },
     "moveTo": "Label of a dropdown of stem names (Bass, Guitar, Piano, Other, left in English): the stem that takes the sound of the instrument ticked next to it. Keep short."
   }

@@ -25,7 +25,7 @@ related:
   - flows/import-notation.md
   - flows/piano-from-guitar.md
   - architecture/sheet-render.md
-last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
+last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-01 @ 16f0e8f
 ---
 
 # Chord Names
@@ -131,7 +131,7 @@ Kiss Me (capo 3) now reads `Eb | Ebmaj7 | Eb7 | Ebmaj7`, in the intro and in the
 
 When the pass found chords (`detected > 0`), `askAboutFoundChords` opens `ChordsFound.vue`: the first 14 found names, how many changes, a line on accuracy, how many written names stay, and **Show to players** / **Don't show**. Names people wrote are never asked about. **Don't show** runs `refreshProjectChords({ detect: false })`. The same buttons are in **Song info → Chord names**, with the counts of written and found names in the parts (`projectChordCounts`).
 
-`refreshProjectChords` loads the project's score file with every track, runs the pass and attaches the names to `notes` and `notesOriginal` by `originalTime` (score time, so sync points do not matter). It re-renders each part's sheets and saves the score file when it changed. A part whose tracks are not in the score file is skipped. With `detect: false`, its found names are still removed from the notes, but its sheets keep them until the part is imported again.
+`refreshProjectChords` loads the project's score file with every track, runs the pass and attaches the names to `notes` and `notesOriginal` by `originalTime` (score time, so sync points do not matter). It re-renders each part's sheets (with the project's score-timed lyrics on them, `architecture/sheet-render.md`) and saves the score file when it changed. A part whose tracks are not in the score file is skipped. With `detect: false`, its found names are still removed from the notes, but its sheets keep them until the part is imported again.
 
 ## The detector
 

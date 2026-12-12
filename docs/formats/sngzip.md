@@ -13,6 +13,7 @@ code:
   - src/utils/loudnessAnalysis.js
   - src/utils/presetLoudness.js
   - src/utils/loudnessAdjust.js
+  - src/utils/noteSpeed.js
   - src/services/PresetLoudnessService.js
   - src/services/SongLengthService.js
   - src/utils/songLength.js
@@ -24,7 +25,7 @@ related:
   - integration/game-contract.md
   - flows/export.md
   - architecture/sheet-render.md
-last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
+last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
 ---
 
 # .sngzip Project Archive
@@ -111,6 +112,7 @@ Array of strings: the description of each audio track. `audios[i]` ↔ `audio{i}
 | `loudnessCurve` | object \| null | Target loudness contour, see below. |
 | `loudnessCurveSource` | number[] | Audio indices that were analyzed for `loudnessCurve`. Editor bookkeeping only; remapped when a track is deleted, and the curve is measured again after a stem split (`refreshLinkedLoudnessCurves`). |
 | `loudnessAdjust` | object (optional) | The author's hand adjustment of the game's leveling target for this part, see below. Left out when it changes nothing. |
+| `noteSpeed` | number (optional) | The part's note speed on the game's 3D highway, `0.3` … `3` (30–300 %, whole percents), since 2026-12-08 (owner; game ADR 0121). Set with the **Note speed in 3D** slider of the Part dialog (step 5 %, not on drum parts; `src/utils/noteSpeed.js`). Left out at `1`; a package without it plays at 100 %. The game multiplies it with its fixed boost (1.75 guitar / bass, 1.8 3D piano) and the player's own Note Speed setting: the notes fly faster or slower, the highway keeps its length, so faster notes show up later. |
 
 `measures` and `notes` live in `notes{i}.json`, not in the manifest.
 

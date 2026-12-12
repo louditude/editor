@@ -36,7 +36,7 @@
             {{ $t("mergeTracks.partly", { parts: effects.partly.join(", "), action: $t("checklist.items.link.title") }, effects.partly.length) }}
           </p>
         </template>
-        <p class="text-caption text-medium-emphasis mt-3">{{ $t("mergeTracks.noUndo", { action: $t("lanes.splitByNotes") }) }}</p>
+        <p class="text-caption text-medium-emphasis mt-3">{{ $t("mergeTracks.noUndo", { action: `${$t("lanes.split")} > ${$t("lanes.splitByNotes")}` }) }}</p>
         <v-alert v-if="error" type="error" density="compact" class="mt-3">{{ error }}</v-alert>
         <v-progress-linear v-if="merging" indeterminate class="mt-3"></v-progress-linear>
       </v-card-text>

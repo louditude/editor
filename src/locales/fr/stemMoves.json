@@ -1,10 +1,12 @@
 {
   "stemMoves": {
-    "hint": "La séparation peut confondre un instrument avec un autre. Cochez ce que le morceau n’a pas : il n’aura pas de piste et son son ira là où vous le choisissez.",
+    "hint": "La séparation peut confondre un instrument avec un autre. Cochez ce qui est absent ou ce dont vous n’avez pas besoin comme piste : il n’aura pas de piste et son son ira là où vous le choisissez. Other reste toujours : cochez tout sauf la voix pour extraire la voix.",
     "no": {
-      "guitar": "Ce morceau n’a pas de guitare",
-      "bass": "Ce morceau n’a pas de basse",
-      "piano": "Ce morceau n’a pas de piano"
+      "drums": "Pas de batterie",
+      "bass": "Pas de basse",
+      "vocals": "Pas de voix",
+      "guitar": "Pas de guitare",
+      "piano": "Pas de piano"
     },
     "moveTo": "Déplacer son son vers"
   }

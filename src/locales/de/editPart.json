@@ -48,6 +48,8 @@
     "levelLufs": "{value} LUFS",
     "manualMix": "Anteil des manuellen Pegels",
     "levelPercent": "{value} %",
+    "noteSpeed": "Notengeschwindigkeit in 3D",
+    "noteSpeedHelp": "Wie schnell die Noten in der 3D-Ansicht des Spiels fliegen, multipliziert mit der Einstellung Notengeschwindigkeit des Spielers. Die Ansicht behält ihre Länge: Schnellere Noten erscheinen später. 100 % = wie gewohnt.",
     "levelExplained": "Im Spiel zielt die Stimme auf (1 − Anteil) × (ihr üblicher Pegel + Versatz) + Anteil × manueller Pegel; der Anteil zählt nur, wenn Manueller Pegel an ist. Blau = Kurve mit Versatz, Orange = manueller Pegel, Weiß = die Mischung.",
     "confirmDelete": "Diesen Part löschen?",
     "confirmRemoveScore": "Auch die geladene Notendatei entfernen?",

@@ -497,6 +497,38 @@ export function encodeWav(left, right, sampleRate) {
     return new Blob([buffer], { type: "audio/wav" });
 }
 
+/**
+ * Decodes audio files to stereo float channels at one rate (a mono file gets the same channel twice), for edits
+ * that rewrite whole tracks (AudioTrackEditService.moveAudioFragment).
+ *
+ * @param {Blob[]} files
+ * @param {{ sampleRate?: number }} [options] the rate to decode at (default: the audio device's)
+ * @returns {Promise<{ sampleRate: number, tracks: { left: Float32Array, right: Float32Array }[] }>}
+ */
+export async function decodeFilesToStereo(files, { sampleRate } = {}) {
+    if (typeof window === "undefined") {
+        throw new Error("Decoding is only available in the browser.");
+    }
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) {
+        throw new Error("Web Audio API is not available.");
+    }
+    const audioContext = Number.isFinite(sampleRate) && sampleRate > 0 ? new AudioContextClass({ sampleRate }) : new AudioContextClass();
+    try {
+        const tracks = [];
+        for (const file of files) {
+            // decodeAudioData resamples to the context rate, so every track lines up.
+            const decoded = await audioContext.decodeAudioData(await file.arrayBuffer());
+            const left = decoded.getChannelData(0);
+            const right = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : left;
+            tracks.push({ left, right });
+        }
+        return { sampleRate: audioContext.sampleRate, tracks };
+    } finally {
+        await audioContext.close().catch(() => {});
+    }
+}
+
 // Sum several project audio files (e.g. Demucs stems) back into one stereo track,
 // so a preview can be cut from the whole song, or tracks merged into one (AudioTrackEditService).
 // Files are decoded one at a time and added into a running mix to keep memory down.

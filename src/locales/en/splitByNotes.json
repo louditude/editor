@@ -1,6 +1,5 @@
 {
   "splitByNotes": {
-    "title": "Split by notes",
     "intro": "Splits “{track}” into one track per part by the parts' notes: the sound that matches a part's notes goes into its track. Tick the parts that play in this track.",
     "links": "Each ticked part then plays over its own new track; any other part that played over this track plays over all the new ones.",
     "pickTwo": "Tick at least two parts.",
@@ -8,7 +7,6 @@
     "fewParts": "Needs two or more guitar, bass or piano parts with notes: import them first ({action}).",
     "noRoom": "The game plays at most {max} audio tracks: this song has no room for another one. Merge or delete a track first.",
     "how": "Works best on a track that holds only these instruments (a stem from {action}) when the notes are in time with the recording. Drum parts are not used.",
-    "rest": "Sound that no part's notes explain gets a track of its own when there is room; otherwise it is shared out among the new tracks.",
-    "start": "Split"
+    "rest": "Sound that no part's notes explain gets a track of its own when there is room; otherwise it is shared out among the new tracks."
   }
 }

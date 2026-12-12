@@ -27,6 +27,17 @@
     "lyricsSubtitle": "{count} line | {count} lines",
     "editLyrics": "Edit lyrics",
     "splitByNotes": "Split by notes",
-    "mergeTracks": "Merge tracks"
+    "mergeTracks": "Merge tracks",
+    "split": "Split",
+    "fragment": {
+      "hint": "Shift + drag on the waveform: pick a fragment and move its sound to another track.",
+      "moveTo": "Move to",
+      "clear": "Clear the selection",
+      "moved": "The fragment's sound moved to “{track}”. Ctrl+Z (Cmd+Z) undoes it.",
+      "changed": "The tracks changed while the fragment was being moved: nothing was moved.",
+      "failed": "The fragment could not be moved: {error}",
+      "undone": "The fragment move is undone.",
+      "undoChanged": "Cannot undo: the tracks have changed since the move."
+    }
   }
 }

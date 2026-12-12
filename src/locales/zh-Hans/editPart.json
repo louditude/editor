@@ -48,6 +48,8 @@
     "levelLufs": "{value} LUFS",
     "manualMix": "手动电平占比",
     "levelPercent": "{value} %",
+    "noteSpeed": "3D 音符速度",
+    "noteSpeedHelp": "游戏 3D 视图中音符飞来的速度，会与玩家自己的“音符速度”设置相乘。视图长度不变，因此速度越快，音符出现得越晚。100% = 正常。",
     "levelExplained": "游戏中该声部的目标为 (1 − 占比) × (平时电平 + 偏移) + 占比 × 手动电平；仅在开启手动电平时占比才生效。蓝线 = 加偏移的曲线，橙线 = 手动电平，白线 = 混合结果。",
     "confirmDelete": "删除这声部吗？",
     "confirmRemoveScore": "还要删除加载的乐谱文件吗？",

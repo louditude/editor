@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="isVisible" max-width="600px">
+  <v-dialog v-model="isVisible" max-width="600px" :persistent="merging">
     <v-card>
       <v-card-title>{{ $t("editTrack.title") }}</v-card-title>
       <v-card-text>
@@ -8,13 +8,38 @@
             v-model="description"
             outlined
         ></v-text-field>
+        <!-- Merge into another track (owner 2026-12-06): this track's sound goes into the picked one. -->
+        <template v-if="mergeTargets.length">
+          <div class="d-flex align-center edit-audio__merge">
+            <v-select
+              v-model="mergeInto"
+              :items="mergeTargets"
+              :label="$t('editTrack.mergeInto')"
+              :disabled="merging"
+              density="compact"
+              variant="underlined"
+              hide-details
+            ></v-select>
+            <v-btn
+              variant="outlined"
+              prepend-icon="mdi-call-merge"
+              :disabled="mergeInto === null"
+              :loading="merging"
+              @click="mergeIntoTrack"
+            >{{ $t("editTrack.merge") }}</v-btn>
+          </div>
+          <p v-if="mergeInto !== null" class="text-caption text-medium-emphasis mt-2">
+            {{ $t("editTrack.mergeHint", { track: mergeTargetName }) }}
+          </p>
+          <v-alert v-if="mergeError" type="error" density="compact" class="mt-2">{{ mergeError }}</v-alert>
+        </template>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn @click="downloadAudio" :disabled="!hasAudioFile" color="primary" variant="outlined">{{ $t("editTrack.download") }}</v-btn>
-        <v-btn @click="cancel">{{ $t("common.cancel") }}</v-btn>
-        <v-btn v-if="tracksCount > 1" color="red" @click="deleteAudio">{{ $t("common.delete") }}</v-btn>
-        <v-btn color="primary" @click="saveAudio">{{ $t("common.save") }}</v-btn>
+        <v-btn @click="downloadAudio" :disabled="!hasAudioFile || merging" color="primary" variant="outlined">{{ $t("editTrack.download") }}</v-btn>
+        <v-btn :disabled="merging" @click="cancel">{{ $t("common.cancel") }}</v-btn>
+        <v-btn v-if="tracksCount > 1" :disabled="merging" color="red" @click="deleteAudio">{{ $t("common.delete") }}</v-btn>
+        <v-btn color="primary" :disabled="merging" @click="saveAudio">{{ $t("common.save") }}</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -23,6 +48,8 @@
 <script>
 import { projectStore } from "@/store/project";
 import { triggerDownload } from "@/utils/domHelpers";
+import { mergeIntoTrack } from "@/services/AudioTrackEditService";
+import { refreshLinkedLoudnessCurves } from "@/services/PresetLoudnessService";
 
 export default {
   emits: ["close"],
@@ -33,6 +60,8 @@ export default {
   watch: {
     visible(val) {
       this.description = projectStore._audios[this.audioIndex]?projectStore._audios[this.audioIndex].description:'';
+      this.mergeInto = null;
+      this.mergeError = "";
       this.isVisible = val; // Sync prop with local state
     },
     isVisible(val) {
@@ -49,16 +78,53 @@ export default {
       const audio = projectStore._audios[this.audioIndex];
       return audio && (audio.file instanceof Blob || audio.file instanceof File);
     },
+    /** The other tracks this one can be merged into (names are song data: shown as they are). */
+    mergeTargets() {
+      if (!this.hasAudioFile) return [];
+      return projectStore.getAudios()
+        .map((audio, index) => ({ title: audio.description || this.$t("editTrack.fallbackName", { n: index + 1 }), value: index, file: audio.file }))
+        .filter((item) => item.value !== this.audioIndex && item.file instanceof Blob)
+        .map(({ title, value }) => ({ title, value }));
+    },
+    mergeTargetName() {
+      return this.mergeTargets.find((item) => item.value === this.mergeInto)?.title || "";
+    },
   },
   data() {
     return {
       description: "",
       isVisible: this.visible, // Create local visibility state
+      /** "Merge into": the picked track's index, null when none. */
+      mergeInto: null,
+      merging: false,
+      mergeError: "",
     };
   },
   methods: {
     cancel() {
+      if (this.merging) return;
       this.$emit("close");
+    },
+    /** This track's sound goes into the picked track, which keeps its place and name; this track leaves. */
+    async mergeIntoTrack() {
+      if (this.mergeInto === null || this.merging) return;
+      this.merging = true;
+      this.mergeError = "";
+      try {
+        const merged = await mergeIntoTrack({ from: this.audioIndex, into: this.mergeInto });
+        if (!merged) {
+          this.mergeError = this.$t("mergeTracks.changed");
+          return;
+        }
+        // The parts over the picked track now hear both sounds: measure their loudness curves again.
+        refreshLinkedLoudnessCurves();
+        this.$emit("close");
+      } catch (error) {
+        console.error("Merge into a track failed:", error);
+        this.mergeError = `${this.$t("mergeTracks.failed")}: ${error?.message || error}`;
+      } finally {
+        this.merging = false;
+      }
     },
     deleteAudio() {
       const removedIndex = this.audioIndex;
@@ -98,3 +164,9 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.edit-audio__merge {
+  gap: 16px;
+}
+</style>

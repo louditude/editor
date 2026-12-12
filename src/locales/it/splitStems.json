@@ -1,11 +1,16 @@
 {
   "splitStems": {
-    "title": "Separa in stem",
+    "title": "Separa «{track}»",
     "intro": "Separa «{track}» in Drums, Bass, Vocals, Guitar, Piano e Other. Gli stem sostituiscono questa traccia e ogni parte viene collegata al suo stem. L’editor aspetta che siano pronti (puoi interromperlo).",
     "splitGuitars": "Separa le chitarre per parte",
     "splitGuitarsParts": "Separa le chitarre per parte ({parts})",
     "needsTwoGuitars": "Servono almeno due parti di chitarra con note: prima importale ({action}).",
     "start": "Avvia",
-    "thisTrack": "questa traccia"
+    "thisTrack": "questa traccia",
+    "modeStemsHint": "Il modello di stem distingue batteria, basso, voce, chitarra, piano e il resto. Non servono parti.",
+    "modeNotesHint": "Una traccia per ogni parte spuntata, in base alle sue note. Le note devono essere a tempo con la registrazione.",
+    "introTrack": "Gli stem prendono il posto di «{track}»; ogni parte collegata a essa viene collegata al proprio stem. L’editor aspetta che siano pronti (puoi interromperlo).",
+    "result": "Tracce: {tracks}.",
+    "noRoom": "Il gioco riproduce al massimo {max} tracce audio; dopo questa separazione il brano ne avrebbe di più ({count}). Spunta sopra altri strumenti assenti, oppure prima unisci o elimina una traccia."
   }
 }

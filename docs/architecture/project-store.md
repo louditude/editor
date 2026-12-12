@@ -12,7 +12,7 @@ related:
   - formats/sngzip.md
   - flows/sync-points.md
   - flows/export.md
-last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
+last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: Split on any track, Merge into, Move a fragment; part note speed)
 ---
 
 # Project Store & History
@@ -45,6 +45,7 @@ last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 | `_musicXml` | `File` | Deprecated mirror of `_scoreFile` for `.xml`/`.musicxml` |
 | `_songKind` | `"stems"\|"split"\|"single"\|null` | What audio the song was made from (`flows/new-song.md`); manifest `editor.kind` |
 | `_splitSource` | `{ file, songKey, beatsKey, splitGuitars, stemMoves }` \| null | The mix a stem split replaced, kept until the song is closed for "Split again"; never saved |
+| `_audioUndo` | `[{ changes: [{ before: File, after: File }] }]` | Ctrl+Z of the fragment moves (`pushAudioUndo`, `popAudioUndo`, `canUndoAudio`; 20 deep, newest last), cleared by `clear()`; never saved (`architecture/stem-engine.md` § Move a fragment) |
 | `activeAudioID`, `activeInstrumentID` | int \| null | UI selection. `applyProjectObject` sets `-1` when it starts; a track or part picked while the files are still loading is kept and reloaded at the end (`audioRevision`). Until 2026-10-23 loading reset the pick when it ended, leaving the main area empty and a failed waveform |
 | `audioRevision` | int | Bumped when audio files are replaced in place (`applyStemsToProject`), when the active track is deleted (`EditAudio.deleteAudio`: its index may now hold another file) and after a load with a track picked; `AppContent` reloads the waveform on change |
 | `waveformComponent`, `regionsComponent`, `watchLoopComponent` | handles | Destroyed/cleared by `clear()` |
@@ -56,7 +57,7 @@ last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
 |---|---|
 | `addAudio(file, description)` | Append track; clears `_volumes` |
 | `addInstrument(type, notes, sheets, tuning, measures, hz, capo, name, presets, audioIds, sheetInfo)` | Append; deep-copies `notes` into `notes` and `notesOriginal`; `sheetInfo` = `{ sheetLayout, scoreTracks }` from `ScoreService`; **resets sync points** |
-| `updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets, loudnessCurve?, loudnessCurveSource?, loudnessAdjust?)` | Edit dialog save (`hz` passes through unchanged: the part dialog no longer edits it). `loudnessAdjust` is kept as `serializeLoudnessAdjust` gives it: null when it changes nothing, and then not written (`formats/sngzip.md` § loudnessAdjust) |
+| `updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets, loudnessCurve?, loudnessCurveSource?, loudnessAdjust?, noteSpeed?)` | Edit dialog save (`hz` passes through unchanged: the part dialog no longer edits it). `loudnessAdjust` is kept as `serializeLoudnessAdjust` gives it: null when it changes nothing, and then not written (`formats/sngzip.md` § loudnessAdjust). `noteSpeed` is kept as `normalizeNoteSpeed` gives it (1 when missing, also on load) and written only when not 1 (`serializeNoteSpeed`, `formats/sngzip.md` § instruments) |
 | `getSongA4()` / `setSongA4(hz)` | The song's A4 (game ADR 0088): the first guitar / bass part off 440, else any part off 440, else 440; `setSongA4` writes `clampSongA4(hz)` (`src/constants/songPitch.js`: two decimals, kept in 220–880 Hz, the game's tape range, no other limit) to every part. Song info (`EditProject.vue`) reads and writes it. `addInstrument` gives a part that comes at 440 the song's A4 |
 | `setPresetLoudness(index, values)` | Sets each preset's `loudness` (finite number) or removes it; called at save by `refreshPresetLoudness` (`formats/sngzip.md`) |
 | `remapAudioIds(map, changed)` | Audio tracks merged or split (`src/services/AudioTrackEditService.js`, 2026-11-12): moves every index reference with `map(old) → new indices` (`[]` = gone): parts' `audioIds` (deduplicated) and loudness curve sources, lyrics `audioIds`, light blocks that follow a track (`remapLightAudioIds`: the first new index, else `"0"`), the active track. A part over a `changed` track loses its curve source, so `refreshLinkedLoudnessCurves()` measures it again (the index alone may stay while the sound behind it changed) |

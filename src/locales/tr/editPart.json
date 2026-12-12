@@ -48,6 +48,8 @@
     "levelLufs": "{value} LUFS",
     "manualMix": "Manuel seviyenin payı",
     "levelPercent": "%{value}",
+    "noteSpeed": "3D'de nota hızı",
+    "noteSpeedHelp": "Notaların oyunun 3D görünümünde ne kadar hızlı geldiği; oyuncunun kendi Nota Hızı ayarıyla çarpılır. Görünümün uzunluğu değişmez, bu yüzden daha hızlı notalar daha geç görünür. %100 = her zamanki gibi.",
     "levelExplained": "Oyunda partisyon şu seviyeyi hedefler: (1 − pay) × (olağan seviyesi + kaydırma) + pay × manuel seviye; pay yalnızca Manuel seviye açıkken sayılır. Mavi = kaydırmalı eğri, turuncu = manuel seviye, beyaz = miks.",
     "confirmDelete": "Bu partisyon silinsin mi?",
     "confirmRemoveScore": "Yüklenen nota dosyası da kaldırılsın mı?",

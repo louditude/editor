@@ -23,7 +23,7 @@ related:
   - integration/game-contract.md
   - architecture/project-store.md
   - reference/chord-names.md
-last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
+last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-11-20 @ 9147859 (+ uncommitted; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114; the save warns about notes and lyrics before 0:00 (beats there are the score's empty lead-in bars, allowed), game T-355)
 ---
 
 # Save / Open a Project (.sngzip)

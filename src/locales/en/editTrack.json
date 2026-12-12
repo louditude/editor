@@ -3,6 +3,9 @@
     "title": "Audio track",
     "trackName": "Track name",
     "download": "Download",
-    "fallbackName": "Audio {n}"
+    "fallbackName": "Audio {n}",
+    "mergeInto": "Merge into track",
+    "merge": "Merge",
+    "mergeHint": "This track's sound is added to “{track}”, which keeps its name and place, and this track goes away. Parts and lyrics that played over it now play over “{track}”. A merge cannot be undone."
   }
 }

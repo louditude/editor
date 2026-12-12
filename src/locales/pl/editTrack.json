@@ -3,6 +3,9 @@
     "title": "Ścieżka audio",
     "trackName": "Nazwa ścieżki",
     "download": "Pobierz",
-    "fallbackName": "Audio {n}"
+    "fallbackName": "Audio {n}",
+    "mergeInto": "Scal ze ścieżką",
+    "merge": "Scal",
+    "mergeHint": "Dźwięk tej ścieżki trafia do „{track}”, która zachowuje nazwę i miejsce, a ta ścieżka znika. Partie i tekst przypisane do niej są teraz przypisane do „{track}”. Scalenia nie można cofnąć."
   }
 }

@@ -48,6 +48,8 @@
     "levelLufs": "{value} LUFS",
     "manualMix": "Share of the manual level",
     "levelPercent": "{value} %",
+    "noteSpeed": "Note speed in 3D",
+    "noteSpeedHelp": "How fast the notes fly in the game's 3D view, multiplied by the player's own Note Speed setting. The view keeps its length, so faster notes show up later. 100 % = as usual.",
     "levelExplained": "In the game the part aims at (1 − share) × (its usual level + offset) + share × manual level; the share counts only while Manual level is on. Blue = curve with the offset, orange = manual level, white = the mix.",
     "confirmDelete": "Delete this part?",
     "confirmRemoveScore": "Remove the loaded score file as well?",

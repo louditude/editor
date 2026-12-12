@@ -11,6 +11,7 @@ import { applyChosenHands, assignTrackHands, finalizeHands } from '@/services/pi
 import { projectStore } from '@/store/project';
 import { renderSheetBrowser } from './sheet/sheetRenderBrowser.js';
 import { buildSheetLayout } from './sheet/sheetLayout.js';
+import { applySheetLyrics } from './sheet/sheetLyrics.js';
 import { isStringInstrumentType } from '@/constants/instrumentTypes';
 import { t } from '@/i18n/t';
 
@@ -55,7 +56,7 @@ export class ScoreService {
    *   (`capo`: the staff's capo; alphaTab keeps the open strings in `tuning` and the capo in the notes' pitches)
    */
   async calculateData(source, trackID, instrumentType, options = {}) {
-    const { useLoadedScore = false } = options;
+    const { useLoadedScore = false, sheetLyrics = null } = options;
 
     try {
       if (!useLoadedScore) {
@@ -105,7 +106,7 @@ export class ScoreService {
       // Sheet pages + sheet layout (only this track is drawn).
       // scoreTracks is recorded only when the whole score is loaded, so the index is the file's.
       const trackIndex = scoreTracks.indexOf(track);
-      const sheet = await this.renderSheet(score, [trackIndex], instrumentType, tickCache);
+      const sheet = await this.renderSheet(score, [trackIndex], instrumentType, tickCache, { lyrics: sheetLyrics });
 
       return {
         notes,
@@ -134,13 +135,22 @@ export class ScoreService {
    * @param {number[]} trackIndexes - indices into score.tracks, in display order
    * @param {number} instrumentType - 0 = Piano, 1 = Guitar, 2 = Bass
    * @param {object} tickCache
+   * @param {{ lyrics?: Array<object>|null }} [options] - `lyrics`: sheetLyricSyllables() of the song, drawn with
+   *   the notes for the render only (sheet/sheetLyrics.js)
    * @returns {Promise<{sheets: Array<{image: Blob, width: number, height: number}>, sheetLayout: object}>}
    */
-  async renderSheet(score, trackIndexes, instrumentType, tickCache) {
+  async renderSheet(score, trackIndexes, instrumentType, tickCache, { lyrics = null } = {}) {
     const musicFontFamily = this.loader.getApi()?.settings?.display?.resources?.smuflFontFamilyName;
-    const { sheets, boundsLookup } = await renderSheetBrowser(score, trackIndexes, instrumentType, musicFontFamily);
-    const sheetLayout = buildSheetLayout(score, trackIndexes, tickCache, boundsLookup,
-      (tick, cache) => this.extractor.ticksToSeconds(tick, cache));
+    const ticksToSeconds = (tick, cache) => this.extractor.ticksToSeconds(tick, cache);
+    const lyricsOnSheet = applySheetLyrics(score, trackIndexes, instrumentType, lyrics, tickCache, ticksToSeconds);
+    let rendered;
+    try {
+      rendered = await renderSheetBrowser(score, trackIndexes, instrumentType, musicFontFamily);
+    } finally {
+      lyricsOnSheet.restore();
+    }
+    const { sheets, boundsLookup } = rendered;
+    const sheetLayout = buildSheetLayout(score, trackIndexes, tickCache, boundsLookup, ticksToSeconds);
     return { sheets, sheetLayout };
   }
 
@@ -155,12 +165,13 @@ export class ScoreService {
    *
    * @param {number[]} trackIDs - score track indices, in display order
    * @param {number} instrumentType - 0 = Piano, 1 = Guitar, 2 = Bass
-   * @param {{ trackHands?: Array<string|null> }} [options] - `trackHands`: the hand the author picked per track
-   *   ("R" / "L" / null, same order as `trackIDs`; the Songsterr import); without it the hands come from the
-   *   track names, else the tracks' pitch (assignTrackHands)
+   * @param {{ trackHands?: Array<string|null>, sheetLyrics?: Array<object>|null }} [options] - `trackHands`: the hand
+   *   the author picked per track ("R" / "L" / null, same order as `trackIDs`; the Songsterr import); without it the
+   *   hands come from the track names, else the tracks' pitch (assignTrackHands). `sheetLyrics`: drawn on the sheet
+   *   (renderSheet)
    * @returns {Promise<object>} notes, sheets, sheetLayout, scoreTracks, tuning, capo, measures, beats
    */
-  async calculateMergedData(trackIDs, instrumentType, { trackHands } = {}) {
+  async calculateMergedData(trackIDs, instrumentType, { trackHands, sheetLyrics = null } = {}) {
     const api = this.loader.getApi();
     const score = this.loader.getScore();
     const tickCache = api?.tickCache;
@@ -191,7 +202,7 @@ export class ScoreService {
 
     const measures = this.extractor.extractMeasures(score, tickCache);
     const beats = this.extractor.extractBeats(score, tickCache);
-    const sheet = await this.renderSheet(score, trackIDs, instrumentType, tickCache);
+    const sheet = await this.renderSheet(score, trackIDs, instrumentType, tickCache, { lyrics: sheetLyrics });
 
     return {
       notes,

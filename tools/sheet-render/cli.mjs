@@ -15,7 +15,8 @@
  * career data keep working. With --backup the original is copied there first.
  *
  * The score tracks of an arrangement come from `scoreTracks` when the manifest
- * has it, otherwise from the notes (detectScoreTracks).
+ * has it, otherwise from the notes (detectScoreTracks). Score-timed lyrics in
+ * lyrics.json (a Songsterr import's) are drawn on every sheet (sheetLyrics.js).
  */
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -26,6 +27,7 @@ import { loadScoreHeadless } from '../../src/songsterr/convert.js';
 import { ScoreDataExtractor } from '../../src/services/ScoreDataExtractor.js';
 import { renderSheetNode } from '../../src/services/sheet/sheetRenderNode.js';
 import { rebuildArrangementSheet } from '../../src/services/sheet/sheetRebuild.js';
+import { sheetLyricSyllables } from '../../src/services/sheet/sheetLyrics.js';
 
 const SCORE_FILE_PATTERN = /\.(gp|gp3|gp4|gp5|gpx|xml|musicxml|mxl)$/i;
 const ALIASES_NOTE = 'Old song hash (MD5 of the .sngzip) -> new one after a tool rewrote the file '
@@ -74,6 +76,13 @@ async function processSong(filePath, options, extractor) {
 
   const { score, tickCache } = loadScoreHeadless(await zip.file(scoreName).async('uint8array'));
   const ticksToSeconds = (tick, cache) => extractor.ticksToSeconds(tick, cache);
+  const lyricsFile = zip.file('lyrics.json');
+  let lyrics = [];
+  try {
+    lyrics = lyricsFile ? sheetLyricSyllables(JSON.parse(await lyricsFile.async('string'))) : [];
+  } catch (error) {
+    console.warn(`  lyrics.json unreadable, sheets without lyrics: ${error?.message ?? error}`);
+  }
   const reports = [];
 
   for (let i = 0; i < (manifest.instruments || []).length; i++) {
@@ -89,6 +98,7 @@ async function processSong(filePath, options, extractor) {
       instrument,
       notes: payload.notes,
       render: renderSheetNode,
+      lyrics,
     });
     reports.push({ index: i, name: instrument.name, ...result.report });
     if (!result.sheets) continue;

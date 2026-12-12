@@ -1,11 +1,16 @@
 {
   "splitStems": {
-    "title": "分離音軌",
+    "title": "分離「{track}」",
     "intro": "將「{track}」分離成 Drums、Bass、Vocals、Guitar、Piano 和 Other。這些分軌會取代這條音軌，每個聲部都會指向自己的分軌。編輯器會等到它們完成（您可以停止）。",
     "splitGuitars": "依聲部分離吉他",
     "splitGuitarsParts": "依聲部分離吉他（{parts}）",
     "needsTwoGuitars": "需要兩個以上有音符的吉他聲部：請先匯入（{action}）。",
     "start": "開始",
-    "thisTrack": "這條音軌"
+    "thisTrack": "這條音軌",
+    "modeStemsHint": "分軌模型能分辨鼓、貝斯、人聲、吉他、鋼琴和其餘聲音。不需要聲部。",
+    "modeNotesHint": "依勾選聲部的音符，每個聲部一條音軌。音符需要與錄音對齊。",
+    "introTrack": "分軌會取代「{track}」，原本指向它的每個聲部都會改為指向自己的分軌。編輯器會等到它們完成（您可以停止）。",
+    "result": "音軌：{tracks}。",
+    "noRoom": "遊戲最多播放 {max} 條音軌；這樣分離後歌曲的音軌會更多（{count}）。請在上方再勾選一些不存在的樂器，或先合併或刪除音軌。"
   }
 }

@@ -32,6 +32,8 @@ export function resolveInstrumentTypeFromTrack(track, fallbackName = "") {
  *
  * `trackHands` ("R" / "L" / null per entry of `trackIndexes`): the hands the author picked for a keys part made of
  * several tracks (the Songsterr dialog); without it they come from the track names or the pitch.
+ *
+ * `sheetLyrics` (sheetLyricSyllables() of the song, the Songsterr import): drawn on the part's sheet with the notes.
  */
 export async function importTrackToProject({
   source,
@@ -45,6 +47,7 @@ export async function importTrackToProject({
   hz = 440,
   audioIds = [],
   useLoadedScore = false,
+  sheetLyrics = null,
 }) {
   const isMerged = Array.isArray(trackIndexes) && trackIndexes.length > 1;
   if (isMerged && !useLoadedScore) {
@@ -52,9 +55,13 @@ export async function importTrackToProject({
   }
 
   const result = isMerged
-    ? await scoreService.calculateMergedData(trackIndexes, instrumentType, { trackHands: Array.isArray(trackHands) ? trackHands : undefined })
+    ? await scoreService.calculateMergedData(trackIndexes, instrumentType, {
+        trackHands: Array.isArray(trackHands) ? trackHands : undefined,
+        sheetLyrics,
+      })
     : await scoreService.calculateData(source, trackIndex, instrumentType, {
         useLoadedScore,
+        sheetLyrics,
       });
   // A drum staff may still carry a default string tuning; drums have none.
   let tuning = Array.isArray(result?.tuning) && instrumentType !== INSTRUMENT_TYPE.DRUMS ? result.tuning : [];

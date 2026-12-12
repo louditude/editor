@@ -3,6 +3,9 @@
     "title": "오디오 트랙",
     "trackName": "트랙 이름",
     "download": "다운로드",
-    "fallbackName": "오디오 {n}"
+    "fallbackName": "오디오 {n}",
+    "mergeInto": "합칠 트랙",
+    "merge": "합치기",
+    "mergeHint": "이 트랙의 소리가 “{track}” 트랙에 더해지고 (이름과 위치는 그대로), 이 트랙은 없어집니다. 이 트랙에 연결된 파트와 가사는 “{track}” 트랙에 연결됩니다. 합친 뒤에는 되돌릴 수 없습니다."
   }
 }

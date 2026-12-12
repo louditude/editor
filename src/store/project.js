@@ -4,6 +4,7 @@ import { INSTRUMENT_TYPE, INSTRUMENT_TYPE_NAME } from "@/constants/instrumentTyp
 import { STANDARD_A4, clampSongA4 } from "@/constants/songPitch";
 import { hasBothHands, splitHandsByPitch, swapHands } from "@/services/pianoPart/hands";
 import { serializeLoudnessAdjust } from "@/utils/loudnessAdjust";
+import { normalizeNoteSpeed, serializeNoteSpeed } from "@/utils/noteSpeed";
 import { LIGHT_CHANNELS, createDefaultLights, normalizeLights, remapLightAudioIds } from "@/utils/lights";
 import { mapLightTimes, mapPresetTimes, unsyncMap } from "@/utils/songSections";
 import { LYRICS_FILENAME, normalizeLyrics, normalizeLyricsTrack, resetLyricsToOriginal } from "@/services/LyricsService";
@@ -183,6 +184,11 @@ export const projectStore =
              * beatsKey, splitGuitars, stemMoves }. A sync change after a guitar split offers to split again.
              */
             _splitSource: null,
+            /**
+             * Undo of the fragment moves (AudioTrackEditService.moveAudioFragment), newest last, kept until the song is
+             * closed (never saved): [{ changes: [{ before: File, after: File }] }].
+             */
+            _audioUndo: [],
 
             //components
             waveformComponent: null, // Waveform
@@ -271,6 +277,17 @@ export const projectStore =
             },
             setSplitSource(source) {
                 this._splitSource = source && source.file instanceof Blob ? source : null;
+            },
+            /** Remembers an audio edit for Ctrl+Z; the oldest goes past `limit` (each keeps its old files in memory). */
+            pushAudioUndo(entry, limit = 20) {
+                this._audioUndo.push(entry);
+                if (this._audioUndo.length > limit) this._audioUndo.splice(0, this._audioUndo.length - limit);
+            },
+            popAudioUndo() {
+                return this._audioUndo.pop() || null;
+            },
+            canUndoAudio() {
+                return this._audioUndo.length > 0;
             },
 
             getMetaSnapshot() {
@@ -418,7 +435,7 @@ export const projectStore =
                 });
                 return value;
             },
-            updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets = [], loudnessCurve = undefined, loudnessCurveSource = undefined, loudnessAdjust = undefined) {
+            updateInstrument(index, name, difficulty, audioIds, tuning, hz, capo, presets = [], loudnessCurve = undefined, loudnessCurveSource = undefined, loudnessAdjust = undefined, noteSpeed = undefined) {
                 this._instruments[index].name = name;
                 this._instruments[index].difficulty = difficulty;
                 this._instruments[index].audioIds = normalizeAudioIdArray(
@@ -436,6 +453,9 @@ export const projectStore =
                 }
                 if (loudnessAdjust !== undefined) {
                     this._instruments[index].loudnessAdjust = serializeLoudnessAdjust(loudnessAdjust);
+                }
+                if (noteSpeed !== undefined) {
+                    this._instruments[index].noteSpeed = normalizeNoteSpeed(noteSpeed);
                 }
             },
             /** A part's presets with new switch times (the preset lane, a sync-point move). Normalized. */
@@ -659,6 +679,8 @@ export const projectStore =
                             loudnessCurveSource: Array.isArray(instrument.loudnessCurveSource) ? instrument.loudnessCurveSource : [],
                             // The part's hand adjustment of the game's leveling target; left out when it changes nothing.
                             ...(serializeLoudnessAdjust(instrument.loudnessAdjust) ? { loudnessAdjust: serializeLoudnessAdjust(instrument.loudnessAdjust) } : {}),
+                            // The part's note speed on the game's 3D highway (game ADR 0121); left out at 100 %.
+                            ...serializeNoteSpeed(instrument.noteSpeed),
                             presets: clonePresetList(instrument.presets),
                             // Editor-only: score tracks the part was made from (tools/sheet-render re-renders from them).
                             ...(Array.isArray(instrument.scoreTracks) && instrument.scoreTracks.length
@@ -740,6 +762,7 @@ export const projectStore =
                         loudnessCurve: value.loudnessCurve || null,
                         loudnessCurveSource: Array.isArray(value.loudnessCurveSource) ? value.loudnessCurveSource : [],
                         loudnessAdjust: serializeLoudnessAdjust(value.loudnessAdjust),
+                        noteSpeed: normalizeNoteSpeed(value.noteSpeed),
                         presets: normalizePresetList(value.presets),
                         //sheet: sheetBlob,
                         notes: trackJson.notes || [],
@@ -834,6 +857,7 @@ export const projectStore =
                 this._previewAudio = null;
                 this._songKind = null;
                 this._splitSource = null;
+                this._audioUndo = [];
 
                 if(this.watchLoopComponent) {
                     clearInterval(this.watchLoopComponent);

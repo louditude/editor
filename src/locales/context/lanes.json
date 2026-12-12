@@ -27,6 +27,17 @@
     "lyricsSubtitle": "Second line of a lyrics lane (210 px wide): number of lyric lines.",
     "editLyrics": "Tooltip of the pencil button on a lyrics lane.",
     "splitByNotes": "Small button on the active audio track's lane: splits that track into one track per playable part, using the parts' notes. Keep short.",
-    "mergeTracks": "Small button on the active audio track's lane: opens a dialog that mixes several audio tracks into one. Keep short."
+    "mergeTracks": "Small button on the active audio track's lane: opens a dialog that mixes several audio tracks into one. Keep short.",
+    "split": "Button on the active audio lane: opens the dialog that splits the track (into stems or by the parts' notes). Keep short.",
+    "fragment": {
+      "hint": "Small hint under the active audio lane's buttons. Shift + drag (mouse) on the waveform selects a time range.",
+      "moveTo": "Button on the bar over a selected fragment of the waveform; opens a list of the other audio tracks. Keep short.",
+      "clear": "Tooltip of the close icon on that bar.",
+      "moved": "Notice after the move. {track} is the audio track's name (song data). Ctrl+Z / Cmd+Z are the Windows / Mac shortcuts.",
+      "changed": "A track was deleted or replaced while the audio was being processed.",
+      "failed": "{error} is a technical message (English).",
+      "undone": "Notice after Ctrl+Z.",
+      "undoChanged": "Notice when Ctrl+Z cannot restore the tracks."
+    }
   }
 }

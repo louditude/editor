@@ -1,11 +1,16 @@
 {
   "splitStems": {
-    "title": "Split into stems",
+    "title": "Split “{track}”",
     "intro": "Splits “{track}” into Drums, Bass, Vocals, Guitar, Piano and Other. The stems replace this track and every part is pointed at its stem. The editor waits until they are ready (you can stop it).",
     "splitGuitars": "Split guitars by part",
     "splitGuitarsParts": "Split guitars by part ({parts})",
     "needsTwoGuitars": "Needs two or more guitar parts with notes: import them first ({action}).",
     "start": "Start",
-    "thisTrack": "this track"
+    "thisTrack": "this track",
+    "modeStemsHint": "The stem model hears drums, bass, vocals, guitar, piano and the rest. No parts needed.",
+    "modeNotesHint": "One track per ticked part, from the parts' notes. The notes must be in time with the recording.",
+    "introTrack": "The stems take the place of “{track}”; each part that played over it now plays over its own stem. The editor waits until they are ready (you can stop it).",
+    "result": "Tracks: {tracks}.",
+    "noRoom": "The game plays at most {max} audio tracks; after this split the song would have more ({count}). Tick more instruments above as not there, or merge or delete a track first."
   }
 }

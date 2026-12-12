@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - architecture/project-store.md
   - getting-started.md
-last_verified: 2026-11-22 @ 7926d63 (+ uncommitted: Light names no other product, Import CDLC and Import Online cards, game ADR 0117)
+last_verified: 2026-12-08 @ 16f0e8f (+ uncommitted: edition name on the start page)
 ---
 
 # Process Model, Editions & Platform Adapters
@@ -43,6 +43,7 @@ The editor is one Vue 3 + Vuetify 3 single-page app built in two **editions** fr
 | Symbol | File | Role |
 |---|---|---|
 | `EDITION`, `isFullEdition`, `isLightEdition` | `src/platform/edition.js` | `'full'` iff `process.env.VUE_APP_EDITION === 'full'` (build-time), else `'light'` |
+| `EDITION_NAME` | `src/platform/edition.js` | `'Full'` / `'Light'`, shown on the start page next to "Song editor"; a product name, not translated |
 | `initPlatform`, `getPlatform`, `PLATFORM_KEY` | `src/platform/registry.js` | Creates the adapter set once; `getPlatform()` throws if not initialized |
 | `installPlatformOnApp`, `usePlatform` | `src/platform/index.js`, `usePlatform.js` | Exposes adapters as `this.$platform` and via `inject` |
 | `PlatformAdapters` (JSDoc) | `src/platform/types.js` | `{ stemEngine, bulkQueue, fs, psarcImport }` |

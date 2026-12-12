@@ -1,3 +1,4 @@
+/* global globalThis */
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rmdir, unlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

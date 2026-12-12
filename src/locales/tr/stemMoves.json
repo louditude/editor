@@ -1,10 +1,12 @@
 {
   "stemMoves": {
-    "hint": "Ayırma bir enstrümanı başka biriyle karıştırabilir. Şarkıda olmayanı işaretleyin: ona kanal verilmez ve sesi seçtiğiniz yere gider.",
+    "hint": "Ayırma bir enstrümanı başka biriyle karıştırabilir. Olmayanı ya da ayrı kanal olarak istemediğinizi işaretleyin: ona kanal verilmez ve sesi seçtiğiniz yere gider. Other her zaman kalır: vokali çıkarmak için vokal dışındaki her şeyi işaretleyin.",
     "no": {
-      "guitar": "Bu şarkıda gitar yok",
-      "bass": "Bu şarkıda bas yok",
-      "piano": "Bu şarkıda piyano yok"
+      "drums": "Davul yok",
+      "bass": "Bas yok",
+      "vocals": "Vokal yok",
+      "guitar": "Gitar yok",
+      "piano": "Piyano yok"
     },
     "moveTo": "Sesini şuraya taşı"
   }

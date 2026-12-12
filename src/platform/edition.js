@@ -12,3 +12,9 @@ export function isFullEdition() {
 export function isLightEdition() {
   return EDITION === 'light'
 }
+
+/**
+ * The edition's name on screen (the start page). A product name: kept in Latin in every language,
+ * like "Full version only" / "the Light version" in the locales.
+ */
+export const EDITION_NAME = EDITION === 'full' ? 'Full' : 'Light'

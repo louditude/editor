@@ -66,6 +66,7 @@
       "saving": "Saving the new tracks",
       "added": "“{track}” is split into: {names}.",
       "dropped": "The split of “{track}” was dropped: the track is no longer in the song."
-    }
+    },
+    "runningTrack": "Splitting “{track}” into stems"
   }
 }

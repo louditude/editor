@@ -10,6 +10,7 @@ import { makeAutoPreview } from "@/services/PreviewService";
 import { buildSongsterrPresets } from "@/songsterr/tones";
 import { refreshSongLength } from "@/services/SongLengthService";
 import { songsterrLyricsTrack } from "@/songsterr/lyrics";
+import { sheetLyricSyllables } from "@/services/sheet/sheetLyrics";
 import { INSTRUMENT_TYPE, isStringInstrumentType } from "@/constants/instrumentTypes";
 import { applyImportChords } from "@/services/chords/ProjectChordService";
 import { t } from "@/i18n/t";
@@ -42,27 +43,26 @@ async function applyAutoPreview(audioFiles, durationSeconds) {
 
 /**
  * Lyrics track from the syllables the main process read off the vocal track
- * (src/songsterr/lyrics.js). Never fails the import.
+ * (src/songsterr/lyrics.js), or null. Never fails the import.
  *
  * @param {object|null} lyrics - prepared.lyrics
  * @param {number[]} scoreBarStarts - bar starts before sync
  * @param {number[]} recordingBarStarts - prepared.measureStarts
  * @param {number[]} audioIds
  */
-function addSongsterrLyrics(lyrics, scoreBarStarts, recordingBarStarts, audioIds) {
-  if (!lyrics?.syllables?.length) return;
+function songsterrLyricsTrackOf(lyrics, scoreBarStarts, recordingBarStarts, audioIds) {
+  if (!lyrics?.syllables?.length) return null;
   try {
-    const track = songsterrLyricsTrack({
+    return songsterrLyricsTrack({
       name: lyrics.name,
       syllables: lyrics.syllables,
       scoreBarStarts,
       recordingBarStarts,
       audioIds,
     });
-    projectStore.addLyricsTrack(track);
-    console.log("[songsterr-import] lyrics", { track: lyrics.name, lines: track.lines.length });
   } catch (error) {
     console.warn("[songsterr-import] lyrics skipped:", error);
+    return null;
   }
 }
 
@@ -177,6 +177,7 @@ export async function importSongsterr({
   const scoreIndexByPartId = new Map((prepared.tracks || []).map((track) => [track.partId, track.scoreIndex]));
   const trackByPartId = new Map((prepared.tracks || []).map((track) => [track.partId, track]));
   let chords = null;
+  let lyricsTrack = null;
 
   try {
     // Load once with every track, so merged parts can render several at a time.
@@ -195,6 +196,14 @@ export async function importSongsterr({
     );
     chords = chordPass.summary;
     if (chordPass.scoreFile) projectStore.setScoreFile(chordPass.scoreFile, "score.gp");
+
+    // The lyrics before the parts too: every part's sheet shows them with its notes
+    // (src/services/sheet/sheetLyrics.js). Bar starts on the score's own tempo, before the bars are warped.
+    const loadedScoreBarStarts = scoreService.extractor
+      .extractBeats(scoreService.loader.getScore(), scoreService.loader.getApi()?.tickCache)
+      .map((bar) => Number(bar?.data?.[0]));
+    lyricsTrack = songsterrLyricsTrackOf(prepared.lyrics, loadedScoreBarStarts, prepared.measureStarts, []);
+    const sheetLyrics = lyricsTrack ? sheetLyricSyllables({ tracks: [lyricsTrack] }) : null;
 
     for (const [index, part] of parts.entries()) {
       onProgress(t("songsterr.progress.part", { index: index + 1, count: parts.length, name: part.label }));
@@ -226,6 +235,7 @@ export async function importSongsterr({
         presets,
         audioIds: [],
         useLoadedScore: true,
+        sheetLyrics,
       });
 
       // Keyboards and drums have no strings; alphaTab reports a made-up guitar tuning.
@@ -237,9 +247,6 @@ export async function importSongsterr({
     scoreService.loader.clear();
   }
 
-  // Bar starts on the score's own tempo, before the bars are warped.
-  const scoreBarStarts = (projectStore.getBeats() || []).map((bar) => Number(bar?.data?.[0]));
-
   onProgress(t("songsterr.progress.fittingBars"));
   const { beats: nextBeats, syncPoints } = computeSyncPoints({
     beats: projectStore.getBeats(),
@@ -249,7 +256,10 @@ export async function importSongsterr({
   projectStore.setBeats(nextBeats);
   projectStore.setMultiSyncPoints(syncPoints);
 
-  addSongsterrLyrics(prepared.lyrics, scoreBarStarts, prepared.measureStarts, []);
+  if (lyricsTrack) {
+    projectStore.addLyricsTrack(lyricsTrack);
+    console.log("[songsterr-import] lyrics", { track: lyricsTrack.name, lines: lyricsTrack.lines.length });
+  }
 
   // The lights cut at the song's sections, primary and secondary swapped in a chorus (owner, 2026-11-14)
   const sections = songSections(projectStore.getInstruments());

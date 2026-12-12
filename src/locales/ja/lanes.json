@@ -27,6 +27,17 @@
     "lyricsSubtitle": "{count} 行",
     "editLyrics": "歌詞を編集する",
     "splitByNotes": "ノートで分割",
-    "mergeTracks": "トラックを結合"
+    "mergeTracks": "トラックを結合",
+    "split": "分割",
+    "fragment": {
+      "hint": "波形上で Shift + ドラッグ：範囲を選んで、その音を別のトラックへ移動します。",
+      "moveTo": "移動先",
+      "clear": "選択を解除",
+      "moved": "範囲の音を「{track}」に移動しました。Ctrl+Z（Cmd+Z）で元に戻せます。",
+      "changed": "移動中にトラックが変更されたため、何も移動されませんでした。",
+      "failed": "範囲を移動できませんでした：{error}",
+      "undone": "範囲の移動を元に戻しました。",
+      "undoChanged": "元に戻せません：移動後にトラックが変更されています。"
+    }
   }
 }

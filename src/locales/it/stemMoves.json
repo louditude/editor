@@ -1,10 +1,12 @@
 {
   "stemMoves": {
-    "hint": "La separazione può scambiare uno strumento per un altro. Spunta ciò che il brano non ha: non riceve una traccia e il suo suono va dove scegli tu.",
+    "hint": "La separazione può scambiare uno strumento per un altro. Spunta ciò che manca o che non ti serve come traccia: non riceve una traccia e il suo suono va dove scegli tu. Other resta sempre: spunta tutto tranne la voce per estrarre la voce.",
     "no": {
-      "guitar": "Questo brano non ha chitarra",
-      "bass": "Questo brano non ha basso",
-      "piano": "Questo brano non ha piano"
+      "drums": "Senza batteria",
+      "bass": "Senza basso",
+      "vocals": "Senza voce",
+      "guitar": "Senza chitarra",
+      "piano": "Senza piano"
     },
     "moveTo": "Sposta il suono in"
   }

@@ -1,11 +1,14 @@
 import { projectStore } from "@/store/project";
-import { STEM_AUDIO_ROLE_ORDER } from "@/constants/stemAudio";
+import { STEM_AUDIO_ROLE_ORDER, STEM_ENGINE_NAMES, STEM_VOCALS, resolveStemAudioIndexForInstrument } from "@/constants/stemAudio";
 import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { moveFragmentChannels } from "@/utils/fragmentMove";
+import { t } from "@/i18n/t";
 
 /**
- * Merging audio tracks and splitting one track by the parts' notes (owner 2026-11-12: a split that went wrong is
- * merged back, a track that holds two instruments is split by their notes). docs/architecture/stem-engine.md
- * § Merge tracks and § Split by notes.
+ * Merging audio tracks, splitting one track (by the parts' notes or into stems) and moving a fragment's sound from one
+ * track to another (owner 2026-11-12: a split that went wrong is merged back, a track that holds two instruments is
+ * split by their notes; 2026-12-06: any track into stems, merge into a picked track, move a fragment by hand).
+ * docs/architecture/stem-engine.md § Merge tracks, § Split by notes, § Split a track into stems, § Move a fragment.
  *
  * Every part, lyrics track and light cue points at tracks by index (`audioIds`, `audio_channel`), and the game mutes
  * a part's tracks while it is played, so both edits move those references (projectStore.remapAudioIds): a part that
@@ -84,20 +87,23 @@ export function mergeEffects(indexes) {
 }
 
 /**
- * Puts a merged track in place of the tracks it was made from: it takes the first one's place, the others leave,
- * and every reference follows (projectStore.remapAudioIds). Sync, so it can be tested without Web Audio.
+ * Puts a merged track in place of the tracks it was made from: it takes the first one's place (or that of `into`, a
+ * merge into a picked track), the others leave, and every reference follows (projectStore.remapAudioIds). Sync, so it
+ * can be tested without Web Audio.
  *
- * @param {{ indexes: number[], name: string, file: File }} params
+ * @param {{ indexes: number[], name: string, file: File, into?: number }} params
  * @returns {boolean} false when fewer than two of the tracks are still in the project
  */
-export function applyMergedTrack({ indexes, name, file }) {
+export function applyMergedTrack({ indexes, name, file, into }) {
   const merged = trackIndexes(indexes);
   if (merged.length < 2 || !(file instanceof Blob)) return false;
-  const target = merged[0];
-  const gone = merged.slice(1);
+  const keep = merged.includes(Number(into)) ? Number(into) : merged[0];
+  const gone = merged.filter((index) => index !== keep);
+  // Where the kept track ends up once the tracks before it have left.
+  const target = keep - gone.filter((index) => index < keep).length;
   const mergedSet = new Set(merged);
 
-  projectStore._audios[target] = { file, description: String(name || "").trim() || defaultMergedName(merged.map((i) => projectStore._audios[i]?.description), mergedPartTypes(merged)) };
+  projectStore._audios[keep] = { file, description: String(name || "").trim() || defaultMergedName(merged.map((i) => projectStore._audios[i]?.description), mergedPartTypes(merged)) };
   for (const index of [...gone].reverse()) projectStore._audios.splice(index, 1);
 
   projectStore.remapAudioIds(
@@ -129,6 +135,32 @@ export async function mergeAudioTracks({ indexes, name }) {
   if (now.some((index) => index < 0)) return false;
   const file = new File([wav], `merged_${fileSafe(name)}.wav`, { type: "audio/wav" });
   return applyMergedTrack({ indexes: now, name, file });
+}
+
+/**
+ * "Merge into" of the audio track dialog (owner 2026-12-06): the track's sound is added to the picked track, which
+ * keeps its place and name; the track leaves and its parts, lyrics and light cues follow the picked one.
+ *
+ * @param {{ from: number, into: number }} params track indices
+ * @returns {Promise<boolean>} whether the project changed
+ */
+export async function mergeIntoTrack({ from, into }) {
+  const audios = projectStore.getAudios();
+  const source = audios[from]?.file;
+  const target = audios[into]?.file;
+  if (from === into || !(source instanceof Blob) || !(target instanceof Blob)) return false;
+  const name = audios[into].description || "";
+
+  const { mixAudioFilesToWav } = await import("@/utils/previewAudio");
+  const wav = await mixAudioFilesToWav([target, source], { sampleRate: 48000 });
+
+  const now = [source, target].map((file) => projectStore.getAudios().findIndex((audio) => audio.file === file));
+  if (now.some((index) => index < 0)) return false;
+  const file = new File([wav], `merged_${fileSafe(name || "track")}.wav`, { type: "audio/wav" });
+  if (!applyMergedTrack({ indexes: now, name, file, into: now[1] })) return false;
+  // The picked track keeps its name as it was, also an empty one (the lanes show "Audio N" for it).
+  projectStore.getAudios()[now[1] - (now[0] < now[1] ? 1 : 0)].description = name;
+  return true;
 }
 
 /**
@@ -214,4 +246,151 @@ export function applyPartSplit({ sourceFile, tracks, remainder = null, partInstr
   projectStore.clearVolumes();
   projectStore.audioRevision++;
   return true;
+}
+
+/** "guitar" -> "Guitar". */
+function stemRole(name) {
+  return STEM_AUDIO_ROLE_ORDER[STEM_ENGINE_NAMES.indexOf(name)];
+}
+
+/**
+ * Replaces one track of a song that has other tracks with the stems the stem model made of it (owner 2026-12-06: any
+ * audio track can be split into stems; the song's single full mix still goes through StemApplyService). The stems take
+ * the track's place, in STEM_AUDIO_ROLE_ORDER, without the moved ones (`stemMoves`, src/stemEngine/stemMoves.js); a
+ * name another track already has gets a number ("Other 2").
+ *
+ * - A part that played over the split track plays over its own stem instead (resolveStemAudioIndexForInstrument; a
+ *   moved stem's parts over the stem that took its sound) and keeps its other tracks.
+ * - Lyrics over the split track: the Vocals stem (or where its sound went). A light cue: the first stem.
+ * - Parts that did not play over the track do not change.
+ *
+ * The track is found by identity (`sourceFile`): when it left the project meanwhile, nothing changes.
+ *
+ * @param {{ sourceFile: File, stems: Record<string, Uint8Array|Blob>, stemMoves?: Record<string, string>, songKey?: string }} params
+ * @returns {string[]|null} the new tracks' names, null when the track is gone
+ */
+export function applyTrackStems({ sourceFile, stems, stemMoves = {}, songKey }) {
+  const missing = STEM_ENGINE_NAMES.filter((name) => !stems?.[name] && !stemMoves[name]);
+  if (missing.length) {
+    throw new Error(t("stems.errors.missingStems", { stems: missing.join(", ") }, missing.length));
+  }
+  const source = projectStore.getAudios().findIndex((audio) => audio.file === sourceFile);
+  if (source < 0) return null;
+
+  const roles = STEM_AUDIO_ROLE_ORDER.filter((role, i) => !stemMoves[STEM_ENGINE_NAMES[i]]);
+  const names = splitTrackNames(roles, source);
+  const added = roles.map((role, k) => ({
+    file: new File([stems[role.toLowerCase()]], `${songKey || "song"}_${fileSafe(names[k])}.mp3`, { type: "audio/mpeg" }),
+    description: names[k],
+  }));
+  const count = added.length;
+  const newIndexes = added.map((_, k) => source + k);
+  /** role -> its new track (a moved stem: the track that took its sound) */
+  const roleTrack = Object.fromEntries(roles.map((role, k) => [role, source + k]));
+  for (const [from, to] of Object.entries(stemMoves)) roleTrack[stemRole(from)] = roleTrack[stemRole(to)];
+  const wasActive = projectStore.getActiveAudioId() === source;
+
+  projectStore._audios.splice(source, 1, ...added);
+  projectStore.remapAudioIds((old) => (old < source ? [old] : old === source ? newIndexes : [old + count - 1]), [source]);
+
+  const own = (ids, track) => [...new Set([...(ids || []).filter((id) => !newIndexes.includes(id)), track])].sort((a, b) => a - b);
+  projectStore.getInstruments().forEach((instrument) => {
+    if (!(instrument.audioIds || []).some((id) => newIndexes.includes(id))) return;
+    const role = STEM_AUDIO_ROLE_ORDER[resolveStemAudioIndexForInstrument({ instrumentType: instrument.type, trackName: instrument.name })];
+    instrument.audioIds = own(instrument.audioIds, roleTrack[role]);
+  });
+  projectStore.getLyricsTracks().forEach((track) => {
+    if ((track.audioIds || []).some((id) => newIndexes.includes(id))) {
+      track.audioIds = own(track.audioIds, roleTrack[STEM_AUDIO_ROLE_ORDER[STEM_VOCALS]]);
+    }
+  });
+
+  if (wasActive) {
+    // Show the stem of the part being edited, else the first one.
+    const active = projectStore.getInstrumentByIndex(projectStore.getActiveInstrumentId());
+    const mine = (active?.audioIds || []).find((id) => newIndexes.includes(id));
+    projectStore.setActiveAudioId(mine ?? source);
+  }
+  projectStore.clearVolumes();
+  projectStore.audioRevision++;
+  return names;
+}
+
+/**
+ * Swaps track files and remembers it for Ctrl+Z (undoAudioEdit). Parts over a changed track measure their loudness
+ * curve again (refreshLinkedLoudnessCurves after this).
+ *
+ * @param {{ index: number, file: File }[]} changes
+ */
+function replaceTrackFiles(changes) {
+  const undo = { changes: [] };
+  const touched = new Set();
+  changes.forEach(({ index, file }) => {
+    const audio = projectStore.getAudios()[index];
+    undo.changes.push({ before: audio.file, after: file });
+    audio.file = file;
+    touched.add(index);
+  });
+  projectStore.getInstruments().forEach((instrument) => {
+    if ((instrument.audioIds || []).some((id) => touched.has(Number(id)))) instrument.loudnessCurveSource = [];
+  });
+  projectStore.clearVolumes();
+  projectStore.audioRevision++;
+  return undo;
+}
+
+/**
+ * Moves the sound of [start, end] (seconds) from one track into another (owner 2026-12-06; both editions: Web Audio).
+ * Both tracks are decoded at 48 kHz (the game's mixer rate), changed (src/utils/fragmentMove.js: 20 ms ramps at the
+ * edges, the two still add up to the same sound) and kept as WAV; the save encodes them to Ogg like every track.
+ * Ctrl+Z undoes it (undoAudioEdit) until the song is closed.
+ *
+ * @param {{ from: number, to: number, start: number, end: number }} params
+ * @returns {Promise<boolean>} false when a track left the project (or its file changed) while decoding
+ */
+export async function moveAudioFragment({ from, to, start, end }) {
+  const audios = projectStore.getAudios();
+  const files = [audios[from]?.file, audios[to]?.file];
+  if (from === to || files.some((file) => !(file instanceof Blob)) || !(end > start)) return false;
+
+  const { decodeFilesToStereo, encodeWav } = await import("@/utils/previewAudio");
+  const { sampleRate, tracks } = await decodeFilesToStereo(files, { sampleRate: 48000 });
+  const moved = moveFragmentChannels(tracks[0], tracks[1], sampleRate, Math.max(0, start), end);
+  const named = (file, channels) => {
+    const index = projectStore.getAudios().findIndex((audio) => audio.file === file);
+    const name = fileSafe(projectStore.getAudios()[index]?.description || "track");
+    return new File([encodeWav(channels.left, channels.right, sampleRate)], `${name}.wav`, { type: "audio/wav" });
+  };
+  return applyMovedFragment({ before: files, after: [named(files[0], moved.source), named(files[1], moved.target)] });
+}
+
+/**
+ * Puts the files a fragment move made in place of the two tracks' files and remembers it for Ctrl+Z. Sync, so it can
+ * be tested without Web Audio.
+ *
+ * @param {{ before: File[], after: File[] }} params the source's and the target's file, before and after the move
+ * @returns {boolean} false when a track left the project (or its file changed) meanwhile
+ */
+export function applyMovedFragment({ before, after }) {
+  const at = before.map((file) => projectStore.getAudios().findIndex((audio) => audio.file === file));
+  if (at.length !== 2 || at.some((index) => index < 0) || at[0] === at[1] || after.some((file) => !(file instanceof Blob))) return false;
+  projectStore.pushAudioUndo(replaceTrackFiles(at.map((index, k) => ({ index, file: after[k] }))));
+  return true;
+}
+
+/**
+ * Ctrl+Z: puts back the files of the last fragment move. The tracks are found by their files: when one was merged,
+ * split or deleted since, nothing changes and the entry is dropped.
+ *
+ * @returns {"none"|"undone"|"changed"}
+ */
+export function undoAudioEdit() {
+  const entry = projectStore.popAudioUndo();
+  if (!entry) return "none";
+  const audios = projectStore.getAudios();
+  const at = entry.changes.map(({ after }) => audios.findIndex((audio) => audio.file === after));
+  if (at.some((index) => index < 0)) return "changed";
+  const changes = entry.changes.map(({ before }, k) => ({ index: at[k], file: before }));
+  replaceTrackFiles(changes);
+  return "undone";
 }

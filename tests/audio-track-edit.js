@@ -1,11 +1,16 @@
 /**
- * Merge tracks and Split by notes -> project (src/services/AudioTrackEditService.js, projectStore.remapAudioIds):
+ * Merge tracks (also into a picked track), Split by notes, a track split into stems in place and a fragment move (with
+ * its undo) -> project (src/services/AudioTrackEditService.js, projectStore.remapAudioIds):
  * every reference to a track index (parts, loudness curve sources, lyrics, light blocks, the active track) must follow
  * the tracks. Run: npm run test:audio-track-edit
  */
 import { toRaw } from 'vue';
 import { projectStore } from '../src/store/project.js';
-import { applyMergedTrack, applyPartSplit, defaultMergedName, mergeEffects, mergedPartTypes, remainderTrackName } from '../src/services/AudioTrackEditService.js';
+import {
+  applyMergedTrack, applyMovedFragment, applyPartSplit, applyTrackStems, defaultMergedName, mergeEffects, mergedPartTypes,
+  remainderTrackName, undoAudioEdit,
+} from '../src/services/AudioTrackEditService.js';
+import { FRAGMENT_FADE_SECONDS, fragmentWeight, moveFragmentChannels } from '../src/utils/fragmentMove.js';
 import { partsForSplit } from '../src/stemEngine/guitarParts.js';
 import { INSTRUMENT_TYPE } from '../src/constants/instrumentTypes.js';
 
@@ -165,7 +170,146 @@ function testSplitDropped() {
   assert(same(deleted.audioIds, []), 'a part no longer in the song gets nothing');
 }
 
-const tests = [testMerge, testMergeShifts, testSplitByNotes, testSplitDropped];
+// Merge into a picked track: it keeps its place and name; the merged track leaves, wherever it was.
+function testMergeInto() {
+  sixStems();
+  // Other (5) into Guitar (3): Guitar stays at 3.
+  assert(applyMergedTrack({ indexes: [5, 3], name: 'Guitar', file: file('m.wav', 1), into: 3 }), 'merge into applies');
+  assert(same(names(), ['Drums', 'Bass', 'Vocals', 'Guitar', 'Piano']), `tracks: ${names()}`);
+  assert(same(ids(), [[3], [3], [1], [4], [0]]), `Lead over Guitar + Other -> Guitar: ${JSON.stringify(ids())}`);
+  assert(cue() === '3', `the light that followed Other follows Guitar: ${cue()}`);
+
+  // Bass (1) into Piano (4): Piano moves to 3 (Bass left before it) and keeps its name.
+  sixStems();
+  assert(applyMergedTrack({ indexes: [1, 4], name: 'Piano', file: file('m.wav', 2), into: 4 }), 'merge into a later track');
+  assert(same(names(), ['Drums', 'Vocals', 'Guitar', 'Piano', 'Other']), `tracks: ${names()}`);
+  assert(same(ids(), [[2, 4], [2], [3], [3], [0]]), `Bass and Keys over Piano at 3, the rest move up: ${JSON.stringify(ids())}`);
+  assert(same(projectStore.getLyricsTracks()[0].audioIds, [1]), 'lyrics follow Vocals to 1');
+  assert(projectStore.getActiveAudioId() === 4, 'the active track (Other) moves up to 4');
+}
+
+/** Drums 0, Band 1, Vocals 2. Bass, Keys and Lead play over Band, Lead also over Vocals; the drums over Drums. */
+function bandSong() {
+  projectStore.clear();
+  ['Drums', 'Band', 'Vocals'].forEach((name, i) => projectStore.addAudio(file(`${name}.mp3`, i), name));
+  const add = (type, name, audioIds) => {
+    projectStore.addInstrument(type, [], [], [], [], 440, 0, name);
+    const inst = projectStore.getInstruments().at(-1);
+    inst.audioIds = audioIds;
+    inst.loudnessCurveSource = [...audioIds];
+  };
+  add(INSTRUMENT_TYPE.BASS, 'Bass', [1]);
+  add(INSTRUMENT_TYPE.PIANO, 'Keys', [1]);
+  add(INSTRUMENT_TYPE.GUITAR, 'Lead', [1, 2]);
+  add(INSTRUMENT_TYPE.DRUMS, 'Drums', [0]);
+  projectStore.addLyricsTrack({ name: 'Lyrics', lines: [{ syllables: [{ text: 'la', time: 1, duration: 0.5 }] }], audioIds: [2] });
+  Object.assign(projectStore._manifestMeta.lights.accent.blocks[0], { source: 'audio_channel', source_param: '1' });
+  projectStore.setActiveAudioId(1);
+}
+
+const stemBytes = Object.fromEntries(['drums', 'bass', 'vocals', 'guitar', 'piano', 'other'].map((name, i) => [name, new Uint8Array([i])]));
+
+// One track of several into stems: the stems take its place, its parts get their own stem, the rest stays.
+function testTrackStems() {
+  bandSong();
+  const band = projectStore.getAudios()[1].file;
+  const revision = projectStore.audioRevision;
+  const made = applyTrackStems({ sourceFile: band, stems: stemBytes, stemMoves: { drums: 'other', vocals: 'other' }, songKey: 'song' });
+  assert(same(made, ['Bass', 'Guitar', 'Piano', 'Other']), `no Drums / Vocals stems (moved to Other): ${made}`);
+  assert(same(names(), ['Drums', 'Bass', 'Guitar', 'Piano', 'Other', 'Vocals']), `the stems take Band's place: ${names()}`);
+  assert(same(ids(), [[1], [3], [2, 5], [0]]), `Bass -> Bass, Keys -> Piano, Lead -> Guitar + Vocals, Drums stays: ${JSON.stringify(ids())}`);
+  const curves = projectStore.getInstruments().map((inst) => inst.loudnessCurveSource);
+  assert(same(curves, [[], [], [], [0]]), `curves over the split track are measured again: ${JSON.stringify(curves)}`);
+  assert(same(projectStore.getLyricsTracks()[0].audioIds, [5]), 'lyrics did not play over Band: they follow Vocals');
+  assert(cue() === '1', `the light that followed Band follows the first stem: ${cue()}`);
+  assert(projectStore.getActiveAudioId() === 1, 'the active track becomes the first stem (no part picked)');
+  assert(projectStore.audioRevision === revision + 1, 'the waveform reloads');
+  assert(projectStore.getAudios()[2].file.name === 'song_Guitar.mp3', `file name: ${projectStore.getAudios()[2].file.name}`);
+
+  // All six stems: names the song already has get a number; a part's moved stem goes where its sound went.
+  bandSong();
+  applyTrackStems({ sourceFile: projectStore.getAudios()[1].file, stems: stemBytes, songKey: 'song' });
+  assert(same(names(), ['Drums', 'Drums 2', 'Bass', 'Vocals 2', 'Guitar', 'Piano', 'Other', 'Vocals']), `numbered names: ${names()}`);
+  assert(same(ids(), [[2], [5], [4, 7], [0]]), `parts over their stems: ${JSON.stringify(ids())}`);
+
+  bandSong();
+  applyTrackStems({ sourceFile: projectStore.getAudios()[1].file, stems: stemBytes, stemMoves: { piano: 'guitar' } });
+  assert(same(ids()[1], [4]), `Keys over Guitar, where the piano went: ${JSON.stringify(ids())}`);
+
+  // Lyrics over the split track go to its Vocals stem.
+  bandSong();
+  projectStore.getLyricsTracks()[0].audioIds = [1];
+  applyTrackStems({ sourceFile: projectStore.getAudios()[1].file, stems: stemBytes, stemMoves: { vocals: 'other' } });
+  assert(same(projectStore.getLyricsTracks()[0].audioIds, [5]), `no Vocals stem: lyrics over Other: ${projectStore.getLyricsTracks()[0].audioIds}`);
+
+  // The track left the song meanwhile: nothing changes. A missing stem is an error.
+  bandSong();
+  assert(applyTrackStems({ sourceFile: file('gone.mp3', 9), stems: stemBytes }) === null, 'a track not in the song is not split');
+  assert(same(names(), ['Drums', 'Band', 'Vocals']), 'the project stays as it was');
+  let threw = false;
+  try {
+    applyTrackStems({ sourceFile: projectStore.getAudios()[1].file, stems: { ...stemBytes, piano: null } });
+  } catch {
+    threw = true;
+  }
+  assert(threw && same(names(), ['Drums', 'Band', 'Vocals']), 'a missing stem fails before anything changes');
+}
+
+// The fragment's sound leaves one track for the other; the two still add up to the same sound everywhere.
+function testFragmentMath() {
+  const rate = 1000;
+  const ramp = (n, f) => Float32Array.from({ length: n }, (_, i) => f(i));
+  const source = { left: ramp(3000, (i) => Math.sin(i / 7)), right: ramp(3000, (i) => Math.cos(i / 5)) };
+  const target = { left: ramp(2000, (i) => 0.25 * Math.sin(i / 3)), right: ramp(2000, () => 0.1) };
+  const out = moveFragmentChannels(source, target, rate, 1.0, 2.5);
+  assert(out.target.left.length === 2510, `the target grows to the fragment's end + half the fade: ${out.target.left.length}`);
+  let worst = 0;
+  for (let i = 0; i < 3000; i += 1) {
+    const before = source.left[i] + (target.left[i] ?? 0);
+    const after = out.source.left[i] + (out.target.left[i] ?? 0);
+    worst = Math.max(worst, Math.abs(before - after));
+  }
+  assert(worst < 1e-6, `the sum stays the same: worst ${worst}`);
+  const half = (FRAGMENT_FADE_SECONDS / 2) * rate;
+  assert(out.source.left[1500] === 0 && out.source.right[2000] === 0, 'inside, the source is silent');
+  assert(out.target.left[1500] === Math.fround(target.left[1500] + source.left[1500]), 'inside, the target holds both');
+  assert(out.source.left[500] === source.left[500] && out.target.left[500] === target.left[500], 'before, nothing changes');
+  const edge = 1000 - half - 1;
+  assert(out.source.left[edge] === source.left[edge], 'nothing moves before the ramp');
+  assert(Math.abs(fragmentWeight(1.0, 1.0, 2.5) - 0.5) < 1e-9, 'half the sound moves at the edge itself');
+  assert(fragmentWeight(0, 0, 1) === 1, 'a fragment from 0:00 has no fade-in');
+  assert(source.left[1500] !== 0, 'the inputs are not changed');
+}
+
+// Applying a move swaps both files; Ctrl+Z puts them back, unless a track changed since.
+function testFragmentUndo() {
+  sixStems();
+  const [guitar, other] = [projectStore.getAudios()[3].file, projectStore.getAudios()[5].file];
+  const [newGuitar, newOther] = [file('g.wav', 7), file('o.wav', 8)];
+  const revision = projectStore.audioRevision;
+  assert(applyMovedFragment({ before: [guitar, other], after: [newGuitar, newOther] }), 'the move applies');
+  assert(projectStore.getAudios()[3].file === newGuitar && projectStore.getAudios()[5].file === newOther, 'both files replaced');
+  assert(same(names(), ['Drums', 'Bass', 'Vocals', 'Guitar', 'Piano', 'Other']), 'names and places stay');
+  const curves = projectStore.getInstruments().map((inst) => inst.loudnessCurveSource);
+  assert(same(curves, [[], [], [1], [4], [0]]), `curves over the two tracks are measured again: ${JSON.stringify(curves)}`);
+  assert(projectStore.audioRevision === revision + 1 && projectStore.canUndoAudio(), 'the waveform reloads, undo is there');
+  assert(!applyMovedFragment({ before: [guitar, other], after: [newGuitar, newOther] }), 'old files are no longer in the song');
+
+  assert(undoAudioEdit() === 'undone', 'Ctrl+Z');
+  assert(projectStore.getAudios()[3].file === guitar && projectStore.getAudios()[5].file === other, 'the old files are back');
+  assert(undoAudioEdit() === 'none' && !projectStore.canUndoAudio(), 'nothing more to undo');
+
+  applyMovedFragment({ before: [guitar, other], after: [newGuitar, newOther] });
+  applyMergedTrack({ indexes: [3, 4], name: 'Guitar', file: file('m.wav', 9) });
+  assert(undoAudioEdit() === 'changed', 'a merged track cannot be undone into');
+  assert(projectStore.getAudios()[4].file === newOther, 'and nothing changes');
+
+  applyMovedFragment({ before: [projectStore.getAudios()[0].file, projectStore.getAudios()[1].file], after: [file('a', 1), file('b', 2)] });
+  projectStore.clear();
+  assert(!projectStore.canUndoAudio(), 'a new or opened song starts without undo');
+}
+
+const tests = [testMerge, testMergeShifts, testMergeInto, testSplitByNotes, testSplitDropped, testTrackStems, testFragmentMath, testFragmentUndo];
 let failed = 0;
 for (const test of tests) {
   try {

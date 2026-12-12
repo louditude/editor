@@ -12,6 +12,7 @@ code:
   - src/utils/rocksmithGearToPresetChain.js
   - src/utils/loudnessAnalysis.js
   - src/utils/loudnessAdjust.js
+  - src/utils/noteSpeed.js
   - src/utils/presetLoudness.js
   - docs/effects.json
   - docs/rocksmith_effects_mapping.json
@@ -22,7 +23,7 @@ related:
   - formats/preset-chain.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
+last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
 ---
 
 # Game Integration Contract
@@ -94,6 +95,7 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | `instruments[].loudnessCurve` | R | `step` (default 0.5), `t0`, `lufs[]` (null entries → previous value or −15). `durationSec`, `held` ignored. |
 | `instruments[].loudnessCurveSource` | — | |
 | `instruments[].loudnessAdjust` | R | `offsetDb`, `manual`, `manualLufs`, `manualMix` (`formats/sngzip.md` § loudnessAdjust): target = (1 − m) · (the game's leveling target + `offsetDb`) + m · `manualLufs`, m = `manualMix` only while `manual`. Absent = no change. Written by the editor since 2026-11-11; the game reads it since the same day (`FLoudnessAdjust`, applied in `UPerformanceSongPresetWatcher::ApplyLoudnessAutoLevel` after the presence offset, also on the idle target; values clamped to the dialog's ranges, `manual` only as a JSON `true`). |
+| `instruments[].noteSpeed` | R | `FSongArrangement(Light)::NoteSpeed` (since 2026-12-08, game ADR 0121): the part's 3D highway speed, 1 = 100 %; absent or not positive = 1, clamped to 0.3 … 3. The game's note speed = the instrument's boost (1.75 guitar / bass, 1.8 3D piano) × the player's Note Speed setting (50–200 %) × this (`NoteSpeed::ForPlayer`, guitar, bass and 3D piano). Not sent to the lobby: each player reads it from their own copy of the song. |
 | `volumes` | — | Written by the editor, not read by the game. |
 | `_beats` | R | Each `data[k]` becomes an `FBeat`; `data[0]` is `bIsMainBeat`; array index = measure index. Effective tempo = beats/time span. |
 | `_beatsOriginal`, `_multiSyncPoints`, `scoreFileName` | — | |

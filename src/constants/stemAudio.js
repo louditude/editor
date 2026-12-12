@@ -21,9 +21,11 @@ export const STEM_OTHER = 5
 /**
  * Stems a song can say it does not have (owner, 2026-10-30): the model hears one instrument as another
  * (Feeling Good's fuzz bass comes out as Guitar). Their sound goes into a stem of STEM_MOVE_TARGETS.
+ * Since 2026-12-06 (owner: "no drums? where does the sound go then") every stem but Other: unticking
+ * Drums, Bass, Guitar and Piano keeps only Vocals + Other, a vocal extract. Other always stays.
  */
-export const STEM_MOVE_SOURCES = Object.freeze(['Guitar', 'Bass', 'Piano'])
-export const STEM_MOVE_TARGETS = Object.freeze(['Bass', 'Guitar', 'Piano', 'Other'])
+export const STEM_MOVE_SOURCES = Object.freeze(['Drums', 'Bass', 'Vocals', 'Guitar', 'Piano'])
+export const STEM_MOVE_TARGETS = Object.freeze(['Drums', 'Bass', 'Vocals', 'Guitar', 'Piano', 'Other'])
 
 /** Audio tracks a song may hold in the game (its stem mixer). */
 export const MAX_GAME_AUDIO_TRACKS = 8

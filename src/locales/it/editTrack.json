@@ -3,6 +3,9 @@
     "title": "Traccia audio",
     "trackName": "Nome della traccia",
     "download": "Scarica",
-    "fallbackName": "Audio {n}"
+    "fallbackName": "Audio {n}",
+    "mergeInto": "Unisci nella traccia",
+    "merge": "Unisci",
+    "mergeHint": "Il suono di questa traccia si aggiunge a «{track}», che mantiene nome e posizione, e questa traccia scompare. Le parti e il testo collegati a essa ora sono collegati a «{track}». L’unione non si può annullare."
   }
 }

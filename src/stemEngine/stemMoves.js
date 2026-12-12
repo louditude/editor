@@ -1,6 +1,6 @@
 /**
- * "This song has no guitar: move its sound to Bass" (owner, 2026-10-30). Pure: used by the dialogs
- * (src/components/StemMoveOptions.vue) and tests. A moves object uses the stem engine's names:
+ * "No guitar: move its sound to Bass" (owner, 2026-10-30; every stem but Other since 2026-12-06). Pure: used by
+ * the dialogs (src/components/StemMoveOptions.vue) and tests. A moves object uses the stem engine's names:
  * { guitar: 'bass' }; `demucs_sidecar/cli.py` adds the stem to its target and writes no file for it.
  */
 import { STEM_MOVE_SOURCES, STEM_MOVE_TARGETS } from '../constants/stemAudio.js';

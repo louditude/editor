@@ -27,6 +27,17 @@
     "lyricsSubtitle": "Linha {count} | Linhas {count}",
     "editLyrics": "Editar letras",
     "splitByNotes": "Separar pelas notas",
-    "mergeTracks": "Juntar faixas"
+    "mergeTracks": "Juntar faixas",
+    "split": "Separar",
+    "fragment": {
+      "hint": "Shift + arrastar na forma de onda: escolha um trecho e mova o som dele para outra faixa.",
+      "moveTo": "Mover para",
+      "clear": "Limpar a seleção",
+      "moved": "O som do trecho foi para “{track}”. Ctrl+Z (Cmd+Z) desfaz.",
+      "changed": "As faixas mudaram enquanto o trecho era movido: nada foi movido.",
+      "failed": "Não foi possível mover o trecho: {error}",
+      "undone": "A movimentação do trecho foi desfeita.",
+      "undoChanged": "Não dá para desfazer: as faixas mudaram depois da movimentação."
+    }
   }
 }

@@ -3,6 +3,9 @@
     "title": "Ses kanalı",
     "trackName": "Kanal adı",
     "download": "İndir",
-    "fallbackName": "Ses {n}"
+    "fallbackName": "Ses {n}",
+    "mergeInto": "Şu kanalla birleştir",
+    "merge": "Birleştir",
+    "mergeHint": "Bu kanalın sesi, adını ve yerini koruyan “{track}” kanalına eklenir ve bu kanal kaldırılır. Ona bağlı partisyonlar ve sözler artık “{track}” kanalına bağlıdır. Birleştirme geri alınamaz."
   }
 }

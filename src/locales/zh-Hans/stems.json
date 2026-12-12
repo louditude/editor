@@ -66,6 +66,7 @@
       "saving": "正在保存新音轨",
       "added": "“{track}”已分离为：{names}。",
       "dropped": "已放弃对“{track}”的分离：这条音轨已不在歌曲中。"
-    }
+    },
+    "runningTrack": "正在把“{track}”分离为分轨"
   }
 }

@@ -66,6 +66,7 @@
       "saving": "Guardando las pistas nuevas",
       "added": "«{track}» se separó en: {names}.",
       "dropped": "Se descartó la separación de «{track}»: la pista ya no está en la canción."
-    }
+    },
+    "runningTrack": "Separando «{track}» en stems"
   }
 }

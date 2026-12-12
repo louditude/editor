@@ -1,11 +1,16 @@
 {
   "splitStems": {
-    "title": "Title of the dialog that splits a song's mix into stems (separate audio tracks per instrument).",
+    "title": "Title of the Split dialog. {track} is the audio track's name (song data).",
     "intro": "{track} is the audio track's name (song data). The stem names are the tracks the split creates; those tracks keep English names.",
     "splitGuitars": "Checkbox: one guitar track per guitar part (disabled when the song has fewer than two).",
     "splitGuitarsParts": "Checkbox: one guitar track per guitar part; {parts} lists the part names (song data).",
     "needsTwoGuitars": "{action} is the name of the \"Import part\" button on the lanes.",
     "start": "Button that starts the split. Keep short.",
-    "thisTrack": "Stands in for the track's name in the dialog's text when the track has none."
+    "thisTrack": "Stands in for the track's name in the dialog's text when the track has none.",
+    "modeStemsHint": "Under the option \"Split into stems\" (the lane's button name, shown as the option). A stem = one instrument's audio track; the stem model is the AI that separates them.",
+    "modeNotesHint": "Under the option \"Split by notes\". \"Part\" = a playable instrument part with notes.",
+    "introTrack": "Shown when the song has other audio tracks too. \"Plays over\": when a part is played, the game turns its tracks down.",
+    "result": "{tracks} is a list of English track names (Drums, Bass, …).",
+    "noRoom": "{max} is 8; {count} is the number of tracks the song would have (9 or more). Phrased without a noun after {count}."
   }
 }

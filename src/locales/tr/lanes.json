@@ -27,6 +27,17 @@
     "lyricsSubtitle": "{count} satır | {count} satır",
     "editLyrics": "Sözleri düzenle",
     "splitByNotes": "Notalara göre ayır",
-    "mergeTracks": "Kanalları birleştir"
+    "mergeTracks": "Kanalları birleştir",
+    "split": "Ayır",
+    "fragment": {
+      "hint": "Dalga formunda Shift + sürükleyin: bir parça seçin ve sesini başka bir kanala taşıyın.",
+      "moveTo": "Şuraya taşı",
+      "clear": "Seçimi kaldır",
+      "moved": "Parçanın sesi “{track}” kanalına taşındı. Ctrl+Z (Cmd+Z) geri alır.",
+      "changed": "Parça taşınırken kanallar değişti: hiçbir şey taşınmadı.",
+      "failed": "Parça taşınamadı: {error}",
+      "undone": "Parça taşıma geri alındı.",
+      "undoChanged": "Geri alınamıyor: kanallar taşımadan sonra değişti."
+    }
   }
 }

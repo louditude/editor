@@ -21,7 +21,6 @@
                   @edit-instrument="openEditInstrument"
                   @edit-lyrics="showEditLyrics = true"
                   @split-audio="openSplitStems"
-                  @split-audio-by-notes="openSplitByNotes"
                   @merge-audio="mergeTracksIndex = $event"
                   @trim-end="trimEndAt = $event"
       />
@@ -53,8 +52,7 @@
     <EditProject v-model:visible="showEditProject" @close="showEditProject = false"/>
 
     <EditAudio :visible="showEditAudioModal" :audioIndex="selectedAudio" @close="closeEditAudio" />
-    <SplitStems :visible="splitStemsIndex > -1" :audioIndex="splitStemsIndex" @close="splitStemsIndex = -1" @split="splitAudioTrack" />
-    <SplitByNotes :visible="splitByNotesIndex > -1" :audioIndex="splitByNotesIndex" @close="splitByNotesIndex = -1" @split="splitTrackByNotes" />
+    <SplitStems :visible="splitStemsIndex > -1" :audioIndex="splitStemsIndex" @close="splitStemsIndex = -1" @split="splitAudioTrack" @split-notes="splitTrackByNotes" />
     <MergeTracks :visible="mergeTracksIndex > -1" :audioIndex="mergeTracksIndex" @close="mergeTracksIndex = -1" />
     <TrimEnd :visible="trimEndAt > -1" :time="trimEndAt" @close="trimEndAt = -1" />
 
@@ -117,7 +115,6 @@ import SongChecklist from "@/components/SongChecklist.vue";
 import AppContent from "@/components/AppContent.vue";
 import EditAudio from "@/components/Modals/EditAudio.vue";
 import SplitStems from "@/components/Modals/SplitStems.vue";
-import SplitByNotes from "@/components/Modals/SplitByNotes.vue";
 import MergeTracks from "@/components/Modals/MergeTracks.vue";
 import TrimEnd from "@/components/Modals/TrimEnd.vue";
 import ImportAudio from "@/components/Modals/ImportAudio.vue";
@@ -174,7 +171,7 @@ const loadSongsterrImportService = process.env.VUE_APP_EDITION === "full"
   : null;
 
 export default {
-  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, SplitByNotes, MergeTracks, TrimEnd, EditInstrument, IntroModal, NewSong, EditProject, ImportAudio, ImportInstrument, PartTracks, StartBeatShift, FullVersionOnly, StemSplit, EditLyrics, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
+  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, MergeTracks, TrimEnd, EditInstrument, IntroModal, NewSong, EditProject, ImportAudio, ImportInstrument, PartTracks, StartBeatShift, FullVersionOnly, StemSplit, EditLyrics, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
   data() {
     return {
       projectStore: projectStore,
@@ -185,10 +182,9 @@ export default {
       startBeatGuess: 0,
       startBeatResolver: null,
       showEditAudioModal: false,
-      /** The audio lane's "Split into stems" dialog: the track's index, -1 when closed. */
+      /** The audio lane's "Split" dialog (into stems or by notes): the track's index, -1 when closed. */
       splitStemsIndex: -1,
-      /** The active audio lane's "Split by notes" and "Merge tracks" dialogs: the track's index, -1 when closed. */
-      splitByNotesIndex: -1,
+      /** The active audio lane's "Merge tracks" dialog: the track's index, -1 when closed. */
       mergeTracksIndex: -1,
       /** Trim end: the cursor's time it was opened at, -1 when closed. */
       trimEndAt: -1,
@@ -243,7 +239,7 @@ export default {
     anyDialogOpen() {
       return this.showEditAudioModal || this.showEditProject || this.showEditInstrumentModal || this.showImportAudio || this.showNewSong
         || this.showImportInstrument || this.showPartTracks || this.showImportPsarc || this.showImportSongsterr
-        || this.showEditLyrics || this.showLoading || this.splitByNotesIndex > -1 || this.mergeTracksIndex > -1
+        || this.showEditLyrics || this.showLoading || this.splitStemsIndex > -1 || this.mergeTracksIndex > -1
         || this.trimEndAt > -1;
     },
   },
@@ -429,7 +425,7 @@ export default {
     closeEditAudio() {
       this.showEditAudioModal = false;
     },
-    /** "Split into stems" on the audio lane (one track only); Light answers with "Full version only". */
+    /** "Split" on the active audio lane (into stems or by notes); Light answers with "Full version only". */
     openSplitStems(index) {
       if (!requireFullVersion(FULL_FEATURES.stemSplit)) return;
       this.splitStemsIndex = index;
@@ -475,22 +471,31 @@ export default {
         again: true,
       });
     },
-    /** The split dialog's Start: the project's single full-mix track, split like after an import. */
+    /**
+     * The split dialog's Start, into stems: the song's single full-mix track is split like after an import; a track of
+     * several is replaced by its stems in place (StemSplit.vue start({ inPlace }), AudioTrackEditService.applyTrackStems).
+     */
     async splitAudioTrack({ audioIndex, splitGuitars, stemMoves }) {
       const audio = projectStore.getAudios()[audioIndex];
       if (!audio?.file) return;
       if (splitGuitars && !(await this.confirmSplitSync())) return;
       const meta = projectStore.getMetaSnapshot();
       const songKey = String(meta.title || audio.description || "song").replace(/[^\w-]+/g, "_").replace(/^_+|_+$/g, "") || "song";
-      this.startStemSplit({ mixFile: audio.file, songKey }, { splitGuitars, stemMoves });
-    },
-    /** "Split by notes" on the active audio lane (stem engine); Light answers with "Full version only". */
-    openSplitByNotes(index) {
-      if (!requireFullVersion(FULL_FEATURES.stemSplit)) return;
-      this.splitByNotesIndex = index;
+      if (projectStore.getAudioCount() === 1) {
+        this.startStemSplit({ mixFile: audio.file, songKey }, { splitGuitars, stemMoves });
+        return;
+      }
+      this.$refs.stemSplit?.start({
+        mixFile: audio.file,
+        songKey,
+        title: meta.title,
+        stemMoves,
+        inPlace: true,
+        trackName: audio.description || "",
+      });
     },
     /**
-     * The Split by notes dialog's Start: the track and the picked parts go to the stem engine; the new tracks replace
+     * The split dialog's Start, by notes: the track and the picked parts go to the stem engine; the new tracks replace
      * the track when they are ready (StemSplit.vue startNoteSplit, AudioTrackEditService.applyPartSplit).
      */
     async splitTrackByNotes({ audioIndex, parts, maxTracks }) {

@@ -66,6 +66,7 @@
       "saving": "Salvando as faixas novas",
       "added": "“{track}” foi separada em: {names}.",
       "dropped": "A separação de “{track}” foi descartada: a faixa não está mais na música."
-    }
+    },
+    "runningTrack": "Separando “{track}” em stems"
   }
 }

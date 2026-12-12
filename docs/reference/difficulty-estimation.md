@@ -16,7 +16,7 @@ related:
   - integration/game-contract.md
   - flows/import-psarc.md
   - flows/import-songsterr.md
-last_verified: 2026-12-11 @ 16f0e8f (T-418 extended range)
+last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-11-22 @ 7926d63 (+ uncommitted: trainedOn moved into the header comment)
 ---
 
 # Automatic Difficulty Estimation

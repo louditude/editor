@@ -66,6 +66,7 @@
       "saving": "Yeni kanallar kaydediliyor",
       "added": "“{track}” kanalı şunlara ayrıldı: {names}.",
       "dropped": "“{track}” kanalının ayrılması iptal edildi: kanal artık şarkıda yok."
-    }
+    },
+    "runningTrack": "“{track}” stem'lere ayrılıyor"
   }
 }

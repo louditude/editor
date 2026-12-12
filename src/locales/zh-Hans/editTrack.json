@@ -3,6 +3,9 @@
     "title": "音轨",
     "trackName": "曲目名称",
     "download": "下载",
-    "fallbackName": "音频{n}"
+    "fallbackName": "音频{n}",
+    "mergeInto": "合并到音轨",
+    "merge": "合并",
+    "mergeHint": "这条音轨的声音会加到“{track}”中（其名称和位置不变），这条音轨随之移除。原本关联到它的声部和歌词将改为关联到“{track}”。合并无法撤销。"
   }
 }

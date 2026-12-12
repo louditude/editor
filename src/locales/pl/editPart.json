@@ -48,6 +48,8 @@
     "levelLufs": "{value} LUFS",
     "manualMix": "Udział poziomu ręcznego",
     "levelPercent": "{value} %",
+    "noteSpeed": "Prędkość nut w 3D",
+    "noteSpeedHelp": "Jak szybko lecą nuty w widoku 3D gry; mnożone przez ustawienie gracza Prędkość nut. Widok zachowuje długość, więc szybsze nuty pojawiają się później. 100 % = jak zwykle.",
     "levelExplained": "W grze partia celuje w (1 − udział) × (jej zwykły poziom + przesunięcie) + udział × poziom ręczny; udział liczy się tylko przy włączonym poziomie ręcznym. Niebieska = krzywa z przesunięciem, pomarańczowa = poziom ręczny, biała = miks.",
     "confirmDelete": "Usunąć tę partię?",
     "confirmRemoveScore": "Usunąć też wczytany plik partytury?",

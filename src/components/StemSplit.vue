@@ -58,7 +58,7 @@
           <p class="mt-2 text-caption text-medium-emphasis">{{ error }}</p>
         </template>
         <p v-else>{{ error }}</p>
-        <p class="mt-2 text-medium-emphasis">{{ mode === "notes" ? $t("stems.notesSplit.keepsTrack", { track: noteTrackName }) : $t("stems.keepsFullMix") }}</p>
+        <p class="mt-2 text-medium-emphasis">{{ mode === "notes" || inPlace ? $t("stems.notesSplit.keepsTrack", { track: noteTrackName }) : $t("stems.keepsFullMix") }}</p>
       </v-card-text>
 
       <v-card-actions>
@@ -99,13 +99,13 @@
   >
     <div class="stem-split-run">
       <div class="stem-split-run__inner">
-        <div class="lt-caption">{{ mode === "notes" ? $t("stems.notesSplit.running", { track: noteTrackName }) : $t("stems.running") }}</div>
+        <div class="lt-caption">{{ runningTitle }}</div>
         <div class="stem-split-run__title">{{ songTitle }}</div>
         <div class="stem-split-run__stage"><TabularText :text="runningText" /></div>
         <div class="stem-split-run__bar">
           <div class="stem-split-run__fill" :style="{ width: `${runPercent}%` }"></div>
         </div>
-        <p class="stem-split-run__hint">{{ mode === "notes" ? $t("stems.notesSplit.runningHint", { track: noteTrackName }) : $t("stems.runningHint") }}</p>
+        <p class="stem-split-run__hint">{{ mode === "notes" || inPlace ? $t("stems.notesSplit.runningHint", { track: noteTrackName }) : $t("stems.runningHint") }}</p>
         <v-btn variant="outlined" prepend-icon="mdi-stop" @click="cancelJob">{{ guitarStage ? $t("stems.stopGuitarSplit") : $t("stems.stopSplitting") }}</v-btn>
       </div>
     </div>
@@ -119,7 +119,7 @@ import { markRaw, toRaw } from "vue";
 import { projectStore } from "@/store/project";
 import { getStemBridge } from "@/platform/electronShell";
 import { applyStemsToProject } from "@/services/StemApplyService";
-import { applyPartSplit, remainderTrackName } from "@/services/AudioTrackEditService";
+import { applyPartSplit, applyTrackStems, remainderTrackName } from "@/services/AudioTrackEditService";
 import { refreshLinkedLoudnessCurves } from "@/services/PresetLoudnessService";
 import { STEM_MODEL_BEST, STEM_MODEL_FAST, autoStemModel } from "@/stemEngine/choice";
 import { guitarTrackBudget } from "@/constants/stemAudio";
@@ -166,6 +166,10 @@ export default {
       mode: "stems",
       /** Split by notes: { trackName, parts: [{ index, name, notes }], partInstruments, maxTracks } (startNoteSplit). */
       noteSplit: null,
+      /** A stem split of one track of several: the stems take that track's place (AudioTrackEditService.applyTrackStems). */
+      inPlace: false,
+      /** The split track's name (song data), for a split by notes or a stem split in place. */
+      trackName: "",
       engine: null,
       install: { label: "", step: "", done: 0, total: 1 },
       mixFile: null,
@@ -217,7 +221,11 @@ export default {
     },
     /** The track a split by notes splits (its name is song data: shown as it is). */
     noteTrackName() {
-      return this.noteSplit?.trackName || this.$t("splitStems.thisTrack");
+      return this.trackName || this.$t("splitStems.thisTrack");
+    },
+    runningTitle() {
+      if (this.mode === "notes") return this.$t("stems.notesSplit.running", { track: this.noteTrackName });
+      return this.inPlace ? this.$t("stems.runningTrack", { track: this.noteTrackName }) : this.$t("stems.running");
     },
     /** The song's title, or "this song". */
     songTitle() {
@@ -339,12 +347,13 @@ export default {
     },
     /**
      * @param {{ mixFile: File, songKey: string, title: string, splitGuitars?: boolean, stemMoves?: Record<string, string>,
-     *   again?: boolean }} params
+     *   again?: boolean, inPlace?: boolean, trackName?: string }} params
      *   splitGuitars: after the stems, split the guitar stem by the project's guitar parts
      *   stemMoves: stems the song does not have -> the stem that takes their sound
      *   again: the mix is the one an earlier split kept; the new stems replace every audio track
+     *   inPlace: `mixFile` is one track of several; the stems take its place and only its parts change (no guitar split)
      */
-    async start({ mixFile, songKey, title, splitGuitars = false, stemMoves = {}, again = false }) {
+    async start({ mixFile, songKey, title, splitGuitars = false, stemMoves = {}, again = false, inPlace = false, trackName = "" }) {
       const bridge = getStemBridge();
       if (!bridge || !(mixFile instanceof Blob)) return;
       if (this.isBusy()) {
@@ -357,12 +366,14 @@ export default {
       this.noteSplit = null;
       this.mixFile = mixFile;
       this.again = Boolean(again);
+      this.inPlace = Boolean(inPlace) && !this.again;
+      this.trackName = trackName || "";
       this.songKey = songKey || "song";
       // Empty: shown as "this song" in the current language (songTitle).
       this.title = title || "";
       this.stemMoves = stemMoves;
-      // No Guitar stem, nothing to split by part.
-      this.splitGuitars = Boolean(splitGuitars) && !stemMoves.guitar;
+      // No Guitar stem, nothing to split by part; a track of several is split into stems only.
+      this.splitGuitars = Boolean(splitGuitars) && !stemMoves.guitar && !this.inPlace;
       this.error = "";
       this.errorRaw = "";
       this.listen(bridge);
@@ -398,6 +409,8 @@ export default {
       this.mode = "notes";
       this.mixFile = file;
       this.again = false;
+      this.inPlace = false;
+      this.trackName = trackName || "";
       this.songKey = songKey || "song";
       this.title = title || "";
       this.splitGuitars = false;
@@ -467,7 +480,7 @@ export default {
       this.phase = "probing";
       this.probeStep = null;
       // FFmpeg reads the file whatever its name says; the extension only keeps a track's Ogg or WAV recognisable.
-      const extension = this.mode === "notes" ? audioExtension(this.mixFile) : "mp3";
+      const extension = audioExtension(this.mixFile);
       const opened = await bridge.openJob(await this.mixFile.arrayBuffer(), extension);
       if (run !== this.run) {
         // Cancelled (or another split started) while the mix was being handed over.
@@ -557,6 +570,7 @@ export default {
           guitarNote = outcome.note;
         }
       }
+      if (this.inPlace) return this.applyInPlace(result, stemMoves);
       let applied = false;
       try {
         applied = applyStemsToProject({ stems: result.stems, mixFile: this.mixFile, songKey: this.songKey, guitars, stemMoves, replaceAll: this.again });
@@ -580,6 +594,23 @@ export default {
       this.notify(applied && guitarNote ? `${done} ${guitarNote}` : done);
       // Each part's loudness curve came from the mix; rebuild it from the part's own stems.
       if (applied) refreshLinkedLoudnessCurves();
+      if (result.manifest?.fallbackReason) console.warn("[stems] split ran on the CPU:", result.manifest.fallbackReason);
+      this.finish();
+    },
+    /** The stems of one track of several take its place (AudioTrackEditService.applyTrackStems). */
+    applyInPlace(result, stemMoves) {
+      let names = null;
+      try {
+        names = applyTrackStems({ sourceFile: this.mixFile, stems: result.stems, stemMoves, songKey: this.songKey });
+      } catch (e) {
+        return this.fail(e instanceof Error ? e : String(e));
+      }
+      // Track names are song data (English, like the stems'): shown as they are.
+      this.notify(names
+        ? this.$t("stems.notesSplit.added", { track: this.noteTrackName, names: names.join(", ") })
+        : this.$t("stems.notesSplit.dropped", { track: this.noteTrackName }));
+      // The parts over the track measured their loudness curves on it: measure them on their stems.
+      if (names) refreshLinkedLoudnessCurves();
       if (result.manifest?.fallbackReason) console.warn("[stems] split ran on the CPU:", result.manifest.fallbackReason);
       this.finish();
     },
@@ -692,9 +723,9 @@ export default {
         if (kept.length < 2) return this.finish();
         return this.startNoteSplit({ file: this.mixFile, songKey: this.songKey, title: this.title, trackName, parts: kept, maxTracks });
       }
-      const { mixFile, songKey, title, splitGuitars, stemMoves, again } = this;
+      const { mixFile, songKey, title, splitGuitars, stemMoves, again, inPlace, trackName } = this;
       // Not busy in the error phase, so start() keeps these and moves on to setup or probing.
-      this.start({ mixFile, songKey, title, splitGuitars, stemMoves, again });
+      this.start({ mixFile, songKey, title, splitGuitars, stemMoves, again, inPlace, trackName });
     },
     /** @param {Error|{ code?: string, params?: object, error?: string }|string} source  a failure, coded or not */
     fail(source) {

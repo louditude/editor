@@ -8,6 +8,7 @@ code:
   - src/services/sheet/sheetRebuild.js
   - src/services/sheet/sheetRenderBrowser.js
   - src/services/sheet/sheetRenderNode.js
+  - src/services/sheet/sheetLyrics.js
   - tools/sheet-render/cli.mjs
 related:
   - formats/sheet-json.md
@@ -17,7 +18,7 @@ related:
   - flows/import-notation.md
   - flows/import-songsterr.md
   - reference/chord-names.md
-last_verified: 2026-11-06 @ 72c5d73
+last_verified: 2026-12-01 @ 16f0e8f
 ---
 
 # Sheet Render
@@ -42,13 +43,15 @@ Version 1 captured the editor's alphaTab DOM surface (`generateSheets` with html
 3. `renderSheetPages` asks the engine's composer to draw every partial that overlaps a page at `(x, y − page.top, width, height)` onto a transparent page and encode it: `sheetRenderBrowser.js` (editor, `html5` engine, `<canvas>` → PNG Blob; the partial canvases are device-pixel sized and drawn at layout size) or `sheetRenderNode.js` (tools, `skia` engine through alphaSkia → PNG bytes).
 4. `buildSheetLayout` (`sheetLayout.js`) reads the bounds lookup into the `sheet{i}.json` content: per rendered beat (keyed by **score time**, all tracks / staves / voices at one time merged) the play position `onNotesX`, the bar's line-aligned staff box, the visible box, the row (staff system index) and every note head box; per master bar its box.
 5. Readers match a group to its beat by **`originalTime`** (score time before sync, within 2 ms) and a note to its head by string + fret (by pitch for piano parts without strings and for drum hits, whose head `pitch` is the hit's GM key, `resolveDrumHit`): `attachSheetLayout` is the reference (the editor cursor uses `findBeatBefore`; the tools run `attachSheetLayout` on a copy for their report). `notes{i}.json` is **never** rewritten for the sheet: its bytes are the game's arrangement hash (profiles, preset overrides and setlists key on it), and the time key survives note edits and sync.
-6. `rebuildArrangementSheet` (`sheetRebuild.js`) ties it together for one arrangement: score tracks from the argument, else manifest `scoreTracks`, else `detectScoreTracks` (the track, or for piano the pair of tracks, holding the most notes at the same score time — drums by pitch; below 60 % the arrangement is skipped), render, layout, match report. Returns `{ sheets, layout, trackIndexes, report }`.
+6. **Lyrics on the sheet** (`sheetLyrics.js`, since 2026-12-01; owner: "show the lyrics on the sheets when Songsterr has them"): with the song's score-timed lyrics (`sheetLyricSyllables`: the first `timing: "score"` track, by `originalTime`), `applySheetLyrics` puts each syllable on the part's beat at or up to 30 ms after its score time (first voice of the top track, `sheetTrackOrder`, so a two-track piano part gets them on the upper staff) as `beat.lyrics`, which alphaTab draws in a band above the tablature and under standard notation. Syllables on one beat are joined ("lone" + "ly" → "lonely", words with a space, a word going on at the next beat ends with `-`). A bar where none of the part's tracks plays gets no text: alphaTab draws it narrow, and a sung line piled on its rest would run over the bars around it. The beats' own lyrics go back right after the render (`restore`), so a score file exported later (the chord pass) never carries them. Callers pass the syllables: the Songsterr import (editor and CLI), the chord refresh (the project's lyrics), `tools/sheet-render` (the package's `lyrics.json`); an import from a score file passes none.
+7. `rebuildArrangementSheet` (`sheetRebuild.js`) ties it together for one arrangement: score tracks from the argument, else manifest `scoreTracks`, else `detectScoreTracks` (the track, or for piano the pair of tracks, holding the most notes at the same score time — drums by pitch; below 60 % the arrangement is skipped), lyrics (`lyrics`), render, layout, match report. Returns `{ sheets, layout, trackIndexes, report }`.
 
 ## Callers
 
 | Caller | Engine | Notes |
 |---|---|---|
-| `ScoreService.calculateData` / `calculateMergedData` (editor import, `flows/import-notation.md`) | `html5` | `renderSheet` renders and builds the layout; returns `sheets`, `sheetLayout`, `scoreTracks` for `projectStore.addInstrument` |
+| `ScoreService.calculateData` / `calculateMergedData` (editor import, `flows/import-notation.md`) | `html5` | `renderSheet` renders and builds the layout; returns `sheets`, `sheetLayout`, `scoreTracks` for `projectStore.addInstrument`. Option `sheetLyrics` (the Songsterr import, through `importTrackToProject`) |
+| `refreshProjectChords` (`ProjectChordService.js`) | `html5` | redraws the guitar / keys parts with the project's score-timed lyrics |
 | `writeSngzip` (`src/songsterr/sngzip.js`, Songsterr CLI) | `skia` | `renderArrangementSheets`; `extractArrangements` records `scoreTracks`. No alphaSkia (packaged app) → warning, no sheets |
 | `writeSongZip` (`tools/technique-test/song-builder.mjs`: technique test, detection test songs) | `skia` | instrument `i` = score track `i` |
 | `tools/sheet-render/cli.mjs` | `skia` | re-renders existing packages in place |
@@ -59,7 +62,7 @@ Version 1 captured the editor's alphaTab DOM surface (`generateSheets` with html
 node tools/sheet-render/cli.mjs <song.sngzip | folder> [...] [--backup <dir>] [--dry-run]
 ```
 
-Per arrangement: replaces `sheet{i}_*.png` and `manifest.instruments[i].sheets`, writes `sheet{i}.json` and `instruments[i].scoreTracks`, copies `notes{i}.json` and every other entry as they are. Audio entries are written stored (`STORE`), the rest deflated. The file's MD5 (the game's song hash) changes: `--aliases <Mods/song-hash-aliases.json>` adds old → new (`USongLibrarySubsystem::ResolveSongHash`). Prints per song the hashes and per arrangement the tracks (and the detection coverage), pages and matched groups / notes. Songs without a score file are skipped. Run 2026-09-30 on the game's `Mods/` (26 songs incl. the 7 Songsterr ones that had no sheets) and `Mods/DetectionTest/` (41) with `--aliases`: 127 arrangements, every group and note matched, `notes{i}.json` byte-identical; originals in the game's `Saved/ModsBackup/sheets-2026-09-30/`. Run 2026-10-01 on `Queens of the Stone Age - Auto Pilot v1.sngzip` (an editor import that had both `html5` bugs above) with `--aliases`; original in `Saved/ModsBackup/sheets-2026-10-01/`.
+Per arrangement: draws the score-timed lyrics of the package's `lyrics.json` on it (a Songsterr import's), replaces `sheet{i}_*.png` and `manifest.instruments[i].sheets`, writes `sheet{i}.json` and `instruments[i].scoreTracks`, copies `notes{i}.json` and every other entry as they are. Audio entries are written stored (`STORE`), the rest deflated. The file's MD5 (the game's song hash) changes: `--aliases <Mods/song-hash-aliases.json>` adds old → new (`USongLibrarySubsystem::ResolveSongHash`). Prints per song the hashes and per arrangement the tracks (and the detection coverage), pages and matched groups / notes. Songs without a score file are skipped. Run 2026-09-30 on the game's `Mods/` (26 songs incl. the 7 Songsterr ones that had no sheets) and `Mods/DetectionTest/` (41) with `--aliases`: 127 arrangements, every group and note matched, `notes{i}.json` byte-identical; originals in the game's `Saved/ModsBackup/sheets-2026-09-30/`. Run 2026-10-01 on `Queens of the Stone Age - Auto Pilot v1.sngzip` (an editor import that had both `html5` bugs above) with `--aliases`; original in `Saved/ModsBackup/sheets-2026-10-01/`.
 
 ## Editor display
 
@@ -74,6 +77,8 @@ Per arrangement: replaces `sheet{i}_*.png` and `manifest.instruments[i].sheets`,
 > [!GOTCHA] Two more `html5` traps, both handled in `sheetRenderBrowser.js`:
 > - **Font not loaded yet → boxes.** `ScoreLoaderService` recreates the `AlphaTabApi` for every score; destroying the old one removes its `@font-face`, so the new one makes the browser load the font again in the background. Canvas text does not wait for fonts, so the first track rendered right after a load got its SMuFL glyphs (private-use code points) as empty boxes. The render now awaits `document.fonts.load` with a music glyph and throws if the font never loads.
 > - **Ink drawn black.** alphaTab's `Html5Canvas.beginRender` makes a new canvas (black fill) per partial but keeps its cached colour, so setting the same colour again is skipped and most of the white ink came out black (only the score header was white). `composePage` repaints every page white with `source-in`, which keeps the alpha. The `skia` path does not have this bug. The two engines measure text slightly differently, so a package re-rendered by the CLI can wrap rows differently from an editor import of the same score; each is self-consistent.
+
+> [!GOTCHA] Lyrics on the sheet are a render-time overlay: never leave `beat.lyrics` on the instrument tracks of a loaded score (`applySheetLyrics(...).restore()` in a `finally`). The chord pass exports the loaded score as `score.gp`, and lyrics left there would show up as a lyrics source of the guitar track in Lyrics → Import. alphaTab reserves no width for the text: in dense passages two neighbouring syllables can touch ("don't become some"), and a held note under a sung line gets the whole line as one text.
 
 > [!GOTCHA] A group whose `originalTime` has no rendered beat (a note added by hand in the editor) gets the position of the beat before it and no note boxes; the CLI reports it as unmatched.
 

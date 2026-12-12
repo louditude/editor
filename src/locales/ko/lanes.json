@@ -27,6 +27,17 @@
     "lyricsSubtitle": "{count}줄",
     "editLyrics": "가사 편집",
     "splitByNotes": "노트 기준 분리",
-    "mergeTracks": "트랙 합치기"
+    "mergeTracks": "트랙 합치기",
+    "split": "분리",
+    "fragment": {
+      "hint": "파형에서 Shift + 드래그: 구간을 골라 그 소리를 다른 트랙으로 옮깁니다.",
+      "moveTo": "옮길 트랙",
+      "clear": "선택 해제",
+      "moved": "구간의 소리를 “{track}” 트랙으로 옮겼습니다. Ctrl+Z(Cmd+Z)로 되돌릴 수 있습니다.",
+      "changed": "구간을 옮기는 동안 트랙이 바뀌어서 아무것도 옮기지 않았습니다.",
+      "failed": "구간을 옮기지 못했습니다: {error}",
+      "undone": "구간 옮기기를 되돌렸습니다.",
+      "undoChanged": "되돌릴 수 없습니다: 옮긴 뒤 트랙이 바뀌었습니다."
+    }
   }
 }

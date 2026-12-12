@@ -3,6 +3,7 @@
  * (ScoreService), the Songsterr CLI, the test song builders and tools/sheet-render.
  */
 import { attachSheetLayout, buildSheetLayout, detectScoreTracks } from './sheetLayout.js';
+import { applySheetLyrics } from './sheetLyrics.js';
 
 /** Below this share of notes found in the score, a detected track is not trusted. */
 const MIN_TRACK_COVERAGE = 0.6;
@@ -19,6 +20,7 @@ const MIN_TRACK_COVERAGE = 0.6;
  * @param {Array<object>} params.notes - the arrangement's note groups (notesN.json `notes`)
  * @param {number[]} [params.trackIndexes] - score tracks; default instrument.scoreTracks, else detected
  * @param {(score: object, trackIndexes: number[], instrumentType: number) => Promise<{sheets: Array, boundsLookup: object}>} params.render
+ * @param {Array<object>|null} [params.lyrics] - sheetLyricSyllables() of the song: drawn with the notes (sheetLyrics.js)
  * @returns {Promise<{ sheets: Array|null, layout: object|null, trackIndexes: number[], report: object }>}
  */
 export async function rebuildArrangementSheet({
@@ -29,6 +31,7 @@ export async function rebuildArrangementSheet({
   notes,
   trackIndexes = null,
   render,
+  lyrics = null,
 }) {
   const trackCount = score?.tracks?.length || 0;
   const valid = (list) => Array.isArray(list) && list.length > 0
@@ -51,7 +54,14 @@ export async function rebuildArrangementSheet({
     tracks = detected.trackIndexes;
   }
 
-  const { sheets, boundsLookup } = await render(score, tracks, instrument?.type);
+  const lyricsOnSheet = applySheetLyrics(score, tracks, instrument?.type, lyrics, tickCache, ticksToSeconds);
+  let rendered;
+  try {
+    rendered = await render(score, tracks, instrument?.type);
+  } finally {
+    lyricsOnSheet.restore();
+  }
+  const { sheets, boundsLookup } = rendered;
   const layout = buildSheetLayout(score, tracks, tickCache, boundsLookup, ticksToSeconds);
   const stats = attachSheetLayout(JSON.parse(JSON.stringify(notes || [])), layout, instrument?.type);
 

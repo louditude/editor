@@ -48,6 +48,8 @@
     "levelLufs": "{value} LUFS",
     "manualMix": "Quota del livello manuale",
     "levelPercent": "{value} %",
+    "noteSpeed": "Velocità delle note in 3D",
+    "noteSpeedHelp": "Quanto velocemente arrivano le note nella vista 3D del gioco, moltiplicata per l'impostazione Velocità note del giocatore. La vista mantiene la sua lunghezza: le note più veloci compaiono più tardi. 100 % = come al solito.",
     "levelExplained": "Nel gioco la parte punta a (1 − quota) × (il suo livello abituale + offset) + quota × livello manuale; la quota conta solo con Livello manuale attivo. Blu = curva con l’offset, arancione = livello manuale, bianco = il mix.",
     "confirmDelete": "Eliminare questa parte?",
     "confirmRemoveScore": "Rimuovere anche il file dello spartito caricato?",

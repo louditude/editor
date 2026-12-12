@@ -48,6 +48,8 @@
     "levelLufs": "{value} LUFS",
     "manualMix": "Part du niveau manuel",
     "levelPercent": "{value} %",
+    "noteSpeed": "Vitesse des notes en 3D",
+    "noteSpeedHelp": "La vitesse à laquelle les notes arrivent dans la vue 3D du jeu, multipliée par le réglage Vitesse des notes du joueur. La vue garde sa longueur : plus les notes vont vite, plus elles apparaissent tard. 100 % = comme d'habitude.",
     "levelExplained": "Dans le jeu, la partie vise (1 − part) × (son niveau habituel + décalage) + part × niveau manuel ; la part ne compte que si Niveau manuel est activé. Bleu = courbe avec le décalage, orange = niveau manuel, blanc = le mélange.",
     "confirmDelete": "Supprimer cette partie ?",
     "confirmRemoveScore": "Supprimer aussi le fichier de partition chargé ?",
