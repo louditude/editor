@@ -13,6 +13,10 @@
     "lengthValue": "{length} ({seconds} s)",
     "noAudioYet": "Pas encore d’audio",
     "credits": "Crédits",
+    "author": "Auteur",
+    "authorHint": "Votre nom ou pseudo : le jeu l’affiche avec la chanson",
+    "version": "Version",
+    "versionHint": "Figure dans le nom du fichier enregistré",
     "coverImage": "Image de pochette",
     "preview": {
       "heading": "Extrait audio",
@@ -60,6 +64,22 @@
       "found": "Pochette de l’album « {album} ». Enregistrez pour la garder.",
       "noCover": "Album « {album} » trouvé, mais sans pochette.",
       "notFound": "Rien trouvé pour « {artist} – {title} »."
+    },
+    "sources": {
+      "heading": "Fichiers sources",
+      "help": "Les fichiers à partir desquels cette chanson est faite, tels que l’éditeur les a : la partition, les pistes audio, la pochette et l’extrait.",
+      "none": "Aucun fichier source pour l’instant.",
+      "kinds": {
+        "score": "Partition",
+        "cover": "Pochette",
+        "preview": "Extrait audio"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} Mo",
+      "sizeKb": "{size} Ko",
+      "download": "Télécharger",
+      "downloadAll": "Tout télécharger (ZIP)",
+      "failed": "Téléchargement impossible : {error}"
     }
   }
 }

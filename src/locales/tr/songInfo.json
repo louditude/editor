@@ -13,6 +13,10 @@
     "lengthValue": "{length} ({seconds} sn)",
     "noAudioYet": "Henüz ses yok",
     "credits": "Emeği geçenler",
+    "author": "Hazırlayan",
+    "authorHint": "Adınız veya takma adınız: oyun bunu şarkıyla birlikte gösterir",
+    "version": "Sürüm",
+    "versionHint": "Kaydedilen dosyanın adına eklenir",
     "coverImage": "Kapak görseli",
     "preview": {
       "heading": "Önizleme sesi",
@@ -60,6 +64,22 @@
       "found": "“{album}” albümünün kapağı. Korumak için kaydedin.",
       "noCover": "“{album}” albümü bulundu ama kapağı yok.",
       "notFound": "“{artist} – {title}” için hiçbir şey bulunamadı."
+    },
+    "sources": {
+      "heading": "Kaynak dosyalar",
+      "help": "Bu şarkının yapıldığı dosyalar, düzenleyicideki halleriyle: nota dosyası, ses kanalları, kapak ve önizleme.",
+      "none": "Henüz kaynak dosya yok.",
+      "kinds": {
+        "score": "Nota dosyası",
+        "cover": "Kapak",
+        "preview": "Önizleme sesi"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} MB",
+      "sizeKb": "{size} KB",
+      "download": "İndir",
+      "downloadAll": "Tümünü indir (ZIP)",
+      "failed": "İndirilemedi: {error}"
     }
   }
 }

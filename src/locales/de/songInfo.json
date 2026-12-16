@@ -13,6 +13,10 @@
     "lengthValue": "{length} ({seconds} s)",
     "noAudioYet": "Noch kein Audio",
     "credits": "Credits",
+    "author": "Autor",
+    "authorHint": "Dein Name oder Nickname: Das Spiel zeigt ihn beim Song",
+    "version": "Version",
+    "versionHint": "Steht im Namen der gespeicherten Datei",
     "coverImage": "Coverbild",
     "preview": {
       "heading": "Hörprobe",
@@ -60,6 +64,22 @@
       "found": "Cover des Albums „{album}“. Speichere, um es zu behalten.",
       "noCover": "Album „{album}“ gefunden, aber ohne Cover.",
       "notFound": "Nichts gefunden für „{artist} – {title}“."
+    },
+    "sources": {
+      "heading": "Quelldateien",
+      "help": "Die Dateien, aus denen dieser Song gemacht ist, so wie der Editor sie hat: die Notendatei, die Audiospuren, das Cover und die Hörprobe.",
+      "none": "Noch keine Quelldateien.",
+      "kinds": {
+        "score": "Notendatei",
+        "cover": "Cover",
+        "preview": "Hörprobe"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} MB",
+      "sizeKb": "{size} KB",
+      "download": "Herunterladen",
+      "downloadAll": "Alle herunterladen (ZIP)",
+      "failed": "Download fehlgeschlagen: {error}"
     }
   }
 }

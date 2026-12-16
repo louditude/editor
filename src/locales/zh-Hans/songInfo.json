@@ -13,6 +13,10 @@
     "lengthValue": "{length}（{seconds}）",
     "noAudioYet": "还没有音频",
     "credits": "制作人员",
+    "author": "制作者",
+    "authorHint": "你的名字或昵称：游戏会在歌曲旁显示",
+    "version": "版本",
+    "versionHint": "会写进保存的文件名",
     "coverImage": "封面图片",
     "preview": {
       "heading": "预览音频",
@@ -60,6 +64,22 @@
       "found": "专辑《{album}》的封面。保存以保留它。",
       "noCover": "找到专辑“{album}”，但没有封面。",
       "notFound": "没有找到“{artist} – {title}”。"
+    },
+    "sources": {
+      "heading": "源文件",
+      "help": "这首歌所用的文件（编辑器中的当前状态）：乐谱、音轨、封面和预览。",
+      "none": "还没有源文件。",
+      "kinds": {
+        "score": "乐谱",
+        "cover": "封面",
+        "preview": "预览音频"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} MB",
+      "sizeKb": "{size} KB",
+      "download": "下载",
+      "downloadAll": "全部下载 (ZIP)",
+      "failed": "无法下载：{error}"
     }
   }
 }

@@ -13,6 +13,9 @@ const byChainId = new Map();
 /** @type {Map<string, object>} by effects.json Key (Effect_X) */
 const byEffectKey = new Map();
 
+/** @type {Map<string, {chainId: string, model: number}>} folded effect (DspEffect_X and Effect_X) -> the effect playing it */
+const aliases = new Map();
+
 // Build indices and normalize knobs with short param names
 for (const effect of effectsData) {
   if (!effect || !effect.Key) continue;
@@ -37,6 +40,25 @@ for (const effect of effectsData) {
 
   byChainId.set(chainId, normalized);
   byEffectKey.set(effect.Key, normalized);
+  for (const alias of effect.Aliases || []) {
+    const target = { chainId, model: alias.Model };
+    aliases.set(alias.Key, target);
+    aliases.set(CHAIN_PREFIX + alias.Key.slice(EFFECT_PREFIX.length), target);
+  }
+}
+
+/**
+ * An effect folded into another (game T-450, ADR 0135: the ten recorded guitar cabinets became Models of the Studio
+ * cabinet families; effects.json "Aliases"): the effect that plays it and the Model it plays, or null. Its values are
+ * the family's without Model (by name, or by index in that order).
+ * @param {string} chainId e.g. DspEffect_CabCitrus412
+ * @returns {{chainId: string, model: number}|null}
+ */
+export function resolveEffectAlias(chainId) {
+  if (!chainId || typeof chainId !== "string") return null;
+  const trimmed = chainId.trim();
+  if (byChainId.has(trimmed) || byEffectKey.has(trimmed)) return null;
+  return aliases.get(trimmed) ?? null;
 }
 
 /**

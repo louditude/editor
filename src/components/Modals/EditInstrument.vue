@@ -238,8 +238,9 @@
               outlined
           ></v-select>
 
-          <!-- Loudness curve (instrument target for the game's auto-leveling) -->
-          <div class="mt-2 mb-2">
+          <!-- Loudness curve (instrument target for the game's auto-leveling): guitar and bass only, the game never
+               levels keys or drums (isLeveledInstrumentType) -->
+          <div v-if="isLeveled" class="mt-2 mb-2">
             <div class="d-flex align-center mb-1">
               <span class="text-body-2 font-weight-medium">{{ $t("editPart.loudnessCurve") }}</span>
               <v-spacer></v-spacer>
@@ -351,7 +352,7 @@
 
 <script>
 import { projectStore, normalizeInstrumentAudioIds } from "@/store/project";
-import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { INSTRUMENT_TYPE, isLeveledInstrumentType } from "@/constants/instrumentTypes";
 import { decimalSeparator, formatNumber } from "@/i18n";
 import GuitarTuningSelector from "@/components/GuitarTuningSelector.vue";
 import PresetChainEditor from "@/components/PresetChainEditor.vue";
@@ -437,6 +438,10 @@ export default {
     };
   },
   computed: {
+    /** Guitar and bass: the game levels them, so the loudness curve and the level adjustment are shown and saved. */
+    isLeveled() {
+      return isLeveledInstrumentType(this.type);
+    },
     instrumentTypes() {
       return [
         { text: this.$t("editPart.types.piano"), value: INSTRUMENT_TYPE.PIANO },
@@ -874,7 +879,7 @@ export default {
       this.saving = true;
       try {
         // Refresh the loudness curve if the audio selection changed since it was generated.
-        if (this.curveSourceStale() && this.gatherAnalysisBlobs().length) {
+        if (this.isLeveled && this.curveSourceStale() && this.gatherAnalysisBlobs().length) {
           await this.generateLoudnessCurve();
         }
       } finally {
@@ -891,9 +896,10 @@ export default {
         this.hz,
         this.capo,
         sanitizedPresets,
-        this.loudnessCurve,
-        this.loudnessCurveSource,
-        this.loudnessAdjust,
+        // Keys and drums keep no curve and no adjustment (the game never levels them)
+        this.isLeveled ? this.loudnessCurve : null,
+        this.isLeveled ? this.loudnessCurveSource : [],
+        this.isLeveled ? this.loudnessAdjust : null,
         this.noteSpeedPercent / 100
       );
       this.handsActions.forEach((action) => projectStore.editInstrumentHands(instrumentIndex, action));

@@ -1,6 +1,6 @@
 import { reactive } from "vue";
 import { DEFAULT_PROJECT_VERSION } from "@/constants/project";
-import { INSTRUMENT_TYPE, INSTRUMENT_TYPE_NAME } from "@/constants/instrumentTypes";
+import { INSTRUMENT_TYPE, INSTRUMENT_TYPE_NAME, isLeveledInstrumentType } from "@/constants/instrumentTypes";
 import { STANDARD_A4, clampSongA4 } from "@/constants/songPitch";
 import { hasBothHands, splitHandsByPitch, swapHands } from "@/services/pianoPart/hands";
 import { serializeLoudnessAdjust } from "@/utils/loudnessAdjust";
@@ -154,6 +154,8 @@ export const projectStore =
                 year: "",
                 seconds: "",
                 credits: "",
+                // Who made this song package (the chart); the game shows it on the song list's details panel.
+                author: "",
                 version: DEFAULT_PROJECT_VERSION,
                 lights: createDefaultLights(),
             }),
@@ -299,6 +301,7 @@ export const projectStore =
                     year: meta.year || "",
                     seconds: meta.seconds || "",
                     credits: meta.credits || "",
+                    author: meta.author || "",
                     version: meta.version || DEFAULT_PROJECT_VERSION,
                     lights: normalizeLights(meta.lights),
                 };
@@ -311,7 +314,7 @@ export const projectStore =
                 if (!target) {
                     return;
                 }
-                const fields = ["artist", "title", "album", "year", "seconds", "credits", "version"];
+                const fields = ["artist", "title", "album", "year", "seconds", "credits", "author", "version"];
                 fields.forEach((field) => {
                     if (Object.prototype.hasOwnProperty.call(metaPatch, field)) {
                         target[field] = metaPatch[field] ?? "";
@@ -366,6 +369,7 @@ export const projectStore =
                     year: "",
                     seconds: "",
                     credits: "",
+                    author: "",
                     version: DEFAULT_PROJECT_VERSION,
                     lights: createDefaultLights(),
                 });
@@ -675,10 +679,14 @@ export const projectStore =
                             // Keys part with notes of both hands (notes' `hand`): the game asks which hands to play.
                             ...(hasBothHands(instrument.notes) ? { hands: true } : {}),
                             audioIds: normalizeInstrumentAudioIds(instrument),
-                            loudnessCurve: instrument.loudnessCurve || null,
-                            loudnessCurveSource: Array.isArray(instrument.loudnessCurveSource) ? instrument.loudnessCurveSource : [],
-                            // The part's hand adjustment of the game's leveling target; left out when it changes nothing.
-                            ...(serializeLoudnessAdjust(instrument.loudnessAdjust) ? { loudnessAdjust: serializeLoudnessAdjust(instrument.loudnessAdjust) } : {}),
+                            // The game's leveling target: guitar and bass only (keys and drums are never leveled, so
+                            // their parts carry no curve and no adjustment).
+                            ...(isLeveledInstrumentType(instrument.type) ? {
+                                loudnessCurve: instrument.loudnessCurve || null,
+                                loudnessCurveSource: Array.isArray(instrument.loudnessCurveSource) ? instrument.loudnessCurveSource : [],
+                                // The part's hand adjustment of the game's leveling target; left out when it changes nothing.
+                                ...(serializeLoudnessAdjust(instrument.loudnessAdjust) ? { loudnessAdjust: serializeLoudnessAdjust(instrument.loudnessAdjust) } : {}),
+                            } : {}),
                             // The part's note speed on the game's 3D highway (game ADR 0121); left out at 100 %.
                             ...serializeNoteSpeed(instrument.noteSpeed),
                             presets: clonePresetList(instrument.presets),
@@ -759,9 +767,10 @@ export const projectStore =
                         capo:value.capo,
                         difficulty:value.difficulty,
                         audioIds: normalizeInstrumentAudioIds(value),
-                        loudnessCurve: value.loudnessCurve || null,
-                        loudnessCurveSource: Array.isArray(value.loudnessCurveSource) ? value.loudnessCurveSource : [],
-                        loudnessAdjust: serializeLoudnessAdjust(value.loudnessAdjust),
+                        // Keys and drums drop an old package's curve and adjustment (the game never levels them)
+                        loudnessCurve: isLeveledInstrumentType(value.type) ? value.loudnessCurve || null : null,
+                        loudnessCurveSource: isLeveledInstrumentType(value.type) && Array.isArray(value.loudnessCurveSource) ? value.loudnessCurveSource : [],
+                        loudnessAdjust: isLeveledInstrumentType(value.type) ? serializeLoudnessAdjust(value.loudnessAdjust) : null,
                         noteSpeed: normalizeNoteSpeed(value.noteSpeed),
                         presets: normalizePresetList(value.presets),
                         //sheet: sheetBlob,

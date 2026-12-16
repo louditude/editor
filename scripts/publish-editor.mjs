@@ -63,6 +63,15 @@ function fail(message) {
   process.exit(1);
 }
 
+/** The import's refusal of the game's own archives (game ADR 0114) is switched off for the owner's local builds
+ *  (game T-452): no release goes out while it is. */
+function assertGameArchiveCheckOn() {
+  const text = fs.readFileSync(path.join(root, 'src', 'psarc', 'game-archives.js'), 'utf8');
+  if (!/export const GAME_ARCHIVE_CHECK = true;/.test(text)) {
+    fail('src/psarc/game-archives.js has GAME_ARCHIVE_CHECK off: turn it back on before a release (game T-452, ADR 0114)');
+  }
+}
+
 function step(message) {
   console.log(`\n▶ ${message}`);
 }
@@ -505,6 +514,7 @@ async function publish(args) {
   if (banned) fail(`the notes name "${banned[1]}": release texts say "CDLC and tabs" (game ADR 0117)`);
 
   step('Preflight');
+  assertGameArchiveCheckOn();
   const cfg = bunny();
   if (args.mac) checkSsh(MAC_HOST, 'MacBook Pro 2019 is not reachable over SSH: wake it up (lid open, on the home Wi-Fi) and run again.');
   if (channel === 'full') checkSsh(VPS_HOST, 'the VPS (ssh louditude) is not reachable.');

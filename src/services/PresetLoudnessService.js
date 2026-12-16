@@ -12,6 +12,7 @@ import { projectStore } from "@/store/project";
 import { decodeKWeightedMono } from "@/utils/loudnessAnalysis";
 import { computePresetLoudness, presetLoudnessSourceIds } from "@/utils/presetLoudness";
 import { generateInstrumentLoudnessCurve } from "@/utils/loudnessAnalysis";
+import { isLeveledInstrumentType } from "@/constants/instrumentTypes";
 
 /** key (sorted audio ids) -> { files: Blob[], signal: Promise<Float32Array> } */
 const _signalCache = new Map();
@@ -80,7 +81,8 @@ export async function refreshLinkedLoudnessCurves() {
   for (const instrument of instruments) {
     const linked = [...new Set((instrument?.audioIds || []).map(Number).filter((id) => Number.isInteger(id) && id >= 0))].sort((a, b) => a - b);
     const source = [...(instrument?.loudnessCurveSource || [])].map(Number).sort((a, b) => a - b);
-    if (!linked.length || sameIds(linked, source)) {
+    // Keys and drums have no curve (the game never levels them)
+    if (!isLeveledInstrumentType(instrument?.type) || !linked.length || sameIds(linked, source)) {
       continue;
     }
     try {

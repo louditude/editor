@@ -13,6 +13,7 @@ import { ensurePreview } from "@/services/PreviewService";
 import { songLengthWarnings } from "@/utils/songLength";
 import { beforeZeroWarnings, itemsBeforeZero } from "@/utils/syncPointLimits";
 import { t } from "@/i18n/t";
+import { sanitizeForFilename } from "@/utils/fileNames";
 import {
     AUDIO_FILENAME_PREFIX,
     NOTES_FILENAME_PREFIX,
@@ -126,14 +127,6 @@ export const editorService = {
     }
 };
 
-function sanitizeForFilename(value) {
-    if (!value || typeof value !== "string") {
-        return "Project";
-    }
-    const trimmed = value.trim();
-    return trimmed.replace(/[\\/?%*:|"<>]/g, "_") || "Project";
-}
-
 function ensureValidProjectState(meta, audios) {
     if (!meta.title?.trim()) {
         throw new Error(t("editor.errors.titleRequired"));
@@ -246,7 +239,8 @@ async function buildProjectZipFromStore() {
     // JSZip stores uncompressed by default: notes / sheet JSON went in raw (Crying Lightning 7.3 → 10.2 MB after
     // an open + save). Audio is added with STORE above (already compressed); the game reads DEFLATE packages.
     const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
-    const version = meta.version || DEFAULT_PROJECT_VERSION;
+    // The version is typed in Song info: it may hold a character a file name cannot.
+    const version = sanitizeForFilename(meta.version, DEFAULT_PROJECT_VERSION);
     const filename = `${sanitizeForFilename(meta.artist)} - ${sanitizeForFilename(meta.title)} v${version}.sngzip`;
 
     return { blob, filename, warnings };

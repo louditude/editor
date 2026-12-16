@@ -17,6 +17,7 @@ code:
   - src/services/PresetLoudnessService.js
   - src/services/SongLengthService.js
   - src/utils/songLength.js
+  - src/utils/fileNames.js
 related:
   - formats/notes-json.md
   - formats/lighting.md
@@ -25,7 +26,7 @@ related:
   - integration/game-contract.md
   - flows/export.md
   - architecture/sheet-render.md
-last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
+last_verified: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Version in Song info, keys / drums without loudness curve); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
 ---
 
 # .sngzip Project Archive
@@ -34,9 +35,9 @@ The editor's only save format. A `.sngzip` is a plain **ZIP** archive holding on
 
 **Producer:** `buildProjectZipFromStore` in `src/EditorService.js` (called by `editorService.save`). Manifest body comes from `projectStore.getSaveObject` in `src/store/project.js`.
 **Consumers:** the editor itself (`parseProjectZip` + `projectStore.applyProjectObject`) and the UE game (`FSongDataParser` in the game repo, `Source/Louditude/Private/SongData/SongDataParser.cpp`). See `integration/game-contract.md` for what the game actually reads.
-**Versioning:** no format version field. `manifestMeta.version` is a user-editable *project* version (default `"1"`), used only in the file name. Compatibility is kept by tolerant readers (legacy `audioId`, legacy `music.xml`, legacy string presets).
+**Versioning:** no format version field. `manifestMeta.version` is a user-editable *project* version (default `"1"`, the **Version** field of Song info since 2026-12-16), used only in the file name. Compatibility is kept by tolerant readers (legacy `audioId`, legacy `music.xml`, legacy string presets).
 
-File name on save: `{artist} - {title} v{version}.sngzip` (characters `\/?%*:|"<>` replaced with `_`; empty → `Project`).
+File name on save: `{artist} - {title} v{version}.sngzip` (characters `\/?%*:|"<>` replaced with `_`, in the version too; empty artist / title → `Project`, empty version → `1`; `src/utils/fileNames.js`).
 
 ## Archive entries
 
@@ -85,7 +86,8 @@ ISO 8601 UTC time of the last save (since 2026-10-02, owner decision for game `T
 |---|---|---|
 | `artist`, `title`, `album`, `year`, `credits` | string | Song metadata. `title` is required to save. |
 | `seconds` | number (a string in older packages) | Song length in seconds: the **longest audio track**, decoded, millisecond precision (`224.514`). The game ends the song here. Measured on every save (`refreshSongLength`, `src/services/SongLengthService.js`; rules in `src/utils/songLength.js`), after Import Audio and the Songsterr import, and when Edit Project / Edit Lights open; Edit Project shows it read-only. **Trim end** (`flows/trim-end.md`, since 2026-11-13) cuts the tracks and sets it to the new end. Before 2026-10-28 (game `T-259`) the Songsterr import wrote the clip's last bar point (It's My Life: 274 on a 224.5 s recording, ~50 s of silence; most songs 3–6 s short, the last bar cut), Import Audio measured only the first track and the field could be typed; PSARC imports wrote a rounded integer string. Existing packages: `tools/song-length-refresh` (`flows/export.md`). |
-| `version` | string | Project version, default `"1"`. Only used in the file name. |
+| `author` | string | Who made the song package (the chart), since 2026-12-16 (owner): the **Author** field of Song info, trimmed; `""` when not given. The game shows it on the song list's details panel ("Chart by …"); older packages have none. Not the song's composer (that is `artist`), and not `credits` (free text the game does not read). |
+| `version` | string | Project version, default `"1"`, the **Version** field of Song info (since 2026-12-16; before, nothing in the editor set it). Only used in the file name. |
 | `lights` | object | Lighting, see `formats/lighting.md`. Always written (defaults if never edited). |
 
 ### audios
@@ -109,9 +111,9 @@ Array of strings: the description of each audio track. `audios[i]` ↔ `audio{i}
 | `reviewed` | bool | Editor-only, only `true` (since 2026-11-09): the part's window was opened, the checklist's "Check the parts". |
 | `audioLinked` | bool | Editor-only, only `true` (since 2026-11-09): the part went through "Parts and their tracks", also when left without a track. |
 | `presets` | object[] | Effect presets with activation times, see `formats/preset-chain.md`. Template presets of the Songsterr import also carry `template`, `templateVersion`, `templatePedals`, `templateHash` (editor / tools only, `flows/import-songsterr.md`). Each preset may carry `loudness`, see below. |
-| `loudnessCurve` | object \| null | Target loudness contour, see below. |
-| `loudnessCurveSource` | number[] | Audio indices that were analyzed for `loudnessCurve`. Editor bookkeeping only; remapped when a track is deleted, and the curve is measured again after a stem split (`refreshLinkedLoudnessCurves`). |
-| `loudnessAdjust` | object (optional) | The author's hand adjustment of the game's leveling target for this part, see below. Left out when it changes nothing. |
+| `loudnessCurve` | object \| null | Target loudness contour, see below. **Guitar and bass parts only** (`isLeveledInstrumentType`): left out on Piano and Drums parts since 2026-12-16, see below. |
+| `loudnessCurveSource` | number[] | Audio indices that were analyzed for `loudnessCurve`. Editor bookkeeping only; remapped when a track is deleted, and the curve is measured again after a stem split (`refreshLinkedLoudnessCurves`). Guitar and bass only. |
+| `loudnessAdjust` | object (optional) | The author's hand adjustment of the game's leveling target for this part, see below. Left out when it changes nothing, and always on Piano and Drums parts. |
 | `noteSpeed` | number (optional) | The part's note speed on the game's 3D highway, `0.3` … `3` (30–300 %, whole percents), since 2026-12-08 (owner; game ADR 0121). Set with the **Note speed in 3D** slider of the Part dialog (step 5 %, not on drum parts; `src/utils/noteSpeed.js`). Left out at `1`; a package without it plays at 100 %. The game multiplies it with its fixed boost (1.75 guitar / bass, 1.8 3D piano) and the player's own Note Speed setting: the notes fly faster or slower, the highway keeps its length, so faster notes show up later. |
 
 `measures` and `notes` live in `notes{i}.json`, not in the manifest.
@@ -127,6 +129,8 @@ Produced by `analyzeLoudnessCurve` in `src/utils/loudnessAnalysis.js` (ITU-R BS.
 | `durationSec` | number | Analyzed length. |
 | `lufs` | number[] | Short-term loudness (3 s window) per step, rounded to 0.01. Silent windows are filled (held/interpolated), floored at p90 − 10 dB, smoothed over 1.5 s. |
 | `held` | boolean[] | `true` where the original window was below −60 LUFS and was filled. |
+
+**Guitar and bass only** (since 2026-12-16, owner: "the piano's volume curve is not used, remove it, maybe for drums too"). The game levels only a player whose sound comes through an audio input (`SessionAllowsLoudnessAutoLevel`): keys are a MIDI synth and drums a microphone with no monitor or a MIDI kit, so a curve or an adjustment on those parts never did anything. The Part dialog shows the curve and the adjustment only for guitar and bass; the notation import, Generate piano part and the curve refresh after a stem split make none for piano or drums; `getSaveObject` leaves the three fields out of those parts and `applyProjectObject` drops them from an older package (it then saves without them).
 
 Source selection (`generateInstrumentLoudnessCurve`): the instrument's `audioIds`; if empty, audio track `0`, and then the whole curve is shifted so its gated mean is **−14 LUFS** (`FALLBACK_TARGET_LUFS`).
 

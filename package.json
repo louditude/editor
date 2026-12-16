@@ -39,11 +39,12 @@
     "test:chords": "node --import ./tests/alias-register.mjs tests/chord-names.js",
     "test:extended-range": "node --import ./tests/alias-register.mjs tests/extended-range.js",
     "test:loudness-adjust": "node --import ./tests/alias-register.mjs tests/loudness-adjust.js",
+    "test:source-files": "node --import ./tests/alias-register.mjs tests/source-files.js",
     "test:song-trim": "node tests/song-trim.js",
     "test:lights": "node tests/lights.js",
     "test:song-sections": "node tests/song-sections.js",
     "test:sync-points": "node tests/sync-point-limits.js",
-    "test:effects": "node tests/effects-registry.js"
+    "test:effects": "node --import ./tests/alias-register.mjs tests/effects-registry.js"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.2",

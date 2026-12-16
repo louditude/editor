@@ -247,6 +247,7 @@
 import { formatNumber } from "@/i18n";
 import {
   getEffectByChainId,
+  resolveEffectAlias,
   getEffectsForInstrument,
   getDefaultDspParams,
 } from "@/utils/effectsRegistry";
@@ -302,21 +303,29 @@ function parseChain(jsonStr) {
     const parsed = JSON.parse(trimmed);
     const rawElements = Array.isArray(parsed?.Elements) ? parsed.Elements : [];
     const elements = rawElements.map((raw) => {
-      const id = raw.ID || "";
       const type = (raw.Type || "Effect").toString();
+      // A folded effect's old ID (game T-450: a recorded cabinet is now a Model of its Studio family)
+      const alias = type === "Effect" ? resolveEffectAlias(raw.ID || "") : null;
+      const id = alias ? alias.chainId : raw.ID || "";
       const ep = raw.EffectsParams || {};
       const effectDef = type === "Effect" ? getEffectByChainId(id) : null;
 
       let dspParams = ep.DSPParams ? { ...ep.DSPParams } : {};
 
       if (effectDef && ep.DSPParamValues && Array.isArray(ep.DSPParamValues)) {
-        const sorted = [...effectDef.knobs].sort((a, b) => (a.Index ?? 0) - (b.Index ?? 0));
+        const sorted = [...effectDef.knobs]
+          .sort((a, b) => (a.Index ?? 0) - (b.Index ?? 0))
+          .filter((knob) => !alias || knob.paramName !== "Model");
         sorted.forEach((knob, i) => {
           const val = ep.DSPParamValues[i];
           if (val !== undefined && val !== null) {
             dspParams[knob.paramName] = Number(val);
           }
         });
+      }
+
+      if (alias) {
+        dspParams.Model = alias.model;
       }
 
       if (effectDef) {

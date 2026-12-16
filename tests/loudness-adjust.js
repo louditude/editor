@@ -67,6 +67,42 @@ try {
   projectStore.updateInstrument(0, inst.name, inst.difficulty, inst.audioIds, inst.tuning, inst.hz, inst.capo, inst.presets,
     undefined, undefined, { offsetDb: 0, manual: false, manualLufs: -14, manualMix: 0.4 });
   assert.equal("loudnessAdjust" in projectStore.getSaveObject().instruments[0], false, "neutral again: not written");
+
+  // Keys and drums: the game never levels them, so they save no curve and no adjustment, and an old package's are dropped
+  const curve = { step: 0.5, t0: 0, lufs: [-18, -17] };
+  projectStore.clear();
+  projectStore.addInstrument(0, { notes: [] }, [], [], [], 440, 0, "Piano", [], [], {});
+  projectStore.addInstrument(4, { notes: [] }, [], [], [], 440, 0, "Drums", [], [], {});
+  projectStore.addInstrument(2, { notes: [] }, [], [43, 38, 33, 28], [], 440, 0, "Bass", [], [], {});
+  projectStore._instruments.forEach((part) => {
+    part.loudnessCurve = curve;
+    part.loudnessCurveSource = [0];
+    part.loudnessAdjust = adjust;
+  });
+  saved = projectStore.getSaveObject();
+  for (const index of [0, 1]) {
+    for (const field of ["loudnessCurve", "loudnessCurveSource", "loudnessAdjust"]) {
+      assert.equal(field in saved.instruments[index], false, `${saved.instruments[index].name}: no ${field}`);
+    }
+  }
+  assert.deepEqual(saved.instruments[2].loudnessCurve, curve, "bass keeps its curve");
+  assert.deepEqual(saved.instruments[2].loudnessAdjust, adjust, "bass keeps its adjustment");
+  const oldPackage = JSON.parse(JSON.stringify(saved));
+  Object.assign(oldPackage.instruments[0], { loudnessCurve: curve, loudnessCurveSource: [0], loudnessAdjust: adjust });
+  await projectStore.applyProjectObject(fakeZip(oldPackage));
+  assert.equal(projectStore._instruments[0].loudnessCurve, null, "old keys curve dropped on load");
+  assert.equal(projectStore._instruments[0].loudnessAdjust, null, "old keys adjustment dropped on load");
+  assert.deepEqual(projectStore._instruments[2].loudnessCurve, curve, "bass curve loaded");
+
+  // manifestMeta.author round-trips (Song info; the game shows it on the song list's details panel)
+  projectStore.updateMeta({ author: "Somebody", version: "2" });
+  saved = projectStore.getSaveObject();
+  assert.equal(saved.manifestMeta.author, "Somebody", "author written");
+  await projectStore.applyProjectObject(fakeZip(saved));
+  assert.equal(projectStore.getMetaSnapshot().author, "Somebody", "author read back");
+  assert.equal(projectStore.getMetaSnapshot().version, "2", "version read back");
+  projectStore.resetMeta();
+  assert.equal(projectStore.getMetaSnapshot().author, "", "a new song has no author");
 } finally {
   console.warn = originalWarn;
   projectStore.clear();

@@ -11,7 +11,6 @@ import { projectStore } from "@/store/project";
 import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
 import { detectScoreTracks } from "@/services/sheet/sheetLayout";
 import { suggestDifficultyLevel } from "@/services/difficulty/DifficultyEstimator";
-import { generateInstrumentLoudnessCurve } from "@/utils/loudnessAnalysis";
 import { t } from "@/i18n/t";
 import { applyImportChords, extraCapoFromProject } from "@/services/chords/ProjectChordService";
 import {
@@ -136,15 +135,6 @@ export async function generatePianoPart(instrumentIndex, options) {
   // The score file now holds the new track; the other parts keep their track numbers (the track is appended).
   projectStore.setScoreFile(new File([scoreBytes], "score.gp", { type: "application/octet-stream" }), "score.gp");
 
-  try {
-    const { loudnessCurve, loudnessCurveSource } = await generateInstrumentLoudnessCurve(audioIds, projectStore._audios);
-    if (loudnessCurve) {
-      piano.loudnessCurve = loudnessCurve;
-      piano.loudnessCurveSource = loudnessCurveSource;
-    }
-  } catch (error) {
-    console.warn("Loudness curve generation failed for the piano part:", error);
-  }
 
   return { instrumentIndex: index, stats, chords };
 }

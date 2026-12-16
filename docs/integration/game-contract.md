@@ -23,7 +23,7 @@ related:
   - formats/preset-chain.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
+last_verified: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, keys / drums without loudness curve); before: 2026-12-15 @ 2da6049 (+ uncommitted: Smash Compressor, Bass Preamp and the Studio Chorus Level in effects.json, the PED4 rows of the mapping, game T-450 / ADR 0138); before: 2026-12-15 @ 2da6049 (+ uncommitted: the amps' Bias / Sag knobs in effects.json, game T-450 / ADR 0136); before: 2026-12-15 @ 2da6049 (+ uncommitted: folded cabinet IDs, game T-450 / ADR 0135); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
 ---
 
 # Game Integration Contract
@@ -78,6 +78,7 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 |---|:-:|---|
 | `manifestMeta.artist/title/album/year` | R | Strings. |
 | `manifestMeta.seconds` | R | `TryGetNumberField` → `Duration`: the song list, setlist and career times. The editor writes the length of the longest audio track as a number (since 2026-10-28, game `T-259`; integer strings in older packages, UE's JSON string values convert when numeric). The song **end** is the longest decoded stem: `UPerformManagerSubsystem::FitSongLengthToTracks` sets the playback's `TrackLength` from the stems once they load and logs a warning when the manifest is off by more than 1 s. |
+| `manifestMeta.author` | R | Since 2026-12-16: `ParseManifestLight` → `FSongDataLight::Author` (trimmed; a non-string value reads as none), shown as "Chart by …" on the song list's details panel (`UMusicSongSelectorScreen::SetAuthor`); hidden when empty. The game's song library cache slot went to `SongLibraryCache_v5` with it. |
 | `manifestMeta.credits`, `version` | — | |
 | `manifestMeta.lights` | R | See lighting below. |
 | `audios[]` | R | Track names. A split project has six stems in the order Drums, Bass, Vocals, Guitar, Piano, Other (`STEM_AUDIO_ROLE_ORDER`, since 2026-10-23; four before: Drums, Bass, Vocals, Other). |
@@ -92,9 +93,9 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | `instruments[].presets[].template/templateVersion/templatePedals/templateHash` | - | Editor / tools only: link of a Songsterr template preset (`tools/preset-refresh`). Kept by the Part dialog's Save since 2026-10-23 (it rebuilt each preset from name, code and times, so a save cut the link). |
 | `instruments[].presets[].loudness` | R | Integrated loudness (LUFS) of the instrument's stems (`audioIds`; `loudnessCurveSource` until 2026-10-23, stale after a stem split) over the preset's zones (`formats/sngzip.md`), the one target of the game's guitar leveling per preset (owner 2026-10-03; parsed into `FDspPreset::LoudnessLufs` / `bHasLoudness`). Absent without a stem or a measurable zone. |
 | `updatedAt` | - | ISO time of the last save, written by the editor and the Songsterr CLI on every save; the game writes it when it saves a preset into a package (game `T-155`). |
-| `instruments[].loudnessCurve` | R | `step` (default 0.5), `t0`, `lufs[]` (null entries → previous value or −15). `durationSec`, `held` ignored. |
+| `instruments[].loudnessCurve` | R | `step` (default 0.5), `t0`, `lufs[]` (null entries → previous value or −15). `durationSec`, `held` ignored. Written on guitar and bass parts only since 2026-12-16: the game levels only an audio-input player (`SessionAllowsLoudnessAutoLevel`), never keys (MIDI) or drums. |
 | `instruments[].loudnessCurveSource` | — | |
-| `instruments[].loudnessAdjust` | R | `offsetDb`, `manual`, `manualLufs`, `manualMix` (`formats/sngzip.md` § loudnessAdjust): target = (1 − m) · (the game's leveling target + `offsetDb`) + m · `manualLufs`, m = `manualMix` only while `manual`. Absent = no change. Written by the editor since 2026-11-11; the game reads it since the same day (`FLoudnessAdjust`, applied in `UPerformanceSongPresetWatcher::ApplyLoudnessAutoLevel` after the presence offset, also on the idle target; values clamped to the dialog's ranges, `manual` only as a JSON `true`). |
+| `instruments[].loudnessAdjust` | R | `offsetDb`, `manual`, `manualLufs`, `manualMix` (`formats/sngzip.md` § loudnessAdjust): target = (1 − m) · (the game's leveling target + `offsetDb`) + m · `manualLufs`, m = `manualMix` only while `manual`. Absent = no change. Written by the editor since 2026-11-11 (guitar and bass only since 2026-12-16); the game reads it since the same day (`FLoudnessAdjust`, applied in `UPerformanceSongPresetWatcher::ApplyLoudnessAutoLevel` after the presence offset, also on the idle target; values clamped to the dialog's ranges, `manual` only as a JSON `true`). |
 | `instruments[].noteSpeed` | R | `FSongArrangement(Light)::NoteSpeed` (since 2026-12-08, game ADR 0121): the part's 3D highway speed, 1 = 100 %; absent or not positive = 1, clamped to 0.3 … 3. The game's note speed = the instrument's boost (1.75 guitar / bass, 1.8 3D piano) × the player's Note Speed setting (50–200 %) × this (`NoteSpeed::ForPlayer`, guitar, bass and 3D piano). Not sent to the lobby: each player reads it from their own copy of the song. |
 | `volumes` | — | Written by the editor, not read by the game. |
 | `_beats` | R | Each `data[k]` becomes an `FBeat`; `data[0]` is `bIsMainBeat`; array index = measure index. Effective tempo = beats/time span. |
@@ -143,7 +144,7 @@ Seven- and eight-string guitar and five- and six-string bass use the existing ma
 
 > [!GOTCHA] Audio tracks must be written densely and in index order. The game maps audio by ZIP entry order, while `instruments[].audioIds` and `audio_channel` use the `audios[]` index. The editor writes `manifest.json` first and `audio0…N` in order, so this holds unless a track has no file loaded (the save loop then skips it and every later index shifts).
 
-> [!GOTCHA] Effect and param IDs in `docs/effects.json` / `docs/rocksmith_effects_mapping.json` must match the game's registered effects (`DspEffect_*` classes registered in `RegisterControllerEffects`, game repo `Source/Louditude/Private/UI/GameControllerEffectRegistration.cpp`). There is no automated check.
+> [!GOTCHA] Effect and param IDs in `docs/effects.json` / `docs/rocksmith_effects_mapping.json` must match the game's registered effects (`DspEffect_*` classes registered in `RegisterControllerEffects`, game repo `Source/Louditude/Private/UI/GameControllerEffectRegistration.cpp`). `npm run test:effects` checks `effects.json` against it when the game repo is around (since 2026-11-18). Since 2026-12-15 (game `T-450`, ADR 0135) the ten recorded guitar cabinets (`DspEffect_CabCaliforniaClosed412` …) are no longer registered: the game reads them as their Studio family with a `Model` (its alias table), so songs that name them keep their cabinet; new chains use the family IDs (`effects.json` `Aliases`).
 
 ## Change checklist
 

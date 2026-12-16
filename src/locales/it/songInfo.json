@@ -13,6 +13,10 @@
     "lengthValue": "{length} ({seconds} s)",
     "noAudioYet": "Ancora nessun audio",
     "credits": "Crediti",
+    "author": "Autore",
+    "authorHint": "Il tuo nome o nickname: il gioco lo mostra con la canzone",
+    "version": "Versione",
+    "versionHint": "Finisce nel nome del file salvato",
     "coverImage": "Immagine di copertina",
     "preview": {
       "heading": "Anteprima audio",
@@ -60,6 +64,22 @@
       "found": "Copertina dell’album «{album}». Salva per conservarla.",
       "noCover": "Trovato l’album «{album}», ma senza copertina.",
       "notFound": "Nessun risultato per «{artist} – {title}»."
+    },
+    "sources": {
+      "heading": "File sorgente",
+      "help": "I file da cui è fatta questa canzone, come li ha l’editor: lo spartito, le tracce audio, la copertina e l’anteprima.",
+      "none": "Ancora nessun file sorgente.",
+      "kinds": {
+        "score": "Spartito",
+        "cover": "Copertina",
+        "preview": "Anteprima audio"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} MB",
+      "sizeKb": "{size} KB",
+      "download": "Scarica",
+      "downloadAll": "Scarica tutto (ZIP)",
+      "failed": "Download non riuscito: {error}"
     }
   }
 }

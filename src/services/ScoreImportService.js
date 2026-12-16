@@ -2,7 +2,7 @@ import { scoreService } from "@/services/ScoreService";
 import { projectStore } from "@/store/project";
 import { generateInstrumentLoudnessCurve } from "@/utils/loudnessAnalysis";
 import { suggestDifficultyLevel } from "@/services/difficulty/DifficultyEstimator";
-import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { INSTRUMENT_TYPE, isLeveledInstrumentType } from "@/constants/instrumentTypes";
 import { isPercussionTrack } from "@/services/drums/drumHits";
 import { scoreTrackRole } from "@/utils/scoreTracks";
 
@@ -100,17 +100,20 @@ export async function importTrackToProject({
 
   projectStore.initializeBeatsIfEmpty(clone(result?.beats));
 
-  try {
-    const { loudnessCurve, loudnessCurveSource } = await generateInstrumentLoudnessCurve(
-      audioIds,
-      projectStore._audios
-    );
-    if (loudnessCurve) {
-      projectStore._instruments[instrumentIndex].loudnessCurve = loudnessCurve;
-      projectStore._instruments[instrumentIndex].loudnessCurveSource = loudnessCurveSource;
+  // The curve is the game's leveling target: guitar and bass only (keys and drums are never leveled).
+  if (isLeveledInstrumentType(instrumentType)) {
+    try {
+      const { loudnessCurve, loudnessCurveSource } = await generateInstrumentLoudnessCurve(
+        audioIds,
+        projectStore._audios
+      );
+      if (loudnessCurve) {
+        projectStore._instruments[instrumentIndex].loudnessCurve = loudnessCurve;
+        projectStore._instruments[instrumentIndex].loudnessCurveSource = loudnessCurveSource;
+      }
+    } catch (error) {
+      console.warn("Loudness curve generation failed during import:", error);
     }
-  } catch (error) {
-    console.warn("Loudness curve generation failed during import:", error);
   }
 
   return {

@@ -22,7 +22,7 @@ related:
   - architecture/project-store.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-01 @ 16f0e8f
+last_verified: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Song info source files, keys / drums without loudness curve); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-01 @ 16f0e8f
 ---
 
 # Guitar Pro / MusicXML Import
@@ -55,9 +55,9 @@ MusicXML reads the open pitches by tab line from the thickest string. For each s
    - **Merged parts.** With `trackIndexes` (2+ tracks, e.g. piano left and right hand as separate tracks) `calculateMergedData` is used instead: the tracks render together as one system, notes are extracted per track, and `mergeNoteGroups` (`src/utils/mergeNoteGroups.js`) joins them into one timeline; groups within 2 ms become one group; the sheet layout comes from the shared render. Needs the score loaded with every track (`useLoadedScore: true`). Used by the Songsterr import and by the Import parts dialog for a piano's two hands. Keys hands come from the track names, else by pitch (`assignTrackHands`); the Songsterr import passes `trackHands` instead (its Hand column: `"R"` / `"L"` / `null` per track, applied as is by `applyChosenHands`, since 2026-11-12).
 2. Capo: the part gets the staff's capo as it is, with the staff's tuning (alphaTab keeps the open strings in the tuning and the capo in the notes' pitches: `midi` = open string + capo + fret, the game's rule). `extraCapo` is a capo the score does not carry (Songsterr: frets relative to the capo, no staff capo): it is added to the part's capo and lowers the tuning values. Before 2026-11-09 the staff's capo was dropped: the PSARC import read a `track.capo` alphaTab does not have and Import parts passed none, so a part with a capo came out with `capo: 0` and notes the game expected that many semitones lower (`sixpkiss_p.psarc`: Lead and Rhythm, capo 3).
 3. `projectStore.addInstrument(...)` (also resets sync points) and `initializeBeatsIfEmpty(beats)` — the **first** imported instrument defines the project beat grid.
-4. `generateInstrumentLoudnessCurve(audioIds, audios)` → `loudnessCurve` (falls back to audio 0 shifted to −14 LUFS when the instrument has no linked audio).
+4. Guitar and bass only (`isLeveledInstrumentType`; since 2026-12-16 keys and drums get none, the game never levels them): `generateInstrumentLoudnessCurve(audioIds, audios)` → `loudnessCurve` (falls back to audio 0 shifted to −14 LUFS when the instrument has no linked audio).
 
-`importTrackToProject` preselects the part's `difficulty` from its notes (`suggestDifficultyLevel`, `reference/difficulty-estimation.md`; the PSARC and Songsterr imports go through the same function). After import, check the difficulty, tuning/capo and presets in **the Part dialog** (`EditInstrument.vue`, from the checklist or the part's lane), and the audio tracks there or in the checklist's **Parts and their tracks** (`flows/new-song.md`); saving there regenerates the loudness curve if the audio selection changed. A song recorded off A4 = 440 gets its A4 in **Song info** (`flows/export.md`), once for every part.
+`importTrackToProject` preselects the part's `difficulty` from its notes (`suggestDifficultyLevel`, `reference/difficulty-estimation.md`; the PSARC and Songsterr imports go through the same function). After import, check the difficulty, tuning/capo and presets in **the Part dialog** (`EditInstrument.vue`, from the checklist or the part's lane), and the audio tracks there or in the checklist's **Parts and their tracks** (`flows/new-song.md`); saving there regenerates the loudness curve of a guitar or bass part if the audio selection changed (keys and drums show no curve). A song recorded off A4 = 440 gets its A4 in **Song info** (`flows/export.md`), once for every part.
 
 ## Verify
 

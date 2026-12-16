@@ -13,6 +13,10 @@
     "lengthValue": "{length} ({seconds}초)",
     "noAudioYet": "아직 오디오가 없습니다",
     "credits": "크레딧",
+    "author": "제작자",
+    "authorHint": "이름 또는 닉네임: 게임에서 곡과 함께 표시됩니다",
+    "version": "버전",
+    "versionHint": "저장되는 파일 이름에 들어갑니다",
     "coverImage": "커버 이미지",
     "preview": {
       "heading": "미리 듣기 오디오",
@@ -60,6 +64,22 @@
       "found": "앨범 “{album}”의 커버입니다. 유지하려면 저장하세요.",
       "noCover": "앨범을 찾았지만 커버가 없습니다: “{album}”.",
       "notFound": "“{artist} – {title}”에 대한 결과가 없습니다."
+    },
+    "sources": {
+      "heading": "원본 파일",
+      "help": "이 곡을 만든 파일들 (에디터에 있는 그대로): 악보, 오디오 트랙, 커버, 미리 듣기.",
+      "none": "아직 원본 파일이 없습니다.",
+      "kinds": {
+        "score": "악보",
+        "cover": "커버",
+        "preview": "미리 듣기 오디오"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} MB",
+      "sizeKb": "{size} KB",
+      "download": "다운로드",
+      "downloadAll": "모두 다운로드 (ZIP)",
+      "failed": "다운로드하지 못했습니다: {error}"
     }
   }
 }

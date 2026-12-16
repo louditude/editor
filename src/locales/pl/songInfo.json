@@ -13,6 +13,10 @@
     "lengthValue": "{length} ({seconds} s)",
     "noAudioYet": "Nie ma jeszcze dźwięku",
     "credits": "Autorzy",
+    "author": "Autor paczki",
+    "authorHint": "Twoje imię lub nick: gra pokazuje je przy utworze",
+    "version": "Wersja",
+    "versionHint": "Trafia do nazwy zapisanego pliku",
     "coverImage": "Okładka",
     "preview": {
       "heading": "Fragment do odsłuchu",
@@ -60,6 +64,22 @@
       "found": "Okładka albumu „{album}”. Zapisz, aby ją zachować.",
       "noCover": "Znaleziono album „{album}”, ale bez okładki.",
       "notFound": "Nic nie znaleziono dla „{artist} – {title}”."
+    },
+    "sources": {
+      "heading": "Pliki źródłowe",
+      "help": "Pliki, z których zrobiony jest ten utwór, tak jak ma je edytor: partytura, ścieżki audio, okładka i fragment do odsłuchu.",
+      "none": "Nie ma jeszcze plików źródłowych.",
+      "kinds": {
+        "score": "Partytura",
+        "cover": "Okładka",
+        "preview": "Fragment do odsłuchu"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} MB",
+      "sizeKb": "{size} KB",
+      "download": "Pobierz",
+      "downloadAll": "Pobierz wszystko (ZIP)",
+      "failed": "Nie udało się pobrać: {error}"
     }
   }
 }

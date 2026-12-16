@@ -13,6 +13,10 @@
     "lengthValue": "{length}（{seconds} 秒）",
     "noAudioYet": "還沒有音訊",
     "credits": "製作名單",
+    "author": "製作者",
+    "authorHint": "你的名字或暱稱：遊戲會在歌曲旁顯示",
+    "version": "版本",
+    "versionHint": "會寫進儲存的檔案名稱",
     "coverImage": "封面圖片",
     "preview": {
       "heading": "試聽音訊",
@@ -60,6 +64,22 @@
       "found": "專輯「{album}」的封面。請儲存以保留。",
       "noCover": "找到專輯「{album}」，但沒有封面。",
       "notFound": "找不到「{artist} – {title}」的相關結果。"
+    },
+    "sources": {
+      "heading": "原始檔案",
+      "help": "這首歌所用的檔案（編輯器中的目前狀態）：樂譜、音軌、封面和試聽。",
+      "none": "還沒有原始檔案。",
+      "kinds": {
+        "score": "樂譜",
+        "cover": "封面",
+        "preview": "試聽音訊"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} MB",
+      "sizeKb": "{size} KB",
+      "download": "下載",
+      "downloadAll": "全部下載 (ZIP)",
+      "failed": "無法下載：{error}"
     }
   }
 }

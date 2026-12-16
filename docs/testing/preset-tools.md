@@ -16,7 +16,7 @@ related:
   - testing/psarc-verify.md
   - testing/bend-refresh.md
   - testing/psarc-tone-stats.md
-last_verified: 2026-11-18 @ 27abc2b (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced)
+last_verified: 2026-12-14 @ 2da6049 (+ uncommitted game T-438: template chains generated from the game repo)
 ---
 
 # Preset Refresh Tools
@@ -25,7 +25,7 @@ Three tools bring the presets of existing `.sngzip` packages up to the current e
 
 ## preset-refresh (Songsterr template presets)
 
-**When:** a chain in `TEMPLATES` (`src/songsterr/tones.js`) changed and `TEMPLATES_VERSION` was bumped, e.g. when the owner's own templates replace the placeholders (game `T-165`).
+**When:** a guitar or bass template chain changed and its version was bumped. Since 2026-12-14 (game `T-438`) both live in the game repo's `tools/tone-templates/templates.json`; its `build.py` writes `src/songsterr/toneTemplates.js`, which `tones.js` turns into `TEMPLATES` and `TEMPLATES_VERSION`.
 **Prerequisites:** `npm install`.
 
 ```

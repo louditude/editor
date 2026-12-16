@@ -5,6 +5,8 @@ export interface ProjectMeta {
   year: string;
   seconds: string;
   credits: string;
+  /** Who made the song package (Song info); the game shows it on the song list. */
+  author: string;
   version: string;
   lights: ProjectLights;
 }

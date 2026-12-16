@@ -13,6 +13,10 @@
     "lengthValue": "{length} ({seconds} s)",
     "noAudioYet": "Aún no hay audio",
     "credits": "Créditos",
+    "author": "Autor",
+    "authorHint": "Tu nombre o apodo: el juego lo muestra con la canción",
+    "version": "Versión",
+    "versionHint": "Va en el nombre del archivo guardado",
     "coverImage": "Imagen de portada",
     "preview": {
       "heading": "Fragmento de audio",
@@ -60,6 +64,22 @@
       "found": "Portada del álbum «{album}». Guarda para conservarla.",
       "noCover": "Se encontró el álbum «{album}», pero sin portada.",
       "notFound": "No se encontró nada para «{artist} – {title}»."
+    },
+    "sources": {
+      "heading": "Archivos de origen",
+      "help": "Los archivos con los que está hecha esta canción, tal como los tiene el editor: la partitura, las pistas de audio, la portada y el fragmento.",
+      "none": "Todavía no hay archivos de origen.",
+      "kinds": {
+        "score": "Partitura",
+        "cover": "Portada",
+        "preview": "Fragmento de audio"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} MB",
+      "sizeKb": "{size} KB",
+      "download": "Descargar",
+      "downloadAll": "Descargar todo (ZIP)",
+      "failed": "No se pudo descargar: {error}"
     }
   }
 }

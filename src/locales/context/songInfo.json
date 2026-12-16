@@ -11,6 +11,10 @@
     "a4HintStandard": "Hint under the A4 field when it is 440 Hz.",
     "lengthValue": "{length} is m:ss.s, {seconds} the same in seconds; \"s\" = seconds.",
     "credits": "Field label: who made the chart / transcription and other credits.",
+    "author": "Field label: the name of the person who made this song package (the chart). The game shows it on the song list.",
+    "authorHint": "Hint under the Author field.",
+    "version": "Field label: the version number of this song package, e.g. 1, 2, 1.1.",
+    "versionHint": "Hint under the Version field: the version is written into the name of the .sngzip file on save.",
     "coverImage": "File field label: the album cover picture.",
     "preview": {
       "heading": "Section heading: the 30-second preview clip played in the game's song list.",
@@ -38,6 +42,22 @@
       "found": "Status next to the button. {album} = album name. The cover is kept only when the dialog is saved.",
       "noCover": "Status next to the button.",
       "notFound": "Status next to the button. {artist}, {title} = what was searched."
+    },
+    "sources": {
+      "heading": "Section heading in Song info: the original files of the song (score, audio, images) to download.",
+      "help": "Explains the Source files section. The score = the tab / notation file (Guitar Pro, MusicXML).",
+      "none": "Shown when the song has no such files.",
+      "kinds": {
+        "score": "Row label: the tab / notation file (Guitar Pro or MusicXML).",
+        "cover": "Row label: the album cover picture.",
+        "preview": "Row label: the 30-second preview clip of the song list."
+      },
+      "fileInfo": "Second line of a row: {name} = the file name, {size} = its size (e.g. 3.4 MB).",
+      "sizeMb": "File size in megabytes; {size} is a number like 3.4.",
+      "sizeKb": "File size in kilobytes; {size} is a whole number.",
+      "download": "Button: save this file to the computer.",
+      "downloadAll": "Button: save all the files at once, packed in one ZIP archive. Keep ZIP.",
+      "failed": "Error line; {error} is the system's message."
     }
   }
 }

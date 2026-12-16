@@ -13,6 +13,10 @@
     "lengthValue": "{length} ({seconds})",
     "noAudioYet": "まだ音声がありません",
     "credits": "クレジット",
+    "author": "作成者",
+    "authorHint": "あなたの名前またはニックネーム。ゲームで曲と一緒に表示されます",
+    "version": "バージョン",
+    "versionHint": "保存するファイルの名前に入ります",
     "coverImage": "表紙画像",
     "preview": {
       "heading": "オーディオをプレビューする",
@@ -60,6 +64,22 @@
       "found": "アルバム『{album}』のジャケット。保存して保存します。",
       "noCover": "アルバム「{album}」は見つかりましたが、ジャケットはありませんでした。",
       "notFound": "「{artist} – {title}」には何も見つかりませんでした。"
+    },
+    "sources": {
+      "heading": "ソースファイル",
+      "help": "この曲の元になっているファイル (エディターが保持している状態のもの): 楽譜、オーディオトラック、カバー、プレビュー。",
+      "none": "ソースファイルはまだありません。",
+      "kinds": {
+        "score": "楽譜",
+        "cover": "カバー",
+        "preview": "プレビュー"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} MB",
+      "sizeKb": "{size} KB",
+      "download": "ダウンロード",
+      "downloadAll": "すべてダウンロード (ZIP)",
+      "failed": "ダウンロードできませんでした: {error}"
     }
   }
 }

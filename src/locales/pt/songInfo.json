@@ -13,6 +13,10 @@
     "lengthValue": "{length} ({seconds}s)",
     "noAudioYet": "Ainda não há áudio",
     "credits": "Créditos",
+    "author": "Autor",
+    "authorHint": "Seu nome ou apelido: o jogo o mostra com a música",
+    "version": "Versão",
+    "versionHint": "Vai no nome do arquivo salvo",
     "coverImage": "Imagem da capa",
     "preview": {
       "heading": "Visualizar áudio",
@@ -60,6 +64,22 @@
       "found": "Capa do álbum “{album}”. Salve para mantê-lo.",
       "noCover": "Encontrei o álbum “{album}”, mas sem capa.",
       "notFound": "Nada encontrado para “{artist} – {title}”."
+    },
+    "sources": {
+      "heading": "Arquivos de origem",
+      "help": "Os arquivos dos quais esta música é feita, como o editor os tem: a partitura, as faixas de áudio, a capa e a prévia.",
+      "none": "Ainda não há arquivos de origem.",
+      "kinds": {
+        "score": "Partitura",
+        "cover": "Capa",
+        "preview": "Prévia de áudio"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} MB",
+      "sizeKb": "{size} KB",
+      "download": "Baixar",
+      "downloadAll": "Baixar tudo (ZIP)",
+      "failed": "Não foi possível baixar: {error}"
     }
   }
 }

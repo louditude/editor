@@ -41,6 +41,16 @@ export function isStringInstrumentType(type) {
   return type === INSTRUMENT_TYPE.GUITAR || type === INSTRUMENT_TYPE.BASS;
 }
 
+/**
+ * Types the game levels to the song: their sound comes through an audio input with the game's effect chain, so
+ * the part's `loudnessCurve` and `loudnessAdjust` mean something. Keys (a MIDI synth) and drums (a microphone with
+ * no monitor, or a MIDI kit) never reach the game's leveling (`SessionAllowsLoudnessAutoLevel`), so their parts
+ * carry neither.
+ */
+export function isLeveledInstrumentType(type) {
+  return isStringInstrumentType(type);
+}
+
 /** The count to show beside an extended guitar or bass part. */
 export function extendedStringCount(type, tuning) {
   const count = tuning?.length ?? 0;

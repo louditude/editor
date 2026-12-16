@@ -41,6 +41,25 @@
             outlined
             rows="3"
         ></v-textarea>
+        <!-- Who made this package (the game shows it on the song list's details panel) and its version (file name) -->
+        <div class="d-flex align-start mb-4">
+          <v-text-field
+              class="flex-grow-1 mr-4"
+              :label="$t('songInfo.author')"
+              v-model="author"
+              :hint="$t('songInfo.authorHint')"
+              persistent-hint
+              outlined
+          ></v-text-field>
+          <v-text-field
+              style="max-width: 200px"
+              :label="$t('songInfo.version')"
+              v-model="version"
+              :hint="$t('songInfo.versionHint')"
+              persistent-hint
+              outlined
+          ></v-text-field>
+        </div>
         <v-file-input
             :label="$t('songInfo.coverImage')"
             accept="image/*"
@@ -176,6 +195,29 @@
             :src="previewAudioUrl"
             controls
         ></audio>
+        <!-- The files the song is made from, to download (src/services/SourceFilesService.js) -->
+        <v-divider class="my-4"></v-divider>
+        <h3 class="text-h6 mb-2">{{ $t("songInfo.sources.heading") }}</h3>
+        <p class="text-body-2 mb-3">{{ $t("songInfo.sources.help") }}</p>
+        <div v-if="!sourceFiles.length" class="text-body-2">{{ $t("songInfo.sources.none") }}</div>
+        <div v-for="file in sourceFiles" :key="file.fileName" class="d-flex align-center py-1">
+          <v-icon :icon="sourceIcon(file.kind)" size="20" class="mr-3"></v-icon>
+          <div class="flex-grow-1 text-body-2" style="min-width: 0">
+            <div class="text-truncate">{{ sourceLabel(file) }}</div>
+            <div class="text-caption text-truncate" style="opacity: 0.7">
+              {{ $t("songInfo.sources.fileInfo", { name: file.fileName, size: formatSize(file.blob.size) }) }}
+            </div>
+          </div>
+          <v-btn variant="text" size="small" prepend-icon="mdi-download" @click="downloadSource(file)">
+            {{ $t("songInfo.sources.download") }}
+          </v-btn>
+        </div>
+        <div v-if="sourceFiles.length > 1" class="d-flex align-center mt-2">
+          <v-btn prepend-icon="mdi-folder-zip-outline" :loading="sourcesZipping" @click="downloadAllSources">
+            {{ $t("songInfo.sources.downloadAll") }}
+          </v-btn>
+        </div>
+        <div v-if="sourcesStatus" class="text-caption text-error mt-2">{{ sourcesStatus }}</div>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -195,6 +237,8 @@ import { formatSongLength } from "@/utils/songLength";
 import { decimalSeparator, formatNumber } from "@/i18n";
 import { projectChordCounts, refreshProjectChords } from "@/services/chords/ProjectChordService";
 import { findAlbumAndCover } from "@/services/AlbumLookupService";
+import { collectSourceFiles, downloadAllSourceFiles, downloadSourceFile } from "@/services/SourceFilesService";
+import { DEFAULT_PROJECT_VERSION } from "@/constants/project";
 import {
   generatePreviewMp3,
   getPreviewDurationSeconds,
@@ -236,6 +280,11 @@ export default {
       year: "",
       seconds: "",
       credits: "",
+      author: "",
+      version: DEFAULT_PROJECT_VERSION,
+      // Source files: the ZIP of all of them is being made; an error of the last download.
+      sourcesZipping: false,
+      sourcesStatus: "",
       // The song's A4 as typed, and as loaded (Save writes it to every part when it changed or the parts disagree).
       songA4: "",
       songA4Loaded: "",
@@ -274,6 +323,18 @@ export default {
     };
   },
   computed: {
+    /** The song's source files with what the dialog holds now (the typed names, a new cover or preview not saved yet). */
+    sourceFiles() {
+      return collectSourceFiles({
+        meta: { artist: this.artist, title: this.title },
+        scoreFile: projectStore.getScoreFile(),
+        scoreFileName: projectStore.getScoreFileName(),
+        musicXml: projectStore.getMusicXml(),
+        audios: projectStore.getAudios() || [],
+        cover: this.image,
+        preview: this.pendingPreview !== undefined ? this.pendingPreview : projectStore.getPreviewAudio(),
+      });
+    },
     /** "+45.0 cents from 440 Hz: …" for the typed A4. */
     songA4Hint() {
       const hz = clampSongA4(this.songA4);
@@ -351,6 +412,41 @@ export default {
   },
   methods: {
     formatNumber,
+    sourceIcon(kind) {
+      return { score: "mdi-music-box-outline", audio: "mdi-waveform", cover: "mdi-image-outline", preview: "mdi-play-circle-outline" }[kind] || "mdi-file-outline";
+    },
+    /** The kind in the current language; an audio track by its name (song data). */
+    sourceLabel(file) {
+      if (file.kind === "audio") return file.label || this.$t("editTrack.fallbackName", { n: file.index + 1 });
+      return this.$t(`songInfo.sources.kinds.${file.kind}`);
+    },
+    formatSize(bytes) {
+      const mb = Number(bytes) / (1024 * 1024);
+      return mb >= 0.1
+        ? this.$t("songInfo.sources.sizeMb", { size: formatNumber(mb, 1) })
+        : this.$t("songInfo.sources.sizeKb", { size: formatNumber(Math.max(1, Math.round(Number(bytes) / 1024)), 0) });
+    },
+    downloadSource(file) {
+      this.sourcesStatus = "";
+      try {
+        downloadSourceFile(file);
+      } catch (error) {
+        console.error("[song-info] source download failed:", error);
+        this.sourcesStatus = this.$t("songInfo.sources.failed", { error: error?.message || String(error) });
+      }
+    },
+    async downloadAllSources() {
+      this.sourcesStatus = "";
+      this.sourcesZipping = true;
+      try {
+        await downloadAllSourceFiles(this.sourceFiles, { artist: this.artist, title: this.title });
+      } catch (error) {
+        console.error("[song-info] sources ZIP failed:", error);
+        this.sourcesStatus = this.$t("songInfo.sources.failed", { error: error?.message || String(error) });
+      } finally {
+        this.sourcesZipping = false;
+      }
+    },
     async findCover() {
       this.coverSearch?.abort();
       const search = new AbortController();
@@ -419,6 +515,9 @@ export default {
       this.seconds = meta.seconds;
       this.measureLength();
       this.credits = meta.credits;
+      this.author = meta.author;
+      this.version = meta.version;
+      this.sourcesStatus = "";
       const parts = projectStore.getInstruments() || [];
       this.hasParts = parts.length > 0;
       this.songA4 = String(projectStore.getSongA4());
@@ -554,6 +653,8 @@ export default {
         title: this.title || "",
         year: this.year || "",
         credits: this.credits || "",
+        author: String(this.author || "").trim(),
+        version: String(this.version || "").trim() || DEFAULT_PROJECT_VERSION,
       });
 
       const parts = projectStore.getInstruments() || [];

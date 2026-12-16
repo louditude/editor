@@ -13,6 +13,10 @@
     "lengthValue": "{length} ({seconds} s)",
     "noAudioYet": "No audio yet",
     "credits": "Credits",
+    "author": "Author",
+    "authorHint": "Your name or nickname: the game shows it with the song",
+    "version": "Version",
+    "versionHint": "Goes into the saved file's name",
     "coverImage": "Cover Image",
     "preview": {
       "heading": "Preview Audio",
@@ -60,6 +64,22 @@
       "found": "Cover of the album “{album}”. Save to keep it.",
       "noCover": "Found the album “{album}”, but no cover.",
       "notFound": "Nothing found for “{artist} – {title}”."
+    },
+    "sources": {
+      "heading": "Source files",
+      "help": "The files this song is made from, as the editor holds them: the score, the audio tracks, the cover and the preview.",
+      "none": "No source files yet.",
+      "kinds": {
+        "score": "Score",
+        "cover": "Cover",
+        "preview": "Preview"
+      },
+      "fileInfo": "{name} · {size}",
+      "sizeMb": "{size} MB",
+      "sizeKb": "{size} KB",
+      "download": "Download",
+      "downloadAll": "Download all (ZIP)",
+      "failed": "Could not download: {error}"
     }
   }
 }
