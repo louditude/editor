@@ -14,17 +14,17 @@ related:
   - architecture/process-model.md
   - architecture/stem-engine.md
   - testing/test-scripts.md
-last_verified: 2026-11-23 @ 027fa78 (electron:pack:linux built in WSL; publish:editor to Bunny with the Linux deb, game ADR 0117 / 0119)
+last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # How to Run, Build and Package the Editor
 
 **When:** first setup, daily development, or producing an installer.
-**Prerequisites:** Node.js ≥ 18 (`engines`), npm. Full edition: nothing more; a dev run without FFmpeg gets it from the Songsterr dialog (`flows/import-songsterr.md`), installers carry their own (`reference/third-party-licences.md`). No Python and no FFmpeg for stems: the stem engine installs its own on the first stem split (`architecture/stem-engine.md`).
+**Prerequisites:** Node.js ≥ 18 (`engines`), npm. Full edition: nothing more; a dev run without FFmpeg gets it when an importer asks for audio from a link (`architecture/importers.md`), installers carry their own (`reference/third-party-licences.md`). No Python and no FFmpeg for stems: the stem engine installs its own on the first stem split (`architecture/stem-engine.md`).
 
 ## Steps
 
-1. Install: `npm install` (the `canvas` dev dependency needs native build tools on some systems).
+1. Install: `npm install` (the `canvas` dev dependency needs native build tools on some systems). It does not bring the Electron binary any more (since Electron 42): the first Electron start downloads it.
 2. Pick a mode:
 
 | Command | What it does |
@@ -50,9 +50,9 @@ electron-builder config lives in `package.json` → `build`: `appId com.louditud
 
 ## Verify
 
-- App opens with the intro dialog (Open / New / Import PSARC).
-- Full edition: PSARC import step 2 shows "Split mix into stems (Drums, Bass, Vocals, Guitar, Piano, Other)". `npm run test:stems` passes.
-- Light edition: the start screen shows **Import CDLC** and **Import Online** cards ("… · Full version only") in place of the PSARC and Songsterr cards; a click opens "Full version only" with a link to `https://louditude.com/full-editor`, the main site's page that links to the desktop editor (`architecture/process-model.md` § Locked Full features).
+- App opens with the intro dialog (Open / New / Import).
+- Full edition: New song from one recording offers the split into stems. `npm run test:stems` passes.
+- Both editions: the start screen's **Import** card opens the Import window (`architecture/importers.md`). To try the CDLC importer: `node importers/cdlc/build.mjs`, then drop `.pack/importers/cdlc/insomnia.cdlc-import.ltimporter` on the window.
 - `npm run test:project-clear` passes; `node tools/psarc-verify/verify.mjs` passes on the local corpus.
 
 ## Pitfalls

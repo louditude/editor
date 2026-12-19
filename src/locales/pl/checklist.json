@@ -56,8 +56,7 @@
       },
       "lyrics": {
         "title": "Tekst",
-        "hint": "Wersy pokazywane w trakcie utworu. Zaimportuj je z partytury, PSARC lub zwykłego tekstu.",
-        "hintLight": "Wersy pokazywane w trakcie utworu. Zaimportuj je z partytury lub zwykłego tekstu.",
+        "hint": "Wersy pokazywane w trakcie utworu. Zaimportuj je z partytury lub zwykłego tekstu.",
         "action": "Edytuj tekst"
       },
       "lights": {

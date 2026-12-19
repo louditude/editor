@@ -1,10 +1,9 @@
 /**
- * PSARC sync-points core — the stage that stretches the imported (relative-time)
+ * Fits imported parts to the recording: the stage that stretches the imported (relative-time)
  * arrangement so each bar lands on its true audio time (`originalMeasureStarts`).
  *
- * Extracted verbatim from PsarcImportService.applyPsarcSyncPoints so the exact
- * production algorithm can run headless (tools/psarc-verify) without a DOM or the
- * projectStore. PsarcImportService now delegates here; do not fork the logic.
+ * The one copy of this algorithm: every importer's song goes through it (src/importers/SongDraftImportService.js),
+ * and so do the command-line tools, without a DOM or the projectStore. Do not fork the logic.
  *
  * Pure: takes { beats, instruments, originalMeasureStarts }, mutates beats and
  * instruments IN PLACE (same as the legacy code did against the live store), and

@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import JSZip from 'jszip';
-import { loadScoreHeadless } from '../src/songsterr/convert.js';
+import { loadScoreHeadless } from '../src/utils/loadScoreHeadless.js';
 import { ScoreDataExtractor } from '../src/services/ScoreDataExtractor.js';
 import { renderSheetNode } from '../src/services/sheet/sheetRenderNode.js';
 import { attachSheetLayout, buildSheetLayout } from '../src/services/sheet/sheetLayout.js';

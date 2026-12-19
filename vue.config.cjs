@@ -9,8 +9,7 @@ const isFullProdBuild =
   String(process.env.VUE_APP_EDITION || '').toLowerCase() === 'full'
 
 // Every build names its edition. Without the variable webpack cannot fold
-// `process.env.VUE_APP_EDITION === "full"` to a constant, keeps both branches and ships the Full-only
-// imports (PSARC / SNG with their keys, Songsterr) to the Light site as lazy chunks (game ADR 0114).
+// `process.env.VUE_APP_EDITION === "full"` to a constant and ships what only Full has to the Light site.
 process.env.VUE_APP_EDITION = process.env.VUE_APP_EDITION || 'light'
 
 // Shown in the window title; scripts/publish-editor.mjs passes the version it publishes.
@@ -34,7 +33,7 @@ module.exports = defineConfig({
 		}
   },
   
-  // The Light build leaves the Full-only messages out of the translation files (game ADR 0117).
+  // The Light build leaves the Full-only messages out of the translation files.
   chainWebpack: (config) => {
     if (process.env.VUE_APP_EDITION !== 'full') {
       config.module

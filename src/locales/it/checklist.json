@@ -56,8 +56,7 @@
       },
       "lyrics": {
         "title": "Testo",
-        "hint": "Le righe mostrate durante il brano. Importale dallo spartito, da un PSARC o da un testo semplice.",
-        "hintLight": "Le righe mostrate durante il brano. Importale dallo spartito o da un testo semplice.",
+        "hint": "Le righe mostrate durante il brano. Importale dallo spartito o da un testo semplice.",
         "action": "Modifica il testo"
       },
       "lights": {

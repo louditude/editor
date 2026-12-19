@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr: 404 {url}",
-      "httpError": "Songsterr: HTTP {status} {url}",
-      "requestFailed": "Songsterr: solicitação falhou {url}",
-      "emptyLink": "Link Songsterr vazio",
-      "badLink": "Não foi possível analisar o link Songsterr: {link}",
-      "noNotation": "Songsterr: sem notação para a faixa {track}",
-      "noTracks": "Nenhuma faixa selecionada",
-      "clipNotFound": "Clipe não encontrado nesta música",
-      "noBarGrid": "O clipe não possui grade de compasso utilizável",
-      "tracksDoNotFit": "As faixas {tracks} possuem afinações ou capos diferentes e não podem ser uma só parte"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg: o download não é um zip",
       "zipCompression": "ffmpeg: compactação zip não suportada {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg: nenhuma compilação para {platform}",
       "httpError": "ffmpeg: HTTP {status}",
       "checksum": "ffmpeg: o download não corresponde à sua soma de verificação",
-      "missing": "FFmpeg não está instalado (Importar Songsterr > Instalar ou ffmpeg no PATH)",
+      "missing": "FFmpeg não está instalado",
       "failed": "ffmpeg saiu com o código {code}: {detail}"
+    },
+    "importers": {
+      "notAPackage": "Este arquivo não é um importador.",
+      "tooBig": "O arquivo do importador é grande demais.",
+      "badManifest": "O importador está malfeito: {detail}.",
+      "badSignature": "O arquivo do importador está danificado ou foi alterado depois que o autor o assinou.",
+      "needsNewerEditor": "Este importador precisa de uma versão mais nova do editor.",
+      "otherImporter": "Este é outro importador, não uma atualização.",
+      "otherAuthor": "Esta atualização de {name} foi assinada por outra pessoa e não foi instalada. O repositório pode ter sido invadido.",
+      "badAddress": "Isto não parece o endereço de um importador.",
+      "notFound": "Não há nenhum importador neste endereço.",
+      "unreachable": "{host} não responde. Verifique o endereço e sua conexão.",
+      "otherSite": "O importador tentou acessar {host}, um site que não informou antes da instalação.",
+      "fullOnly": "{name} funciona somente na versão completa.",
+      "lightOnly": "{name} funciona somente na versão Light.",
+      "noAnswer": "O importador não iniciou.",
+      "failed": "O importador parou: {detail}",
+      "badSong": "O importador devolveu uma música que o editor não pode usar: {detail}.",
+      "noAudio": "A música não tem gravação, e o editor precisa de uma.",
+      "badLink": "O importador pediu o som de algo que não é um vídeo do YouTube: {link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp: sem compilação para a plataforma {platform}",
+      "checksum": "yt-dlp: o download não corresponde à sua soma de verificação",
       "httpError": "yt-dlp: HTTP {status}",
       "missing": "yt-dlp não encontrado. Tente importar novamente: o editor baixa sozinho.",
       "downloadFailed": "Não foi possível fazer download do yt-dlp: {detail}. Verifique sua conexão e tente novamente.",
       "cannotStart": "yt-dlp foi baixado, mas não inicia neste computador: {detail}",
-      "noFfmpeg": "O FFmpeg não está instalado: o yt-dlp não pode produzir um mp3 sem ele (Importar Songsterr > Instalar ou ffmpeg no PATH)",
+      "noFfmpeg": "O FFmpeg não está instalado: o yt-dlp não pode produzir um mp3 sem ele",
       "failed": "yt-dlp saiu com o código {code}. {detail}",
       "failedNoDetail": "yt-dlp saiu com o código {code}.",
       "forbidden": "yt-dlp saiu com o código {code}. {detail} Parece um 403; tente novamente com cookies do navegador (caixa de diálogo de importação: cookies do YouTube; CLI: --cookies firefox).",
@@ -54,20 +63,6 @@
       "stemsFirst": "Divida a música em faixas de instrumentos isoladas primeiro",
       "twoGuitarParts": "Dividir a guitarra precisa de pelo menos duas partes de guitarra",
       "twoParts": "Separar pelas notas precisa de pelo menos duas partes"
-    },
-    "psarc": {
-      "invalidMagic": "Magia PSARC inválida: {expected} esperado, obtido {got}",
-      "compression": "Compactação não suportada: {method}",
-      "tocDecryption": "Falha na descriptografia do PSARC TOC.",
-      "noSng": "Nenhuma entrada SNG no PSARC",
-      "noManifestForSong": "Nenhuma entrada de manifesto para songKey {songKey}",
-      "noManifestForIdentifier": "Nenhuma entrada de manifesto para o identificador {identifier}",
-      "noTracksProduced": "Nenhuma faixa produzida para PSARC",
-      "invalidXml": "XML Rocksmith inválido: nenhuma raiz da música"
-    },
-    "sng": {
-      "tooSmall": "Arquivo SNG muito pequeno: deve ter pelo menos 8 bytes",
-      "invalidMagic": "Arquivo SNG inválido: número mágico esperado {expected}, obtido {got}"
     }
   }
 }

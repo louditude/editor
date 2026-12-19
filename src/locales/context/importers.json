@@ -1,0 +1,36 @@
+{
+  "importers": {
+    "title": "Title of the Import window (installed importers and adding one), in capitals. Noun or verb, as on the start page card.",
+    "none": "Shown in the empty Import window. An importer = a small add-on, made by anyone, that opens another song format. Where the language has no good noun, \"import plugin\".",
+    "noneFor": "After dropping a file no installed importer opens. {extension} = \".abc\". The catalogue = the Plugin catalogue link below.",
+    "dropFile": "Text of an import tile without its own description. {extensions} = \".abc / .txt\".",
+    "version": "Under an installed importer: its version and its author's name.",
+    "update": "Small button on an installed importer. {version} = \"1.2.0\".",
+    "keep": "The other answer to removeQuestion: keeps the importer.",
+    "address": "Label of the text field: a web address of a repository (GitHub, GitLab).",
+    "find": "Small button next to the address field: looks the importer up.",
+    "catalogue": "Link to a web page listing importers.",
+    "olderTitle": "The package is older than the installed version. {name} {version} = \"ABC Import 1.0.0\".",
+    "source": "Where the importer comes from, a web address.",
+    "sandbox": "What an importer can reach, shown before installing. \"It\" = the importer.",
+    "connects": "As \"sandbox\", for an importer that uses the internet (desktop app). {hosts} = web hosts (\"www.example.com, cdn.example.com\").",
+    "starting": "Status line while an importer starts. {name} = the importer.",
+    "author": "Before installing: the name the author gave; nobody checked it.",
+    "description": "Before installing: the importer's own description, quoted.",
+    "updatesFrom": "{hosts} = web hosts the editor asks for a newer version (\"github.com, louditude.com\").",
+    "choose": "A dropped file several installed importers open; their tiles are below.",
+    "splitStems": "Checkbox. The names in brackets are the stems (separate audio tracks) the mix is split into; the tracks themselves keep these English names.",
+    "splitGuitars": "Checkbox: one guitar track per guitar part; {parts} lists the arrangement names (song data, not translated).",
+    "progress": {
+      "part": "{name} = the part (\"Lead\"), {index} of {count} parts.",
+      "bars": "The score's bars are moved to where they are heard in the recording.",
+      "preview": "The short clip played in the game's song list.",
+      "album": "Status line: the editor asks music services for the album's name, year and cover."
+    },
+    "link": {
+      "asks": "In the editor's own question before a download. {name} = the importer; the video's address stands on the next line.",
+      "installs": "{programs} = \"yt-dlp\", \"FFmpeg\" or \"yt-dlp + FFmpeg\": program names.",
+      "cookies": "Setting: the browser whose YouTube login the download may use."
+    }
+  }
+}

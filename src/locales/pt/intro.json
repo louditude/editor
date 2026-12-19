@@ -10,26 +10,12 @@
       "title": "Nova música",
       "text": "Você precisa de um arquivo MP3 e Guitar Pro ou MusicXML"
     },
-    "psarc": {
-      "title": "Importar PSARC",
-      "text": "Uma música Rocksmith de 2014"
+    "import": {
+      "title": "Importar",
+      "text": "CDLC e outros formatos e serviços"
     },
-    "songsterr": {
-      "title": "Importar Songsterr",
-      "text": "tablatura de guitarra e áudio de um link"
-    },
-    "cdlc": {
-      "title": "Importar CDLC",
-      "text": "Um arquivo de música personalizada · Somente versão completa"
-    },
-    "online": {
-      "title": "Importar online",
-      "text": "Tablaturas e áudio de serviços online · Somente versão completa"
-    },
-    "dropHint": "ou solte um arquivo .sngzip ou .psarc em qualquer lugar",
-    "dropHintLight": "ou solte um arquivo .sngzip em qualquer lugar",
-    "dropOverlay": "Solte o arquivo .sngzip ou .psarc",
-    "dropOverlayLight": "Solte o arquivo .sngzip",
+    "dropHint": "ou solte um arquivo .sngzip em qualquer lugar",
+    "dropOverlay": "Solte o arquivo .sngzip",
     "licences": "Licenças de terceiros"
   }
 }

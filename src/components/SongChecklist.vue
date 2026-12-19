@@ -65,7 +65,6 @@
 import { projectStore } from "@/store/project";
 import { effectiveSongKind, readChecklistSnapshot, songChecklistSteps } from "@/services/songChecklist";
 import { instrumentColor } from "@/constants/instrumentTypes";
-import { isLightEdition } from "@/platform/edition";
 
 /**
  * The beginner's guide (owner 2026-10-29): what a song needs before the game can play it, in the order the
@@ -154,8 +153,7 @@ export default {
           case "lyrics":
           case "lights":
             Object.assign(item, {
-              // Light names no other product (game ADR 0117): its lyrics hint leaves the PSARC out.
-              hint: this.$t(step.id === "lyrics" && isLightEdition() ? "checklist.items.lyrics.hintLight" : `checklist.items.${step.id}.hint`),
+              hint: this.$t(`checklist.items.${step.id}.hint`),
               action: `edit-${step.id}`,
               actionLabel: this.$t(`checklist.items.${step.id}.action`),
             });

@@ -1,7 +1,7 @@
 {
   "updateTitle": "Aktualizowanie Louditude Editor do wersji {version}",
-  "installerTitle": "Louditude Editor {version} wymaga nowego instalatora",
-  "installerStatus": "Pobierz go i zainstaluj, a potem uruchom edytor ponownie. Do tego czasu działa obecna wersja.",
+  "installerTitle": "Zainstaluj Louditude Editor ponownie",
+  "installerStatus": "Ta wersja nie może sama zaktualizować się do {version}. Pobierz nowy edytor i zainstaluj go na tym. Do tego czasu możesz używać tej wersji.",
   "checkingFiles": "Sprawdzanie plików…",
   "copyingFiles": "Kopiowanie plików…",
   "progress": "{done} z {total} MB",
@@ -9,7 +9,7 @@
   "startingCurrent": "Uruchamianie obecnej wersji…",
   "failed": "Aktualizacja nie powiodła się ({message}). Uruchamianie obecnej wersji…",
   "skip": "Pomiń",
-  "downloadInstaller": "Pobierz instalator",
+  "downloadInstaller": "Pobierz",
   "continue": "Dalej",
   "couldNotStart": "Nie udało się uruchomić edytora.\n\n{message}",
   "filesMissing": "Brak plików edytora. Zainstaluj ponownie Louditude Editor."

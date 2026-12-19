@@ -1,0 +1,63 @@
+{
+  "importers": {
+    "title": "匯入",
+    "none": "還沒有匯入外掛。匯入外掛可以開啟為其他程式和服務製作的歌曲。",
+    "noneFor": "已安裝的外掛都無法開啟 {extension} 檔案。請在目錄中尋找。",
+    "choose": "有多個外掛可以開啟 {file}。請選擇一個。",
+    "dropFile": "拖放 {extensions} 檔案",
+    "installed": "已安裝的外掛",
+    "version": "版本 {version} · {author}",
+    "update": "更新至 {version}",
+    "remove": "移除",
+    "removeQuestion": "要移除 {name} 嗎？已匯入的歌曲會維持不變。",
+    "keep": "保留",
+    "add": "新增匯入外掛",
+    "addHint": "將外掛檔案拖放到這裡，或貼上其儲存庫網址。",
+    "address": "儲存庫網址",
+    "find": "尋找",
+    "chooseFile": "選擇檔案",
+    "catalogue": "外掛目錄",
+    "installTitle": "要安裝 {name} 嗎？",
+    "updateTitle": "要將 {name} 更新至版本 {version} 嗎？",
+    "olderTitle": "要恢復為 {name} {version} 嗎？",
+    "author": "作者（未經查證）：{author}",
+    "description": "作者的說明：「{text}」",
+    "source": "來源：{address}",
+    "sourceFile": "來自這台電腦上的檔案",
+    "updatesFrom": "編輯器在此尋找新版本：{hosts}",
+    "sandbox": "它只會取得您提供的檔案，無法讀取其他檔案，也無法連上網際網路。",
+    "connects": "它只能取得你提供的內容，並且只連線到這些網站：{hosts}。它無法存取你的其他檔案或帳號。",
+    "trust": "請只安裝您信任的人提供的外掛。",
+    "install": "安裝",
+    "reinstall": "重新安裝",
+    "sameVersion": "此版本已安裝。",
+    "starting": "正在啟動 {name}",
+    "splitStems": "將混音分離成分軌（Drums、Bass、Vocals、Guitar、Piano、Other）",
+    "splitGuitars": "依聲部分離吉他（{parts}）",
+    "progress": {
+      "audio": "正在加入音訊",
+      "notes": "正在讀取音符",
+      "part": "正在匯入 {name}（{index}/{count}）",
+      "bars": "正在將小節對齊錄音",
+      "preview": "正在製作試聽片段",
+      "album": "正在查詢專輯和封面"
+    },
+    "link": {
+      "title": "從 YouTube 下載聲音？",
+      "asks": "{name} 需要這部影片的聲音：",
+      "installs": "這需要免費程式 {programs}。編輯器會先下載並安裝它，只需一次。",
+      "download": "下載",
+      "refused": "YouTube 沒有提供聲音。如果你在某個瀏覽器中登入了 YouTube，請在下方選擇該瀏覽器，然後再試一次。",
+      "cookies": "YouTube Cookie",
+      "cookiesHint": "只有在 YouTube 回應 403 或要求登入時才需要：yt-dlp 會讀取瀏覽器的 Cookie。請先關閉 Chrome / Edge。",
+      "cookiesNone": "無",
+      "progress": {
+        "downloading": "正在下載聲音",
+        "converting": "正在將聲音轉換為 MP3",
+        "installingYtDlp": "正在下載 yt-dlp",
+        "updatingYtDlp": "正在更新 yt-dlp",
+        "installingFfmpeg": "正在下載 FFmpeg"
+      }
+    }
+  }
+}

@@ -4,11 +4,9 @@
     "import": {
       "button": "Import",
       "fromProjectScore": "From project score file",
-      "fromScoreFile": "From score file (GP, GPX, MusicXML)…",
-      "fromPsarc": "From Rocksmith PSARC…"
+      "fromScoreFile": "From score file (GP, GPX, MusicXML)…"
     },
-    "empty": "No lyrics yet. Write them by hand, or import them from a PSARC (vocals arrangement) or from a score file with lyrics (Guitar Pro, MusicXML, Songsterr GP export).",
-    "emptyLight": "No lyrics yet. Write them by hand, or import them from a score file with lyrics (Guitar Pro, MusicXML).",
+    "empty": "No lyrics yet. Write them by hand, or import them from a score file with lyrics (Guitar Pro, MusicXML).",
     "write": {
       "button": "Write lyrics",
       "menuItem": "Write or paste the text…",
@@ -50,16 +48,13 @@
     "confirmDeleteTrack": "Delete lyrics track \"{name}\"?",
     "noLyricsFound": "No lyrics were found.",
     "confirmScoreTiming": "Score lyrics use score timing. All sync points will be removed first. Continue?",
-    "psarcTimingNotice": "PSARC lyrics use the original Rocksmith audio timing. If this song's audio was cut or differs, use “{shiftTrack}”.",
     "chooser": {
       "chooseLine": "Choose a lyrics line",
-      "chooseSong": "Choose a song",
       "scoreLine": "{track} — line {line} ({count} syllable) | {track} — line {line} ({count} syllables)",
       "nothingFound": "Nothing with lyrics was found."
     },
     "errors": {
-      "scoreRead": "Cannot read lyrics from the score: {error}",
-      "psarcRead": "Cannot read lyrics from the PSARC: {error}"
+      "scoreRead": "Cannot read lyrics from the score: {error}"
     },
     "deleteTrackButton": "Delete track",
     "keepTrackButton": "Keep track",

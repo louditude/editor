@@ -98,7 +98,7 @@ export class ScoreLoaderService {
    */
   async loadScore(source, trackIndices = null) {
     // AlphaTab keeps internal render/tickCache state on the API instance.
-    // Reloading another track on the same instance (common during PSARC import)
+    // Reloading another track on the same instance (every part of an imported song)
     // can throw while resolving track indexes — reset before each load.
     if (this.api) {
       this.api.destroy();

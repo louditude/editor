@@ -2,7 +2,7 @@
 title: Music Editor Documentation
 type: meta
 status: stable
-last_verified: 2026-11-23 @ e1b5f29 (Full 0.4.0 on Bunny with the Linux deb, game ADR 0117 / 0119)
+last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Music Editor Documentation
@@ -22,6 +22,7 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `overview.md` | overview | Features, stack, repo map, glossary |
 | `getting-started.md` | workflow | npm scripts, editions, packaging |
 | `architecture/process-model.md` | system | Light/Full editions, platform adapters, Electron main/preload, IPC |
+| `architecture/importers.md` | system | Import plugins: the Import window, package and signature, addresses and updates, sandbox, the API and song draft an importer returns, the packer |
 | `architecture/updates.md` | system | Desktop updates: shell + signed app pack from the Full edition's own host (Bunny) and its mirrors (game ADR 0117), update window, crash guard; `publish:editor` (pack, Windows, Mac and Linux installers and the download page to Bunny, Light web editor to the VPS; `--light-only`), rollback, keys |
 | `architecture/stem-engine.md` | system | Stem separation: engine installed on demand, BS-RoFormer SW / Demucs 6s, probe and model choice, background split, IPC |
 | `architecture/project-store.md` | system | `projectStore` state/API (no undo since 2026-10-29) |
@@ -32,11 +33,11 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `formats/notes-json.md` | reference | `notesN.json` groups and notes |
 | `formats/sheet-json.md` | reference | `sheetN.json` sheet layout (v2): beats, note heads, bars |
 | `formats/lighting.md` | reference | `manifestMeta.lights` |
-| `formats/lyrics.md` | reference | `lyrics.json`, lyrics import (PSARC, GP/Songsterr) and the Lyrics dialog |
+| `formats/lyrics.md` | reference | `lyrics.json`, lyrics import (importers, GP) and the Lyrics dialog |
 | `formats/preset-chain.md` | reference | Instrument presets, chain JSON, `effects.json`, `rocksmith_effects_mapping.json` |
-| `flows/import-psarc.md` | workflow | Rocksmith PSARC import pipeline, intro cut, stems |
+| `flows/import-psarc.md` | workflow | CDLC (PSARC) importer: pipeline, intro cut, stems |
 | `flows/import-notation.md` | workflow | GP/MusicXML import via AlphaTab, merged multi-track parts |
-| `flows/import-songsterr.md` | workflow | Songsterr import (Full edition): dialog, IPC, CLI, packaging |
+| `flows/import-songsterr.md` | workflow | Songsterr importer (Full edition): window, bar merges, presets, lyrics, CLI |
 | `flows/new-song.md` | workflow | New song for beginners: what audio (separate tracks / split one file / keep one file), the files with track names, title, artist and the album cover found online; Song info → Find cover; the song checklist in dependency order, parts and their tracks, split after the sync, split again, drafts |
 | `flows/piano-from-guitar.md` | workflow | Generate piano part (Part window of a guitar part): two hands from the guitar track, Map / Remove guitar techniques, octave choice |
 | `flows/sync-points.md` | workflow | Manual/auto sync points, start-beat shift |

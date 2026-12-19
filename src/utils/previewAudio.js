@@ -393,7 +393,7 @@ export async function generatePreviewMp3(file, startSeconds) {
 }
 
 /**
- * Reprocess an existing preview MP3 (PSARC import / batch).
+ * Reprocess a preview an importer brought, or an existing one (batch).
  * Detects missing fade-in, always applies fade-out, normalizes peak to -3 dB.
  */
 export async function processExistingPreviewMp3(file) {

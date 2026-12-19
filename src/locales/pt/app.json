@@ -24,8 +24,6 @@
     "errors": {
       "openFailed": "Não foi possível abrir a música: {error}",
       "saveFailed": "A música não foi salva: {error}",
-      "songsterrImportFailed": "Falha ao importar de Songsterr: {error}",
-      "psarcImportFailed": "Falha ao importar PSARC: {error}",
       "unknown": "Erro desconhecido"
     },
     "keepEditing": "Continue editando",

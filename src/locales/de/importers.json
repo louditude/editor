@@ -1,0 +1,63 @@
+{
+  "importers": {
+    "title": "Import",
+    "none": "Noch keine Importer. Ein Importer öffnet Songs, die für andere Programme und Dienste gemacht wurden.",
+    "noneFor": "Kein installierter Importer öffnet {extension}-Dateien. Such im Katalog nach einem.",
+    "choose": "Mehrere Importer öffnen {file}. Wähl einen aus.",
+    "dropFile": "Leg eine {extensions}-Datei ab",
+    "installed": "Installierte Importer",
+    "version": "Version {version} · {author}",
+    "update": "Auf {version} aktualisieren",
+    "remove": "Entfernen",
+    "removeQuestion": "{name} entfernen? Bereits importierte Songs bleiben, wie sie sind.",
+    "keep": "Behalten",
+    "add": "Importer hinzufügen",
+    "addHint": "Leg hier eine Importer-Datei ab oder füg die Adresse des Repositorys ein.",
+    "address": "Adresse des Repositorys",
+    "find": "Suchen",
+    "chooseFile": "Datei auswählen",
+    "catalogue": "Plugin-Katalog",
+    "installTitle": "{name} installieren?",
+    "updateTitle": "{name} auf Version {version} aktualisieren?",
+    "olderTitle": "Zurück zu {name} {version}?",
+    "author": "Autor, nicht geprüft: {author}",
+    "description": "In den Worten des Autors: „{text}“",
+    "source": "Von: {address}",
+    "sourceFile": "Aus einer Datei auf diesem Computer",
+    "updatesFrom": "Der Editor sucht neue Versionen bei: {hosts}",
+    "sandbox": "Er bekommt nur die Datei, die du ihm gibst. Er kann keine anderen Dateien lesen und keine Internetverbindung herstellen.",
+    "connects": "Er bekommt nur, was du ihm gibst, und verbindet sich nur mit diesen Seiten: {hosts}. Auf deine anderen Dateien und Konten hat er keinen Zugriff.",
+    "trust": "Installiere Importer nur von Leuten, denen du vertraust.",
+    "install": "Installieren",
+    "reinstall": "Erneut installieren",
+    "sameVersion": "Diese Version ist bereits installiert.",
+    "starting": "{name} wird gestartet",
+    "splitStems": "Mix in Stems aufteilen (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "Gitarren nach Part aufteilen ({parts})",
+    "progress": {
+      "audio": "Audio wird hinzugefügt",
+      "notes": "Noten werden gelesen",
+      "part": "{name} wird importiert ({index} von {count})",
+      "bars": "Takte werden an die Aufnahme angepasst",
+      "preview": "Hörprobe wird erstellt",
+      "album": "Album und Cover werden gesucht"
+    },
+    "link": {
+      "title": "Ton von YouTube herunterladen?",
+      "asks": "{name} fragt nach dem Ton dieses Videos:",
+      "installs": "Dafür wird das kostenlose Programm {programs} gebraucht. Der Editor lädt es zuerst herunter und installiert es; das passiert nur einmal.",
+      "download": "Herunterladen",
+      "refused": "YouTube hat den Ton nicht herausgegeben. Wenn du in einem deiner Browser bei YouTube angemeldet bist, wähle diesen Browser unten aus und versuche es erneut.",
+      "cookies": "YouTube-Cookies",
+      "cookiesHint": "Nur wenn YouTube mit 403 antwortet oder eine Anmeldung verlangt: yt-dlp liest die Cookies des Browsers. Schließ vorher Chrome / Edge.",
+      "cookiesNone": "Keine",
+      "progress": {
+        "downloading": "Ton wird heruntergeladen",
+        "converting": "Ton wird in MP3 umgewandelt",
+        "installingYtDlp": "yt-dlp wird heruntergeladen",
+        "updatingYtDlp": "yt-dlp wird aktualisiert",
+        "installingFfmpeg": "FFmpeg wird heruntergeladen"
+      }
+    }
+  }
+}

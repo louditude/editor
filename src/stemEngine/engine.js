@@ -1,5 +1,5 @@
 /**
- * Stem engine on demand (Full edition, Node only: Electron main and the Songsterr CLI).
+ * Stem engine on demand (Full edition, Node only: Electron main and the command-line import).
  *
  * Nothing heavy ships with the editor. The first stem split downloads, into
  * ~/.cache/music-editor/stem-engine/:

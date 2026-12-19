@@ -1,6 +1,6 @@
 /**
  * The preset editor's effect registry (docs/effects.json) against what it has to show:
- * - every effect and parameter of the guitar / bass templates (src/songsterr/tones.js) is a known effect and knob, so
+ * - every effect and parameter of the guitar / bass templates (src/tones/templates.js) is a known effect and knob, so
  *   the Part dialog never shows "Unknown effect" for a factory preset;
  * - with the game checked out around this repo, every effect the game registers
  *   (../Source/Louditude/Private/UI/GameControllerEffectRegistration.cpp) is in the registry and none is extra, and the
@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildTemplateCode, toneTemplatesFor } from '../src/songsterr/tones.js';
+import { buildTemplateCode, toneTemplatesFor } from '../src/tones/templates.js';
 import { resolveEffectAlias } from '../src/utils/effectsRegistry.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

@@ -24,8 +24,6 @@
     "errors": {
       "openFailed": "Не вдалося відкрити пісню: {error}",
       "saveFailed": "Пісню не збережено: {error}",
-      "songsterrImportFailed": "Не вдалося імпортувати із Songsterr: {error}",
-      "psarcImportFailed": "Не вдалося імпортувати PSARC: {error}",
       "unknown": "Невідома помилка"
     },
     "keepEditing": "Продовжити роботу",

@@ -15,7 +15,7 @@ related:
   - flows/import-notation.md
   - flows/sync-points.md
   - integration/game-contract.md
-last_verified: 2026-11-20 @ 9147859 (+ uncommitted: PSARC lyrics import loads on demand, game archives refused)
+last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # lyrics.json (Song Lyrics)
@@ -62,7 +62,7 @@ Optional entry in the `.sngzip`, one per song. Design, source research (Rocksmit
 
 Sidebar → **Lyrics** → dialog (works on a copy; **Save** writes to the store, **Cancel** drops changes).
 
-- Import menu: project score file, another score file, a PSARC (Full only: the PSARC code loads on demand and is not in the Light build; the game's own `songs.psarc` / `rs1compatibility*.psarc` are refused like in the song import, game ADR 0114). Score import asks to clear sync points (score timing must start unscaled) only once a line with lyrics is chosen; before 2026-10-23 it cleared them first and then could find no lyrics at all.
+- Import menu: project score file, another score file. Until 2026-12-19 Full also read a PSARC into the open song; the archive code left the editor (game ADR 0145), and the CDLC importer brings the lyrics with the whole song. Score import asks to clear sync points (score timing must start unscaled) only once a line with lyrics is chosen; before 2026-10-23 it cleared them first and then could find no lyrics at all.
 - **Write lyrics** (the button of the empty dialog, also the last item of the Import menu): a text box, one row per line. Adding it starts timing by hand, when the song has audio.
 - **Time the lines** (tracks with `audio` timing; `score` tracks follow the sync points, so the dialog says it cannot be done there): play the song and hold Space, or the on-screen button, for as long as each line is sung. Press = line start, release = line end, the syllables spread evenly over the span (`setLineTiming`), so the per-word fill is approximate. Space while paused starts the song and times nothing. Clicking a line's time moves the cursor there and seeks 1 s before it. Order is kept: a line cannot start before the previous one ends, and later lines it runs into move back with their lengths. Space goes to a window capture listener only while timing, and never when typing in a field.
 - Per track: name, language, vocal audio link, **Shift track** by N seconds, delete.

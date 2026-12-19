@@ -24,8 +24,6 @@
     "errors": {
       "openFailed": "曲を開けませんでした: {error}",
       "saveFailed": "曲が保存されませんでした: {error}",
-      "songsterrImportFailed": "Songsterr からのインポートに失敗しました: {error}",
-      "psarcImportFailed": "PSARC のインポートに失敗しました: {error}",
       "unknown": "不明なエラー"
     },
     "keepEditing": "編集を続ける",

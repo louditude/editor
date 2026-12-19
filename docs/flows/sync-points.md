@@ -9,7 +9,7 @@ code:
   - src/utils/syncPointLimits.js
   - src/services/psarc-sync-points.js
   - src/services/start-beat-shift.js
-  - src/components/Modals/StartBeatShift.vue
+  - src/importers/SongDraftImportService.js
   - src/store/project.js
   - src/utils/songSections.js
 related:
@@ -17,14 +17,14 @@ related:
   - formats/notes-json.md
   - formats/sngzip.md
   - testing/psarc-verify.md
-last_verified: 2026-11-20 @ 9147859 (+ uncommitted light blocks, preset lanes and song sections; the sync point limits, game T-355; the beat grid no longer holds the first point)
+last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Sync Points & Start-Beat Shift
 
-Imported notes are timed by the score's tempo map; the audio rarely matches it exactly. **Sync points** are anchors on the waveform: moving one stretches all note times, note durations, measures and beats between its neighbors so the notation lands on the audio. PSARC import places them automatically; manual projects place them by hand.
+Imported notes are timed by the score's tempo map; the audio rarely matches it exactly. **Sync points** are anchors on the waveform: moving one stretches all note times, note durations, measures and beats between its neighbors so the notation lands on the audio. An importer that knows the time of every bar (CDLC) places them automatically; manual projects place them by hand.
 
-**When:** notes drift from the audio (manual imports), or after a PSARC import to fine-tune.
+**When:** notes drift from the audio (manual imports), or after an import to fine-tune.
 
 ## Core math (`src/utils/timeScaling.js`)
 
@@ -47,9 +47,9 @@ Imported notes are timed by the score's tempo map; the audio rarely matches it e
 
 The first point therefore shifts everything before/after it (dragged left, only as far as 0:00 for the earliest item, § Limits); each additional point divides the timeline into independently stretched segments.
 
-## Automatic workflow (PSARC, `applyPsarcSyncPoints`)
+## Automatic workflow (importers, `applyPsarcSyncPoints`)
 
-Pure function in `src/services/psarc-sync-points.js`, shared verbatim with `tools/psarc-verify` (do not fork it). Input: current `beats`, `instruments`, and `originalMeasureStarts` (true audio time of each bar, from RS2014 ebeats, already trimmed/shifted by the import).
+Pure function in `src/services/psarc-sync-points.js`, shared verbatim with `tools/psarc-verify` (do not fork it). Input: current `beats`, `instruments`, and `originalMeasureStarts` (true audio time of each bar: the `barStarts` of the song draft, already trimmed / shifted by the importer).
 
 1. For bar `i` in `0 … min(importedBars, sourceBars) − 1`: add a sync point at the current bar start, then move it to `originalMeasureStarts[i]`, clamped to 50 ms inside its borders (the neighbour points, or the timeline's ends; `clampMove`, never past where it was in the other direction). Until 2026-11-20 the clamp was inclusive: a bar whose audio time equals the previous bar's (or comes before it) put its point on the neighbour and squeezed the bar before it to nothing.
 2. Skip the move if any segment would be scaled by more than **3×** (**10×** in the last 8 bars). A segment squeezed to nothing counts as infinitely scaled (`calcSafeScale`; until 2026-11-20 it read as 1×, no stretch, and passed); an empty segment (the point on its border) still counts as 1×.
@@ -85,7 +85,7 @@ Some charts put bar lines a whole beat off the real downbeat; notes are still at
 | `guessStartBeatShiftFromStarts(starts, firstNoteTime, 4)` | Beat phase of the first note inside its bar, rounded — a suggestion only (wrong for pickup starts). |
 | `shiftSongEbeats(ebeats, n)` | Rotate which ebeats are bar starts (`Measure ≥ 0`) by `n` beats; bar lengths kept; the first `n` orphan beats become non-bar beats. |
 
-The integer is not recoverable from the file, so it is a human decision: the modal field (`startBeatShift`) or the `StartBeatShift.vue` dialog ("Start bar is shifted"). The same shift must be applied to the GP5 conversion and to the sync grid — see `flows/import-psarc.md`.
+The integer is not recoverable from the file, so it is a human decision: the importer's field **Start beat shift** or its question "Start bar is shifted". The same shift must be applied to the GP5 conversion and to the sync grid — see `flows/import-psarc.md`.
 
 ## Verify
 

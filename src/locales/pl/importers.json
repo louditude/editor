@@ -1,0 +1,63 @@
+{
+  "importers": {
+    "title": "Import",
+    "none": "Nie ma jeszcze wtyczek importu. Wtyczka importu otwiera utwory przygotowane dla innych programów i serwisów.",
+    "noneFor": "Żadna zainstalowana wtyczka nie otwiera plików {extension}. Poszukaj jej w katalogu.",
+    "choose": "Plik {file} otwiera kilka wtyczek. Wybierz jedną.",
+    "dropFile": "Upuść plik {extensions}",
+    "installed": "Zainstalowane wtyczki",
+    "version": "Wersja {version} · {author}",
+    "update": "Aktualizuj do {version}",
+    "remove": "Usuń",
+    "removeQuestion": "Usunąć {name}? Zaimportowane już utwory pozostaną bez zmian.",
+    "keep": "Zachowaj",
+    "add": "Dodaj wtyczkę importu",
+    "addHint": "Upuść tutaj plik wtyczki albo wklej adres jej repozytorium.",
+    "address": "Adres repozytorium",
+    "find": "Znajdź",
+    "chooseFile": "Wybierz plik",
+    "catalogue": "Katalog wtyczek",
+    "installTitle": "Zainstalować {name}?",
+    "updateTitle": "Zaktualizować {name} do wersji {version}?",
+    "olderTitle": "Wrócić do {name} {version}?",
+    "author": "Autor, niesprawdzony: {author}",
+    "description": "Słowami autora: „{text}”",
+    "source": "Źródło: {address}",
+    "sourceFile": "Z pliku na tym komputerze",
+    "updatesFrom": "Edytor szuka nowszych wersji tutaj: {hosts}",
+    "sandbox": "Dostaje tylko plik, który jej przekażesz. Nie może czytać innych plików ani łączyć się z internetem.",
+    "connects": "Dostaje tylko to, co jej przekażesz, i łączy się tylko z tymi stronami: {hosts}. Nie ma dostępu do innych twoich plików ani kont.",
+    "trust": "Instaluj wtyczki tylko od osób, którym ufasz.",
+    "install": "Zainstaluj",
+    "reinstall": "Zainstaluj ponownie",
+    "sameVersion": "Ta wersja jest już zainstalowana.",
+    "starting": "Uruchamianie {name}",
+    "splitStems": "Rozdziel miks na stemy (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "Rozdziel gitary według partii ({parts})",
+    "progress": {
+      "audio": "Dodawanie dźwięku",
+      "notes": "Odczytywanie nut",
+      "part": "Importowanie {name} ({index} z {count})",
+      "bars": "Dopasowywanie taktów do nagrania",
+      "preview": "Tworzenie fragmentu",
+      "album": "Wyszukiwanie albumu i okładki"
+    },
+    "link": {
+      "title": "Pobrać dźwięk z YouTube?",
+      "asks": "{name} prosi o dźwięk tego filmu:",
+      "installs": "Potrzebny jest do tego darmowy program {programs}. Edytor najpierw go pobierze i zainstaluje; dzieje się to tylko raz.",
+      "download": "Pobierz",
+      "refused": "YouTube nie udostępnił dźwięku. Jeśli w jednej z przeglądarek masz zalogowane konto YouTube, wybierz ją poniżej i spróbuj ponownie.",
+      "cookies": "Pliki cookie YouTube",
+      "cookiesHint": "Tylko jeśli YouTube odpowiada 403 / prosi o zalogowanie: yt-dlp odczyta pliki cookie przeglądarki. Najpierw zamknij Chrome / Edge.",
+      "cookiesNone": "Brak",
+      "progress": {
+        "downloading": "Pobieranie dźwięku",
+        "converting": "Konwersja dźwięku do MP3",
+        "installingYtDlp": "Pobieranie yt-dlp",
+        "updatingYtDlp": "Aktualizowanie yt-dlp",
+        "installingFfmpeg": "Pobieranie FFmpeg"
+      }
+    }
+  }
+}

@@ -15,7 +15,7 @@ related:
   - integration/game-contract.md
   - flows/preset-lanes.md
   - flows/sync-points.md
-last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
+last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Lighting Authoring
@@ -40,7 +40,7 @@ Under the parts and lyrics, the **LIGHTS** section has one lane per channel (`La
    - **Song colours** (owner, 2026-11-13: "all the colours of all the lanes; change a colour in a lane and the palette changes; add a colour and the palette gets one more"): every colour any block wears, once, worked out from the blocks (nothing stored). With blocks picked a click on a colour gives it to them; with nothing picked it picks every block in that colour, so the eyedropper then changes that colour everywhere. The eyedropper (with blocks picked) opens the colour picker of the old Lights dialog (`v-color-picker` with its swatch grid): the picked blocks follow it as it moves (once a frame), and a new colour shows up in the row. **Colours from the cover**: the song's first colour becomes the cover's first, and so on (`recolorLights`).
    - **Light** (source) and its option: Steady, Pulse (seven speeds), On the beat (every / odd / even / downbeat), Follows a track (the audio list), Off.
    - **Brightness** (0–100 %) and **Fade in** (cut … 8 s, at most the block's length): from the block right before, or from dark after a gap.
-7. **By song sections** (the button in the LIGHTS header, owner 2026-11-14: "light sections from the song's sections, intro, outro and so on; the same colours, except the chorus: there primary and secondary swap"): `lightsFromSections` cuts every channel into one block per song section (`songSections`, `flows/preset-lanes.md` § Song sections), each with the light the channel has there now (colour, source, brightness; cuts, no fades). In a chorus (`isChorusSection`) primary and secondary swap colours: the colours of the last section before it that is not a chorus, so pressing it twice gives the same. Off when the score has no section markers. The Songsterr and PSARC imports do it at the end (`SongsterrImportService`, `PsarcImportService`), after the cover colours.
+7. **By song sections** (the button in the LIGHTS header, owner 2026-11-14: "light sections from the song's sections, intro, outro and so on; the same colours, except the chorus: there primary and secondary swap"): `lightsFromSections` cuts every channel into one block per song section (`songSections`, `flows/preset-lanes.md` § Song sections), each with the light the channel has there now (colour, source, brightness; cuts, no fades). In a chorus (`isChorusSection`) primary and secondary swap colours: the colours of the last section before it that is not a chorus, so pressing it twice gives the same. Off when the score has no section markers. A song from an importer gets it at the end (`SongDraftImportService`), after the cover colours.
 8. Save the song as usual. Every change goes through `projectStore.updateMeta({ lights })` → `normalizeLights`.
 
 Field meanings and game behaviour: `formats/lighting.md`.

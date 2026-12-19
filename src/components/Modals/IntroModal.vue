@@ -36,43 +36,24 @@
             <span class="intro__card-title">{{ $t("intro.new.title") }}</span>
             <span class="intro__card-text">{{ $t("intro.new.text") }}</span>
           </button>
-          <!-- Light names no other product (game ADR 0117): the two desktop imports as CDLC and online services -->
-          <template v-if="light">
-            <button type="button" class="intro__card" @click="importPsarc">
-              <v-icon icon="mdi-guitar-electric" size="34"></v-icon>
-              <span class="intro__card-title">{{ $t("intro.cdlc.title") }}</span>
-              <span class="intro__card-text">{{ $t("intro.cdlc.text") }}</span>
-            </button>
-            <button type="button" class="intro__card" @click="importSongsterr">
-              <v-icon icon="mdi-cloud-download-outline" size="34"></v-icon>
-              <span class="intro__card-title">{{ $t("intro.online.title") }}</span>
-              <span class="intro__card-text">{{ $t("intro.online.text") }}</span>
-            </button>
-          </template>
-          <template v-else>
-            <button type="button" class="intro__card" @click="importPsarc">
-              <v-icon icon="mdi-guitar-electric" size="34"></v-icon>
-              <span class="intro__card-title">{{ $t("intro.psarc.title") }}</span>
-              <span class="intro__card-text">{{ $t("intro.psarc.text") }}</span>
-            </button>
-            <button v-if="showSongsterr" type="button" class="intro__card" @click="importSongsterr">
-              <v-icon icon="mdi-cloud-download-outline" size="34"></v-icon>
-              <span class="intro__card-title">{{ $t("intro.songsterr.title") }}</span>
-              <span class="intro__card-text">{{ $t("intro.songsterr.text") }}</span>
-            </button>
-          </template>
+          <!-- Everything else comes through importers (game ADR 0145): one card, naming no other product -->
+          <button type="button" class="intro__card" @click="$emit('openImport')">
+            <v-icon icon="mdi-puzzle-outline" size="34"></v-icon>
+            <span class="intro__card-title">{{ $t("intro.import.title") }}</span>
+            <span class="intro__card-text">{{ $t("intro.import.text") }}</span>
+          </button>
         </div>
 
         <div class="intro__drop-hint">
           <v-icon icon="mdi-tray-arrow-down" size="18"></v-icon>
-          {{ $t(light ? "intro.dropHintLight" : "intro.dropHint") }}
+          {{ $t("intro.dropHint") }}
         </div>
         <a class="intro__licences" :href="noticesUrl" target="_blank" rel="noopener">{{ $t("intro.licences") }}</a>
       </div>
 
       <div v-if="dragging" class="drop-overlay">
         <v-icon icon="mdi-tray-arrow-down" size="48"></v-icon>
-        {{ $t(light ? "intro.dropOverlayLight" : "intro.dropOverlay") }}
+        {{ $t("intro.dropOverlay") }}
       </div>
     </div>
   </v-dialog>
@@ -81,7 +62,7 @@
 <script>
 import LanguageMenu from "@/components/LanguageMenu.vue";
 import iconUrl from "@/assets/louditude-icon.png";
-import { isLightEdition, EDITION_NAME } from "@/platform/edition";
+import { EDITION_NAME } from "@/platform/edition";
 
 export default {
   components: { LanguageMenu },
@@ -91,20 +72,11 @@ export default {
       type: Boolean,
       default: true
     },
-    /**
-     * Full (desktop) edition with the Songsterr bridge. Light shows one CDLC card instead of the PSARC and
-     * Songsterr cards; App answers its click (and a dropped .psarc) with the "Full version only" dialog.
-     */
-    showSongsterr: {
-      type: Boolean,
-      default: false
-    },
   },
   data() {
     return {
       iconUrl,
       editionName: EDITION_NAME,
-      light: isLightEdition(),
       isVisible: this.visible,
       dragging: false,
     };
@@ -136,9 +108,6 @@ export default {
     newProject() {
       this.$emit("newProject");
     },
-    importPsarc() {
-      this.$emit("importPsarc");
-    },
     onDragOver(e) {
       this.dragging = true;
     },
@@ -146,15 +115,7 @@ export default {
       this.dragging = false;
       const file = e.dataTransfer?.files?.[0];
       if (!file) return;
-      const name = file.name.toLowerCase();
-      if (name.endsWith(".sngzip")) {
-        this.$emit("openProjectFile", file);
-      } else if (name.endsWith(".psarc")) {
-        this.$emit("importPsarcFile", file);
-      }
-    },
-    importSongsterr() {
-      this.$emit("importSongsterr");
+      this.$emit(file.name.toLowerCase().endsWith(".sngzip") ? "openProjectFile" : "importFile", file);
     },
   },
 };
@@ -236,7 +197,7 @@ export default {
 }
 .intro__cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 14px;
 }
 .intro__card {

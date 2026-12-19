@@ -1,6 +1,6 @@
 /**
- * Rules of the audio file list (src/components/AudioFileList.vue), shared by New song and the Songsterr import's
- * own audio. Pure; tests/audio-file-rows.js.
+ * Rules of the audio file list (src/components/AudioFileList.vue), shared by New song and the importers'
+ * windows. Pure; tests/audio-file-rows.js.
  *
  * A row: { id, file, name, autoName, seconds } — `seconds` is null while the file is measured, NaN when it cannot
  * be read.
@@ -19,7 +19,7 @@ export function isAudioFile(file) {
 
 /**
  * Whether each row gets a track name field: several tracks, or a list that needs several (New song's stems).
- * One file of the Songsterr import is the "Full song" and needs no name.
+ * One file alone is the "Full song" and needs no name.
  */
 export function showsTrackNames({ multiple, minTracks = 1, count }) {
   return Boolean(multiple) && (minTracks > 1 || count > 1);

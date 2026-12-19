@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr: 404 {url}",
-      "httpError": "Songsterr: HTTP {status} {url}",
-      "requestFailed": "Songsterr: richiesta non riuscita {url}",
-      "emptyLink": "Link di Songsterr vuoto",
-      "badLink": "Impossibile interpretare il link di Songsterr: {link}",
-      "noNotation": "Songsterr: nessuna notazione per la traccia {track}",
-      "noTracks": "Nessuna traccia selezionata",
-      "clipNotFound": "Clip non trovata in questo brano",
-      "noBarGrid": "La clip non ha una griglia delle battute utilizzabile",
-      "tracksDoNotFit": "Le tracce {tracks} hanno accordature o capotasti diversi e non possono formare una sola parte"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg: il download non è uno zip",
       "zipCompression": "ffmpeg: compressione zip non supportata {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg: nessuna build per {platform}",
       "httpError": "ffmpeg: HTTP {status}",
       "checksum": "ffmpeg: il download non corrisponde al suo checksum",
-      "missing": "FFmpeg non è installato (Importa da Songsterr > Installa, oppure ffmpeg nel PATH)",
+      "missing": "FFmpeg non è installato",
       "failed": "ffmpeg è terminato con il codice {code}: {detail}"
+    },
+    "importers": {
+      "notAPackage": "Questo file non è un modulo di importazione.",
+      "tooBig": "Il file del modulo è troppo grande.",
+      "badManifest": "Il modulo è fatto male: {detail}.",
+      "badSignature": "Il file del modulo è danneggiato o è stato modificato dopo la firma dell’autore.",
+      "needsNewerEditor": "Questo modulo richiede una versione più recente dell’editor.",
+      "otherImporter": "Questo è un altro modulo, non un aggiornamento.",
+      "otherAuthor": "Questo aggiornamento di {name} è firmato da qualcun altro e non è stato installato. Qualcuno potrebbe aver preso il controllo del repository.",
+      "badAddress": "Non sembra l’indirizzo di un modulo di importazione.",
+      "notFound": "A questo indirizzo non c’è nessun modulo.",
+      "unreachable": "{host} non risponde. Controlla l’indirizzo e la connessione.",
+      "otherSite": "Il modulo ha provato a collegarsi a {host}, un sito che non aveva indicato prima dell'installazione.",
+      "fullOnly": "{name} funziona solo nella versione Full.",
+      "lightOnly": "{name} funziona solo nella versione Light.",
+      "noAnswer": "Il modulo non si è avviato.",
+      "failed": "Il modulo si è fermato: {detail}",
+      "badSong": "Il modulo ha restituito un brano che l’editor non può usare: {detail}.",
+      "noAudio": "Il brano non contiene una registrazione e l’editor ne ha bisogno.",
+      "badLink": "L’importatore ha chiesto l’audio di qualcosa che non è un video di YouTube: {link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp: nessuna build per la piattaforma {platform}",
+      "checksum": "yt-dlp: il download non corrisponde al suo checksum",
       "httpError": "yt-dlp: HTTP {status}",
       "missing": "yt-dlp non trovato. Riprova l’importazione: l’editor lo scarica da solo.",
       "downloadFailed": "Impossibile scaricare yt-dlp: {detail}. Controlla la connessione e riprova.",
       "cannotStart": "yt-dlp è stato scaricato ma non si avvia su questo computer: {detail}",
-      "noFfmpeg": "FFmpeg non è installato: senza di esso yt-dlp non può creare un mp3 (Importa da Songsterr > Installa, oppure ffmpeg nel PATH)",
+      "noFfmpeg": "FFmpeg non è installato: senza di esso yt-dlp non può creare un mp3",
       "failed": "yt-dlp è terminato con il codice {code}. {detail}",
       "failedNoDetail": "yt-dlp è terminato con il codice {code}.",
       "forbidden": "yt-dlp è terminato con il codice {code}. {detail} Sembra un errore 403: riprova con i cookie del browser (finestra di importazione: cookie di YouTube; CLI: --cookies firefox).",
@@ -54,20 +63,6 @@
       "stemsFirst": "Prima separa il brano in stem",
       "twoGuitarParts": "Per separare la chitarra servono almeno due parti di chitarra",
       "twoParts": "Per separare in base alle note servono almeno due parti"
-    },
-    "psarc": {
-      "invalidMagic": "Magic PSARC non valido: atteso {expected}, trovato {got}",
-      "compression": "Compressione non supportata: {method}",
-      "tocDecryption": "Decrittazione del TOC del PSARC non riuscita.",
-      "noSng": "Nessuna voce SNG nel PSARC",
-      "noManifestForSong": "Nessuna voce manifest per songKey {songKey}",
-      "noManifestForIdentifier": "Nessuna voce manifest per l’identificatore {identifier}",
-      "noTracksProduced": "Nessuna traccia prodotta dal PSARC",
-      "invalidXml": "XML di Rocksmith non valido: manca la radice song"
-    },
-    "sng": {
-      "tooSmall": "File SNG troppo piccolo: deve avere almeno 8 byte",
-      "invalidMagic": "File SNG non valido: magic number atteso {expected}, trovato {got}"
     }
   }
 }

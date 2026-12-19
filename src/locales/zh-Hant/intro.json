@@ -10,26 +10,12 @@
       "title": "新歌曲",
       "text": "需要一個 MP3，以及 Guitar Pro 或 MusicXML 檔案"
     },
-    "psarc": {
-      "title": "匯入 PSARC",
-      "text": "Rocksmith 2014 歌曲"
+    "import": {
+      "title": "匯入",
+      "text": "CDLC 及其他格式與服務"
     },
-    "songsterr": {
-      "title": "從 Songsterr 匯入",
-      "text": "從連結取得 TAB 譜和音訊"
-    },
-    "cdlc": {
-      "title": "匯入 CDLC",
-      "text": "自製歌曲檔案 · 僅限 Full 版"
-    },
-    "online": {
-      "title": "線上匯入",
-      "text": "來自線上服務的 TAB 譜和音訊 · 僅限 Full 版"
-    },
-    "dropHint": "或將 .sngzip 或 .psarc 檔案拖放到任何地方",
-    "dropHintLight": "或將 .sngzip 檔案拖放到任何地方",
-    "dropOverlay": "拖放 .sngzip 或 .psarc 檔案",
-    "dropOverlayLight": "拖放 .sngzip 檔案",
+    "dropHint": "或將 .sngzip 檔案拖放到任何地方",
+    "dropOverlay": "拖放 .sngzip 檔案",
     "licences": "第三方授權"
   }
 }

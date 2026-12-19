@@ -10,26 +10,12 @@
       "title": "Новая песня",
       "text": "Вам нужны MP3 и файл Guitar Pro или MusicXML"
     },
-    "psarc": {
-      "title": "Импорт PSARC",
-      "text": "Песня из Rocksmith 2014"
+    "import": {
+      "title": "Импорт",
+      "text": "CDLC и другие форматы и сервисы"
     },
-    "songsterr": {
-      "title": "Импорт Songsterr",
-      "text": "Табы и аудио по ссылке"
-    },
-    "cdlc": {
-      "title": "Импорт CDLC",
-      "text": "Файл пользовательской песни · Только в полной версии"
-    },
-    "online": {
-      "title": "Онлайн-импорт",
-      "text": "Табы и аудио из онлайн-сервисов · Только в полной версии"
-    },
-    "dropHint": "или перетащите файл .sngzip или .psarc в любое место",
-    "dropHintLight": "или перетащите файл .sngzip в любое место",
-    "dropOverlay": "Отпустите файл .sngzip или .psarc",
-    "dropOverlayLight": "Отпустите файл .sngzip",
+    "dropHint": "или перетащите файл .sngzip в любое место",
+    "dropOverlay": "Отпустите файл .sngzip",
     "licences": "Лицензии сторонних компонентов"
   }
 }

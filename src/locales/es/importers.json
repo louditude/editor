@@ -1,0 +1,63 @@
+{
+  "importers": {
+    "title": "Importar",
+    "none": "Aún no hay importadores. Un importador abre canciones hechas para otros programas y servicios.",
+    "noneFor": "Ningún importador instalado abre archivos {extension}. Busca uno en el catálogo.",
+    "choose": "Varios importadores abren {file}. Elige uno.",
+    "dropFile": "Suelta un archivo {extensions}",
+    "installed": "Importadores instalados",
+    "version": "Versión {version} · {author}",
+    "update": "Actualizar a {version}",
+    "remove": "Quitar",
+    "removeQuestion": "¿Quitar {name}? Las canciones ya importadas se quedan como están.",
+    "keep": "Conservar",
+    "add": "Añadir importador",
+    "addHint": "Suelta aquí un archivo de importador o pega la dirección de su repositorio.",
+    "address": "Dirección del repositorio",
+    "find": "Buscar",
+    "chooseFile": "Elegir archivo",
+    "catalogue": "Catálogo de plugins",
+    "installTitle": "¿Instalar {name}?",
+    "updateTitle": "¿Actualizar {name} a la versión {version}?",
+    "olderTitle": "¿Volver a {name} {version}?",
+    "author": "Autor, sin comprobar: {author}",
+    "description": "En palabras del autor: «{text}»",
+    "source": "De: {address}",
+    "sourceFile": "De un archivo de este ordenador",
+    "updatesFrom": "El editor busca versiones nuevas en: {hosts}",
+    "sandbox": "Solo recibe el archivo que le das. No puede leer otros archivos ni conectarse a internet.",
+    "connects": "Solo recibe lo que le das y solo se conecta a estos sitios: {hosts}. No tiene acceso a tus otros archivos ni a tus cuentas.",
+    "trust": "Instala importadores solo de personas en las que confías.",
+    "install": "Instalar",
+    "reinstall": "Instalar de nuevo",
+    "sameVersion": "Esta versión ya está instalada.",
+    "starting": "Iniciando {name}",
+    "splitStems": "Separar la mezcla en stems (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "Separar las guitarras por parte ({parts})",
+    "progress": {
+      "audio": "Añadiendo el audio",
+      "notes": "Leyendo las notas",
+      "part": "Importando {name} ({index} de {count})",
+      "bars": "Ajustando los compases a la grabación",
+      "preview": "Creando el fragmento",
+      "album": "Buscando el álbum y la portada"
+    },
+    "link": {
+      "title": "¿Descargar el sonido de YouTube?",
+      "asks": "{name} pide el sonido de este video:",
+      "installs": "Para esto hace falta el programa gratuito {programs}. El editor lo descarga e instala primero; solo ocurre una vez.",
+      "download": "Descargar",
+      "refused": "YouTube no dio el sonido. Si tienes la sesión de YouTube iniciada en alguno de tus navegadores, elige ese navegador abajo y vuelve a intentarlo.",
+      "cookies": "Cookies de YouTube",
+      "cookiesHint": "Solo si YouTube responde 403 o pide iniciar sesión: yt-dlp lee las cookies del navegador. Cierra antes Chrome / Edge.",
+      "cookiesNone": "Ninguno",
+      "progress": {
+        "downloading": "Descargando el sonido",
+        "converting": "Convirtiendo el sonido a MP3",
+        "installingYtDlp": "Descargando yt-dlp",
+        "updatingYtDlp": "Actualizando yt-dlp",
+        "installingFfmpeg": "Descargando FFmpeg"
+      }
+    }
+  }
+}

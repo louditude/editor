@@ -26,7 +26,7 @@ const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (c) => ({ '&': '&a
 
 const PLATFORMS = {
   win: ['Windows', 'Windows 10 or 11, 64-bit'],
-  mac: ['macOS', 'macOS 11 or newer, Intel and Apple silicon · <a href="#mac">How to open it on a Mac</a>'],
+  mac: ['macOS', 'macOS 13 or newer, Intel and Apple silicon · <a href="#mac">How to open it on a Mac</a>'],
   linux: ['Linux', 'Ubuntu, Debian and their relatives, 64-bit (.deb) · <a href="#linux">How to install it</a>'],
 };
 

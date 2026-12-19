@@ -2,10 +2,10 @@
 
 const { app, BrowserWindow, dialog, ipcMain, Menu, shell } = require('electron')
 const path = require('path')
-const fs = require('fs')
 const fsPromises = require('fs/promises')
-const { registerSongsterrIpc } = require('./songsterr-ipc.cjs')
 const { registerStemEngineIpc } = require('./stem-engine-ipc.cjs')
+const { registerImporterNetIpc } = require('./importer-net.cjs')
+const { registerLinkAudioIpc } = require('./link-audio.cjs')
 const { shellText, setShellTexts, shellLanguage } = require('./shell-texts.cjs')
 
 /** @type {BrowserWindow | null} */
@@ -29,7 +29,8 @@ function createWindow() {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false,
+      // Importers run other people's code in this window's page (game ADR 0145): the system's sandbox stays on.
+      sandbox: true,
     },
   })
 
@@ -74,6 +75,14 @@ function guardWindow(window) {
     if (url === window.webContents.getURL()) return
     event.preventDefault()
     if (/^https?:\/\//i.test(url)) shell.openExternal(url)
+  })
+  // Links to the site open in the browser, not in a window of this app; our own files (the licences) may open here.
+  window.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//i.test(url) && !(isDevServerMode() && url.startsWith(process.env.ELECTRON_DEV_SERVER_URL))) {
+      shell.openExternal(url)
+      return { action: 'deny' }
+    }
+    return { action: /^(file|https?):/i.test(url) ? 'allow' : 'deny' }
   })
   window.webContents.on('render-process-gone', (_event, details) => {
     if (details.reason === 'clean-exit' || window.isDestroyed()) return
@@ -168,10 +177,6 @@ function setApplicationMenu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate(template))
 }
 
-function packedCodebookPath() {
-  return path.join(__dirname, '..', 'dist', 'codebooks', 'packed_codebooks_aoTuV_603.bin')
-}
-
 function registerIpc() {
   ipcMain.handle('shell:ping', async () => ({ ok: true, message: 'pong' }))
 
@@ -196,19 +201,9 @@ function registerIpc() {
     isPackaged: app.isPackaged,
   }))
 
-  /**
-   * PSARC WEM decode needs packed_codebooks (same path as Vue public → dist).
-   * Renderer fetch() often fails under file:// + asar; main reads via fs.
-   */
-  ipcMain.handle('app:read-codebook', async () => {
-    const p = packedCodebookPath()
-    if (!fs.existsSync(p)) return null
-    const buf = await fsPromises.readFile(p)
-    return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)
-  })
-
-  registerSongsterrIpc(ipcMain)
   registerStemEngineIpc(ipcMain)
+  registerImporterNetIpc(ipcMain)
+  registerLinkAudioIpc(ipcMain)
 }
 
 app.whenReady().then(() => {

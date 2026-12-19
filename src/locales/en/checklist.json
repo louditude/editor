@@ -56,8 +56,7 @@
       },
       "lyrics": {
         "title": "Lyrics",
-        "hint": "Lines shown during the song. Import them from the score, a PSARC or plain text.",
-        "hintLight": "Lines shown during the song. Import them from the score or plain text.",
+        "hint": "Lines shown during the song. Import them from the score or plain text.",
         "action": "Edit lyrics"
       },
       "lights": {

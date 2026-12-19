@@ -23,19 +23,6 @@
     "toggleFullScreen": "전체 화면 전환",
     "toggleDevTools": "개발자 도구 전환",
     "minimize": "최소화",
-    "closeWindow": "창 닫기",
-    "songsterrReadingMetadata": "Songsterr 메타데이터를 읽는 중",
-    "songsterrDownloadingNotation": "악보 다운로드 중: 트랙 {tracks}",
-    "songsterrDownloadingNotationCount": "악보 다운로드 중: {done}/{total}",
-    "songsterrBuildingGuitarPro": "Guitar Pro 파일을 만드는 중",
-    "songsterrDownloadingAudio": "YouTube에서 오디오 다운로드 중 ({video})",
-    "songsterrAudioCached": "오디오를 이미 다운로드했습니다: {file}",
-    "songsterrUpdatingYtDlp": "yt-dlp 업데이트 중",
-    "songsterrInstallingYtDlp": "yt-dlp 다운로드 중",
-    "songsterrInstallingFfmpeg": "FFmpeg 다운로드 중",
-    "songsterrYtDlpStart": "yt-dlp {video}",
-    "songsterrYtDlpStartCookies": "yt-dlp {video} (쿠키: {browser})",
-    "songsterrReadingLyrics": "가사를 읽는 중",
-    "songsterrLookingUpAlbum": "앨범과 커버를 찾는 중"
+    "closeWindow": "창 닫기"
   }
 }

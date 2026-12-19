@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr : 404 {url}",
-      "httpError": "Songsterr : HTTP {status} {url}",
-      "requestFailed": "Songsterr : échec de la requête {url}",
-      "emptyLink": "Lien Songsterr vide",
-      "badLink": "Lien Songsterr illisible : {link}",
-      "noNotation": "Songsterr : pas de notation pour la piste {track}",
-      "noTracks": "Aucune piste choisie",
-      "clipNotFound": "Clip introuvable dans ce morceau",
-      "noBarGrid": "Le clip n’a pas de grille de mesures utilisable",
-      "tracksDoNotFit": "Les pistes {tracks} ont des accordages ou des capodastres différents et ne peuvent pas former une seule partie"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg : le téléchargement n’est pas un zip",
       "zipCompression": "ffmpeg : compression zip non prise en charge {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg : aucune version pour {platform}",
       "httpError": "ffmpeg : HTTP {status}",
       "checksum": "ffmpeg : le téléchargement ne correspond pas à sa somme de contrôle",
-      "missing": "FFmpeg n’est pas installé (Import Songsterr > Installer, ou ffmpeg dans le PATH)",
+      "missing": "FFmpeg n’est pas installé",
       "failed": "ffmpeg s’est arrêté avec le code {code} : {detail}"
+    },
+    "importers": {
+      "notAPackage": "Ce fichier n’est pas un module d’import.",
+      "tooBig": "Le fichier du module est trop volumineux.",
+      "badManifest": "Le module est mal construit : {detail}.",
+      "badSignature": "Le fichier du module est endommagé ou a été modifié après sa signature par l’auteur.",
+      "needsNewerEditor": "Ce module nécessite une version plus récente de l’éditeur.",
+      "otherImporter": "C’est un autre module, pas une mise à jour.",
+      "otherAuthor": "Cette mise à jour de {name} est signée par quelqu’un d’autre et n’a pas été installée. Son dépôt a peut-être été détourné.",
+      "badAddress": "Cela ne ressemble pas à l’adresse d’un module d’import.",
+      "notFound": "Il n’y a pas de module d’import à cette adresse.",
+      "unreachable": "{host} ne répond pas. Vérifiez l’adresse et votre connexion.",
+      "otherSite": "Le module a tenté de joindre {host}, un site qu’il n’avait pas indiqué avant l’installation.",
+      "fullOnly": "{name} ne fonctionne que dans la version Full.",
+      "lightOnly": "{name} ne fonctionne que dans la version Light.",
+      "noAnswer": "Le module n’a pas démarré.",
+      "failed": "Le module s’est arrêté : {detail}",
+      "badSong": "Le module a renvoyé un morceau que l’éditeur ne peut pas utiliser : {detail}.",
+      "noAudio": "Le morceau ne contient pas d’enregistrement, et l’éditeur en a besoin.",
+      "badLink": "L’importateur a demandé le son de quelque chose qui n’est pas une vidéo YouTube : {link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp : aucune version pour la plateforme {platform}",
+      "checksum": "yt-dlp : le téléchargement ne correspond pas à sa somme de contrôle",
       "httpError": "yt-dlp : HTTP {status}",
       "missing": "yt-dlp introuvable. Relancez l’import : l’éditeur le télécharge tout seul.",
       "downloadFailed": "Impossible de télécharger yt-dlp : {detail}. Vérifiez votre connexion et réessayez.",
       "cannotStart": "yt-dlp a été téléchargé, mais ne démarre pas sur cet ordinateur : {detail}",
-      "noFfmpeg": "FFmpeg n’est pas installé : yt-dlp ne peut pas produire de mp3 sans lui (Import Songsterr > Installer, ou ffmpeg dans le PATH)",
+      "noFfmpeg": "FFmpeg n’est pas installé : yt-dlp ne peut pas produire de mp3 sans lui",
       "failed": "yt-dlp s’est arrêté avec le code {code}. {detail}",
       "failedNoDetail": "yt-dlp s’est arrêté avec le code {code}.",
       "forbidden": "yt-dlp s’est arrêté avec le code {code}. {detail} Probablement une erreur 403 ; réessayez avec les cookies du navigateur (fenêtre d’import : Cookies YouTube ; CLI : --cookies firefox).",
@@ -54,20 +63,6 @@
       "stemsFirst": "Séparez d’abord le morceau en stems",
       "twoGuitarParts": "Séparer la guitare demande au moins deux parties de guitare",
       "twoParts": "La séparation par les notes demande au moins deux parties"
-    },
-    "psarc": {
-      "invalidMagic": "Signature PSARC invalide : {expected} attendu, {got} reçu",
-      "compression": "Compression non prise en charge : {method}",
-      "tocDecryption": "Échec du déchiffrement de la table des matières du PSARC.",
-      "noSng": "Aucune entrée SNG dans le PSARC",
-      "noManifestForSong": "Aucune entrée de manifeste pour le songKey {songKey}",
-      "noManifestForIdentifier": "Aucune entrée de manifeste pour l’identifiant {identifier}",
-      "noTracksProduced": "Aucune piste produite pour le PSARC",
-      "invalidXml": "XML Rocksmith invalide : pas de racine song"
-    },
-    "sng": {
-      "tooSmall": "Fichier SNG trop petit : 8 octets minimum",
-      "invalidMagic": "Fichier SNG invalide : nombre magique {expected} attendu, {got} reçu"
     }
   }
 }

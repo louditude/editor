@@ -4,11 +4,9 @@
     "import": {
       "button": "匯入",
       "fromProjectScore": "從專案樂譜檔案",
-      "fromScoreFile": "從樂譜檔案（GP、GPX、MusicXML）……",
-      "fromPsarc": "從 Rocksmith PSARC……"
+      "fromScoreFile": "從樂譜檔案（GP、GPX、MusicXML）……"
     },
-    "empty": "還沒有歌詞。您可以手動輸入，或從 PSARC（人聲聲部）或含歌詞的樂譜檔案（Guitar Pro、MusicXML、Songsterr GP 匯出檔）匯入。",
-    "emptyLight": "還沒有歌詞。您可以手動輸入，或從含歌詞的樂譜檔案（Guitar Pro、MusicXML）匯入。",
+    "empty": "還沒有歌詞。您可以手動輸入，或從含歌詞的樂譜檔案（Guitar Pro、MusicXML）匯入。",
     "write": {
       "button": "輸入歌詞",
       "menuItem": "輸入或貼上文字……",
@@ -50,16 +48,13 @@
     "confirmDeleteTrack": "要刪除歌詞軌「{name}」嗎？",
     "noLyricsFound": "找不到歌詞。",
     "confirmScoreTiming": "樂譜歌詞使用樂譜時間，會先移除所有同步點。要繼續嗎？",
-    "psarcTimingNotice": "PSARC 歌詞使用 Rocksmith 原始音訊的時間。如果這首歌曲的音訊經過剪輯或有所不同，請使用「{shiftTrack}」。",
     "chooser": {
       "chooseLine": "選擇歌詞行",
-      "chooseSong": "選擇歌曲",
       "scoreLine": "{track} — 第 {line} 行（{count} 個音節）",
       "nothingFound": "找不到含歌詞的內容。"
     },
     "errors": {
-      "scoreRead": "無法從樂譜讀取歌詞：{error}",
-      "psarcRead": "無法從 PSARC 讀取歌詞：{error}"
+      "scoreRead": "無法從樂譜讀取歌詞：{error}"
     },
     "deleteTrackButton": "刪除歌詞軌",
     "keepTrackButton": "保留歌詞軌",

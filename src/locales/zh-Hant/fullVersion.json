@@ -7,8 +7,6 @@
     "download": "您可以在我們的網站下載：{site}。",
     "openSite": "開啟網站",
     "features": {
-      "cdlcImport": "CDLC 匯入",
-      "onlineImport": "從線上服務匯入",
       "stemSplit": "將混音分離成各樂器音軌"
     }
   }

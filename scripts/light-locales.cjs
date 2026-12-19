@@ -1,37 +1,24 @@
 /**
- * Webpack loader for the Light (browser) build: drops the Full-only messages from the translation files,
- * so the public editor.louditude.com carries no text that names the desktop imports' sources (game ADR 0117).
+ * Webpack loader for the Light (browser) build: drops the messages only the desktop app shows (its own windows and menus,
+ * the programs it installs, the sound from a YouTube link) from the translation files.
  *
  * - Whole Full-only namespaces never reach the Light bundle at all: `src/i18n/index.js` leaves their files
  *   out of the Light context (keep its regular expression in step with FULL_ONLY_NAMESPACES).
  * - The Full-only keys of the shared namespaces are deleted here, per file, before webpack parses the JSON.
  *   A key used by Light code must never be listed: Light would show the key path.
  *
- * vue.config.cjs applies the loader to `src/locales/<lang>/*.json` of every non-Full build;
- * scripts/check-light-bundle.mjs proves the result on the built files.
+ * vue.config.cjs applies the loader to `src/locales/<lang>/*.json` of every non-Full build.
  */
 'use strict'
 
-/** Namespaces only the Full edition uses (the PSARC and Songsterr dialogs and services, the desktop shell's texts). */
-const FULL_ONLY_NAMESPACES = ['importPsarc', 'psarc', 'importSongsterr', 'songsterr', 'shell']
+/** Namespaces only the Full edition uses. */
+const FULL_ONLY_NAMESPACES = ['shell']
 
 /** Full-only keys of shared namespaces (a path deletes the whole subtree). */
 const FULL_ONLY_KEYS = [
-  'app.errors.songsterrImportFailed',
-  'app.errors.psarcImportFailed',
-  'checklist.items.lyrics.hint',
-  'errors.songsterr',
-  'errors.psarc',
   'errors.ffmpeg',
   'errors.ytDlp',
-  'intro.psarc',
-  'intro.songsterr',
-  'intro.dropHint',
-  'intro.dropOverlay',
-  'lyrics.import.fromPsarc',
-  'lyrics.empty',
-  'lyrics.psarcTimingNotice',
-  'lyrics.errors.psarcRead',
+  'importers.link',
 ]
 
 function deletePath(object, keys) {

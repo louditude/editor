@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr：404 {url}",
-      "httpError": "Songsterr：HTTP {status} {url}",
-      "requestFailed": "Songsterr：請求失敗 {url}",
-      "emptyLink": "Songsterr 連結是空的",
-      "badLink": "無法解析 Songsterr 連結：{link}",
-      "noNotation": "Songsterr：音軌 {track} 沒有樂譜",
-      "noTracks": "未選擇任何音軌",
-      "clipNotFound": "這首歌曲中找不到這段影片",
-      "noBarGrid": "這段影片沒有可用的小節格線",
-      "tracksDoNotFit": "音軌 {tracks} 的調音或移調夾不同，無法合併成一個聲部"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg：下載的檔案不是 zip",
       "zipCompression": "ffmpeg：不支援的 zip 壓縮方式 {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg：沒有適用於 {platform} 的版本",
       "httpError": "ffmpeg：HTTP {status}",
       "checksum": "ffmpeg：下載的檔案與檢查碼不符",
-      "missing": "未安裝 FFmpeg（從 Songsterr 匯入 > 安裝，或將 ffmpeg 加入 PATH）",
+      "missing": "未安裝 FFmpeg",
       "failed": "ffmpeg 已結束，結束代碼 {code}：{detail}"
+    },
+    "importers": {
+      "notAPackage": "此檔案不是匯入外掛。",
+      "tooBig": "外掛檔案太大。",
+      "badManifest": "外掛製作有誤：{detail}。",
+      "badSignature": "外掛檔案已損毀，或在作者簽署後遭到修改。",
+      "needsNewerEditor": "此外掛需要較新版本的編輯器。",
+      "otherImporter": "這是另一個外掛，不是更新。",
+      "otherAuthor": "{name} 的這個更新由其他人簽署，因此未安裝。其儲存庫可能已遭他人接管。",
+      "badAddress": "這不像是匯入外掛的網址。",
+      "notFound": "此網址沒有匯入外掛。",
+      "unreachable": "{host} 沒有回應。請檢查網址和您的網路連線。",
+      "otherSite": "外掛試圖連線到 {host}，但安裝前並未說明該網站。",
+      "fullOnly": "{name} 僅適用於 Full 版。",
+      "lightOnly": "{name} 僅適用於 Light 版。",
+      "noAnswer": "外掛未能啟動。",
+      "failed": "外掛已停止：{detail}",
+      "badSong": "外掛傳回的歌曲無法在編輯器中使用：{detail}。",
+      "noAudio": "這首歌沒有錄音，而編輯器需要錄音。",
+      "badLink": "匯入外掛請求的聲音不是來自 YouTube 影片：{link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp：沒有適用於 {platform} 平台的版本",
+      "checksum": "yt-dlp：下載的檔案與檢查碼不符",
       "httpError": "yt-dlp：HTTP {status}",
       "missing": "找不到 yt-dlp。請再匯入一次：編輯器會自動下載它。",
       "downloadFailed": "無法下載 yt-dlp：{detail}。請檢查網路連線後再試一次。",
       "cannotStart": "yt-dlp 已下載，但無法在這台電腦上啟動：{detail}",
-      "noFfmpeg": "未安裝 FFmpeg：沒有它，yt-dlp 無法產生 mp3（從 Songsterr 匯入 > 安裝，或將 ffmpeg 加入 PATH）",
+      "noFfmpeg": "未安裝 FFmpeg：沒有它，yt-dlp 無法產生 mp3",
       "failed": "yt-dlp 已結束，結束代碼 {code}。{detail}",
       "failedNoDetail": "yt-dlp 已結束，結束代碼 {code}。",
       "forbidden": "yt-dlp 已結束，結束代碼 {code}。{detail} 看起來是 403 錯誤；請使用瀏覽器 Cookie 重試（匯入對話方塊：YouTube Cookie；CLI：--cookies firefox）。",
@@ -54,20 +63,6 @@
       "stemsFirst": "請先分離歌曲的音軌",
       "twoGuitarParts": "分離吉他至少需要兩個吉他聲部",
       "twoParts": "依音符分離至少需要兩個聲部"
-    },
-    "psarc": {
-      "invalidMagic": "無效的 PSARC 識別碼：應為 {expected}，實際為 {got}",
-      "compression": "不支援的壓縮方式：{method}",
-      "tocDecryption": "PSARC 目錄解密失敗。",
-      "noSng": "PSARC 中沒有 SNG 項目",
-      "noManifestForSong": "songKey {songKey} 沒有資訊清單項目",
-      "noManifestForIdentifier": "識別碼 {identifier} 沒有資訊清單項目",
-      "noTracksProduced": "PSARC 沒有產生任何音軌",
-      "invalidXml": "無效的 Rocksmith XML：沒有歌曲根元素"
-    },
-    "sng": {
-      "tooSmall": "SNG 檔案太小：至少需要 8 個位元組",
-      "invalidMagic": "無效的 SNG 檔案：識別碼應為 {expected}，實際為 {got}"
     }
   }
 }

@@ -147,6 +147,19 @@ try {
   tampered.body = tampered.body.replace('"serial":200', '"serial":201');
   await throws('edited manifest body is rejected', () => core.parseManifest(JSON.stringify(tampered), [key.pub], 'full'), /signature/);
   await throws('manifest of another channel is rejected', () => core.parseManifest(core.signManifest(bodyOf(300, entriesB, { channel: 'test' }), key.priv), [key.pub], 'full'), /channel/);
+  // A manifest only a newer app can read: signed by us, for this channel (reinstall window).
+  const nextFormat = (extra = {}, pair = key) => core.signManifest({ ...bodyOf(300, []), format: core.FORMAT + 1, files: undefined, packs: {}, ...extra }, pair.priv);
+  const tooNewOf = (text) => {
+    try {
+      core.parseManifest(text, [key.pub], 'full');
+      return 'read';
+    } catch (error) {
+      return error.tooNew || null;
+    }
+  };
+  check('a signed manifest of a newer format names its version', JSON.stringify(tooNewOf(nextFormat())) === '{"serial":300,"version":"0.0.300"}');
+  check('…not when signed by somebody else', tooNewOf(nextFormat({}, otherKey)) === null);
+  check('…nor for another channel or product', tooNewOf(nextFormat({ channel: 'test' })) === null && tooNewOf(nextFormat({ product: 'x' })) === null);
   for (const bad of ['../evil.js', '/abs.js', 'a\\b.js', 'C:/x.js', 'dist/../../x', 'pack.json']) {
     await throws(`path "${bad}" is rejected`, () => core.parseManifest(core.signManifest(bodyOf(300, [{ ...entriesB[0], path: bad }]), key.priv), [key.pub], 'full'), /not allowed/);
   }
@@ -191,6 +204,11 @@ try {
   await throws('a mirror older than the newest seen is skipped', () => core.fetchManifestFromMirrors({ ...opts, mirrors: [baseUrl], minSerial: 250 }), /stale manifest 200/);
   const otherSigned = { ...opts, publicKeys: [otherKey.pub] };
   await throws('a mirror with a manifest signed by another key fails', () => core.fetchManifestFromMirrors({ ...otherSigned, mirrors: [baseUrl] }), /signature/);
+  const answers = (text) => async () => ({ ok: true, text: async () => text });
+  const tooNewFailure = await core.fetchManifestFromMirrors({ ...opts, mirrors: ['https://a.example'], fetchImpl: answers(nextFormat()) }).catch((error) => error);
+  check('only a newer format on the mirrors → the error says so', tooNewFailure.tooNew?.serial === 300);
+  const offlineFailure = await core.fetchManifestFromMirrors({ ...opts, mirrors: [deadMirror], timeoutMs: 1500 }).catch((error) => error);
+  check('offline → nothing about reinstalling', offlineFailure instanceof Error && !offlineFailure.tooNew);
   await throws('no mirrors → error', () => core.fetchManifestFromMirrors({ ...opts, mirrors: [] }), /no mirror/);
   core.writeState(packsDir, { ...core.readState(packsDir), mirror: `${baseUrl}/` });
   check('the working mirror is remembered', core.readState(packsDir).mirror === baseUrl);

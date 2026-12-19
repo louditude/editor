@@ -10,26 +10,12 @@
       "title": "Start page card title, in capitals, card ~200 px wide.",
       "text": "Card subtitle: what the user needs to make a new song: an audio file (not a microphone recording) and a notes file. MP3, Guitar Pro and MusicXML stay as they are."
     },
-    "psarc": {
-      "title": "Start page card title, in capitals. PSARC = Rocksmith's song file format, do not translate.",
-      "text": "Card subtitle. Rocksmith 2014 = a game, do not translate."
+    "import": {
+      "title": "Start page card title, in capitals: opens the Import window.",
+      "text": "Card subtitle. CDLC = custom songs made by players, do not translate. Other products are not named on purpose."
     },
-    "songsterr": {
-      "title": "Start page card title, in capitals. Songsterr = a tabs website, do not translate.",
-      "text": "Card subtitle: imports tabs and audio from a Songsterr link."
-    },
-    "cdlc": {
-      "title": "Light (browser) edition only: start page card for the desktop song-file import, in capitals. CDLC = custom songs made by players, do not translate.",
-      "text": "Card subtitle under the CDLC card: a custom song file; works only in the Full (desktop) version."
-    },
-    "online": {
-      "title": "Light (browser) edition only: start page card for the desktop import from online services (tabs and audio from the web; the services are not named on purpose), in capitals. Keep it short: four cards share one row.",
-      "text": "Card subtitle under the online import card; works only in the Full (desktop) version."
-    },
-    "dropHint": "Line under the cards, lowercase start (continues the cards: \"…or drop a file\"). File extensions stay as they are.",
-    "dropHintLight": "Light edition version of dropHint: only .sngzip files can be dropped there.",
+    "dropHint": "Line under the cards, lowercase start (continues the cards: \"…or drop a file\"). .sngzip stays as it is.",
     "dropOverlay": "Big overlay text while a file is dragged over the page, in capitals.",
-    "dropOverlayLight": "Light edition version of dropOverlay: only a .sngzip file.",
     "licences": "Small link at the bottom of the start page, opens the list of third-party components and their licences."
   }
 }

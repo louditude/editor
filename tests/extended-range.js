@@ -11,7 +11,8 @@ import { resolveInstrumentTypeFromTrack } from '../src/services/ScoreImportServi
 import { estimateDifficulty } from '../src/services/difficulty/DifficultyEstimator.js';
 import { readChecklistSnapshot, songChecklistSteps } from '../src/services/songChecklist.js';
 import { classifyTrack, describeTracks } from '../src/songsterr/client.js';
-import { buildGp7, extractArrangements, loadScoreHeadless } from '../src/songsterr/convert.js';
+import { buildGp7, extractArrangements } from '../src/songsterr/convert.js';
+import { loadScoreHeadless } from '../src/utils/loadScoreHeadless.js';
 import { writeSngzip } from '../src/songsterr/sngzip.js';
 import { projectStore } from '../src/store/project.js';
 import { isBassTuning, scoreTrackRole, typeForRole } from '../src/utils/scoreTracks.js';

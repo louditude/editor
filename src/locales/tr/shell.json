@@ -23,19 +23,6 @@
     "toggleFullScreen": "Tam ekranı aç/kapat",
     "toggleDevTools": "Geliştirici araçlarını aç/kapat",
     "minimize": "Simge durumuna küçült",
-    "closeWindow": "Pencereyi kapat",
-    "songsterrReadingMetadata": "Songsterr meta verileri okunuyor",
-    "songsterrDownloadingNotation": "Nota indiriliyor: kanallar {tracks}",
-    "songsterrDownloadingNotationCount": "Nota indiriliyor: {done}/{total}",
-    "songsterrBuildingGuitarPro": "Guitar Pro dosyası oluşturuluyor",
-    "songsterrDownloadingAudio": "Ses YouTube'dan indiriliyor ({video})",
-    "songsterrAudioCached": "ses zaten indirildi: {file}",
-    "songsterrUpdatingYtDlp": "yt-dlp güncelleniyor",
-    "songsterrInstallingYtDlp": "yt-dlp indiriliyor",
-    "songsterrInstallingFfmpeg": "FFmpeg indiriliyor",
-    "songsterrYtDlpStart": "yt-dlp {video}",
-    "songsterrYtDlpStartCookies": "yt-dlp {video} (çerezler: {browser})",
-    "songsterrReadingLyrics": "Sözler okunuyor",
-    "songsterrLookingUpAlbum": "Albüm ve kapak aranıyor"
+    "closeWindow": "Pencereyi kapat"
   }
 }

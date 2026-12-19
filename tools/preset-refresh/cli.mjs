@@ -4,7 +4,7 @@
  *
  *   node tools/preset-refresh/cli.mjs <song.sngzip | folder> [...] [--adopt] [--backup <dir>] [--aliases <file>] [--dry-run]
  *
- * A preset made from a template (src/songsterr/tones.js) carries `template`, `templateVersion`, `templatePedals`
+ * A preset made from a template (src/tones/templates.js) carries `template`, `templateVersion`, `templatePedals`
  * and `templateHash` (hash of its code when written). When TEMPLATES_VERSION is higher than the preset's version and
  * the code is unedited (hash still matches), `code` is rebuilt from the current template (+ the same pedals) and the
  * version / hash are updated. Edited presets are left alone (reported).
@@ -21,7 +21,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import JSZip from 'jszip';
-import { TEMPLATES_VERSION, buildTemplateCode, resolveTemplate, templateCodeHash, templatePresetName } from '../../src/songsterr/tones.js';
+import { TEMPLATES_VERSION, buildTemplateCode, resolveTemplate, templateCodeHash, templatePresetName } from '../../src/tones/templates.js';
 
 const TEMPLATE_KEYS = ['clean', 'cleanNeck', 'drive', 'distortion', 'fuzz', 'acoustic', 'ambient', 'tremolo', 'bass', 'bassPick', 'bassDrive'];
 const PEDAL_LABELS = ['Octave', 'Phaser', 'Flanger', 'Chorus', 'Tremolo', 'Delay'];

@@ -10,26 +10,12 @@
       "title": "新曲",
       "text": "MP3 と Guitar Pro または MusicXML ファイルが必要です"
     },
-    "psarc": {
-      "title": "PSARC のインポート",
-      "text": "Rocksmith 2014 の曲"
+    "import": {
+      "title": "インポート",
+      "text": "CDLC やその他の形式とサービス"
     },
-    "songsterr": {
-      "title": "Songsterrをインポート",
-      "text": "ギタータブ譜とリンクからの音声"
-    },
-    "cdlc": {
-      "title": "CDLC のインポート",
-      "text": "カスタム曲のファイル · フルバージョンのみ"
-    },
-    "online": {
-      "title": "オンラインからインポート",
-      "text": "オンラインサービスのタブ譜と音声 · フルバージョンのみ"
-    },
-    "dropHint": "または、.sngzip または .psarc ファイルを任意の場所にドロップします",
-    "dropHintLight": "または、.sngzip ファイルを任意の場所にドロップします",
-    "dropOverlay": ".sngzip または .psarc ファイルをドロップします",
-    "dropOverlayLight": ".sngzip ファイルをドロップします",
+    "dropHint": "または、.sngzip ファイルを任意の場所にドロップします",
+    "dropOverlay": ".sngzip ファイルをドロップします",
     "licences": "サードパーティライセンス"
   }
 }

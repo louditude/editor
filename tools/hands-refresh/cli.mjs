@@ -19,7 +19,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import JSZip from 'jszip';
-import { loadScoreHeadless } from '../../src/songsterr/convert.js';
+import { loadScoreHeadless } from '../../src/utils/loadScoreHeadless.js';
 import { ScoreDataExtractor } from '../../src/services/ScoreDataExtractor.js';
 import { INSTRUMENT_TYPE } from '../../src/constants/instrumentTypes.js';
 import { assignTrackHands, countHands, finalizeHands, hasBothHands } from '../../src/services/pianoPart/hands.js';

@@ -23,7 +23,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import JSZip from 'jszip';
-import { loadScoreHeadless } from '../../src/songsterr/convert.js';
+import { loadScoreHeadless } from '../../src/utils/loadScoreHeadless.js';
 import { ScoreDataExtractor } from '../../src/services/ScoreDataExtractor.js';
 import { renderSheetNode } from '../../src/services/sheet/sheetRenderNode.js';
 import { rebuildArrangementSheet } from '../../src/services/sheet/sheetRebuild.js';

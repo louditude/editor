@@ -24,8 +24,6 @@
     "errors": {
       "openFailed": "无法打开歌曲：{error}",
       "saveFailed": "歌曲未保存：{error}",
-      "songsterrImportFailed": "无法从 Songsterr 导入：{error}",
-      "psarcImportFailed": "导入 PSARC 失败：{error}",
       "unknown": "未知错误"
     },
     "keepEditing": "继续编辑",

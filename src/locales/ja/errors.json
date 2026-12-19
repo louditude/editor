@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr: 404 {url}",
-      "httpError": "Songsterr: HTTP {status} {url}",
-      "requestFailed": "Songsterr: リクエストが失敗しました {url}",
-      "emptyLink": "空の Songsterr リンク",
-      "badLink": "Songsterr リンクを解析できませんでした: {link}",
-      "noNotation": "Songsterr: トラック {track} の表記なし",
-      "noTracks": "トラックが選択されていません",
-      "clipNotFound": "この曲にはクリップが見つかりません",
-      "noBarGrid": "クリップには使用可能な小節 グリッドがありません",
-      "tracksDoNotFit": "トラック {tracks} はチューニングまたはカポが異なるため、1 つのパートとして使用することはできません"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg: ダウンロードは zip ではありません",
       "zipCompression": "ffmpeg: サポートされていない zip 圧縮 {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg: {platform} のビルドがありません",
       "httpError": "ffmpeg: HTTP {status}",
       "checksum": "ffmpeg: ダウンロードはチェックサムと一致しません",
-      "missing": "FFmpeg がインストールされていません (Songsterr のインポート > インストール、または PATH 上の ffmpeg)",
+      "missing": "FFmpeg がインストールされていません",
       "failed": "ffmpeg はコード {code} で終了しました: {detail}"
+    },
+    "importers": {
+      "notAPackage": "このファイルはインポーターではありません。",
+      "tooBig": "インポーターのファイルが大きすぎます。",
+      "badManifest": "インポーターの作りに誤りがあります: {detail}。",
+      "badSignature": "インポーターのファイルが壊れているか、作者の署名後に変更されています。",
+      "needsNewerEditor": "このインポーターには、より新しいバージョンのエディターが必要です。",
+      "otherImporter": "これは別のインポーターで、更新ではありません。",
+      "otherAuthor": "この {name} の更新は別の人が署名しているため、インストールしませんでした。リポジトリが乗っ取られた可能性があります。",
+      "badAddress": "インポーターのアドレスではないようです。",
+      "notFound": "このアドレスにインポーターはありません。",
+      "unreachable": "{host} が応答しません。アドレスと接続を確認してください。",
+      "otherSite": "インポーターが、インストール前に示していなかったサイト {host} に接続しようとしました。",
+      "fullOnly": "{name} はフルバージョンでのみ動作します。",
+      "lightOnly": "{name} は Light バージョンでのみ動作します。",
+      "noAnswer": "インポーターが起動しませんでした。",
+      "failed": "インポーターが停止しました: {detail}",
+      "badSong": "インポーターが返した曲をエディターで使用できません: {detail}。",
+      "noAudio": "この曲には録音が含まれていません。エディターには録音が必要です。",
+      "badLink": "インポーターが YouTube の動画ではないものの音声を求めました: {link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp: プラットフォーム {platform} 用のビルドはありません",
+      "checksum": "yt-dlp: ダウンロードはチェックサムと一致しません",
       "httpError": "yt-dlp: HTTP {status}",
       "missing": "yt-dlp が見つかりません。インポートを再試行します。エディターが自動的にダウンロードします。",
       "downloadFailed": "yt-dlp をダウンロードできませんでした: {detail}。接続を確認して、もう一度試してください。",
       "cannotStart": "yt-dlp はダウンロードされましたが、このコンピューターでは起動しません: {detail}",
-      "noFfmpeg": "FFmpeg がインストールされていません: yt-dlp はそれがないと mp3 を生成できません (Songsterr のインポート > インストール、または PATH 上の ffmpeg)",
+      "noFfmpeg": "FFmpeg がインストールされていません: yt-dlp はそれがないと mp3 を生成できません",
       "failed": "yt-dlp はコード {code} で終了しました。 {detail}",
       "failedNoDetail": "yt-dlp はコード {code} で終了しました。",
       "forbidden": "yt-dlp はコード {code} で終了しました。 {detail} 403 のように見えます。ブラウザの Cookie を使用して再試行します (インポート ダイアログ: YouTube Cookie、CLI: --cookies Firefox)。",
@@ -54,20 +63,6 @@
       "stemsFirst": "まず曲を独立した楽器トラックに分割します",
       "twoGuitarParts": "ギターを分割するには少なくとも 2 つのギター パートが必要です",
       "twoParts": "ノートで分割するには 2 つ以上のパートが必要です"
-    },
-    "psarc": {
-      "invalidMagic": "無効な PSARC マジック: 予期された {expected}、取得された {got}",
-      "compression": "サポートされていない圧縮: {method}",
-      "tocDecryption": "PSARC TOC の復号化に失敗しました。",
-      "noSng": "PSARC に SNG エントリがありません",
-      "noManifestForSong": "SongKey {songKey} のマニフェスト エントリがありません",
-      "noManifestForIdentifier": "識別子 {identifier} のマニフェスト エントリがありません",
-      "noTracksProduced": "PSARC 用にトラックは作成されていません",
-      "invalidXml": "無効な Rocksmith XML: 曲のルートがありません"
-    },
-    "sng": {
-      "tooSmall": "SNG ファイルが小さすぎます: 少なくとも 8 バイトでなければなりません",
-      "invalidMagic": "無効な SNG ファイル: 予期されたマジック ナンバー {expected}、取得された値は {got}"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "updateTitle": "Louditude Editor {version} sürümüne güncelleniyor",
-  "installerTitle": "Louditude Editor {version} için yeni bir yükleyici gerekiyor",
-  "installerStatus": "Yükleyiciyi indirip kurun, ardından editörü yeniden başlatın. O zamana kadar mevcut sürüm çalışmaya devam eder.",
+  "installerTitle": "Louditude Editor’ü yeniden yükleyin",
+  "installerStatus": "Bu sürüm kendini {version} sürümüne güncelleyemiyor. Yeni editörü indirip bunun üzerine yükleyin. O zamana kadar bu sürümü kullanabilirsiniz.",
   "checkingFiles": "Dosyalar denetleniyor…",
   "copyingFiles": "Dosyalar kopyalanıyor…",
   "progress": "{done} / {total} MB",
@@ -9,7 +9,7 @@
   "startingCurrent": "Mevcut sürüm başlatılıyor…",
   "failed": "Güncelleme başarısız oldu ({message}). Mevcut sürüm başlatılıyor…",
   "skip": "Atla",
-  "downloadInstaller": "Yükleyiciyi indir",
+  "downloadInstaller": "İndir",
   "continue": "Devam",
   "couldNotStart": "Editör başlatılamadı.\n\n{message}",
   "filesMissing": "Editör dosyaları eksik. Lütfen Louditude Editor uygulamasını yeniden yükleyin."

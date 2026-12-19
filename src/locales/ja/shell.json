@@ -23,19 +23,6 @@
     "toggleFullScreen": "全画面表示の切り替え",
     "toggleDevTools": "開発者ツールの切り替え",
     "minimize": "最小化する",
-    "closeWindow": "ウィンドウを閉じる",
-    "songsterrReadingMetadata": "Songsterr メタデータの読み取り",
-    "songsterrDownloadingNotation": "ダウンロード表記：曲目{tracks}",
-    "songsterrDownloadingNotationCount": "ダウンロード表記：{done}/{total}",
-    "songsterrBuildingGuitarPro": "Guitar Pro ファイルの構築",
-    "songsterrDownloadingAudio": "YouTube からオーディオをダウンロードする ({video})",
-    "songsterrAudioCached": "オーディオは既にダウンロードされています: {file}",
-    "songsterrUpdatingYtDlp": "yt-dlp を更新しています",
-    "songsterrInstallingYtDlp": "yt-dlpをダウンロードしています",
-    "songsterrInstallingFfmpeg": "FFmpegをダウンロード中",
-    "songsterrYtDlpStart": "yt-dlp {video}",
-    "songsterrYtDlpStartCookies": "yt-dlp {video} (クッキー {browser})",
-    "songsterrReadingLyrics": "歌詞を読む",
-    "songsterrLookingUpAlbum": "アルバムとジャケットを調べる"
+    "closeWindow": "ウィンドウを閉じる"
   }
 }

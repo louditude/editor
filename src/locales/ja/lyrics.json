@@ -4,11 +4,9 @@
     "import": {
       "button": "インポート",
       "fromProjectScore": "プロジェクトの楽譜から",
-      "fromScoreFile": "楽譜ファイルから（GP、GPX、MusicXML）…",
-      "fromPsarc": "Rocksmith PSARC から…"
+      "fromScoreFile": "楽譜ファイルから（GP、GPX、MusicXML）…"
     },
-    "empty": "まだ歌詞はありません。手書きするか、PSARC (ボーカルアレンジメント) または歌詞付きのスコアファイル (Guitar Pro、MusicXML、Songsterr GP エクスポート) からインポートします。",
-    "emptyLight": "まだ歌詞はありません。手書きするか、歌詞付きのスコアファイル (Guitar Pro、MusicXML) からインポートします。",
+    "empty": "まだ歌詞はありません。手書きするか、歌詞付きのスコアファイル (Guitar Pro、MusicXML) からインポートします。",
     "write": {
       "button": "歌詞を書く",
       "menuItem": "テキストを書くか貼り付けます…",
@@ -50,16 +48,13 @@
     "confirmDeleteTrack": "歌詞トラック「{name}」を削除しますか?",
     "noLyricsFound": "歌詞が見つかりませんでした。",
     "confirmScoreTiming": "スコアの歌詞はスコアのタイミングを使用します。すべての同期ポイントが最初に削除されます。続く？",
-    "psarcTimingNotice": "PSARC の歌詞は、オリジナルの Rocksmith オーディオ タイミングを使用します。この曲の音声がカットされている場合や異なる場合は、「{shiftTrack}」を使用してください。",
     "chooser": {
       "chooseLine": "歌詞の行を選択してください",
-      "chooseSong": "曲を選択してください",
       "scoreLine": "{track} — {line} 行 ({count} 音節)",
       "nothingFound": "歌詞のあるものは見つかりませんでした。"
     },
     "errors": {
-      "scoreRead": "スコアから歌詞を読み取ることができません: {error}",
-      "psarcRead": "PSARC から歌詞を読み取ることができません: {error}"
+      "scoreRead": "スコアから歌詞を読み取ることができません: {error}"
     },
     "deleteTrackButton": "トラックの削除",
     "keepTrackButton": "追跡する",

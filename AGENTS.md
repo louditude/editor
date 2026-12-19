@@ -2,7 +2,7 @@
 
 ## What this repo is
 
-`music-editor/` is a **separate git repo** nested inside the UE game checkout (`..`). It is the content tool that writes `.sngzip` song packages the game loads from its `Mods/` folder. Vue 3 + Vuetify 3 (Vue CLI 5), AlphaTab for scores, Electron 34 for the desktop (Full) edition, and a stem engine for stem separation (Python side in `demucs-sidecar/`, installed on first use by `src/stemEngine/engine.js`). Git commands must target this repo (`git -C music-editor ...` from the game root). Remote: `git@gitlab.com:louditude/editor.git`. History restarted on 2026-10-30 (game ADR 0062): older commit hashes and tags live in a bundle on the owner's Pi, not here.
+`music-editor/` is a **separate git repo** nested inside the UE game checkout (`..`). It is the content tool that writes `.sngzip` song packages the game loads from its `Mods/` folder. Vue 3 + Vuetify 3 (Vue CLI 5), AlphaTab for scores, Electron 45 for the desktop (Full) edition, and a stem engine for stem separation (Python side in `demucs-sidecar/`, installed on first use by `src/stemEngine/engine.js`). Git commands must target this repo (`git -C music-editor ...` from the game root). Remote: `git@gitlab.com:louditude/editor.git`. History restarted on 2026-10-30 (game ADR 0062): older commit hashes and tags live in a bundle on the owner's Pi, not here.
 
 ## Read first
 
@@ -32,4 +32,5 @@
 - Code is the source of truth; `docs/_Deprecated/` is frozen history — never cite or edit it (except its `INDEX.md`).
 - `docs/effects.json` and `docs/rocksmith_effects_mapping.json` are imported by code — do not move them.
 - Edit `src/psarc/core/*`, never the dead `src/rs2014/*` copy. Keep `src/services/psarc-sync-points.js` as the single shared sync algorithm (also used by `tools/psarc-verify`).
+- The app never reads or names another product's files: `src/psarc`, `src/sng`, `src/wem` and `src/songsterr` belong to the importers (`importers/`) and `tools/`, and no other code of the app may import them. `scripts/check-bundle.mjs` fails a build that does (`docs/architecture/importers.md`).
 - Services must not import Electron; native features go through `src/platform/` adapters and `electron/preload.cjs`.

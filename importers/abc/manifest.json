@@ -1,0 +1,13 @@
+{
+  "id": "louditude.abc-import",
+  "version": "1.0.0",
+  "api": 1,
+  "name": "ABC Import",
+  "author": "Louditude",
+  "description": "Turns a tune written in ABC notation into a piano part with a simple recording to play along with.",
+  "editions": ["full", "light"],
+  "imports": [
+    { "id": "abc", "title": "ABC tune", "description": "A tune in ABC notation", "icon": "mdi-music-clef-treble", "extensions": [".abc"] }
+  ],
+  "main": "importer.js"
+}

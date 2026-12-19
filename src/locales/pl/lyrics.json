@@ -4,11 +4,9 @@
     "import": {
       "button": "Importuj",
       "fromProjectScore": "Z pliku partytury projektu",
-      "fromScoreFile": "Z pliku partytury (GP, GPX, MusicXML)…",
-      "fromPsarc": "Z pliku Rocksmith PSARC…"
+      "fromScoreFile": "Z pliku partytury (GP, GPX, MusicXML)…"
     },
-    "empty": "Brak tekstu. Napisz go ręcznie albo zaimportuj z PSARC (aranżacja wokalu) lub z pliku partytury z tekstem (Guitar Pro, MusicXML, eksport GP z Songsterr).",
-    "emptyLight": "Brak tekstu. Napisz go ręcznie albo zaimportuj z pliku partytury z tekstem (Guitar Pro, MusicXML).",
+    "empty": "Brak tekstu. Napisz go ręcznie albo zaimportuj z pliku partytury z tekstem (Guitar Pro, MusicXML).",
     "write": {
       "button": "Napisz tekst",
       "menuItem": "Napisz lub wklej tekst…",
@@ -50,16 +48,13 @@
     "confirmDeleteTrack": "Usunąć ścieżkę tekstu „{name}”?",
     "noLyricsFound": "Nie znaleziono tekstu.",
     "confirmScoreTiming": "Tekst z partytury używa czasu partytury. Najpierw zostaną usunięte wszystkie punkty synchronizacji. Kontynuować?",
-    "psarcTimingNotice": "Tekst z PSARC używa czasu oryginalnego dźwięku z Rocksmith. Jeśli dźwięk tego utworu jest przycięty lub inny, użyj „{shiftTrack}”.",
     "chooser": {
       "chooseLine": "Wybierz wers tekstu",
-      "chooseSong": "Wybierz utwór",
       "scoreLine": "{track} — wers {line} ({count} sylaba) | {track} — wers {line} ({count} sylaby) | {track} — wers {line} ({count} sylab)",
       "nothingFound": "Nie znaleziono niczego z tekstem."
     },
     "errors": {
-      "scoreRead": "Nie można odczytać tekstu z partytury: {error}",
-      "psarcRead": "Nie można odczytać tekstu z PSARC: {error}"
+      "scoreRead": "Nie można odczytać tekstu z partytury: {error}"
     },
     "deleteTrackButton": "Usuń ścieżkę",
     "keepTrackButton": "Zostaw ścieżkę",

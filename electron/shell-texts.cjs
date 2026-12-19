@@ -32,19 +32,6 @@ const ENGLISH = {
   toggleDevTools: 'Toggle Developer Tools',
   minimize: 'Minimize',
   closeWindow: 'Close Window',
-  songsterrReadingMetadata: 'Reading Songsterr metadata',
-  songsterrDownloadingNotation: 'Downloading notation: tracks {tracks}',
-  songsterrDownloadingNotationCount: 'Downloading notation: {done}/{total}',
-  songsterrBuildingGuitarPro: 'Building the Guitar Pro file',
-  songsterrDownloadingAudio: 'Downloading audio from YouTube ({video})',
-  songsterrAudioCached: 'audio already downloaded: {file}',
-  songsterrUpdatingYtDlp: 'Updating yt-dlp',
-  songsterrInstallingYtDlp: 'Downloading yt-dlp',
-  songsterrInstallingFfmpeg: 'Downloading FFmpeg',
-  songsterrYtDlpStart: 'yt-dlp {video}',
-  songsterrYtDlpStartCookies: 'yt-dlp {video} (cookies {browser})',
-  songsterrReadingLyrics: 'Reading lyrics',
-  songsterrLookingUpAlbum: 'Looking up album and cover',
 }
 
 let texts = { ...ENGLISH }

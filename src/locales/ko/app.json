@@ -24,8 +24,6 @@
     "errors": {
       "openFailed": "곡을 열 수 없습니다: {error}",
       "saveFailed": "곡을 저장하지 못했습니다: {error}",
-      "songsterrImportFailed": "Songsterr에서 가져오지 못했습니다: {error}",
-      "psarcImportFailed": "PSARC 파일을 가져오지 못했습니다: {error}",
       "unknown": "알 수 없는 오류"
     },
     "keepEditing": "계속 편집",

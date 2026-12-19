@@ -24,8 +24,6 @@
     "errors": {
       "openFailed": "Şarkı açılamadı: {error}",
       "saveFailed": "Şarkı kaydedilmedi: {error}",
-      "songsterrImportFailed": "Songsterr içe aktarma başarısız oldu: {error}",
-      "psarcImportFailed": "PSARC içe aktarılamadı: {error}",
       "unknown": "Bilinmeyen hata"
     },
     "keepEditing": "Düzenlemeye devam et",

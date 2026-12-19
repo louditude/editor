@@ -1,0 +1,63 @@
+{
+  "importers": {
+    "title": "Import",
+    "none": "No importers yet. An importer opens songs made for other programs and services.",
+    "noneFor": "No importer here opens {extension} files. Look for one in the catalogue.",
+    "choose": "Several importers open {file}. Choose one.",
+    "dropFile": "Drop a {extensions} file",
+    "installed": "Installed importers",
+    "version": "Version {version} · {author}",
+    "update": "Update to {version}",
+    "remove": "Remove",
+    "removeQuestion": "Remove {name}? Songs already imported stay as they are.",
+    "keep": "Keep",
+    "add": "Add importer",
+    "addHint": "Drop an importer file here, or paste the address of its repository.",
+    "address": "Repository address",
+    "find": "Find",
+    "chooseFile": "Choose file",
+    "catalogue": "Plugin catalogue",
+    "installTitle": "Install {name}?",
+    "updateTitle": "Update {name} to version {version}?",
+    "olderTitle": "Go back to {name} {version}?",
+    "author": "Author, not checked: {author}",
+    "description": "In the author's words: “{text}”",
+    "source": "From: {address}",
+    "sourceFile": "From a file on this computer",
+    "updatesFrom": "The editor looks for newer versions at: {hosts}",
+    "sandbox": "It gets only the file you give it. It cannot read other files or connect to the internet.",
+    "connects": "It gets only what you give it and connects only to these sites: {hosts}. It has no access to your other files or logins.",
+    "trust": "Install importers only from people you trust.",
+    "install": "Install",
+    "reinstall": "Install again",
+    "sameVersion": "This version is already installed.",
+    "starting": "Starting {name}",
+    "splitStems": "Split mix into stems (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "Split guitars by part ({parts})",
+    "progress": {
+      "audio": "Adding the audio",
+      "notes": "Reading the notes",
+      "part": "Importing {name} ({index} of {count})",
+      "bars": "Fitting the bars to the recording",
+      "preview": "Making the preview",
+      "album": "Looking up album and cover"
+    },
+    "link": {
+      "title": "Download the sound from YouTube?",
+      "asks": "{name} asks for the sound of this video:",
+      "installs": "The free program {programs} is needed for this. The editor downloads and installs it first; this happens once.",
+      "download": "Download",
+      "refused": "YouTube did not give the sound. If you are signed in to YouTube in one of your browsers, choose that browser below and try again.",
+      "cookies": "YouTube cookies",
+      "cookiesHint": "Only if YouTube answers 403 / asks to sign in: yt-dlp reads the browser's cookies. Close Chrome / Edge first.",
+      "cookiesNone": "None",
+      "progress": {
+        "downloading": "Downloading the sound",
+        "converting": "Converting the sound to MP3",
+        "installingYtDlp": "Downloading yt-dlp",
+        "updatingYtDlp": "Updating yt-dlp",
+        "installingFfmpeg": "Downloading FFmpeg"
+      }
+    }
+  }
+}

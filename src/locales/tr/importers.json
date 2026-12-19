@@ -1,0 +1,63 @@
+{
+  "importers": {
+    "title": "İçe aktar",
+    "none": "Henüz içe aktarma eklentisi yok. Bu eklentiler, başka program ve hizmetler için yapılmış şarkıları açar.",
+    "noneFor": "Yüklü eklentilerin hiçbiri {extension} dosyalarını açmıyor. Katalogda bir tane arayın.",
+    "choose": "{file} dosyasını birden çok eklenti açıyor. Birini seçin.",
+    "dropFile": "Bir {extensions} dosyası bırakın",
+    "installed": "Yüklü eklentiler",
+    "version": "Sürüm {version} · {author}",
+    "update": "Güncelle: {version}",
+    "remove": "Kaldır",
+    "removeQuestion": "{name} kaldırılsın mı? İçe aktarılmış şarkılar olduğu gibi kalır.",
+    "keep": "Kalsın",
+    "add": "İçe aktarma eklentisi ekle",
+    "addHint": "Eklenti dosyasını buraya bırakın ya da deposunun adresini yapıştırın.",
+    "address": "Depo adresi",
+    "find": "Bul",
+    "chooseFile": "Dosya seç",
+    "catalogue": "Eklenti kataloğu",
+    "installTitle": "{name} yüklensin mi?",
+    "updateTitle": "{name} {version} sürümüne güncellensin mi?",
+    "olderTitle": "{name} {version} sürümüne dönülsün mü?",
+    "author": "Yazar, doğrulanmadı: {author}",
+    "description": "Yazarın sözleriyle: “{text}”",
+    "source": "Kaynak: {address}",
+    "sourceFile": "Bu bilgisayardaki bir dosyadan",
+    "updatesFrom": "Düzenleyici yeni sürümleri şurada arar: {hosts}",
+    "sandbox": "Yalnızca verdiğiniz dosyayı alır. Başka dosyaları okuyamaz ve internete bağlanamaz.",
+    "connects": "Yalnızca ona verdiğinizi alır ve yalnızca şu sitelere bağlanır: {hosts}. Diğer dosyalarınıza ve hesaplarınıza erişemez.",
+    "trust": "Yalnızca güvendiğiniz kişilerin eklentilerini yükleyin.",
+    "install": "Yükle",
+    "reinstall": "Yeniden yükle",
+    "sameVersion": "Bu sürüm zaten yüklü.",
+    "starting": "{name} başlatılıyor",
+    "splitStems": "Miksi stem'lere ayır (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "Gitarları partisyona göre ayır ({parts})",
+    "progress": {
+      "audio": "Ses ekleniyor",
+      "notes": "Notalar okunuyor",
+      "part": "{name} içe aktarılıyor ({index} / {count})",
+      "bars": "Ölçüler kayda uyduruluyor",
+      "preview": "Önizleme hazırlanıyor",
+      "album": "Albüm ve kapak aranıyor"
+    },
+    "link": {
+      "title": "Ses YouTube'dan indirilsin mi?",
+      "asks": "{name} bu videonun sesini istiyor:",
+      "installs": "Bunun için ücretsiz {programs} programı gerekiyor. Düzenleyici önce onu indirip kurar; bu yalnızca bir kez olur.",
+      "download": "İndir",
+      "refused": "YouTube sesi vermedi. Tarayıcılarınızdan birinde YouTube'da oturum açtıysanız aşağıdan o tarayıcıyı seçip tekrar deneyin.",
+      "cookies": "YouTube çerezleri",
+      "cookiesHint": "Yalnızca YouTube 403 verirse ya da oturum açmanızı isterse: yt-dlp tarayıcının çerezlerini okur. Önce Chrome / Edge tarayıcısını kapatın.",
+      "cookiesNone": "Yok",
+      "progress": {
+        "downloading": "Ses indiriliyor",
+        "converting": "Ses MP3'e dönüştürülüyor",
+        "installingYtDlp": "yt-dlp indiriliyor",
+        "updatingYtDlp": "yt-dlp güncelleniyor",
+        "installingFfmpeg": "FFmpeg indiriliyor"
+      }
+    }
+  }
+}

@@ -60,10 +60,17 @@ function parseManifest(text, publicKeys, channel) {
     }
   })
   if (!signed) throw new Error('manifest signature does not match')
+  // product, channel, serial, version and format keep their names and meaning in every future manifest.
   const body = JSON.parse(outer.body)
-  if (body.format !== FORMAT || body.product !== PRODUCT) throw new Error('manifest is for something else')
+  if (body.product !== PRODUCT) throw new Error('manifest is for something else')
   if (channel && body.channel !== channel) throw new Error(`manifest is for channel "${body.channel}", not "${channel}"`)
   if (!Number.isSafeInteger(body.serial) || body.serial <= 0) throw new Error('manifest serial is invalid')
+  if (body.format > FORMAT) {
+    const error = new Error(`manifest format ${body.format} is newer than this app`)
+    error.tooNew = { serial: body.serial, version: String(body.version || '') }
+    throw error
+  }
+  if (body.format !== FORMAT) throw new Error('manifest is for something else')
   if (!Array.isArray(body.files) || !body.files.length) throw new Error('manifest lists no files')
   for (const file of body.files) {
     if (!isSafePackPath(file.path) || file.path === PACK_FILE) throw new Error(`manifest path not allowed: ${file.path}`)
@@ -154,10 +161,12 @@ function mirrorOrder({ site = [], remembered = null, builtin = [] }) {
  * The channel manifest from the first mirror that serves a valid one: `{ body, text, baseUrl }`.
  * A manifest older than `minSerial` (the newest this install has seen) counts as a failure too: that
  * mirror no longer gets new versions, so the next one is asked. `onError(baseUrl, error)` hears each
- * mirror that failed; throws when none worked.
+ * mirror that failed; throws when none worked. The error's `tooNew` ({ serial, version }) says that a
+ * mirror has a signed manifest in a format only a newer app can read.
  */
 async function fetchManifestFromMirrors({ mirrors, channel, publicKeys, fetchImpl, timeoutMs = 4000, minSerial = 0, onError = () => {} }) {
   const errors = []
+  let tooNew = null
   for (const baseUrl of mirrors) {
     try {
       const { body, text } = await fetchManifest({ baseUrl, channel, publicKeys, fetchImpl, timeoutMs })
@@ -165,10 +174,13 @@ async function fetchManifestFromMirrors({ mirrors, channel, publicKeys, fetchImp
       return { body, text, baseUrl }
     } catch (error) {
       onError(baseUrl, error)
+      if (error.tooNew && error.tooNew.serial > (tooNew ? tooNew.serial : 0)) tooNew = error.tooNew
       errors.push(`${baseUrl}: ${error.name === 'AbortError' ? 'timed out' : error.message}`)
     }
   }
-  throw new Error(mirrors.length ? `no mirror answered (${errors.join('; ')})` : 'no mirror to ask')
+  const failure = new Error(mirrors.length ? `no mirror answered (${errors.join('; ')})` : 'no mirror to ask')
+  if (tooNew) failure.tooNew = tooNew
+  throw failure
 }
 
 // ── Local packs and state ───────────────────────────────────────────────────

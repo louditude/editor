@@ -1,0 +1,7 @@
+{
+  "repositories": {
+    "insomnia.cdlc-import": "https://gitlab.com/insomnia-ltd/louditude-cdlc-import",
+    "insomnia.online-tab-import": "https://gitlab.com/insomnia-ltd/louditude-sngstr-import"
+  },
+  "catalogue": "https://louditude-editor.b-cdn.net/importers/"
+}

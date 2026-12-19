@@ -1,9 +1,9 @@
 /**
  * Album, year and cover for a song, looked up from the page (both editions): New song
  * (NewSong.vue) and Song info → Find cover (EditProject.vue). The decision itself is
- * src/songsterr/album-lookup.js, shared with the Songsterr import.
+ * src/utils/albumLookup.js, shared with the command-line tools.
  */
-import { lookupAlbum, downloadCover } from "@/songsterr/album-lookup";
+import { lookupAlbum, downloadCover } from "@/utils/albumLookup";
 import { COVER_SIZE } from "@/constants/project";
 import { extractAndAssignColors } from "@/utils/colorExtractor";
 import { recolorLights } from "@/utils/lights";
@@ -58,7 +58,7 @@ export async function findAlbumAndCover({ artist, title, signal }) {
   return { album: String(found.album), year: found.year ? String(found.year) : "", cover };
 }
 
-/** The stage lights take their colours from the cover, as after a PSARC or Songsterr import. */
+/** The stage lights take their colours from the cover, as after an import. */
 export async function applyCoverColorsToLights(coverDataUrl) {
   const colors = await extractAndAssignColors(coverDataUrl);
   if (!colors.palette?.length) return;

@@ -1,0 +1,63 @@
+{
+  "importers": {
+    "title": "Importar",
+    "none": "Ainda não há importadores. Um importador abre músicas feitas para outros programas e serviços.",
+    "noneFor": "Nenhum importador instalado abre arquivos {extension}. Procure um no catálogo.",
+    "choose": "Vários importadores abrem {file}. Escolha um.",
+    "dropFile": "Solte um arquivo {extensions}",
+    "installed": "Importadores instalados",
+    "version": "Versão {version} · {author}",
+    "update": "Atualizar para {version}",
+    "remove": "Remover",
+    "removeQuestion": "Remover {name}? As músicas já importadas ficam como estão.",
+    "keep": "Manter",
+    "add": "Adicionar importador",
+    "addHint": "Solte aqui um arquivo de importador ou cole o endereço do repositório dele.",
+    "address": "Endereço do repositório",
+    "find": "Procurar",
+    "chooseFile": "Escolher arquivo",
+    "catalogue": "Catálogo de plugins",
+    "installTitle": "Instalar {name}?",
+    "updateTitle": "Atualizar {name} para a versão {version}?",
+    "olderTitle": "Voltar para {name} {version}?",
+    "author": "Autor, não verificado: {author}",
+    "description": "Nas palavras do autor: “{text}”",
+    "source": "De: {address}",
+    "sourceFile": "De um arquivo neste computador",
+    "updatesFrom": "O editor procura novas versões em: {hosts}",
+    "sandbox": "Ele recebe apenas o arquivo que você der. Não pode ler outros arquivos nem se conectar à internet.",
+    "connects": "Ele recebe apenas o que você der e se conecta apenas a estes sites: {hosts}. Não tem acesso aos seus outros arquivos nem às suas contas.",
+    "trust": "Instale importadores apenas de pessoas em quem você confia.",
+    "install": "Instalar",
+    "reinstall": "Instalar de novo",
+    "sameVersion": "Esta versão já está instalada.",
+    "starting": "Iniciando {name}",
+    "splitStems": "Divida a mixagem em faixas de instrumentos isoladas (bateria, baixo, voz, guitarra, piano, outros)",
+    "splitGuitars": "Dividir guitarras por parte ({parts})",
+    "progress": {
+      "audio": "Adicionando o áudio",
+      "notes": "Lendo as notas",
+      "part": "Importando {name} ({index} de {count})",
+      "bars": "Ajustando os compassos à gravação",
+      "preview": "Criando a prévia",
+      "album": "Procurando álbum e capa"
+    },
+    "link": {
+      "title": "Baixar o som do YouTube?",
+      "asks": "{name} pede o som deste vídeo:",
+      "installs": "Para isso é preciso o programa gratuito {programs}. O editor primeiro o baixa e instala; isso acontece só uma vez.",
+      "download": "Baixar",
+      "refused": "O YouTube não forneceu o som. Se você está conectado ao YouTube em um dos seus navegadores, escolha esse navegador abaixo e tente novamente.",
+      "cookies": "Cookies do YouTube",
+      "cookiesHint": "Somente se o YouTube responder 403/pedir para fazer login: yt-dlp lê os cookies do navegador. Feche o Chrome/Edge primeiro.",
+      "cookiesNone": "Nenhum",
+      "progress": {
+        "downloading": "Baixando o som",
+        "converting": "Convertendo o som para MP3",
+        "installingYtDlp": "Baixando yt-dlp",
+        "updatingYtDlp": "Atualizando yt-dlp",
+        "installingFfmpeg": "Baixando FFmpeg"
+      }
+    }
+  }
+}

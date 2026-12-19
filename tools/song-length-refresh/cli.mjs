@@ -24,7 +24,7 @@ import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import JSZip from 'jszip';
-import { resolveFfmpeg } from '../../src/songsterr/audio.js';
+import { resolveFfmpeg } from '../../src/audioTools/audioTools.js';
 import { formatSongLength, songLengthWarnings, songSecondsFromTracks } from '../../src/utils/songLength.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));

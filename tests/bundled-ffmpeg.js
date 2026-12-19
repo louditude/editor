@@ -9,7 +9,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { bundledFfmpeg, withoutQuarantine } from "../src/songsterr/audio.js";
+import { bundledFfmpeg, withoutQuarantine } from "../src/audioTools/audioTools.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const win = process.platform === "win32";

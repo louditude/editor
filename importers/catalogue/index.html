@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Importers · Music Editor</title>
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
+<link rel="stylesheet" href="assets/bootstrap.min.css">
+<link rel="stylesheet" href="assets/landing.css">
+<style>
+.panel h2 { margin-top: 0; }
+.source { margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="navbar navbar-default navbar-static-top">
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="index.html"><img class="brand-icon" src="assets/icon-192.png" alt="">louditude<span class="dot">.</span></a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+<div class="row">
+    <div class="col-md-8">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <h1>Importers</h1>
+                <p>An importer teaches the Music Editor to open one more kind of song. To add one:</p>
+                <ol>
+                    <li>Press <b>Copy</b> next to its address.</li>
+                    <li>In the editor open <b>Import</b>, then <b>Add importer</b>, and paste the address.</li>
+                    <li>Check what it may do, and press <b>Install</b>.</li>
+                </ol>
+            </div>
+        </div>
+{{importers}}
+    </div>
+</div>
+</main>
+
+<script>
+document.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-copy]');
+    if (!button) return;
+    const input = button.closest('.input-group').querySelector('input');
+    input.select();
+    try { await navigator.clipboard.writeText(input.value); } catch { document.execCommand('copy'); }
+    button.textContent = 'Copied';
+    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+});
+</script>
+</body>
+</html>

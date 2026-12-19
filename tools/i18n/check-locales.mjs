@@ -9,7 +9,9 @@
  *   system's fallback font draws (Oswald has none; the font stack ends in sans-serif);
  * - the main process's English (electron/shell-texts.cjs) equals src/locales/en/shell.json;
  * - the updater's texts (shell/locales/<lang>.json) have English's keys and placeholders;
- * - translator notes (src/locales/context) point at existing keys.
+ * - translator notes (src/locales/context) point at existing keys;
+ * - the importers' own texts (importers/<folder>/locales/<lang>.json) pass the same checks, and every key an importer
+ *   asks for exists there or in src/locales (eslint checks the editor's own keys only).
  * Exit code 1 on a problem; missing translations alone are reported but do not fail (`--strict` makes them fail).
  */
 import fs from "node:fs";
@@ -154,43 +156,57 @@ function checkCharacters(where, text) {
   }
 }
 
+/** English itself, then every translation against it. `where` names the set in a report. */
+function checkMessages(languages, where = "") {
+  const english = languages.en;
+  Object.entries(english).forEach(([key, text]) => {
+    const at = `en ${where}${key}`;
+    if (typeof text !== "string") problem(`${at}: not a string`);
+    compileProblems(text).forEach((error) => problem(`${at}: ${error}`));
+    const forms = pluralForms(text).length;
+    if (forms > 1 && forms !== PLURAL_FORMS.en) problem(`${at}: ${forms} plural forms, English has ${PLURAL_FORMS.en}`);
+    checkCharacters(at, text);
+  });
+
+  LANGUAGES.filter((code) => code !== "en").forEach((code) => {
+    const messages = languages[code];
+    missing[code] = [...(missing[code] || []), ...Object.keys(english).filter((key) => !(key in messages)).map((key) => `${where}${key}`)];
+    Object.entries(messages).forEach(([key, text]) => {
+      const at = `${code} ${where}${key}`;
+      if (!(key in english)) {
+        problem(`${at}: not in English (renamed or removed?)`);
+        return;
+      }
+      if (typeof text !== "string" || !text.trim()) {
+        problem(`${at}: empty`);
+        return;
+      }
+      compileProblems(text).forEach((error) => problem(`${at}: ${error}`));
+      const englishForms = pluralForms(english[key]).length;
+      const forms = pluralForms(text);
+      if (englishForms > 1 && forms.length !== PLURAL_FORMS[code]) {
+        problem(`${at}: ${forms.length} plural forms, ${code} needs ${PLURAL_FORMS[code]}`);
+      }
+      if (englishForms === 1 && forms.length > 1) problem(`${at}: has "|" but English is not a plural`);
+      const expected = [...new Set(placeholders(english[key]))].sort().join(",");
+      const actual = [...new Set(placeholders(text))].sort().join(",");
+      if (expected !== actual) problem(`${at}: placeholders {${actual}} differ from English {${expected}}`);
+      checkCharacters(at, text);
+    });
+  });
+}
+
+/** Translator notes: every one belongs to an English message. */
+function checkNotes(file, english) {
+  Object.keys(flatten(readJson(file))).forEach((key) => {
+    if (!(key in english)) problem(`${path.relative(root, file)} ${key}: no such English key`);
+  });
+}
+
 // ---- The renderer's messages ----
 const english = loadLanguage("en");
 const languages = Object.fromEntries(LANGUAGES.map((code) => [code, code === "en" ? english : loadLanguage(code)]));
-
-Object.entries(english).forEach(([key, text]) => {
-  if (typeof text !== "string") problem(`en ${key}: not a string`);
-  compileProblems(text).forEach((error) => problem(`en ${key}: ${error}`));
-  const forms = pluralForms(text).length;
-  if (forms > 1 && forms !== PLURAL_FORMS.en) problem(`en ${key}: ${forms} plural forms, English has ${PLURAL_FORMS.en}`);
-  checkCharacters(`en ${key}`, text);
-});
-
-LANGUAGES.filter((code) => code !== "en").forEach((code) => {
-  const messages = languages[code];
-  missing[code] = Object.keys(english).filter((key) => !(key in messages));
-  Object.entries(messages).forEach(([key, text]) => {
-    if (!(key in english)) {
-      problem(`${code} ${key}: not in English (renamed or removed?)`);
-      return;
-    }
-    if (typeof text !== "string" || !text.trim()) {
-      problem(`${code} ${key}: empty`);
-      return;
-    }
-    compileProblems(text).forEach((error) => problem(`${code} ${key}: ${error}`));
-    const englishForms = pluralForms(english[key]).length;
-    const forms = pluralForms(text);
-    if (englishForms > 1 && forms.length !== PLURAL_FORMS[code]) {
-      problem(`${code} ${key}: ${forms.length} plural forms, ${code} needs ${PLURAL_FORMS[code]}`);
-    }
-    if (englishForms === 1 && forms.length > 1) problem(`${code} ${key}: has "|" but English is not a plural`);
-    const expected = [...new Set(placeholders(english[key]))].sort().join(",");
-    const actual = [...new Set(placeholders(text))].sort().join(",");
-    if (expected !== actual) problem(`${code} ${key}: placeholders {${actual}} differ from English {${expected}}`);
-    checkCharacters(`${code} ${key}`, text);
-  });
-});
+checkMessages(languages);
 
 // ---- The main process's English ----
 const { ENGLISH: shellEnglish } = require(path.join(root, "electron", "shell-texts.cjs"));
@@ -231,12 +247,22 @@ if (fs.existsSync(path.join(updaterDir, "en.json"))) {
 // ---- Translator notes ----
 const contextDir = path.join(root, "src", "locales", "context");
 if (fs.existsSync(contextDir)) {
-  fs.readdirSync(contextDir).filter((name) => name.endsWith(".json")).forEach((name) => {
-    Object.keys(flatten(readJson(path.join(contextDir, name)))).forEach((key) => {
-      if (!(key in english)) problem(`src/locales/context/${name} ${key}: no such English key`);
-    });
-  });
+  fs.readdirSync(contextDir).filter((name) => name.endsWith(".json")).forEach((name) => checkNotes(path.join(contextDir, name), english));
 }
+
+// ---- The importers' own messages ----
+const importersDir = path.join(root, "importers");
+fs.readdirSync(importersDir).filter((name) => fs.existsSync(path.join(importersDir, name, "locales"))).forEach((name) => {
+  const dir = path.join(importersDir, name);
+  const own = Object.fromEntries(LANGUAGES.map((code) => [code, flatten(readJson(path.join(dir, "locales", `${code}.json`)))]));
+  checkMessages(own, `importers/${name} `);
+  checkNotes(path.join(dir, "locales", "context.json"), own.en);
+  fs.readdirSync(dir).filter((file) => file.endsWith(".js")).forEach((file) => {
+    [...fs.readFileSync(path.join(dir, file), "utf8").matchAll(/["']((?:[a-z]\w*\.)+\w+)["']/gi)].map((match) => match[1])
+      .filter((key) => Object.keys(own.en).some((known) => known.split(".")[0] === key.split(".")[0]) && !(key in own.en) && !(key in english))
+      .forEach((key) => problem(`importers/${name}/${file}: no message "${key}"`));
+  });
+});
 
 // ---- Report ----
 const total = Object.keys(english).length;

@@ -17,7 +17,7 @@ code:
   - src/utils/partTracks.js
   - src/utils/domHelpers.js
   - src/services/AlbumLookupService.js
-  - src/songsterr/album-lookup.js
+  - src/utils/albumLookup.js
   - src/components/Modals/EditProject.vue
   - src/locales/en/newSong.json
   - src/locales/en/checklist.json
@@ -31,7 +31,7 @@ related:
   - flows/sync-points.md
   - flows/import-songsterr.md
   - flows/export.md
-last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-11-20 @ 9147859 (+ uncommitted AudioFileList; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
+last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # New Song (from your own audio)
@@ -42,7 +42,7 @@ last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range im
 ## Entry
 
 - Start page → **New song** opens `NewSong.vue` over the start page; Cancel leaves the start page.
-- The header's **New** (asks first while a song is open, then clears it) shows the start page only, as at launch: New song / PSARC / Songsterr / Open are picked there. Until 2026-11-09 it also opened `NewSong.vue`, which stayed hidden behind the start page and showed after a PSARC or Songsterr import.
+- The header's **New** (asks first while a song is open, then clears it) shows the start page only, as at launch: Open / New song / Import are picked there. Until 2026-11-09 it also opened `NewSong.vue`, which stayed hidden behind the start page and showed after an import.
 - Before 2026-11-09 New song opened the bare "Add audio track" dialog, then Song info.
 
 ## Steps (`NewSong.vue`)
@@ -61,7 +61,7 @@ last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range im
    - `split` / `single`: one file; the track is named **Full song**, like the imports' mix.
    - Files that are not audio are skipped and listed; an unreadable file blocks Next until removed.
    - The drop area and the rows are `AudioFileList.vue` (`v-model:rows`; rules in `src/utils/audioFileRows.js`, `tests/audio-file-rows.js`), shared with the Songsterr import's **Use my audio files** since 2026-11-15 (`flows/import-songsterr.md`); its texts stay under `newSong.files.*`.
-3. **Song title and artist.** Prefilled from the file names (`songFromFileNames`: "Artist - Title", "03 - Artist - Title"; with several files, what their names share), unless the user typed over them. As soon as both are set the album, year and cover are looked up (700 ms after the typing stops): `findAlbumAndCover` (`AlbumLookupService.js`) runs the Songsterr import's decision (`album-lookup.js`: iTunes + MusicBrainz / Cover Art Archive, Deezer only outside a page) with a 20 s limit and makes the cover a 512 px PNG. Found: the cover, "Album (year)", "Not this one" drops it. Not found: the cover can be added later in Song info.
+3. **Song title and artist.** Prefilled from the file names (`songFromFileNames`: "Artist - Title", "03 - Artist - Title"; with several files, what their names share), unless the user typed over them. As soon as both are set the album, year and cover are looked up (700 ms after the typing stops): `findAlbumAndCover` (`AlbumLookupService.js`) runs the shared decision (`src/utils/albumLookup.js`: iTunes + MusicBrainz / Cover Art Archive, Deezer only outside a page) with a 20 s limit and makes the cover a 512 px PNG. Found: the cover, "Album (year)", "Not this one" drops it. Not found: the cover can be added later in Song info.
 4. **Create song** adds the tracks in their order, sets title, artist, album, year and cover, gives the stage lights the cover's colours (`applyCoverColorsToLights`, as the imports do) and measures the song length. `App.newSongCreated` then hides the start page and picks the first track once the lanes exist (the lanes draw a waveform only when the active track changes after they mount).
 
 `create` also stores the chosen `kind` (`projectStore.setSongKind`, saved as manifest `editor.kind`, `formats/sngzip.md`); the checklist's steps follow it. A song that was folded away gets its checklist opened.
@@ -72,7 +72,7 @@ last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range im
 
 ## Album lookup in a page
 
-`album-lookup.js` was Node-only (Electron main, the CLI). Measured 2026-11-09: iTunes Search, Apple's artwork host, MusicBrainz and Cover Art Archive answer with `Access-Control-Allow-Origin: *`, Deezer does not. In a page (`IN_PAGE`) the module skips Deezer and sends no User-Agent header (a page cannot set it; it would only make a preflight). The Songsterr import still asks all three from the main process.
+`albumLookup.js` runs in the page (New song, Song info, a song draft with `findAlbum`) and in the command-line import. Measured 2026-11-09: iTunes Search, Apple's artwork host, MusicBrainz and Cover Art Archive answer with `Access-Control-Allow-Origin: *`, Deezer does not. In a page (`IN_PAGE`) the module skips Deezer and sends no User-Agent header (a page cannot set it; it would only make a preflight). The command-line import asks all three.
 
 ## The checklist
 

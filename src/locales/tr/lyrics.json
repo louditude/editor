@@ -4,11 +4,9 @@
     "import": {
       "button": "İçe aktar",
       "fromProjectScore": "Projenin nota dosyasından",
-      "fromScoreFile": "Nota dosyasından (GP, GPX, MusicXML)…",
-      "fromPsarc": "Rocksmith PSARC dosyasından…"
+      "fromScoreFile": "Nota dosyasından (GP, GPX, MusicXML)…"
     },
-    "empty": "Henüz söz yok. Elle yazın ya da bir PSARC dosyasından (Vocals partisyonu) veya sözleri olan bir nota dosyasından (Guitar Pro, MusicXML, Songsterr GP dışa aktarımı) içe aktarın.",
-    "emptyLight": "Henüz söz yok. Elle yazın ya da sözleri olan bir nota dosyasından (Guitar Pro, MusicXML) içe aktarın.",
+    "empty": "Henüz söz yok. Elle yazın ya da sözleri olan bir nota dosyasından (Guitar Pro, MusicXML) içe aktarın.",
     "write": {
       "button": "Söz yaz",
       "menuItem": "Metni yaz ya da yapıştır…",
@@ -50,16 +48,13 @@
     "confirmDeleteTrack": "“{name}” söz kanalı silinsin mi?",
     "noLyricsFound": "Söz bulunamadı.",
     "confirmScoreTiming": "Nota dosyasındaki sözler nota zamanlamasını kullanır. Önce tüm senkron noktaları silinecek. Devam edilsin mi?",
-    "psarcTimingNotice": "PSARC sözleri orijinal Rocksmith ses zamanlamasını kullanır. Bu şarkının sesi kesildiyse ya da farklıysa “{shiftTrack}” düğmesini kullanın.",
     "chooser": {
       "chooseLine": "Bir söz satırı seçin",
-      "chooseSong": "Bir şarkı seçin",
       "scoreLine": "{track} — satır {line} ({count} hece) | {track} — satır {line} ({count} hece)",
       "nothingFound": "Sözü olan hiçbir şey bulunamadı."
     },
     "errors": {
-      "scoreRead": "Sözler nota dosyasından okunamıyor: {error}",
-      "psarcRead": "Sözler PSARC dosyasından okunamıyor: {error}"
+      "scoreRead": "Sözler nota dosyasından okunamıyor: {error}"
     },
     "deleteTrackButton": "Kanalı sil",
     "keepTrackButton": "Kanal kalsın",

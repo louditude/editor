@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr: 404 {url}",
-      "httpError": "Songsterr: HTTP {status} {url}",
-      "requestFailed": "Songsterr: запит не вдався {url}",
-      "emptyLink": "Порожнє посилання Songsterr",
-      "badLink": "Не вдалося розібрати посилання Songsterr: {link}",
-      "noNotation": "Songsterr: немає нотного запису для доріжки {track}",
-      "noTracks": "Доріжки не вибрано",
-      "clipNotFound": "Цього кліпу немає в пісні",
-      "noBarGrid": "Кліп не має придатної сітки тактів",
-      "tracksDoNotFit": "Доріжки {tracks} мають різний стрій або каподастр і не можуть бути однією партією"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg: завантажений файл — не zip",
       "zipCompression": "ffmpeg: непідтримуване стиснення zip {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg: немає збірки для {platform}",
       "httpError": "ffmpeg: HTTP {status}",
       "checksum": "ffmpeg: завантажений файл не відповідає контрольній сумі",
-      "missing": "FFmpeg не встановлено (Імпорт Songsterr > Встановити, або ffmpeg у PATH)",
+      "missing": "FFmpeg не встановлено",
       "failed": "ffmpeg завершився з кодом {code}: {detail}"
+    },
+    "importers": {
+      "notAPackage": "Цей файл не є плагіном імпорту.",
+      "tooBig": "Файл плагіна завеликий.",
+      "badManifest": "Плагін зроблено неправильно: {detail}.",
+      "badSignature": "Файл плагіна пошкоджено або змінено після підпису автора.",
+      "needsNewerEditor": "Цьому плагіну потрібна новіша версія редактора.",
+      "otherImporter": "Це інший плагін, а не оновлення.",
+      "otherAuthor": "Це оновлення {name} підписав хтось інший, тому його не встановлено. Можливо, репозиторієм заволоділи сторонні.",
+      "badAddress": "Це не схоже на адресу плагіна імпорту.",
+      "notFound": "За цією адресою немає плагіна імпорту.",
+      "unreachable": "{host} не відповідає. Перевірте адресу і з’єднання.",
+      "otherSite": "Плагін намагався під'єднатися до {host}, хоча не вказав цей сайт під час встановлення.",
+      "fullOnly": "{name} працює лише в повній версії.",
+      "lightOnly": "{name} працює лише у версії Light.",
+      "noAnswer": "Плагін не запустився.",
+      "failed": "Плагін зупинився: {detail}",
+      "badSong": "Плагін повернув пісню, яку редактор не може використати: {detail}.",
+      "noAudio": "У пісні немає аудіозапису, а без нього редактор не працює.",
+      "badLink": "Плагін попросив звук із посилання, яке не є відео YouTube: {link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp: немає збірки для платформи {platform}",
+      "checksum": "yt-dlp: завантажений файл не відповідає контрольній сумі",
       "httpError": "yt-dlp: HTTP {status}",
       "missing": "yt-dlp не знайдено. Спробуйте імпорт ще раз: редактор завантажить його сам.",
       "downloadFailed": "Не вдалося завантажити yt-dlp: {detail}. Перевірте з’єднання і спробуйте ще раз.",
       "cannotStart": "yt-dlp завантажено, але він не запускається на цьому комп’ютері: {detail}",
-      "noFfmpeg": "FFmpeg не встановлено: без нього yt-dlp не може створити mp3 (Імпорт Songsterr > Встановити, або ffmpeg у PATH)",
+      "noFfmpeg": "FFmpeg не встановлено: без нього yt-dlp не може створити mp3",
       "failed": "yt-dlp завершився з кодом {code}. {detail}",
       "failedNoDetail": "yt-dlp завершився з кодом {code}.",
       "forbidden": "yt-dlp завершився з кодом {code}. {detail} Схоже на 403; спробуйте ще раз із файлами cookie браузера (діалог імпорту: Файли cookie YouTube; CLI: --cookies firefox).",
@@ -54,20 +63,6 @@
       "stemsFirst": "Спершу розділіть пісню на стеми",
       "twoGuitarParts": "Щоб розділити гітару, потрібно щонайменше дві гітарні партії",
       "twoParts": "Для розділення за нотами потрібно щонайменше дві партії"
-    },
-    "psarc": {
-      "invalidMagic": "Неправильна сигнатура PSARC: очікувалося {expected}, отримано {got}",
-      "compression": "Непідтримуване стиснення: {method}",
-      "tocDecryption": "Не вдалося розшифрувати TOC PSARC.",
-      "noSng": "У PSARC немає запису SNG",
-      "noManifestForSong": "Немає записів маніфесту для songKey {songKey}",
-      "noManifestForIdentifier": "Немає записів маніфесту для ідентифікатора {identifier}",
-      "noTracksProduced": "З PSARC не створено жодної доріжки",
-      "invalidXml": "Неправильний XML Rocksmith: немає кореня song"
-    },
-    "sng": {
-      "tooSmall": "Файл SNG замалий: має бути щонайменше 8 байтів",
-      "invalidMagic": "Неправильний файл SNG: очікувалося магічне число {expected}, отримано {got}"
     }
   }
 }

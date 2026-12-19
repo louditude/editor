@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr: 404 {url}",
-      "httpError": "Songsterr: HTTP {status} {url}",
-      "requestFailed": "Songsterr: request failed {url}",
-      "emptyLink": "Empty Songsterr link",
-      "badLink": "Could not parse the Songsterr link: {link}",
-      "noNotation": "Songsterr: no notation for track {track}",
-      "noTracks": "No tracks selected",
-      "clipNotFound": "Clip not found in this song",
-      "noBarGrid": "The clip has no usable bar grid",
-      "tracksDoNotFit": "Tracks {tracks} have different tunings or capos and cannot be one part"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg: the download is not a zip",
       "zipCompression": "ffmpeg: unsupported zip compression {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg: no build for {platform}",
       "httpError": "ffmpeg: HTTP {status}",
       "checksum": "ffmpeg: the download does not match its checksum",
-      "missing": "FFmpeg is not installed (Import Songsterr > Install, or ffmpeg on PATH)",
+      "missing": "FFmpeg is not installed",
       "failed": "ffmpeg exited with code {code}: {detail}"
+    },
+    "importers": {
+      "notAPackage": "This file is not an importer.",
+      "tooBig": "The importer file is too big.",
+      "badManifest": "The importer is made wrong: {detail}.",
+      "badSignature": "The importer file is damaged or was changed after its author signed it.",
+      "needsNewerEditor": "This importer needs a newer version of the editor.",
+      "otherImporter": "This is a different importer, not an update.",
+      "otherAuthor": "This update of {name} is signed by someone else, so it was not installed. Its repository may have been taken over.",
+      "badAddress": "This does not look like the address of an importer.",
+      "notFound": "There is no importer at this address.",
+      "unreachable": "{host} does not answer. Check the address and your connection.",
+      "otherSite": "The importer tried to reach {host}, a site it did not name before installing.",
+      "fullOnly": "{name} works only in the full version.",
+      "lightOnly": "{name} works only in the Light version.",
+      "noAnswer": "The importer did not start.",
+      "failed": "The importer stopped: {detail}",
+      "badSong": "The importer returned a song the editor cannot use: {detail}.",
+      "noAudio": "The song has no recording, and the editor needs one.",
+      "badLink": "The importer asked for the sound of something that is not a YouTube video: {link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp: no build for platform {platform}",
+      "checksum": "yt-dlp: the download does not match its checksum",
       "httpError": "yt-dlp: HTTP {status}",
       "missing": "yt-dlp not found. Try the import again: the editor downloads it by itself.",
       "downloadFailed": "Could not download yt-dlp: {detail}. Check your connection and try again.",
       "cannotStart": "yt-dlp was downloaded but does not start on this computer: {detail}",
-      "noFfmpeg": "FFmpeg is not installed: yt-dlp cannot produce an mp3 without it (Import Songsterr > Install, or ffmpeg on PATH)",
+      "noFfmpeg": "FFmpeg is not installed: yt-dlp cannot produce an mp3 without it",
       "failed": "yt-dlp exited with code {code}. {detail}",
       "failedNoDetail": "yt-dlp exited with code {code}.",
       "forbidden": "yt-dlp exited with code {code}. {detail} Looks like a 403; retry with browser cookies (import dialog: YouTube cookies; CLI: --cookies firefox).",
@@ -54,20 +63,6 @@
       "stemsFirst": "Split the song into stems first",
       "twoGuitarParts": "Splitting the guitar needs at least two guitar parts",
       "twoParts": "Splitting by notes needs at least two parts"
-    },
-    "psarc": {
-      "invalidMagic": "Invalid PSARC magic: expected {expected}, got {got}",
-      "compression": "Unsupported compression: {method}",
-      "tocDecryption": "PSARC TOC decryption failed.",
-      "noSng": "No SNG entry in PSARC",
-      "noManifestForSong": "No manifest entries for songKey {songKey}",
-      "noManifestForIdentifier": "No manifest entries for identifier {identifier}",
-      "noTracksProduced": "No tracks produced for PSARC",
-      "invalidXml": "Invalid Rocksmith XML: no song root"
-    },
-    "sng": {
-      "tooSmall": "SNG file too small: must be at least 8 bytes",
-      "invalidMagic": "Invalid SNG file: expected magic number {expected}, got {got}"
     }
   }
 }

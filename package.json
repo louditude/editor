@@ -82,7 +82,7 @@
     "canvas": "^2.11.2",
     "concurrently": "^9.1.2",
     "cross-env": "^7.0.3",
-    "electron": "^34.2.0",
+    "electron": "^45.8.2",
     "electron-builder": "^25.1.8",
     "eslint": "^7.32.0",
     "eslint-plugin-vue": "^8.0.3",
@@ -118,9 +118,6 @@
             "Louditude",
             "EQ",
             "BPM",
-            "PSARC",
-            "Songsterr",
-            "Rocksmith",
             "MIDI"
           ]
         }
@@ -147,6 +144,14 @@
         ],
         "rules": {
           "@intlify/vue-i18n/no-raw-text": "off"
+        }
+      },
+      {
+        "files": [
+          "importers/**"
+        ],
+        "rules": {
+          "@intlify/vue-i18n/no-missing-keys": "off"
         }
       }
     ]

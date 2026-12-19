@@ -4,11 +4,9 @@
     "import": {
       "button": "Importieren",
       "fromProjectScore": "Aus der Notendatei des Projekts",
-      "fromScoreFile": "Aus einer Notendatei (GP, GPX, MusicXML)…",
-      "fromPsarc": "Aus Rocksmith-PSARC…"
+      "fromScoreFile": "Aus einer Notendatei (GP, GPX, MusicXML)…"
     },
-    "empty": "Noch kein Songtext. Schreib ihn von Hand oder importiere ihn aus einer PSARC (Gesangs-Arrangement) oder aus einer Notendatei mit Text (Guitar Pro, MusicXML, Songsterr-GP-Export).",
-    "emptyLight": "Noch kein Songtext. Schreib ihn von Hand oder importiere ihn aus einer Notendatei mit Text (Guitar Pro, MusicXML).",
+    "empty": "Noch kein Songtext. Schreib ihn von Hand oder importiere ihn aus einer Notendatei mit Text (Guitar Pro, MusicXML).",
     "write": {
       "button": "Text schreiben",
       "menuItem": "Text schreiben oder einfügen…",
@@ -50,16 +48,13 @@
     "confirmDeleteTrack": "Textspur „{name}“ löschen?",
     "noLyricsFound": "Es wurde kein Songtext gefunden.",
     "confirmScoreTiming": "Songtext aus der Notendatei nutzt das Noten-Timing. Zuerst werden alle Sync-Punkte entfernt. Fortfahren?",
-    "psarcTimingNotice": "Songtext aus einer PSARC nutzt das Audio-Timing des Rocksmith-Originals. Wenn das Audio dieses Songs gekürzt wurde oder abweicht, nutze „{shiftTrack}“.",
     "chooser": {
       "chooseLine": "Songtextzeile wählen",
-      "chooseSong": "Song wählen",
       "scoreLine": "{track} — Zeile {line} ({count} Silbe) | {track} — Zeile {line} ({count} Silben)",
       "nothingFound": "Nichts mit Songtext gefunden."
     },
     "errors": {
-      "scoreRead": "Songtext kann nicht aus der Notendatei gelesen werden: {error}",
-      "psarcRead": "Songtext kann nicht aus der PSARC gelesen werden: {error}"
+      "scoreRead": "Songtext kann nicht aus der Notendatei gelesen werden: {error}"
     },
     "deleteTrackButton": "Spur löschen",
     "keepTrackButton": "Spur behalten",

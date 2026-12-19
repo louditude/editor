@@ -24,8 +24,6 @@
     "errors": {
       "openFailed": "{error} is a reason from the song loader.",
       "saveFailed": "{error} is a reason from the save code.",
-      "songsterrImportFailed": "{error} is a reason from the importer.",
-      "psarcImportFailed": "PSARC = Rocksmith song file format, do not translate. {error} is a reason from the importer.",
       "unknown": "Used as {error} when the importer gave no reason."
     },
     "keepEditing": "Button of the editor's own question dialog: do nothing, stay on the open song.",

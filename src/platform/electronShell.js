@@ -33,30 +33,31 @@ export function getStemBridge() {
 }
 
 /**
- * Songsterr import bridge (electron/songsterr-ipc.cjs). Absent in the browser
- * build and in plain Chrome, so the import button stays hidden there.
+ * The internet for importers (electron/importer-net.cjs), null in a browser.
  *
- * @returns {boolean}
+ * @returns {null | {
+ *   fetch: (request: { id: string, hosts: string[], url: string, method: string, headers: Array<[string, string]>, body: ArrayBuffer | null }) =>
+ *     Promise<{ ok: boolean, response?: { status: number, headers: Array<[string, string]>, body: Uint8Array, url: string }, error?: string, code?: string, params?: object }>,
+ *   cancel: (id: string) => void,
+ * }}
  */
-export function isElectronSongsterrAvailable() {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.musicEditorShell?.songsterr?.overview === 'function'
-  )
+export function getImporterNetBridge() {
+  return (typeof window !== 'undefined' && window.musicEditorShell?.importerNet) || null
 }
 
 /**
+ * The sound of a YouTube video for importers (electron/link-audio.cjs), null in a browser.
+ *
  * @returns {null | {
- *   tools: () => Promise<{ ok: boolean, ytDlp?: boolean, ffmpeg?: boolean, error?: string }>,
- *   installYtDlp: () => Promise<{ ok: boolean, file?: string, error?: string }>,
- *   overview: (url: string) => Promise<{ ok: boolean, overview?: object, error?: string }>,
- *   compareTracks: (songId: number) => Promise<{ ok: boolean, tracks?: Array<object>, cancelled?: boolean, error?: string }>,
- *   prepare: (payload: object) => Promise<object>,
- *   onProgress: (callback: (message: string) => void) => () => void,
+ *   missing: () => Promise<{ ok: boolean, missing?: string[], error?: string, code?: string, params?: object }>,
+ *   download: (request: { id: string, videoId: string, cookiesFromBrowser?: string }) =>
+ *     Promise<{ ok: boolean, mp3?: Uint8Array, cancelled?: boolean, error?: string, code?: string, params?: object }>,
+ *   cancel: (id: string) => void,
+ *   onProgress: (callback: (step: { id: string, code: string, percent?: number }) => void) => () => void,
  * }}
  */
-export function getSongsterrBridge() {
-  return isElectronSongsterrAvailable() ? window.musicEditorShell.songsterr : null
+export function getLinkAudioBridge() {
+  return (typeof window !== 'undefined' && window.musicEditorShell?.linkAudio) || null
 }
 
 /**

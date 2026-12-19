@@ -1,0 +1,63 @@
+{
+  "importers": {
+    "title": "インポート",
+    "none": "インポーターはまだありません。インポーターは、ほかのソフトやサービス向けに作られた曲を開きます。",
+    "noneFor": "{extension} ファイルを開けるインポーターがありません。カタログで探してください。",
+    "choose": "{file} を開けるインポーターが複数あります。1 つ選んでください。",
+    "dropFile": "{extensions} ファイルをドロップ",
+    "installed": "インストール済みのインポーター",
+    "version": "バージョン {version} · {author}",
+    "update": "{version} に更新",
+    "remove": "削除",
+    "removeQuestion": "{name} を削除しますか？インポート済みの曲はそのまま残ります。",
+    "keep": "残す",
+    "add": "インポーターを追加",
+    "addHint": "インポーターのファイルをここにドロップするか、リポジトリのアドレスを貼り付けてください。",
+    "address": "リポジトリのアドレス",
+    "find": "検索",
+    "chooseFile": "ファイルを選択",
+    "catalogue": "プラグインカタログ",
+    "installTitle": "{name} をインストールしますか？",
+    "updateTitle": "{name} をバージョン {version} に更新しますか？",
+    "olderTitle": "{name} {version} に戻しますか？",
+    "author": "作者（未確認）: {author}",
+    "description": "作者の説明:「{text}」",
+    "source": "入手元: {address}",
+    "sourceFile": "このコンピューター上のファイル",
+    "updatesFrom": "エディターが新しいバージョンを探す場所: {hosts}",
+    "sandbox": "渡されるのは、選んだファイルだけです。ほかのファイルを読んだり、インターネットに接続したりすることはできません。",
+    "connects": "受け取るのはあなたが渡したものだけで、接続するのは次のサイトだけです: {hosts}。ほかのファイルやアカウントにはアクセスできません。",
+    "trust": "信頼できる人のインポーターだけをインストールしてください。",
+    "install": "インストール",
+    "reinstall": "再インストール",
+    "sameVersion": "このバージョンはすでにインストールされています。",
+    "starting": "{name} を開始しています",
+    "splitStems": "ミックスを個別の楽器トラックに分割します (ドラム、ベース、ボーカル、ギター、ピアノ、その他)",
+    "splitGuitars": "ギターをパートごとに分割する ({parts})",
+    "progress": {
+      "audio": "音声を追加しています",
+      "notes": "音符を読み込んでいます",
+      "part": "{name} をインポートしています ({index} / {count})",
+      "bars": "小節を録音に合わせています",
+      "preview": "プレビューを作成しています",
+      "album": "アルバムとジャケットを調べる"
+    },
+    "link": {
+      "title": "YouTube から音声をダウンロードしますか?",
+      "asks": "{name} がこの動画の音声を求めています:",
+      "installs": "これには無料のプログラム {programs} が必要です。エディターが先にダウンロードしてインストールします。これは最初の一度だけです。",
+      "download": "ダウンロード",
+      "refused": "YouTube から音声を取得できませんでした。いずれかのブラウザーで YouTube にログインしている場合は、下でそのブラウザーを選んでもう一度試してください。",
+      "cookies": "YouTube クッキー",
+      "cookiesHint": "YouTube が 403 / サインインを要求した場合にのみ、yt-dlp はブラウザの Cookie を読み取ります。まずChrome/Edgeを閉じてください。",
+      "cookiesNone": "なし",
+      "progress": {
+        "downloading": "音声をダウンロードしています",
+        "converting": "音声を MP3 に変換しています",
+        "installingYtDlp": "yt-dlpをダウンロードしています",
+        "updatingYtDlp": "yt-dlp を更新しています",
+        "installingFfmpeg": "FFmpegをダウンロード中"
+      }
+    }
+  }
+}

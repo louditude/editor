@@ -4,8 +4,7 @@
     "import": {
       "button": "Button that opens the menu of lyrics import sources. Short.",
       "fromProjectScore": "Menu item: take lyrics from the score file already loaded in the project. GP / MusicXML scores.",
-      "fromScoreFile": "Menu item: pick a score file to take lyrics from. GP, GPX, MusicXML are file formats; keep them.",
-      "fromPsarc": "Menu item: pick a Rocksmith PSARC file to take lyrics from. Keep Rocksmith and PSARC."
+      "fromScoreFile": "Menu item: pick a score file to take lyrics from. GP, GPX, MusicXML are file formats; keep them."
     },
     "track": "Select label: which lyrics track is being edited (a song can have several, e.g. lead and backing vocals).",
     "trackItem": "Item in the lyrics track list: number and track name.",

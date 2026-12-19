@@ -46,7 +46,7 @@ function toNumberTimeline(list) {
     return unique;
 }
 
-/** Template link of a preset made from a template (src/songsterr/tones.js), kept through saves; empty otherwise. */
+/** Template link of a preset made from a template (src/tones/templates.js), kept through saves; empty otherwise. */
 function templateLink(entry) {
     if (!entry || typeof entry.template !== "string" || !entry.template) {
         return {};

@@ -9,6 +9,7 @@
  *   npm run publish:editor -- --notes "What changed"     next patch version, channel full
  *   … --minor | --version 0.3.0                          another version
  *   … --channel test [--no-mac] [--no-linux]             test channel (no commit, tag or Light)
+ *   … --no-discord                                     no post on the game's Discord server
  *   … --rollback 0.2.0                                   full channel back to a published version, Light back one publish
  *   … --rollback-light                                   only Light back one publish
  *   … --light-only                                       only the Light web editor (no pack, installers, Mac)
@@ -29,7 +30,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 import { BUNNY_FILE, bunnyConfig, eachLimit, list as bunnyList, put as bunnyPut, putFile as bunnyPutFile, readText as bunnyRead, remove as bunnyRemove } from './bunny-storage.mjs';
-import { assertLightIsClean } from './check-light-bundle.mjs';
+import { assertClean } from './check-bundle.mjs';
 import { BANNED_IN_RELEASE_TEXT, LIGHT_URL, PACKS, landingPath, renderLanding } from './landing-page.mjs';
 import { listPack, makePack, packDir } from './make-pack.mjs';
 import { root } from './pack-files.mjs';
@@ -38,8 +39,8 @@ const require = createRequire(import.meta.url);
 const core = require('../shell/updater-core.cjs');
 const { PUBLIC_KEYS } = require('../shell/keys.cjs');
 
-/** The oldest shell (shell/main.cjs SHELL_VERSION) this pack runs on. Raise it with the shell. 2 = mirrors. */
-const MIN_SHELL = 2;
+/** The oldest shell (shell/main.cjs SHELL_VERSION) this pack runs on. Raise it with the shell. 2 = mirrors, 3 = Electron 45. */
+const MIN_SHELL = 3;
 /**
  * On the Full host the app packs are under PACKS ('editor'): `files/<sha256>`, `<channel>/manifest.json`,
  * `<channel>/history/<version>.json`, `installers/Louditude-Editor-<version>-…`; the shell's mirror addresses
@@ -61,15 +62,6 @@ const tarExe = process.platform === 'win32' ? path.join(process.env.SystemRoot |
 function fail(message) {
   console.error(`\npublish-editor: ${message}`);
   process.exit(1);
-}
-
-/** The import's refusal of the game's own archives (game ADR 0114) is switched off for the owner's local builds
- *  (game T-452): no release goes out while it is. */
-function assertGameArchiveCheckOn() {
-  const text = fs.readFileSync(path.join(root, 'src', 'psarc', 'game-archives.js'), 'utf8');
-  if (!/export const GAME_ARCHIVE_CHECK = true;/.test(text)) {
-    fail('src/psarc/game-archives.js has GAME_ARCHIVE_CHECK off: turn it back on before a release (game T-452, ADR 0114)');
-  }
 }
 
 function step(message) {
@@ -104,7 +96,7 @@ const node = (script, args, options) => run(process.execPath, [path.join(root, s
 const git = (...args) => capture('git', ['-C', root, ...args]);
 
 function parseArgs(argv) {
-  const args = { channel: 'full', mac: true, linux: true };
+  const args = { channel: 'full', mac: true, linux: true, discord: true };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     const value = () => {
@@ -117,6 +109,7 @@ function parseArgs(argv) {
     else if (arg === '--channel') args.channel = value();
     else if (arg === '--no-mac') args.mac = false;
     else if (arg === '--no-linux') args.linux = false;
+    else if (arg === '--no-discord') args.discord = false;
     else if (arg === '--rollback') args.rollback = value();
     else if (arg === '--rollback-light') args.rollbackLight = true;
     else if (arg === '--init-keys') args.initKeys = true;
@@ -482,7 +475,7 @@ async function publishLight(args) {
     }
     step('Light build');
     vueBuild(version, ['--dest', '.pack/light'], { EDITOR_PUBLIC_PATH: '/' });
-    assertLightIsClean(path.join(root, '.pack', 'light'));
+    assertClean(path.join(root, '.pack', 'light'));
   } catch (error) {
     if (!retry) {
       fs.writeFileSync(path.join(root, 'package.json'), previousPkg);
@@ -514,7 +507,6 @@ async function publish(args) {
   if (banned) fail(`the notes name "${banned[1]}": release texts say "CDLC and tabs" (game ADR 0117)`);
 
   step('Preflight');
-  assertGameArchiveCheckOn();
   const cfg = bunny();
   if (args.mac) checkSsh(MAC_HOST, 'MacBook Pro 2019 is not reachable over SSH: wake it up (lid open, on the home Wi-Fi) and run again.');
   if (channel === 'full') checkSsh(VPS_HOST, 'the VPS (ssh louditude) is not reachable.');
@@ -568,8 +560,7 @@ async function publish(args) {
     step('Light build');
     if (channel === 'full') {
       vueBuild(version, ['--dest', '.pack/light'], { EDITOR_PUBLIC_PATH: '/' });
-      // The public web editor carries no PSARC / SNG code (game ADR 0114) and names no other product (ADR 0117).
-      assertLightIsClean(path.join(root, '.pack', 'light'));
+      assertClean(path.join(root, '.pack', 'light'));
     }
   } catch (error) {
     if (bumped) {
@@ -659,7 +650,7 @@ async function publish(args) {
   await pruneHost(cfg).catch((error) => console.warn(`prune failed, the release is fine: ${error.message}`));
   console.log(`\nPublished ${channel} ${version}.\n  ${landingUrl(cfg, channel)}`);
   if (channel === 'full') console.log(`  ${LIGHT_URL}\nNot pushed: git -C music-editor push && git -C music-editor push --tags when wanted.`);
-  if (channel === 'full') await postToDiscord(version, args.notes, landingUrl(cfg));
+  if (channel === 'full' && args.discord) await postToDiscord(version, args.notes, landingUrl(cfg));
 }
 
 async function rollback(args) {

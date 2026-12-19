@@ -251,8 +251,8 @@ import {
   getEffectsForInstrument,
   getDefaultDspParams,
 } from "@/utils/effectsRegistry";
-import { KEYS_FAMILIES, KEYS_PRESETS } from "@/songsterr/keysPresets";
-import { buildTemplateCode, toneTemplatesFor } from "@/songsterr/tones";
+import { KEYS_FAMILIES, KEYS_PRESETS } from "@/tones/keysPresets";
+import { buildTemplateCode, toneTemplatesFor } from "@/tones/templates";
 import { getAssetBaseUrl } from "@/utils/assetBaseUrl";
 
 /** The keys picker's entry for a chain that is none of the game's presets (one the user made in the game). */

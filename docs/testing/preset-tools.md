@@ -7,7 +7,7 @@ code:
   - tools/psarc-tone-refresh/
   - tools/preset-loudness-refresh/
   - src/utils/presetLoudness.js
-  - src/songsterr/tones.js
+  - src/tones/templates.js
   - src/psarc/tone-presets.js
 related:
   - flows/import-songsterr.md
@@ -16,7 +16,7 @@ related:
   - testing/psarc-verify.md
   - testing/bend-refresh.md
   - testing/psarc-tone-stats.md
-last_verified: 2026-12-14 @ 2da6049 (+ uncommitted game T-438: template chains generated from the game repo)
+last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Preset Refresh Tools
@@ -25,7 +25,7 @@ Three tools bring the presets of existing `.sngzip` packages up to the current e
 
 ## preset-refresh (Songsterr template presets)
 
-**When:** a guitar or bass template chain changed and its version was bumped. Since 2026-12-14 (game `T-438`) both live in the game repo's `tools/tone-templates/templates.json`; its `build.py` writes `src/songsterr/toneTemplates.js`, which `tones.js` turns into `TEMPLATES` and `TEMPLATES_VERSION`.
+**When:** a guitar or bass template chain changed and its version was bumped. Since 2026-12-14 (game `T-438`) both live in the game repo's `tools/tone-templates/templates.json`; its `build.py` writes `src/tones/toneTemplates.js`, which `templates.js` turns into `TEMPLATES` and `TEMPLATES_VERSION`.
 **Prerequisites:** `npm install`.
 
 ```

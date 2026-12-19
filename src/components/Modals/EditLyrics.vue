@@ -11,8 +11,6 @@
           <v-list density="compact">
             <v-list-item :disabled="!hasProjectScore" @click="importFromScore(null)" :title="$t('lyrics.import.fromProjectScore')" />
             <v-list-item @click="pickScoreFile" :title="$t('lyrics.import.fromScoreFile')" />
-            <!-- Full only: Light names no other product (game ADR 0117) -->
-            <v-list-item v-if="!light" @click="pickPsarcFile" :title="$t('lyrics.import.fromPsarc')" />
             <v-list-item @click="openWriteDialog" :title="$t('lyrics.write.menuItem')" />
           </v-list>
         </v-menu>
@@ -20,7 +18,7 @@
 
       <v-card-text style="max-height: 75vh">
         <template v-if="!tracks.length">
-          <p class="text-body-2 mb-3">{{ $t(light ? "lyrics.emptyLight" : "lyrics.empty") }}</p>
+          <p class="text-body-2 mb-3">{{ $t("lyrics.empty") }}</p>
           <v-btn color="primary" prepend-icon="mdi-pencil" @click="openWriteDialog">{{ $t("lyrics.write.button") }}</v-btn>
         </template>
 
@@ -204,8 +202,6 @@ import { projectStore } from "@/store/project";
 import { scoreService } from "@/services/ScoreService";
 import { openFileDialog } from "@/utils/domHelpers";
 import { askQuestion } from "@/services/askQuestion";
-import { FULL_FEATURES, requireFullVersion } from "@/platform/fullVersionGate";
-import { isLightEdition } from "@/platform/edition";
 import { getWaveform, isPlaying } from "@/composables/useWaveform";
 import { decimalSeparator } from "@/i18n";
 import {
@@ -225,11 +221,6 @@ import {
   setLineTiming,
 } from "@/services/LyricsService";
 
-// Full edition only: the Light build carries no PSARC / SNG code at all (game ADR 0114), like the song import in App.vue.
-const loadPsarcLyrics = process.env.VUE_APP_EDITION === "full"
-  ? () => Promise.all([import("@/psarc"), import("@/services/psarc-lyrics"), import("@/psarc/game-archives")])
-  : null;
-
 function deepClone(value) {
   return JSON.parse(JSON.stringify(value));
 }
@@ -242,7 +233,6 @@ export default {
   emits: ["update:visible"],
   data() {
     return {
-      light: isLightEdition(),
       dialogVisible: false,
       lyrics: { tracks: [] },
       trackIndex: 0,
@@ -547,40 +537,6 @@ export default {
         alert(this.$t("lyrics.errors.scoreRead", { error: error.message || error }));
       } finally {
         scoreService.loader.clear();
-        this.importing = false;
-      }
-    },
-    async pickPsarcFile() {
-      if (!requireFullVersion(FULL_FEATURES.cdlcImport) || !loadPsarcLyrics) return;
-      const file = await openFileDialog({ accept: ".psarc" });
-      if (!file) return;
-      this.importing = true;
-      try {
-        const [{ readPsarc, getSongsFromPsarc }, { readPsarcLyricsTracks }, { isGameArchiveName }] = await loadPsarcLyrics();
-        // The game's own archives are refused, as in the song import (game ADR 0114).
-        if (isGameArchiveName(file.name)) {
-          alert(this.$t("importPsarc.errors.gameArchive"));
-          return;
-        }
-        const psarc = await readPsarc(await file.arrayBuffer());
-        const songs = await getSongsFromPsarc(psarc);
-        const item =
-          songs.length === 1
-            ? { song: songs[0] }
-            : await this.choose(
-                this.$t("lyrics.chooser.chooseSong"),
-                songs.map((song) => ({ title: song.displayName, subtitle: song.songKey, song }))
-              );
-        if (!item) return;
-        const tracks = await readPsarcLyricsTracks(psarc, item.song.songKey);
-        this.addTracks(tracks);
-        if (tracks.length) {
-          alert(this.$t("lyrics.psarcTimingNotice", { shiftTrack: this.$t("lyrics.shiftTrack") }));
-        }
-      } catch (error) {
-        console.error("Lyrics import from a song archive failed:", error);
-        alert(this.$t("lyrics.errors.psarcRead", { error: error.message || error }));
-      } finally {
         this.importing = false;
       }
     },

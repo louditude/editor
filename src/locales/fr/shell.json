@@ -23,19 +23,6 @@
     "toggleFullScreen": "Plein écran",
     "toggleDevTools": "Outils de développement",
     "minimize": "Réduire",
-    "closeWindow": "Fermer la fenêtre",
-    "songsterrReadingMetadata": "Lecture des métadonnées Songsterr",
-    "songsterrDownloadingNotation": "Téléchargement de la notation : pistes {tracks}",
-    "songsterrDownloadingNotationCount": "Téléchargement de la notation : {done}/{total}",
-    "songsterrBuildingGuitarPro": "Création du fichier Guitar Pro",
-    "songsterrDownloadingAudio": "Téléchargement de l’audio depuis YouTube ({video})",
-    "songsterrAudioCached": "audio déjà téléchargé : {file}",
-    "songsterrUpdatingYtDlp": "Mise à jour de yt-dlp",
-    "songsterrInstallingYtDlp": "Téléchargement de yt-dlp",
-    "songsterrInstallingFfmpeg": "Téléchargement de FFmpeg",
-    "songsterrYtDlpStart": "yt-dlp {video}",
-    "songsterrYtDlpStartCookies": "yt-dlp {video} (cookies {browser})",
-    "songsterrReadingLyrics": "Lecture des paroles",
-    "songsterrLookingUpAlbum": "Recherche de l’album et de la pochette"
+    "closeWindow": "Fermer la fenêtre"
   }
 }

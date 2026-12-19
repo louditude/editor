@@ -1,9 +1,0 @@
-{
-  "startBeatShift": {
-    "title": "Dialog title: the first bar of the imported song does not line up with the music.",
-    "explanation": "{ratio} is a number like 0.75 (how much shorter the first bar is).",
-    "beats": "Number field label: how many beats to move the bar grid by. Short.",
-    "leave": "Button: keep the grid unchanged. Short.",
-    "shift": "Button: move the grid. Very short."
-  }
-}

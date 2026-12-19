@@ -23,19 +23,6 @@
     "toggleFullScreen": "切換全螢幕",
     "toggleDevTools": "切換開發人員工具",
     "minimize": "最小化",
-    "closeWindow": "關閉視窗",
-    "songsterrReadingMetadata": "正在讀取 Songsterr 中繼資料",
-    "songsterrDownloadingNotation": "正在下載樂譜：音軌 {tracks}",
-    "songsterrDownloadingNotationCount": "正在下載樂譜：{done}/{total}",
-    "songsterrBuildingGuitarPro": "正在建立 Guitar Pro 檔案",
-    "songsterrDownloadingAudio": "正在從 YouTube 下載音訊（{video}）",
-    "songsterrAudioCached": "音訊已下載：{file}",
-    "songsterrUpdatingYtDlp": "正在更新 yt-dlp",
-    "songsterrInstallingYtDlp": "正在下載 yt-dlp",
-    "songsterrInstallingFfmpeg": "正在下載 FFmpeg",
-    "songsterrYtDlpStart": "yt-dlp {video}",
-    "songsterrYtDlpStartCookies": "yt-dlp {video}（Cookie：{browser}）",
-    "songsterrReadingLyrics": "正在讀取歌詞",
-    "songsterrLookingUpAlbum": "正在查詢專輯和封面"
+    "closeWindow": "關閉視窗"
   }
 }

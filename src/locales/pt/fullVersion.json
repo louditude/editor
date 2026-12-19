@@ -7,8 +7,6 @@
     "download": "Baixe-a em nosso site: {site}.",
     "openSite": "Abra o site",
     "features": {
-      "cdlcImport": "a importação de CDLC",
-      "onlineImport": "a importação de serviços online",
       "stemSplit": "Dividindo a mixagem em faixas de instrumentos isoladas"
     }
   }

@@ -4,11 +4,9 @@
     "import": {
       "button": "进口",
       "fromProjectScore": "从项目乐谱文件",
-      "fromScoreFile": "从乐谱文件（GP、GPX、MusicXML）…",
-      "fromPsarc": "来自 Rocksmith PSARC..."
+      "fromScoreFile": "从乐谱文件（GP、GPX、MusicXML）…"
     },
-    "empty": "还没有歌词。手写它们，或者从 PSARC（人声编曲）或带有歌词的乐谱文件（Guitar Pro、MusicXML、Songsterr GP 导出）导入它们。",
-    "emptyLight": "还没有歌词。手写它们，或者从带有歌词的乐谱文件（Guitar Pro、MusicXML）导入它们。",
+    "empty": "还没有歌词。手写它们，或者从带有歌词的乐谱文件（Guitar Pro、MusicXML）导入它们。",
     "write": {
       "button": "写歌词",
       "menuItem": "写入或粘贴文本...",
@@ -50,16 +48,13 @@
     "confirmDeleteTrack": "删除歌词曲目“{name}”？",
     "noLyricsFound": "没有找到歌词。",
     "confirmScoreTiming": "乐谱歌词使用乐谱计时。所有同步点将首先被删除。继续？",
-    "psarcTimingNotice": "PSARC 歌词使用原始 Rocksmith 音频时序。如果这首歌的音频被剪切或不同，请使用“{shiftTrack}”。",
     "chooser": {
       "chooseLine": "选择歌词行",
-      "chooseSong": "选择一首歌曲",
       "scoreLine": "{track} — {line} 行（{count} 音节）",
       "nothingFound": "没有找到任何有歌词的内容。"
     },
     "errors": {
-      "scoreRead": "无法从乐谱中读取歌词：{error}",
-      "psarcRead": "无法从 PSARC 读取歌词：{error}"
+      "scoreRead": "无法从乐谱中读取歌词：{error}"
     },
     "deleteTrackButton": "删除曲目",
     "keepTrackButton": "跟踪",

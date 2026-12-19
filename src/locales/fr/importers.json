@@ -1,0 +1,63 @@
+{
+  "importers": {
+    "title": "Import",
+    "none": "Aucun module d’import pour l’instant. Un module d’import ouvre des morceaux faits pour d’autres programmes et services.",
+    "noneFor": "Aucun module installé n’ouvre les fichiers {extension}. Cherchez-en un dans le catalogue.",
+    "choose": "Plusieurs modules ouvrent {file}. Choisissez-en un.",
+    "dropFile": "Déposez un fichier {extensions}",
+    "installed": "Modules installés",
+    "version": "Version {version} · {author}",
+    "update": "Mettre à jour vers {version}",
+    "remove": "Retirer",
+    "removeQuestion": "Retirer {name} ? Les morceaux déjà importés restent tels quels.",
+    "keep": "Garder",
+    "add": "Ajouter un module d’import",
+    "addHint": "Déposez ici un fichier de module ou collez l’adresse de son dépôt.",
+    "address": "Adresse du dépôt",
+    "find": "Chercher",
+    "chooseFile": "Choisir un fichier",
+    "catalogue": "Catalogue de plugins",
+    "installTitle": "Installer {name} ?",
+    "updateTitle": "Mettre {name} à jour vers la version {version} ?",
+    "olderTitle": "Revenir à {name} {version} ?",
+    "author": "Auteur, non vérifié : {author}",
+    "description": "Selon l’auteur : « {text} »",
+    "source": "Source : {address}",
+    "sourceFile": "Depuis un fichier de cet ordinateur",
+    "updatesFrom": "L’éditeur cherche les nouvelles versions sur : {hosts}",
+    "sandbox": "Il ne reçoit que le fichier que vous lui donnez. Il ne peut ni lire d’autres fichiers ni se connecter à Internet.",
+    "connects": "Il ne reçoit que ce que vous lui donnez et ne se connecte qu’à ces sites : {hosts}. Il n’a pas accès à vos autres fichiers ni à vos comptes.",
+    "trust": "N’installez que des modules de personnes en qui vous avez confiance.",
+    "install": "Installer",
+    "reinstall": "Réinstaller",
+    "sameVersion": "Cette version est déjà installée.",
+    "starting": "Démarrage de {name}",
+    "splitStems": "Séparer le mix en stems (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "Séparer les guitares par partie ({parts})",
+    "progress": {
+      "audio": "Ajout de l’audio",
+      "notes": "Lecture des notes",
+      "part": "Import de {name} ({index} sur {count})",
+      "bars": "Ajustement des mesures à l’enregistrement",
+      "preview": "Création de l’extrait",
+      "album": "Recherche de l’album et de la pochette"
+    },
+    "link": {
+      "title": "Télécharger le son depuis YouTube ?",
+      "asks": "{name} demande le son de cette vidéo :",
+      "installs": "Le programme gratuit {programs} est nécessaire. L’éditeur le télécharge et l’installe d’abord ; cela n’arrive qu’une fois.",
+      "download": "Télécharger",
+      "refused": "YouTube n’a pas donné le son. Si vous êtes connecté à YouTube dans l’un de vos navigateurs, choisissez ce navigateur ci-dessous et réessayez.",
+      "cookies": "Cookies YouTube",
+      "cookiesHint": "Seulement si YouTube répond 403 ou demande de se connecter : yt-dlp lit les cookies du navigateur. Fermez d’abord Chrome / Edge.",
+      "cookiesNone": "Aucun",
+      "progress": {
+        "downloading": "Téléchargement du son",
+        "converting": "Conversion du son en MP3",
+        "installingYtDlp": "Téléchargement de yt-dlp",
+        "updatingYtDlp": "Mise à jour de yt-dlp",
+        "installingFfmpeg": "Téléchargement de FFmpeg"
+      }
+    }
+  }
+}

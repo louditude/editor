@@ -11,7 +11,7 @@ related:
   - architecture/process-model.md
   - formats/sngzip.md
   - integration/game-contract.md
-last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-07 @ 16f0e8f (+ uncommitted: Split on any track, Merge into, Move a fragment)
+last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them; Electron 45, shell 3)
 ---
 
 # Music Editor Overview
@@ -27,9 +27,10 @@ Guitar and bass parts can use extended tunings. The notation import preserves 7/
 | New song: what audio, the files, title and cover; then the checklist in dependency order | `NewSong.vue`, `SongChecklist.vue`, `PartTracks.vue` | `flows/new-song.md` |
 | Audio tracks (MP3), duration detection | `ImportAudio.vue`, `EditAudio.vue` | `formats/sngzip.md` |
 | Instrument import from GP3/4/5, GPX, MusicXML via AlphaTab (notes, measures, beats, tuning, sheet PNGs) | `ImportInstrument.vue`, `src/services/Score*` | `flows/import-notation.md` |
-| Rocksmith PSARC import (audio, preview, cover, metadata, all arrangements, tone → presets, auto-sync, intro cut, start-beat fix) | `ImportPsarc.vue`, `PsarcImportService.js` | `flows/import-psarc.md` |
-| Songsterr import (Full edition only): tracks → parts (split piano hands merged, a hand per piano track, any pitched track as piano), YouTube audio, per-bar sync, album / cover lookup; plus a CLI | `ImportSongsterr.vue`, `SongsterrImportService.js`, `src/songsterr/`, `electron/songsterr-ipc.cjs`, `tools/songsterr-import/` | `flows/import-songsterr.md` |
-| Stem separation into six stems with BS-RoFormer SW or Demucs `htdemucs_6s`, engine installed on first use, runs in the background after PSARC and Songsterr imports (Full edition); Split on any audio track, into stems or by the parts' notes (Full); Merge tracks, Merge into and Move a fragment with Ctrl+Z (both editions) | `src/stemEngine/`, `demucs-sidecar/`, `electron/stem-engine-ipc.cjs`, `StemSplit.vue`, `AudioTrackEditService.js`, `SplitStems.vue`, `MergeTracks.vue`, `src/utils/fragmentMove.js` | `architecture/stem-engine.md` |
+| Songs of other programs and services: importers (signed packages in a sandbox, installed by the player), both editions | `ImportHub.vue`, `src/importers/`, `importers/` | `architecture/importers.md` |
+| CDLC importer: audio, preview, cover, metadata, all arrangements, tone → presets, auto-sync, intro cut, start-beat fix | `importers/cdlc/`, `src/psarc/`, `src/sng/`, `src/wem/` | `flows/import-psarc.md` |
+| Songsterr importer (Full edition only): tracks → parts (split piano hands merged, a hand per piano track, any pitched track as piano), YouTube audio, per-bar sync, album / cover lookup; plus a CLI | `importers/songsterr/`, `src/songsterr/`, `tools/songsterr-import/` | `flows/import-songsterr.md` |
+| Stem separation into six stems with BS-RoFormer SW or Demucs `htdemucs_6s`, engine installed on first use, runs in the background after an import (Full edition); Split on any audio track, into stems or by the parts' notes (Full); Merge tracks, Merge into and Move a fragment with Ctrl+Z (both editions) | `src/stemEngine/`, `demucs-sidecar/`, `electron/stem-engine-ipc.cjs`, `StemSplit.vue`, `AudioTrackEditService.js`, `SplitStems.vue`, `MergeTracks.vue`, `src/utils/fragmentMove.js` | `architecture/stem-engine.md` |
 | Waveform + sheet + note cursor playback, metronome, piano preview | `AppContent.vue`, `src/composables/`, `src/utils/playbackScheduler.js` (clicks and notes scheduled ahead in time with the song) | `flows/sync-points.md` |
 | Manual sync points (stretch notes/beats onto audio) | `AppContent.vue`, `src/utils/timeScaling.js` | `flows/sync-points.md` |
 | Instrument settings: audio links, difficulty, tuning/capo, presets with activation times, loudness curve | `EditInstrument.vue`, `PresetChainEditor.vue` | `formats/preset-chain.md` |
@@ -45,8 +46,8 @@ There is no undo / redo (removed 2026-10-29; it was never switched on, `architec
 - Vue 3 (Options API, SFCs) + Vuetify 3, Vue CLI 5 / webpack, Babel, ESLint.
 - `@coderline/alphatab` — score parsing, tick timing, rendering (+ `@coderline/alphatab-webpack`).
 - `peaks.js` / `waveform-data` + `konva` — waveform and points.
-- `jszip` — `.sngzip` I/O. `@breezystack/lamejs` — MP3 encoding. `pako`, `node-forge` — PSARC/SNG decoding. `parse-dds` / `decode-dxt` — cover DDS. `colorthief` — cover palette. `html2canvas`, `dom-to-image` — sheet PNG capture. `fast-xml-parser` — RS2014 XML.
-- Electron 34 + electron-builder (Full edition). Stem engine: uv + Python 3.12 + PyTorch + demucs, downloaded on first use (not bundled).
+- `jszip` — `.sngzip` I/O. `@breezystack/lamejs` — MP3 encoding. `colorthief` — cover palette. `html2canvas`, `dom-to-image` — sheet PNG capture. Only in the CDLC importer: `pako`, `node-forge` (PSARC/SNG), `parse-dds` / `decode-dxt` (cover DDS), `fast-xml-parser` (RS2014 XML).
+- Electron 45 + electron-builder 25 (Full edition; on a Mac it needs macOS 13 or newer). Stem engine: uv + Python 3.12 + PyTorch + demucs, downloaded on first use (not bundled).
 
 ## Repository map
 
@@ -56,8 +57,11 @@ There is no undo / redo (removed 2026-10-29; it was never switched on, `architec
 | `src/components/` | `AppHeader`, `AppContent` (transport, track lanes, sheet), `lanes/*`, `SongChecklist`, `PresetChainEditor`, `GuitarTuningSelector`, debug panels, `Modals/*` (10 dialogs) |
 | `src/store/project.js` | The reactive project store |
 | `src/EditorService.js` | Save / open |
-| `src/services/` | Score (AlphaTab) services, PSARC import, sync points, start-beat shift |
-| `src/psarc/`, `src/sng/`, `src/wem/` | Ported Rocksmith/Wwise decoders |
+| `src/services/` | Score (AlphaTab) services, sync points, lyrics, chords, start-beat shift |
+| `src/importers/` | The Import window's side: packages, sandbox, the song draft → project |
+| `importers/` | Our importers: CDLC, Songsterr, the ABC example, the catalogue page |
+| `src/psarc/`, `src/sng/`, `src/wem/`, `src/songsterr/` | The importers' code (Rocksmith / Wwise decoders, the Songsterr client), also used by `tools/`; never in an app build |
+| `src/tones/` | Tone templates and keys presets, generated by the game repo |
 | `src/utils/` | Audio analysis (loudness, volume, preview), playback scheduling, time scaling, pitch automation, tuning, color extraction, DDS, effect registry, gear mapper |
 | `src/platform/` | Light/Full edition adapters |
 | `src/types/project.d.ts` | Types of the saved project |
@@ -68,7 +72,7 @@ There is no undo / redo (removed 2026-10-29; it was never switched on, `architec
 | `tools/` | `psarc-verify/` regression harness, `fix-mods-previews.mjs` |
 | `tests/`, `test/`, `test-*.js` | Node test scripts and fixtures |
 | `docs/` | This documentation; `docs/effects.json` + `docs/rocksmith_effects_mapping.json` are **code data** imported by `src/utils/` |
-| `public/` | AlphaTab worker/core, Bravura font, WEM codebook |
+| `public/` | AlphaTab worker/core, Bravura font, keys previews |
 | `examples/` | Local sample PSARCs (git-ignored) |
 
 ## Glossary

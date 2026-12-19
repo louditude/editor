@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr: 404 {url}",
-      "httpError": "Songsterr: HTTP {status} {url}",
-      "requestFailed": "Songsterr: istek başarısız {url}",
-      "emptyLink": "Songsterr bağlantısı boş",
-      "badLink": "Songsterr bağlantısı çözümlenemedi: {link}",
-      "noNotation": "Songsterr: {track} kanalı için nota yok",
-      "noTracks": "Kanal seçilmedi",
-      "clipNotFound": "Klip bu şarkıda bulunamadı",
-      "noBarGrid": "Klipte kullanılabilir bir ölçü ızgarası yok",
-      "tracksDoNotFit": "{tracks} kanallarının akortları ya da kapoları farklı; tek partisyon olamazlar"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg: indirilen dosya zip değil",
       "zipCompression": "ffmpeg: desteklenmeyen zip sıkıştırması {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg: {platform} için sürüm yok",
       "httpError": "ffmpeg: HTTP {status}",
       "checksum": "ffmpeg: indirilen dosya sağlama toplamıyla eşleşmiyor",
-      "missing": "FFmpeg kurulu değil (Songsterr içe aktar > Kur ya da PATH üzerinde ffmpeg)",
+      "missing": "FFmpeg kurulu değil",
       "failed": "ffmpeg {code} koduyla çıktı: {detail}"
+    },
+    "importers": {
+      "notAPackage": "Bu dosya bir içe aktarma eklentisi değil.",
+      "tooBig": "Eklenti dosyası çok büyük.",
+      "badManifest": "Eklenti hatalı hazırlanmış: {detail}.",
+      "badSignature": "Eklenti dosyası bozuk ya da yazarı imzaladıktan sonra değiştirilmiş.",
+      "needsNewerEditor": "Bu eklenti, düzenleyicinin daha yeni bir sürümünü gerektiriyor.",
+      "otherImporter": "Bu başka bir eklenti, güncelleme değil.",
+      "otherAuthor": "Bu {name} güncellemesini başka biri imzalamış, bu yüzden yüklenmedi. Deposu ele geçirilmiş olabilir.",
+      "badAddress": "Bu, bir içe aktarma eklentisinin adresine benzemiyor.",
+      "notFound": "Bu adreste içe aktarma eklentisi yok.",
+      "unreachable": "{host} yanıt vermiyor. Adresi ve bağlantınızı kontrol edin.",
+      "otherSite": "Eklenti, kurulumdan önce belirtmediği {host} sitesine bağlanmaya çalıştı.",
+      "fullOnly": "{name} yalnızca tam sürümde çalışır.",
+      "lightOnly": "{name} yalnızca Light sürümünde çalışır.",
+      "noAnswer": "Eklenti başlamadı.",
+      "failed": "Eklenti durdu: {detail}",
+      "badSong": "Eklenti, düzenleyicinin kullanamayacağı bir şarkı döndürdü: {detail}.",
+      "noAudio": "Şarkıda ses kaydı yok; düzenleyicinin buna ihtiyacı var.",
+      "badLink": "İçe aktarıcı, YouTube videosu olmayan bir şeyin sesini istedi: {link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp: {platform} platformu için sürüm yok",
+      "checksum": "yt-dlp: indirilen dosya sağlama toplamıyla eşleşmiyor",
       "httpError": "yt-dlp: HTTP {status}",
       "missing": "yt-dlp bulunamadı. İçe aktarmayı yeniden deneyin: editör onu kendisi indirir.",
       "downloadFailed": "yt-dlp indirilemedi: {detail}. Bağlantınızı kontrol edip yeniden deneyin.",
       "cannotStart": "yt-dlp indirildi ama bu bilgisayarda başlamıyor: {detail}",
-      "noFfmpeg": "FFmpeg kurulu değil: yt-dlp onsuz mp3 üretemez (Songsterr içe aktar > Kur ya da PATH üzerinde ffmpeg)",
+      "noFfmpeg": "FFmpeg kurulu değil: yt-dlp onsuz mp3 üretemez",
       "failed": "yt-dlp {code} koduyla çıktı. {detail}",
       "failedNoDetail": "yt-dlp {code} koduyla çıktı.",
       "forbidden": "yt-dlp {code} koduyla çıktı. {detail} 403 hatasına benziyor; tarayıcı çerezleriyle yeniden deneyin (içe aktarma penceresi: YouTube çerezleri; CLI: --cookies firefox).",
@@ -54,20 +63,6 @@
       "stemsFirst": "Önce şarkıyı stem'lere ayırın",
       "twoGuitarParts": "Gitarı ayırmak için en az iki gitar partisyonu gerekir",
       "twoParts": "Notalara göre ayırmak için en az iki partisyon gerekir"
-    },
-    "psarc": {
-      "invalidMagic": "Geçersiz PSARC imzası: beklenen {expected}, gelen {got}",
-      "compression": "Desteklenmeyen sıkıştırma: {method}",
-      "tocDecryption": "PSARC içindekiler tablosunun (TOC) şifresi çözülemedi.",
-      "noSng": "PSARC içinde SNG girdisi yok",
-      "noManifestForSong": "songKey {songKey} için manifest girdisi yok",
-      "noManifestForIdentifier": "{identifier} kimliği için manifest girdisi yok",
-      "noTracksProduced": "PSARC için hiç kanal üretilmedi",
-      "invalidXml": "Geçersiz Rocksmith XML: song kökü yok"
-    },
-    "sng": {
-      "tooSmall": "SNG dosyası çok küçük: en az 8 bayt olmalı",
-      "invalidMagic": "Geçersiz SNG dosyası: beklenen sihirli sayı {expected}, gelen {got}"
     }
   }
 }

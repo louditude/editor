@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr: 404 {url}",
-      "httpError": "Songsterr: HTTP {status} {url}",
-      "requestFailed": "Songsterr: 요청 실패 {url}",
-      "emptyLink": "Songsterr 링크가 비어 있습니다",
-      "badLink": "Songsterr 링크를 해석할 수 없습니다: {link}",
-      "noNotation": "Songsterr: 트랙 {track}의 악보가 없습니다",
-      "noTracks": "선택한 트랙이 없습니다",
-      "clipNotFound": "이 곡에서 클립을 찾을 수 없습니다",
-      "noBarGrid": "클립에 사용할 수 있는 마디 그리드가 없습니다",
-      "tracksDoNotFit": "트랙 {tracks}의 튜닝이나 카포가 달라서 하나의 파트가 될 수 없습니다"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg: 다운로드한 파일이 zip 형식이 아닙니다",
       "zipCompression": "ffmpeg: 지원하지 않는 zip 압축 방식: {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg: {platform}용 빌드가 없습니다",
       "httpError": "ffmpeg: HTTP {status}",
       "checksum": "ffmpeg: 다운로드한 파일이 체크섬과 일치하지 않습니다",
-      "missing": "FFmpeg 도구가 설치되어 있지 않습니다 (Songsterr 가져오기 > 설치, 또는 PATH의 ffmpeg)",
+      "missing": "FFmpeg 도구가 설치되어 있지 않습니다",
       "failed": "ffmpeg 종료 코드 {code}: {detail}"
+    },
+    "importers": {
+      "notAPackage": "이 파일은 가져오기 플러그인이 아닙니다.",
+      "tooBig": "플러그인 파일이 너무 큽니다.",
+      "badManifest": "플러그인이 잘못 만들어졌습니다: {detail}.",
+      "badSignature": "플러그인 파일이 손상되었거나 제작자가 서명한 뒤 변경되었습니다.",
+      "needsNewerEditor": "이 플러그인에는 더 새로운 버전의 에디터가 필요합니다.",
+      "otherImporter": "업데이트가 아니라 다른 플러그인입니다.",
+      "otherAuthor": "이 {name} 업데이트는 다른 사람이 서명하여 설치하지 않았습니다. 저장소가 탈취되었을 수 있습니다.",
+      "badAddress": "가져오기 플러그인의 주소가 아닌 것 같습니다.",
+      "notFound": "이 주소에는 가져오기 플러그인이 없습니다.",
+      "unreachable": "{host} 서버가 응답하지 않습니다. 주소와 인터넷 연결을 확인하세요.",
+      "otherSite": "플러그인이 설치 전에 밝히지 않은 사이트 {host}에 연결하려고 했습니다.",
+      "fullOnly": "{name} 플러그인은 Full 버전에서만 작동합니다.",
+      "lightOnly": "{name} 플러그인은 Light 버전에서만 작동합니다.",
+      "noAnswer": "플러그인이 시작되지 않았습니다.",
+      "failed": "플러그인이 중지되었습니다: {detail}",
+      "badSong": "플러그인이 에디터에서 사용할 수 없는 곡을 반환했습니다: {detail}.",
+      "noAudio": "이 곡에는 녹음이 없습니다. 편집기에는 녹음이 필요합니다.",
+      "badLink": "가져오기 플러그인이 YouTube 동영상이 아닌 것의 소리를 요청했습니다: {link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp: {platform} 플랫폼용 빌드가 없습니다",
+      "checksum": "yt-dlp: 다운로드한 파일이 체크섬과 일치하지 않습니다",
       "httpError": "yt-dlp: HTTP {status}",
       "missing": "yt-dlp 도구를 찾을 수 없습니다. 다시 가져오기를 시도하세요: 에디터가 직접 다운로드합니다.",
       "downloadFailed": "yt-dlp 도구를 다운로드하지 못했습니다: {detail}. 인터넷 연결을 확인하고 다시 시도하세요.",
       "cannotStart": "yt-dlp 도구를 다운로드했지만 이 컴퓨터에서 실행되지 않습니다: {detail}",
-      "noFfmpeg": "FFmpeg 도구가 설치되어 있지 않습니다: 이 도구 없이는 yt-dlp에서 mp3 파일을 만들 수 없습니다 (Songsterr 가져오기 > 설치, 또는 PATH의 ffmpeg)",
+      "noFfmpeg": "FFmpeg 도구가 설치되어 있지 않습니다: 이 도구 없이는 yt-dlp에서 mp3 파일을 만들 수 없습니다",
       "failed": "yt-dlp 종료 코드 {code}. {detail}",
       "failedNoDetail": "yt-dlp 종료 코드 {code}.",
       "forbidden": "yt-dlp 종료 코드 {code}. {detail} 403 오류로 보입니다: 브라우저 쿠키로 다시 시도하세요 (가져오기 창: YouTube 쿠키, CLI: --cookies firefox).",
@@ -54,20 +63,6 @@
       "stemsFirst": "먼저 곡을 스템으로 분리하세요",
       "twoGuitarParts": "기타를 분리하려면 기타 파트가 두 개 이상 필요합니다",
       "twoParts": "노트 기준으로 분리하려면 파트가 두 개 이상 필요합니다"
-    },
-    "psarc": {
-      "invalidMagic": "잘못된 PSARC 매직 값: 예상 {expected}, 실제 {got}",
-      "compression": "지원하지 않는 압축 방식: {method}",
-      "tocDecryption": "PSARC TOC 복호화에 실패했습니다.",
-      "noSng": "PSARC에 SNG 항목이 없습니다",
-      "noManifestForSong": "songKey {songKey}에 대한 매니페스트 항목이 없습니다",
-      "noManifestForIdentifier": "식별자 {identifier}에 대한 매니페스트 항목이 없습니다",
-      "noTracksProduced": "PSARC에서 만들어진 트랙이 없습니다",
-      "invalidXml": "잘못된 Rocksmith XML: song 루트가 없습니다"
-    },
-    "sng": {
-      "tooSmall": "SNG 파일이 너무 작습니다: 8바이트 이상이어야 합니다",
-      "invalidMagic": "잘못된 SNG 파일: 예상 매직 넘버 {expected}, 실제 {got}"
     }
   }
 }

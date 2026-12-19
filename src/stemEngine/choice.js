@@ -1,6 +1,6 @@
 /**
  * Which separation model a song gets, from the engine's speed probe. Pure: used by the
- * renderer dialog (src/components/StemSplit.vue) and the Songsterr CLI.
+ * renderer dialog (src/components/StemSplit.vue) and the command-line import.
  */
 
 export const STEM_MODEL_BEST = 'sw';

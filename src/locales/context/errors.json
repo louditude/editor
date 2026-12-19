@@ -1,12 +1,6 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr did not find the page; {url} is the address asked for.",
-      "httpError": "Songsterr answered with an HTTP error; {status} is the number, {url} the address.",
-      "noBarGrid": "The chosen YouTube clip has no timing for the song's bars."
-    },
     "ffmpeg": {
-      "missing": "\"Import Songsterr > Install\": the Install button in the Import Songsterr dialog. PATH is the system's program search path (technical term).",
       "failed": "{detail} is FFmpeg's own error output (English)."
     },
     "ytDlp": {

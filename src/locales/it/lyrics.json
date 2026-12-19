@@ -4,11 +4,9 @@
     "import": {
       "button": "Importa",
       "fromProjectScore": "Dal file dello spartito del progetto",
-      "fromScoreFile": "Da un file dello spartito (GP, GPX, MusicXML)…",
-      "fromPsarc": "Da un PSARC di Rocksmith…"
+      "fromScoreFile": "Da un file dello spartito (GP, GPX, MusicXML)…"
     },
-    "empty": "Ancora nessun testo. Scrivilo a mano, oppure importalo da un PSARC (arrangiamento vocale) o da un file dello spartito con il testo (Guitar Pro, MusicXML, esportazione GP di Songsterr).",
-    "emptyLight": "Ancora nessun testo. Scrivilo a mano, oppure importalo da un file dello spartito con il testo (Guitar Pro, MusicXML).",
+    "empty": "Ancora nessun testo. Scrivilo a mano, oppure importalo da un file dello spartito con il testo (Guitar Pro, MusicXML).",
     "write": {
       "button": "Scrivi il testo",
       "menuItem": "Scrivi o incolla il testo…",
@@ -50,16 +48,13 @@
     "confirmDeleteTrack": "Eliminare la traccia del testo «{name}»?",
     "noLyricsFound": "Nessun testo trovato.",
     "confirmScoreTiming": "Il testo dello spartito usa i tempi dello spartito. Prima verranno rimossi tutti i punti di sincronia. Continuare?",
-    "psarcTimingNotice": "Il testo del PSARC usa i tempi dell’audio originale di Rocksmith. Se l’audio di questo brano è stato tagliato o è diverso, usa «{shiftTrack}».",
     "chooser": {
       "chooseLine": "Scegli una riga del testo",
-      "chooseSong": "Scegli un brano",
       "scoreLine": "{track} — riga {line} ({count} sillaba) | {track} — riga {line} ({count} sillabe)",
       "nothingFound": "Non è stato trovato niente con un testo."
     },
     "errors": {
-      "scoreRead": "Impossibile leggere il testo dallo spartito: {error}",
-      "psarcRead": "Impossibile leggere il testo dal PSARC: {error}"
+      "scoreRead": "Impossibile leggere il testo dallo spartito: {error}"
     },
     "deleteTrackButton": "Elimina traccia",
     "keepTrackButton": "Tieni la traccia",

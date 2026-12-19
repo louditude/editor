@@ -4,11 +4,9 @@
     "import": {
       "button": "Importer",
       "fromProjectScore": "Depuis la partition du projet",
-      "fromScoreFile": "Depuis un fichier de partition (GP, GPX, MusicXML)…",
-      "fromPsarc": "Depuis un PSARC Rocksmith…"
+      "fromScoreFile": "Depuis un fichier de partition (GP, GPX, MusicXML)…"
     },
-    "empty": "Pas encore de paroles. Écrivez-les à la main ou importez-les depuis un PSARC (arrangement de chant) ou un fichier de partition avec paroles (Guitar Pro, MusicXML, export GP de Songsterr).",
-    "emptyLight": "Pas encore de paroles. Écrivez-les à la main ou importez-les depuis un fichier de partition avec paroles (Guitar Pro, MusicXML).",
+    "empty": "Pas encore de paroles. Écrivez-les à la main ou importez-les depuis un fichier de partition avec paroles (Guitar Pro, MusicXML).",
     "write": {
       "button": "Écrire les paroles",
       "menuItem": "Écrire ou coller le texte…",
@@ -50,16 +48,13 @@
     "confirmDeleteTrack": "Supprimer la piste de paroles « {name} » ?",
     "noLyricsFound": "Aucune parole trouvée.",
     "confirmScoreTiming": "Les paroles de la partition suivent le temps de la partition. Tous les points de synchro seront d’abord supprimés. Continuer ?",
-    "psarcTimingNotice": "Les paroles PSARC suivent le temps de l’audio Rocksmith d’origine. Si l’audio de ce morceau a été coupé ou diffère, utilisez « {shiftTrack} ».",
     "chooser": {
       "chooseLine": "Choisissez une ligne de paroles",
-      "chooseSong": "Choisissez un morceau",
       "scoreLine": "{track} — ligne {line} ({count} syllabe) | {track} — ligne {line} ({count} syllabes)",
       "nothingFound": "Aucun élément avec des paroles n’a été trouvé."
     },
     "errors": {
-      "scoreRead": "Impossible de lire les paroles de la partition : {error}",
-      "psarcRead": "Impossible de lire les paroles du PSARC : {error}"
+      "scoreRead": "Impossible de lire les paroles de la partition : {error}"
     },
     "deleteTrackButton": "Supprimer la piste",
     "keepTrackButton": "Garder la piste",

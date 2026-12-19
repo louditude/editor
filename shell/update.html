@@ -2,33 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'">
   <title>Louditude Editor</title>
   <style>
+    /* The game's look, the same values as the editor's src/styles/louditude.css */
+    @font-face { font-family: "Oswald"; font-weight: 500; src: url("fonts/Oswald-Medium.ttf") format("truetype"); font-display: block; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("fonts/Oswald-Bold.ttf") format("truetype"); font-display: block; }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
     body {
-      background: #1e1e1e;
-      color: #eeeeee;
-      font: 14px/1.4 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      padding: 22px 24px;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+        radial-gradient(ellipse 65% 60% at 50% 5%, rgba(134, 98, 66, 0.55), rgba(134, 98, 66, 0.22) 45%, transparent 100%),
+        radial-gradient(ellipse 30% 55% at 0% 60%, rgba(130, 0, 130, 0.3), transparent 100%),
+        radial-gradient(ellipse 30% 55% at 100% 55%, rgba(154, 16, 138, 0.28), transparent 100%),
+        #0e0b0a;
+      color: #ededed;
+      font: 500 15px/1.45 "Oswald", "Arial Narrow", sans-serif;
+      padding: 24px 26px 22px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       user-select: none;
     }
-    h1 { font-size: 16px; font-weight: 600; margin: 0; }
-    .notes { color: #b0b0b0; font-size: 13px; max-height: 38px; overflow: hidden; }
-    .bar { height: 6px; background: #3a3a3a; border-radius: 3px; overflow: hidden; }
-    .fill { height: 100%; width: 0; background: #4f8cff; transition: width 0.15s; }
-    .status { color: #b0b0b0; font-size: 13px; min-height: 18px; }
-    .status.error { color: #ff8a80; }
-    .actions { margin-top: auto; display: flex; justify-content: flex-end; gap: 8px; }
+    :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+    h1 { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin: 0; }
+    .notes { color: #8a8a8a; font-size: 14px; line-height: 20px; max-height: 40px; overflow: hidden; }
+    .notes:empty { display: none; }
+    .bar { height: 6px; flex: none; background: rgba(255, 255, 255, 0.09); border-radius: 3px; overflow: hidden; }
+    .fill { height: 100%; width: 0; background: linear-gradient(90deg, #820082, #cf0031); transition: width 0.15s; }
+    .status { color: #c2c2c2; min-height: 22px; }
+    .status.error { color: #fd6f00; }
+    .actions { margin-top: auto; display: flex; justify-content: flex-end; gap: 10px; }
     button {
-      background: transparent; color: #eeeeee; border: 1px solid #5a5a5a; border-radius: 4px;
-      padding: 6px 14px; font: inherit; cursor: pointer;
+      background: rgba(39, 39, 39, 0.7); color: #ededed; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px;
+      padding: 7px 18px; font: inherit; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
     }
-    button.primary { background: #4f8cff; border-color: #4f8cff; color: #ffffff; }
+    button.primary { background: linear-gradient(90deg, #820082, #cf0031); border-color: transparent; }
     button:hover { filter: brightness(1.15); }
     [hidden] { display: none !important; }
   </style>
@@ -40,8 +50,8 @@
   <div class="status" id="status"></div>
   <div class="actions">
     <button id="skip"></button>
-    <button id="download" class="primary" hidden></button>
     <button id="continue" hidden></button>
+    <button id="download" class="primary" hidden></button>
   </div>
   <script>
     const params = new URLSearchParams(location.search);
@@ -68,8 +78,9 @@
 
     $('notes').textContent = params.get('notes') || '';
     if (mode === 'installer') {
-      $('title').textContent = t('installerTitle', { version });
-      $('status').textContent = t('installerStatus');
+      $('title').textContent = t('installerTitle');
+      $('status').textContent = t('installerStatus', { version });
+      $('notes').before($('status'));
       $('bar').hidden = true;
       $('skip').hidden = true;
       $('download').hidden = !params.get('link');

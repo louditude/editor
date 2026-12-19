@@ -1,7 +1,7 @@
 {
   "chords": {
     "found": {
-      "title": "Dialog after an import (Songsterr, PSARC, Guitar Pro, Generate piano part) that worked chords out from the notes.",
+      "title": "Dialog after an import (an importer, Guitar Pro, Generate piano part) that worked chords out from the notes.",
       "intro": "Followed by a line of chord symbols (Am  G  F ...), which stay untranslated.",
       "keep": "Button: keep the found chord names in the song.",
       "remove": "Button: take the found chord names out of every part (names written in the score stay)."

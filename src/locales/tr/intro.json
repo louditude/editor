@@ -10,26 +10,12 @@
       "title": "Yeni şarkı",
       "text": "Bir MP3 ve bir Guitar Pro ya da MusicXML dosyası gerekir"
     },
-    "psarc": {
-      "title": "PSARC içe aktar",
-      "text": "Bir Rocksmith 2014 şarkısı"
+    "import": {
+      "title": "İçe aktar",
+      "text": "CDLC ile diğer biçimler ve hizmetler"
     },
-    "songsterr": {
-      "title": "Songsterr içe aktar",
-      "text": "Bir bağlantıdan tab ve ses"
-    },
-    "cdlc": {
-      "title": "CDLC içe aktar",
-      "text": "Özel şarkı dosyası · Yalnızca tam sürümde"
-    },
-    "online": {
-      "title": "Çevrimiçi içe aktar",
-      "text": "Çevrimiçi hizmetlerden tab ve ses · Yalnızca tam sürümde"
-    },
-    "dropHint": "ya da herhangi bir yere .sngzip veya .psarc dosyası bırakın",
-    "dropHintLight": "ya da herhangi bir yere .sngzip dosyası bırakın",
-    "dropOverlay": ".sngzip veya .psarc dosyasını bırakın",
-    "dropOverlayLight": ".sngzip dosyasını bırakın",
+    "dropHint": "ya da herhangi bir yere .sngzip dosyası bırakın",
+    "dropOverlay": ".sngzip dosyasını bırakın",
     "licences": "Üçüncü taraf lisansları"
   }
 }

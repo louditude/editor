@@ -1,0 +1,63 @@
+{
+  "importers": {
+    "title": "가져오기",
+    "none": "아직 가져오기 플러그인이 없습니다. 가져오기 플러그인은 다른 프로그램과 서비스용으로 만든 곡을 엽니다.",
+    "noneFor": "{extension} 파일을 여는 플러그인이 없습니다. 카탈로그에서 찾아보세요.",
+    "choose": "{file} 파일을 여는 플러그인이 여러 개 있습니다. 하나를 선택하세요.",
+    "dropFile": "{extensions} 파일을 끌어다 놓으세요",
+    "installed": "설치된 플러그인",
+    "version": "버전 {version} · {author}",
+    "update": "{version} 버전으로 업데이트",
+    "remove": "제거",
+    "removeQuestion": "{name} 플러그인을 제거하시겠습니까? 이미 가져온 곡은 그대로 남습니다.",
+    "keep": "유지",
+    "add": "가져오기 플러그인 추가",
+    "addHint": "플러그인 파일을 여기에 끌어다 놓거나 저장소 주소를 붙여 넣으세요.",
+    "address": "저장소 주소",
+    "find": "찾기",
+    "chooseFile": "파일 선택",
+    "catalogue": "플러그인 카탈로그",
+    "installTitle": "{name} 플러그인을 설치하시겠습니까?",
+    "updateTitle": "{name} 플러그인을 {version} 버전으로 업데이트하시겠습니까?",
+    "olderTitle": "{name} {version} 버전으로 되돌리시겠습니까?",
+    "author": "제작자(확인되지 않음): {author}",
+    "description": "제작자의 설명: “{text}”",
+    "source": "출처: {address}",
+    "sourceFile": "이 컴퓨터의 파일",
+    "updatesFrom": "에디터가 새 버전을 찾는 곳: {hosts}",
+    "sandbox": "직접 선택한 파일만 받습니다. 다른 파일을 읽거나 인터넷에 연결할 수 없습니다.",
+    "connects": "사용자가 주는 것만 받고 다음 사이트에만 연결합니다: {hosts}. 다른 파일이나 계정에는 접근할 수 없습니다.",
+    "trust": "신뢰하는 사람이 만든 플러그인만 설치하세요.",
+    "install": "설치",
+    "reinstall": "다시 설치",
+    "sameVersion": "이 버전은 이미 설치되어 있습니다.",
+    "starting": "{name} 시작 중",
+    "splitStems": "믹스를 스템으로 분리 (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "파트별로 기타 분리 ({parts})",
+    "progress": {
+      "audio": "오디오 추가 중",
+      "notes": "노트 읽는 중",
+      "part": "{name} 가져오는 중 ({index}/{count})",
+      "bars": "마디를 녹음에 맞추는 중",
+      "preview": "미리 듣기 만드는 중",
+      "album": "앨범과 커버를 찾는 중"
+    },
+    "link": {
+      "title": "YouTube에서 소리를 다운로드할까요?",
+      "asks": "{name}에서 이 동영상의 소리를 요청합니다:",
+      "installs": "이 작업에는 무료 프로그램 {programs}이(가) 필요합니다. 편집기가 먼저 다운로드하여 설치하며, 한 번만 진행됩니다.",
+      "download": "다운로드",
+      "refused": "YouTube에서 소리를 받지 못했습니다. 브라우저 중 하나에서 YouTube에 로그인되어 있다면 아래에서 그 브라우저를 선택하고 다시 시도하세요.",
+      "cookies": "YouTube 쿠키",
+      "cookiesHint": "YouTube가 403 오류를 내거나 로그인을 요구할 때만 사용: yt-dlp가 브라우저의 쿠키를 읽습니다. 먼저 Chrome / Edge 브라우저를 닫으세요.",
+      "cookiesNone": "없음",
+      "progress": {
+        "downloading": "소리 다운로드 중",
+        "converting": "소리를 MP3로 변환하는 중",
+        "installingYtDlp": "yt-dlp 다운로드 중",
+        "updatingYtDlp": "yt-dlp 업데이트 중",
+        "installingFfmpeg": "FFmpeg 다운로드 중"
+      }
+    }
+  }
+}

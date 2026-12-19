@@ -50,24 +50,10 @@ export function createDesktopFsAdapter() {
   }
 }
 
-/**
- * Desktop (Full): no import-time work. Stem separation runs after the import, in the background
- * (src/components/StemSplit.vue through the `stems` bridge of electron/preload.cjs).
- *
- * @returns {import('../types.js').PsarcImportHooks}
- */
-export function createDesktopPsarcImportHooks() {
-  return {
-    async onAfterMainAudioImported() {},
-    async onImportComplete() {},
-  }
-}
-
 export function createDesktopAdapters() {
   return {
     stemEngine: createDesktopStemEngine(),
     bulkQueue: createDesktopBulkQueue(),
     fs: createDesktopFsAdapter(),
-    psarcImport: createDesktopPsarcImportHooks(),
   }
 }

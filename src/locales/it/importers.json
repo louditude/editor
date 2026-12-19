@@ -1,0 +1,63 @@
+{
+  "importers": {
+    "title": "Importa",
+    "none": "Ancora nessun modulo di importazione. Un modulo apre brani creati per altri programmi e servizi.",
+    "noneFor": "Nessun modulo installato apre i file {extension}. Cercane uno nel catalogo.",
+    "choose": "Più moduli aprono {file}. Scegline uno.",
+    "dropFile": "Trascina un file {extensions}",
+    "installed": "Moduli installati",
+    "version": "Versione {version} · {author}",
+    "update": "Aggiorna a {version}",
+    "remove": "Rimuovi",
+    "removeQuestion": "Rimuovere {name}? I brani già importati restano come sono.",
+    "keep": "Mantieni",
+    "add": "Aggiungi modulo di importazione",
+    "addHint": "Trascina qui il file di un modulo o incolla l’indirizzo del suo repository.",
+    "address": "Indirizzo del repository",
+    "find": "Cerca",
+    "chooseFile": "Scegli file",
+    "catalogue": "Catalogo dei plugin",
+    "installTitle": "Installare {name}?",
+    "updateTitle": "Aggiornare {name} alla versione {version}?",
+    "olderTitle": "Tornare a {name} {version}?",
+    "author": "Autore, non verificato: {author}",
+    "description": "Con le parole dell’autore: «{text}»",
+    "source": "Da: {address}",
+    "sourceFile": "Da un file su questo computer",
+    "updatesFrom": "L’editor cerca nuove versioni su: {hosts}",
+    "sandbox": "Riceve solo il file che gli dai. Non può leggere altri file né collegarsi a Internet.",
+    "connects": "Riceve solo ciò che gli dai e si collega solo a questi siti: {hosts}. Non ha accesso agli altri tuoi file né ai tuoi account.",
+    "trust": "Installa solo moduli di persone di cui ti fidi.",
+    "install": "Installa",
+    "reinstall": "Installa di nuovo",
+    "sameVersion": "Questa versione è già installata.",
+    "starting": "Avvio di {name}",
+    "splitStems": "Separa il mix in stem (Drums, Bass, Vocals, Guitar, Piano, Other)",
+    "splitGuitars": "Separa le chitarre per parte ({parts})",
+    "progress": {
+      "audio": "Aggiunta dell’audio",
+      "notes": "Lettura delle note",
+      "part": "Importazione di {name} ({index} di {count})",
+      "bars": "Adattamento delle battute alla registrazione",
+      "preview": "Creazione dell’anteprima",
+      "album": "Ricerca di album e copertina"
+    },
+    "link": {
+      "title": "Scaricare l’audio da YouTube?",
+      "asks": "{name} chiede l’audio di questo video:",
+      "installs": "Serve il programma gratuito {programs}. L’editor prima lo scarica e lo installa; succede una volta sola.",
+      "download": "Scarica",
+      "refused": "YouTube non ha fornito l’audio. Se hai effettuato l’accesso a YouTube in uno dei tuoi browser, scegli quel browser qui sotto e riprova.",
+      "cookies": "Cookie di YouTube",
+      "cookiesHint": "Solo se YouTube risponde 403 / chiede di accedere: yt-dlp legge i cookie del browser. Prima chiudi Chrome / Edge.",
+      "cookiesNone": "Nessuno",
+      "progress": {
+        "downloading": "Download dell’audio",
+        "converting": "Conversione dell’audio in MP3",
+        "installingYtDlp": "Download di yt-dlp",
+        "updatingYtDlp": "Aggiornamento di yt-dlp",
+        "installingFfmpeg": "Download di FFmpeg"
+      }
+    }
+  }
+}

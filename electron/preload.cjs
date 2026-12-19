@@ -38,22 +38,21 @@ contextBridge.exposeInMainWorld('musicEditorShell', {
       return () => ipcRenderer.removeListener('stems:job-event', handler)
     },
   },
-  /** @returns {Promise<ArrayBuffer | null>} */
-  readCodebook: () => ipcRenderer.invoke('app:read-codebook'),
-  /** Songsterr import (Full edition); implementation in electron/songsterr-ipc.cjs. */
-  songsterr: {
-    tools: () => ipcRenderer.invoke('songsterr:tools'),
-    installYtDlp: () => ipcRenderer.invoke('songsterr:install-ytdlp'),
-    installFfmpeg: () => ipcRenderer.invoke('songsterr:install-ffmpeg'),
-    cancelPrepare: () => ipcRenderer.invoke('songsterr:cancel-prepare'),
-    overview: (url) => ipcRenderer.invoke('songsterr:overview', { url }),
-    compareTracks: (songId) => ipcRenderer.invoke('songsterr:compare-tracks', { songId }),
-    prepare: (payload) => ipcRenderer.invoke('songsterr:prepare', payload),
+  /** Requests of an importer to the sites its manifest names; implementation in electron/importer-net.cjs. */
+  importerNet: {
+    fetch: (request) => ipcRenderer.invoke('importers:fetch', request),
+    cancel: (id) => ipcRenderer.send('importers:cancel-fetch', String(id)),
+  },
+  /** The sound of a YouTube video for an importer; implementation in electron/link-audio.cjs. */
+  linkAudio: {
+    missing: () => ipcRenderer.invoke('link-audio:missing'),
+    download: (request) => ipcRenderer.invoke('link-audio:download', request),
+    cancel: (id) => ipcRenderer.send('link-audio:cancel', String(id)),
     /** @returns {() => void} unsubscribe */
     onProgress: (callback) => {
-      const handler = (_event, data) => callback(data?.message ?? '')
-      ipcRenderer.on('songsterr:progress', handler)
-      return () => ipcRenderer.removeListener('songsterr:progress', handler)
+      const handler = (_event, step) => callback(step)
+      ipcRenderer.on('link-audio:progress', handler)
+      return () => ipcRenderer.removeListener('link-audio:progress', handler)
     },
   },
 })

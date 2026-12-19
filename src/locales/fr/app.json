@@ -24,8 +24,6 @@
     "errors": {
       "openFailed": "Impossible d’ouvrir le morceau : {error}",
       "saveFailed": "Le morceau n’a pas été enregistré : {error}",
-      "songsterrImportFailed": "Échec de l’import depuis Songsterr : {error}",
-      "psarcImportFailed": "Échec de l’import du PSARC : {error}",
       "unknown": "Erreur inconnue"
     },
     "keepEditing": "Continuer à éditer",

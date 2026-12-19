@@ -21,13 +21,15 @@ const path = require('path')
 const core = require('./updater-core.cjs')
 const { PUBLIC_KEYS } = require('./keys.cjs')
 
-/** Bump when a pack needs something only a newer shell has (new Electron, loader change). 2 = mirrors. */
-const SHELL_VERSION = 2
+/** Bump when a pack needs something only a newer shell has (new Electron, loader change). 2 = mirrors, 3 = Electron 45. */
+const SHELL_VERSION = 3
 const PRODUCT_NAME = 'Louditude Editor'
 /** Where the editor's files are when the site's list and the remembered mirror both fail (game ADR 0117). */
 const BUILTIN_MIRRORS = ['https://louditude-editor.b-cdn.net/editor']
 /** The game site's current list, `{ "mirrors": [...] }`. */
 const MIRRORS_URL = process.env.LOUDITUDE_EDITOR_MIRRORS_URL || 'https://louditude.com/api/editor/mirrors'
+/** Where the reinstall window's Download goes when the manifest names no installer: a page of the site that stays. */
+const DOWNLOAD_PAGE = 'https://louditude.com/full-editor'
 const UPDATE_URL = process.env.LOUDITUDE_EDITOR_UPDATE_URL ? core.mirrorUrl(process.env.LOUDITUDE_EDITOR_UPDATE_URL) : null
 const TEST_SWITCHES = ['LOUDITUDE_EDITOR_UPDATE_URL', 'LOUDITUDE_EDITOR_MIRRORS_URL', 'LOUDITUDE_EDITOR_CHANNEL']
 const CHANNEL = process.env.LOUDITUDE_EDITOR_CHANNEL || 'full'
@@ -108,14 +110,14 @@ function updaterFetch() {
 
 function openUpdateWindow(query) {
   updateWindow = new BrowserWindow({
-    width: 460,
-    height: 220,
+    width: 500,
+    height: query.mode === 'installer' ? 290 : 230,
     resizable: false,
     maximizable: false,
     fullscreenable: false,
     autoHideMenuBar: true,
     title: PRODUCT_NAME,
-    backgroundColor: '#1e1e1e',
+    backgroundColor: '#0e0b0a',
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'update-preload.cjs'),
@@ -187,17 +189,20 @@ function runUpdate({ body, text, baseUrl, packsDir, localDirs }) {
   })
 }
 
-/** The installer link of the manifest: since shell 2 a path next to the manifest's mirror ("installers/…"). */
+/** The installer link of the manifest: since shell 2 a path next to the manifest's mirror ("installers/…"). Else the page. */
 function installerLink(body, baseUrl) {
   const link = (body.installers || {})[{ darwin: 'mac', linux: 'linux' }[process.platform] || 'win']
   try {
-    return link ? new URL(link, `${baseUrl}/`).href : ''
+    return link ? new URL(link, `${baseUrl}/`).href : DOWNLOAD_PAGE
   } catch {
-    return ''
+    return DOWNLOAD_PAGE
   }
 }
 
-/** The published pack needs a newer shell: offer the installer, then go on with the current pack. */
+/**
+ * This app cannot update itself to the published version (the pack needs a newer shell, or the manifest a newer
+ * reader): say so and offer the download, then go on with the current pack.
+ */
 function askForInstaller(body, baseUrl) {
   return new Promise((resolve) => {
     let finished = false
@@ -293,6 +298,7 @@ async function start({ packsDir, builtinDir }) {
     }
   } catch (error) {
     log(`no update check: ${error.message}`)
+    if (error.tooNew && error.tooNew.serial > pack.serial) await askForInstaller({ version: error.tooNew.version }, '')
   }
   launch(pack, core.candidatePacks({ builtinDir, packsDir, state, channel: CHANNEL }), packsDir, state)
 }

@@ -4,11 +4,9 @@
     "import": {
       "button": "Импорт",
       "fromProjectScore": "Из партитуры проекта",
-      "fromScoreFile": "Из файла партитуры (GP, GPX, MusicXML)…",
-      "fromPsarc": "Из Rocksmith PSARC…"
+      "fromScoreFile": "Из файла партитуры (GP, GPX, MusicXML)…"
     },
-    "empty": "Текста пока нет. Напишите его вручную или импортируйте из PSARC (партия вокала) либо из файла партитуры с текстом (Guitar Pro, MusicXML, экспорт GP из Songsterr).",
-    "emptyLight": "Текста пока нет. Напишите его вручную или импортируйте из файла партитуры с текстом (Guitar Pro, MusicXML).",
+    "empty": "Текста пока нет. Напишите его вручную или импортируйте из файла партитуры с текстом (Guitar Pro, MusicXML).",
     "write": {
       "button": "Написать текст",
       "menuItem": "Написать или вставить текст…",
@@ -50,16 +48,13 @@
     "confirmDeleteTrack": "Удалить дорожку текста «{name}»?",
     "noLyricsFound": "Текст не найден.",
     "confirmScoreTiming": "Текст из партитуры использует время партитуры. Сначала будут удалены все точки синхронизации. Продолжить?",
-    "psarcTimingNotice": "Текст из PSARC использует время оригинального аудио Rocksmith. Если аудио этой песни обрезано или отличается, используйте «{shiftTrack}».",
     "chooser": {
       "chooseLine": "Выберите строку текста",
-      "chooseSong": "Выберите песню",
       "scoreLine": "{track} — строка {line} ({count} слог) | {track} — строка {line} ({count} слога) | {track} — строка {line} ({count} слогов)",
       "nothingFound": "Ничего с текстом не найдено."
     },
     "errors": {
-      "scoreRead": "Не удаётся прочитать текст из партитуры: {error}",
-      "psarcRead": "Не удаётся прочитать текст из PSARC: {error}"
+      "scoreRead": "Не удаётся прочитать текст из партитуры: {error}"
     },
     "deleteTrackButton": "Удалить дорожку",
     "keepTrackButton": "Оставить дорожку",

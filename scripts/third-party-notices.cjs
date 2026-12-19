@@ -23,34 +23,8 @@ function oflText() {
   return text.slice(text.indexOf('-----'));
 }
 
-/**
- * Everything that is not an npm package in the bundle. `fullOnly`: code only the Full edition carries; the
- * Light build leaves it out, and so its notice (game ADR 0117: Light names no other product).
- */
+/** Everything of the editor that is not an npm package in the bundle. */
 const STATIC = [
-  {
-    name: 'RocksmithToTab',
-    license: 'BSD-2-Clause',
-    url: 'https://github.com/fholger/RocksmithToTab',
-    usage: 'src/psarc/core/ is a JavaScript port of RocksmithToTabLib',
-    fullOnly: true,
-    text: () => read('third-party/RocksmithToTab-LICENSE.md'),
-  },
-  {
-    name: 'ww2ogg',
-    license: 'BSD-3-Clause',
-    url: 'https://github.com/hcs64/ww2ogg',
-    usage: 'src/wem/crc.js and public/codebooks/packed_codebooks_aoTuV_603.bin',
-    text: () => read('third-party/ww2ogg-COPYING'),
-  },
-  {
-    name: 'songsterr-downloader',
-    license: 'MIT',
-    url: 'https://github.com/Metaphysics0/songsterr-downloader',
-    usage: 'src/songsterr/vendor/',
-    fullOnly: true,
-    text: () => read('src/songsterr/vendor/LICENSE'),
-  },
   {
     name: 'LAME and libvorbis inside wasm-media-encoders',
     license: 'LGPL-2.0-or-later (LAME), BSD-3-Clause (libvorbis)',
@@ -169,6 +143,17 @@ function section({ name, version, license, url, usage, text }) {
 }
 
 class ThirdPartyNoticesPlugin {
+  /**
+   * @param {object} [options] - without them: the editor's own build
+   * @param {string} [options.header]
+   * @param {Array<{ name: string, license: string, url: string, usage: string, text: () => string }>} [options.others] -
+   *   what the build carries besides its npm packages
+   */
+  constructor({ header = HEADER, others = STATIC } = {}) {
+    this.header = header;
+    this.others = others;
+  }
+
   apply(compiler) {
     const { Compilation, WebpackError, sources } = compiler.webpack;
     compiler.hooks.thisCompilation.tap('ThirdPartyNoticesPlugin', (compilation) => {
@@ -194,11 +179,11 @@ class ThirdPartyNoticesPlugin {
           }
 
           const npm = [...packages.keys()].sort().map((key) => section(packages.get(key)));
-          const full = process.env.VUE_APP_EDITION === 'full';
-          const local = STATIC.filter((entry) => full || !entry.fullOnly).map((entry) => section({ ...entry, text: entry.text() }));
-          const gpl = section({ name: 'GNU General Public License', license: 'GPL-3.0 (text only)', text: read('third-party/GPL-3.0.txt') });
+          const local = this.others.map((entry) => section({ ...entry, text: entry.text() }));
+          const lgpl = this.others.concat([...packages.values()]).some((entry) => /LGPL/.test(entry.license));
+          const gpl = lgpl ? section({ name: 'GNU General Public License', license: 'GPL-3.0 (text only)', text: read('third-party/GPL-3.0.txt') }) : '';
           // The BOM makes browsers read the file as UTF-8 from file:// too.
-          const text = `﻿${HEADER}\n${[...npm, ...local, gpl].join('\n')}`;
+          const text = `﻿${this.header}\n${[...npm, ...local, gpl].join('\n')}`;
           compilation.emitAsset(ASSET, new sources.RawSource(text));
         },
       );

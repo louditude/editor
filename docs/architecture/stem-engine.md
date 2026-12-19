@@ -15,7 +15,7 @@ code:
   - src/stemEngine/guitarParts.js
   - src/stemEngine/stemMoves.js
   - src/constants/stemAudio.js
-  - src/songsterr/audio.js
+  - src/audioTools/audioTools.js
   - scripts/test-stem-engine.mjs
   - scripts/test-guitar-split.mjs
   - scripts/test-note-split.mjs
@@ -33,7 +33,7 @@ related:
   - flows/import-songsterr.md
   - integration/game-contract.md
   - getting-started.md
-last_verified: 2026-12-07 @ 16f0e8f (+ uncommitted: Split on any track, stem moves for every stem, Merge into, Move a fragment)
+last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Stem Engine (stem separation)
@@ -66,7 +66,7 @@ Full edition only. Splits a song into six stems (Drums, Bass, Vocals, Guitar, Pi
 | `guitarTrackBudget`, `MAX_GAME_AUDIO_TRACKS`, `MAX_GUITAR_TRACKS` | `src/constants/stemAudio.js` | Room for guitar tracks: 8 audio tracks a song in the game, at most 3 guitar tracks |
 | `STEM_MOVE_SOURCES`, `STEM_MOVE_TARGETS` | `src/constants/stemAudio.js` | Stems a split can leave out (every stem but Other), and the stems that can take their sound (all six) |
 | `stemMoveTargets`, `setStemAbsent` | `src/stemEngine/stemMoves.js` | Pure: the rules of the "No drums" … "No piano" rows |
-| `StemMoveOptions` | `src/components/StemMoveOptions.vue` | Those rows; `v-model` is `{ guitar: "bass" }`. In the Split, PSARC and Songsterr dialogs |
+| `StemMoveOptions` | `src/components/StemMoveOptions.vue` | Those rows; `v-model` is `{ guitar: "bass" }`. In the Split window and in an importer's stem options (`StemSplitOptions.vue`) |
 | `applyStemsToProject` | `src/services/StemApplyService.js` | The song's single mix → stem tracks (Guitar or the guitar tracks), `audioIds` of every part, active audio, `audioRevision` |
 | `applyTrackStems` | `src/services/AudioTrackEditService.js` | One track of several → its stems in its place; only the parts and lyrics over that track change |
 | Split dialog | `src/components/Modals/SplitStems.vue` | **Split** on the active audio lane (`AppContent` emits `split-audio`, `App.openSplitStems` checks the edition): into stems (`StemMoveOptions`; the guitar split only for a song's single track) or by notes (the parts); Start → `App.splitAudioTrack` / `App.splitTrackByNotes` start `StemSplit` |
@@ -83,7 +83,7 @@ sequenceDiagram
   participant S as StemSplit.vue
   participant M as Electron main (stem-engine-ipc)
   participant E as engine.js + Python sidecar
-  A->>A: importPsarc / importSongsterr → "Full song" track, { mixFile, songKey }
+  A->>A: importSongDraft → "Full song" track, { mixFile, songKey }
   A->>S: start({ mixFile, songKey, title }) when "Split mix into stems" was on
   S->>M: stems:status
   alt engine not ready
@@ -252,7 +252,7 @@ Stderr: progress lines `STEM_EVENT {"event":"stage"|"progress"|"fallback",...}` 
 | `stems:cancel` / `stems:close-job` | `{ jobId }`; close deletes the job folder (also on app quit, and when the window that opened the job reloads, crashes or closes: its Python split had run on to the end and held the queue, before 2026-10-23). Folders of other runs (`me-stems-<other pid>-*`) are removed when the IPC registers |
 | event `stems:job-event` | `{ jobId, event, stage?, done?, total?, reason?, model? }` (`event`: `stage`, `progress`, `fallback` = GPU failed, CPU used; `model-failed` = a model failed in the probe) |
 
-FFmpeg is resolved with `resolveFfmpeg` from `src/songsterr/audio.js`: explicit path, `FFMPEG_PATH`, the installed app's own copy (`bundledFfmpeg()`), `PATH`, the engine's own copy (`engineFfmpeg()`), then the copy the Songsterr dialog installs, so stems need no system FFmpeg (most Windows PCs and Macs have none). The Songsterr import and `tools/song-length-refresh` use the same lookup; the import hands an absolute path to yt-dlp (`--ffmpeg-location`): without a system FFmpeg it works once the stem engine is installed.
+FFmpeg is resolved with `resolveFfmpeg` from `src/audioTools/audioTools.js`: explicit path, `FFMPEG_PATH`, the installed app's own copy (`bundledFfmpeg()`), `PATH`, the engine's own copy (`engineFfmpeg()`), then the copy that audio from a link installs, so stems need no system FFmpeg (most Windows PCs and Macs have none). Audio from a link and `tools/song-length-refresh` use the same lookup; the former hands an absolute path to yt-dlp (`--ffmpeg-location`): without a system FFmpeg it works once the stem engine is installed.
 
 ## Project changes (`applyStemsToProject`)
 

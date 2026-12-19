@@ -97,23 +97,10 @@ export function createWebFsAdapter() {
   }
 }
 
-/**
- * Web (Light): PSARC import runs entirely in the renderer; no native follow-up.
- *
- * @returns {import('../types.js').PsarcImportHooks}
- */
-export function createWebPsarcImportHooks() {
-  return {
-    async onAfterMainAudioImported() {},
-    async onImportComplete() {},
-  }
-}
-
 export function createWebAdapters() {
   return {
     stemEngine: createWebStemEngine(),
     bulkQueue: createWebBulkQueue(),
     fs: createWebFsAdapter(),
-    psarcImport: createWebPsarcImportHooks(),
   }
 }

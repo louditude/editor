@@ -1,7 +1,7 @@
 {
   "updateTitle": "将 Louditude Editor 更新至 {version}",
-  "installerTitle": "Louditude Editor {version} 需要新的安装程序",
-  "installerStatus": "下载并安装它，然后再次启动编辑器。在此之前，当前版本将继续运行。",
+  "installerTitle": "请重新安装 Louditude Editor",
+  "installerStatus": "此版本无法自行更新到 {version}。请下载新的编辑器并覆盖安装。在此之前，您可以继续使用此版本。",
   "checkingFiles": "正在检查文件...",
   "copyingFiles": "正在复制文件...",
   "progress": "{done} / {total} MB",
@@ -9,7 +9,7 @@
   "startingCurrent": "启动当前版本...",
   "failed": "更新失败（{message}）。启动当前版本...",
   "skip": "跳过",
-  "downloadInstaller": "下载安装程序",
+  "downloadInstaller": "下载",
   "continue": "继续",
   "couldNotStart": "编辑器无法启动。\n\n{message}",
   "filesMissing": "编辑器文件缺失。请重新安装 Louditude Editor。"

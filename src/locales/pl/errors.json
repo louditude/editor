@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr: 404 {url}",
-      "httpError": "Songsterr: HTTP {status} {url}",
-      "requestFailed": "Songsterr: żądanie nie powiodło się {url}",
-      "emptyLink": "Pusty link do Songsterr",
-      "badLink": "Nie udało się odczytać linku do Songsterr: {link}",
-      "noNotation": "Songsterr: brak zapisu nutowego dla ścieżki {track}",
-      "noTracks": "Nie wybrano ścieżek",
-      "clipNotFound": "Nie znaleziono klipu w tym utworze",
-      "noBarGrid": "Klip nie ma użytecznej siatki taktów",
-      "tracksDoNotFit": "Ścieżki {tracks} mają różne stroje lub kapodastry i nie mogą być jedną partią"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg: pobrany plik nie jest archiwum zip",
       "zipCompression": "ffmpeg: nieobsługiwana kompresja zip {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg: brak wersji dla {platform}",
       "httpError": "ffmpeg: HTTP {status}",
       "checksum": "ffmpeg: pobrany plik nie zgadza się z sumą kontrolną",
-      "missing": "FFmpeg nie jest zainstalowany (Import z Songsterr > Zainstaluj albo ffmpeg w PATH)",
+      "missing": "FFmpeg nie jest zainstalowany",
       "failed": "ffmpeg zakończył działanie z kodem {code}: {detail}"
+    },
+    "importers": {
+      "notAPackage": "Ten plik nie jest wtyczką importu.",
+      "tooBig": "Plik wtyczki jest za duży.",
+      "badManifest": "Wtyczka jest źle zbudowana: {detail}.",
+      "badSignature": "Plik wtyczki jest uszkodzony albo został zmieniony po podpisaniu przez autora.",
+      "needsNewerEditor": "Ta wtyczka wymaga nowszej wersji edytora.",
+      "otherImporter": "To inna wtyczka, a nie aktualizacja.",
+      "otherAuthor": "Tę aktualizację {name} podpisał ktoś inny, więc nie została zainstalowana. Możliwe, że ktoś przejął jej repozytorium.",
+      "badAddress": "To nie wygląda na adres wtyczki importu.",
+      "notFound": "Pod tym adresem nie ma wtyczki importu.",
+      "unreachable": "{host} nie odpowiada. Sprawdź adres i połączenie.",
+      "otherSite": "Wtyczka próbowała połączyć się z {host}, choć nie podała tej strony przed instalacją.",
+      "fullOnly": "{name} działa tylko w pełnej wersji.",
+      "lightOnly": "{name} działa tylko w wersji Light.",
+      "noAnswer": "Wtyczka się nie uruchomiła.",
+      "failed": "Wtyczka przerwała pracę: {detail}",
+      "badSong": "Wtyczka zwróciła utwór, którego edytor nie może użyć: {detail}.",
+      "noAudio": "Utwór nie zawiera nagrania, a edytor go potrzebuje.",
+      "badLink": "Wtyczka poprosiła o dźwięk czegoś, co nie jest filmem z YouTube: {link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp: brak wersji dla platformy {platform}",
+      "checksum": "yt-dlp: pobrany plik nie zgadza się z sumą kontrolną",
       "httpError": "yt-dlp: HTTP {status}",
       "missing": "Nie znaleziono yt-dlp. Spróbuj zaimportować ponownie: edytor sam go pobierze.",
       "downloadFailed": "Nie udało się pobrać yt-dlp: {detail}. Sprawdź połączenie i spróbuj ponownie.",
       "cannotStart": "yt-dlp został pobrany, ale nie uruchamia się na tym komputerze: {detail}",
-      "noFfmpeg": "FFmpeg nie jest zainstalowany: bez niego yt-dlp nie utworzy pliku mp3 (Import z Songsterr > Zainstaluj albo ffmpeg w PATH)",
+      "noFfmpeg": "FFmpeg nie jest zainstalowany: bez niego yt-dlp nie utworzy pliku mp3",
       "failed": "yt-dlp zakończył działanie z kodem {code}. {detail}",
       "failedNoDetail": "yt-dlp zakończył działanie z kodem {code}.",
       "forbidden": "yt-dlp zakończył działanie z kodem {code}. {detail} Wygląda na błąd 403; spróbuj ponownie z plikami cookie przeglądarki (okno importu: Pliki cookie YouTube; CLI: --cookies firefox).",
@@ -54,20 +63,6 @@
       "stemsFirst": "Najpierw rozdziel utwór na stemy",
       "twoGuitarParts": "Podział gitary wymaga co najmniej dwóch partii gitary",
       "twoParts": "Podział wg nut wymaga co najmniej dwóch partii"
-    },
-    "psarc": {
-      "invalidMagic": "Nieprawidłowa sygnatura PSARC: oczekiwano {expected}, jest {got}",
-      "compression": "Nieobsługiwana kompresja: {method}",
-      "tocDecryption": "Nie udało się odszyfrować spisu zawartości (TOC) PSARC.",
-      "noSng": "Brak wpisu SNG w PSARC",
-      "noManifestForSong": "Brak wpisów manifestu dla songKey {songKey}",
-      "noManifestForIdentifier": "Brak wpisów manifestu dla identyfikatora {identifier}",
-      "noTracksProduced": "Nie utworzono ścieżek z PSARC",
-      "invalidXml": "Nieprawidłowy XML Rocksmith: brak elementu głównego song"
-    },
-    "sng": {
-      "tooSmall": "Plik SNG jest za mały: musi mieć co najmniej 8 bajtów",
-      "invalidMagic": "Nieprawidłowy plik SNG: oczekiwano sygnatury {expected}, jest {got}"
     }
   }
 }

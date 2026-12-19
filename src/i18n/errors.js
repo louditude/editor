@@ -1,10 +1,10 @@
 /**
  * Coded errors → the editor's language (docs/architecture/localization.md).
  *
- * Code that also runs in Node (Electron main, the CLIs: src/songsterr, src/stemEngine, src/psarc, src/sng) has no
+ * Code that also runs in Node (Electron main, the CLIs, the importers: src/stemEngine, src/audioTools) has no
  * translator. Where its error can reach the screen it carries a code and named values instead:
- * `Object.assign(new Error("English for logs"), { code: "songsterr.badLink", params: { link } })`, and over IPC the
- * main process returns `{ ok: false, code, params, error }` (electron/songsterr-ipc.cjs, stem-engine-ipc.cjs).
+ * `Object.assign(new Error("English for logs"), { code: "ytDlp.httpError", params: { status } })`, and over IPC the
+ * main process returns `{ ok: false, code, params, error }` (electron/link-audio.cjs, stem-engine-ipc.cjs).
  * The renderer turns that into a sentence here: the message `errors.<code>` (src/locales/<lang>/errors.json) with
  * the params, or, for an error without a code (Node's own, a tool's output, a code we have no message for, such as
  * `ENOENT`), its English message as it is.

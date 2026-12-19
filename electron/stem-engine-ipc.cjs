@@ -6,7 +6,7 @@
  * The renderer (src/components/StemSplit.vue through window.musicEditorShell.stems) opens a
  * job with the song's mix, asks for a speed probe, then for the separation with the model it
  * picked. The engine itself (download on demand, Python sidecar) is the shared ESM module
- * src/stemEngine/engine.js, loaded lazily with dynamic import() like the Songsterr code.
+ * src/stemEngine/engine.js, loaded lazily with dynamic import().
  * Packaging: the app pack (scripts/pack-files.mjs) carries src/stemEngine and
  * demucs-sidecar/{demucs_sidecar,locks} next to electron/, as in the repo.
  */
@@ -24,7 +24,7 @@ function loadModules() {
   if (!modulesPromise) {
     const src = path.join(__dirname, '..', 'src')
     const load = (...parts) => import(pathToFileURL(path.join(src, ...parts)).href)
-    modulesPromise = Promise.all([load('stemEngine', 'engine.js'), load('songsterr', 'audio.js')]).then(([engine, audio]) => ({
+    modulesPromise = Promise.all([load('stemEngine', 'engine.js'), load('audioTools', 'audioTools.js')]).then(([engine, audio]) => ({
       engine,
       audio,
     }))

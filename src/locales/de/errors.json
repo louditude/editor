@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr: 404 {url}",
-      "httpError": "Songsterr: HTTP {status} {url}",
-      "requestFailed": "Songsterr: Anfrage fehlgeschlagen {url}",
-      "emptyLink": "Leerer Songsterr-Link",
-      "badLink": "Der Songsterr-Link konnte nicht gelesen werden: {link}",
-      "noNotation": "Songsterr: keine Noten für Spur {track}",
-      "noTracks": "Keine Spuren ausgewählt",
-      "clipNotFound": "Clip in diesem Song nicht gefunden",
-      "noBarGrid": "Der Clip hat kein brauchbares Taktraster",
-      "tracksDoNotFit": "Die Spuren {tracks} haben unterschiedliche Stimmungen oder Kapos und können kein gemeinsamer Part sein"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg: der Download ist kein ZIP-Archiv",
       "zipCompression": "ffmpeg: nicht unterstützte ZIP-Kompression {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg: kein Build für {platform}",
       "httpError": "ffmpeg: HTTP {status}",
       "checksum": "ffmpeg: der Download passt nicht zu seiner Prüfsumme",
-      "missing": "FFmpeg ist nicht installiert (Songsterr-Import > Installieren, oder ffmpeg im PATH)",
+      "missing": "FFmpeg ist nicht installiert",
       "failed": "ffmpeg wurde mit Code {code} beendet: {detail}"
+    },
+    "importers": {
+      "notAPackage": "Diese Datei ist kein Importer.",
+      "tooBig": "Die Importer-Datei ist zu groß.",
+      "badManifest": "Der Importer ist fehlerhaft aufgebaut: {detail}.",
+      "badSignature": "Die Importer-Datei ist beschädigt oder wurde nach dem Signieren verändert.",
+      "needsNewerEditor": "Dieser Importer braucht eine neuere Version des Editors.",
+      "otherImporter": "Das ist ein anderer Importer, kein Update.",
+      "otherAuthor": "Dieses Update von {name} ist von jemand anderem signiert und wurde nicht installiert. Vielleicht wurde das Repository übernommen.",
+      "badAddress": "Das sieht nicht nach der Adresse eines Importers aus.",
+      "notFound": "Unter dieser Adresse gibt es keinen Importer.",
+      "unreachable": "{host} antwortet nicht. Prüfe die Adresse und deine Verbindung.",
+      "otherSite": "Der Importer wollte {host} erreichen, hat diese Seite aber vor der Installation nicht genannt.",
+      "fullOnly": "{name} funktioniert nur in der Full-Version.",
+      "lightOnly": "{name} funktioniert nur in der Light-Version.",
+      "noAnswer": "Der Importer ist nicht gestartet.",
+      "failed": "Der Importer wurde beendet: {detail}",
+      "badSong": "Der Importer hat einen Song geliefert, den der Editor nicht verwenden kann: {detail}.",
+      "noAudio": "Der Song enthält keine Aufnahme, und der Editor braucht eine.",
+      "badLink": "Der Importer fragte nach dem Ton von etwas, das kein YouTube-Video ist: {link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp: kein Build für die Plattform {platform}",
+      "checksum": "yt-dlp: der Download passt nicht zu seiner Prüfsumme",
       "httpError": "yt-dlp: HTTP {status}",
       "missing": "yt-dlp nicht gefunden. Versuche den Import noch einmal: Der Editor lädt es selbst herunter.",
       "downloadFailed": "yt-dlp konnte nicht heruntergeladen werden: {detail}. Prüfe deine Verbindung und versuche es noch einmal.",
       "cannotStart": "yt-dlp wurde heruntergeladen, startet auf diesem Computer aber nicht: {detail}",
-      "noFfmpeg": "FFmpeg ist nicht installiert: Ohne FFmpeg kann yt-dlp kein MP3 erzeugen (Songsterr-Import > Installieren, oder ffmpeg im PATH)",
+      "noFfmpeg": "FFmpeg ist nicht installiert: Ohne FFmpeg kann yt-dlp kein MP3 erzeugen",
       "failed": "yt-dlp wurde mit Code {code} beendet. {detail}",
       "failedNoDetail": "yt-dlp wurde mit Code {code} beendet.",
       "forbidden": "yt-dlp wurde mit Code {code} beendet. {detail} Sieht nach einem 403 aus; versuch es erneut mit Browser-Cookies (Import-Dialog: YouTube-Cookies; CLI: --cookies firefox).",
@@ -54,20 +63,6 @@
       "stemsFirst": "Teile den Song zuerst in Stems auf",
       "twoGuitarParts": "Zum Aufteilen der Gitarre braucht es mindestens zwei Gitarren-Parts",
       "twoParts": "Aufteilen nach Noten braucht mindestens zwei Parts"
-    },
-    "psarc": {
-      "invalidMagic": "Ungültige PSARC-Magic: erwartet {expected}, erhalten {got}",
-      "compression": "Nicht unterstützte Kompression: {method}",
-      "tocDecryption": "Entschlüsselung des PSARC-Inhaltsverzeichnisses fehlgeschlagen.",
-      "noSng": "Kein SNG-Eintrag im PSARC",
-      "noManifestForSong": "Keine Manifest-Einträge für songKey {songKey}",
-      "noManifestForIdentifier": "Keine Manifest-Einträge für die Kennung {identifier}",
-      "noTracksProduced": "Aus dem PSARC wurden keine Spuren erzeugt",
-      "invalidXml": "Ungültiges Rocksmith-XML: kein song-Element"
-    },
-    "sng": {
-      "tooSmall": "SNG-Datei zu klein: mindestens 8 Bytes erforderlich",
-      "invalidMagic": "Ungültige SNG-Datei: Magic Number {expected} erwartet, {got} erhalten"
     }
   }
 }

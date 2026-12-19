@@ -1,17 +1,5 @@
 {
   "errors": {
-    "songsterr": {
-      "notFound": "Songsterr: 404 {url}",
-      "httpError": "Songsterr：HTTP {status} {url}",
-      "requestFailed": "Songsterr：请求失败{url}",
-      "emptyLink": "空 Songsterr 链接",
-      "badLink": "无法解析 Songsterr 链接：{link}",
-      "noNotation": "Songsterr：轨道 {track} 没有符号",
-      "noTracks": "未选择曲目",
-      "clipNotFound": "在这首歌中找不到剪辑",
-      "noBarGrid": "该剪辑没有可用的条形网格",
-      "tracksDoNotFit": "曲目 {tracks} 具有不同的调音或变调夹，不能成为一个声部"
-    },
     "ffmpeg": {
       "notZip": "ffmpeg：下载的不是 zip",
       "zipCompression": "ffmpeg：不支持的 zip 压缩 {method}",
@@ -19,16 +7,37 @@
       "noBuild": "ffmpeg：没有为 {platform} 构建",
       "httpError": "ffmpeg：HTTP {status}",
       "checksum": "ffmpeg：下载与其校验和不匹配",
-      "missing": "未安装 FFmpeg（导入 Songsterr > 安装，或 PATH 上的 ffmpeg）",
+      "missing": "未安装 FFmpeg",
       "failed": "ffmpeg 退出，代码为 {code}：{detail}"
+    },
+    "importers": {
+      "notAPackage": "此文件不是导入插件。",
+      "tooBig": "插件文件过大。",
+      "badManifest": "插件制作有误：{detail}。",
+      "badSignature": "插件文件已损坏，或在作者签名后被修改。",
+      "needsNewerEditor": "此插件需要更新版本的编辑器。",
+      "otherImporter": "这是另一个插件，不是更新。",
+      "otherAuthor": "{name} 的这个更新由其他人签名，因此未安装。其仓库可能已被他人接管。",
+      "badAddress": "这不像是导入插件的地址。",
+      "notFound": "此地址没有导入插件。",
+      "unreachable": "{host} 没有响应。请检查地址和您的连接。",
+      "otherSite": "插件试图连接 {host}，但安装前并未说明该网站。",
+      "fullOnly": "{name} 仅适用于完整版。",
+      "lightOnly": "{name} 仅适用于 Light 版。",
+      "noAnswer": "插件未能启动。",
+      "failed": "插件已停止：{detail}",
+      "badSong": "插件返回的歌曲无法在编辑器中使用：{detail}。",
+      "noAudio": "这首歌没有录音，而编辑器需要录音。",
+      "badLink": "导入插件请求的声音不是来自 YouTube 视频：{link}"
     },
     "ytDlp": {
       "noBuild": "yt-dlp：没有针对平台 {platform} 的构建",
+      "checksum": "yt-dlp：下载与其校验和不匹配",
       "httpError": "yt-dlp：HTTP {status}",
       "missing": "未找到 yt-dlp。再次尝试导入：编辑器会自行下载。",
       "downloadFailed": "无法下载 yt-dlp：{detail}。检查您的连接并重试。",
       "cannotStart": "yt-dlp 已下载，但无法在此计算机上启动：{detail}",
-      "noFfmpeg": "未安装 FFmpeg：如果没有它，yt-dlp 无法生成 mp3（导入 Songsterr > 安装，或 PATH 上的 ffmpeg）",
+      "noFfmpeg": "未安装 FFmpeg：如果没有它，yt-dlp 无法生成 mp3",
       "failed": "yt-dlp 退出，代码为 {code}。 {detail}",
       "failedNoDetail": "yt-dlp 退出，代码为 {code}。",
       "forbidden": "yt-dlp 退出，代码为 {code}。 {detail} 看起来像403；使用浏览器 cookie 重试（导入对话框：YouTube cookie；CLI：--cookies firefox）。",
@@ -54,20 +63,6 @@
       "stemsFirst": "首先将歌曲分割成独立的乐器轨道",
       "twoGuitarParts": "拆分吉他至少需要两个吉他部件",
       "twoParts": "按音符分离至少需要两个声部"
-    },
-    "psarc": {
-      "invalidMagic": "无效的 PSARC 魔法：预期为 {expected}，得到 {got}",
-      "compression": "不支持的压缩：{method}",
-      "tocDecryption": "PSARC TOC 解密失败。",
-      "noSng": "PSARC 中没有 SNG 条目",
-      "noManifestForSong": "没有 SongKey {songKey} 的清单条目",
-      "noManifestForIdentifier": "没有标识符 {identifier} 的清单条目",
-      "noTracksProduced": "没有为 PSARC 制作曲目",
-      "invalidXml": "无效的 Rocksmith XML：无歌曲根"
-    },
-    "sng": {
-      "tooSmall": "SNG 文件太小：必须至少为 8 个字节",
-      "invalidMagic": "无效的 SNG 文件：预期幻数 {expected}，得到 {got}"
     }
   }
 }

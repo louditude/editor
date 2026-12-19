@@ -33,7 +33,7 @@ related:
   - architecture/process-model.md
   - flows/sync-points.md
   - flows/lighting-authoring.md
-last_verified: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: Split on any track, Merge into, Move a fragment; edition on the start page)
+last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # UI Theme, Layout & Song Checklist
@@ -58,7 +58,7 @@ Owner decisions (2026-10-29 Q&A): lanes like a DAW; the atmosphere of the VST; *
 
 ## Layout
 
-`App.vue`: `AppHeader` (sticky), then the **workspace** (only with a song open): `AppContent` and, when open, `SongChecklist` in a 300 px column (sticky). With no song the start page (`IntroModal`, a full-screen dialog over its own room backdrop) says under the logo which edition runs, "SONG EDITOR · LIGHT 0.4.0" or "· FULL" (`EDITION_NAME`, in Latin in every language; owner 2026-12-08), and shows Open / New / Import PSARC / Import Songsterr as cards and takes a dropped `.sngzip` / `.psarc`; New (here or in the header) opens the New song dialogs over it (`NewSong.vue`, `flows/new-song.md`); in Light the PSARC and Songsterr cards look like the others (no lock, not dimmed) and a click opens "Full version only".
+`App.vue`: `AppHeader` (sticky), then the **workspace** (only with a song open): `AppContent` and, when open, `SongChecklist` in a 300 px column (sticky). With no song the start page (`IntroModal`, a full-screen dialog over its own room backdrop) says under the logo which edition runs, "SONG EDITOR · LIGHT 0.4.0" or "· FULL" (`EDITION_NAME`, in Latin in every language; owner 2026-12-08), and shows Open / New / Import as cards (the same three in both editions since 2026-12-19) and takes a dropped `.sngzip`; any other file goes to the Import window (`architecture/importers.md`); New (here or in the header) opens the New song dialogs over it (`NewSong.vue`, `flows/new-song.md`).
 
 `AppHeader`: logo + version, the song's title and artist (click = Song info), New, Open, Song info, Checklist (the Lights button is gone since 2026-11-13: the lights are the LIGHTS lanes; the checklist's lights step brings them into view) (toggle), **Save** (paint), the language button (`LanguageMenu`, also on the start page; `architecture/localization.md`), the website link (Light) or a debug menu (Full). When the buttons do not fit (a narrow window, a long language) they show only their icons, the label as a tooltip; Save keeps its label.
 
@@ -87,7 +87,7 @@ Owner, 2026-10-29: one word per thing. **Part** = a playable part for one instru
 
 **Switches** (`louditude.css`, 2026-11-18, owner: "off you cannot tell on from off until you hover") look like the game's preset editor switch (`MusicUITheme` Presets|Switch): off = a grey track (`#6f6f6f`, rim `#a0a0a0`) with a small white thumb, on = the switch's colour with a full white thumb. Vuetify's own off state (surface-variant at 60 % under a surface-bright thumb) disappeared on the dark cards.
 
-Settings most songs never need sit under a closed **Advanced** (`AdvancedSection.vue`, `v-show`, so a canvas inside stays drawable): Import PSARC's "Cut the silence before the music" and "Start beat shift"; Import part's "Hide dynamics marks"; Songsterr's "YouTube cookies". The Part dialog is the exception (owner, 2026-11-18): its **Advanced** (audio track references, loudness curve, level) opens with the window (`default-open`), and its presets (timing player, preset cards, Add preset) sit in a closed **Presets** section whose toggle names them (`summary`); both start that way at every opening (`:key` on the window's opening count).
+Settings most songs never need sit under a closed **Advanced** (`AdvancedSection.vue`, `v-show`, so a canvas inside stays drawable): the CDLC importer's "Cut the silence before the music" and "Start beat shift" (its `group`); Import part's "Hide dynamics marks"; "YouTube cookies" of audio from a link. The Part dialog is the exception (owner, 2026-11-18): its **Advanced** (audio track references, loudness curve, level) opens with the window (`default-open`), and its presets (timing player, preset cards, Add preset) sit in a closed **Presets** section whose toggle names them (`summary`); both start that way at every opening (`:key` on the window's opening count).
 
 ## Song checklist
 

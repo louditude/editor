@@ -23,19 +23,6 @@
     "toggleFullScreen": "Полноэкранный режим",
     "toggleDevTools": "Инструменты разработчика",
     "minimize": "Свернуть",
-    "closeWindow": "Закрыть окно",
-    "songsterrReadingMetadata": "Чтение метаданных Songsterr",
-    "songsterrDownloadingNotation": "Загрузка нот: дорожки {tracks}",
-    "songsterrDownloadingNotationCount": "Загрузка нот: {done}/{total}",
-    "songsterrBuildingGuitarPro": "Создание файла Guitar Pro",
-    "songsterrDownloadingAudio": "Загрузка аудио с YouTube ({video})",
-    "songsterrAudioCached": "аудио уже скачано: {file}",
-    "songsterrUpdatingYtDlp": "Обновление yt-dlp",
-    "songsterrInstallingYtDlp": "Загрузка yt-dlp",
-    "songsterrInstallingFfmpeg": "Загрузка FFmpeg",
-    "songsterrYtDlpStart": "yt-dlp {video}",
-    "songsterrYtDlpStartCookies": "yt-dlp {video} (cookies {browser})",
-    "songsterrReadingLyrics": "Чтение текста",
-    "songsterrLookingUpAlbum": "Поиск альбома и обложки"
+    "closeWindow": "Закрыть окно"
   }
 }

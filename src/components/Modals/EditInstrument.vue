@@ -357,7 +357,7 @@ import { decimalSeparator, formatNumber } from "@/i18n";
 import GuitarTuningSelector from "@/components/GuitarTuningSelector.vue";
 import PresetChainEditor from "@/components/PresetChainEditor.vue";
 import AdvancedSection from "@/components/AdvancedSection.vue";
-import { TEMPLATES_VERSION, isTemplatePresetName, templateCodeHash } from "@/songsterr/tones";
+import { TEMPLATES_VERSION, isTemplatePresetName, templateCodeHash } from "@/tones/templates";
 import GeneratePianoPart from "@/components/Modals/GeneratePianoPart.vue";
 import { countHands, HAND_SPLIT_MIDI } from "@/services/pianoPart/hands";
 import { askQuestion } from "@/services/askQuestion";
@@ -780,7 +780,7 @@ export default {
     },
     /**
      * A keys preset or a guitar / bass template picked in the preset editor: the preset takes its name when it had a
-     * default or a template's name, and the template link the Songsterr import writes (tools/preset-refresh); keys
+     * default or a template's name, and the template link an imported part carries (tools/preset-refresh); keys
      * Custom drops the link.
      */
     onTemplatePreset(preset, picked) {

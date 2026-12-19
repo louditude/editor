@@ -15,7 +15,7 @@ node music-editor/tools/song-length-refresh/cli.mjs --apply "C:/path/Song v1.sng
 Options: `--mods <folder>` or song paths (Windows-style paths from Git Bash: `C:/…`, not `/c/…`), `--backup <dir>`,
 `--aliases <file>` / `--no-aliases` (default `<mods>/song-hash-aliases.json`), `--min-change <s>` (default 0.5: songs
 whose stored length is that close are left alone), `--ffmpeg <path>` (default: the editor's ffmpeg lookup,
-`resolveFfmpeg` in `src/songsterr/audio.js`).
+`resolveFfmpeg` in `src/audioTools/audioTools.js`).
 
 Songs received from friends (`Mods/Downloads`) are not refreshed: the game never changes them, and it ends every song
 with its longest decoded stem anyway.
