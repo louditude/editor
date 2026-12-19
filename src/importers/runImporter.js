@@ -56,9 +56,9 @@ export function runImporter({ importer, importId, file, language, edition, onPro
     const requests = new Set();
     const fetchFor = async ({ id, url, method, headers, body }) => {
       const name = `${run}/${id}`;
-      if (!net) return { error: errorText({ code: "importers.otherSite", params: { host: cleanText(url).slice(0, 100) } }) };
+      if (!net || !importer.manifest.internet) return { error: errorText({ code: "importers.noInternet", params: { host: cleanText(url).slice(0, 100) } }) };
       requests.add(name);
-      const result = await net.fetch({ id: name, hosts: [...importer.manifest.hosts], url, method, headers, body });
+      const result = await net.fetch({ id: name, url, method, headers, body });
       requests.delete(name);
       return result.ok ? { result: result.response } : { error: errorText(result) };
     };

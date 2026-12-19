@@ -30,18 +30,18 @@ export function chordKindOfType(type) {
  *
  * @param {object} score - alphaTab score, every track loaded
  * @param {Array<{ trackIndexes: number[], type: number }>} parts
- * @param {{ extraSources?: Array<object>, extraCapoByTrack?: Map<number, number> }} [options]
+ * @param {{ extraCapoByTrack?: Map<number, number> }} [options]
  * @returns {{ summary: object, scoreFile: File|null }} `scoreFile`: the score with the names (GP7), when it changed
  */
-export function applyImportChords(score, parts, { extraSources = [], extraCapoByTrack = null } = {}) {
+export function applyImportChords(score, parts, { extraCapoByTrack = null } = {}) {
   const targets = parts
     .map((part) => ({ trackIndexes: part.trackIndexes.filter(Number.isInteger), kind: chordKindOfType(part.type) }))
     .filter((target) => target.kind && target.trackIndexes.length);
-  if (!targets.length && !extraSources.length) {
+  if (!targets.length) {
     return { summary: emptySummary(), scoreFile: null };
   }
   try {
-    const summary = applySongChords(score, { targets, extraSources, extraCapoByTrack, detect: true });
+    const summary = applySongChords(score, { targets, extraCapoByTrack, detect: true });
     const scoreFile = summary.changed ? scoreToFile(score) : null;
     console.log('[chords] import', { written: summary.tab, shapes: summary.shape, detected: summary.detected, key: summary.key });
     return { summary, scoreFile };

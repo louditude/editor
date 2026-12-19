@@ -21,7 +21,7 @@
       "badAddress": "To nie wygląda na adres wtyczki importu.",
       "notFound": "Pod tym adresem nie ma wtyczki importu.",
       "unreachable": "{host} nie odpowiada. Sprawdź adres i połączenie.",
-      "otherSite": "Wtyczka próbowała połączyć się z {host}, choć nie podała tej strony przed instalacją.",
+      "noInternet": "Wtyczka próbowała połączyć się z {host}, choć przed instalacją nie podała, że korzysta z internetu.",
       "fullOnly": "{name} działa tylko w pełnej wersji.",
       "lightOnly": "{name} działa tylko w wersji Light.",
       "noAnswer": "Wtyczka się nie uruchomiła.",
@@ -41,7 +41,7 @@
       "failed": "yt-dlp zakończył działanie z kodem {code}. {detail}",
       "failedNoDetail": "yt-dlp zakończył działanie z kodem {code}.",
       "forbidden": "yt-dlp zakończył działanie z kodem {code}. {detail} Wygląda na błąd 403; spróbuj ponownie z plikami cookie przeglądarki (okno importu: Pliki cookie YouTube; CLI: --cookies firefox).",
-      "forbiddenNoDetail": "yt-dlp zakończył działanie z kodem {code}. Wygląda na błąd 403; spróbuj ponownie z plikami cookie przeglądarki (okno importu: Pliki cookie YouTube; CLI: --cookies firefox)."
+      "cookies": "Nie udało się odczytać logowania do YouTube z {browser}. Wybierz inną przeglądarkę lub żadną i spróbuj ponownie."
     },
     "stemEngine": {
       "gpuTooOld": "Karta {gpu} jest za stara do rozdzielania na GPU; używany jest CPU.",

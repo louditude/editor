@@ -2,8 +2,8 @@
 
 /**
  * The internet for importers (game ADR 0145), Full only: an importer's code has no network of its own, its fetch()
- * ends here. Only the sites its manifest names (shown to the player before installing), also after a redirect; https
- * only, so the certificate proves the name and an address inside the player's own network cannot answer for one.
+ * ends here. Any site, for an importer whose manifest says that it uses the internet (shown to the player before
+ * installing). Not the player's own network: https only, to a name and not to an IP address, also after a redirect.
  *
  * The requests use a session of their own, kept in memory: no cookies or logins of the player, nothing on disk.
  */
@@ -24,12 +24,15 @@ const OWN_HEADER = /^(?:accept-encoding|connection|content-length|cookie2?|date|
 /** @type {Map<string, Electron.ClientRequest>} */
 const running = new Map()
 
+/** A site's name: no IP address, no "localhost". */
+const SITE = /^(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]*$/
+
 /** @returns {URL | null} */
-function allowedUrl(address, hosts) {
+function allowedUrl(address) {
   try {
     const url = new URL(address)
     const plain = url.protocol === 'https:' && !url.port && !url.username && !url.password
-    return plain && hosts.includes(url.hostname) ? url : null
+    return plain && SITE.test(url.hostname) ? url : null
   } catch {
     return null
   }
@@ -40,29 +43,16 @@ function netError(code, message, params) {
   return Object.assign(new Error(message), { code: `importers.${code}`, params })
 }
 
-const hostOf = (address) => {
-  try {
-    return new URL(address).hostname || String(address).slice(0, 100)
-  } catch {
-    return String(address).slice(0, 100)
-  }
-}
-
-/** Why an address was refused: a site the player was not told about, or a mistake of the importer's author. */
-function refused(address, hosts) {
-  const host = hostOf(address)
-  if (hosts.includes(host)) return new Error(`Importers connect only over https on its usual port, not to ${String(address).slice(0, 200)}`)
-  return netError('otherSite', `The importer may not connect to ${host}`, { host })
-}
+const refused = (address) => new Error(`Importers connect only to https addresses of sites, not to ${String(address).slice(0, 200)}`)
 
 /**
- * @param {{ id: string, hosts: string[], url: string, method: string, headers: Array<[string, string]>, body: ArrayBuffer | null }} request
+ * @param {{ id: string, url: string, method: string, headers: Array<[string, string]>, body: ArrayBuffer | null }} request
  * @returns {Promise<{ status: number, headers: Array<[string, string]>, body: Uint8Array, url: string }>}
  */
-function request({ id, hosts, url, method, headers, body }) {
+function request({ id, url, method, headers, body }) {
   return new Promise((resolve, reject) => {
-    let address = allowedUrl(url, hosts)
-    if (!address) throw refused(url, hosts)
+    let address = allowedUrl(url)
+    if (!address) throw refused(url)
     if (!METHODS.has(method)) throw new Error(`The method ${method} is not supported`)
     if (body && body.byteLength > MAX_REQUEST_BYTES) throw new Error('The request is too big')
 
@@ -88,9 +78,9 @@ function request({ id, hosts, url, method, headers, body }) {
 
     for (const [name, value] of headers) if (!OWN_HEADER.test(name)) client.setHeader(name, value)
     client.on('redirect', (_status, _method, target) => {
-      const next = allowedUrl(target, hosts)
+      const next = allowedUrl(target)
       redirects += 1
-      if (!next) fail(refused(target, hosts))
+      if (!next) fail(refused(target))
       else if (redirects > MAX_REDIRECTS) fail(new Error(`${host} redirects too often`))
       else {
         address = next

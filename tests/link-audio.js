@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
+import { cookieBrowsers } from '../src/importers/videoLink.js';
 
 // Windows may hold a program's file for a while after it ended: each run clears what the one before left.
 const clear = (folder) => {
@@ -32,6 +33,13 @@ fs.writeFileSync(path.join(home, 'tool.cjs'), `
     // Blocks here: once these lines end, Node looks for its script, finds none and exits by itself.
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0);
   }
+  else if (args[0].endsWith('once_video0') && !fs.existsSync(${JSON.stringify(path.join(home, 'once'))})) {
+    fs.writeFileSync(${JSON.stringify(path.join(home, 'once'))}, '');
+    console.error('ERROR: unable to download video data: HTTP Error 403: Forbidden');
+    process.exit(1);
+  }
+  else if (args[0].endsWith('old_program') && args.includes('--js-runtimes')) { console.error('yt-dlp.exe: error: no such option: --js-runtimes'); process.exit(2); }
+  else if (args[0].endsWith('lock_video0')) { console.error('WARNING: HTTP Error 403\\nERROR: Could not copy Chrome cookie database. See https://github.com'); process.exit(1); }
   else if (args[0].endsWith('shut_video0')) { console.error('ERROR: [youtube] Sign in to confirm your age'); process.exit(1); }
   else {
     console.log('[download] Destination: x.webm');
@@ -63,6 +71,9 @@ const event = { sender: { isDestroyed: () => false, send: (_channel, step) => st
 const download = (request) => handlers['link-audio:download'](event, request);
 const calls = () => (fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n').map((line) => JSON.parse(line)) : []);
 
+assert.deepEqual(cookieBrowsers('Mozilla/5.0 (Windows NT 10.0; Win64; x64)'), ['Firefox']);
+assert.ok(cookieBrowsers('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)').includes('Safari'));
+
 try {
   assert.deepEqual(await handlers['link-audio:missing'](event), { ok: true, missing: [] });
 
@@ -82,6 +93,7 @@ try {
   const at = args.indexOf('--output');
   assert.deepEqual([...args.slice(0, at), ...args.slice(at + 2)], [
     '--extract-audio', '--audio-format', 'mp3', '--audio-quality', '0', '--no-playlist', '--no-part', '--ffmpeg-location', ffmpeg,
+    '--js-runtimes', `node:${process.execPath}`,
   ]);
   assert.equal(path.dirname(args[at + 1]), path.join(home, 'louditude-link-audio', 'abcdefghi-1'));
   assert.deepEqual(steps, [
@@ -94,6 +106,16 @@ try {
   const refused = await download({ id: '4', videoId: 'shut_video0', cookiesFromBrowser: 'firefox' });
   assert.deepEqual([refused.ok, refused.code], [false, 'ytDlp.forbidden']);
   assert.deepEqual(calls()[1].slice(calls()[1].indexOf('--cookies-from-browser')).slice(0, 2), ['--cookies-from-browser', 'firefox']);
+
+  // A login that cannot be read is named; a 403 in a warning is not the reason.
+  const locked = await download({ id: '6', videoId: 'lock_video0', cookiesFromBrowser: 'chrome' });
+  assert.deepEqual([locked.ok, locked.code, locked.params.browser], [false, 'ytDlp.cookies', 'Chrome']);
+  // A 403 is tried once more; a yt-dlp of the user's own without the engine's option still works.
+  for (const [videoId, runs] of [['once_video0', 2], ['old_program', 2]]) {
+    const before = calls().length;
+    assert.equal((await download({ id: '7', videoId })).ok, true, videoId);
+    assert.equal(calls().length - before, runs, videoId);
+  }
 
   // Cancel ends the program.
   const slow = download({ id: '5', videoId: 'slow_video0' });

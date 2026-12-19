@@ -36,7 +36,7 @@ export function getStemBridge() {
  * The internet for importers (electron/importer-net.cjs), null in a browser.
  *
  * @returns {null | {
- *   fetch: (request: { id: string, hosts: string[], url: string, method: string, headers: Array<[string, string]>, body: ArrayBuffer | null }) =>
+ *   fetch: (request: { id: string, url: string, method: string, headers: Array<[string, string]>, body: ArrayBuffer | null }) =>
  *     Promise<{ ok: boolean, response?: { status: number, headers: Array<[string, string]>, body: Uint8Array, url: string }, error?: string, code?: string, params?: object }>,
  *   cancel: (id: string) => void,
  * }}

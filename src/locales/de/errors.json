@@ -21,7 +21,7 @@
       "badAddress": "Das sieht nicht nach der Adresse eines Importers aus.",
       "notFound": "Unter dieser Adresse gibt es keinen Importer.",
       "unreachable": "{host} antwortet nicht. Prüfe die Adresse und deine Verbindung.",
-      "otherSite": "Der Importer wollte {host} erreichen, hat diese Seite aber vor der Installation nicht genannt.",
+      "noInternet": "Der Importer wollte {host} erreichen, hat aber vor der Installation nicht angegeben, dass er das Internet nutzt.",
       "fullOnly": "{name} funktioniert nur in der Full-Version.",
       "lightOnly": "{name} funktioniert nur in der Light-Version.",
       "noAnswer": "Der Importer ist nicht gestartet.",
@@ -41,7 +41,7 @@
       "failed": "yt-dlp wurde mit Code {code} beendet. {detail}",
       "failedNoDetail": "yt-dlp wurde mit Code {code} beendet.",
       "forbidden": "yt-dlp wurde mit Code {code} beendet. {detail} Sieht nach einem 403 aus; versuch es erneut mit Browser-Cookies (Import-Dialog: YouTube-Cookies; CLI: --cookies firefox).",
-      "forbiddenNoDetail": "yt-dlp wurde mit Code {code} beendet. Sieht nach einem 403 aus; versuch es erneut mit Browser-Cookies (Import-Dialog: YouTube-Cookies; CLI: --cookies firefox)."
+      "cookies": "Die YouTube-Anmeldung aus {browser} konnte nicht gelesen werden. Wähle einen anderen Browser oder keinen und versuche es erneut."
     },
     "stemEngine": {
       "gpuTooOld": "{gpu} ist zu alt für die Trennung auf der GPU; die CPU wird verwendet.",

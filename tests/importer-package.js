@@ -28,13 +28,14 @@ const manifest = (changes) => ({ ...MANIFEST, ...changes });
   for (const [changes, why] of [
     [{ id: 'Test' }, 'id'], [{ id: '../x.y' }, 'id with a path'], [{ version: '1.2' }, 'version'], [{ api: undefined }, 'api'],
     [{ editions: [] }, 'no edition'], [{ editions: ['full', 'other'] }, 'unknown edition'], [{ name: ' \u202e ' }, 'an invisible name'],
-    [{ editions: ['full'], hosts: ['*.example.com'] }, 'a wildcard host'], [{ editions: ['full'], hosts: ['localhost'] }, 'this computer'],
-    [{ editions: ['full'], hosts: ['127.0.0.1'] }, 'an IP address'], [{ editions: ['full'], hosts: ['example.com/a'] }, 'a path'],
-    [{ hosts: ['example.com'] }, 'hosts in the light edition'], [{ imports: [] }, 'no import'],
+    [{ editions: ['full'], internet: 'yes' }, 'internet as a text'], [{ internet: true }, 'the internet in the light edition'],
+    [{ imports: [] }, 'no import'],
     [{ imports: [{ id: 'a', title: 'A', extensions: ['.sngzip'] }] }, "the editor's own file"],
     [{ updates: ['http://example.com/x.json'] }, 'an update without https'], [{ updates: ['https://me:pw@example.com/'] }, 'a login'],
   ]) assert.throws(() => readManifest(manifest(changes)), failsWith('badManifest'), why);
   assert.throws(() => readManifest(manifest({ api: 2 })), failsWith('needsNewerEditor'));
+  const internet = (changes) => readManifest(manifest({ editions: ['full'], ...changes })).internet;
+  assert.deepEqual([internet({}), internet({ internet: true }), internet({ internet: false })], [false, true, false]);
   assert.ok(compareVersions('1.10.0', '1.9.9') > 0);
 }
 

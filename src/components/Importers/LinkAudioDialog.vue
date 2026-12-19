@@ -8,7 +8,10 @@
         <p>{{ $t("importers.link.asks", { name: request.importer }) }}</p>
         <p class="link-audio__address"><a :href="address" target="_blank" rel="noopener">{{ address }}</a></p>
         <p v-if="missing.length" class="link-audio__note">{{ $t("importers.link.installs", { programs: missing.join(" + ") }) }}</p>
-        <v-alert v-if="error" type="error" density="compact" class="my-3">{{ error }}</v-alert>
+        <v-alert v-if="error" type="error" density="compact" class="my-3">
+          {{ error }}
+          <div v-if="detail" class="link-audio__detail">{{ detail }}</div>
+        </v-alert>
 
         <template v-if="busy">
           <p class="link-audio__note">{{ status }}</p>
@@ -40,16 +43,16 @@
 import AdvancedSection from "@/components/AdvancedSection.vue";
 import { errorText } from "@/i18n/errors";
 import { linkAudio } from "@/importers/linkAudio";
-import { videoAddress } from "@/importers/videoLink";
+import { cookieBrowsers, videoAddress } from "@/importers/videoLink";
 import { getLinkAudioBridge } from "@/platform/electronShell";
 
-/** yt-dlp's names; Firefox first: the others' cookies often cannot be read on Windows. Names of products, not translated. */
-const BROWSERS = ["Firefox", "Chrome", "Edge", "Brave", "Opera", "Vivaldi", "Chromium", "Safari"];
+const BROWSERS = cookieBrowsers(window.navigator.userAgent).map((title) => ({ value: title.toLowerCase(), title }));
 const COOKIES_KEY = "louditude-editor.link-audio.cookies";
 
 function savedCookies() {
   try {
-    return window.localStorage.getItem(COOKIES_KEY) || "";
+    const saved = window.localStorage.getItem(COOKIES_KEY);
+    return BROWSERS.some(({ value }) => value === saved) ? saved : "";
   } catch {
     return "";
   }
@@ -69,6 +72,8 @@ export default {
       status: "",
       percent: null,
       error: "",
+      /** yt-dlp's own words, for someone who reports the problem. */
+      detail: "",
     };
   },
   computed: {
@@ -79,7 +84,7 @@ export default {
       return videoAddress(this.request.videoId);
     },
     cookieItems() {
-      return [{ value: "", title: this.$t("importers.link.cookiesNone") }, ...BROWSERS.map((title) => ({ value: title.toLowerCase(), title }))];
+      return [{ value: "", title: this.$t("importers.link.cookiesNone") }, ...BROWSERS];
     },
   },
   watch: {
@@ -87,7 +92,7 @@ export default {
       immediate: true,
       async handler(request) {
         this.stop();
-        Object.assign(this, { missing: [], busy: false, error: "" });
+        Object.assign(this, { missing: [], busy: false, error: "", detail: "" });
         if (!request) return;
         const result = await getLinkAudioBridge().missing();
         if (this.request === request) this.missing = result.missing || [];
@@ -117,7 +122,7 @@ export default {
       const bridge = getLinkAudioBridge();
       const id = String((downloads += 1));
       this.downloadId = id;
-      Object.assign(this, { busy: true, error: "", percent: null, status: this.$t("importers.link.progress.downloading") });
+      Object.assign(this, { busy: true, error: "", detail: "", percent: null, status: this.$t("importers.link.progress.downloading") });
       try {
         window.localStorage.setItem(COOKIES_KEY, this.cookies);
       } catch {
@@ -142,8 +147,9 @@ export default {
       if (result.ok) request.answer(result.mp3);
       else {
         console.warn("[importers] no sound from the link", result.error);
-        // yt-dlp's own words help nobody when YouTube wants a login; the setting below does.
-        this.error = /^ytDlp\.forbidden/.test(result.code) ? this.$t("importers.link.refused") : errorText(result);
+        const refused = result.code === "ytDlp.forbidden";
+        this.error = refused ? this.$t("importers.link.refused") : errorText(result);
+        this.detail = refused ? result.params.detail : "";
         // A failed download may have installed the programs already.
         this.missing = (await bridge.missing()).missing || [];
       }
@@ -156,5 +162,8 @@ export default {
 .link-audio__title { white-space: normal; }
 .link-audio__address { margin: 6px 0 12px; overflow-wrap: anywhere; }
 .link-audio__address a { color: var(--lt-text); }
+.link-audio__detail { margin-top: 8px; font-size: 13px; opacity: 0.75; overflow-wrap: anywhere; }
+/* Vuetify sets hints in one tight line; this one is two. */
+.link-audio :deep(.v-messages__message) { line-height: 1.35; }
 .link-audio__note { margin-bottom: 8px; font-size: 14px; color: var(--lt-text-dim); }
 </style>

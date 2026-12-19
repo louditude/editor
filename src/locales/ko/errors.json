@@ -21,7 +21,7 @@
       "badAddress": "가져오기 플러그인의 주소가 아닌 것 같습니다.",
       "notFound": "이 주소에는 가져오기 플러그인이 없습니다.",
       "unreachable": "{host} 서버가 응답하지 않습니다. 주소와 인터넷 연결을 확인하세요.",
-      "otherSite": "플러그인이 설치 전에 밝히지 않은 사이트 {host}에 연결하려고 했습니다.",
+      "noInternet": "플러그인이 {host}에 연결하려고 했지만, 설치 전에 인터넷을 사용한다고 밝히지 않았습니다.",
       "fullOnly": "{name} 플러그인은 Full 버전에서만 작동합니다.",
       "lightOnly": "{name} 플러그인은 Light 버전에서만 작동합니다.",
       "noAnswer": "플러그인이 시작되지 않았습니다.",
@@ -41,7 +41,7 @@
       "failed": "yt-dlp 종료 코드 {code}. {detail}",
       "failedNoDetail": "yt-dlp 종료 코드 {code}.",
       "forbidden": "yt-dlp 종료 코드 {code}. {detail} 403 오류로 보입니다: 브라우저 쿠키로 다시 시도하세요 (가져오기 창: YouTube 쿠키, CLI: --cookies firefox).",
-      "forbiddenNoDetail": "yt-dlp 종료 코드 {code}. 403 오류로 보입니다: 브라우저 쿠키로 다시 시도하세요 (가져오기 창: YouTube 쿠키, CLI: --cookies firefox)."
+      "cookies": "{browser}에서 YouTube 로그인을 읽지 못했습니다. 다른 브라우저나 '없음'을 선택하고 다시 시도하세요."
     },
     "stemEngine": {
       "gpuTooOld": "{gpu}: GPU로 분리하기에는 너무 오래되어 CPU를 사용합니다.",

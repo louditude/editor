@@ -21,7 +21,7 @@
       "badAddress": "Cela ne ressemble pas à l’adresse d’un module d’import.",
       "notFound": "Il n’y a pas de module d’import à cette adresse.",
       "unreachable": "{host} ne répond pas. Vérifiez l’adresse et votre connexion.",
-      "otherSite": "Le module a tenté de joindre {host}, un site qu’il n’avait pas indiqué avant l’installation.",
+      "noInternet": "Le module a tenté de joindre {host}, mais il n’avait pas indiqué avant l’installation qu’il utilise Internet.",
       "fullOnly": "{name} ne fonctionne que dans la version Full.",
       "lightOnly": "{name} ne fonctionne que dans la version Light.",
       "noAnswer": "Le module n’a pas démarré.",
@@ -41,7 +41,7 @@
       "failed": "yt-dlp s’est arrêté avec le code {code}. {detail}",
       "failedNoDetail": "yt-dlp s’est arrêté avec le code {code}.",
       "forbidden": "yt-dlp s’est arrêté avec le code {code}. {detail} Probablement une erreur 403 ; réessayez avec les cookies du navigateur (fenêtre d’import : Cookies YouTube ; CLI : --cookies firefox).",
-      "forbiddenNoDetail": "yt-dlp s’est arrêté avec le code {code}. Probablement une erreur 403 ; réessayez avec les cookies du navigateur (fenêtre d’import : Cookies YouTube ; CLI : --cookies firefox)."
+      "cookies": "Impossible de lire la connexion YouTube de {browser}. Choisissez un autre navigateur ou aucun, puis réessayez."
     },
     "stemEngine": {
       "gpuTooOld": "{gpu} est trop ancien pour la séparation sur GPU ; le CPU est utilisé.",

@@ -23,4 +23,15 @@ export function videoIdOf(link) {
   return VIDEO_ID.test(id || "") ? id : null;
 }
 
+/**
+ * The browsers the player may take a YouTube login from. On Windows only Firefox lets another program read it: Chromium
+ * browsers lock their cookies and encrypt them for themselves since 2024 (yt-dlp issue 7271), running or closed.
+ * @param {string} userAgent - navigator.userAgent
+ * @returns {string[]} names of products, not translated; yt-dlp wants them in small letters
+ */
+export function cookieBrowsers(userAgent) {
+  if (/Windows/.test(userAgent)) return ["Firefox"];
+  return ["Firefox", "Chrome", "Edge", "Brave", "Opera", "Vivaldi", "Chromium", ...(/Mac OS X/.test(userAgent) ? ["Safari"] : [])];
+}
+
 export const videoAddress = (videoId) => `https://www.youtube.com/watch?v=${videoId}`;

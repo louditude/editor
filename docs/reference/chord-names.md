@@ -23,7 +23,7 @@ related:
   - flows/import-notation.md
   - flows/piano-from-guitar.md
   - architecture/sheet-render.md
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Chord Names
@@ -37,7 +37,7 @@ Owner request (game `T-299`, 2026-11-06): Songsterr's chord symbols were dropped
 ## Where names come from
 
 1. **Written by people.** Any chord name on a beat of any track of the song:
-   - Songsterr `beat.chord.text` (the vendored converter keeps it since 2026-11-06, local change 5 in `src/songsterr/vendor/README.md`), from the imported tracks and from the tracks that were not imported (`fetchChordSources` in `src/songsterr/convert.js`);
+   - Songsterr `beat.chord.text` (the vendored converter keeps it since 2026-11-06, local change 5 in `src/songsterr/vendor/README.md`), from the imported tracks and from the tracks that were not imported: they go into the score behind the imported ones (`fetchOtherTracks`, `buildGp7` in `src/songsterr/convert.js`, since 2026-12-19; before, as lists of notes beside it), so **Find chords** hears them later too;
    - Guitar Pro / MusicXML chord symbols;
    - PSARC chord templates (Rocksmith names its shapes).
    `parseChordSymbol` (`chordSymbols.js`) reads the first word and accepts only a chord: a root, a known suffix and an optional `/bass`; "Chorus" or "Riff A" are not chords. "N.C." is kept as no chord. Rocksmith's own spellings are read since 2026-11-09: `Maj` (`EbMaj7`, `CMaj` = C, `FMajb5`), a left-out tone in brackets (`EMaj7(no 3)`, `C/E(no 5)`, spaces inside brackets ignored), and `maj7(#11)` without an implied ninth. Before that, every `Maj` name was dropped, and Kiss Me's `Eb | EbMaj7 | Eb7 | EbMaj7` showed as `Eb | Eb | Eb7 | Eb7`. Our spelling of these is `Ebmaj7`, `C(no5)/E`.
@@ -117,7 +117,7 @@ Kiss Me (capo 3) now reads `Eb | Ebmaj7 | Eb7 | Ebmaj7`, in the intro and in the
 
 | Entry | Targets | Notes |
 |---|---|---|
-| Songsterr importer (`chordSources` of the song draft); CLI, `extractArrangements` | guitar and keys parts | Uses the other tracks' names and notes (`chordSources`, `fromBarRelativeSources`). Songsterr frets are relative to the capo, so the part's capo goes in `extraCapoByTrack`. The project score becomes the GP7 with the names |
+| Songsterr importer; CLI, `extractArrangements` | guitar and keys parts | The score holds the song's other tracks too. Songsterr frets are relative to the capo: a part's capo goes in `extraCapoByTrack`, the other tracks have theirs in the score. The project score becomes the GP7 with the names |
 | CDLC importer, any other importer | every guitar / keys arrangement | Same; `score.gp` replaces `score.gp5` when names changed |
 | Import part (GP / MusicXML) | the imported track | All tracks are loaded for the pass. The part's notes and sheets get the names; the score file stays the author's |
 | Generate piano part | the new piano track | The guitar's written names are moved to the piano (concert) |

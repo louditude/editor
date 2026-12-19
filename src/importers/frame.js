@@ -185,7 +185,7 @@ async function decodeAudio(file, { sampleRate = 44100 } = {}) {
 /** The sound of a YouTube video as a file, null when the player does not want it: the editor asks and downloads. */
 const audioFromLink = (link) => request("link-audio", { link: String(link) });
 
-/** As on a page, for the sites in the manifest's "hosts": no cookies, the answer comes as a whole. */
+/** As on a page, for an importer with "internet" in its manifest: no cookies, the answer comes as a whole. */
 self.fetch = async (input, init) => {
   const asked = new Request(input, init);
   asked.signal.throwIfAborted();

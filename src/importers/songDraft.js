@@ -22,7 +22,7 @@ export const PART_TYPES = Object.freeze({
 /** Score files alphaTab reads, by extension. */
 const SCORE_NAME = /\.(gp|gp3|gp4|gp5|gpx|xml|musicxml|mxl|atex)$/i;
 const MB = 1024 * 1024;
-const LIMITS = Object.freeze({ audios: 24, audioBytes: 1024 * MB, dataChars: 32 * MB, scoreBytes: 64 * MB, coverBytes: 32 * MB, parts: 32, bars: 5000, presets: 400, lyrics: 8, chordSources: 64 });
+const LIMITS = Object.freeze({ audios: 24, audioBytes: 1024 * MB, dataChars: 32 * MB, scoreBytes: 64 * MB, coverBytes: 32 * MB, parts: 32, bars: 5000, presets: 400, lyrics: 8 });
 
 function bad(detail) {
   return importerError("badSong", `The importer returned a song the editor cannot use: ${detail}`, { detail });
@@ -135,7 +135,6 @@ export function readSongDraft(raw) {
     barStarts,
     a4: Number.isFinite(a4) && a4 >= 380 && a4 <= 500 ? a4 : 440,
     lyrics: plain(list(raw.lyrics, "lyrics", LIMITS.lyrics), "lyrics"),
-    chordSources: plain(list(raw.chordSources, "chordSources", LIMITS.chordSources), "chordSources"),
     findAlbum: raw.findAlbum === true,
   };
 }

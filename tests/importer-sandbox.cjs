@@ -85,7 +85,7 @@ const SERVICE = () => {
       return song
     }
     const tries = {}
-    for (const url of ['https://elsewhere.example/', 'http://api.songs.example/', 'https://api.songs.example:8443/', 'https://api.songs.example/away']) {
+    for (const url of ['https://elsewhere.example/', 'http://api.songs.example/', 'https://api.songs.example:8443/', 'https://api.songs.example/away', 'https://127.0.0.1/', 'https://[::1]/', 'https://localhost/', 'https://api.songs.example/home']) {
       try { tries[url] = (await fetch(url)).status } catch (error) { tries[url] = error.message }
     }
     const stopped = await fetch('https://api.songs.example/slow', { signal: AbortSignal.timeout(300) }).then(() => 'answered', (error) => error.name)
@@ -148,6 +148,7 @@ function answer(request) {
     case '/song/7': return send(JSON.stringify({ title: 'Invented Song', artist: 'Nobody', parts: ['Lead', 'Low'], coverUrl: 'https://api.songs.example/cover' }), { headers: { 'Content-Type': 'application/json', 'Set-Cookie': 'login=1; Path=/' } })
     case '/cover': return send(null, { status: 302, headers: { Location: 'https://cdn.songs.example/cover.png' } })
     case '/away': return send(null, { status: 302, headers: { Location: 'https://elsewhere.example/taken' } })
+    case '/home': return send(null, { status: 302, headers: { Location: 'https://192.168.1.1/' } })
     case '/slow': return new Promise((resolve) => { setTimeout(() => resolve(send('late')), 4000) })
     default: return send('', { status: 404 })
   }
@@ -188,7 +189,7 @@ async function main() {
     ipcMain.handle('link-audio:download', async (event, request) => {
       links.push(request)
       event.sender.send('link-audio:progress', { id: request.id, code: 'downloading', percent: 40 })
-      if (links.length === 1) return { ok: false, error: 'x', code: 'ytDlp.forbiddenNoDetail', params: { code: 1 } }
+      if (links.length === 1) return { ok: false, error: 'x', code: 'ytDlp.forbidden', params: { code: 1, detail: 'ERROR: HTTP Error 403' } }
       if (links.length === 2) return new Promise((resolve) => { ipcMain.once('link-audio:cancel', (_event, id) => resolve(id === request.id && { ok: false, cancelled: true })) })
       return { ok: true, mp3: new Uint8Array(12) }
     })
@@ -292,13 +293,13 @@ async function main() {
   if (desktop) {
     const { updates, ...facts } = manifest
     const service = packImporter({
-      manifest: { ...facts, id: 'louditude.service', name: 'Service Import', editions: ['full'], hosts: ['api.songs.example', 'cdn.songs.example'], imports: [{ id: 'song', title: 'Song service' }] },
+      manifest: { ...facts, id: 'louditude.service', name: 'Service Import', editions: ['full'], internet: true, imports: [{ id: 'song', title: 'Song service' }] },
       code: `(${SERVICE})()`, privateKey,
     })
     const type = (text) => page(`const input = document.querySelector('.importer-window input'); input.focus(); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, ${JSON.stringify(text)}); input.dispatchEvent(new Event('input', { bubbles: true }))`)
     await drop('.import-hub', 'service.ltimporter', service)
-    await waitFor('the sites', "return /only to these sites: api\\.songs\\.example, cdn\\.songs\\.example/.test(document.querySelector('.import-hub').innerText)")
-    await shot('7-sites')
+    await waitFor('the internet', "return /can connect to the internet/.test(document.querySelector('.import-hub').innerText)")
+    await shot('7-internet')
     await click('Install')
     await click('Song service')
     await waitFor('its window', "return document.querySelector('.importer-window input')")
@@ -308,7 +309,7 @@ async function main() {
     assert.deepEqual(tried.sound.slice(0, 3), [8, 1, '0.27'], 'the editor decodes a recording for it')
     assert.match(tried.sound[3], /cannot decode/)
     assert.match(tried.link, /not a YouTube video/, 'only a link to a video gets as far as the question')
-    for (const [address, answer] of Object.entries({ 'https://elsewhere.example/': /tried to reach elsewhere\.example/, 'http://api.songs.example/': /only over https/, 'https://api.songs.example:8443/': /only over https/, 'https://api.songs.example/away': /tried to reach elsewhere\.example/ })) {
+    for (const [address, answer] of Object.entries({ 'https://elsewhere.example/': /^200$/, 'http://api.songs.example/': /only to https/, 'https://api.songs.example:8443/': /only to https/, 'https://api.songs.example/away': /^200$/, 'https://127.0.0.1/': /only to https/, 'https://[::1]/': /only to https/, 'https://localhost/': /only to https/, 'https://api.songs.example/home': /only to https[^]*192\.168\.1\.1/ })) {
       assert.match(String(tried[address]), answer, address)
     }
     await type('8')
@@ -342,7 +343,7 @@ async function main() {
     await waitFor('the answer No', "return /Sound: not wanted/.test(document.querySelector('.importer-window').innerText)")
     await askForSound()
     await answer('Download')
-    await waitFor('the reason and the login setting', `const n = ${question}; return /YouTube did not give the sound/.test(n?.innerText || '') && n.querySelector('.v-select')?.offsetParent && !/yt-dlp is needed/.test(n.innerText)`)
+    await waitFor('the reason and the login setting', `const n = ${question}; return /YouTube did not give the sound[^]*HTTP Error 403/.test(n?.innerText || '') && n.querySelector('.v-select')?.offsetParent && !/yt-dlp is needed/.test(n.innerText)`)
     await shot('9-link-refused')
     await answer('Try again')
     await waitFor('the download', `return /Downloading the sound/.test(${question}?.innerText || '')`)
@@ -362,8 +363,8 @@ async function main() {
     await waitFor('the stem split', "return /no engine in this test/i.test(document.body.innerText)")
     assert.deepEqual(splits, [[128044, 'wav']], 'the stem split starts with the recording')
     const addresses = asked.map((entry) => entry.address)
-    assert.ok(addresses.includes('cdn.songs.example/cover.png'), 'a redirect to a named site is followed')
-    assert.ok(!addresses.some((address) => address.startsWith('elsewhere')), 'nothing went to a site it did not name')
+    assert.ok(addresses.includes('cdn.songs.example/cover.png'), 'a redirect is followed')
+    assert.ok(!addresses.some((address) => /^(localhost|\[|\d)/.test(address)), "nothing went to the player's own network")
     assert.deepEqual(asked.filter((entry) => entry.cookie), [], 'no cookies')
     assert.deepEqual(asked.filter((entry) => entry.address.includes('/song/')).map((entry) => [entry.agent, entry.tool]), [['Importer Test', 'test'], ['Importer Test', 'test']])
   }

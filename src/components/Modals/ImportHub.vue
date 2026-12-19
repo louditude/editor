@@ -32,7 +32,7 @@
           {{ candidate.address ? $t("importers.source", { address: candidate.address }) : $t("importers.sourceFile") }}
           <template v-if="updateHosts"><br />{{ $t("importers.updatesFrom", { hosts: updateHosts }) }}</template>
         </p>
-        <p class="import-hub__facts">{{ hosts ? $t("importers.connects", { hosts }) : $t("importers.sandbox") }}</p>
+        <p class="import-hub__facts">{{ candidate.package.manifest.internet ? $t("importers.connects") : $t("importers.sandbox") }}</p>
         <p v-if="candidate.change === 'same'">{{ $t("importers.sameVersion") }}</p>
         <p v-else>{{ $t("importers.trust") }}</p>
         <v-alert v-if="error" type="error" density="compact">{{ error }}</v-alert>
@@ -156,10 +156,6 @@ export default {
   computed: {
     imports() {
       return this.file ? importsForFile(this.file.name) : this.state.items.length ? installedImports() : [];
-    },
-    /** The sites the importer asked about may connect to, "" = none. */
-    hosts() {
-      return this.candidate.package.manifest.hosts.join(", ");
     },
     updateHosts() {
       const places = updatePlaces({ manifest: this.candidate.package.manifest, address: this.candidate.address });

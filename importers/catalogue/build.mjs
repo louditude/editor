@@ -48,7 +48,8 @@ const panels = readJson(path.join(here, 'catalogue.json')).map(({ importer, abou
   return panel({ ...manifest, about, repository });
 });
 const html = fs.readFileSync(path.join(here, 'index.html'), 'utf8').replace('{{importers}}', () => panels.join('\n'));
-const banned = BANNED_IN_RELEASE_TEXT.exec(html);
+// Only here may an importer carry the name of what it reads (owner, 2026-12-19); the editor's own texts still may not.
+const banned = BANNED_IN_RELEASE_TEXT.exec(html.replace(/songsterr/gi, ''));
 if (banned) throw new Error(`the catalogue names "${banned[1]}" (game ADR 0117)`);
 fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.cpSync(path.join(root, 'landing/assets'), path.join(out, 'assets'), { recursive: true });

@@ -21,7 +21,7 @@
       "badAddress": "インポーターのアドレスではないようです。",
       "notFound": "このアドレスにインポーターはありません。",
       "unreachable": "{host} が応答しません。アドレスと接続を確認してください。",
-      "otherSite": "インポーターが、インストール前に示していなかったサイト {host} に接続しようとしました。",
+      "noInternet": "インポーターが {host} に接続しようとしましたが、インターネットを使うことをインストール前に示していませんでした。",
       "fullOnly": "{name} はフルバージョンでのみ動作します。",
       "lightOnly": "{name} は Light バージョンでのみ動作します。",
       "noAnswer": "インポーターが起動しませんでした。",
@@ -41,7 +41,7 @@
       "failed": "yt-dlp はコード {code} で終了しました。 {detail}",
       "failedNoDetail": "yt-dlp はコード {code} で終了しました。",
       "forbidden": "yt-dlp はコード {code} で終了しました。 {detail} 403 のように見えます。ブラウザの Cookie を使用して再試行します (インポート ダイアログ: YouTube Cookie、CLI: --cookies Firefox)。",
-      "forbiddenNoDetail": "yt-dlp はコード {code} で終了しました。 403 のように見えます。ブラウザの Cookie を使用して再試行します (インポート ダイアログ: YouTube Cookie、CLI: --cookies Firefox)。"
+      "cookies": "{browser} から YouTube のログイン情報を読み取れませんでした。別のブラウザーか「なし」を選んで、もう一度試してください。"
     },
     "stemEngine": {
       "gpuTooOld": "{gpu} は GPU を分離するには古すぎます。 CPU が使用されます。",

@@ -21,7 +21,7 @@
       "badAddress": "這不像是匯入外掛的網址。",
       "notFound": "此網址沒有匯入外掛。",
       "unreachable": "{host} 沒有回應。請檢查網址和您的網路連線。",
-      "otherSite": "外掛試圖連線到 {host}，但安裝前並未說明該網站。",
+      "noInternet": "外掛試圖連線到 {host}，但安裝前並未說明它會使用網際網路。",
       "fullOnly": "{name} 僅適用於 Full 版。",
       "lightOnly": "{name} 僅適用於 Light 版。",
       "noAnswer": "外掛未能啟動。",
@@ -41,7 +41,7 @@
       "failed": "yt-dlp 已結束，結束代碼 {code}。{detail}",
       "failedNoDetail": "yt-dlp 已結束，結束代碼 {code}。",
       "forbidden": "yt-dlp 已結束，結束代碼 {code}。{detail} 看起來是 403 錯誤；請使用瀏覽器 Cookie 重試（匯入對話方塊：YouTube Cookie；CLI：--cookies firefox）。",
-      "forbiddenNoDetail": "yt-dlp 已結束，結束代碼 {code}。看起來是 403 錯誤；請使用瀏覽器 Cookie 重試（匯入對話方塊：YouTube Cookie；CLI：--cookies firefox）。"
+      "cookies": "無法從 {browser} 讀取 YouTube 登入資訊。請選擇其他瀏覽器或「無」，然後再試一次。"
     },
     "stemEngine": {
       "gpuTooOld": "{gpu} 太舊，無法用 GPU 分離；改用 CPU。",

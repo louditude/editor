@@ -24,7 +24,6 @@ export const EDITIONS = Object.freeze(["full", "light"]);
 
 const ID = /^[a-z0-9]+(?:[.-][a-z0-9]+)+$/;
 const VERSION = /^(\d{1,5})\.(\d{1,5})\.(\d{1,5})$/;
-const HOST = /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
 const FILE_EXTENSION = /^\.[a-z0-9]{1,12}$/;
 /** Files the editor opens itself: an importer may not take them over. */
 const OWN_EXTENSIONS = Object.freeze([".sngzip", PACKAGE_EXTENSION]);
@@ -107,10 +106,10 @@ export function readManifest(source) {
     throw badManifest("editions must be full, light or both");
   }
 
-  const hosts = [...new Set(list(raw.hosts, "hosts", 20).map((host) => String(host).toLowerCase()))];
-  for (const host of hosts) if (!HOST.test(host)) throw badManifest(`${text(host, "host", { max: 260 })} is not a host name`);
+  if (![undefined, true, false].includes(raw.internet)) throw badManifest("internet must be true or false");
+  const internet = raw.internet === true;
   // The browser decides what a web page may read, so only the desktop app can keep this promise.
-  if (hosts.length && editions.includes("light")) throw badManifest("an importer with hosts runs in the full edition only");
+  if (internet && editions.includes("light")) throw badManifest("an importer that uses the internet runs in the full edition only");
 
   const seen = new Set();
   const imports = list(raw.imports, "imports", 12).map((entry, index) => {
@@ -148,7 +147,7 @@ export function readManifest(source) {
     author: text(raw.author, "author", { max: 60, required: true }),
     description: text(raw.description, "description", { max: 300 }),
     editions,
-    hosts,
+    internet,
     imports,
     updates,
   };

@@ -21,7 +21,7 @@
       "badAddress": "Bu, bir içe aktarma eklentisinin adresine benzemiyor.",
       "notFound": "Bu adreste içe aktarma eklentisi yok.",
       "unreachable": "{host} yanıt vermiyor. Adresi ve bağlantınızı kontrol edin.",
-      "otherSite": "Eklenti, kurulumdan önce belirtmediği {host} sitesine bağlanmaya çalıştı.",
+      "noInternet": "Eklenti {host} sitesine bağlanmaya çalıştı, ancak kurulumdan önce internet kullandığını belirtmedi.",
       "fullOnly": "{name} yalnızca tam sürümde çalışır.",
       "lightOnly": "{name} yalnızca Light sürümünde çalışır.",
       "noAnswer": "Eklenti başlamadı.",
@@ -41,7 +41,7 @@
       "failed": "yt-dlp {code} koduyla çıktı. {detail}",
       "failedNoDetail": "yt-dlp {code} koduyla çıktı.",
       "forbidden": "yt-dlp {code} koduyla çıktı. {detail} 403 hatasına benziyor; tarayıcı çerezleriyle yeniden deneyin (içe aktarma penceresi: YouTube çerezleri; CLI: --cookies firefox).",
-      "forbiddenNoDetail": "yt-dlp {code} koduyla çıktı. 403 hatasına benziyor; tarayıcı çerezleriyle yeniden deneyin (içe aktarma penceresi: YouTube çerezleri; CLI: --cookies firefox)."
+      "cookies": "{browser} tarayıcısındaki YouTube oturumu okunamadı. Başka bir tarayıcı seçin ya da hiçbirini seçmeyin ve tekrar deneyin."
     },
     "stemEngine": {
       "gpuTooOld": "{gpu} ekran kartı GPU ile ayırma için çok eski; CPU kullanılıyor.",

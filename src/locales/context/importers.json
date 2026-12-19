@@ -13,7 +13,7 @@
     "olderTitle": "The package is older than the installed version. {name} {version} = \"ABC Import 1.0.0\".",
     "source": "Where the importer comes from, a web address.",
     "sandbox": "What an importer can reach, shown before installing. \"It\" = the importer.",
-    "connects": "As \"sandbox\", for an importer that uses the internet (desktop app). {hosts} = web hosts (\"www.example.com, cdn.example.com\").",
+    "connects": "As \"sandbox\", for an importer that uses the internet (desktop app).",
     "starting": "Status line while an importer starts. {name} = the importer.",
     "author": "Before installing: the name the author gave; nobody checked it.",
     "description": "Before installing: the importer's own description, quoted.",

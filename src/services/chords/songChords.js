@@ -23,7 +23,6 @@ import {
   CHORD_ID_DETECTED,
   CHORD_ID_TAB,
   TICKS_PER_WHOLE,
-  fromBarRelativeSources,
   isDetectedChordId,
   isOwnChordId,
   scoreBars,
@@ -157,7 +156,7 @@ function withShapeMarks(source, marks, unread, starts, endTick) {
  * The song's chord timeline in concert pitch.
  *
  * @param {object} score - alphaTab score
- * @param {Array<object>} sources - scoreChordSources() (+ fromBarRelativeSources())
+ * @param {Array<object>} sources - scoreChordSources()
  * @param {{ detect?: boolean }} [options] - false: written names only
  * @returns {{ entries: Array<{ tick: number, chord: object, source: 'tab'|'detected', written: { text: string, frame: number }|null }>, key: { tonic: number, minor: boolean }|null }}
  */
@@ -433,21 +432,19 @@ export function writeChordTimeline(score, timeline, targets) {
 }
 
 /**
- * The whole chord pass on a loaded score: reads every track (plus `extraSources`, the Songsterr tracks
- * that were not imported), builds the timeline and writes the parts' tracks.
+ * The whole chord pass on a loaded score: reads every track, also those no part plays,
+ * builds the timeline and writes the parts' tracks.
  *
  * @param {object} score - alphaTab score (finished)
  * @param {object} options
  * @param {Array<{ trackIndexes: number[], kind: 'guitar'|'piano' }>} options.targets - parts that show chords
- * @param {Array<object>} [options.extraSources] - toBarRelativeSources() of other tracks
  * @param {Map<number, number>|object} [options.extraCapoByTrack] - capo the file's pitches lack, by track
  * @param {boolean} [options.detect] - fill the open stretches with chords found from the notes
  * @returns {{ tab: number, shape: number, detected: number, detectedNames: string[], written: number[], changed: boolean, key: object|null }}
  */
-export function applySongChords(score, { targets, extraSources = [], extraCapoByTrack = null, detect = true }) {
+export function applySongChords(score, { targets, extraCapoByTrack = null, detect = true }) {
   const sources = scoreChordSources(score, { extraCapoByTrack });
-  const extra = fromBarRelativeSources(extraSources, score);
-  const timeline = buildChordTimeline(score, sources.concat(extra), { detect });
+  const timeline = buildChordTimeline(score, sources, { detect });
 
   const before = targets.reduce(
     (sum, target) =>

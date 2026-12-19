@@ -26,6 +26,7 @@
     "lint": "vue-cli-service lint",
     "check:i18n": "node tools/i18n/check-locales.mjs",
     "test:updater": "node scripts/test-updater.mjs",
+    "test:editor-host": "node scripts/test-editor-host.mjs",
     "test:stems": "node scripts/test-stem-engine.mjs",
     "test:ffmpeg": "node tests/bundled-ffmpeg.js",
     "test:guitar-split": "node scripts/test-guitar-split.mjs",

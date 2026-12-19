@@ -21,7 +21,7 @@
       "badAddress": "Non sembra l’indirizzo di un modulo di importazione.",
       "notFound": "A questo indirizzo non c’è nessun modulo.",
       "unreachable": "{host} non risponde. Controlla l’indirizzo e la connessione.",
-      "otherSite": "Il modulo ha provato a collegarsi a {host}, un sito che non aveva indicato prima dell'installazione.",
+      "noInternet": "Il modulo ha provato a collegarsi a {host}, ma prima dell'installazione non aveva indicato che usa Internet.",
       "fullOnly": "{name} funziona solo nella versione Full.",
       "lightOnly": "{name} funziona solo nella versione Light.",
       "noAnswer": "Il modulo non si è avviato.",
@@ -41,7 +41,7 @@
       "failed": "yt-dlp è terminato con il codice {code}. {detail}",
       "failedNoDetail": "yt-dlp è terminato con il codice {code}.",
       "forbidden": "yt-dlp è terminato con il codice {code}. {detail} Sembra un errore 403: riprova con i cookie del browser (finestra di importazione: cookie di YouTube; CLI: --cookies firefox).",
-      "forbiddenNoDetail": "yt-dlp è terminato con il codice {code}. Sembra un errore 403: riprova con i cookie del browser (finestra di importazione: cookie di YouTube; CLI: --cookies firefox)."
+      "cookies": "Impossibile leggere l’accesso a YouTube da {browser}. Scegli un altro browser o nessuno e riprova."
     },
     "stemEngine": {
       "gpuTooOld": "La GPU {gpu} è troppo vecchia per la separazione: viene usata la CPU.",

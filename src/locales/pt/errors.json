@@ -21,7 +21,7 @@
       "badAddress": "Isto não parece o endereço de um importador.",
       "notFound": "Não há nenhum importador neste endereço.",
       "unreachable": "{host} não responde. Verifique o endereço e sua conexão.",
-      "otherSite": "O importador tentou acessar {host}, um site que não informou antes da instalação.",
+      "noInternet": "O importador tentou acessar {host}, mas não informou antes da instalação que usa a internet.",
       "fullOnly": "{name} funciona somente na versão completa.",
       "lightOnly": "{name} funciona somente na versão Light.",
       "noAnswer": "O importador não iniciou.",
@@ -41,7 +41,7 @@
       "failed": "yt-dlp saiu com o código {code}. {detail}",
       "failedNoDetail": "yt-dlp saiu com o código {code}.",
       "forbidden": "yt-dlp saiu com o código {code}. {detail} Parece um 403; tente novamente com cookies do navegador (caixa de diálogo de importação: cookies do YouTube; CLI: --cookies firefox).",
-      "forbiddenNoDetail": "yt-dlp saiu com o código {code}. Parece um 403; tente novamente com cookies do navegador (caixa de diálogo de importação: cookies do YouTube; CLI: --cookies firefox)."
+      "cookies": "Não foi possível ler o login do YouTube no {browser}. Escolha outro navegador ou nenhum e tente novamente."
     },
     "stemEngine": {
       "gpuTooOld": "{gpu} é muito antigo para separação GPU; o CPU é usado.",

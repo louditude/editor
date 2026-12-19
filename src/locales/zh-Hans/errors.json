@@ -21,7 +21,7 @@
       "badAddress": "这不像是导入插件的地址。",
       "notFound": "此地址没有导入插件。",
       "unreachable": "{host} 没有响应。请检查地址和您的连接。",
-      "otherSite": "插件试图连接 {host}，但安装前并未说明该网站。",
+      "noInternet": "插件试图连接 {host}，但安装前并未说明它会使用互联网。",
       "fullOnly": "{name} 仅适用于完整版。",
       "lightOnly": "{name} 仅适用于 Light 版。",
       "noAnswer": "插件未能启动。",
@@ -41,7 +41,7 @@
       "failed": "yt-dlp 退出，代码为 {code}。 {detail}",
       "failedNoDetail": "yt-dlp 退出，代码为 {code}。",
       "forbidden": "yt-dlp 退出，代码为 {code}。 {detail} 看起来像403；使用浏览器 cookie 重试（导入对话框：YouTube cookie；CLI：--cookies firefox）。",
-      "forbiddenNoDetail": "yt-dlp 退出，代码为 {code}。看起来像403；使用浏览器 cookie 重试（导入对话框：YouTube cookie；CLI：--cookies firefox）。"
+      "cookies": "无法从 {browser} 读取 YouTube 登录信息。请选择其他浏览器或“无”，然后重试。"
     },
     "stemEngine": {
       "gpuTooOld": "{gpu} 对于 GPU 分离来说太旧了；使用CPU。",

@@ -6,7 +6,8 @@
     "ytDlp": {
       "missing": "Developer hint with a command line; keep the command as it is.",
       "failed": "{detail} is yt-dlp's own error line (English).",
-      "forbidden": "{detail} is yt-dlp's own error line (English). \"--cookies firefox\" is a command-line option: keep it."
+      "forbidden": "{detail} is yt-dlp's own error line (English). \"--cookies firefox\" is a command-line option: keep it.",
+      "cookies": "{browser} is a browser's name. Shown in the window that downloads the sound of a YouTube video; \"none\" is the first entry of its list of browsers."
     },
     "stemEngine": {
       "downloadFailed": "{details} lists the addresses tried and why each failed (English).",

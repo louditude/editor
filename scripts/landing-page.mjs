@@ -1,5 +1,5 @@
 /**
- * The Full editor's download page on its host (game ADR 0117) from landing/index.html: filled per release by
+ * The Full editor's download page, https://dl.louditude.com/editor/ (game ADR 0146), from landing/index.html: filled per release by
  * scripts/publish-editor.mjs, previewed by hand with
  *
  *   node scripts/landing-page.mjs [out dir]          a sample page in .pack/landing-preview (open index.html)
@@ -14,12 +14,12 @@ import { root } from './pack-files.mjs';
 
 export const LIGHT_URL = 'https://editor.louditude.com';
 export const GAME_URL = 'https://louditude.com';
-/** The app packs' folder on the host; the manifest's installer links are relative to it. */
-export const PACKS = 'editor';
+/** The importer catalogue, on a host of its own (game ADR 0145). */
+const CATALOGUE_URL = `${JSON.parse(fs.readFileSync(path.join(root, 'importers', 'home.json'), 'utf8')).catalogue}index.html`;
 /** Public texts of a release (update window, download page, Discord) name no game, store or tab site (game ADR 0117). */
 export const BANNED_IN_RELEASE_TEXT = /\b(rocksmith|songsterr|psarc|ubisoft|official)\b/i;
 
-/** The page's path on the host: the root for channel full, test/ for the test channel. */
+/** The page's path in the host's folder: its top for channel full, test/ for the test channel. */
 export const landingPath = (channel) => (channel === 'full' ? 'index.html' : `${channel}/index.html`);
 
 const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -31,8 +31,8 @@ const PLATFORMS = {
 };
 
 /**
- * The page of a release (a manifest body). Its links are relative, so the whole host can be copied to another
- * mirror as it is. `sizes` maps an installer's file name to its size in bytes. Throws on a banned word.
+ * The page of a release (a manifest body). Its links are relative, so the whole folder can be copied to another
+ * host as it is. `sizes` maps an installer's file name to its size in bytes. Throws on a banned word.
  */
 export function renderLanding(body, sizes = {}) {
   const prefix = body.channel === 'full' ? '' : '../';
@@ -43,7 +43,7 @@ export function renderLanding(body, sizes = {}) {
     const size = sizes[name] ? `<span class="size">${Math.round(sizes[name] / 1048576)} MB</span>` : '';
     return [
       '                <div class="download-row">',
-      `                    <a class="btn btn-primary btn-lg" href="${escapeHtml(`${prefix}${PACKS}/${link}`)}">Download for ${label}</a>${size}`,
+      `                    <a class="btn btn-primary btn-lg" href="${escapeHtml(`${prefix}${link}`)}">Download for ${label}</a>${size}`,
       `                    <span class="needs">${needs}</span>`,
       '                </div>',
     ].join('\n');
@@ -62,6 +62,7 @@ export function renderLanding(body, sizes = {}) {
     testBanner: banner,
     lightUrl: LIGHT_URL,
     gameUrl: GAME_URL,
+    catalogueUrl: escapeHtml(CATALOGUE_URL),
     year: String(created.getUTCFullYear()),
   };
   const html = fs.readFileSync(path.join(root, 'landing', 'index.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (match, name) => {
@@ -71,6 +72,15 @@ export function renderLanding(body, sizes = {}) {
   const banned = BANNED_IN_RELEASE_TEXT.exec(html);
   if (banned) throw new Error(`the download page names "${banned[1]}" (game ADR 0117)`);
   return html;
+}
+
+/** The page and landing/assets/ as entries for a host (scripts/editor-host.mjs). */
+export function landingEntries(body, sizes) {
+  const assets = path.join(root, 'landing', 'assets');
+  return [
+    ...fs.readdirSync(assets).map((name) => ({ path: `assets/${name}`, file: path.join(assets, name) })),
+    { path: landingPath(body.channel), content: renderLanding(body, sizes) },
+  ];
 }
 
 /** Writes the page and landing/assets/ into `dir` as the host lays them out. */

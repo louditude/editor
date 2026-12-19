@@ -2,7 +2,7 @@
 title: Music Editor Documentation
 type: meta
 status: stable
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Music Editor Documentation
@@ -23,7 +23,7 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `getting-started.md` | workflow | npm scripts, editions, packaging |
 | `architecture/process-model.md` | system | Light/Full editions, platform adapters, Electron main/preload, IPC |
 | `architecture/importers.md` | system | Import plugins: the Import window, package and signature, addresses and updates, sandbox, the API and song draft an importer returns, the packer |
-| `architecture/updates.md` | system | Desktop updates: shell + signed app pack from the Full edition's own host (Bunny) and its mirrors (game ADR 0117), update window, crash guard; `publish:editor` (pack, Windows, Mac and Linux installers and the download page to Bunny, Light web editor to the VPS; `--light-only`), rollback, keys |
+| `architecture/updates.md` | system | Desktop updates: shell + signed app pack from `dl.louditude.com/editor` or its copy on Bunny (game ADR 0146), update window, crash guard; `publish:editor` (pack, Windows, Mac and Linux installers and the download page, Light web editor, the copy on Bunny; `--light-only`), rollback, keys |
 | `architecture/stem-engine.md` | system | Stem separation: engine installed on demand, BS-RoFormer SW / Demucs 6s, probe and model choice, background split, IPC |
 | `architecture/project-store.md` | system | `projectStore` state/API (no undo since 2026-10-29) |
 | `architecture/localization.md` | system | The editor's languages (en, es, de, fr, it, uk, pl, tr, pt, ja, ko, zh-Hans, zh-Hant, ru): vue-i18n messages per namespace, language choice, coded errors from Node-side code, main process and updater texts, `npm run check:i18n` |

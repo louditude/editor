@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
 import { COVER_SIZE } from '../constants/project.js';
@@ -157,6 +158,7 @@ export function run(command, args, options = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, {
       cwd: options.cwd,
+      env: options.env ? { ...process.env, ...options.env } : undefined,
       signal: options.signal,
       windowsHide: true,
     });
@@ -336,6 +338,33 @@ export async function ensureYouTubeTools({ onProgress, signal } = {}) {
 }
 
 /**
+ * yt-dlp needs a JavaScript engine to read YouTube and brings none. This program is one: plain Node for the command
+ * line, the desktop app itself when it is started as Node (the variable reaches only yt-dlp and what yt-dlp starts).
+ */
+const JS_RUNTIME = ['--js-runtimes', `node:${process.execPath}`];
+const JS_RUNTIME_ENV = { ELECTRON_RUN_AS_NODE: '1' };
+/** YouTube now and then answers 403 once and gives the same sound a moment later. */
+const REFUSED_PAUSE_MS = 3000;
+
+const lastError = (stderr) => (stderr.split(/\r?\n/).filter((line) => /ERROR/.test(line)).pop() || '').trim();
+
+/** Runs yt-dlp for a YouTube video: once more after a 403, and without the engine's option when the user's own yt-dlp is too old for it. */
+async function runYtDlp(ytDlp, args, options) {
+  const start = (extra) => run(ytDlp, [...args, ...extra], { ...options, env: JS_RUNTIME_ENV });
+  let runtime = JS_RUNTIME;
+  let result = await start(runtime);
+  if (/no such option: --js-runtimes/.test(result.stderr)) {
+    runtime = [];
+    result = await start(runtime);
+  }
+  if (result.code !== 0 && /HTTP Error 403/.test(lastError(result.stderr))) {
+    await sleep(REFUSED_PAUSE_MS, undefined, { signal: options.signal });
+    result = await start(runtime);
+  }
+  return result;
+}
+
+/**
  * Downloads one YouTube video's audio as mp3.
  *
  * The videoId must be the clip the sync points came from: another upload of the
@@ -405,7 +434,7 @@ export async function downloadYouTubeAudio({
   if (path.isAbsolute(ffmpeg)) args.push('--ffmpeg-location', ffmpeg);
 
   onProgress?.(`yt-dlp ${videoId}${cookiesFromBrowser ? ` (cookies ${cookiesFromBrowser})` : ''}`);
-  const result = await run(ytDlp, args, {
+  const result = await runYtDlp(ytDlp, args, {
     signal,
     onLine: (line) => {
       if (/\[(?:download|ExtractAudio)\]|ERROR|WARNING/.test(line)) onProgress?.(line.trim());
@@ -413,20 +442,18 @@ export async function downloadYouTubeAudio({
   });
 
   if (result.code !== 0 || !fs.existsSync(expected)) {
-    const forbidden = /403|Forbidden|sign in|bot/i.test(result.stderr);
-    const hint = forbidden
-      ? ' Looks like a 403; retry with browser cookies (import dialog: YouTube cookies; CLI: --cookies firefox).'
-      : '';
-    const errorLine = result.stderr
-      .split(/\r?\n/)
-      .filter((line) => /ERROR/.test(line))
-      .pop();
-    // One message per variant (errors.ytDlp.*): with / without yt-dlp's error line, with / without the 403 hint.
-    throw codedError(
-      `yt-dlp exited with code ${result.code}.${errorLine ? ` ${errorLine.trim()}` : ''}${hint}`,
-      `ytDlp.${forbidden ? 'forbidden' : 'failed'}${errorLine ? '' : 'NoDetail'}`,
-      { code: result.code, detail: errorLine ? errorLine.trim() : '' }
-    );
+    // Only yt-dlp's error line tells the reason: its warnings speak of 403 and logins too.
+    const detail = lastError(result.stderr);
+    const exited = `yt-dlp exited with code ${result.code}.${detail ? ` ${detail}` : ''}`;
+    const params = { code: result.code, detail };
+    if (/403|Forbidden|sign in|not a bot/i.test(detail)) {
+      throw codedError(`${exited} YouTube refused; try again later or with browser cookies (CLI: --cookies firefox).`, 'ytDlp.forbidden', params);
+    }
+    if (cookiesFromBrowser && /cookie|decrypt/i.test(detail)) {
+      const browser = cookiesFromBrowser[0].toUpperCase() + cookiesFromBrowser.slice(1);
+      throw codedError(exited, 'ytDlp.cookies', { ...params, browser });
+    }
+    throw codedError(exited, detail ? 'ytDlp.failed' : 'ytDlp.failedNoDetail', params);
   }
 
   await fsp.writeFile(complete, '');

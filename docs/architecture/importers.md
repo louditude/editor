@@ -24,21 +24,21 @@ related:
   - flows/import-psarc.md
   - flows/import-songsterr.md
   - testing/test-scripts.md
-last_verified: 2026-12-19 @ c839d37 (0.5.0)
+last_verified: 2026-12-19 @ 2fe7b14 (+ uncommitted: yt-dlp's JavaScript engine); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ c839d37 (0.5.0)
 ---
 
 # Importers (import plugins)
 
 An importer turns a foreign file into a song. It is a separate, signed package that a player installs; the editor itself names none and ships none (game ADR 0145, task `T-464`). Both editions have the window, and an importer states which of them it runs in. Everything that is not `.sngzip`, Guitar Pro, MusicXML or audio comes in this way: the editor has no archive code, no keys and no site of another company, and names none (§ What the editor may not carry).
 
-Built: the Import window, installing and updating, the sandbox, windows of the importers' own, internet access to named sites (desktop app), the song draft, an example (ABC notation), audio from a link (desktop app), the CDLC importer (`importers/cdlc/`), the Songsterr importer (`importers/songsterr/`, its public name is Online Tab Import) and the catalogue page (`importers/catalogue/`). Both importers (CDLC Import 1.0.1, Online Tab Import 1.0.0) and the catalogue are published since 2026-12-19; the editor with the window is not. The built-in **Import PSARC** and **Import Songsterr** of the desktop app are gone from the working copy since the same day: the next release has neither.
+Built: the Import window, installing and updating, the sandbox, windows of the importers' own, internet access (desktop app), the song draft, an example (ABC notation), audio from a link (desktop app), the CDLC importer (`importers/cdlc/`), the Songsterr importer (`importers/songsterr/`, Songsterr Import) and the catalogue page (`importers/catalogue/`). Both importers (CDLC Import 1.0.1, and Songsterr Import 1.0.0 under its first name Online Tab Import) and the catalogue are published since 2026-12-19; the editor with the window is not. The built-in **Import PSARC** and **Import Songsterr** of the desktop app are gone from the working copy since the same day: the next release has neither.
 
 ## The window (`ImportHub.vue`)
 
 Start page → **Import** ("CDLC and other formats and services"). From top to bottom: a tile per import that the installed importers bring; the installed importers with Update / Remove; **Add importer** (drop a `.ltimporter`, choose the file, or paste an address); **Plugin catalogue** (the page on Bunny, `louditude-editor.b-cdn.net/importers/index.html`, opened in the browser; `CATALOGUE_URL` in `ImportHub.vue` becomes `https://louditude.com/plugins` when the new site has that page).
 
 - Any file dropped on the start page that is not a `.sngzip` opens the window. An importer is offered for installing. A song goes to the importer that takes its extension; with several, the tiles show those and the player picks; with none, the window says so.
-- Before installing, the window shows the author ("not checked"), the author's own description in quotes, where the package came from, which hosts are asked for updates, and what an importer can reach: only the file it is given, or also the sites it named.
+- Before installing, the window shows the author ("not checked"), the author's own description in quotes, where the package came from, which hosts are asked for updates, and what an importer can reach: only the file it is given, or also the internet.
 - While an import runs, the window shows its progress text or the importer's own window. The importer's name stays at the bottom left, and Cancel (ours, always there) ends it at once.
 
 ## Package (`packageFormat.js`)
@@ -52,7 +52,7 @@ A `.ltimporter` file is JSON: `{ louditudeImporter: 1, manifest: "<JSON text>", 
 | `api` | The contract version, now `1`; a higher one asks for a newer editor |
 | `name`, `author`, `description` | Shown to the player; no product names of other companies in ours (game ADR 0117) |
 | `editions` | `["full"]` or `["full", "light"]`; refused in the other edition |
-| `hosts` | Up to 20 exact host names it connects to (`["api.example.com"]`), Full only; no wildcards. Empty = no internet |
+| `internet` | `true` = it may connect to any site, Full only; the player is told before installing. Missing = no internet |
 | `imports` | One tile each: `id`, `title`, `description`, `icon` (`mdi-…`), `extensions` (`[".abc"]`; empty = asks by itself, no file) |
 | `updates` | Up to five https addresses asked for a newer version besides the one it was installed from |
 
@@ -83,15 +83,17 @@ The code runs in a worker inside a hidden frame with `sandbox="allow-scripts"`:
 
 ## Internet (`electron/importer-net.cjs`, desktop app only)
 
-`fetch()` works as on a page, for the sites in `hosts`: `await fetch("https://api.example.com/song/7")` gives a normal `Response`. The request goes worker → editor page (`runImporter.js`) → `musicEditorShell.importerNet` → main process, which checks it:
+`fetch()` works as on a page, for an importer with `internet: true`, to any site: `await fetch("https://api.example.com/song/7")` gives a normal `Response`. The request goes worker → editor page (`runImporter.js`) → `musicEditorShell.importerNet` → main process, which checks it:
 
-- https on the usual port only, and only to the named hosts, also after a redirect (five at most). The certificate proves the name, so an address inside the player's own network cannot answer for one.
+- https on the usual port only, to a site's name, also after a redirect (five at most). An IP address or `localhost` is refused, and the certificate has to fit the name, so an importer does not reach the player's own network.
 - A session of its own, in memory: no cookies or logins of the player, and `Set-Cookie` is not passed on. Headers that belong to the browser (`Cookie`, `Origin`, `Referer`, `Sec-…`) are dropped; `User-Agent` may be set.
 - An answer comes whole, 300 MB at most; a request body 32 MB. A site silent for 45 s counts as not answering. `AbortSignal` works. Cancel stops everything on the way.
 
 > [!GOTCHA] Chromium's `Request` drops a `User-Agent` header without a word. `frame.js` carries it separately.
 
-In a browser there is no such bridge: a web page may read another site only when that site allows it. That is why `hosts` and the Light edition exclude each other.
+In a browser there is no such bridge: a web page may read another site only when that site allows it. That is why `internet` and the Light edition exclude each other.
+
+**No list of sites** (owner, 2026-12-19: "let's remove this check by domains, we only make more trouble for ourselves"). Until 0.5.0 an importer reached only the hosts in its manifest. A service that moved its files would have needed a new version of the importer, and the list protected little: its author wrote it.
 
 ## Audio from a link (`electron/link-audio.cjs`, desktop app only)
 
@@ -100,7 +102,9 @@ In a browser there is no such bridge: a web page may read another site only when
 - `linkAudio.js` takes only a link to one YouTube video (`videoLink.js`) and keeps its 11-character id. Anything else is an error, before any question.
 - `LinkAudioDialog.vue` asks the player each time: the importer's name, the address, and that yt-dlp or FFmpeg will be installed when one is missing. Progress, an error with **Try again**, and **Cancel** are in the same window. Cancel during a download ends the program and goes back to the question.
 - The main process checks the id again, builds the address and every argument itself, installs and updates yt-dlp (`src/audioTools/audioTools.js`, shared with the command-line import) and returns the file. Sounds stay a week in `<temp>/louditude-link-audio/<video id>/`.
-- **YouTube cookies** (under Advanced) is the player's setting, kept in `localStorage` (`louditude-editor.link-audio.cookies`), one of a fixed list of browsers. Importers do not see it. The section opens by itself when YouTube refuses.
+- **YouTube cookies** (under Advanced) is the player's setting, kept in `localStorage` (`louditude-editor.link-audio.cookies`), one of a fixed list of browsers. Importers do not see it. The section opens by itself when YouTube refuses. On Windows the list holds only Firefox (`cookieBrowsers` in `videoLink.js`, since 2026-12-19): Chromium browsers lock their cookies and encrypt them for themselves, so yt-dlp ends with "Could not copy Chrome cookie database", running or closed (yt-dlp issue 7271). A choice saved before that is no longer in the list counts as none.
+- **The JavaScript engine** (since 2026-12-19): yt-dlp needs one to read YouTube and brings none. It gets the program it was started by, `--js-runtimes node:<process.execPath>` with `ELECTRON_RUN_AS_NODE=1` for yt-dlp alone: the desktop app is Node 24 when started so, and nothing more is downloaded. A yt-dlp of the user's own that is too old for the option runs without it.
+- **A refusal:** a 403 is tried once more after 3 s. Then the window says what to do, with yt-dlp's error line under it. The reason is read from the `ERROR:` line alone; a login that cannot be read is its own message (`ytDlp.cookies`).
 
 > [!GOTCHA] Never pass text from an importer to yt-dlp. Its options can run commands, read browser cookies and write anywhere.
 
@@ -165,11 +169,10 @@ There are no links and no picture addresses on purpose: an address can carry dat
 | `findAlbum` | `true`: when the draft has neither an album nor a cover, the editor looks them up by title and artist (iTunes, MusicBrainz) |
 | `cover`, `preview` | Image / MP3 blobs; without a preview the editor makes one, at save when there are no `barStarts` |
 | `audio` | `[{ name, file }]`, at least one, 1 GB together |
-| `score` | `{ name, file }`: GP3–GP8, MusicXML or alphaTex; the extension says which |
-| `parts` | `[{ name, type, tracks, hands, capo, presets }]`: `guitar` / `bass` / `piano` / `drums`, score track numbers (several = merged), `"R"` / `"L"` per track for keys |
+| `score` | `{ name, file }`: GP3–GP8, MusicXML or alphaTex; the extension says which. It may hold tracks that no part plays: the editor reads chord names and finds chords from all of them (`reference/chord-names.md`) |
+| `parts` | `[{ name, type, tracks, hands, capo, presets }]`: `guitar` / `bass` / `piano` / `drums`, score track numbers (several = merged), `"R"` / `"L"` per track for keys. `capo`: only when the score does not say it. `presets`: `{ name, code, timestamps }` as in a song file (`formats/preset-chain.md`) |
 | `barStarts` | Seconds in the recording where each bar starts; without them the score's tempo stays, for music made from the score or a song the author syncs by hand (lyrics and preset switches then on the score's tempo too) |
 | `a4` | Tuning of A4 in Hz, 440 without it |
-| `chordSources` | Up to 64 sources of chord names besides the score itself, in the form `applyImportChords` takes (`reference/chord-names.md`) |
 | `lyrics` | Lyrics tracks (`formats/lyrics.md`) |
 | `stems` | What the `stems` element gave: `{ split, guitars, moves }` |
 
@@ -226,7 +229,7 @@ Compared with the built-in import it replaced, on real files, 2026-12-19: 270 so
 
 ## The Songsterr importer (`importers/songsterr/`)
 
-Reads a Songsterr tab by its link or song id, Full only: it needs the internet and, for the recording, audio from a link. `node importers/songsterr/build.mjs [--key <key file>]` → `.pack/importers/songsterr/`. Sites: `www.songsterr.com` and its two notation hosts.
+Reads a Songsterr tab by its link or song id, Full only: it needs the internet and, for the recording, audio from a link. `node importers/songsterr/build.mjs [--key <key file>]` → `.pack/importers/songsterr/`. It reads `www.songsterr.com` and the host that keeps the notation, a CloudFront address. When that one fails, the importer takes the address from the song's page, which names it for the browser (`findCdnBase`, `src/songsterr/client.js`, since 1.0.1). The second, spare host of 1.0.0 refuses every file (403 on three songs, 2026-12-19) and is gone.
 
 Its window has two steps: the link; then the tracks with type, hand and part, the tracks that fit together, conflicts by bars, the clip, YouTube or own files, splitting into stems. The rules are the editor's own modules (`src/songsterr/client.js`, `convert.js`, `barMerge.js`, `tones.js`, `lyrics.js`); `parts.js` holds the table's rules. The song draft carries no album: `findAlbum` lets the editor find it.
 
@@ -234,10 +237,19 @@ The site gives no bar times since 2026-12-19 at the latest, so a song comes on t
 
 Compared with the built-in import it replaced, in Electron, 2026-12-19: 4 real tabs, 5 imports of 2 to 12 parts, with an own audio file and the site's real answers; the same notes, hands, presets, beats, words, chords and A4. Two of the imports once more with made-up bar times, also the same. The only difference seen: the album's name in another case, which changes from one lookup to the next. "Bohemian Rhapsody" went through the real window in 3.4 s, with a stand-in for the download; a sync point dragged with the mouse then moved the words, presets and lights by the same distance.
 
+## What 1.0.0 fixes
+
+Until editor 1.0.0 nobody but us writes importers, so the contract may change without a new `api` number. From then on a field or function keeps its meaning; new ones may be added, and an importer that needs one raises `api`. Looked through for this on 2026-12-19 (owner: "now we make the best architecture"):
+
+- **The list of sites** is gone (§ Internet).
+- **Songsterr Import** is the tab importer's name, id `insomnia.songsterr-import` (owner, 2026-12-19: tab downloaders with that name live on GitHub anyway). It was Online Tab Import, `insomnia.online-tab-import`. To the editor a new id is another importer, so a copy of the old one is removed by hand. Only the importer, its repository and the catalogue say the name; the editor, its download page and its release notes still name no other product (game ADR 0117).
+- **`chordSources`** is gone from the song draft. It was the chord detector's own note lists (ticks, voices, roles), so the detector could never have changed again. The tracks go into the score instead.
+- What a draft still shares with the editor are formats that song files have anyway: presets (`formats/preset-chain.md`), lyrics (`formats/lyrics.md`), Guitar Pro / MusicXML.
+
 ## Known limits
 
 - A hostile importer can waste memory and time until the player cancels; it can ask for anything in its window, under its own name.
-- An importer with `hosts` can send those sites whatever the player gave it: the file, what was typed. The sites are shown before installing, and that is the only check.
+- An importer with `internet` can send whatever the player gave it (the file, what was typed) anywhere. The line before installing is the only check.
 - Audio from a link: the download with the real yt-dlp has not been run through this window yet, only with a stand-in program (`tests/link-audio.js`).
 - No logins: requests carry no cookies, so a service that shows songs only to a signed-in player cannot be read.
 - The editor contacts an importer's update addresses each time the window opens, so their owners see that (the hosts are shown before installing).

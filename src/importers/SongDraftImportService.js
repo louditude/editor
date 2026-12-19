@@ -98,7 +98,6 @@ export async function importSongDraft(draft, onProgress = () => {}) {
       throw importerError("badSong", `The importer returned a song the editor cannot use: ${detail}`, { detail });
     }
     const chordPass = applyImportChords(score, draft.parts.map((part) => ({ trackIndexes: part.tracks, type: part.type })), {
-      extraSources: draft.chordSources,
       extraCapoByTrack: new Map(draft.parts.flatMap((part) => part.tracks.map((track) => [track, part.capo]))),
     });
     chords = chordPass.summary;
