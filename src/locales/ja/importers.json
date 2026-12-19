@@ -8,6 +8,8 @@
     "installed": "インストール済みのインポーター",
     "version": "バージョン {version} · {author}",
     "update": "{version} に更新",
+    "checkUpdates": "更新を確認",
+    "noUpdates": "新しいバージョンはありません",
     "remove": "削除",
     "removeQuestion": "{name} を削除しますか？インポート済みの曲はそのまま残ります。",
     "keep": "残す",

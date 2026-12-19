@@ -52,17 +52,21 @@
         <p v-else-if="state.loaded && !error" class="import-hub__empty">{{ $t("importers.none") }}</p>
 
         <template v-if="state.items.length">
-          <h3 class="import-hub__heading">{{ $t("importers.installed") }}</h3>
+          <div class="import-hub__heading import-hub__heading--row">
+            <h3>{{ $t("importers.installed") }}</h3>
+            <span v-if="upToDate">{{ $t("importers.noUpdates") }}</span>
+            <v-btn v-if="updatable" size="small" variant="text" prepend-icon="mdi-refresh" :loading="checking" :disabled="busy" @click="checkUpdates">{{ $t("importers.checkUpdates") }}</v-btn>
+          </div>
           <ul class="import-hub__list">
             <li v-for="item in state.items" :key="item.manifest.id">
               <div class="import-hub__who">
                 <span class="import-hub__name">{{ item.manifest.name }}</span>
                 <span class="import-hub__facts">{{ $t("importers.version", { version: item.manifest.version, author: item.manifest.author }) }}</span>
               </div>
-              <v-btn v-if="state.updates[item.manifest.id]" size="small" color="primary" variant="flat" :loading="busy" @click="inspect({ address: state.updates[item.manifest.id].address })">
+              <v-btn v-if="state.updates[item.manifest.id]" size="small" color="primary" variant="flat" :loading="busy" :disabled="checking" @click="inspect({ address: state.updates[item.manifest.id].address })">
                 {{ $t("importers.update", { version: state.updates[item.manifest.id].version }) }}
               </v-btn>
-              <v-btn size="small" variant="text" :disabled="busy" @click="remove(item)">{{ $t("importers.remove") }}</v-btn>
+              <v-btn size="small" variant="text" :disabled="busy || checking" @click="remove(item)">{{ $t("importers.remove") }}</v-btn>
             </li>
           </ul>
         </template>
@@ -141,6 +145,9 @@ export default {
       address: "",
       error: "",
       busy: false,
+      /** Asking for newer versions; `upToDate`: asked in this window, and there are none. */
+      checking: false,
+      upToDate: false,
       dragging: false,
       /** The package the user is asked about (inspectImporter's result). */
       candidate: null,
@@ -157,6 +164,10 @@ export default {
     imports() {
       return this.file ? importsForFile(this.file.name) : this.state.items.length ? installedImports() : [];
     },
+    /** An importer from a file that names no address for updates leaves nothing to ask. */
+    updatable() {
+      return this.state.items.some((item) => updatePlaces(item).length);
+    },
     updateHosts() {
       const places = updatePlaces({ manifest: this.candidate.package.manifest, address: this.candidate.address });
       return [...new Set(places.map((place) => hostOf(place)))].join(", ");
@@ -172,7 +183,7 @@ export default {
       immediate: true,
       async handler(open) {
         if (!open) return;
-        Object.assign(this, { address: "", error: "", candidate: null, running: null, shown: null, file: null, dragging: false });
+        Object.assign(this, { address: "", error: "", candidate: null, running: null, shown: null, file: null, dragging: false, checking: false, upToDate: false });
         try {
           await loadImporters();
         } catch (error) {
@@ -180,9 +191,6 @@ export default {
           return;
         }
         if (this.initialFile) this.take(this.initialFile);
-        this.updatesController?.abort();
-        this.updatesController = new AbortController();
-        checkForUpdates({ signal: this.updatesController.signal });
       },
     },
   },
@@ -201,6 +209,20 @@ export default {
     },
     stop() {
       this.runController?.abort();
+    },
+    async checkUpdates() {
+      const controller = new AbortController();
+      this.updatesController = controller;
+      Object.assign(this, { error: "", upToDate: false, checking: true });
+      try {
+        await checkForUpdates({ signal: controller.signal });
+        this.upToDate = !Object.keys(this.state.updates).length;
+      } catch (error) {
+        if (!controller.signal.aborted) this.error = errorText(error);
+      } finally {
+        // A window closed and opened again is not this check's business any more.
+        if (this.updatesController === controller && !controller.signal.aborted) this.checking = false;
+      }
     },
     onDragLeave(event) {
       if (!event.currentTarget.contains(event.relatedTarget)) this.dragging = false;
@@ -250,6 +272,7 @@ export default {
       try {
         await installImporter(this.candidate);
         this.candidate = null;
+        this.upToDate = false;
         this.address = "";
       } catch (error) {
         console.error("[importers] install failed", error);
@@ -330,6 +353,9 @@ export default {
 .import-hub__question { margin-bottom: 10px; font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
 .import-hub__question ~ p { margin-bottom: 12px; }
 .import-hub__heading { margin: 26px 0 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lt-text-dim); }
+.import-hub__heading--row { display: flex; align-items: center; gap: 12px; min-height: 28px; }
+.import-hub__heading--row h3 { flex: 1; font: inherit; }
+.import-hub__heading--row span { font-weight: 500; letter-spacing: normal; text-transform: none; }
 .import-hub__list { list-style: none; padding: 0; }
 .import-hub__list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--lt-line); }
 .import-hub__who { display: flex; flex-direction: column; flex: 1; min-width: 0; }

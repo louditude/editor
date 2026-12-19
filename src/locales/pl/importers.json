@@ -8,6 +8,8 @@
     "installed": "Zainstalowane wtyczki",
     "version": "Wersja {version} · {author}",
     "update": "Aktualizuj do {version}",
+    "checkUpdates": "Sprawdź aktualizacje",
+    "noUpdates": "Brak nowszych wersji",
     "remove": "Usuń",
     "removeQuestion": "Usunąć {name}? Zaimportowane już utwory pozostaną bez zmian.",
     "keep": "Zachowaj",

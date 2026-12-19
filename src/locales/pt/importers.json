@@ -8,6 +8,8 @@
     "installed": "Importadores instalados",
     "version": "Versão {version} · {author}",
     "update": "Atualizar para {version}",
+    "checkUpdates": "Verificar atualizações",
+    "noUpdates": "Nenhuma versão mais recente",
     "remove": "Remover",
     "removeQuestion": "Remover {name}? As músicas já importadas ficam como estão.",
     "keep": "Manter",

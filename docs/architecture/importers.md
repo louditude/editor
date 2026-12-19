@@ -35,7 +35,7 @@ Built: the Import window, installing and updating, the sandbox, windows of the i
 
 ## The window (`ImportHub.vue`)
 
-Start page → **Import** ("CDLC and other formats and services"). From top to bottom: a tile per import that the installed importers bring; the installed importers with Update / Remove; **Add importer** (drop a `.ltimporter`, choose the file, or paste an address); **Plugin catalogue** (the page on Bunny, `louditude-editor.b-cdn.net/importers/index.html`, opened in the browser; `CATALOGUE_URL` in `ImportHub.vue` becomes `https://louditude.com/plugins` when the new site has that page).
+Start page → **Import** ("CDLC and other formats and services"). From top to bottom: a tile per import that the installed importers bring; the installed importers with **Check for updates**, Update and Remove; **Add importer** (drop a `.ltimporter`, choose the file, or paste an address); **Plugin catalogue** (the page on Bunny, `louditude-editor.b-cdn.net/importers/index.html`, opened in the browser; `CATALOGUE_URL` in `ImportHub.vue` becomes `https://louditude.com/plugins` when the new site has that page).
 
 - Any file dropped on the start page that is not a `.sngzip` opens the window. An importer is offered for installing. A song goes to the importer that takes its extension; with several, the tiles show those and the player picks; with none, the window says so.
 - Before installing, the window shows the author ("not checked"), the author's own description in quotes, where the package came from, which hosts are asked for updates, and what an importer can reach: only the file it is given, or also the internet.
@@ -65,7 +65,7 @@ Packages are kept in the browser's IndexedDB (`louditude-importers`) on the play
 A repository page on GitHub or GitLab, a file in it, or any https address. The repository keeps `louditude-importer.json` in its root: `{ "id", "version", "package": "file.ltimporter" }`. `{ "movedTo": "<address>" }` points to a new home (one step, no chains).
 
 - The package must sit in the repository, not in a release: a web page may read `raw.githubusercontent.com` and GitLab's files API, but not GitHub release files or GitLab's `/-/raw/` (measured 2026-12-19).
-- All places are asked when the window opens, and the newest version wins, so a repository that hides an update does not stop the catalogue from telling.
+- **Check for updates** asks the first place that answers with this importer's id, the repository before the catalogue (§ Known limits). Nothing is asked by itself.
 - Reading stops at 64 KB for `louditude-importer.json` and 16 MB for a package, whatever the server says about the size; https only, also after a redirect. An escaped slash or `..` in an address is refused: it could lead to another repository than the one shown.
 
 ## Sandbox (`frame.js`, `runImporter.js`)
@@ -253,6 +253,6 @@ Until editor 1.0.0 nobody but us writes importers, so the contract may change wi
 - An importer with `internet` can send whatever the player gave it (the file, what was typed) anywhere. The line before installing is the only check.
 - Audio from a link takes 25 to 65 s on a Mac, most of it yt-dlp's own start. The unpacked build of yt-dlp (`yt-dlp_macos.zip`) may start faster; not tried.
 - No logins: requests carry no cookies, so a service that shows songs only to a signed-in player cannot be read.
-- The editor contacts an importer's update addresses when the window opens, at most once an hour for each importer (`checkForUpdates`, the answer is kept in `localStorage`), so their owners see that (the hosts are shown before installing).
-- GitLab answers 60 requests an hour from one network without a login, its web pages included (docs.gitlab.com, GitLab.com rate limits; hit on 2026-12-19, `429` with `Retry-After: 3600`). Installing from an address costs two, a check for updates one per importer. Past the limit the window says "Too many requests to gitlab.com from your network" (`importers.tooManyRequests`; `Retry-After` is not readable from a page). 1.0.0 asks twice per importer at every opening and says "does not answer" instead. Players behind one shared address share the 60.
+- The editor asks for newer versions only when the user presses **Check for updates** in the Import window (owner, 2026-12-20; `checkForUpdates`). One request per importer: the address it came from, and the next one (the repository, then the catalogue) only when that does not answer or no longer has the importer. The owners of those addresses see the request; the hosts are shown before installing. A repository that still answers but hides an update is not noticed.
+- GitLab answers 60 requests an hour from one network without a login, its web pages included (docs.gitlab.com, GitLab.com rate limits; hit on 2026-12-19, `429` with `Retry-After: 3600`). Installing from an address costs two, a check one per importer. Past the limit the window says "Too many requests to gitlab.com from your network" (`importers.tooManyRequests`; `Retry-After` is not readable from a page). Players behind one shared address share the 60. The first build of 1.0.0 asked twice per importer at every opening and said "does not answer".
 - No lyrics from a CDLC file into a song that is already open: Lyrics → **From Rocksmith PSARC** went with the built-in import (2026-12-19). An importer makes whole songs only.

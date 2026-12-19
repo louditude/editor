@@ -8,6 +8,8 @@
     "installed": "설치된 플러그인",
     "version": "버전 {version} · {author}",
     "update": "{version} 버전으로 업데이트",
+    "checkUpdates": "업데이트 확인",
+    "noUpdates": "새 버전이 없습니다",
     "remove": "제거",
     "removeQuestion": "{name} 플러그인을 제거하시겠습니까? 이미 가져온 곡은 그대로 남습니다.",
     "keep": "유지",

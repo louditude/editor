@@ -8,6 +8,8 @@
     "installed": "Moduli installati",
     "version": "Versione {version} · {author}",
     "update": "Aggiorna a {version}",
+    "checkUpdates": "Controlla aggiornamenti",
+    "noUpdates": "Nessuna versione più recente",
     "remove": "Rimuovi",
     "removeQuestion": "Rimuovere {name}? I brani già importati restano come sono.",
     "keep": "Mantieni",

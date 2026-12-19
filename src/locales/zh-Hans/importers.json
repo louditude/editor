@@ -8,6 +8,8 @@
     "installed": "已安装的插件",
     "version": "版本 {version} · {author}",
     "update": "更新到 {version}",
+    "checkUpdates": "检查更新",
+    "noUpdates": "没有更新的版本",
     "remove": "移除",
     "removeQuestion": "移除 {name}？已导入的歌曲保持不变。",
     "keep": "保留",

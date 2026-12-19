@@ -8,6 +8,8 @@
     "installed": "Установленные плагины",
     "version": "Версия {version} · {author}",
     "update": "Обновить до {version}",
+    "checkUpdates": "Проверить обновления",
+    "noUpdates": "Новых версий нет",
     "remove": "Удалить",
     "removeQuestion": "Удалить {name}? Уже импортированные песни останутся без изменений.",
     "keep": "Оставить",

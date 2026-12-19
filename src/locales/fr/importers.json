@@ -8,6 +8,8 @@
     "installed": "Modules installés",
     "version": "Version {version} · {author}",
     "update": "Mettre à jour vers {version}",
+    "checkUpdates": "Rechercher des mises à jour",
+    "noUpdates": "Aucune version plus récente",
     "remove": "Retirer",
     "removeQuestion": "Retirer {name} ? Les morceaux déjà importés restent tels quels.",
     "keep": "Garder",

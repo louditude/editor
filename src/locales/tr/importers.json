@@ -8,6 +8,8 @@
     "installed": "Yüklü eklentiler",
     "version": "Sürüm {version} · {author}",
     "update": "Güncelle: {version}",
+    "checkUpdates": "Güncellemeleri denetle",
+    "noUpdates": "Daha yeni sürüm yok",
     "remove": "Kaldır",
     "removeQuestion": "{name} kaldırılsın mı? İçe aktarılmış şarkılar olduğu gibi kalır.",
     "keep": "Kalsın",

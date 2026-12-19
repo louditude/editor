@@ -8,6 +8,8 @@
     "installed": "已安裝的外掛",
     "version": "版本 {version} · {author}",
     "update": "更新至 {version}",
+    "checkUpdates": "檢查更新",
+    "noUpdates": "沒有更新的版本",
     "remove": "移除",
     "removeQuestion": "要移除 {name} 嗎？已匯入的歌曲會維持不變。",
     "keep": "保留",
