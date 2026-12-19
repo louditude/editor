@@ -21,6 +21,7 @@
       "badAddress": "Cela ne ressemble pas à l’adresse d’un module d’import.",
       "notFound": "Il n’y a pas de module d’import à cette adresse.",
       "unreachable": "{host} ne répond pas. Vérifiez l’adresse et votre connexion.",
+      "tooManyRequests": "Trop de requêtes vers {host} depuis votre réseau. Réessayez dans une heure.",
       "noInternet": "Le module a tenté de joindre {host}, mais il n’avait pas indiqué avant l’installation qu’il utilise Internet.",
       "fullOnly": "{name} ne fonctionne que dans la version Full.",
       "lightOnly": "{name} ne fonctionne que dans la version Light.",

@@ -21,6 +21,7 @@
       "badAddress": "这不像是导入插件的地址。",
       "notFound": "此地址没有导入插件。",
       "unreachable": "{host} 没有响应。请检查地址和您的连接。",
+      "tooManyRequests": "您的网络向 {host} 发送的请求过多。请一小时后再试。",
       "noInternet": "插件试图连接 {host}，但安装前并未说明它会使用互联网。",
       "fullOnly": "{name} 仅适用于完整版。",
       "lightOnly": "{name} 仅适用于 Light 版。",

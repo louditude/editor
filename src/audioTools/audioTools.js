@@ -234,13 +234,18 @@ async function firstRunnable(candidates, own, args) {
 /**
  * yt-dlp lookup order: explicit path, `YTDLP_PATH`, PATH, downloaded cache copy.
  *
+ * Our own copy is not started to see whether it works: installYtDlp keeps only one that did, and on a Mac every start
+ * takes 8 to 24 s (2026-12-19: it unpacks itself each time).
+ *
  * @param {{ path?: string }} [options]
  * @returns {Promise<string|null>}
  */
 export async function resolveYtDlp(options = {}) {
   const cached = ytDlpCachePath();
   const onPath = process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp';
-  return firstRunnable([options.path, process.env.YTDLP_PATH, onPath, cached], [cached]);
+  const others = await firstRunnable([options.path, process.env.YTDLP_PATH, onPath], []);
+  if (others) return others;
+  return fs.existsSync(cached) ? withoutQuarantine(cached) : null;
 }
 
 /**
@@ -308,10 +313,13 @@ export async function installYtDlp(options = {}) {
   options.onProgress?.(`Downloading ${url}`);
   const binary = await fetchYtDlp(url, options.signal);
   await checkYtDlpSum(binary, url.split('/').pop(), options.signal);
-  await fsp.writeFile(target, binary);
-  if (process.platform !== 'win32') await fsp.chmod(target, 0o755);
+  // Whole or not at all, and kept only when it starts: resolveYtDlp trusts a copy that is there.
+  await fsp.writeFile(`${target}.part`, binary);
+  if (process.platform !== 'win32') await fsp.chmod(`${target}.part`, 0o755);
+  await fsp.rename(`${target}.part`, target);
 
   const problem = await startProblem(target);
+  if (problem) await fsp.rm(target, { force: true }).catch(() => {});
   if (problem) throw codedError(`yt-dlp does not start: ${problem}`, 'ytDlp.cannotStart', { detail: problem });
 
   options.onProgress?.(`Done: ${target}`);
@@ -348,20 +356,46 @@ const REFUSED_PAUSE_MS = 3000;
 
 const lastError = (stderr) => (stderr.split(/\r?\n/).filter((line) => /ERROR/.test(line)).pop() || '').trim();
 
-/** Runs yt-dlp for a YouTube video: once more after a 403, and without the engine's option when the user's own yt-dlp is too old for it. */
-async function runYtDlp(ytDlp, args, options) {
-  const start = (extra) => run(ytDlp, [...args, ...extra], { ...options, env: JS_RUNTIME_ENV });
+/** YouTube breaks old versions within weeks. Only a failed download asks for a newer one, at most once a day. */
+const YTDLP_UPDATE_MS = 24 * 3600 * 1000;
+
+/** Puts the newest yt-dlp in place of our own copy; false when there is nothing to do or it did not work. */
+async function renewYtDlp(ytDlp, { onProgress, signal }) {
+  if (path.resolve(ytDlp) !== path.resolve(ytDlpCachePath())) return false;
+  try {
+    if (Date.now() - fs.statSync(ytDlp).mtimeMs < YTDLP_UPDATE_MS) return false;
+    onProgress?.('Updating yt-dlp', { code: 'updatingYtDlp' });
+    await installYtDlp({ signal });
+    return true;
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    return false;
+  }
+}
+
+/**
+ * Runs yt-dlp for a YouTube video. A failure is tried once more: with a newer yt-dlp when ours is older than a day,
+ * after a moment when it was a 403. A yt-dlp of the user's own that does not know the engine's option runs without it.
+ */
+async function runYtDlp(ytDlp, args, { onLine, onProgress, signal }) {
+  const start = (extra) => run(ytDlp, [...args, ...extra], { signal, onLine, env: JS_RUNTIME_ENV }).catch((error) => {
+    // Our copy is not tried beforehand: one that cannot start is a failed download like any other.
+    if (signal?.aborted) throw error;
+    return { code: -1, stdout: '', stderr: `ERROR: ${error.message}` };
+  });
   let runtime = JS_RUNTIME;
   let result = await start(runtime);
   if (/no such option: --js-runtimes/.test(result.stderr)) {
     runtime = [];
     result = await start(runtime);
   }
-  if (result.code !== 0 && /HTTP Error 403/.test(lastError(result.stderr))) {
-    await sleep(REFUSED_PAUSE_MS, undefined, { signal: options.signal });
-    result = await start(runtime);
-  }
-  return result;
+  if (result.code === 0) return result;
+  const reason = lastError(result.stderr);
+  if (/cookie.*database|decrypt/i.test(reason)) return result;
+  if (await renewYtDlp(ytDlp, { onProgress, signal })) return start(runtime);
+  if (!/HTTP Error 403/.test(reason)) return result;
+  await sleep(REFUSED_PAUSE_MS, undefined, { signal });
+  return start(runtime);
 }
 
 /**
@@ -418,7 +452,6 @@ export async function downloadYouTubeAudio({
     return { file: expected, videoId, cached: true };
   }
   await fsp.rm(complete, { force: true });
-  await updateCachedYtDlp(ytDlp, onProgress, signal);
 
   const args = [
     `https://www.youtube.com/watch?v=${videoId}`,
@@ -436,6 +469,7 @@ export async function downloadYouTubeAudio({
   onProgress?.(`yt-dlp ${videoId}${cookiesFromBrowser ? ` (cookies ${cookiesFromBrowser})` : ''}`);
   const result = await runYtDlp(ytDlp, args, {
     signal,
+    onProgress,
     onLine: (line) => {
       if (/\[(?:download|ExtractAudio)\]|ERROR|WARNING/.test(line)) onProgress?.(line.trim());
     },
@@ -458,24 +492,6 @@ export async function downloadYouTubeAudio({
 
   await fsp.writeFile(complete, '');
   return { file: expected, videoId };
-}
-
-/** Days before the downloaded yt-dlp updates itself: YouTube breaks old versions within weeks. */
-const YTDLP_UPDATE_DAYS = 7;
-
-/** Updates our own cached yt-dlp (`yt-dlp -U`) when it is older than a week; never fails the download. */
-async function updateCachedYtDlp(ytDlp, onProgress, signal) {
-  if (path.resolve(ytDlp) !== path.resolve(ytDlpCachePath())) return;
-  try {
-    const age = Date.now() - fs.statSync(ytDlp).mtimeMs;
-    if (age < YTDLP_UPDATE_DAYS * 24 * 3600 * 1000) return;
-    onProgress?.('Updating yt-dlp', { code: 'updatingYtDlp' });
-    const result = await run(ytDlp, ['-U'], { signal });
-    // Up to date already: touch it so the check waits another week.
-    if (result.code === 0) await fsp.utimes(ytDlp, new Date(), new Date());
-  } catch (error) {
-    if (signal?.aborted) throw error;
-  }
 }
 
 /** demucs-sidecar/ of this checkout: the CLI runs from the repo. */

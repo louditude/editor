@@ -21,6 +21,7 @@
       "badAddress": "Bu, bir içe aktarma eklentisinin adresine benzemiyor.",
       "notFound": "Bu adreste içe aktarma eklentisi yok.",
       "unreachable": "{host} yanıt vermiyor. Adresi ve bağlantınızı kontrol edin.",
+      "tooManyRequests": "Ağınızdan {host} adresine çok fazla istek gönderildi. Bir saat sonra yeniden deneyin.",
       "noInternet": "Eklenti {host} sitesine bağlanmaya çalıştı, ancak kurulumdan önce internet kullandığını belirtmedi.",
       "fullOnly": "{name} yalnızca tam sürümde çalışır.",
       "lightOnly": "{name} yalnızca Light sürümünde çalışır.",

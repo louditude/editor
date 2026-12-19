@@ -360,7 +360,14 @@ async function main() {
     const text = await page('return document.body.innerText')
     assert.match(text, /Invented Song/i)
     assert.match(text, /Low/i)
+    // One question at a time: the split, which opens windows of its own at first, waits for the answer about the chords.
+    await waitFor('the chord question', "return /Chords found from the notes/i.test(document.body.innerText)")
+    assert.deepEqual(splits, [], 'no stem split before the answer')
+    const notes = "return document.body.innerText.match(/\\d+ notes/g).join()"
+    const before = await page(notes)
+    await page("[...document.querySelectorAll('.v-btn')].find((b) => /^don.t show$/i.test(b.innerText.trim())).click()")
     await waitFor('the stem split', "return /no engine in this test/i.test(document.body.innerText)")
+    assert.equal(await page(notes), before, 'the answer leaves the notes alone')
     assert.deepEqual(splits, [[128044, 'wav']], 'the stem split starts with the recording')
     const addresses = asked.map((entry) => entry.address)
     assert.ok(addresses.includes('cdn.songs.example/cover.png'), 'a redirect is followed')

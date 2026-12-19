@@ -6,6 +6,7 @@
  *   node tests/link-audio.js
  */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
@@ -40,6 +41,7 @@ fs.writeFileSync(path.join(home, 'tool.cjs'), `
   }
   else if (args[0].endsWith('old_program') && args.includes('--js-runtimes')) { console.error('yt-dlp.exe: error: no such option: --js-runtimes'); process.exit(2); }
   else if (args[0].endsWith('lock_video0')) { console.error('WARNING: HTTP Error 403\\nERROR: Could not copy Chrome cookie database. See https://github.com'); process.exit(1); }
+  else if (/gone_video.$/.test(args[0])) { console.error('ERROR: [youtube] Video unavailable'); process.exit(1); }
   else if (args[0].endsWith('shut_video0')) { console.error('ERROR: [youtube] Sign in to confirm your age'); process.exit(1); }
   else {
     console.log('[download] Destination: x.webm');
@@ -116,6 +118,32 @@ try {
     assert.equal((await download({ id: '7', videoId })).ok, true, videoId);
     assert.equal(calls().length - before, runs, videoId);
   }
+
+  // Our own copy is renewed only when a download fails, and not twice a day.
+  const version = await (async () => {
+    const own = path.join(home, '.cache', 'music-editor', 'tools', path.basename(tool) === 'tool.exe' ? 'yt-dlp.exe' : 'yt-dlp');
+    fs.mkdirSync(path.dirname(own), { recursive: true });
+    fs.copyFileSync(tool, own);
+    fs.utimesSync(own, new Date(0), new Date(0));
+    Object.assign(process.env, { YTDLP_PATH: '', PATH: '', Path: '' });
+    const asked = [];
+    const bytes = fs.readFileSync(tool);
+    globalThis.fetch = async (url) => {
+      asked.push(String(url));
+      const sum = createHash('sha256').update(bytes).digest('hex');
+      return new Response(/SUMS$/.test(url) ? ['yt-dlp.exe', 'yt-dlp_macos', 'yt-dlp'].map((name) => `${sum}  ${name}`).join('\n') : bytes);
+    };
+    const run = async (videoId) => {
+      const before = calls().length;
+      steps.length = 0;
+      const { ok, code } = await download({ id: '8', videoId });
+      return [ok, code, calls().length - before, asked.splice(0).length, steps[0]?.code];
+    };
+    return { works: await run('abcdefghi-2'), old: await run('gone_video0'), fresh: await run('gone_video1') };
+  })();
+  assert.deepEqual(version.works, [true, undefined, 1, 0, 'downloading']);
+  assert.deepEqual(version.old, [false, 'ytDlp.failed', 2, 2, 'updatingYtDlp']);
+  assert.deepEqual(version.fresh, [false, 'ytDlp.failed', 1, 0, undefined]);
 
   // Cancel ends the program.
   const slow = download({ id: '5', videoId: 'slow_video0' });

@@ -23,12 +23,12 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ c839d37 (0.5.0)
+last_verified: 2026-12-20 @ 168a670 (1.0.0 live on dl.louditude.com); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ c839d37 (0.5.0)
 ---
 
 # Desktop Updates & Publishing
 
-The installed Full edition is a **shell**: Electron plus a small loader (`shell/`). Everything else — the Vue build, the main-process code, the node-side `src/` modules, the stem engine's Python code — is an **app pack** the shell downloads at start from `https://dl.louditude.com/editor` (game ADR 0146; until 1.0.0 is out, from Bunny) or another mirror, checked against a manifest signed with our own Ed25519 key. Users install once; after that each publish reaches them on their next start, with no Apple / Microsoft signing (owner, 2026-10-23: "no standard update procedures, signatures and the rest"). One command publishes the pack, the Windows, Mac and Linux installers and the download page to that host, and the Light web editor to `editor.louditude.com`. Owner decisions and alternatives: game repo `Docs/Decisions/0050-editor-updates-from-signed-pack.md`, `0117-full-editor-on-its-own-host.md`, `0146-full-editor-on-the-main-domain.md`.
+The installed Full edition is a **shell**: Electron plus a small loader (`shell/`). Everything else — the Vue build, the main-process code, the node-side `src/` modules, the stem engine's Python code — is an **app pack** the shell downloads at start from `https://dl.louditude.com/editor` (game ADR 0146; live since 1.0.0, 2026-12-19) or another mirror, checked against a manifest signed with our own Ed25519 key. Users install once; after that each publish reaches them on their next start, with no Apple / Microsoft signing (owner, 2026-10-23: "no standard update procedures, signatures and the rest"). One command publishes the pack, the Windows, Mac and Linux installers and the download page to that host, and the Light web editor to `editor.louditude.com`. Owner decisions and alternatives: game repo `Docs/Decisions/0050-editor-updates-from-signed-pack.md`, `0117-full-editor-on-its-own-host.md`, `0146-full-editor-on-the-main-domain.md`.
 
 ## Responsibilities
 
@@ -98,7 +98,7 @@ A launch whose window never loaded counts as a failure at the next start; two in
 
 ## Host
 
-`https://dl.louditude.com/editor/` = `/srv/louditude/dl/editor` on the game's VPS (game ADR 0146; nginx: game repo `tools/deploy/server/nginx/louditude.conf`). **Built 2026-12-19, live with 1.0.0**; until then the files are on Bunny alone, under the same `editor/` with the page at the zone's root.
+`https://dl.louditude.com/editor/` = `/srv/louditude/dl/editor` on the game's VPS (game ADR 0146; nginx: game repo `tools/deploy/server/nginx/louditude.conf`). Live since 1.0.0 (2026-12-19); before that the files were on Bunny alone.
 
 | Path in the folder | What |
 |---|---|

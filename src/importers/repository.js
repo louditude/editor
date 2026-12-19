@@ -105,6 +105,7 @@ async function readText(url, fetchImpl, signal) {
     });
     if (response.url && !httpsUrl(response.url)) throw unreachable(`it leads to ${response.url}`);
     if (response.status === 404) throw importerError("notFound", `There is no importer at ${url}`);
+    if (response.status === 429) throw importerError("tooManyRequests", `Too many requests to ${url}`, { host: new URL(url).hostname });
     if (!response.ok) throw unreachable(`HTTP ${response.status}`);
     return await readBody(response, isRepositoryFile ? MAX_REPOSITORY_FILE_BYTES : MAX_PACKAGE_BYTES);
   } catch (error) {

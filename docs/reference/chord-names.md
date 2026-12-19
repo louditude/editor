@@ -23,7 +23,7 @@ related:
   - flows/import-notation.md
   - flows/piano-from-guitar.md
   - architecture/sheet-render.md
-last_verified: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-20 @ 168a670 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Chord Names
@@ -127,7 +127,7 @@ Kiss Me (capo 3) now reads `Eb | Ebmaj7 | Eb7 | Ebmaj7`, in the intro and in the
 
 ## The question after an import
 
-When the pass found chords (`detected > 0`), `askAboutFoundChords` opens `ChordsFound.vue`: the first 14 found names, how many changes, a line on accuracy, how many written names stay, and **Show to players** / **Don't show**. Names people wrote are never asked about. **Don't show** runs `refreshProjectChords({ detect: false })`. The same buttons are in **Song info → Chord names**, with the counts of written and found names in the parts (`projectChordCounts`).
+When the pass found chords (`detected > 0`), `askAboutFoundChords` opens `ChordsFound.vue`: the first 14 found names, how many changes, a line on accuracy, how many written names stay, and **Show to players** / **Don't show**. Names people wrote are never asked about. The function returns a promise for the answer: an import waits for it before it starts the stem split. **Don't show** runs `refreshProjectChords({ detect: false })`. The same buttons are in **Song info → Chord names**, with the counts of written and found names in the parts (`projectChordCounts`).
 
 `refreshProjectChords` loads the project's score file with every track, runs the pass and attaches the names to `notes` and `notesOriginal` by `originalTime` (score time, so sync points do not matter). It re-renders each part's sheets (with the project's score-timed lyrics on them, `architecture/sheet-render.md`) and saves the score file when it changed. A part whose tracks are not in the score file is skipped. With `detect: false`, its found names are still removed from the notes, but its sheets keep them until the part is imported again.
 

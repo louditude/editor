@@ -21,6 +21,7 @@
       "badAddress": "這不像是匯入外掛的網址。",
       "notFound": "此網址沒有匯入外掛。",
       "unreachable": "{host} 沒有回應。請檢查網址和您的網路連線。",
+      "tooManyRequests": "您的網路向 {host} 送出的請求過多。請一小時後再試。",
       "noInternet": "外掛試圖連線到 {host}，但安裝前並未說明它會使用網際網路。",
       "fullOnly": "{name} 僅適用於 Full 版。",
       "lightOnly": "{name} 僅適用於 Light 版。",

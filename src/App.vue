@@ -537,13 +537,15 @@ export default {
         });
         this.showIntroModal = false;
         this.$nextTick(() => projectStore.setActiveAudioId(0));
+        // One question at a time: a first split opens windows of its own (installing, measuring).
+        this.showLoading = false;
+        await askAboutFoundChords(imported.chords);
         if (draft.stems?.split && imported.mixFile && getStemBridge()) {
           const { guitars, moves } = draft.stems;
           const guitarParts = draft.parts.filter((part) => part.type === INSTRUMENT_TYPE.GUITAR).length;
           projectStore.setSongKind("split");
           this.startStemSplit({ mixFile: imported.mixFile, songKey: stemJobName(draft.title) }, { splitGuitars: guitars && guitarParts > 1 && !moves.guitar, stemMoves: moves });
         }
-        if (imported.chords) askAboutFoundChords(imported.chords);
       } catch (error) {
         console.error('Importer song error:', error);
         this.dropFailedImport();

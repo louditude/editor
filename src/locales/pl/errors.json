@@ -21,6 +21,7 @@
       "badAddress": "To nie wygląda na adres wtyczki importu.",
       "notFound": "Pod tym adresem nie ma wtyczki importu.",
       "unreachable": "{host} nie odpowiada. Sprawdź adres i połączenie.",
+      "tooManyRequests": "Zbyt wiele zapytań do {host} z Twojej sieci. Spróbuj ponownie za godzinę.",
       "noInternet": "Wtyczka próbowała połączyć się z {host}, choć przed instalacją nie podała, że korzysta z internetu.",
       "fullOnly": "{name} działa tylko w pełnej wersji.",
       "lightOnly": "{name} działa tylko w wersji Light.",

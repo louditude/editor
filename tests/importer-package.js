@@ -111,6 +111,10 @@ pages.set('https://example.com/chain.json', JSON.stringify({ movedTo: 'https://e
 assert.equal((await lookUp('https://example.com/moved.json', { fetchImpl })).address, 'https://github.com/me/tool');
 await assert.rejects(lookUp('https://example.com/chain.json', { fetchImpl }), failsWith('notFound'));
 await assert.rejects(lookUp('github.com/me/tool', { fetchImpl: async () => { throw new TypeError('Failed to fetch'); } }), failsWith('unreachable'));
+await assert.rejects(lookUp('gitlab.com/me/tool', { fetchImpl: async () => new Response('Rate limit exceeded', { status: 429 }) }), (error) => {
+  assert.equal(error.params.host, 'gitlab.com');
+  return failsWith('tooManyRequests')(error);
+});
 
 // --- the song draft
 const audioFile = new Blob(['audio'], { type: 'audio/mpeg' });

@@ -21,6 +21,7 @@
       "badAddress": "Esto no parece la dirección de un importador.",
       "notFound": "No hay ningún importador en esta dirección.",
       "unreachable": "{host} no responde. Comprueba la dirección y tu conexión.",
+      "tooManyRequests": "Demasiadas solicitudes a {host} desde tu red. Vuelve a intentarlo dentro de una hora.",
       "noInternet": "El importador intentó conectarse a {host}, pero antes de instalarse no indicó que usa internet.",
       "fullOnly": "{name} solo funciona en la versión Full.",
       "lightOnly": "{name} solo funciona en la versión Light.",

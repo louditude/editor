@@ -4,11 +4,15 @@
  */
 import { reactive } from "vue";
 import { EDITION } from "@/platform/edition";
-import { compareVersions, comparePackages, importerError, isVersion, readPackage } from "./packageFormat";
-import { lookUp } from "./repository";
+import { compareVersions, comparePackages, importerError, isVersion, readPackage } from "./packageFormat.js";
+import { lookUp } from "./repository.js";
 
 const DATABASE = "louditude-importers";
 const STORE = "packages";
+/** localStorage: importer id -> { at, version, address }, what the last check for updates found. */
+const CHECKS_KEY = "louditude-editor.importers.checks";
+/** GitLab answers 60 requests an hour from one network, its web pages included (2026-12-19), so the editor asks rarely. */
+const CHECK_PAUSE_MS = 3600 * 1000;
 
 export const importerState = reactive({
   loaded: false,
@@ -104,24 +108,62 @@ export function updatePlaces({ manifest, address }) {
   return [...new Set([address, ...manifest.updates])].filter(Boolean);
 }
 
+function savedChecks() {
+  try {
+    return JSON.parse(localStorage.getItem(CHECKS_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+/** Each address once, also when the catalogue leads to the repository that is asked anyway. */
+function fetchOnce() {
+  const answers = new Map();
+  return async (url, options) => {
+    if (!answers.has(url)) answers.set(url, fetch(url, options));
+    return (await answers.get(url)).clone();
+  };
+}
+
 /**
- * Looks for newer versions. All places are asked and the newest version counts: a repository that is gone, or that
- * was taken over and hides an update, does not stop the catalogue from telling. Quiet: no connection is no error here.
+ * Looks for newer versions, at most once an hour for each importer; in between the last answer counts. All places are
+ * asked and the newest version counts: a repository that is gone, or that was taken over and hides an update, does not
+ * stop the catalogue from telling. Quiet: no connection is no error here.
  */
 export async function checkForUpdates({ signal } = {}) {
+  const checks = savedChecks();
+  const fetchImpl = fetchOnce();
   await Promise.all(importerState.items.map(async (item) => {
     const { manifest } = item;
-    const answers = await Promise.all(updatePlaces(item).map((place) => lookUp(place, { signal }).catch((error) => {
-      if (!signal?.aborted) console.info("[importers] no answer about updates", manifest.id, place, error.message);
-      return null;
-    })));
-    if (signal?.aborted) return;
-    const newest = answers
-      .filter((found) => found?.id === manifest.id && isVersion(found.version) && compareVersions(found.version, manifest.version) > 0)
-      .sort((a, b) => compareVersions(b.version, a.version))[0];
-    if (newest) importerState.updates[manifest.id] = { version: newest.version, address: newest.address };
+    const age = Date.now() - checks[manifest.id]?.at;
+    if (!(age >= 0 && age < CHECK_PAUSE_MS)) {
+      let answered = false;
+      const answers = await Promise.all(updatePlaces(item).map((place) => lookUp(place, { signal, fetchImpl }).then((found) => {
+        answered = true;
+        return found;
+      }, (error) => {
+        // A server that had enough of us is left alone for the hour too.
+        if (error.code === "importers.tooManyRequests") answered = true;
+        if (!signal?.aborted) console.info("[importers] no answer about updates", manifest.id, place, error.message);
+        return null;
+      })));
+      if (signal?.aborted) return;
+      const newest = answers
+        .filter((found) => found?.id === manifest.id && isVersion(found.version))
+        .sort((a, b) => compareVersions(b.version, a.version))[0];
+      if (answered) checks[manifest.id] = { at: Date.now(), version: newest?.version, address: newest?.address };
+      else delete checks[manifest.id];
+    }
+    const { version, address } = checks[manifest.id] || {};
+    if (isVersion(version) && compareVersions(version, manifest.version) > 0) importerState.updates[manifest.id] = { version, address };
     else delete importerState.updates[manifest.id];
   }));
+  if (signal?.aborted) return;
+  try {
+    localStorage.setItem(CHECKS_KEY, JSON.stringify(checks));
+  } catch {
+    // Without storage every opening asks again.
+  }
 }
 
 /** Every import the installed importers offer. */

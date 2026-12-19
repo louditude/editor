@@ -21,6 +21,7 @@
       "badAddress": "This does not look like the address of an importer.",
       "notFound": "There is no importer at this address.",
       "unreachable": "{host} does not answer. Check the address and your connection.",
+      "tooManyRequests": "Too many requests to {host} from your network. Try again in an hour.",
       "noInternet": "The importer tried to connect to {host}, but it did not say before installing that it uses the internet.",
       "fullOnly": "{name} works only in the full version.",
       "lightOnly": "{name} works only in the Light version.",

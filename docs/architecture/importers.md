@@ -24,7 +24,7 @@ related:
   - flows/import-psarc.md
   - flows/import-songsterr.md
   - testing/test-scripts.md
-last_verified: 2026-12-19 @ 2fe7b14 (+ uncommitted: yt-dlp's JavaScript engine); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ c839d37 (0.5.0)
+last_verified: 2026-12-20 @ 168a670 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: yt-dlp's JavaScript engine); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ c839d37 (0.5.0)
 ---
 
 # Importers (import plugins)
@@ -101,10 +101,11 @@ In a browser there is no such bridge: a web page may read another site only when
 
 - `linkAudio.js` takes only a link to one YouTube video (`videoLink.js`) and keeps its 11-character id. Anything else is an error, before any question.
 - `LinkAudioDialog.vue` asks the player each time: the importer's name, the address, and that yt-dlp or FFmpeg will be installed when one is missing. Progress, an error with **Try again**, and **Cancel** are in the same window. Cancel during a download ends the program and goes back to the question.
-- The main process checks the id again, builds the address and every argument itself, installs and updates yt-dlp (`src/audioTools/audioTools.js`, shared with the command-line import) and returns the file. Sounds stay a week in `<temp>/louditude-link-audio/<video id>/`.
+- The main process checks the id again, builds the address and every argument itself, installs yt-dlp when it is missing (`src/audioTools/audioTools.js`, shared with the command-line import) and returns the file. Sounds stay a week in `<temp>/louditude-link-audio/<video id>/`.
 - **YouTube cookies** (under Advanced) is the player's setting, kept in `localStorage` (`louditude-editor.link-audio.cookies`), one of a fixed list of browsers. Importers do not see it. The section opens by itself when YouTube refuses. On Windows the list holds only Firefox (`cookieBrowsers` in `videoLink.js`, since 2026-12-19): Chromium browsers lock their cookies and encrypt them for themselves, so yt-dlp ends with "Could not copy Chrome cookie database", running or closed (yt-dlp issue 7271). A choice saved before that is no longer in the list counts as none.
 - **The JavaScript engine** (since 2026-12-19): yt-dlp needs one to read YouTube and brings none. It gets the program it was started by, `--js-runtimes node:<process.execPath>` with `ELECTRON_RUN_AS_NODE=1` for yt-dlp alone: the desktop app is Node 24 when started so, and nothing more is downloaded. A yt-dlp of the user's own that is too old for the option runs without it.
-- **A refusal:** a 403 is tried once more after 3 s. Then the window says what to do, with yt-dlp's error line under it. The reason is read from the `ERROR:` line alone; a login that cannot be read is its own message (`ytDlp.cookies`).
+- **As few starts of yt-dlp as possible** (since 2026-12-20): the macOS program unpacks itself at every start, 24 s on the MacBook Pro 2019 and 8 s on an M1, even for `--version`, and 1.0.0 started it four times per download, five when it updated itself. Our own copy is therefore taken as it is (`installYtDlp` keeps only one that started), and it is not updated beforehand: a download that fails fetches the newest yt-dlp, at most once a day, and tries again (`renewYtDlp`). A tab with its clip: 217 s before and 64 s after on the Mac 2019, 70 s and 37 s on the M1.
+- **A refusal:** a 403 is tried once more after 3 s, when there is no newer yt-dlp to fetch. Then the window says what to do, with yt-dlp's error line under it. The reason is read from the `ERROR:` line alone; a login that cannot be read is its own message (`ytDlp.cookies`).
 
 > [!GOTCHA] Never pass text from an importer to yt-dlp. Its options can run commands, read browser cookies and write anywhere.
 
@@ -176,7 +177,7 @@ There are no links and no picture addresses on purpose: an address can carry dat
 | `lyrics` | Lyrics tracks (`formats/lyrics.md`) |
 | `stems` | What the `stems` element gave: `{ split, guitars, moves }` |
 
-`SongDraftImportService.js` builds the project from it, then comes the question about found chords.
+`SongDraftImportService.js` builds the project from it, then comes the question about found chords, and only after its answer the stem split (`handleSongDraft` in `App.vue`): the first split on a computer opens windows of its own, which lay over the question in 1.0.0.
 
 ## What the editor may not carry
 
@@ -250,7 +251,8 @@ Until editor 1.0.0 nobody but us writes importers, so the contract may change wi
 
 - A hostile importer can waste memory and time until the player cancels; it can ask for anything in its window, under its own name.
 - An importer with `internet` can send whatever the player gave it (the file, what was typed) anywhere. The line before installing is the only check.
-- Audio from a link: the download with the real yt-dlp has not been run through this window yet, only with a stand-in program (`tests/link-audio.js`).
+- Audio from a link takes 25 to 65 s on a Mac, most of it yt-dlp's own start. The unpacked build of yt-dlp (`yt-dlp_macos.zip`) may start faster; not tried.
 - No logins: requests carry no cookies, so a service that shows songs only to a signed-in player cannot be read.
-- The editor contacts an importer's update addresses each time the window opens, so their owners see that (the hosts are shown before installing).
+- The editor contacts an importer's update addresses when the window opens, at most once an hour for each importer (`checkForUpdates`, the answer is kept in `localStorage`), so their owners see that (the hosts are shown before installing).
+- GitLab answers 60 requests an hour from one network without a login, its web pages included (docs.gitlab.com, GitLab.com rate limits; hit on 2026-12-19, `429` with `Retry-After: 3600`). Installing from an address costs two, a check for updates one per importer. Past the limit the window says "Too many requests to gitlab.com from your network" (`importers.tooManyRequests`; `Retry-After` is not readable from a page). 1.0.0 asks twice per importer at every opening and says "does not answer" instead. Players behind one shared address share the 60.
 - No lyrics from a CDLC file into a song that is already open: Lyrics → **From Rocksmith PSARC** went with the built-in import (2026-12-19). An importer makes whole songs only.
