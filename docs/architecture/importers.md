@@ -24,7 +24,7 @@ related:
   - flows/import-psarc.md
   - flows/import-songsterr.md
   - testing/test-scripts.md
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them; Electron 45, shell 3)
+last_verified: 2026-12-19 @ c839d37 (0.5.0)
 ---
 
 # Importers (import plugins)

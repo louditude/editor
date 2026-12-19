@@ -2,11 +2,12 @@
 title: Changelog
 type: meta
 status: stable
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them; Electron 45, shell 3)
+last_verified: 2026-12-19 @ c839d37 (0.5.0)
 ---
 
 # Changelog
 
+- 2026-12-19 [Release] **0.5.0 published** (the owner's go), Full and Light, without a Discord post (the owner tests first). Checked from the real hosts: 0.4.2 shows the reason and keeps working after Continue; 0.5.0 from the installer starts and finds no update; both importers install in Full, CDLC Import in Light, which refuses Online Tab Import with the reason; the Mac app is signed and universal. `tests/link-audio.js` failed most runs because its stand-in program ended by itself; fixed — `architecture/updates.md`.
 - 2026-12-19 [Build] **Before the 0.5.0 release:** **Plugin catalogue** in the Import window opens the page on Bunny, because the site has no `/plugins` yet. The download page says macOS 13 instead of 11, names the importers instead of the old built-in imports and links to the catalogue. `publish:editor` has `--no-discord` — `architecture/updates.md`, `architecture/importers.md`.
 - 2026-12-19 [Build] **The update window says why a reinstall is needed** (owner; game `T-466`; not published): "This version cannot update itself to X. Download the new editor and install it over this one." It always has a Download (`louditude.com/full-editor` when the manifest names no installer) and also comes when the manifest has a format this shell does not know. The window has the game's look (it was blue on grey with the system's font). Texts in all 14 languages; `npm run test:updater` covers the new format — `architecture/updates.md`.
 - 2026-12-19 [Build] **Electron 45 (was 34), shell 3** (game ADR 0145, `T-464`; owner's go; not published): importers run in the browser engine's sandbox, and 34 gets no fixes since June 2025. `SHELL_VERSION` and `MIN_SHELL` are 3, so installed editors are asked to run a new installer once. Windows, Mac and Linux installers were built here and the unpacked apps started on each; no code had to change but a deprecated event form in `tests/importer-sandbox.cjs`. The Mac app needs macOS 13 or newer, the download page says so. What was and was not run: `architecture/updates.md`.

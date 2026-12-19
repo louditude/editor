@@ -21,7 +21,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them; Electron 45, shell 3 with the reinstall window)
+last_verified: 2026-12-19 @ c839d37 (0.5.0)
 ---
 
 # Desktop Updates & Publishing
@@ -30,7 +30,7 @@ The installed Full edition is a **shell**: Electron plus a small loader (`shell/
 
 ## Responsibilities
 
-- `shell/main.cjs` — `package.json` `main`. Pins `userData` to `<appData>/Louditude Editor`, holds the single-instance lock, picks a mirror and checks the channel manifest, shows the update window, builds the new pack, then `require`s the best pack's `electron/main.cjs`. `SHELL_VERSION` 3 (Electron 45, 2026-12-19, not published; 2 = mirrors, 2026-11-22). Dev (`electron .` without `LOUDITUDE_EDITOR_UPDATE_URL` / `LOUDITUDE_EDITOR_MIRRORS_URL`) goes straight to `../electron/main.cjs`.
+- `shell/main.cjs` — `package.json` `main`. Pins `userData` to `<appData>/Louditude Editor`, holds the single-instance lock, picks a mirror and checks the channel manifest, shows the update window, builds the new pack, then `require`s the best pack's `electron/main.cjs`. `SHELL_VERSION` 3 (Electron 45, editor 0.5.0, 2026-12-19; 2 = mirrors, 2026-11-22). Dev (`electron .` without `LOUDITUDE_EDITOR_UPDATE_URL` / `LOUDITUDE_EDITOR_MIRRORS_URL`) goes straight to `../electron/main.cjs`.
 - `shell/updater-core.cjs` — everything without Electron: manifest signing / checking, the mirror list, pack choice, delta install, crash guard, pruning. Tested by `npm run test:updater`.
 - `shell/update.html` + `shell/update-preload.cjs` — the update window (sandboxed): progress, Skip; or "Reinstall Louditude Editor" with the reason, Download and Continue (game `T-466`; shell 2 says "needs a new installer" without the reason). The game's look: Oswald from `shell/fonts/`, the colours of `src/styles/louditude.css` copied by hand. Its texts and the shell's error boxes are in `shell/locales/<lang>.json`, in the language picked in the editor (`<userData>/editor-language.json`), else the system's (`architecture/localization.md`).
 - `shell/keys.cjs` — the two trusted public keys.
@@ -160,7 +160,7 @@ A failure after the commit keeps commit and tag; `--version X` with the tag on `
 
 > [!GOTCHA] The first release with shell 3 reaches installed editors (shell 2, Electron 34) as the **installer** window, not as an update: every player downloads and runs the installer once. Continue keeps the version they have.
 
-> [!GOTCHA] Shell 2 shows its own old text in that window, and the release notes under the title. For the first release with shell 3 start the notes with the reason: "This version cannot update itself: download the new editor and install it over this one."
+> [!GOTCHA] Shell 2 shows its own old text in that window, and the release notes under the title. 0.5.0, the first release with shell 3, starts its notes with the reason; keep such a first line until few players are left on 0.4.2 (only the newest notes are shown).
 
 > [!GOTCHA] `product`, `channel`, `serial`, `version` and `format` keep their names and meaning in every future manifest, and the outer `{ body, sig }` too: an old shell reads them to know that it must ask for a reinstall.
 
