@@ -16,7 +16,7 @@ related:
   - testing/psarc-verify.md
   - testing/bend-refresh.md
   - testing/psarc-tone-stats.md
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-19 @ 2fe7b14 (+ uncommitted: the run for templates version 6); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Preset Refresh Tools
@@ -74,6 +74,7 @@ node music-editor/tools/preset-loudness-refresh/cli.mjs --apply         # write 
 - `--dry-run` first. `preset-refresh` prints `refreshed / adopted / edited kept` per song; `psarc-tone-refresh` prints `same`, `other` or `would` with `chains` / `times` per part.
 - Run of 2026-10-02 on the game's `Mods/` (owner OK, Q26): `preset-refresh --adopt` would link 48 presets of 15 songs (not applied yet: nothing to refresh at template version 1); `psarc-tone-refresh` updated 4 songs (Arctic Monkeys: Do Me A Favour, Evil Twin, Katy on a Mission, Stop the World: the plate reverb from gear slot 4 was missing), 5 were the same, 3 kept as another version (Do I Wanna Know, I Bet You Look Good On The Dancefloor, My Propeller); originals in the game's `Saved/ModsBackup/tones-2026-10-02/`. The `--adopt` links were then applied (`Saved/ModsBackup/presets-2026-10-02/`), and after the owner's templates (version 2) `preset-refresh` refreshed all 48 presets of the 15 songs, none edited (`Saved/ModsBackup/presets-v2-2026-10-02/`).
 - Templates **v4** (2026-10-04: the owner retuned Clean, Clean (neck) and Drive): dry run 48 presets of 15 songs, none edited; the owner applies with the command above (backup `Saved/ModsBackup/presets-v4-2026-10-04/`).
+- Run of 2026-12-19 (templates **v6**, game `T-462`, after the owner approved the new factory presets): 23 presets of 7 songs refreshed, 2 edited ones kept (You Don't Cool Me); backup `Saved/ModsBackup/presets-v6-2026-12-19/`.
 - Run of 2026-10-02 (evening, templates **v3**: the owner retuned Fuzz and Tremolo on the reworked DSP of game T-168): 48 presets of 15 songs moved to v3, none edited; no library song uses the Fuzz or Tremolo template yet, so only the version changed (backup `Saved/ModsBackup/presets-v3-2026-10-02/`).
 - Run of 2026-10-03 (`psarc-tone-refresh`, calibrated mapping of game T-171 steps 2–3, owner OK, run by the owner): 8 songs changed, 26 chains refreshed, 5 edited presets kept; 3 songs with other tones than their first import left alone (Do I Wanna Know, I Bet You Look Good On The Dancefloor, My Propeller); backup `Saved/ModsBackup/tones-v2-2026-10-03/`.
 - Run of 2026-10-03 (second, pedal Tone / Gain curves of game T-171, run by the owner): 5 songs changed, 10 chains refreshed (Evil Twin: Lead Fuzz + Drive, Rhythm Fuzz), 11 edited presets kept; backup `Saved/ModsBackup/tones-v3-2026-10-03/`.

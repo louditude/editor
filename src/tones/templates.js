@@ -25,7 +25,8 @@ const effect = (id, params) => ({
  * Template chains: the owner's factory presets (game T-165, built in the game preset editor 2026-10-02; version 3 the
  * same evening: Fuzz and Tremolo retuned on the reworked DSP of game T-168; version 4 on 2026-10-04: Clean without the
  * spring reverb, Clean (neck) with less hall, Drive on the Citrus 4x12 with less amp gain and mids; values
- * rounded to 0.01). The game levels every preset to the loudness curve, so the templates carry no output gain.
+ * rounded to 0.01; version 6 on 2026-12-19 (game T-462): the typical tone of each kind, picked by measurement and approved
+ * by the owner, who retuned Tremolo, and a new Lead). The game levels every preset to the loudness curve, so the templates carry no output gain.
  * Since 2026-12-14 (game T-438) their one source is the game repo's tools/tone-templates/templates.json: build.py writes
  * toneTemplates.js here and the game's factory presets from it (the game's "Load a Factory Preset"), so both hold the
  * same chains. Change a chain there, together with its version.

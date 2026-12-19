@@ -44,7 +44,7 @@ for (const kind of ['guitar', 'bass']) {
   }
 }
 assert.deepEqual(toneTemplatesFor('guitar').map((t) => t.name),
-  ['Clean', 'Clean (neck)', 'Drive', 'Distortion', 'Fuzz', 'Acoustic', 'Ambient', 'Tremolo']);
+  ['Clean', 'Clean (neck)', 'Drive', 'Distortion', 'Fuzz', 'Acoustic', 'Ambient', 'Tremolo', 'Lead']);
 assert.deepEqual(toneTemplatesFor('bass').map((t) => t.name), ['Bass', 'Bass (pick)', 'Bass (drive)']);
 
 // The game's registry, when the game repo is around (the editor repo alone skips it)

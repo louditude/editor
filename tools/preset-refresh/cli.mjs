@@ -23,7 +23,7 @@ import crypto from 'node:crypto';
 import JSZip from 'jszip';
 import { TEMPLATES_VERSION, buildTemplateCode, resolveTemplate, templateCodeHash, templatePresetName } from '../../src/tones/templates.js';
 
-const TEMPLATE_KEYS = ['clean', 'cleanNeck', 'drive', 'distortion', 'fuzz', 'acoustic', 'ambient', 'tremolo', 'bass', 'bassPick', 'bassDrive'];
+const TEMPLATE_KEYS = ['clean', 'cleanNeck', 'drive', 'distortion', 'fuzz', 'acoustic', 'ambient', 'tremolo', 'lead', 'bass', 'bassPick', 'bassDrive'];
 const PEDAL_LABELS = ['Octave', 'Phaser', 'Flanger', 'Chorus', 'Tremolo', 'Delay'];
 const ALIASES_NOTE = 'Old song hash (MD5 of the .sngzip) -> new one after a tool rewrote the file '
   + '(tools/stem-converter, music-editor/tools/sheet-render, music-editor/tools/bend-refresh, '
