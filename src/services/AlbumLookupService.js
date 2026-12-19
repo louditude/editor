@@ -1,7 +1,7 @@
 /**
  * Album, year and cover for a song, looked up from the page (both editions): New song
  * (NewSong.vue) and Song info → Find cover (EditProject.vue). The decision itself is
- * src/utils/albumLookup.js, shared with the command-line tools.
+ * src/utils/albumLookup.js, which also runs in Node.
  */
 import { lookupAlbum, downloadCover } from "@/utils/albumLookup";
 import { COVER_SIZE } from "@/constants/project";

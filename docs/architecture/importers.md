@@ -20,11 +20,12 @@ code:
   - scripts/check-bundle.mjs
   - scripts/make-pack.mjs
 related:
+  - open-source.md
   - architecture/process-model.md
   - flows/import-psarc.md
   - flows/import-songsterr.md
   - testing/test-scripts.md
-last_verified: 2026-12-20 @ 168a670 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: yt-dlp's JavaScript engine); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ c839d37 (0.5.0)
+last_verified: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ 168a670 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: yt-dlp's JavaScript engine); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ c839d37 (0.5.0)
 ---
 
 # Importers (import plugins)
@@ -35,7 +36,7 @@ Built: the Import window, installing and updating, the sandbox, windows of the i
 
 ## The window (`ImportHub.vue`)
 
-Start page → **Import** ("CDLC and other formats and services"). From top to bottom: a tile per import that the installed importers bring; the installed importers with **Check for updates**, Update and Remove; **Add importer** (drop a `.ltimporter`, choose the file, or paste an address); **Plugin catalogue** (the page on Bunny, `louditude-editor.b-cdn.net/importers/index.html`, opened in the browser; `CATALOGUE_URL` in `ImportHub.vue` becomes `https://louditude.com/plugins` when the new site has that page).
+Start page → **Import** ("CDLC and other formats and services"). From top to bottom: a tile per import that the installed importers bring; the installed importers with **Check for updates**, Update and Remove; **Add importer** (drop a `.ltimporter`, choose the file, or paste an address); **Plugin catalogue** (the page on Bunny, `louditude-editor.b-cdn.net/importers/index.html`, opened in the browser; the address is `VUE_APP_CATALOGUE_URL` in `.env`, and a build without it has no such button; it becomes `https://louditude.com/plugins` when the new site has that page).
 
 - Any file dropped on the start page that is not a `.sngzip` opens the window. An importer is offered for installing. A song goes to the importer that takes its extension; with several, the tiles show those and the player picks; with none, the window says so.
 - Before installing, the window shows the author ("not checked"), the author's own description in quotes, where the package came from, which hosts are asked for updates, and what an importer can reach: only the file it is given, or also the internet.
@@ -181,7 +182,7 @@ There are no links and no picture addresses on purpose: an address can carry dat
 
 ## What the editor may not carry
 
-`scripts/check-bundle.mjs` fails a build that holds an archive key or one of the words Rocksmith, Songsterr, PSARC, in any case, anywhere: in a text, in a comment, inside a name of a variable, in a file name (game ADR 0114, 0117, 0145). "CDLC" is allowed. It runs on every app pack (`scripts/make-pack.mjs`) and on both editions at a publish.
+`scripts/check-bundle.mjs` fails a build that holds an archive key or one of the words Rocksmith, Songsterr, PSARC, in any case, anywhere: in a text, in a comment, inside a name of a variable, in a file name (game ADR 0114, 0117, 0145). "CDLC" is allowed. It runs at the end of `npm run pack:stage` and on both editions at a publish.
 
 - `src/psarc/`, `src/sng/`, `src/wem/` and `src/songsterr/` stay in this repository as the importers' code (and the command-line tools'). No file of the app imports them.
 - What both sides need lives outside them: `src/tones/` (tone templates, keys presets), `src/utils/albumLookup.js`, `src/utils/loadScoreHeadless.js`, `src/audioTools/audioTools.js`.

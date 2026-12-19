@@ -25,15 +25,15 @@ export function resolveInstrumentTypeFromTrack(track, fallbackName = "") {
  * merged and the sheets show them together. It needs the score already loaded
  * with all tracks (`useLoadedScore: true`).
  *
- * Capo: the part gets the staff's capo (Guitar Pro, the PSARC GP5) as it is; alphaTab keeps the open
+ * Capo: the part gets the staff's capo (Guitar Pro) as it is; alphaTab keeps the open
  * strings in the staff tuning and the capo in the notes' pitches. `extraCapo` is a capo the score does
- * not carry (Songsterr: frets relative to the capo, no staff capo); it is added to the part's capo and
+ * not carry (some tabs: frets relative to the capo, no staff capo); it is added to the part's capo and
  * lowers its open strings.
  *
  * `trackHands` ("R" / "L" / null per entry of `trackIndexes`): the hands the author picked for a keys part made of
- * several tracks (the Songsterr dialog); without it they come from the track names or the pitch.
+ * several tracks (an importer's window); without it they come from the track names or the pitch.
  *
- * `sheetLyrics` (sheetLyricSyllables() of the song, the Songsterr import): drawn on the part's sheet with the notes.
+ * `sheetLyrics` (sheetLyricSyllables() of the song, from an importer): drawn on the part's sheet with the notes.
  */
 export async function importTrackToProject({
   source,

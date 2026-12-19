@@ -1,9 +1,7 @@
 /**
  * Chord detection from notes: pitch-class evidence per beat, chord templates, Viterbi smoothing.
  *
- * Built and measured on 104 random Songsterr songs (game T-299, 2026-11-06): against the chord names
- * tab authors wrote, root + major / minor matched 81 % of the time (88 % at the marks), the full name
- * about 60 %. Parameters were fitted by a random search on that sample. Plain ESM, no dependencies.
+ * The parameters were fitted by a random search against chord names written by hand. Plain ESM, no dependencies.
  * See docs/reference/chord-names.md.
  *
  * Units: positions in whole notes (a 4/4 bar is 1.0). Notes carry concert pitch.
@@ -34,7 +32,7 @@ export const QUALITIES = Object.freeze([
   { suffix: 'dim7', iv: [0, 3, 6, 9], cost: 0.24 },
 ]);
 
-/** Fitted weights (random search, 2026-11-06). */
+/** Fitted weights (random search). */
 export const DETECT_PARAMS = Object.freeze({
   outside: 0.383, // penalty per weight of non-chord tones
   miss: 0.268, // penalty per chord tone with no evidence
@@ -253,8 +251,8 @@ function bassPieces(segment, wins) {
 }
 
 /**
- * The bass of each found chord, named as musicians write it (owner, 2026-11-06, Feeling Good: a held Gm over
- * the bass line G-F-Eb-D read "Gm, Gm7, Ebmaj7, Gm"; now "Gm, Gm/F, Ebmaj7, Gm/D").
+ * The bass of each found chord, named as musicians write it (owner, 2026-11-06). A held Gm over
+ * the bass line G-F-Eb-D is "Gm, Gm/F, Ebmaj7, Gm/D", not "Gm, Gm7, Ebmaj7, Gm".
  *
  * - Each chord is cut at bar lines and half bars; a piece's bass is the pitch class that is lowest for most of
  *   the time it sounds, its start counting extra (`bassDownbeat`); a chord tone needs `bassMinShare` of

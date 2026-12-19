@@ -8,7 +8,7 @@
   "homepage": "https://louditude.com",
   "main": "shell/main.cjs",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "scripts": {
     "serve": "vue-cli-service serve",
@@ -18,12 +18,13 @@
     "build:full": "cross-env NODE_ENV=production vue-cli-service build --mode full",
     "electron:dev": "concurrently -k \"npm run serve:full\" \"wait-on http-get://127.0.0.1:8080 && cross-env ELECTRON_DEV_SERVER_URL=http://127.0.0.1:8080 electron .\"",
     "electron:start": "electron .",
-    "pack:stage": "npm run build:full && node scripts/make-pack.mjs",
+    "pack:stage": "npm run build:full && node scripts/make-pack.mjs && node scripts/check-bundle.mjs .pack/app-pack",
     "electron:pack:mac": "npm run pack:stage && node scripts/pack-mac.mjs",
     "electron:pack:win": "npm run pack:stage && electron-builder --win nsis --publish never",
     "electron:pack:linux": "npm run pack:stage && electron-builder --linux deb AppImage --publish never",
     "publish:editor": "node scripts/publish-editor.mjs",
-    "lint": "vue-cli-service lint",
+    "lint": "vue-cli-service lint --no-fix",
+    "test": "node scripts/run-tests.mjs",
     "check:i18n": "node tools/i18n/check-locales.mjs",
     "test:updater": "node scripts/test-updater.mjs",
     "test:editor-host": "node scripts/test-editor-host.mjs",

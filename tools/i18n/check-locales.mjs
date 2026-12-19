@@ -139,8 +139,8 @@ const fonts = ["Oswald-Medium.ttf", "Oswald-Bold.ttf"].map((name) => ({
   codepoints: fontCodepoints(path.join(root, "src", "assets", "fonts", name)),
 }));
 
-/** Hangul, CJK punctuation / kana / ideographs, full-width forms: drawn by the system's CJK font, not Oswald. */
-const SYSTEM_FONT_RANGES = [[0x1100, 0x11ff], [0x2e80, 0x9fff], [0xa960, 0xa97f], [0xac00, 0xd7ff], [0xf900, 0xfaff], [0xfe30, 0xfe4f], [0xff00, 0xffef]];
+/** The play sign, Hangul, CJK punctuation / kana / ideographs, full-width forms: drawn by a font of the system, not Oswald. */
+const SYSTEM_FONT_RANGES = [[0x1100, 0x11ff], [0x25b6, 0x25b6], [0x2e80, 0x9fff], [0xa960, 0xa97f], [0xac00, 0xd7ff], [0xf900, 0xfaff], [0xfe30, 0xfe4f], [0xff00, 0xffef]];
 
 function checkCharacters(where, text) {
   if (process.argv.includes("--no-fonts")) return;

@@ -8,7 +8,7 @@
 /** Section starts of different parts closer than this are one (the same bar of the score). */
 const SAME_START_SECONDS = 0.1;
 
-/** A chorus or a refrain, not a pre- / post-chorus (Songsterr marks "[P] Pre-Chorus" 8 bars before "[C] Chorus"). */
+/** A chorus or a refrain, not a pre- / post-chorus (tabs mark "[P] Pre-Chorus" 8 bars before "[C] Chorus"). */
 export function isChorusSection(name) {
   const text = String(name || "").toLowerCase();
   return /chorus|refrain/.test(text) && !/(pre|post)[\s-]?chorus/.test(text);

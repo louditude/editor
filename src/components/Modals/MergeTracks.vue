@@ -1,5 +1,5 @@
 <template>
-  <!-- Merge tracks (owner 2026-11-12): a split that went wrong becomes one track again. docs/architecture/stem-engine.md -->
+  <!-- Merge tracks (owner 2026-11-12): a split that went wrong becomes one track again. See docs/architecture/stem-engine.md -->
   <v-dialog :model-value="visible" max-width="600px" :persistent="merging" @update:model-value="(open) => !open && close()">
     <v-card>
       <v-card-title>{{ $t("mergeTracks.title") }}</v-card-title>

@@ -2,7 +2,7 @@
  * Preview voice for drum hits (Web Audio, synthesized, no samples): a rough kit so a drum part
  * can be checked by ear against the recording. Not the game's drum sound.
  *
- * A hit is a notes.json drum note: `piece`, `hihat`, `art`, `velocity` (formats/notes-json.md).
+ * A hit is a notes.json drum note: `piece`, `hihat`, `art`, `velocity` (docs/formats/notes-json.md).
  */
 
 const noiseBuffers = new WeakMap();

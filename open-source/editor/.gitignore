@@ -1,0 +1,25 @@
+.DS_Store
+node_modules/
+/dist/
+/release/
+/.pack/
+
+.env.local
+.env.*.local
+
+npm-debug.log*
+
+.idea/
+.vscode/
+*.sln
+*.sw?
+
+/demucs-sidecar/.venv/
+/demucs-sidecar/build/
+/demucs-sidecar/dist/
+*.egg-info/
+__pycache__/
+
+# Signing keys of importers stay out of every repository
+*.pem
+*.ltimporter

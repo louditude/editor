@@ -52,8 +52,8 @@ function createWindow() {
 
 /**
  * The browser asks before leaving a page with a song (beforeunload); Electron skips that dialog
- * (App.vue), so the window closed silently and unsaved work was lost. Also: a file dropped outside
- * the start screen made the window navigate to it (same loss), and a crashed page left a dead window.
+ * (App.vue), so this asks instead. It also keeps a dropped file from replacing the page, and offers a
+ * reload after a crash.
  *
  * @param {BrowserWindow} window
  */
@@ -101,7 +101,7 @@ function guardWindow(window) {
 
 /**
  * Electron shows no right-click menu by default, so pasting a link into an
- * input only worked with Ctrl+V. Standard edit menu for fields, Copy for
+ * input would need Ctrl+V. Standard edit menu for fields, Copy for
  * selected text elsewhere.
  *
  * @param {BrowserWindow} window
@@ -134,9 +134,9 @@ function attachContextMenu(window) {
 }
 
 /**
- * The window's menu bar. Electron's default one had Edit → Undo / Redo, which only undo typing in a text
- * field, never an edit of the song (that is the transport's undo): owner, 2026-10-29, removed. Also gone:
- * Reload (dropped the open project) and Help (Electron's own links). Cut / Copy / Paste / Select All stay
+ * The window's menu bar. Electron's default one has Edit → Undo / Redo, which only undo typing in a text
+ * field, never an edit of the song (that is the transport's undo): left out (owner, 2026-10-29), like
+ * Reload (it would drop the open project) and Help (Electron's own links). Cut / Copy / Paste / Select All stay
  * (macOS needs them in a menu for the shortcuts to work in text fields); typing undo stays on Ctrl+Z and
  * in the text field's right-click menu.
  */

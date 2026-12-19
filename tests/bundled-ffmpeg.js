@@ -62,6 +62,12 @@ if (process.platform === "darwin") {
   fs.rmSync(folder, { recursive: true, force: true });
 }
 
+// FFmpeg writes its build folder into the program: never somebody's home folder.
+for (const file of ["win32-x64/ffmpeg.exe", "linux-x64/ffmpeg", "darwin-universal/ffmpeg"].map((item) => path.join(root, "third-party", "ffmpeg", item))) {
+  if (!fs.existsSync(file)) continue;
+  assert.deepEqual(fs.readFileSync(file, "latin1").match(/\/(Users|home|root)\/[\w.-]+/g), null, `${file} names a home folder`);
+}
+
 const binaryFolder = win ? "win32-x64" : process.platform === "linux" ? "linux-x64" : "darwin-universal";
 const binary = path.join(root, "third-party", "ffmpeg", binaryFolder, name);
 if (fs.existsSync(binary)) {

@@ -1,5 +1,5 @@
 <template>
-  <!-- Stems the song does not have, and where their sound goes: docs/architecture/stem-engine.md -->
+  <!-- Stems the song does not have, and where their sound goes (docs/architecture/stem-engine.md) -->
   <div class="stem-moves">
     <p class="text-caption text-medium-emphasis mb-1">{{ $t("stemMoves.hint") }}</p>
     <div v-for="row in rows" :key="row.stem" class="stem-moves__row">

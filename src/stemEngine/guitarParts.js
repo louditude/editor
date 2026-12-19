@@ -1,6 +1,6 @@
 /**
  * The project's parts for a split by their notes (demucs_sidecar/guitar_parts.py): the guitar split after a stem
- * split, and Split by notes on any audio track. Pure: used by the renderer (StemSplit.vue, SplitByNotes.vue, App.vue)
+ * split, and Split by notes on any audio track. Pure: used by the renderer (StemSplit.vue, App.vue)
  * and tests.
  */
 import { INSTRUMENT_TYPE } from '../constants/instrumentTypes.js';
@@ -9,7 +9,7 @@ import { INSTRUMENT_TYPE } from '../constants/instrumentTypes.js';
 const NOTE_FIELDS = ['time', 'duration', 'midi', 'fret', 'harmonic', 'bend', 'maxBend', 'slide', 'slideTarget'];
 
 /**
- * Keys read pitch and time only: a keys part taken from a tab (Songsterr writes synths on strings) still carries
+ * Keys read pitch and time only: a keys part taken from a tab (synths are often written on strings) still carries
  * frets, and a "harmonic" or "slide" there would move the comb the split looks for.
  */
 const KEYS_NOTE_FIELDS = ['time', 'duration', 'midi'];
@@ -46,7 +46,7 @@ export function guitarPartsForSplit(instruments) {
   return partsForSplit(instruments, [INSTRUMENT_TYPE.GUITAR], 'Guitar');
 }
 
-/** Guitar arrangements in a PSARC song's arrangement list ("Lead", "Rhythm", "Combo", "Bass" ...). */
+/** Guitar arrangements in an imported song's arrangement list ("Lead", "Rhythm", "Combo", "Bass" ...). */
 export function guitarArrangementCount(arrangements) {
   return (arrangements || []).filter((name) => /lead|rhythm|combo/i.test(String(name)) && !/bass/i.test(String(name))).length;
 }

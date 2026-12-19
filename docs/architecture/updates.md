@@ -22,7 +22,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-12-20 @ f9f1fa0 (+ uncommitted: no copy on Bunny); before: 2026-12-20 @ 168a670 (1.0.0 live on dl.louditude.com); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ c839d37 (0.5.0)
+last_verified: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ f9f1fa0 (+ uncommitted: no copy on Bunny); before: 2026-12-20 @ 168a670 (1.0.0 live on dl.louditude.com); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ c839d37 (0.5.0)
 ---
 
 # Desktop Updates & Publishing
@@ -53,7 +53,7 @@ The pack mirrors the repo layout, so every `__dirname` path in `electron/*.cjs` 
 | `demucs-sidecar/{demucs_sidecar/*.py, locks/*.txt, THIRD_PARTY_NOTICES.md}` | stem engine Python side (`stem-engine-ipc.cjs` `sidecarDir()` = `<pack>/demucs-sidecar`) |
 | `pack.json` | the signed manifest the pack was published with (absent in local builds → serial 0) |
 
-About 19 MB, 82 files (0.4.2 with the importers, 2026-12-19). No npm package is in it: the node side needs none since the Songsterr code left. `make-pack` fails when dist/ is not a Full build, a lock file has CRLF, a node-side entry does not import from a copy of the pack outside the repo (a new npm import must be shipped by `scripts/pack-files.mjs` first), or the pack holds an archive key or another product's name (`scripts/check-bundle.mjs`, game ADR 0145).
+About 19 MB, 82 files (0.4.2 with the importers, 2026-12-19). No npm package is in it: the node side needs none since the Songsterr code left. `make-pack` fails when dist/ is not a Full build, a lock file has CRLF, a node-side entry does not import from a copy of the pack outside the repo (a new npm import must be shipped by `scripts/pack-files.mjs` first), and `pack:stage` then when the pack holds an archive key or another product's name (`scripts/check-bundle.mjs`, game ADR 0145).
 
 ## Start-up (packaged shell)
 
@@ -126,7 +126,7 @@ Light: `https://editor.louditude.com` = `/var/www/louditude/editor` on the VPS, 
 
 1. Preflight: notes free of banned words (§ Download page), `ssh louditude`, `ssh mac2019` (else "wake MacBook Pro 2019"), the WSL distro `lt-build` starts (unless `--no-linux`), signing key. Channel `full`: clean tree; version = next patch (`--minor`, `--version X.Y.Z`), newer than the one published on the host, or the same one when its tag is on `HEAD` (to finish a publish that stopped, or to replace a release nobody has yet, as 1.0.0 on 2026-12-20: installed editors take it by its newer serial).
 2. `npm version` (full), lint, `test:updater`, `test:editor-host`, `test:stem-apply`, `test:project-clear`, `test:lyrics`; a failure undoes the version bump.
-3. `build:full` → `make-pack`; `build:light --dest .pack/light` (full), then `scripts/check-bundle.mjs` fails the publish (bump undone) if the Light build holds an archive key or the words Rocksmith, Songsterr or PSARC anywhere; `make-pack` has checked the Full one the same way (game ADR 0114, 0117, 0145; `architecture/importers.md` § What the editor may not carry).
+3. `build:full` → `make-pack`; `build:light --dest .pack/light` (full), then `scripts/check-bundle.mjs` fails the publish (bump undone) if the Light build holds an archive key or the words Rocksmith, Songsterr or PSARC anywhere; the Full pack is checked the same way right after `make-pack` (game ADR 0114, 0117, 0145; `architecture/importers.md` § What the editor may not carry).
 4. Full: commit `package.json` + lock as "Editor X: notes", tag `editor-vX` (not pushed).
 5. Sign the manifest (`minShell` = `MIN_SHELL` 3), write `.pack/app-pack/pack.json`; render the download page once to catch a banned word before the builds.
 6. In parallel: Windows NSIS here (`.pack/win.log`); on mac2019: tar of `package*.json`, `shell/`, `scripts/pack-mac.mjs`, `.pack/app-pack` (the pack byte for byte) → `~/net-test/editor-publish`, `npm ci --ignore-scripts` only when the lock changed, `caffeinate -i node scripts/pack-mac.mjs` with the portable Node (`.pack/mac.log`), DMG copied back; in WSL `lt-build` (as root): the game repo's `tools/linux-build/build.sh editor-publish X` syncs `music-editor` and the staged `.pack/app-pack` into the distro's own disk, `npm ci` only when the lock changed, `electron-builder --linux deb` with the version (`.pack/linux.log`), the deb copied back to `.pack/linux/` (game ADR 0119). Windows and Mac check that `app.asar` holds no `node_modules`. Only the deb is published: the AppImage needs `--no-sandbox` on Ubuntu 23.10+, the deb writes an AppArmor profile instead (`getting-started.md`).

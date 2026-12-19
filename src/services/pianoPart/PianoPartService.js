@@ -1,5 +1,5 @@
 /**
- * "Generate piano part" in Edit Part (guitar parts): flows/piano-from-guitar.md.
+ * "Generate piano part" in Edit Part, for guitar parts (docs/flows/piano-from-guitar.md).
  *
  * The guitar part's score track gets a piano twin (guitarToPiano.js), the project score is
  * replaced by the Guitar Pro 7 export of the score with that track appended, and the new part
@@ -21,7 +21,7 @@ import {
   timeMapFromGroups,
 } from "./guitarToPiano";
 
-/** Same trust threshold as the sheet re-render (sheetRebuild.js). */
+/** Below this share of matched notes the score track is not trusted to be the part's. */
 const MIN_TRACK_COVERAGE = 0.6;
 
 function codedError(code, params) {
@@ -92,7 +92,7 @@ export async function generatePianoPart(instrumentIndex, options) {
   let chords;
   try {
     const { score, trackIndex } = await loadGuitarTrack(guitar);
-    // A Songsterr part keeps its capo on the part, not in the score: the piano plays the sounding pitch.
+    // A part may keep its capo itself, not in the score: the piano plays the sounding pitch.
     const extraCapo = extraCapoFromProject(score);
     const appended = appendPianoTrack(score, trackIndex, { ...options, name, pitchOffset: extraCapo.get(trackIndex) || 0 });
     stats = appended.stats;

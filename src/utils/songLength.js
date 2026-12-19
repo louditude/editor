@@ -1,10 +1,10 @@
 /**
  * Song length rules (game T-259, 2026-10-28), without the browser: the length of a song is the length of its audio,
- * the longest track. `manifestMeta.seconds` is where the game ends the song, so a Songsterr clip's last bar point
- * (It's My Life: 274 s on a 224.5 s recording, ~50 s of silence) or a typed value never decides it.
+ * the longest track. `manifestMeta.seconds` is where the game ends the song, so a tab's last bar point
+ * (which can lie ~50 s past the end of the recording) or a typed value never decides it.
  * The decoding side is src/services/SongLengthService.js.
  */
-// Relative and dependency-free: tools/song-length-refresh and tests/song-length.js run this module in plain Node.
+// Relative and dependency-free: tests/song-length.js runs this module in plain Node.
 import { t } from "../i18n/t.js";
 
 /** Tracks further apart than this are reported: stems of one recording match to the sample. */
@@ -59,7 +59,7 @@ export function notesAfterEnd(instrument, seconds) {
 }
 
 /**
- * English warnings for plain Node (the CLI, the tests), where `t` returns the key; the editor shows
+ * English warnings for plain Node (scripts, the tests), where `t` returns the key; the editor shows
  * songInfo.lengthWarnings.* in its language.
  */
 const ENGLISH_WARNINGS = {

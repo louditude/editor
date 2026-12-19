@@ -6,7 +6,7 @@ vocals, guitar, piano, other) with BS-RoFormer SW (best quality) or Demucs `htde
 It is **not** packaged with a Python of its own. The editor installs a managed Python and the
 pinned packages of `locks/` into `~/.cache/music-editor/stem-engine/` on the first split
 (`src/stemEngine/engine.js`) and runs this package there with `PYTHONPATH` pointing at this
-folder. Full description: `docs/architecture/stem-engine.md`.
+folder. See `docs/architecture/stem-engine.md`.
 
 | Path | What |
 |---|---|

@@ -13,7 +13,7 @@ import { countLightBlocks } from "../utils/lights.js";
 export const SONG_KINDS = Object.freeze(["stems", "split", "single"]);
 
 /**
- * The song's kind; a song without one (saved before 2026-11-09, or from an import that did not say):
+ * The song's kind; a song without one (saved by an older version, or from an import that did not say):
  * several tracks are separate tracks, one track is kept as it is.
  *
  * @param {string|null} kind

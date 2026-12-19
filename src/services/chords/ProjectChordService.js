@@ -62,8 +62,8 @@ function scoreToFile(score) {
 }
 
 /**
- * Capo the score's pitches lack, per score track: a Songsterr part keeps its capo on the part (frets
- * relative to the capo), a Guitar Pro file on the staff.
+ * Capo the score's pitches lack, per score track: a part may keep its capo itself (frets
+ * relative to the capo), a Guitar Pro file has it on the staff.
  */
 export function extraCapoFromProject(score) {
   const capo = new Map();
@@ -98,7 +98,7 @@ function chordMarksOfTracks(score, tickCache, trackIndexes) {
       (staff.bars || []).forEach((bar) =>
         (bar.voices || []).forEach((voice) =>
           (voice.beats || []).forEach((beat) => {
-            // A blank name: a shape without a name (PSARC), nothing to show.
+            // A blank name: a shape without a name, nothing to show.
             const name = String(beat.chord?.name ?? '').trim();
             if (!beat.chordId || !name || beat.graceType) return;
             const tick = tickCache.getBeatStart(beat);
@@ -136,7 +136,7 @@ export async function refreshProjectChords({ detect }) {
     if (!score || !tickCache) throw new Error(t('chords.errors.noScore'));
 
     const parts = chordParts(score);
-    // The sheets are drawn again: they keep the song's lyrics (a Songsterr import's).
+    // The sheets are drawn again: they keep the song's lyrics (an import's).
     const sheetLyrics = sheetLyricSyllables(projectStore.getLyrics());
     const skipped = projectStore.getInstruments().filter((instrument) => chordKindOfType(instrument?.type)).length - parts.length;
     const summary = applySongChords(score, {

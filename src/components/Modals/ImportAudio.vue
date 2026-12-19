@@ -63,16 +63,6 @@ export default {
     },
   },
   methods: {
-    /*uploadAudioFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        xmlContent.value = e.target.result;
-        parseTracks(xmlContent.value);
-      };
-      reader.readAsText(file);
-    },*/
     uploadAudio() {
       editorService.openFile(
           (file) => {
@@ -91,7 +81,7 @@ export default {
       const newAudio = {
         description: this.description || this.audioFile.name,
       };
-      // MP3 only, with "Wrong audio!", turned WAV / OGG / FLAC away; every track is saved as Ogg anyway.
+      // Any sound format: every track is saved as Ogg.
       if (!this.audioFile || !(this.audioFile.type.startsWith("audio/") || AUDIO_EXTENSIONS.test(this.audioFile.name))) {
         alert(this.$t("importTrack.errors.notAudio"));
         return;
@@ -99,8 +89,7 @@ export default {
       const file = this.audioFile;
       const firstTrack = !projectStore._audios.length;
       projectStore.addAudio(file, this.description || file.name.replace(/\.[^/.]+$/, ""));
-      // The song length is the length of the audio, whichever track is added (game T-259; it was set from the
-      // first track only, and a replaced recording kept it)
+      // The song length is the length of the audio, whichever track is added (game T-259)
       audioFileSeconds(file)
           .then(() => {
             refreshSongLength();

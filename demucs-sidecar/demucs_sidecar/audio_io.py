@@ -34,7 +34,7 @@ def write_mp3(ffmpeg: str, audio: np.ndarray, path: str, bitrate: str = "320k") 
     """Encode a (2, samples) float array to MP3. Peaks above full scale are clipped.
 
     Streamed to ffmpeg a block at a time: three whole copies per stem (clip, cast, interleave), six stems
-    at once, took ~1.4 GB more on a 6-minute song and ran a busy computer out of memory (2026-10-29).
+    at once, would take ~1.4 GB more for a 6-minute song.
     """
     cmd = [ffmpeg, "-v", "error", "-nostdin", "-y", "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", str(CHANNELS), "-i", "-",
            "-c:a", "libmp3lame", "-b:a", bitrate, path]

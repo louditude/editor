@@ -6,7 +6,7 @@
  * `electron/*.cjs` works the same in dev, in the built-in pack and in a downloaded one.
  * The node-side `src/` files are found by following imports from what the main process loads
  * (`NODE_ENTRIES`). They use no npm package: the pack carries none, so a new one fails here instead
- * of on a friend's computer. Docs: docs/architecture/updates.md.
+ * of on a player's computer. Docs: docs/architecture/updates.md.
  */
 import fs from 'node:fs';
 import path from 'node:path';

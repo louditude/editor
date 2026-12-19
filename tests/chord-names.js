@@ -1,5 +1,5 @@
 /**
- * Chord names: Rocksmith's spellings, shapes named from their notes, and the timeline rules for marks
+ * Chord names: spellings, shapes named from their notes, and the timeline rules for marks
  * whose name we do not read (docs/reference/chord-names.md). Run: node tests/chord-names.js
  */
 import assert from 'node:assert/strict';
@@ -23,7 +23,7 @@ const parsed = (text) => {
   return c && { text: c.text, root: c.root, bass: c.bass, intervals: c.intervals };
 };
 
-check("Rocksmith's Maj spellings", () => {
+check("Maj spellings", () => {
   assert.deepEqual(parsed('EbMaj7'), { text: 'Ebmaj7', root: 3, bass: 3, intervals: [0, 4, 7, 11] });
   assert.deepEqual(parsed('CMaj9').intervals, [0, 2, 4, 7, 11]);
   assert.deepEqual(parsed('DMaj7/F#'), { text: 'Dmaj7/F#', root: 2, bass: 6, intervals: [0, 4, 7, 11] });
@@ -71,7 +71,7 @@ check('shapes: open chords', () => {
   assert.equal(named(shape([null, 3, 2, 0, 1, 0])), '0::0'); // C
   assert.equal(named(shape([null, 3, 2, 0, 0, 0])), '0:maj7:0'); // Cmaj7
   assert.equal(named(shape([null, 3, 2, 3, 1, 0])), '0:7:0'); // C7
-  assert.equal(named(shape([null, 3, 2, 0, 0, 0], 3)), '3:maj7:3'); // Ebmaj7 (capo 3, Kiss Me)
+  assert.equal(named(shape([null, 3, 2, 0, 0, 0], 3)), '3:maj7:3'); // Ebmaj7 (capo 3)
   assert.equal(named(shape([null, 0, 2, 2, 1, 0])), '9:m:9'); // Am
   assert.equal(named(shape([0, 2, 2, 1, 0, 0])), '4::4'); // E
 });
@@ -123,7 +123,7 @@ const CMAJ7 = [48, 52, 55, 59, 64];
 const C7 = [48, 52, 58, 60, 64];
 const F = [53, 57, 60, 65];
 
-check('timeline: Rocksmith names read (Kiss Me intro)', () => {
+check('timeline: names with Maj read', () => {
   const src = guitar(
     [[0, 'C'], [1, 'CMaj7'], [2, 'C7'], [3, 'CMaj7']],
     [strum(0, C), strum(1, CMAJ7), strum(2, C7), strum(3, CMAJ7)]

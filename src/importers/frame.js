@@ -4,7 +4,7 @@
  * - The frame has an origin of its own, so nothing in it reaches the editor's page, its storage or the desktop bridge,
  *   and its policy below allows no network. Only our few lines run in the frame itself.
  * - The worker has no page. That matters: code with a page can open another frame and send data out over WebRTC, which
- *   no policy stops in Chromium (measured 2026-12-19), and could draw anything it likes over the editor. A busy
+ *   no policy stops in Chromium (measured), and could draw anything it likes over the editor. A busy
  *   worker does not freeze the editor either.
  *
  * So an importer draws nothing itself: it describes its window (importerWindow.js) and the editor shows it. It has no

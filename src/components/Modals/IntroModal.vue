@@ -16,7 +16,7 @@
         <div class="intro__brand">
           <img class="intro__icon" :src="iconUrl" alt="" />
           <div class="lt-display intro__logo">Louditude</div>
-          <!-- Which edition is running, Light (the web editor) or Full (the desktop app): owner 2026-12-08 -->
+          <!-- Which edition is running, Light (the web editor) or Full (the desktop app) (owner 2026-12-08) -->
           <div class="intro__product">
             {{ $t("intro.product") }}
             <span class="intro__edition">{{ editionName }}</span>
@@ -36,7 +36,7 @@
             <span class="intro__card-title">{{ $t("intro.new.title") }}</span>
             <span class="intro__card-text">{{ $t("intro.new.text") }}</span>
           </button>
-          <!-- Everything else comes through importers (game ADR 0145): one card, naming no other product -->
+          <!-- Everything else comes through importers (game ADR 0145): one card -->
           <button type="button" class="intro__card" @click="$emit('openImport')">
             <v-icon icon="mdi-puzzle-outline" size="34"></v-icon>
             <span class="intro__card-title">{{ $t("intro.import.title") }}</span>
@@ -99,9 +99,6 @@ export default {
     },
   },
   methods: {
-    cancel() {
-      //this.$emit("close");
-    },
     openProject() {
       this.$emit("openProject");
     },

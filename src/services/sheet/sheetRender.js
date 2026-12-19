@@ -1,6 +1,6 @@
 /**
  * Sheet rendering shared by the editor (browser, alphaTab `html5` engine) and the
- * Node tools (alphaTab `skia` engine through alphaSkia).
+ * Node (alphaTab `skia` engine through alphaSkia).
  *
  * The score is laid out by alphaTab's ScoreRenderer at SHEET_SCALE, so one layout
  * unit is one PNG pixel. Every partial render result (roughly one system each) is
@@ -46,7 +46,7 @@ export function applySheetStaffDisplay(track, instrumentType) {
       applyLowRegisterClef(staff);
     }
     if (isDrums) {
-      // The percussion clef; Songsterr / Guitar Pro drum tracks often carry the default treble clef.
+      // The percussion clef; imported drum tracks often carry the default treble clef.
       (staff.bars || []).forEach((bar) => {
         bar.clef = at.model.Clef.Neutral;
       });
@@ -92,7 +92,7 @@ let chordRowSeparated = false;
 
 /**
  * Chord names (src/services/chords) get a row of their own above the staff. alphaTab lets them share a
- * row with the section marker, and a chord on a section's first beat was drawn over "[Chorus] Chorus".
+ * row with the section marker, which draws a chord on a section's first beat over "[Chorus] Chorus".
  * Patches the shared default renderer of alphaTab once (every render of the editor: sheets, previews).
  */
 export function keepChordNamesOnOwnRow() {

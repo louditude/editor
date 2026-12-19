@@ -17,7 +17,7 @@ Downloaded on first use, never bundled (`src/stemEngine/engine.js`):
 | demucs 4.0.1 (code) | PyPI | MIT |
 | imageio-ffmpeg 0.6.0 and the FFmpeg 7.1 binary inside it | PyPI | imageio-ffmpeg: BSD-2-Clause; the binary is a static GPL build of FFmpeg (gyan.dev on Windows) |
 | htdemucs_6s weights | dl.fbaipublicfiles.com (Meta) | No separate license. The Demucs author describes the pretrained weights as for personal / research use (MUSDB18 training data): facebookresearch/demucs#384 |
-| BS-RoFormer SW weights | python-audio-separator release, two Hugging Face mirrors (same SHA-256) | No license published; the trainer is not known. Owner's decision to use it: game repo `Docs/Decisions/0048-stem-engine-on-demand.md` |
+| BS-RoFormer SW weights | python-audio-separator release, two Hugging Face mirrors (same SHA-256) | No license published; the trainer is not known. |
 
 ## MIT notices
 

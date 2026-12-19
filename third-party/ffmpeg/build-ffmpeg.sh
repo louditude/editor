@@ -8,7 +8,8 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
-work="${FFMPEG_BUILD_DIR:-$HOME/net-test/ffmpeg-build}"
+# FFmpeg writes the folder it was built in into the program: a neutral one, not somebody's home folder.
+work="${FFMPEG_BUILD_DIR:-/tmp/ffmpeg-build}"
 jobs="$(sysctl -n hw.ncpu)"
 
 FFMPEG_VERSION=7.1.2

@@ -28,7 +28,7 @@
         </button>
         <div v-show="shownId === item.id" class="checklist__body">
           <p>{{ item.hint }}</p>
-          <!-- Check the parts: one button per part, its window opens (it opened after every import before) -->
+          <!-- Check the parts: one button per part, its window opens -->
           <div v-if="item.id === 'checkParts' && parts.length" class="checklist__parts">
             <v-btn
               v-for="part in parts"

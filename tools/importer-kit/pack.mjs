@@ -1,10 +1,10 @@
 /**
  * Packs and signs an importer (docs/architecture/importers.md).
  *
- *   node tools/importer-kit/pack.mjs keygen <key file>             a new signing key; keep it private and backed up:
- *                                                                  without it installed copies accept no update
- *   node tools/importer-kit/pack.mjs pack <folder> --key <file>    <folder>/manifest.json + its "main" script
- *                                                                  -> <folder>/<id>.ltimporter and louditude-importer.json
+ *   node tools/importer-kit/pack.mjs keygen <key file>
+ *     A new signing key. Keep it private and backed up: without it installed copies accept no update.
+ *   node tools/importer-kit/pack.mjs pack <folder> --key <key file>
+ *     <folder>/manifest.json and its "main" script -> <folder>/<id>.ltimporter and louditude-importer.json
  */
 import { createPrivateKey, createPublicKey, generateKeyPairSync, sign } from 'node:crypto';
 import fs from 'node:fs';

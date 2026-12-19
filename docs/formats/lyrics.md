@@ -15,7 +15,7 @@ related:
   - flows/import-notation.md
   - flows/sync-points.md
   - integration/game-contract.md
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # lyrics.json (Song Lyrics)

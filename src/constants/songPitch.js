@@ -5,7 +5,7 @@
 export const STANDARD_A4 = 440;
 /**
  * No musical limit (owner 2026-11-09: 441 stays 441, any value is kept). The bounds are only what the game can play:
- * the Stretch Wave Player's Pitch Rate is 0.5 to 2, so A4 from 220 to 880 Hz.
+ * a song at 0.5 to 2 times its pitch, so A4 from 220 to 880 Hz.
  */
 export const MIN_SONG_A4 = 220;
 export const MAX_SONG_A4 = 880;
@@ -18,8 +18,8 @@ export function clampSongA4(value) {
 }
 
 /**
- * The A4 a tab's author wrote in free text (Songsterr's description: "the tuning at about A = 446 Hz",
- * "A4=432Hz", "tuned to 441 hz"). Songsterr has no field for it. Only values of 400 to 480 Hz count (a reference
+ * The A4 a tab's author wrote in free text (a tab's description: "the tuning at about A = 446 Hz",
+ * "A4=432Hz", "tuned to 441 hz"). Scores have no field for it. Only values of 400 to 480 Hz count (a reference
  * pitch, not some other frequency); one next to "A" / "A4" / "tuned" wins over a bare one. Null when none or 440.
  * @param {string} text
  * @returns {number|null}

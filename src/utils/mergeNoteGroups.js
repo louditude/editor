@@ -6,8 +6,8 @@
  * Groups sitting at (practically) the same time become one group, so a chord
  * split across both hands stays a single strum for the game.
  *
- * Source-neutral: used by the editor import (ScoreService) and the Songsterr
- * CLI alike.
+ * Source-neutral: used by the editor import (ScoreService) and
+ * importers alike.
  */
 
 /** Two note groups closer than this are treated as the same strum/hit. */

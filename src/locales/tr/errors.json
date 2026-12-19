@@ -41,7 +41,7 @@
       "noFfmpeg": "FFmpeg kurulu değil: yt-dlp onsuz mp3 üretemez",
       "failed": "yt-dlp {code} koduyla çıktı. {detail}",
       "failedNoDetail": "yt-dlp {code} koduyla çıktı.",
-      "forbidden": "yt-dlp {code} koduyla çıktı. {detail} 403 hatasına benziyor; tarayıcı çerezleriyle yeniden deneyin (içe aktarma penceresi: YouTube çerezleri; CLI: --cookies firefox).",
+      "forbidden": "yt-dlp {code} koduyla çıktı. {detail} 403 hatasına benziyor; tarayıcı çerezleriyle yeniden deneyin (içe aktarma penceresi: YouTube çerezleri).",
       "cookies": "{browser} tarayıcısındaki YouTube oturumu okunamadı. Başka bir tarayıcı seçin ya da hiçbirini seçmeyin ve tekrar deneyin."
     },
     "stemEngine": {

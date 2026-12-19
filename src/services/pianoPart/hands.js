@@ -10,10 +10,10 @@
  *   staff 0 = right, staff 1 = left (ScoreDataExtractor.extractNotes);
  * - several tracks merged into one part (a Guitar Pro / MusicXML file's "Piano RH" + "Piano LH"):
  *   assignTrackHands, by the track names, else by the tracks' pitch;
- * - the Songsterr import: the hand the author picked per track (applyChosenHands; "no hand" by default,
+ * - an importer's window: the hand the author picked per track (applyChosenHands; "no hand" by default,
  *   preset from a hand in the track's name).
  *
- * Source-neutral: used by the editor import (ScoreService) and the Songsterr CLI alike.
+ * Source-neutral: used by the editor import (ScoreService) and importers alike.
  */
 
 import { INSTRUMENT_TYPE } from '../../constants/instrumentTypes.js';
@@ -96,7 +96,7 @@ export function assignTrackHands(noteLists, trackNames = []) {
 }
 
 /**
- * The hands the author picked per track (the Songsterr dialog's Hand column, owner 2026-11-12), in place, before
+ * The hands the author picked per track (the Hand column of an importer's window, owner 2026-11-12), in place, before
  * mergeNoteGroups; replaces assignTrackHands. "R" / "L" gives every note of the track that hand; anything else
  * ("no hand", the default) leaves the track's notes as they are: no guess by name or pitch. finalizeHands then keeps
  * hands only when both came out, and gives a note without one its hand by pitch.

@@ -1,5 +1,5 @@
 /**
- * Rules of the audio file list (src/utils/audioFileRows.js) that New song and the Songsterr import's own audio share:
+ * Rules of the audio file list (src/utils/audioFileRows.js) that New song and an importer's own audio share:
  * which files count as audio, when the list can go on, when the rows get names, the length warning, row moves.
  *
  *   node tests/audio-file-rows.js
@@ -21,15 +21,15 @@ assert.equal(showsTrackNames({ multiple: true, count: 2 }), true);
 assert.equal(showsTrackNames({ multiple: true, minTracks: 2, count: 1 }), true);
 assert.equal(showsTrackNames({ multiple: false, count: 3 }), false);
 
-// The Songsterr import's own audio: 1..8 files.
-const songsterr = { multiple: true, minTracks: 1, maxTracks: 8 };
-assert.equal(audioRowsReady([], songsterr), false);
-assert.equal(audioRowsReady([row(1, 200, '')], songsterr), true, 'one file is the Full song: no name needed');
-assert.equal(audioRowsReady([row(1, 200), row(2, 200)], songsterr), true);
-assert.equal(audioRowsReady([row(1, 200), row(2, 200, '  ')], songsterr), false, 'several tracks each need a name');
-assert.equal(audioRowsReady([row(1, null)], songsterr), false, 'still measuring');
-assert.equal(audioRowsReady([row(1, NaN)], songsterr), false, 'unreadable');
-assert.equal(audioRowsReady(Array.from({ length: 9 }, (_, index) => row(index + 1, 200)), songsterr), false, 'more than the game plays');
+// An importer's own audio: 1..8 files.
+const several = { multiple: true, minTracks: 1, maxTracks: 8 };
+assert.equal(audioRowsReady([], several), false);
+assert.equal(audioRowsReady([row(1, 200, '')], several), true, 'one file is the Full song: no name needed');
+assert.equal(audioRowsReady([row(1, 200), row(2, 200)], several), true);
+assert.equal(audioRowsReady([row(1, 200), row(2, 200, '  ')], several), false, 'several tracks each need a name');
+assert.equal(audioRowsReady([row(1, null)], several), false, 'still measuring');
+assert.equal(audioRowsReady([row(1, NaN)], several), false, 'unreadable');
+assert.equal(audioRowsReady(Array.from({ length: 9 }, (_, index) => row(index + 1, 200)), several), false, 'more than the game plays');
 
 // New song: stems need two or more; one file kinds take exactly one.
 assert.equal(audioRowsReady([row(1, 200)], { multiple: true, minTracks: 2, maxTracks: 8 }), false);

@@ -1,6 +1,6 @@
 /**
  * Difficulty features of one arrangement, computed from notes.json-shaped data
- * (the editor / game contract, see docs/formats/notes-json.md).
+ * (the editor / game contract, docs/formats/notes-json.md).
  *
  * Input: { groups, beats, kind }
  *   groups - notes.json `notes[]`: [{ time, g: [note] }]; empty (cursor-only) groups are ignored
@@ -9,13 +9,12 @@
  * Note fields read: midi, time, string (1-based, 1 = thickest), fret, bend / maxBend, slide / slideType,
  * hopo, tapped, harmonic, pinchHarmonic, palmMuted, muted, vibrato, tremolo, slapped, popped, accent,
  * tie, hand ('L' | 'R', piano, optional); drum hits: piece, hihat, art, velocity, ghost, flam
- * (docs/formats/notes-json.md, "Drum hits").
+ * (docs/formats/notes-json.md § Drum hits).
  *
- * Every feature is a plain number. The model (difficultyModel.js) picks the ones it uses; the
- * rest are kept for research (tools/difficulty/). Changing a formula here changes the model
- * input: retrain (tools/difficulty/README.md).
+ * Every feature is a plain number. The model (difficultyModel.js) picks the ones it uses.
+ * Changing a formula here changes the model's input: it must be trained again (tools/difficulty/README.md).
  *
- * Relative imports only, so the module stays importable from plain Node (tools/).
+ * Relative imports only, so the module stays importable from plain Node.
  */
 
 /** Notes closer than this (seconds) form one onset. */
@@ -71,8 +70,8 @@ const SLIDE_LANDING_GAP = 0.03;
 /**
  * Merges groups that start together into onsets and drops empty groups, tie continuations and
  * legato slide landings. The import splits a legato slide (`slideOutType` 2, AlphaTab Legato) into
- * the slide note and a landing note on the target fret; the landing is not a new attack (Rocksmith
- * stores it as a linked CHILD note). Shift slides (1) are re-picked and packages written before
+ * the slide note and a landing note on the target fret; the landing is not a new
+ * attack. Shift slides (1) are re-picked and packages written before
  * `slideOutType` existed carry no flag: their landings stay onsets.
  */
 export function onsetsOf(groups) {

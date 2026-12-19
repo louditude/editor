@@ -5,7 +5,7 @@
  * in concert pitch, a guitar the shape its fingers play ("G (F)" in D standard, the concert name only
  * when the two differ). See docs/reference/chord-names.md.
  *
- * Plain ESM on the alphaTab model (the editor, the Songsterr CLI and Node tests).
+ * Plain ESM on the alphaTab model (the editor, importers and Node tests).
  */
 import * as alphaTab from '@coderline/alphatab';
 import {
@@ -112,7 +112,7 @@ function holdEnd(starts, tick, endTick) {
 }
 
 /**
- * Chords a track marks but names in no way we read (Rocksmith's unnamed chord templates, an unknown
+ * Chords a track marks but names in no way we read (a shape without a name, an unknown
  * spelling), merged into its readable marks. The notes struck there decide: one pitch class (an octave)
  * or all inside the chord that holds → it goes on (a partial shape of it); otherwise the shape's own
  * chord (`chordFromPitches`), or, when the notes spell none, a break that ends the chord before so the

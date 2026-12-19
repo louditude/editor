@@ -1,17 +1,15 @@
 /**
- * Preset templates: the owner's guitar and bass presets and the game's keys presets, as the chains a song stores.
+ * Preset templates: the game's guitar, bass and keys presets, as the chains a song stores.
  *
- * The part window's Sound picker offers them (PresetChainEditor.vue), an import gives them to the parts of a tab, and
- * tools/preset-refresh brings songs along when a template changes: all through buildTemplateCode, so all write the same
- * code. Plain ESM, no DOM and no store imports: also used by the command-line tools.
+ * The part window's Sound picker offers them (PresetChainEditor.vue), an import gives them to the parts of a tab:
+ * all through buildTemplateCode, so all write the same code (tools/preset-refresh). Plain ESM, no DOM and no store imports: it also runs in Node.
  */
 import { KEYS_PRESETS } from "./keysPresets.js";
 import { TONE_TEMPLATES, TONE_TEMPLATES_VERSION } from "./toneTemplates.js";
 
 /**
- * Version of TEMPLATES. Bumped (in the game repo's tools/tone-templates/templates.json) whenever a template chain changes:
- * tools/preset-refresh rewrites the presets of existing songs that still hold an older version of a template, unedited
- * (game T-162, owner Q27b).
+ * Version of TEMPLATES, bumped whenever a template chain changes: a preset keeps the version it was made with
+ * (tools/preset-refresh).
  */
 export const TEMPLATES_VERSION = TONE_TEMPLATES_VERSION;
 
@@ -22,14 +20,9 @@ const effect = (id, params) => ({
 });
 
 /**
- * Template chains: the owner's factory presets (game T-165, built in the game preset editor 2026-10-02; version 3 the
- * same evening: Fuzz and Tremolo retuned on the reworked DSP of game T-168; version 4 on 2026-10-04: Clean without the
- * spring reverb, Clean (neck) with less hall, Drive on the Citrus 4x12 with less amp gain and mids; values
- * rounded to 0.01; version 6 on 2026-12-19 (game T-462): the typical tone of each kind, picked by measurement and approved
- * by the owner, who retuned Tremolo, and a new Lead). The game levels every preset to the loudness curve, so the templates carry no output gain.
- * Since 2026-12-14 (game T-438) their one source is the game repo's tools/tone-templates/templates.json: build.py writes
- * toneTemplates.js here and the game's factory presets from it (the game's "Load a Factory Preset"), so both hold the
- * same chains. Change a chain there, together with its version.
+ * Template chains: the game's factory presets ("Load a Factory Preset"). toneTemplates.js and the game's own presets are
+ * written from one source, so both hold the same chains. The game levels every preset to the loudness curve, so the
+ * templates carry no output gain.
  */
 const TEMPLATES = Object.fromEntries(
   TONE_TEMPLATES.map((template) => [template.key, { name: template.name, elements: template.elements }]),
@@ -42,7 +35,7 @@ const TONE_TEMPLATE_KEYS = {
 };
 
 /**
- * The owner's templates for a guitar or a bass part, as the Sound picker lists them.
+ * The templates for a guitar or a bass part, as the Sound picker lists them.
  *
  * @param {'guitar'|'bass'|string} kind
  * @returns {{ key: string, name: string }[]}
@@ -51,16 +44,15 @@ export function toneTemplatesFor(kind) {
   return (TONE_TEMPLATE_KEYS[kind] || []).map((key) => ({ key, name: TEMPLATES[key].name }));
 }
 
-// Keys: the game's keys presets (game Docs/Reference/KeysPresets.md, generated into keysPresets.js), each under its key
-// ("grandPiano", "warmPad", "basicFm"): the sampled pianos, a clean sound per synth engine, the owner's presets by GM program
-// (2026-11-13). Their chains change with the game's presets, not with TEMPLATES_VERSION: songs already imported keep theirs
-// (owner 2026-11-13: "do not touch them").
+// Keys: the game's keys presets (keysPresets.js), each under its key ("grandPiano", "warmPad", "basicFm"): the sampled
+// pianos, a clean sound per synth engine, presets by GM program. Their chains change with the game's presets, not with
+// TEMPLATES_VERSION: songs already imported keep theirs.
 for (const preset of KEYS_PRESETS) {
   TEMPLATES[preset.key] = { name: preset.name, elements: preset.chain.Elements };
 }
 
 /**
- * Pedals added when the full track name ("Performer | Gear | Role") names them.
+ * Pedals added when the track's name mentions them.
  * `pre` goes in front of the chain, `post` at the end. Section names never reach
  * this (they are bar markers, not track names), so "chorus" means the effect.
  */
@@ -85,8 +77,8 @@ export function pedalsForName(name) {
 }
 
 /**
- * Template + pedals actually used: a clean part whose track name asks for a tremolo gets the owner's own "Tremolo"
- * template instead of the clean template + the Tremolo pedal (game T-165). Shared by the import and tools/preset-refresh.
+ * Template + pedals actually used: a clean part whose track name asks for a tremolo gets the "Tremolo"
+ * template instead of the clean template + the Tremolo pedal.
  *
  * @param {string} key - TEMPLATES key
  * @param {string[]} [pedalLabels]
@@ -101,7 +93,7 @@ export function resolveTemplate(key, pedalLabels = []) {
 
 /**
  * Chain JSON of a template with the track-name pedals around it (pedal labels from KEYWORD_PEDALS). Used by the
- * import and by tools/preset-refresh, so both write the same code.
+ * importers (tools/preset-refresh), so all write the same code.
  *
  * @param {string} key - TEMPLATES key
  * @param {string[]} [pedalLabels]

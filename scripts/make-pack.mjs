@@ -1,10 +1,9 @@
 /**
  * Stages the app pack in .pack/app-pack from the Full build in dist/ (run `npm run build:full`
- * first; `npm run pack:stage` does both). The installers ship it as `resources/app-pack`, and
- * scripts/publish-editor.mjs uploads it. Checks: dist/ is a Full build, the lock files are LF
- * (the stem engine hashes their bytes: other line endings would reinstall every user's engine),
- * the node-side modules import from a copy outside the repo (no stray node_modules), and the pack
- * knows no other product's files (check-bundle.mjs).
+ * first; `npm run pack:stage` does both). The installers ship it as `resources/app-pack`.
+ * Checks: dist/ is a Full build, the lock files are LF (the stem engine hashes their bytes: other
+ * line endings would reinstall every user's engine), and the node-side modules import from a copy
+ * outside the repo (no stray node_modules).
  *
  *   node scripts/make-pack.mjs        version: EDITOR_VERSION or package.json
  *
@@ -17,7 +16,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { assertClean } from './check-bundle.mjs';
 import { NODE_ENTRIES, packSourceFiles, root } from './pack-files.mjs';
 
 export const packDir = path.join(root, '.pack', 'app-pack');
@@ -67,12 +65,6 @@ export function makePack(version) {
     path.join(packDir, 'package.json'),
     `${JSON.stringify({ name: 'louditude-editor-pack', private: true, version, type: 'module' }, null, 2)}\n`,
   );
-
-  try {
-    assertClean(packDir);
-  } catch (error) {
-    fail(error.message);
-  }
 
   // The node-side modules must load from the pack alone, as they will from userData.
   const probe = fs.mkdtempSync(path.join(os.tmpdir(), 'louditude-pack-check-'));

@@ -1,15 +1,15 @@
 /**
  * Song lyrics model (`lyrics.json` inside the .sngzip) and pure helpers:
- * normalize, import from Rocksmith SNG vocals and AlphaTab scores, typed text,
+ * normalize, import from AlphaTab scores, typed text,
  * sync-point scaling, timing shift, timing by hand and line text editing.
  *
  * Model: { tracks: [ { name, lang, timing, audioIds, lines: [ { syllables: [
  *   { text, join?, time, duration, originalTime, originalDuration, midi? } ] } ] } ] }
  *
- * `timing`: "audio" = times are already audio seconds (PSARC vocals); sync points never move them.
+ * `timing`: "audio" = times are already audio seconds; sync points never move them.
  *           "score" = times come from the score tempo; sync points move them like notes.
  *
- * Relative imports only, so the module stays importable from plain Node (tools/).
+ * Relative imports only, so the module stays importable from plain Node.
  */
 import { rescaleTime } from "../utils/timeScaling.js";
 
@@ -17,8 +17,6 @@ export const LYRICS_FILENAME = "lyrics.json";
 export const LYRICS_TIMING_AUDIO = "audio";
 export const LYRICS_TIMING_SCORE = "score";
 
-/** Rocksmith writes this note value for unpitched syllables. */
-const RS_UNPITCHED_NOTE = 254;
 /** Score import: a rest at least this long always starts a new line (seconds). */
 const LINE_BREAK_GAP_SECONDS = 0.6;
 /** Score import: a shorter rest starts a new line only before a capitalized word. */
@@ -136,7 +134,8 @@ export function lineToEditText(line) {
   return (line?.syllables || []).map((s) => (s.join ? `${s.text}-` : s.text)).join(" ");
 }
 
-function stripSuffixMarks(rawText, marks) {
+/** A syllable's text without the given marks at its end, and which of them were there. */
+export function stripSuffixMarks(rawText, marks) {
   let text = String(rawText ?? "").trim();
   const found = new Set();
   while (text.length > 1 && marks.includes(text[text.length - 1])) {
@@ -144,54 +143,6 @@ function stripSuffixMarks(rawText, marks) {
     text = text.slice(0, -1).trimEnd();
   }
   return { text, found };
-}
-
-/**
- * Rocksmith 2014 SNG `Vocals` → lyrics track (audio timing).
- * Suffix `-` joins the next syllable, suffix `+` ends the line.
- * @param {Array<{Time:number, Length:number, Note:number, Lyrics:string}>} vocals
- * @param {{ name?: string, lang?: string, timeOffset?: number, audioIds?: number[] }} options
- */
-export function lyricsFromRocksmithVocals(vocals, options = {}) {
-  const list = Array.isArray(vocals) ? vocals : [];
-  const timeOffset = toFiniteNumber(options.timeOffset, 0);
-  const pitched = new Set(list.map((v) => v.Note).filter((n) => n !== RS_UNPITCHED_NOTE));
-  const keepMidi = pitched.size > 1; // a single value is an authoring placeholder, not a melody
-
-  const lines = [];
-  let current = [];
-  list.forEach((v) => {
-    const { text, found } = stripSuffixMarks(v.Lyrics, ["+", "-"]);
-    const time = toFiniteNumber(v.Time);
-    if (text && time !== null) {
-      const t = time + timeOffset;
-      const d = Math.max(0, toFiniteNumber(v.Length, 0));
-      const syl = { text, time: t, duration: d, originalTime: t, originalDuration: d };
-      if (found.has("-")) syl.join = true;
-      if (keepMidi && Number.isInteger(v.Note) && v.Note !== RS_UNPITCHED_NOTE && v.Note >= 0 && v.Note <= 127) {
-        syl.midi = v.Note;
-      }
-      current.push(syl);
-    }
-    if (found.has("+") && current.length) {
-      lines.push({ syllables: current });
-      current = [];
-    }
-  });
-  if (current.length) lines.push({ syllables: current });
-
-  // Drop syllables pushed before 0 by the intro cut.
-  const kept = lines
-    .map((line) => ({ syllables: line.syllables.filter((s) => s.time + s.duration > 0) }))
-    .filter((line) => line.syllables.length);
-
-  return normalizeLyricsTrack({
-    name: options.name || "Vocals",
-    lang: options.lang || "",
-    timing: LYRICS_TIMING_AUDIO,
-    audioIds: options.audioIds || [],
-    lines: kept,
-  });
 }
 
 function startsWithUppercase(text) {
@@ -247,7 +198,7 @@ function isPronounI(text) {
 }
 
 /**
- * Lyrics whose text capitalizes every line start (Songsterr): a new line before
+ * Lyrics whose text capitalizes every line start: a new line before
  * each capitalized word (not "I", "I'm", … unless a sentence just ended) or after
  * a rest of 1.5 s or more (even inside a word), then the length cap. Shorter
  * rests inside a phrase ("in your … face") do not break it.
@@ -299,7 +250,7 @@ function collectVoiceBeats(track, score, tickCache) {
 }
 
 /**
- * Tracks/lines of an AlphaTab score that carry lyrics (GP, GPX, MusicXML; Songsterr GP exports).
+ * Tracks/lines of an AlphaTab score that carry lyrics (GP, GPX, MusicXML).
  * @returns {Array<{ trackIndex:number, trackName:string, lineIndex:number, syllableCount:number, preview:string }>}
  */
 export function listScoreLyricsSources(score) {

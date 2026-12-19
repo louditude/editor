@@ -1,6 +1,6 @@
 /**
  * Trimming the end of a song (owner 2026-11-13): everything timed at or after the new end leaves the song, anything
- * that runs over it is cut there. docs/flows/trim-end.md. The audio side (decode, cut, fade) is
+ * that runs over it is cut there. See docs/flows/trim-end.md. The audio side (decode, cut, fade) is
  * src/services/SongTrimService.js; this module is only the song data, so tests/song-trim.js runs it in plain Node.
  *
  * Times are compared with a 1 ms tolerance: a note at 120.0004 with the end at 120 starts at the end, and goes.
@@ -30,7 +30,7 @@ export function parseSongTime(text) {
 
 /**
  * A bend curve of a note cut to `ratio` of its length: positions are 0..1 of the note's own length
- * (formats/notes-json.md), so they stretch by 1 / ratio; points past the new end go, and the curve's value at the
+ * (docs/formats/notes-json.md), so they stretch by 1 / ratio; points past the new end go, and the curve's value at the
  * end is kept as a last point. The game reads the curve from 0 at the note start to the first point.
  */
 export function cutBendValues(points, ratio) {

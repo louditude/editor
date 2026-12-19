@@ -126,7 +126,7 @@ function copyRhythm(source, target) {
  * @param {number} sourceTrackIndex - the guitar track
  * @param {{ octaveShift?: number, techniques?: 'map'|'remove', name?: string, settings?: object, pitchOffset?: number }} [options]
  *   octaveShift: semitones added to the sounding pitch (12 = as the guitar is written, 0 = as it sounds);
- *   pitchOffset: semitones the score's pitches lack (a Songsterr capo: frets relative to the capo, no staff capo)
+ *   pitchOffset: semitones the score's pitches lack (a capo kept on the part: frets relative to the capo, no staff capo)
  * @returns {{ trackIndex: number, stats: { notes: number, dropped: number, graces: number, clamped: number } }}
  */
 export function appendPianoTrack(score, sourceTrackIndex, options = {}) {

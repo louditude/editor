@@ -31,6 +31,6 @@
 - **Do not commit or push** unless the user explicitly asks. A release is the owner's ask to commit (game ADR 0050): commit the pending work with a real message, then `publish:editor` commits the version bump and tags it. Never push without being asked.
 - Code is the source of truth; `docs/_Deprecated/` is frozen history — never cite or edit it (except its `INDEX.md`).
 - `docs/effects.json` and `docs/rocksmith_effects_mapping.json` are imported by code — do not move them.
-- Edit `src/psarc/core/*`, never the dead `src/rs2014/*` copy. Keep `src/services/psarc-sync-points.js` as the single shared sync algorithm (also used by `tools/psarc-verify`).
+- Edit `src/psarc/core/*`, never the dead `src/rs2014/*` copy. Keep `src/services/fit-to-recording.js` as the single shared sync algorithm (also used by `tools/psarc-verify`).
 - The app never reads or names another product's files: `src/psarc`, `src/sng`, `src/wem` and `src/songsterr` belong to the importers (`importers/`) and `tools/`, and no other code of the app may import them. `scripts/check-bundle.mjs` fails a build that does (`docs/architecture/importers.md`).
 - Services must not import Electron; native features go through `src/platform/` adapters and `electron/preload.cjs`.

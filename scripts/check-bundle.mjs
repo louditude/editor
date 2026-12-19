@@ -8,7 +8,7 @@
  * anywhere, in any case: not in a text, not in a comment, not inside an identifier. "CDLC" is allowed.
  *
  *   node scripts/check-bundle.mjs [dir ...]     (default .pack/light and .pack/app-pack; exit code 1 on a hit)
- * `publish:editor` runs it on both; scripts/make-pack.mjs runs it on every app pack.
+ * `publish:editor` runs it on both, `npm run pack:stage` on the app pack.
  */
 import fs from 'node:fs';
 import path from 'node:path';

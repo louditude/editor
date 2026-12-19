@@ -1,6 +1,6 @@
 /**
  * The chord one held shape spells: the notes struck together on a beat the tab marks as a chord but
- * names in no way we read (Rocksmith's unnamed chord templates, an unknown spelling). Plain ESM.
+ * names in no way we read (a shape without a name, an unknown spelling). Plain ESM.
  * See docs/reference/chord-names.md, "Shapes without a name".
  */
 import { QUALITIES } from './chordDetect.js';
@@ -34,14 +34,13 @@ const hasSeventh = (quality) => quality.iv.includes(10) || quality.iv.includes(1
  * Chord of a shape, or null when the notes do not spell one.
  *
  * - Two pitch classes a fifth apart: a power chord, `G5` with the root lowest, `G5/D` with the fifth
- *   below (Rocksmith names these "G5" too). Any other two notes (a third, a sixth) belong to several
+ *   below (often written "G5" too). Any other two notes (a third, a sixth) belong to several
  *   chords: null.
  * - Three or more: the quality whose tones hold every note; a seventh chord may leave out its fifth.
  *   Fewer missing tones win, then the lowest note as the root, then the simpler chord. The lowest
  *   note other than the root becomes the bass (`C/E`).
  *
- * Measured on Rocksmith's own names (1,204 packs, 42,251 named shapes of guitar parts): see
- * docs/reference/chord-names.md, "Shapes without a name".
+ * See docs/reference/chord-names.md, "Shapes without a name".
  *
  * @param {number[]} pitches - MIDI pitches in concert pitch
  * @returns {{ root: number, bass: number, intervals: number[], suffix: string }|null}

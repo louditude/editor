@@ -1,5 +1,6 @@
 /**
- * Desktop (Full) platform adapters: IPC/native wiring is added later; stubs keep a single DI surface.
+ * Desktop (Full) platform adapters. Stubs: the app does not use them yet. Stems run through
+ * electron/stem-engine-ipc.cjs, files through electron/preload.cjs.
  */
 
 /**
@@ -9,7 +10,7 @@ export function createDesktopStemEngine() {
   return {
     isAvailable: false,
     async separate() {
-      throw new Error('Demucs sidecar is not connected yet.')
+      throw new Error('Not used: stems run through electron/stem-engine-ipc.cjs.')
     },
   }
 }

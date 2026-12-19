@@ -11,17 +11,12 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const ASSET = 'third-party-notices.txt';
-const SOURCE_URL = 'https://gitlab.com/louditude/editor';
+const SOURCE_URL = 'https://github.com/louditude/editor';
 
 /** Licences a bundled package may use. LGPL and MPL are fine for a published source tree. */
 const ALLOWED = /^(MIT|MIT-0|ISC|0BSD|BSD-2-Clause|BSD-3-Clause|Apache-2\.0|Zlib|Unlicense|CC0-1\.0|OFL-1\.1|MPL-2\.0|LGPL-3\.0(-only|-or-later)?)$/;
 
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-
-function oflText() {
-  const text = read('public/font/Bravura-OFL.txt');
-  return text.slice(text.indexOf('-----'));
-}
 
 /** Everything of the editor that is not an npm package in the bundle. */
 const STATIC = [
@@ -58,14 +53,14 @@ const STATIC = [
     license: 'OFL-1.1',
     url: 'https://github.com/googlefonts/OswaldFont',
     usage: 'src/assets/fonts/',
-    text: () => `Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)\n\n${oflText()}`,
+    text: () => read('src/assets/fonts/Oswald-OFL.txt'),
   },
   {
     name: 'Dela Gothic One',
     license: 'OFL-1.1',
     url: 'https://github.com/syakuzen/DelaGothic',
     usage: 'src/assets/fonts/',
-    text: () => `Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)\n\n${oflText()}`,
+    text: () => read('src/assets/fonts/DelaGothicOne-OFL.txt'),
   },
 ];
 
@@ -183,7 +178,7 @@ class ThirdPartyNoticesPlugin {
           const lgpl = this.others.concat([...packages.values()]).some((entry) => /LGPL/.test(entry.license));
           const gpl = lgpl ? section({ name: 'GNU General Public License', license: 'GPL-3.0 (text only)', text: read('third-party/GPL-3.0.txt') }) : '';
           // The BOM makes browsers read the file as UTF-8 from file:// too.
-          const text = `﻿${this.header}\n${[...npm, ...local, gpl].join('\n')}`;
+          const text = `\uFEFF${this.header}\n${[...npm, ...local, gpl].join('\n')}`;
           compilation.emitAsset(ASSET, new sources.RawSource(text));
         },
       );

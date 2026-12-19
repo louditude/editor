@@ -144,7 +144,7 @@ async function buildProjectZipFromStore() {
 
     // manifestMeta.seconds = the length of the audio: the game ends the song there (game T-259)
     const warnings = songLengthWarnings(await refreshSongLength(), projectStore.getInstruments());
-    // Notes, beats or lyrics before 0:00 (the first sync point dragged left before 2026-11-20, game T-355): said,
+    // Notes, beats or lyrics before 0:00 (the first sync point dragged left in an older version, game T-355): said,
     // saved as they are.
     warnings.push(...beforeZeroWarnings(itemsBeforeZero({
         instruments: projectStore.getInstruments(),
@@ -236,7 +236,7 @@ async function buildProjectZipFromStore() {
         zip.file("preview.mp3", previewBuffer);
     }
 
-    // JSZip stores uncompressed by default: notes / sheet JSON went in raw (Crying Lightning 7.3 → 10.2 MB after
+    // JSZip stores uncompressed by default: notes / sheet JSON went in raw (a song of 7.3 MB became 10.2 MB after
     // an open + save). Audio is added with STORE above (already compressed); the game reads DEFLATE packages.
     const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
     // The version is typed in Song info: it may hold a character a file name cannot.

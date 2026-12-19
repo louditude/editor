@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import {
   buildPitchAutomation,
   resolveSlideTargetFret,
@@ -9,20 +8,6 @@ import {
 
 function approx(actual, expected, epsilon = 0.001) {
   assert.ok(Math.abs(actual - expected) <= epsilon, `expected ${expected}, got ${actual}`);
-}
-
-function collectNotesFromExport(path) {
-  const data = JSON.parse(fs.readFileSync(path, "utf8"));
-  const notes = [];
-  for (const group of data.notes) {
-    if (group.cursorOnly) {
-      continue;
-    }
-    for (const note of group.g) {
-      notes.push({ ...note });
-    }
-  }
-  return notes;
 }
 
 // Plain note
@@ -161,29 +146,6 @@ function collectNotesFromExport(path) {
   const frames = buildPitchAutomation(note, []);
   const end = frames.find((frame) => frame.position === 1);
   approx(end.midi, 64);
-}
-
-// Real lead export: most legato slides should produce audible landing glides
-if (fs.existsSync("notes0.json")) {
-  const notes = collectNotesFromExport("notes0.json");
-  prepareNotesForPlayback(notes);
-
-  let landingGlides = 0;
-  let audibleLandingGlides = 0;
-  for (const note of notes) {
-    if (!Number.isFinite(note._slideInFromFret)) {
-      continue;
-    }
-    landingGlides++;
-    const frames = buildPitchAutomation(note, notes);
-    const delta = Math.abs(frames[frames.length - 1].midi - frames[0].midi);
-    if (delta >= 1 && note.duration >= 0.1) {
-      audibleLandingGlides++;
-    }
-  }
-
-  assert.ok(landingGlides > 50, `expected many landing slides, got ${landingGlides}`);
-  assert.ok(audibleLandingGlides > 50, `expected many audible landing glides, got ${audibleLandingGlides}`);
 }
 
 console.log("pitch-automation tests passed");

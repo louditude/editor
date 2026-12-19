@@ -2,7 +2,8 @@
   "importers": {
     "title": "匯入",
     "none": "還沒有匯入外掛。匯入外掛可以開啟為其他程式和服務製作的歌曲。",
-    "noneFor": "已安裝的外掛都無法開啟 {extension} 檔案。請在目錄中尋找。",
+    "noneFor": "已安裝的外掛都無法開啟 {extension} 檔案。",
+    "lookInCatalogue": "請在目錄中尋找。",
     "choose": "有多個外掛可以開啟 {file}。請選擇一個。",
     "dropFile": "拖放 {extensions} 檔案",
     "installed": "已安裝的外掛",

@@ -41,7 +41,7 @@
       "noFfmpeg": "FFmpeg 도구가 설치되어 있지 않습니다: 이 도구 없이는 yt-dlp에서 mp3 파일을 만들 수 없습니다",
       "failed": "yt-dlp 종료 코드 {code}. {detail}",
       "failedNoDetail": "yt-dlp 종료 코드 {code}.",
-      "forbidden": "yt-dlp 종료 코드 {code}. {detail} 403 오류로 보입니다: 브라우저 쿠키로 다시 시도하세요 (가져오기 창: YouTube 쿠키, CLI: --cookies firefox).",
+      "forbidden": "yt-dlp 종료 코드 {code}. {detail} 403 오류로 보입니다: 브라우저 쿠키로 다시 시도하세요 (가져오기 창: YouTube 쿠키).",
       "cookies": "{browser}에서 YouTube 로그인을 읽지 못했습니다. 다른 브라우저나 '없음'을 선택하고 다시 시도하세요."
     },
     "stemEngine": {

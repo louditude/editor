@@ -2,7 +2,7 @@
  * Album name, year and cover for an "artist — title" pair, decided automatically.
  *
  * Runs in the page, both editions (New song, Song info → Find cover, songs of importers:
- * src/services/AlbumLookupService.js), and in the command-line tools.
+ * src/services/AlbumLookupService.js), and in Node.
  * In a page Deezer is skipped: it sends no CORS header (iTunes, MusicBrainz,
  * Cover Art Archive and Apple's artwork host do), and the browser keeps its own
  * User-Agent.

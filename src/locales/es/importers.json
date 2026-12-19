@@ -2,7 +2,8 @@
   "importers": {
     "title": "Importar",
     "none": "Aún no hay importadores. Un importador abre canciones hechas para otros programas y servicios.",
-    "noneFor": "Ningún importador instalado abre archivos {extension}. Busca uno en el catálogo.",
+    "noneFor": "Ningún importador instalado abre archivos {extension}.",
+    "lookInCatalogue": "Busca uno en el catálogo.",
     "choose": "Varios importadores abren {file}. Elige uno.",
     "dropFile": "Suelta un archivo {extensions}",
     "installed": "Importadores instalados",

@@ -1,6 +1,6 @@
 {
   "newSong": {
-    "stepOf": "Small caption under the New song dialog's title, e.g. \"Step 2 of 3\". Shown in capitals: avoid a word that looks like a digit in capitals (uk \"з\" reads as \"3\").",
+    "stepOf": "Small caption under the New song dialog's title, e.g. \"Step 2 of 3\". Shown in capitals: avoid a word that looks like a digit in capitals.",
     "back": "Button: the previous step of New song.",
     "next": "Button: the next step of New song.",
     "create": "Last button of New song: makes the song from the chosen files and opens it.",

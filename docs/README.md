@@ -2,7 +2,7 @@
 title: Music Editor Documentation
 type: meta
 status: stable
-last_verified: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Music Editor Documentation
@@ -29,6 +29,7 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 | `architecture/localization.md` | system | The editor's languages (en, es, de, fr, it, uk, pl, tr, pt, ja, ko, zh-Hans, zh-Hant, ru): vue-i18n messages per namespace, language choice, coded errors from Node-side code, main process and updater texts, `npm run check:i18n` |
 | `architecture/ui-theme.md` | system | The game's look (colours, fonts, dark dialogs), header, transport, DAW-style track lanes, song checklist, start page, waveform decode queue |
 | `architecture/sheet-render.md` | system | Sheet PNGs + sheet coordinates (v2): alphaTab render (browser / alphaSkia), layout matching, `tools/sheet-render` |
+| `open-source.md` | workflow | The public repositories on GitHub: what the export takes, cuts and refuses, how a copy is published |
 | `formats/sngzip.md` | reference | `.sngzip` archive + `manifest.json` |
 | `formats/notes-json.md` | reference | `notesN.json` groups and notes |
 | `formats/sheet-json.md` | reference | `sheetN.json` sheet layout (v2): beats, note heads, bars |

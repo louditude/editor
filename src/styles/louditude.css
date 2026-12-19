@@ -1,6 +1,6 @@
 /*
  * The game's look for the editor (docs/architecture/ui-theme.md): the colours, fonts and backdrop of the
- * Louditude Synth VST (../tools/keys-vst/Source/Theme.*), which copies the game's preset editor.
+ * game's preset editor.
  * Vuetify's own colours come from the "louditude" theme in plugins/vuetify.js; this file holds the rest.
  */
 
@@ -24,14 +24,14 @@
 }
 
 :root {
-  /* The piano's paint (Instruments.PianoPaint), left to right */
+  /* The piano's paint, left to right */
   --lt-paint-left: #820082;
   --lt-paint-right: #cf0031;
   --lt-paint: linear-gradient(90deg, var(--lt-paint-left), var(--lt-paint-right));
-  /* "UNSAVED" (ModifiedColor) */
+  /* "UNSAVED" */
   --lt-modified: #fd6f00;
   --lt-page: #0e0b0a;
-  /* A unit / card: Lin(0.02) at 70 % */
+  /* A card: dark grey at 70 % */
   --lt-card: rgba(39, 39, 39, 0.7);
   --lt-card-solid: #1d1a19;
   --lt-card-hover: rgba(58, 54, 52, 0.75);
@@ -43,7 +43,7 @@
   --lt-radius: 8px;
   --lt-font: "Oswald", "Arial Narrow", sans-serif;
   --lt-font-display: "Dela Gothic One", "Oswald", sans-serif;
-  /* The warm, blurred room of the game's menus, the paint colours glowing at the sides (Theme.cpp DrawBackground) */
+  /* The warm, blurred room of the game's menus, the paint colours glowing at the sides */
   --lt-room:
     linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
     radial-gradient(ellipse 65% 60% at 50% 5%, rgba(134, 98, 66, 0.55), rgba(134, 98, 66, 0.22) 45%, transparent 100%),
@@ -51,7 +51,7 @@
     radial-gradient(ellipse 30% 55% at 0% 60%, rgba(130, 0, 130, 0.3), transparent 100%),
     radial-gradient(ellipse 30% 55% at 100% 55%, rgba(154, 16, 138, 0.28), transparent 100%),
     #0e0b0a;
-  /* The game's reveal is 0.25 s in, 0.18 s out (Presets.RevealSeconds / HideSeconds) */
+  /* The game's reveal is 0.25 s in, 0.18 s out */
   --lt-fast: 0.18s;
   --lt-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -182,8 +182,8 @@ body,
 .v-field {
   border-radius: 6px !important;
 }
-/* Switches as the game's preset editor draws them (MusicUITheme Presets|Switch: SwitchOffColor 0.16, SwitchBorderColor
-   0.35 linear = #6f6f6f / #a0a0a0 sRGB, SwitchThumbColor white). Vuetify's off state (surface-variant at 60 % under a
+/* Switches as the game's preset editor draws them (off #6f6f6f, its border #a0a0a0, a white
+   thumb). Vuetify's off state (surface-variant at 60 % under a
    surface-bright thumb) vanished on the dark cards: off read as nothing until hovered (owner, 2026-11-18). On keeps the
    switch's colour class (bg-primary etc. are !important). */
 .v-switch .v-switch__track {
@@ -199,7 +199,7 @@ body,
   color: #1d1a19;
 }
 
-/* ---- Scroll bars (Theme.cpp FLookAndFeel: thin, grey on dark) ---- */
+/* ---- Scroll bars (thin, grey on dark) ---- */
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;

@@ -1,7 +1,7 @@
 /**
  * Trim the song's end (owner 2026-11-13): every audio track is cut at the new end, every part's notes, the lyrics,
  * preset changes, light cues, bars and sync points stop there, and the song length (`manifestMeta.seconds`) becomes
- * it. docs/flows/trim-end.md; the song data side is src/utils/songTrim.js.
+ * it. The song data side is src/utils/songTrim.js. See docs/flows/trim-end.md.
  *
  * Both editions: Web Audio, no stem engine. A cut track is a 48 kHz WAV (the game's mixer rate), which the save
  * encodes to Ogg Vorbis like every track (one more lossy encode for a track that was Ogg already, as with Merge

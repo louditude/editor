@@ -6,7 +6,7 @@ import { editorService } from "@/EditorService";
 import { projectStore } from "@/store/project";
 import { scoreService } from "@/services/ScoreService";
 import { importTrackToProject } from "@/services/ScoreImportService";
-import { applyPsarcSyncPoints as fitBars } from "@/services/psarc-sync-points";
+import { fitToRecording } from "@/services/fit-to-recording";
 import { applyImportChords } from "@/services/chords/ProjectChordService";
 import { applyCoverColorsToLights, coverToPngDataUrl, findAlbumAndCover } from "@/services/AlbumLookupService";
 import { makeAutoPreview } from "@/services/PreviewService";
@@ -135,7 +135,7 @@ export async function importSongDraft(draft, onProgress = () => {}) {
   // Without bar times the score's own tempo stays: music made from the score, or a song the user syncs by hand.
   if (draft.barStarts.length > 1) {
     onProgress(t("importers.progress.bars"));
-    const { beats, syncPoints } = fitBars({
+    const { beats, syncPoints } = fitToRecording({
       beats: projectStore.getBeats(),
       instruments: projectStore.getInstruments(),
       originalMeasureStarts: draft.barStarts,

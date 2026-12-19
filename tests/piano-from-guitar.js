@@ -1,5 +1,5 @@
 /**
- * Piano part from a guitar part (src/services/pianoPart/guitarToPiano.js, flows/piano-from-guitar.md).
+ * Piano part from a guitar part (src/services/pianoPart/guitarToPiano.js, docs/flows/piano-from-guitar.md).
  *
  * Builds the piano track from the technique test score (every guitar technique) in both modes and
  * both octaves, exports it as Guitar Pro 7, loads it again like the editor does and checks the

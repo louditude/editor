@@ -3,7 +3,7 @@
  * https address of a package / repository file anywhere else.
  *
  * A web page may read GitHub's raw files and GitLab's files API, but not GitHub release files or GitLab's "/-/raw/"
- * links (measured 2026-12-19), so the Light edition needs the package in the repository itself.
+ * links (measured), so the Light edition needs the package in the repository itself.
  *
  * Pure but for the `fetch` it is given.
  */

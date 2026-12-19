@@ -3,7 +3,7 @@
  * arrangement so each bar lands on its true audio time (`originalMeasureStarts`).
  *
  * The one copy of this algorithm: every importer's song goes through it (src/importers/SongDraftImportService.js),
- * and so do the command-line tools, without a DOM or the projectStore. Do not fork the logic.
+ * and so do Node scripts, without a DOM or the projectStore. Do not fork the logic.
  *
  * Pure: takes { beats, instruments, originalMeasureStarts }, mutates beats and
  * instruments IN PLACE (same as the legacy code did against the live store), and
@@ -131,7 +131,7 @@ function estimateBarEndFromBeats(beats, barIndex, fallbackDuration = 1) {
 }
 
 /**
- * Apply PSARC sync points to an already-imported arrangement.
+ * Stretches an imported arrangement bar by bar onto the bar times of the recording.
  *
  * @param {object} params
  * @param {Array<{data:number[]}>} params.beats - per-bar beat times (mutated in place).
@@ -140,7 +140,7 @@ function estimateBarEndFromBeats(beats, barIndex, fallbackDuration = 1) {
  * @param {boolean} [params.debug] - emit the legacy [sync-debug] traces.
  * @returns {{ beats: Array, instruments: Array, syncPoints: Array<{start:number, reg:null}> }}
  */
-export function applyPsarcSyncPoints({ beats, instruments, originalMeasureStarts, debug = false }) {
+export function fitToRecording({ beats, instruments, originalMeasureStarts, debug = false }) {
   const debugEnabled = debug;
   const importedMeasureStarts = getBarStartsFromBeats(beats);
   if (!importedMeasureStarts.length) {

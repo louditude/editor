@@ -63,7 +63,7 @@
       </v-expansion-panels>
     </template>
 
-    <!-- Guitar / Bass: one of the owner's templates as a start (tones.js), then the visual editor -->
+    <!-- Guitar / Bass: one of the templates as a start (src/tones/templates.js), then the visual editor -->
     <template v-else>
       <v-select
         :model-value="selectedTone"
@@ -279,7 +279,7 @@ function serializeChain(elements) {
     const payload = {
       Type: el.type || "Effect",
       ID: el.id,
-      // A synth's sound in the game's sound browser (KeysSounds.cpp): without it RHO / LTSYNTH play their default.
+      // A synth's sound in the game's sound browser: without it RHO / LTSYNTH play their default.
       ...(el.sound ? { Sound: el.sound } : {}),
       EffectsParams: {
         IsBypass: !!ep.isBypass,
@@ -367,7 +367,7 @@ export default {
     },
   },
   // template-preset: { key, name } of the keys preset or guitar / bass template just picked, or null for keys Custom
-  // (EditInstrument names the preset and keeps its template link for tools/preset-refresh)
+  // (EditInstrument names the preset and keeps its template link)
   emits: ["update:modelValue", "template-preset"],
   data() {
     return {
@@ -478,7 +478,7 @@ export default {
         return;
       }
       this.stopPreview();
-      // One MP3 a preset, made by the game's tools/keys-synth/presets/previews.py (public/keys-previews)
+      // One MP3 a preset (public/keys-previews)
       const audio = new Audio(`${getAssetBaseUrl()}keys-previews/${id}.mp3`);
       audio.addEventListener("ended", () => {
         if (this.previewAudio === audio) this.stopPreview();

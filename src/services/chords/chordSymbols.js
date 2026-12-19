@@ -1,7 +1,7 @@
 /**
  * Chord symbols: parse, transpose, spell (sharps / flats by key), and the pitch frame of a
- * string part (capo + tuning shift). Plain ESM without dependencies: the editor, the
- * Songsterr main-process code and Node tests use it. See docs/reference/chord-names.md.
+ * string part (capo + tuning shift). Plain ESM without dependencies: the editor,
+ * importers and Node tests use it. See docs/reference/chord-names.md.
  */
 
 const LETTER_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -53,7 +53,7 @@ export function spellPitchClass(pc, key) {
   return NAMES_FLAT[p];
 }
 
-/** Characters some chord texts use that our fonts (game, sheets) may lack, and Rocksmith's "Maj". */
+/** Characters some chord texts use that our fonts (game, sheets) may lack; "Maj" becomes "maj". */
 function asciiSuffix(suffix) {
   return String(suffix || '')
     .replace(/Maj/g, 'maj')
@@ -76,7 +76,7 @@ export function qualityIntervals(rawSuffix) {
   let fifth = 7;
   let power = false;
   let susTone = null;
-  // Rocksmith: "Maj7(no 3)", "C/E(no 5)" (a tone the shape leaves out).
+  // "Maj7(no 3)", "C/E(no 5)" (a tone the shape leaves out).
   const noThird = /(no|omit)3/.test(q);
   const noFifth = /(no|omit)5/.test(q);
   q = q.replace(/(no|omit)(3|5)/g, '');
@@ -117,7 +117,7 @@ export function qualityIntervals(rawSuffix) {
     if (n >= 13) set.add(9);
     q = q.replace(/maj(7|9|11|13)|ma7|M(7|9|11|13)|\^7?/, '');
   }
-  // "Cmaj", "CMaj", "CM": the major triad (Rocksmith's "FMajb5": a major chord with a flat fifth).
+  // "Cmaj", "CMaj", "CM": the major triad ("FMajb5": a major chord with a flat fifth).
   q = q.replace(/^(maj|ma|M)/, '');
   if (/^(7|9|11|13)/.test(q)) {
     set.add(10);
@@ -152,7 +152,7 @@ export function qualityIntervals(rawSuffix) {
  * @returns {{ root: number, bass: number, intervals: number[], suffix: string, bassText: string|null, text: string }|{ nc: true, text: string }|null}
  */
 export function parseChordSymbol(text) {
-  // Rocksmith writes "EMaj7(no 3)": the space inside the brackets is part of the chord.
+  // "EMaj7(no 3)": the space inside the brackets is part of the chord.
   const raw = String(text || '')
     .trim()
     .replace(/\(([^)]*)\)/g, (_, inner) => `(${inner.replace(/\s+/g, '')})`);
@@ -206,7 +206,7 @@ export function chordText(chord, shift, key) {
   return `${root}${chord.suffix}${bass}`;
 }
 
-/** Open strings of the standard tunings, high to low (alphaTab and Songsterr order). */
+/** Open strings of the standard tunings, high to low (alphaTab's order). */
 const STANDARD_GUITAR = [64, 59, 55, 50, 45, 40, 35, 30];
 const STANDARD_BASS = [43, 38, 33, 28, 23];
 const STANDARD_BASS_6 = [48, 43, 38, 33, 28, 23];
@@ -216,7 +216,7 @@ const STANDARD_BASS_6 = [48, 43, 38, 33, 28, 23];
  * B standard baritone -5). The most common string offset wins, the higher strings break a tie, octave
  * slips are ignored; result in -6..5. A six-string bass is also held against the guitar's standard and
  * the one more strings agree with wins: a Bass VI or a baritone named "Bass" is tuned like a guitar an
- * octave down (Mr. Brightside's "Bass Distortion", Eb standard), and against B-E-A-D-G-C its shapes came
+ * octave down, and against B-E-A-D-G-C its shapes came
  * out a major third off.
  *
  * @param {number[]} tuning - MIDI, high to low

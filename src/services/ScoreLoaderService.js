@@ -48,7 +48,7 @@ export class ScoreLoaderService {
           stretchForce: 1.0,
         },
         player: {
-          // Full (Electron): player + scriptFile from public/ — as before.
+          // Full (Electron): player + scriptFile from public/.
           // Light (web): synth worker resolves to file:// in node_modules and is blocked by the browser;
           // tickCache is built via loadMidiForScore without the synth worker.
           enablePlayer: isFullEdition(),

@@ -1,6 +1,6 @@
 # Fonts
 
-The game's fonts (the same files as `../../../../tools/keys-vst/Resources/`), bundled so the editor looks like the game offline too.
+The game's fonts, bundled so the editor looks like the game offline too.
 
 | File | Family | Licence |
 |---|---|---|

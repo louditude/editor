@@ -2,7 +2,7 @@
   "fullVersion": {
     "title": "Dialog title, shown in the free browser (Light) edition when a desktop-only feature is used.",
     "notInLight": "{feature} = one of fullVersion.features (in bold), or thisFeature. \"Light\" is the name of the free browser edition: keep it as a name.",
-    "free": "Second line of the dialog (owner's wording): the locked feature is in the full (desktop) version, which costs nothing but has to be installed on a Windows PC or a Mac. Keep \"Mac\" as is.",
+    "free": "Second line of the dialog: the locked feature is in the full (desktop) version, which costs nothing but has to be installed on a Windows PC or a Mac. Keep \"Mac\" as is.",
     "thisFeature": "Used as {feature} when the feature is not named.",
     "download": "{site} = a link showing the address louditude.com/full-editor (keep it as is). \"it\" = the full version from the line before.",
     "openSite": "Dialog button that opens the download page on the game's website.",

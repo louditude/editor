@@ -20,7 +20,7 @@ last_verified: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditud
 # How to Run, Build and Package the Editor
 
 **When:** first setup, daily development, or producing an installer.
-**Prerequisites:** Node.js ≥ 18 (`engines`), npm. Full edition: nothing more; a dev run without FFmpeg gets it when an importer asks for audio from a link (`architecture/importers.md`), installers carry their own (`reference/third-party-licences.md`). No Python and no FFmpeg for stems: the stem engine installs its own on the first stem split (`architecture/stem-engine.md`).
+**Prerequisites:** Node.js ≥ 22.12 (`engines`; Electron 45 and vue-i18n ask for it), npm. Full edition: nothing more; a dev run without FFmpeg gets it when an importer asks for audio from a link (`architecture/importers.md`), installers carry their own (`reference/third-party-licences.md`). No Python and no FFmpeg for stems: the stem engine installs its own on the first stem split (`architecture/stem-engine.md`).
 
 ## Steps
 

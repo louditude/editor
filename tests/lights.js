@@ -1,7 +1,6 @@
 /**
  * Light blocks (src/utils/lights.js, docs/formats/lighting.md): the lookup, the fade from the block before, the
- * normalize, the song's colours. The same numbers as the game's tests Louditude.Lighting.Blocks.* (game repo,
- * Source/Louditude/Private/Tests/LightBlockTests.cpp): the LIGHTS lanes draw what the lamps will do.
+ * normalize, the song's colours. The same numbers as in the game's own tests: the LIGHTS lanes draw what the lamps will do.
  * Run: npm run test:lights
  */
 import {

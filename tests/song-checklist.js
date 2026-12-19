@@ -79,7 +79,7 @@ assert.deepEqual(
   guessPartTracks([{ type: G, name: 'Lead' }, { type: G, name: 'Rhythm' }, { type: G, name: 'Solo' }], ['Lead guitar', 'Rhythm guitar']),
   [[0], [1], [0, 1]],
 );
-// A Songsterr song's stems (Skyfall): the most words shared wins, "Guitar other" and Vocals get no part.
+// A song's stems: the most words shared wins, "Guitar other" and Vocals get no part.
 assert.deepEqual(
   guessPartTracks(
     [{ type: P, name: 'piano' }, { type: G, name: 'electric guitar (lead)' }, { type: G, name: 'electric guitar (arpeggios)' }, { type: B, name: 'bass' }, { type: D, name: 'Percussion' }],

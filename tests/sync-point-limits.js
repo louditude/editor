@@ -1,7 +1,7 @@
 // Sync point limits (src/utils/syncPointLimits.js, game T-355): the minimum gap between two points, the first point
 // stopping where the earliest note or lyric reaches 0:00 (empty lead-in bars may go before it), the save's count of
 // items before 0:00, and the same
-// gap in the PSARC import's automatic sync (src/services/psarc-sync-points.js). docs/flows/sync-points.md § Limits.
+// gap in the importers' automatic sync (src/services/fit-to-recording.js). See docs/flows/sync-points.md § Limits.
 // Run: npm run test:sync-points (plain Node, no fixtures)
 import assert from "node:assert/strict";
 import {
@@ -14,7 +14,7 @@ import {
 } from "../src/utils/syncPointLimits.js";
 import { rescaleTime, scaleAllInstrumentNotes, scaleBeats } from "../src/utils/timeScaling.js";
 import { scaleLyrics } from "../src/services/LyricsService.js";
-import { applyPsarcSyncPoints } from "../src/services/psarc-sync-points.js";
+import { fitToRecording } from "../src/services/fit-to-recording.js";
 
 const GAP = MIN_SYNC_POINT_GAP_SECONDS;
 const near = (actual, expected, message, eps = 1e-9) =>
@@ -132,7 +132,7 @@ const increasing = (times) => times.every((time, index) => index === 0 || time >
   assert.equal(first, -1, "the note before 0:00 is not moved or squeezed");
 }
 
-// ---- Empty lead-in bars go before 0:00 (owner, 2026-11-20: "the first bar can be moved out") ----
+// ---- Empty lead-in bars go before 0:00 (owner, 2026-11-20) ----
 {
   // A score with two empty bars (2 s each) from 0:00 and the first note at 4 s; the band starts at 0.5 s in the
   // recording. The first point at 6 s (a note of the third bar): dragged 3.5 s left, the two empty bars go before 0:00.
@@ -178,12 +178,12 @@ const increasing = (times) => times.every((time, index) => index === 0 || time >
   assert.deepEqual(itemsBeforeZero({ instruments: [part(-BEFORE_ZERO_TOLERANCE_SECONDS / 2, 1)] }).total, 0, "rounding is not before 0:00");
 }
 
-// ---- The PSARC import's automatic sync keeps the gap too ----
+// ---- The importers' automatic sync keeps the gap too ----
 {
   const importSong = (sourceStarts) => {
     const beats = bars(0, sourceStarts.length);
     const instruments = [{ notes: beats.flatMap((bar) => bar.data.map((time) => ({ time, g: [{ time, duration: 0.25 }] }))), measures: beats.map((bar) => bar.data[0]) }];
-    return applyPsarcSyncPoints({ beats, instruments, originalMeasureStarts: sourceStarts });
+    return fitToRecording({ beats, instruments, originalMeasureStarts: sourceStarts });
   };
   const check = (sourceStarts, label) => {
     const { beats, instruments, syncPoints } = importSong(sourceStarts);

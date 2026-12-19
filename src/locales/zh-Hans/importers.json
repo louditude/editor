@@ -2,7 +2,8 @@
   "importers": {
     "title": "导入",
     "none": "还没有导入插件。导入插件可以打开为其他程序和服务制作的歌曲。",
-    "noneFor": "已安装的插件都无法打开 {extension} 文件。请在目录中查找。",
+    "noneFor": "已安装的插件都无法打开 {extension} 文件。",
+    "lookInCatalogue": "请在目录中查找。",
     "choose": "有多个插件可以打开 {file}。请选择一个。",
     "dropFile": "拖放 {extensions} 文件",
     "installed": "已安装的插件",

@@ -1,5 +1,5 @@
 // Drum parts: kit hits in notes.json (src/services/drums/drumHits.js + ScoreDataExtractor), drum sheet
-// matching (sheetLayout.js), drum staff (sheetRender.js). Game T-217.
+// matching (sheetLayout.js), drum staff (sheetRender.js) (game T-217).
 // Run: node --import ./tests/alias-register.mjs tests/drum-hits.js
 import assert from "node:assert/strict";
 import * as at from "@coderline/alphatab";
@@ -13,7 +13,7 @@ import { DIFFICULTY_DIMENSIONS, estimateDifficulty, suggestDifficultyLevel } fro
 const D = at.model.Duration;
 
 /**
- * A one-track percussion score built on the model (as the Songsterr converter does).
+ * A one-track percussion score built on the model (as an importer does).
  * bars: [[{ ids: [gp articulation ids], duration, grace?, ghost?, accent?, dynamics? }]]
  */
 function drumScore(bars) {

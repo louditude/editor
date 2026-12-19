@@ -2,7 +2,8 @@
   "importers": {
     "title": "İçe aktar",
     "none": "Henüz içe aktarma eklentisi yok. Bu eklentiler, başka program ve hizmetler için yapılmış şarkıları açar.",
-    "noneFor": "Yüklü eklentilerin hiçbiri {extension} dosyalarını açmıyor. Katalogda bir tane arayın.",
+    "noneFor": "Yüklü eklentilerin hiçbiri {extension} dosyalarını açmıyor.",
+    "lookInCatalogue": "Katalogda bir tane arayın.",
     "choose": "{file} dosyasını birden çok eklenti açıyor. Birini seçin.",
     "dropFile": "Bir {extensions} dosyası bırakın",
     "installed": "Yüklü eklentiler",

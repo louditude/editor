@@ -1,8 +1,8 @@
 /**
  * Metronome / preview-note scheduling (`createSongScheduler`, src/utils/playbackScheduler.js) on a fake
  * audio clock: each sound is scheduled at the context time heard with its song time, ahead of the song,
- * late ones are played at once or skipped, a seek silences what was scheduled (2026-10-23: clicks and drum
- * hits played up to 30 ms late, different for each, against the recording).
+ * late ones are played at once or skipped, a seek silences what was scheduled (a plain timer
+ * plays clicks and drum hits up to 30 ms late, different for each).
  *
  *   node tests/playback-scheduler.js
  */

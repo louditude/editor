@@ -2,7 +2,8 @@
   "importers": {
     "title": "Import",
     "none": "No importers yet. An importer opens songs made for other programs and services.",
-    "noneFor": "No importer here opens {extension} files. Look for one in the catalogue.",
+    "noneFor": "No importer here opens {extension} files.",
+    "lookInCatalogue": "Look for one in the catalogue.",
     "choose": "Several importers open {file}. Choose one.",
     "dropFile": "Drop a {extensions} file",
     "installed": "Installed importers",

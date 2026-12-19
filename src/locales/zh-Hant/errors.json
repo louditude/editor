@@ -41,7 +41,7 @@
       "noFfmpeg": "未安裝 FFmpeg：沒有它，yt-dlp 無法產生 mp3",
       "failed": "yt-dlp 已結束，結束代碼 {code}。{detail}",
       "failedNoDetail": "yt-dlp 已結束，結束代碼 {code}。",
-      "forbidden": "yt-dlp 已結束，結束代碼 {code}。{detail} 看起來是 403 錯誤；請使用瀏覽器 Cookie 重試（匯入對話方塊：YouTube Cookie；CLI：--cookies firefox）。",
+      "forbidden": "yt-dlp 已結束，結束代碼 {code}。{detail} 看起來是 403 錯誤；請使用瀏覽器 Cookie 重試（匯入對話方塊：YouTube Cookie）。",
       "cookies": "無法從 {browser} 讀取 YouTube 登入資訊。請選擇其他瀏覽器或「無」，然後再試一次。"
     },
     "stemEngine": {

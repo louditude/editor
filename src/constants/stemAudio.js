@@ -20,8 +20,8 @@ export const STEM_OTHER = 5
 
 /**
  * Stems a song can say it does not have (owner, 2026-10-30): the model hears one instrument as another
- * (Feeling Good's fuzz bass comes out as Guitar). Their sound goes into a stem of STEM_MOVE_TARGETS.
- * Since 2026-12-06 (owner: "no drums? where does the sound go then") every stem but Other: unticking
+ * (a fuzz bass can come out as Guitar). Their sound goes into a stem of STEM_MOVE_TARGETS.
+ * Every stem but Other (owner, 2026-12-06): unticking
  * Drums, Bass, Guitar and Piano keeps only Vocals + Other, a vocal extract. Other always stays.
  */
 export const STEM_MOVE_SOURCES = Object.freeze(['Drums', 'Bass', 'Vocals', 'Guitar', 'Piano'])

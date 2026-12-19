@@ -1,5 +1,5 @@
 <template>
-  <!-- Trim the end (owner 2026-11-13): the song ends at a new time, audio and everything timed after it go. docs/flows/trim-end.md -->
+  <!-- Trim the end (owner 2026-11-13): the song ends at a new time, audio and everything timed after it go. See docs/flows/trim-end.md -->
   <v-dialog :model-value="visible" max-width="560px" :persistent="trimming" @update:model-value="(open) => !open && close()">
     <v-card>
       <v-card-title>{{ $t("trimEnd.title") }}</v-card-title>

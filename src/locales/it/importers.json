@@ -2,7 +2,8 @@
   "importers": {
     "title": "Importa",
     "none": "Ancora nessun modulo di importazione. Un modulo apre brani creati per altri programmi e servizi.",
-    "noneFor": "Nessun modulo installato apre i file {extension}. Cercane uno nel catalogo.",
+    "noneFor": "Nessun modulo installato apre i file {extension}.",
+    "lookInCatalogue": "Cercane uno nel catalogo.",
     "choose": "Più moduli aprono {file}. Scegline uno.",
     "dropFile": "Trascina un file {extensions}",
     "installed": "Moduli installati",

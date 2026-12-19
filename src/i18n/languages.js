@@ -1,5 +1,5 @@
 /**
- * The editor's languages: the game's (Docs/Systems/Localization.md in the game repo), English first,
+ * The editor's languages: the game's, English first,
  * each named in its own language.
  */
 export const LANGUAGES = [

@@ -2,10 +2,10 @@
  * Programs the desktop app runs for sound, and what it does with them: yt-dlp (the sound of a YouTube video),
  * FFmpeg (conversion, lengths, previews) and the stem engine (a recording split into stems).
  *
- * Node-only (child processes): Electron's main process and the command-line tools. Never bundled into the page.
+ * Node-only (child processes): Electron's main process, scripts and tests. Never bundled into the page.
  *
  * External tools:
- *   yt-dlp  — audio download (`resolveYtDlp`; the dialog's import fetches it, `ensureYouTubeTools`; `cli.mjs setup` for the CLI)
+ *   yt-dlp  — audio download (`resolveYtDlp`; the dialog's import fetches it, `ensureYouTubeTools`)
  *   ffmpeg  — format conversion, also required by yt-dlp for mp3: inside the installed app
  *             (third-party/ffmpeg), else PATH, else the stem engine's copy
  *   stem engine — stem separation, installed on first use (src/stemEngine/engine.js)
@@ -235,7 +235,7 @@ async function firstRunnable(candidates, own, args) {
  * yt-dlp lookup order: explicit path, `YTDLP_PATH`, PATH, downloaded cache copy.
  *
  * Our own copy is not started to see whether it works: installYtDlp keeps only one that did, and on a Mac every start
- * takes 8 to 24 s (2026-12-19: it unpacks itself each time).
+ * takes 8 to 24 s, because it unpacks itself each time.
  *
  * @param {{ path?: string }} [options]
  * @returns {Promise<string|null>}
@@ -297,8 +297,7 @@ async function startProblem(file) {
 
 /**
  * Downloads yt-dlp into the tools cache, checked against the release's own SHA-256 list before it is written,
- * and checks that it starts. The CLI calls it only from
- * `cli.mjs setup`, the editor from the dialog's Install and from `ensureYouTubeTools`.
+ * and checks that it starts. Called from the dialog's Install and from `ensureYouTubeTools`.
  *
  * @param {{ onProgress?: (message: string) => void, signal?: AbortSignal }} [options]
  * @returns {Promise<string>} path to the binary
@@ -328,8 +327,7 @@ export async function installYtDlp(options = {}) {
 
 /**
  * Fetches what a YouTube download needs and the computer lacks. Someone importing a song has already asked for
- * the download and cannot act on a missing tool halfway through (a tester's Mac stopped at "yt-dlp not found",
- * 2026-11-03), so the editor installs it first.
+ * the download and cannot act on a missing tool halfway through, so the editor installs it first.
  *
  * @param {{ onProgress?: (message: string, coded?: { code: string }) => void, signal?: AbortSignal }} [options]
  *   `coded`: the step as a code, for the editor's language (electron/link-audio.cjs)
@@ -481,7 +479,7 @@ export async function downloadYouTubeAudio({
     const exited = `yt-dlp exited with code ${result.code}.${detail ? ` ${detail}` : ''}`;
     const params = { code: result.code, detail };
     if (/403|Forbidden|sign in|not a bot/i.test(detail)) {
-      throw codedError(`${exited} YouTube refused; try again later or with browser cookies (CLI: --cookies firefox).`, 'ytDlp.forbidden', params);
+      throw codedError(`${exited} YouTube refused; try again later or with browser cookies.`, 'ytDlp.forbidden', params);
     }
     if (cookiesFromBrowser && /cookie|decrypt/i.test(detail)) {
       const browser = cookiesFromBrowser[0].toUpperCase() + cookiesFromBrowser.slice(1);
@@ -494,7 +492,7 @@ export async function downloadYouTubeAudio({
   return { file: expected, videoId };
 }
 
-/** demucs-sidecar/ of this checkout: the CLI runs from the repo. */
+/** demucs-sidecar/ of this checkout, for scripts that run from it. */
 export function defaultSidecarDir() {
   return fileURLToPath(new URL('../../demucs-sidecar/', import.meta.url));
 }
@@ -503,7 +501,7 @@ export function defaultSidecarDir() {
  * Split a recording into the six stems with the stem engine, installing it on first use.
  * `model: 'auto'` probes this computer and takes the best-quality model when it finishes the
  * song within BEST_QUALITY_AUTO_LIMIT_SECONDS (src/stemEngine/choice.js), else the fast one:
- * a CLI has nobody to ask.
+ * a script has nobody to ask.
  *
  * @param {object} params
  * @param {string} params.input - any audio ffmpeg reads
@@ -620,7 +618,7 @@ export async function audioFileSeconds(input, options = {}) {
 }
 
 /**
- * Library preview for the CLI, the same shape the editor cuts
+ * Library preview for Node scripts, the same shape the editor cuts
  * (generatePreviewMp3 in src/utils/previewAudio.js): 30 s from `start`, 1 s fade
  * in and out, peak at -3 dB, 48 kHz, 128 kbps.
  *
@@ -660,7 +658,7 @@ export async function makePreviewMp3({ input, output, start, signal }) {
 
 /**
  * Cover art -> size x size PNG, stretched (no crop), nearest-neighbour (no
- * smoothing): the size the editor stores. Used by the CLI; the editor does the
+ * smoothing): the size the editor stores. For Node scripts; the editor does the
  * same on a canvas.
  *
  * @param {object} params

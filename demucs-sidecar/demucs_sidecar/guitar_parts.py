@@ -18,7 +18,6 @@ The editor sends the guitar parts of the song (name + notes in audio time). Step
    (an even layer of body / fuzz / ring of the parts) is shared out among the tracks.
 
 The masks of all outputs sum to 1: the tracks (+ remainder) add up to the input stem.
-Prototype and listening tests: game repo T-249 (2026-10-23).
 """
 
 from __future__ import annotations
@@ -115,7 +114,7 @@ def plan_tracks(parts: list[dict], max_tracks: int) -> dict:
             candidates.append((covered, gi, contributing))
     # Most composite first; a group another one is made of stays a base group, and at least two base
     # groups remain. (Lead + Rhythm + Combo where Lead and Rhythm double a riff could mark every group
-    # composite: no track planned, and the split failed with a numpy "zero-size array" error.)
+    # composite and leave no track.)
     composite = {}
     for _, gi, contributing in sorted(candidates, key=lambda c: -c[0]):
         used = {hj for parts_of in composite.values() for hj in parts_of}

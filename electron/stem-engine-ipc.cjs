@@ -105,9 +105,8 @@ async function closeJob(jobId) {
 }
 
 /**
- * A window that reloads (Ctrl+R), crashes or closes takes its jobs with it: the Python split ran on to
- * the end with nobody to receive it, held the separation queue ("waiting for the previous split") and
- * left its folder in the temp dir.
+ * A window that reloads (Ctrl+R), crashes or closes takes its jobs with it: otherwise the Python split would
+ * run on with nobody to receive it, hold the queue and leave its folder in the temp dir.
  * @param {import('electron').WebContents} sender
  */
 function watchOwner(sender) {

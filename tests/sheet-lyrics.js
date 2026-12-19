@@ -42,15 +42,15 @@ const lyrics = {
     {
       timing: 'score',
       lines: [
-        { syllables: [{ text: 'Shake', time: 9, originalTime: 0 }, { text: 'down', time: 9.5, originalTime: 0.5 }] },
-        { syllables: [{ text: 'nine', time: 10, originalTime: 1.02, join: true }, { text: 'teen', time: 10.5, originalTime: 1.49 }] },
-        { syllables: [{ text: 'Cool', time: 12, originalTime: 4 }, { text: 'kids', time: 12.25, originalTime: 4.25 }] },
+        { syllables: [{ text: 'Bright', time: 9, originalTime: 0 }, { text: 'red', time: 9.5, originalTime: 0.5 }] },
+        { syllables: [{ text: 'lan', time: 10, originalTime: 1.02, join: true }, { text: 'tern', time: 10.5, originalTime: 1.49 }] },
+        { syllables: [{ text: 'Six', time: 12, originalTime: 4 }, { text: 'ships', time: 12.25, originalTime: 4.25 }] },
       ],
     },
   ],
 };
 const syllables = sheetLyricSyllables(lyrics);
-assert.deepEqual(syllables.map((s) => s.text), ['Shake', 'down', 'nine', 'teen', 'Cool', 'kids']);
+assert.deepEqual(syllables.map((s) => s.text), ['Bright', 'red', 'lan', 'tern', 'Six', 'ships']);
 assert.equal(syllables[0].time, 0, 'score time (originalTime), not the recording time');
 assert.deepEqual(sheetLyricSyllables({ tracks: [lyrics.tracks[0]] }), [], 'no score-timed track: nothing');
 assert.deepEqual(sheetLyricSyllables(null), []);
@@ -66,12 +66,12 @@ const { score, tickCache, ticksToSeconds } = loadTex(`
 const beats = beatsOf(score);
 beats[0].lyrics = ['own'];
 const applied = applySheetLyrics(score, [0], 1, syllables.concat([{ text: 'gone', time: 2.5, join: false }]), tickCache, ticksToSeconds);
-assert.deepEqual(beats[0].lyrics, ['Shake'], 'a beat\'s own text is replaced while the song\'s lyrics are on');
-assert.deepEqual(beats[1].lyrics, ['down']);
-assert.deepEqual(beats[2].lyrics, ['nine-'], 'a syllable 20 ms late still goes onto its beat');
-assert.deepEqual(beats[3].lyrics, ['teen'], 'a syllable 10 ms early goes onto the beat it is about to start');
+assert.deepEqual(beats[0].lyrics, ['Bright'], 'a beat\'s own text is replaced while the song\'s lyrics are on');
+assert.deepEqual(beats[1].lyrics, ['red']);
+assert.deepEqual(beats[2].lyrics, ['lan-'], 'a syllable 20 ms late still goes onto its beat');
+assert.deepEqual(beats[3].lyrics, ['tern'], 'a syllable 10 ms early goes onto the beat it is about to start');
 assert.ok(beats.slice(4, 8).every((beat) => !beat.lyrics), 'a silent bar gets no text');
-assert.deepEqual(beats[8].lyrics, ['Cool kids'], 'syllables under one held note are joined');
+assert.deepEqual(beats[8].lyrics, ['Six ships'], 'syllables under one held note are joined');
 assert.equal(applied.beats, 5);
 applied.restore();
 assert.deepEqual(beats[0].lyrics, ['own'], 'restore puts the beat\'s own lyrics back');

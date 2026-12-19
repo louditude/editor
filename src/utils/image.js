@@ -1,5 +1,4 @@
-// Provide beginner-friendly, commented utility helpers for image processing.
-// The function resizes an input image file to a PNG data URL and Blob.
+// Resizes an input image file to a PNG data URL and Blob.
 
 import { COVER_SIZE } from "@/constants/project";
 

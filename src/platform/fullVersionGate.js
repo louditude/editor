@@ -3,7 +3,7 @@ import { isLightEdition } from './edition'
 
 /**
  * Full-edition features stay visible in the Light (browser) build and look like any other control
- * (no lock, not disabled — owner, 2026-10-29): using one opens
+ * (no lock, not disabled): using one opens
  * the "Full version only" dialog (`FullVersionOnly.vue`, rendered once by App.vue) that
  * points to the download page on the main site. Only the control is shown — the feature's code stays
  * out of the Light bundle.

@@ -12,7 +12,7 @@
     },
     "import": {
       "title": "Start page card title, in capitals: opens the Import window.",
-      "text": "Card subtitle. CDLC = custom songs made by players, do not translate. Other products are not named on purpose."
+      "text": "Card subtitle. CDLC: do not translate."
     },
     "dropHint": "Line under the cards, lowercase start (continues the cards: \"…or drop a file\"). .sngzip stays as it is.",
     "dropOverlay": "Big overlay text while a file is dragged over the page, in capitals.",

@@ -8,7 +8,7 @@
  *      (torch from download.pytorch.org on Windows, PyPI on macOS)
  *   -> the model weights from their public hosts (several mirrors, SHA-256 checked).
  * Then the Python package demucs-sidecar/demucs_sidecar runs in that venv
- * (`python -m demucs_sidecar probe|separate|info`). Contract: docs/architecture/stem-engine.md.
+ * (`python -m demucs_sidecar probe|separate|info`). See docs/architecture/stem-engine.md.
  */
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -605,8 +605,8 @@ export async function runSidecar(sidecarDir, args, { onEvent, signal } = {}) {
     },
   });
   if (code !== 0) {
-    // Windows' access violation (0xC0000005): torch or CUDA crashed without a word, on 2026-10-29 when the
-    // computer ran out of memory. The editor's error dialog then suggests freeing memory.
+    // Windows' access violation (0xC0000005): torch or CUDA crashed without a word, mostly when the
+    // computer runs out of memory. The editor's error dialog then suggests freeing memory.
     const crashed = code === 0xc0000005 || code === -1073741819;
     const fallback = crashed ? 'stem engine crashed (0xC0000005, often out of memory)' : `stem engine exited with code ${code}`;
     const told = messages.filter((line) => line.startsWith('stem-engine:')).join('\n') || messages.slice(-6).join('\n');

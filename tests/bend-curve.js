@@ -38,7 +38,7 @@ approxCurve(bendValuesFromPoints([{ offset: 0, value: 0 }, { offset: 18, value: 
   [[0, 0], [0.3, 2], [1, 2]], "offset / 60, quarter tones / 2");
 
 // ---- mergeTieChainBend ----
-// Auto Pilot (RocksmithToTab GP5): pick, tied quarter "bend + release", tied note "release from full" -> one rise
+// A real chain: pick, tied quarter "bend + release", tied note "release from full" -> one rise
 {
   const curve = mergeTieChainBend([
     { duration: 0.25, hasBend: false, vibrato: false, values: [] },
@@ -46,9 +46,9 @@ approxCurve(bendValuesFromPoints([{ offset: 0, value: 0 }, { offset: 18, value: 
     { duration: 0.5, hasBend: true, vibrato: false, values: bendValuesFromPoints([{ offset: 0, value: 4 }, { offset: 39, value: 0 }, { offset: 60, value: 0 }]) },
   ]);
   assert.equal(rises(curve), 1, `continued release does not bend again: ${JSON.stringify(curve)}`);
-  approxCurve(curve, [[0.1429, 0], [0.1429, 2], [0.5238, 0], [1, 0]], "auto pilot chain");
+  approxCurve(curve, [[0.1429, 0], [0.1429, 2], [0.5238, 0], [1, 0]], "tied bend and release");
 }
-// The same bend restated on every tied note (Evil Twin) -> bend once, then hold
+// The same bend restated on every tied note -> bend once, then hold
 {
   const values = bendValuesFromPoints([{ offset: 0, value: 0 }, { offset: 17, value: 4 }, { offset: 60, value: 4 }]);
   const curve = mergeTieChainBend([
@@ -106,7 +106,7 @@ const HEADER = '\\track "Guitar"\n\\staff {tabs}\n\\tuning (E4 B3 G3 D3 A2 E2)\n
   assert.equal(note.maxBend, 2);
 }
 {
-  // Auto Pilot shape through alphaTab: one merged note, one rise
+  // The same chain through alphaTab: one merged note, one rise
   const notes = extract(`${HEADER}:16 12.2 :4 -.2{be (0 0 0 4 40 0)} :8 -.2{be (0 4 39 0 60 0)} |`);
   assert.equal(notes.length, 1, "tied chain is one note");
   assert.equal(rises(notes[0].bendValues), 1, `one rise: ${JSON.stringify(notes[0].bendValues)}`);

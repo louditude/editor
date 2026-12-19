@@ -8,7 +8,7 @@
  * 3. A tied chain merged into one note: `mergeTieChainBend()` — alphaTab's GuitarPro-mode rules (the sheet shows them,
  *    the editor plays them), plus a continued bend starts where the string is.
  *
- * Game contract: docs/formats/notes-json.md (`bendValues`), game `Docs/Decisions/0022-bend-curve-semantics.md`.
+ * In the song file: `bendValues` (docs/formats/notes-json.md, game Docs/Decisions/0022-bend-curve-semantics.md).
  */
 import * as alphaTab from '@coderline/alphatab';
 

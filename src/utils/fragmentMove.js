@@ -1,6 +1,6 @@
 /**
- * Move a stretch of one audio track's sound into another track (owner 2026-12-06: "the stem split went wrong for a
- * few seconds, move that sound by hand"). Pure, on float channels, so it runs in tests without Web Audio:
+ * Move a stretch of one audio track's sound into another track (owner 2026-12-06), to repair a few seconds of a
+ * stem split by hand. Pure, on float channels, so it runs in tests without Web Audio:
  * src/services/AudioTrackEditService.js moveAudioFragment decodes and encodes around it.
  *
  * The moved share w(t) is 1 inside [start, end] and ramps linearly over FRAGMENT_FADE_SECONDS centred on each edge

@@ -40,7 +40,7 @@ class FeedForward(nn.Module):
 
 # Devices whose attention has no memory-efficient kernel: torch's math path holds the whole
 # (batch, heads, n, n) score matrix, about 3.5 GB per time-transformer layer for one SW window,
-# and an 8 GB Radeon on an Intel Mac ran out of memory (mac2019, 2026-10-23). Sliced there.
+# more than an 8 GB GPU has. Sliced there.
 SLICED_ATTENTION_DEVICES = {"mps"}
 ATTENTION_SLICE_BYTES = 256 * 2**20
 
@@ -190,7 +190,7 @@ class BSRoformer(nn.Module):
             x = freq_transformer(x)
             (x,) = unpack(x, ps, "* f d")
             if device.type == "mps":
-                # torch 2.2.2 on a Radeon (mac2019, 2026-10-23) returned a wrong result now and
+                # torch 2.2.2 on a Radeon returned a wrong result now and
                 # then for a full 13 s window (5-10 dB from the CPU's, sometimes 107 dB); waiting
                 # for the GPU after every layer gave the CPU's result every time.
                 torch.mps.synchronize()

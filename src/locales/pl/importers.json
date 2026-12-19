@@ -2,7 +2,8 @@
   "importers": {
     "title": "Import",
     "none": "Nie ma jeszcze wtyczek importu. Wtyczka importu otwiera utwory przygotowane dla innych programów i serwisów.",
-    "noneFor": "Żadna zainstalowana wtyczka nie otwiera plików {extension}. Poszukaj jej w katalogu.",
+    "noneFor": "Żadna zainstalowana wtyczka nie otwiera plików {extension}.",
+    "lookInCatalogue": "Poszukaj jej w katalogu.",
     "choose": "Plik {file} otwiera kilka wtyczek. Wybierz jedną.",
     "dropFile": "Upuść plik {extensions}",
     "installed": "Zainstalowane wtyczki",

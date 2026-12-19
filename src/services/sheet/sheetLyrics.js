@@ -1,6 +1,6 @@
 /**
- * Lyrics on the sheet music: the song's score-timed lyrics (a Songsterr import's
- * vocal track, src/songsterr/lyrics.js) drawn with the notes of every part.
+ * Lyrics on the sheet music: the song's score-timed lyrics (an import's
+ * vocal track) drawn with the notes of every part.
  *
  * alphaTab draws `beat.lyrics` (a band above the tablature, below standard
  * notation), so each syllable goes onto the part's beat at or just before its
@@ -13,7 +13,7 @@
  * beats' own lyrics back, so the score file (score.gp, saved after a chord
  * pass) never carries them.
  *
- * Plain ESM, no DOM and no store imports: runs in the editor and the Node tools.
+ * Plain ESM, no DOM and no store imports: runs in the editor and in Node.
  */
 import { LYRICS_TIMING_SCORE } from '../LyricsService.js';
 import { sheetTrackOrder } from './sheetLayout.js';

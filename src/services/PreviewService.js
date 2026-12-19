@@ -20,7 +20,7 @@ export async function makeAutoPreview(files, durationSeconds) {
 }
 
 /**
- * At save, a song without a preview gets one, as the Songsterr import does (owner 2026-11-09, game ADR 0084):
+ * At save, a song without a preview gets one, as an import does (owner 2026-11-09, game ADR 0084):
  * the song list plays nothing without it. Kept in the project, so the next save reuses it. Never fails the save.
  *
  * @returns {Promise<boolean>} whether a preview was made

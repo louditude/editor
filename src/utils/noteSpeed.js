@@ -1,5 +1,5 @@
 /**
- * A part's note speed on the game's 3D highway (owner 2026-12-08, game ADR 0121, formats/sngzip.md § noteSpeed).
+ * A part's note speed on the game's 3D highway (owner 2026-12-08, game ADR 0121, docs/formats/sngzip.md § noteSpeed).
  *
  * 1 = 100 %. The game multiplies it with the player's own Note Speed setting: the notes fly faster or slower while the
  * highway keeps its length, so faster notes show up later. Packages without the field (older songs) play at 100 %.

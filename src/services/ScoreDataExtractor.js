@@ -463,7 +463,7 @@ export class ScoreDataExtractor {
         let pendingFlam = null;
         // Iterate over beats
         voice.beats.forEach((beat) => {
-          // A blank name is a chord shape without a name (PSARC: UNNAMED_CHORD), nothing to show.
+          // A blank name is a chord shape without a name, nothing to show.
           const chordName = String(beat.chord?.name ?? '').trim();
           if (beat.chordId && chordName && !beat.graceType) {
             const chordTick = tickCache.getBeatStart(beat);
@@ -661,7 +661,7 @@ export class ScoreDataExtractor {
                 slidePosition = 0; // slide out / shift / legato start: a playable note (game T-110)
               } else if (hasSlideIn) {
                 // A slide in alone (slideInType: 1 = IntoFromBelow, 2 = IntoFromAbove). Not a slide out: the game reads the
-                // raw slideInType (game T-153; it used to be written as an unpitched slide out, up / down swapped).
+                // raw slideInType (game T-153).
                 slideType = 'none';
                 slideTarget = -1;
                 slideId = note.id;
@@ -993,9 +993,7 @@ export class ScoreDataExtractor {
       return [];
     }
 
-    // AlphaTab stores tuning as an array of MIDI notes
-    // AlphaTab returns tuning in LOW-to-HIGH order, but we need HIGH-to-LOW
-    // No reverse needed, since AlphaTab already returns it in the correct order
+    // MIDI notes from the highest string to the lowest, as we need them
     return [...staff.tuning];
   }
 }

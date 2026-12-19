@@ -41,7 +41,7 @@
       "noFfmpeg": "FFmpeg ist nicht installiert: Ohne FFmpeg kann yt-dlp kein MP3 erzeugen",
       "failed": "yt-dlp wurde mit Code {code} beendet. {detail}",
       "failedNoDetail": "yt-dlp wurde mit Code {code} beendet.",
-      "forbidden": "yt-dlp wurde mit Code {code} beendet. {detail} Sieht nach einem 403 aus; versuch es erneut mit Browser-Cookies (Import-Dialog: YouTube-Cookies; CLI: --cookies firefox).",
+      "forbidden": "yt-dlp wurde mit Code {code} beendet. {detail} Sieht nach einem 403 aus; versuch es erneut mit Browser-Cookies (Import-Dialog: YouTube-Cookies).",
       "cookies": "Die YouTube-Anmeldung aus {browser} konnte nicht gelesen werden. Wähle einen anderen Browser oder keinen und versuche es erneut."
     },
     "stemEngine": {

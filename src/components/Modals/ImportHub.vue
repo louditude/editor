@@ -1,6 +1,6 @@
 <template>
   <!-- Import (owner 2026-12-19, game ADR 0145): what the installed importers offer, the importers themselves, and
-       adding one. Names no product: what is here comes from the importers. docs/architecture/importers.md -->
+       adding one. The editor itself comes with none. See docs/architecture/importers.md -->
   <v-dialog :model-value="visible" :max-width="shown?.window.wide ? '1000px' : '760px'" :persistent="Boolean(running)" scrollable @update:model-value="(open) => !open && close()">
     <v-card
       class="import-hub"
@@ -81,7 +81,7 @@
       </v-card-text>
 
       <v-card-actions>
-        <v-btn v-if="!running && !candidate" variant="text" :href="catalogueUrl" target="_blank" rel="noopener" append-icon="mdi-open-in-new">{{ $t("importers.catalogue") }}</v-btn>
+        <v-btn v-if="catalogueUrl && !running && !candidate" variant="text" :href="catalogueUrl" target="_blank" rel="noopener" append-icon="mdi-open-in-new">{{ $t("importers.catalogue") }}</v-btn>
         <!-- Always said: the window above is the importer's, not the editor's -->
         <span v-if="running" class="import-hub__by"><v-icon icon="mdi-puzzle-outline" size="16"></v-icon>{{ running.importer.manifest.name }}</span>
         <v-spacer></v-spacer>
@@ -124,8 +124,8 @@ import { checkForUpdates, importerState, importsForFile, inspectImporter, instal
 import ImporterWindow from "@/components/Importers/ImporterWindow.vue";
 import LinkAudioDialog from "@/components/Importers/LinkAudioDialog.vue";
 
-/** The catalogue of importers; the editor itself lists none (game ADR 0145). Becomes louditude.com/plugins with the new site. */
-const CATALOGUE_URL = "https://louditude-editor.b-cdn.net/importers/index.html";
+/** A page that lists importers, if the build names one (.env); the editor itself lists none (game ADR 0145). */
+const CATALOGUE_URL = process.env.VUE_APP_CATALOGUE_URL || "";
 
 /** The host of an address as people paste it, with or without "https://". */
 const hostOf = (place) => new URL(/^https:/i.test(place) ? place : `https://${place}`).hostname;
@@ -244,7 +244,8 @@ export default {
       const matching = importsForFile(file.name);
       if (!matching.length) {
         const dot = file.name.lastIndexOf(".");
-        this.error = this.$t("importers.noneFor", { extension: dot > 0 ? file.name.slice(dot).toLowerCase().slice(0, 20) : file.name.slice(0, 40) });
+        const none = this.$t("importers.noneFor", { extension: dot > 0 ? file.name.slice(dot).toLowerCase().slice(0, 20) : file.name.slice(0, 40) });
+        this.error = CATALOGUE_URL ? `${none} ${this.$t("importers.lookInCatalogue")}` : none;
         return;
       }
       if (matching.length > 1) this.file = file;

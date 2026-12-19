@@ -1,7 +1,7 @@
 /**
  * Which audio tracks each part plays over, guessed from the names: the first answer of "Which part plays over
  * which track" (src/components/Modals/PartTracks.vue, game ADR 0084). The game turns a part's tracks down while
- * the part is played. Pure; tests/part-tracks.js.
+ * the part is played. Pure; tests/song-checklist.js.
  */
 import { INSTRUMENT_TYPE } from "../constants/instrumentTypes.js";
 

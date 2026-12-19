@@ -442,6 +442,7 @@ async function publish(args) {
     step('Full build and app pack');
     vueBuild(version, ['--mode', 'full']);
     makePack(version);
+    assertClean(packDir);
 
     step('Light build');
     if (channel === 'full') {

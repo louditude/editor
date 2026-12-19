@@ -1,7 +1,7 @@
 /**
  * What the chord pass reads from an alphaTab score: the bar grid, every pitched track's notes in
  * concert pitch and the chord names written on its beats. Plain ESM that only walks the model (no
- * alphaTab import), so the Songsterr main process can use it too. See docs/reference/chord-names.md.
+ * alphaTab import), so importers and plain Node can use it too. See docs/reference/chord-names.md.
  *
  * Positions are score ticks (960 per quarter, 3840 per whole note), written order (repeats not unrolled).
  */
@@ -56,8 +56,8 @@ export function scoreBars(score) {
  *
  * @param {object} track - alphaTab track (score finished)
  * @param {number} trackIndex
- * @param {{ extraCapo?: number }} [options] - semitones the file's pitches lack: a Songsterr capo
- *   (frets relative to the capo, the converter writes no staff capo)
+ * @param {{ extraCapo?: number }} [options] - semitones the file's pitches lack: a capo kept on the part
+ *   (frets relative to the capo, no staff capo in the file)
  */
 export function trackChordSource(track, trackIndex, { extraCapo = 0 } = {}) {
   const role = trackRole(track);

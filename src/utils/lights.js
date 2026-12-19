@@ -1,7 +1,7 @@
 /**
  * Stage lights of a song (`manifestMeta.lights`, docs/formats/lighting.md): three channels of blocks, and the maths
- * the LIGHTS lanes draw with. The game evaluates the same blocks (game repo: UEffectsSubsystem::EvalFinalChannelColor,
- * tests Louditude.Lighting.Blocks.*): change both together. No imports, so Node tests load it as is.
+ * the LIGHTS lanes draw with. The game evaluates the same blocks with
+ * the same maths: change both together. No imports, so Node tests load it as is.
  */
 
 export const LIGHT_CHANNELS = Object.freeze(["primary", "secondary", "accent"]);
@@ -11,13 +11,13 @@ export const DEFAULT_LIGHT_BRIGHTNESS = 0.75;
 /** Modulation sources a block can use. The game also reads them by these names. */
 export const LIGHT_SOURCES = Object.freeze(["constant", "puls", "puls_bpm", "audio_channel", "disabled"]);
 
-/** `puls` period per `source_param` 0..6, seconds (game: PulsFullCycleSeconds). */
+/** `puls` period per `source_param` 0..6, seconds, as in the game. */
 export const PULS_PERIODS = Object.freeze([12, 8, 4.4, 2.6, 2.0, 1.0, 0.34]);
 
-/** `puls_bpm` attack at each beat, seconds (game: PulsBpmBeatAttackSeconds). */
+/** `puls_bpm` attack at each beat, seconds, as in the game. */
 const BEAT_ATTACK_SECONDS = 0.06;
 
-/** Two blocks closer than this touch: the second fades from the first (game: LightBlockTouchSeconds). */
+/** Two blocks closer than this touch: the second fades from the first, as in the game. */
 export const LIGHT_BLOCK_TOUCH_SECONDS = 0.001;
 
 /** Longest fade the editor offers, seconds. */

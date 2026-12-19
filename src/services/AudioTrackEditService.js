@@ -6,9 +6,8 @@ import { t } from "@/i18n/t";
 
 /**
  * Merging audio tracks, splitting one track (by the parts' notes or into stems) and moving a fragment's sound from one
- * track to another (owner 2026-11-12: a split that went wrong is merged back, a track that holds two instruments is
- * split by their notes; 2026-12-06: any track into stems, merge into a picked track, move a fragment by hand).
- * docs/architecture/stem-engine.md § Merge tracks, § Split by notes, § Split a track into stems, § Move a fragment.
+ * track to another (owner 2026-11-12).
+ * See docs/architecture/stem-engine.md § Merge tracks, § Split by notes, § Split a track into stems, § Move a fragment.
  *
  * Every part, lyrics track and light cue points at tracks by index (`audioIds`, `audio_channel`), and the game mutes
  * a part's tracks while it is played, so both edits move those references (projectStore.remapAudioIds): a part that

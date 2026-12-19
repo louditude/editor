@@ -1,7 +1,7 @@
 /**
  * What the score tracks of an imported notes file are (src/components/Modals/ImportInstrument.vue): the instrument
- * from the name, the MIDI program and the strings, and piano hands written as two tracks. The Songsterr import
- * decides from Songsterr's own data (src/songsterr/client.js, Full edition only). Pure; tests/song-checklist.js.
+ * from the name, the MIDI program and the strings, and piano hands written as two tracks. An importer
+ * decides from its own data. Pure; tests/song-checklist.js.
  */
 import { INSTRUMENT_TYPE } from "../constants/instrumentTypes.js";
 
@@ -78,7 +78,7 @@ export function trackHand(name) {
 
 /**
  * Tracks with `trackIndexes`: a piano written as two tracks ("Piano (RH)", "Piano (LH)") becomes one entry, right
- * hand first (the part's two hands, like the Songsterr import); every other track stays alone.
+ * hand first (the part's two hands, like an importer's window); every other track stays alone.
  *
  * @param {{ value: number, title: string|null, role: string, noteCount: number }[]} tracks
  * @returns {object[]} the entries, in the order of their first track; merged ones have `bothHands`

@@ -2,26 +2,25 @@
  * Automatic difficulty of one arrangement (the manifest `instruments[].difficulty`, 0 Very Easy ... 4 Expert).
  *
  * score = calibration(intercept + sum w_i * z_i), z_i = (log1p(k_i * feature_i) - mean_i) / std_i, w_i >= 0.
- * The model (difficultyModel.js) is trained by tools/difficulty/train.py: guitar / bass on the official
- * Rocksmith 2014 ratings (SongDiffHard) plus Songsterr's track difficulty, piano on anchor pieces with
- * known pedagogical grades. `value` is on the Rocksmith SongDiffHard scale (about 0..1); `score` = value x 100.
- * Drums have their own model (difficultyModelDrums.js, tools/difficulty/train_drums.py: Songsterr's track
- * difficulty and the official Rock Band drum tier); their `value` is the share of the training parts the part is
+ * The model (difficultyModel.js) is trained on parts of known difficulty (tools/difficulty/train.py), piano on anchor
+ * pieces with known pedagogical grades. `value` is about 0..1;
+ * `score` = value x 100. Drums have their own model (difficultyModelDrums.js), trained the same
+ * way (tools/difficulty/train_drums.py); their `value` is the share of the training parts the part is
  * harder than (0..1). Criteria and validation: docs/reference/difficulty-estimation.md.
  *
- * Relative imports only, so the module stays importable from plain Node (tools/).
+ * Relative imports only, so the module stays importable from plain Node.
  */
 import { computeDifficultyFeatures } from './DifficultyFeatures.js';
 import STRING_AND_PIANO_MODEL from './difficultyModel.js';
 import DRUMS_DIFFICULTY_MODEL from './difficultyModelDrums.js';
 
-/** Every kind's model: guitar / bass / piano from train.py, drums from train_drums.py. */
+/** Every kind's model. */
 const DIFFICULTY_MODEL = {
   ...STRING_AND_PIANO_MODEL,
   models: { ...STRING_AND_PIANO_MODEL.models, drums: DRUMS_DIFFICULTY_MODEL.model },
 };
 
-/** The levels 0-4 in English, for the CLI tools; the editor shows them through its messages (editPart). */
+/** The levels 0-4 in English, for Node scripts; the editor shows them through its messages (editPart). */
 export const DIFFICULTY_LEVEL_NAMES = ['Very Easy', 'Easy', 'Medium', 'Hard', 'Expert'];
 
 /** Standardized features are clamped to this many standard deviations (one odd part must not dominate). */
@@ -114,8 +113,8 @@ export function estimateDifficulty({ notes, beats = [], kind }, model = DIFFICUL
 }
 
 /**
- * Level (0-4) to preselect as `difficulty` for a freshly imported part. Returns 0 (the old default)
- * when the part is too short to rate, its kind has no model (drums) or the estimate throws: an import
+ * Level (0-4) to preselect as `difficulty` for a freshly imported part. Returns 0
+ * when the part is too short to rate, its kind has no model or the estimate throws: an import
  * must never fail because of it.
  *
  * @param {{ type: number, notes: Array<object>, beats?: Array<object> }} part - manifest type, notes.json groups, `_beats`

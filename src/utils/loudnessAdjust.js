@@ -1,10 +1,10 @@
 /**
- * A part's hand adjustment of the game's leveling target (owner 2026-11-11, formats/sngzip.md § loudnessAdjust).
+ * A part's hand adjustment of the game's leveling target (owner 2026-11-11, docs/formats/sngzip.md § loudnessAdjust).
  *
  * The game levels the player's instrument to a target loudness (one level per preset zone plus the presence
- * offset, game ADR 0029 / 0030). Three values of the part change that target:
+ * offset). Three values of the part change that target:
  *   - `offsetDb`: added to it (the curve drawn higher or lower by as much);
- *   - `manual` + `manualLufs`: a constant level of the owner's choice (a second line on the graph);
+ *   - `manual` + `manualLufs`: a constant level the author picks (a second line on the graph);
  *   - `manualMix` (0..1): how much of the constant level is taken while `manual` is on.
  * Target = (1 − m) · (game target + offsetDb) + m · manualLufs, m = manual ? manualMix : 0.
  *

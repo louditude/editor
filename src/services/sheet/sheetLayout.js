@@ -8,7 +8,7 @@
  * group's `originalTime` (the time before audio sync) and a note to its head by
  * string + fret (by pitch for piano parts without strings and for drum hits, whose
  * `pitch` is the hit's GM key, the note's `midi`): `attachSheetLayout` here (editor
- * cursor, tool reports), `FSheetLayout` in the game.
+ * cursor, tests); the game does the same.
  *
  *  - beat: `time` (score seconds), `row` (staff system, 0 = top), `x` (play
  *    position, where the cursor stands), `top` / `height` (the staff lines of its
@@ -159,7 +159,7 @@ function matchesByPitch(instrumentType) {
 
 /**
  * A piano part's score tracks in staff order, the highest on top like a grand staff, whatever their order
- * in the score and however they are named (Songsterr keeps the left hand first). Other parts stay as given.
+ * in the score and however they are named (some tabs keep the left hand first). Other parts stay as given.
  *
  * @param {object} score
  * @param {number[]} trackIndexes
@@ -215,8 +215,8 @@ export function findBeatBefore(beats, time) {
 
 /**
  * Writes sheet coordinates into note groups (in place): the reference matching
- * (the game's FSheetLayout does the same). Used on copies only — for the editor
- * cursor and the tools' reports; notes{i}.json is not saved with them.
+ * (the game does the same). Used on copies only — for the editor
+ * cursor and the tests; notes{i}.json is not saved with them.
  *
  * @param {Array<object>} groups - notesN.json groups (`notes` or `notesOriginal`)
  * @param {{ beats: Array<object> }} layout - buildSheetLayout result / sheet{i}.json
@@ -252,7 +252,7 @@ export function attachSheetLayout(groups, layout, instrumentType) {
       let match = null;
       if (exact) {
         const candidates = exact.notes.filter((_, i) => !used.has(i));
-        // Piano parts stored as stringed tracks (Songsterr) still carry string + fret.
+        // Piano parts stored as stringed tracks still carry string + fret.
         const byStringFret = !byPitch || (note.string > 0 && candidates.some((c) => c.string > 0));
         const pick = byStringFret
           ? candidates.find((c) => c.string === note.string && c.fret === note.fret)

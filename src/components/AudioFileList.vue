@@ -1,6 +1,6 @@
 <template>
   <!-- Audio files of a song: a drop area, Choose, and one row per file (name, file, length, remove; drag to reorder).
-       New song and the importers' windows. docs/flows/new-song.md, docs/architecture/importers.md -->
+       New song and the importers' windows. See docs/flows/new-song.md, docs/architecture/importers.md -->
   <div class="audio-files">
     <div
       class="audio-files__drop"

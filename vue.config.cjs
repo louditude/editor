@@ -12,19 +12,18 @@ const isFullProdBuild =
 // `process.env.VUE_APP_EDITION === "full"` to a constant and ships what only Full has to the Light site.
 process.env.VUE_APP_EDITION = process.env.VUE_APP_EDITION || 'light'
 
-// Shown in the window title; scripts/publish-editor.mjs passes the version it publishes.
+// Shown in the window title; EDITOR_VERSION overrides the package.json version.
 process.env.VUE_APP_VERSION = process.env.EDITOR_VERSION || require('./package.json').version
 
 module.exports = defineConfig({
   transpileDependencies: true,
 
-  // Not a worker per core: on a 28-core PC with Unreal open, the build ran Windows out of memory.
+  // Not a worker per core: on a computer with many cores the build ran out of memory.
   parallel: 4,
 
   publicPath: isFullProdBuild ? './' : (process.env.EDITOR_PUBLIC_PATH || '/'),
 
-  // No .map files next to the published builds (the Light site served the whole source, and every
-  // Full app pack carried megabytes of them).
+  // No .map files next to the published builds.
   productionSourceMap: false,
 
   pluginOptions: {

@@ -4,8 +4,7 @@
  * electron-builder 25 cannot ad-hoc sign (identity "-" is looked up in the keychain), and its
  * universal merge leaves the main executable unsigned, which Apple silicon refuses to run. So:
  * build the app, `codesign --sign -` it, then make the DMG from that app (`--prepackaged`).
- * Run on a Mac with the app pack staged in .pack/app-pack (`npm run electron:pack:mac` stages it;
- * scripts/publish-editor.mjs sends a staged pack to MacBook Pro 2019 and runs only this).
+ * Run on a Mac with the app pack staged in .pack/app-pack (`npm run electron:pack:mac` stages it).
  * EDITOR_VERSION overrides the package.json version. Docs: docs/architecture/updates.md.
  */
 import { execFileSync } from 'node:child_process';
@@ -34,7 +33,7 @@ if (!fs.existsSync(ffmpeg)) {
   console.error('pack-mac: no bundled FFmpeg (third-party/ffmpeg/build-ffmpeg.sh)');
   process.exit(1);
 }
-// The publish tar comes from Windows, which keeps no executable bit.
+// A checkout made on Windows keeps no executable bit.
 fs.chmodSync(ffmpeg, 0o755);
 
 fs.rmSync(out, { recursive: true, force: true });

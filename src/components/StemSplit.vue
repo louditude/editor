@@ -130,7 +130,7 @@ import { errorText } from "@/i18n/errors";
 import { formatNumber } from "@/i18n";
 
 // torch ("not enough memory", "CUDA out of memory"), ffmpeg ("Cannot allocate memory"), Python (MemoryError)
-// and Windows' silent crash (0xC0000005, exit code 3221225477): seen 2026-10-29 with ~6 GB of memory free.
+// and Windows' silent crash (0xC0000005, exit code 3221225477): seen with ~6 GB of memory free.
 const LOW_MEMORY_ERROR = /memory|allocat|0xC0000005|3221225477|-1073741819/i;
 
 /** "mp3" / "ogg" / "wav" of a track's file (its name, else its type): the job's input file name. */
@@ -152,7 +152,7 @@ const INSTALL_STEPS = ["starting", "installer", "python", "engine", "verify", "b
  * Stem split of the current project's mix (Full edition): engine setup on first use, speed probe,
  * model choice when the best quality would take long, then the split in the background. The
  * stems replace the "Full song" track when they are ready (src/services/StemApplyService.js).
- * Flow and texts: docs/architecture/stem-engine.md.
+ * See docs/architecture/stem-engine.md.
  */
 export default {
   components: { TabularText },
@@ -324,7 +324,7 @@ export default {
     },
     /**
      * "about 2 h 30 min", "about 15 min", "under a minute" in the editor's language. src/stemEngine/choice.js
-     * formatDuration is the CLI's English copy (it also runs in Node, without a translator).
+     * formatDuration is the English copy for Node, which has no translator.
      */
     durationText(seconds) {
       if (!Number.isFinite(seconds) || seconds < 60) return this.$t("stems.duration.underMinute");

@@ -1,5 +1,5 @@
 /**
- * Drum parts: which kit piece an alphaTab percussion note hits (formats/notes-json.md, "Drum hits").
+ * Drum parts: which kit piece an alphaTab percussion note hits (docs/formats/notes-json.md § Drum hits).
  *
  * alphaTab gives a percussion note an articulation index (`note.percussionArticulation`) into
  * `track.percussionArticulations`, or, past that list, a Guitar Pro articulation id. The id is a

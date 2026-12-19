@@ -2,7 +2,8 @@
   "importers": {
     "title": "Title of the Import window (installed importers and adding one), in capitals. Noun or verb, as on the start page card.",
     "none": "Shown in the empty Import window. An importer = a small add-on, made by anyone, that opens another song format. Where the language has no good noun, \"import plugin\".",
-    "noneFor": "After dropping a file no installed importer opens. {extension} = \".abc\". The catalogue = the Plugin catalogue link below.",
+    "noneFor": "After dropping a file no installed importer opens. {extension} = \".abc\".",
+    "lookInCatalogue": "Follows noneFor. The catalogue = the Plugin catalogue link below.",
     "dropFile": "Text of an import tile without its own description. {extensions} = \".abc / .txt\".",
     "version": "Under an installed importer: its version and its author's name.",
     "update": "Small button on an installed importer. {version} = \"1.2.0\".",

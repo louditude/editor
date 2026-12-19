@@ -1,6 +1,6 @@
 <template>
-  <!-- A folding section: technical settings most songs never need (owner, 2026-10-29), a part's presets
-       (2026-11-18). v-show keeps the content mounted, so canvases inside stay drawable while it is closed. -->
+  <!-- A folding section: technical settings most songs never need (owner, 2026-10-29), a part's presets.
+       v-show keeps the content mounted, so canvases inside stay drawable while it is closed. -->
   <div class="advanced">
     <button type="button" class="advanced__toggle" :aria-expanded="open" @click="open = !open">
       <v-icon :icon="open ? 'mdi-chevron-down' : 'mdi-chevron-right'" size="18"></v-icon>

@@ -1,7 +1,7 @@
 /**
  * Node side of the sheet render: alphaTab's `skia` engine through alphaSkia
- * (devDependencies `@coderline/alphaskia` + the platform package). Used by the
- * CLI tools (tools/sheet-render, the Songsterr import), never by the editor UI.
+ * (devDependencies `@coderline/alphaskia` + the platform package). Used by
+ * Node scripts and tests, never by the editor UI.
  */
 import fs from 'node:fs';
 import path from 'node:path';

@@ -2,8 +2,7 @@ import { createOggEncoder } from "wasm-media-encoders";
 
 /**
  * Audio stems are saved into the .sngzip as Ogg Vorbis (`audio{i}.ogg`). The game plays Ogg Vorbis stems as they
- * are; MP3 stems it had to re-encode to Vorbis at every song start, which loaded every CPU core for seconds and froze
- * the machine (game T-133). See docs/formats/sngzip.md.
+ * are; MP3 stems it has to re-encode to Vorbis at every song start, which is slow (game T-133). See docs/formats/sngzip.md.
  */
 
 // libvorbis VBR quality: 6 is about 192 kbps for stereo, transparent for mixed stems

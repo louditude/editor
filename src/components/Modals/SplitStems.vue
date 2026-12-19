@@ -1,7 +1,7 @@
 <template>
   <!--
     "Split" on the active audio lane (owner 2026-12-06): any track, two ways. By the stem model (the stems the track does
-    not have give their sound to another one) or by the notes of the picked parts. docs/architecture/stem-engine.md
+    not have give their sound to another one) or by the notes of the picked parts. See docs/architecture/stem-engine.md
   -->
   <v-dialog :model-value="visible" max-width="620px" @update:model-value="(open) => !open && $emit('close')">
     <v-card>

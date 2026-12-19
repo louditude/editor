@@ -3,9 +3,8 @@
  * plays the song: each sound is scheduled ahead on the Web Audio clock, at the context time that is
  * heard together with its song time.
  *
- * Before 2026-10-23 a 30 ms timer played a note once the song had passed it: every click and hit came
- * 0–30 ms late (more when the page was busy), different for each one, so they flammed against the
- * recording while the waveform showed them on the beat.
+ * Not a timer that plays a note once the song has passed it: every click and hit would come 0–30 ms late
+ * (more when the page is busy), different for each one, and flam against the recording.
  *
  * Used by src/composables/useMetronome.js and src/composables/usePiano.js; driven by
  * AppContent.initWatchLoop with the element's current time.

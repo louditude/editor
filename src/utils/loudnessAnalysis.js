@@ -2,8 +2,7 @@
 //
 // Produces a smoothed short-term loudness contour (LUFS over time) for one or more
 // audio tracks. The game samples this curve by playback time and drives the player's
-// instrument loudness toward it. See CONVERTER_TARGET_LOUDNESS.md /
-// LOUDNESS_CALIBRATION_PROPOSAL.md in the UE project.
+// instrument loudness toward it.
 //
 // - Multiple blobs are summed (mixed) before measuring => combined loudness.
 // - Curve is a section-level contour (3 s window), NOT per-note.

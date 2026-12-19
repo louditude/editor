@@ -4,14 +4,14 @@
  *
  * - Two sync points stay `MIN_SYNC_POINT_GAP_SECONDS` apart. A point dropped on its neighbour squeezed every note,
  *   beat, lyric, light and preset switch between the two onto one time, and there is no undo; the imports' automatic
- *   sync (`src/services/psarc-sync-points.js`) keeps the same gap.
+ *   sync (`src/services/fit-to-recording.js`) keeps the same gap.
  * - The first point (no neighbour before it) shifts everything before it: dragged left, it stops where the earliest
  *   note or score-timed lyric reaches 0:00 (owner, 2026-11-20). The beat grid does not hold it: empty lead-in bars of
- *   the score may go before 0:00 (owner, 2026-11-20: "the first bar can be moved out"); the game counts in to the
+ *   the score may go before 0:00 (owner, 2026-11-20); the game counts in to the
  *   first bar that starts at 0:00 or holds a note and leaves the bars before it out. Items already before 0:00 from
  *   older edits are not squeezed or moved; the save counts the notes and syllables among them (`beforeZeroWarnings`).
  *
- * Relative and dependency-free: tests/sync-point-limits.js and tools/psarc-verify run it in plain Node.
+ * Relative and dependency-free: tests/sync-point-limits.js runs it in plain Node.
  */
 import { t } from "../i18n/t.js";
 
@@ -114,8 +114,8 @@ export function syncPointDrop(dropped, { oldStart, left = null, right = null, ea
 
 /**
  * Notes, beats and lyric syllables (any timing) before 0:00. `total` counts the notes and syllables only, which the
- * game would play before the audio starts; beats before 0:00 are the score's empty lead-in bars, allowed since
- * 2026-11-20 (the game leaves those bars out), so they are counted but not warned about.
+ * game would play before the audio starts; beats before 0:00 are the score's empty lead-in bars, which are allowed
+ * (the game leaves those bars out), so they are counted but not warned about.
  *
  * @param {{ instruments?: object[], beats?: Array<{ data: number[] }>, lyrics?: { tracks: object[] } }} song
  * @returns {{ notes: number, beats: number, syllables: number, total: number }}

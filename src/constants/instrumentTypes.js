@@ -1,6 +1,5 @@
 /**
- * Manifest `instruments[].type` codes (formats/sngzip.md). The game maps them to its
- * own `EInstrumentType` in `FSongDataParser` (integration/game-contract.md).
+ * Manifest `instruments[].type` codes, as the game reads them (docs/integration/game-contract.md).
  */
 export const INSTRUMENT_TYPE = Object.freeze({
   PIANO: 0,
@@ -18,8 +17,7 @@ export const INSTRUMENT_TYPE_NAME = Object.freeze({
 });
 
 /**
- * Part colour per type: the game's instrument colours. A copy of `FMusicThemeInstrumentColors` and
- * `FMusicThemePalette` (`Source/Louditude/Public/UI/MusicUI/MusicUITheme.h` in the game repo); change both together.
+ * Part colour per type: the game's instrument colours.
  */
 const INSTRUMENT_COLOR = Object.freeze({
   [INSTRUMENT_TYPE.PIANO]: '#820082',
@@ -28,7 +26,7 @@ const INSTRUMENT_COLOR = Object.freeze({
   [INSTRUMENT_TYPE.DRUMS]: '#cf0031',
 });
 
-/** The game's colour for an instrument type not set (`Instruments.Unknown`). */
+/** The game's colour for an instrument type not set. */
 const UNKNOWN_INSTRUMENT_COLOR = '#717171';
 
 /** The colour of a part of this type, as `#rrggbb`. */
@@ -44,8 +42,7 @@ export function isStringInstrumentType(type) {
 /**
  * Types the game levels to the song: their sound comes through an audio input with the game's effect chain, so
  * the part's `loudnessCurve` and `loudnessAdjust` mean something. Keys (a MIDI synth) and drums (a microphone with
- * no monitor, or a MIDI kit) never reach the game's leveling (`SessionAllowsLoudnessAutoLevel`), so their parts
- * carry neither.
+ * no monitor, or a MIDI kit) never reach the game's leveling, so their parts carry neither.
  */
 export function isLeveledInstrumentType(type) {
   return isStringInstrumentType(type);

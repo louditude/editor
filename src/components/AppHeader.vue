@@ -1,6 +1,6 @@
 <template>
   <header class="app-header" :class="{ 'is-compact': compact }">
-    <!-- The version tells which build a friend is running (also in the window / tab title, App.vue). -->
+    <!-- The version tells which build is running (also in the window / tab title, App.vue). -->
     <div class="app-header__brand">
       <img class="app-header__icon" :src="iconUrl" alt="" />
       <span class="lt-display app-header__logo">Louditude</span>
@@ -31,7 +31,7 @@
         <v-btn color="primary" prepend-icon="mdi-content-save" class="ml-2" @click="saveProject">{{ $t("header.save") }}</v-btn>
       </template>
       <LanguageMenu />
-      <!-- The Light editor lives on editor.louditude.com: "/" was the editor itself, not the site. -->
+      <!-- The full address: the Light editor lives on editor.louditude.com, where "/" is the editor itself. -->
       <v-btn v-if="!showDebugTools" variant="text" icon="mdi-web" title="louditude.com" href="https://louditude.com"></v-btn>
       <v-menu v-if="showDebugTools">
         <template #activator="{ props }">

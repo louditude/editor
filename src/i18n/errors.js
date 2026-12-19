@@ -1,7 +1,7 @@
 /**
  * Coded errors → the editor's language (docs/architecture/localization.md).
  *
- * Code that also runs in Node (Electron main, the CLIs, the importers: src/stemEngine, src/audioTools) has no
+ * Code that also runs in Node (Electron main, scripts, the importers: src/stemEngine, src/audioTools) has no
  * translator. Where its error can reach the screen it carries a code and named values instead:
  * `Object.assign(new Error("English for logs"), { code: "ytDlp.httpError", params: { status } })`, and over IPC the
  * main process returns `{ ok: false, code, params, error }` (electron/link-audio.cjs, stem-engine-ipc.cjs).

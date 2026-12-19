@@ -1,7 +1,7 @@
 // Integrated loudness per preset (ITU-R BS.1770-4 gating) and the shared K-weighting filter.
 //
 // Pure module: no Web Audio, no DOM, no Vue. Used by the editor save (src/services/PresetLoudnessService.js),
-// the loudness curve (src/utils/loudnessAnalysis.js) and tools/preset-loudness-refresh (Node).
+// the loudness curve (src/utils/loudnessAnalysis.js) and Node scripts.
 //
 // The game levels the player's guitar to ONE loudness per preset per song (owner decision 2026-10-03):
 // `instruments[].presets[].loudness` is the integrated loudness of the instrument's loudness source audio
@@ -62,8 +62,7 @@ const roundTo01 = (value) => Math.round(value * 100) / 100;
  * Audio ids the preset loudness is measured on: the instrument's own linked audio (`audioIds`, the stems it
  * mutes). Empty when there is no stem: an instrument without linked audio has a curve made from audio track 0
  * (the mix) shifted to -14 LUFS (`generateInstrumentLoudnessCurve`), which says nothing about its level.
- * `loudnessCurveSource` is not used: it goes stale when a stem split or a deleted track moves the audio (after a
- * split it pointed at track 0, the Drums stem).
+ * `loudnessCurveSource` is not used: it goes stale when a stem split or a deleted track moves the audio.
  * @param {{ audioIds?: unknown, audioId?: unknown }} instrument  store or manifest object
  * @returns {number[]}
  */
@@ -174,7 +173,7 @@ export function computePresetLoudness(monoSamples, presets, { kWeighted = false,
   });
 }
 
-/** Per-zone loudness of each preset (diagnostics for tools): `[{ start, end, loudness|null }]` per preset. */
+/** Per-zone loudness of each preset (for tests and diagnostics): `[{ start, end, loudness|null }]` per preset. */
 export function computePresetZoneLoudness(kWeighted, presets, sampleRate = LOUDNESS_SAMPLE_RATE) {
   return buildPresetZones(presets, kWeighted.length / sampleRate).map((presetZones) => presetZones.map(({ start, end }) => {
     const loudness = gatedLoudness(zoneBlockMeanSquares(kWeighted, start, end, sampleRate));

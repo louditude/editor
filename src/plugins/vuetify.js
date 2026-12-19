@@ -10,7 +10,7 @@ import { currentLanguage, onLanguageChange } from '@/i18n'
 
 /**
  * The game's look (docs/architecture/ui-theme.md): dark, the piano's paint as the accent (buttons get the
- * paint gradient in styles/louditude.css), surfaces as the VST's units.
+ * paint gradient in styles/louditude.css), dark surfaces.
  */
 const louditude = {
   dark: true,

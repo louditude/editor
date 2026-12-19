@@ -129,7 +129,7 @@ export class ScoreService {
   /**
    * Renders the sheet pages of score tracks (tablature for string instruments,
    * notation for piano: applySheetStaffDisplay) and their layout (`sheet{i}.json`,
-   * matched to the groups by score time: architecture/sheet-render.md).
+   * matched to the groups by score time, docs/architecture/sheet-render.md).
    *
    * @param {object} score - alphaTab score
    * @param {number[]} trackIndexes - indices into score.tracks, in display order
@@ -166,7 +166,7 @@ export class ScoreService {
    * @param {number[]} trackIDs - score track indices, in display order
    * @param {number} instrumentType - 0 = Piano, 1 = Guitar, 2 = Bass
    * @param {{ trackHands?: Array<string|null>, sheetLyrics?: Array<object>|null }} [options] - `trackHands`: the hand
-   *   the author picked per track ("R" / "L" / null, same order as `trackIDs`; the Songsterr import); without it the
+   *   the author picked per track ("R" / "L" / null, same order as `trackIDs`; an importer's window); without it the
    *   hands come from the track names, else the tracks' pitch (assignTrackHands). `sheetLyrics`: drawn on the sheet
    *   (renderSheet)
    * @returns {Promise<object>} notes, sheets, sheetLayout, scoreTracks, tuning, capo, measures, beats

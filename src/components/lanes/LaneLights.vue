@@ -29,8 +29,9 @@
 /**
  * One light channel's lane (docs/flows/lighting-authoring.md): the light the channel's lamps will give, drawn per
  * pixel with the game's maths (src/utils/lights.js), and its blocks on top. Drag in a gap = a new block, drag a block
- * = move, drag its edges = resize (between two blocks that touch, both), double click = split there, click = pick (Shift adds). Edges and moves snap to the
- * beats and to the other blocks; Alt turns the snap off. Changes go out as `change` on release.
+ * = move, drag its edges = resize (between two blocks that touch, both), double
+ * click = split there, click = pick (Shift adds). Edges and moves snap to the beats and to the other blocks; Alt turns
+ * the snap off. Changes go out as `change` on release.
  */
 import { prepareLaneCanvas, hasWindow, observeLaneSize } from "@/components/lanes/laneCanvas";
 import {

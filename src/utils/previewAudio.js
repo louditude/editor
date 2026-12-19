@@ -9,7 +9,7 @@ const FADE_DURATION_SECONDS = 1;
 const TARGET_PEAK_DB = -3;
 
 // Missing fade-in if early RMS is already a large share of the early peak RMS.
-// Measured on Auto Pilot (~0.68, no fade) vs Crying Lightning (~0.019, has fade).
+// Measured: about 0.68 on a preview without a fade, about 0.019 on one with it.
 const FADE_IN_DETECT_WINDOW_SEC = 0.1;
 const FADE_IN_DETECT_SCAN_SEC = 2.0;
 const FADE_IN_DETECT_HOP_SEC = 0.05;
@@ -186,7 +186,7 @@ export function normalizeChannelsToPeakDb(channels, targetPeakDb = TARGET_PEAK_D
  * @param {number} sampleRate
  * @param {{ forceFadeIn?: boolean, detectFadeIn?: boolean }} [options]
  *   - forceFadeIn: always apply fade-in (editor generation)
- *   - detectFadeIn: apply fade-in only when detectMissingFadeIn is true (PSARC / batch)
+ *   - detectFadeIn: apply fade-in only when detectMissingFadeIn is true (imports)
  * Fade-out and -3 dB peak normalize are always applied.
  */
 export function processPreviewChannels(channels, sampleRate, options = {}) {

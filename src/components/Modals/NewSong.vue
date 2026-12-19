@@ -1,6 +1,6 @@
 <template>
   <!-- New song for beginners (game T-310, ADR 0084): what audio you have → the files → title, artist and cover.
-       docs/flows/new-song.md -->
+       See docs/flows/new-song.md -->
   <v-dialog :model-value="visible" max-width="760px" persistent @update:model-value="(open) => !open && cancel()">
     <v-card class="new-song">
       <v-card-title>{{ stepTitle }}</v-card-title>

@@ -690,7 +690,7 @@ export const projectStore =
                             // The part's note speed on the game's 3D highway (game ADR 0121); left out at 100 %.
                             ...serializeNoteSpeed(instrument.noteSpeed),
                             presets: clonePresetList(instrument.presets),
-                            // Editor-only: score tracks the part was made from (tools/sheet-render re-renders from them).
+                            // Editor-only: score tracks the part was made from (tools/sheet-render).
                             ...(Array.isArray(instrument.scoreTracks) && instrument.scoreTracks.length
                                 ? { scoreTracks: instrument.scoreTracks.slice() } : {}),
                             // Editor-only: the song checklist's "Check the parts" and "Which part plays over which track".
@@ -719,8 +719,7 @@ export const projectStore =
             applyProjectObject: async function (content) {
                 this.clear();
                 // Nothing selected while loading. The track / part list fills in step by step and can be clicked
-                // before the files are in: that pick is kept (it was reset when loading ended, leaving the main
-                // area empty) and reloaded below.
+                // before the files are in: that pick is kept and reloaded below.
                 this.activeAudioID = -1;
                 this.activeInstrumentID = -1;
                 const settingsData = await content.files["manifest.json"].async("string");
@@ -737,7 +736,7 @@ export const projectStore =
                     this._audios.push({description:value,file:null});
                 });
                 for (let i = 0; i < this._audios.length; i++) {
-                    // Ogg Vorbis since 2026-09-29, MP3 in older projects
+                    // Ogg Vorbis, MP3 in older projects
                     const filename = ["audio"+i+".ogg", "audio"+i+".mp3"].find((name) => content.files[name]);
                     if(filename) {
                         const audioBlob = await content.files[filename].async("blob");
@@ -749,7 +748,7 @@ export const projectStore =
                 // instrument tracks
                 for (let i = 0; i < zipManifest.instruments.length; i++) {
                     // A part whose notes file is missing still opens (empty, a warning): one broken entry
-                    // used to make the whole package impossible to open.
+                    // must not make the whole package impossible to open.
                     const notesFile = content.files["notes"+i+".json"];
                     let trackJson = {};
                     if (notesFile) {
@@ -783,7 +782,7 @@ export const projectStore =
                         audioLinked: value.audioLinked === true,
                     });
                     let pushedIndex = this._instruments.length - 1;
-                    // Sheet layout v2 (architecture/sheet-render.md)
+                    // Sheet layout v2 (docs/architecture/sheet-render.md)
                     if (content.files["sheet" + i + ".json"]) {
                         try {
                             this._instruments[pushedIndex].sheetLayout = JSON.parse(await content.files["sheet" + i + ".json"].async("string"));
@@ -838,21 +837,6 @@ export const projectStore =
                 if (this.activeAudioID > -1) {
                     this.audioRevision++;
                 }
-/*
-
-                if(content.files["cover.png"]) {
-                    const coverBlob = await content.files["cover.png"].async("blob");
-                    projectStore.coverImage = new File([coverBlob], content.files["cover.png"].name);
-                } else {
-                    projectStore.coverImage = null;
-                }
-                if(projectStore.manifest.audios.length) {
-                    projectStore.activeAudio = 0;
-                }
-                if(projectStore.manifest.instruments.length) {
-                    projectStore.activeInstrument = 0;
-                }*/
-
                 console.log(this);
             },
             clear: function() {
@@ -920,26 +904,3 @@ export const projectStore =
                 "6-String Bass Standard": [48, 43, 38, 33, 28, 23],
             }
         })
-
-
-    /*reactive({
-    manifest: {
-        meta: {
-
-        },
-        audios: [],
-        instruments: [],
-        version: 1
-    },
-    audioFiles: [], // Array of File objects
-    musicXmlFiles: [], // Array of File objects
-    coverImage: null, // Cover image file
-    sheets:  [],
-    notes: [],
-    activeAudio: -1,
-    activeInstrument: -1,
-    waveform: null, // Waveform
-    regions: null, // Waveform regions
-    watchLoop: null, // Waveform watchLoop
-    syncPoints: [],
-})*/;

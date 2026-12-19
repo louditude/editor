@@ -780,7 +780,7 @@ export default {
     },
     /**
      * A keys preset or a guitar / bass template picked in the preset editor: the preset takes its name when it had a
-     * default or a template's name, and the template link an imported part carries (tools/preset-refresh); keys
+     * default or a template's name, and the template link an imported part carries; keys
      * Custom drops the link.
      */
     onTemplatePreset(preset, picked) {
@@ -912,7 +912,7 @@ export default {
         const name = typeof preset?.name === "string" && preset.name.trim() ? preset.name.trim() : `Preset ${index + 1}`;
         const code = typeof preset?.code === "string" ? preset.code : "";
         // Fields this dialog does not edit (the template link `template*`, `loudness`) go back unchanged
-        // on Save: dropped, tools/preset-refresh could no longer update the preset from its template.
+        // on Save: without them the preset loses its template (tools/preset-refresh).
         // eslint-disable-next-line no-unused-vars
         const { name: _name, timestamps: _timestamps, code: _code, ...kept } = preset && typeof preset === "object" ? preset : {};
         return {

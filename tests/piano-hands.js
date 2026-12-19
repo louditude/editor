@@ -94,7 +94,7 @@ assert.equal(handFromTrackName('Flute'), null, 'lh inside a word is not the left
   assert.equal(hands(high), '--');
 }
 
-// Hands chosen in the Songsterr import (2026-11-12): the choice wins over the track names, "no hand" leaves the
+// Hands chosen in an importer's window: the choice wins over the track names, "no hand" leaves the
 // track's notes without a hand, and finalizeHands keeps hands only when both are there
 {
   const right = [group(0, 40, 45)]; // low notes, but chosen as the right hand

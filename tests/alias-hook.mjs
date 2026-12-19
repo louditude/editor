@@ -7,7 +7,7 @@ const srcRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 's
 export async function resolve(specifier, context, nextResolve) {
   if (specifier.startsWith('@/')) {
     const rel = specifier.slice(2);
-    // "@/foo" -> src/foo.js; keep an explicit extension ("@/../docs/x.json")
+    // "@/foo" -> src/foo.js; keep an explicit extension ("@/data/x.json")
     const candidate = path.join(srcRoot, path.extname(rel) ? rel : `${rel}.js`);
     return nextResolve(pathToFileURL(candidate).href, context);
   }

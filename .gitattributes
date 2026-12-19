@@ -6,7 +6,7 @@ demucs-sidecar/locks/*.txt text eol=lf
 third-party/ffmpeg/darwin-universal/ffmpeg binary
 third-party/ffmpeg/win32-x64/ffmpeg.exe binary
 
-# Built on Linux: third-party/ffmpeg/build-ffmpeg-linux.sh (the game repo's tools/linux-build/build.sh ffmpeg)
+# Built on Linux: third-party/ffmpeg/build-ffmpeg-linux.sh
 third-party/ffmpeg/linux-x64/ffmpeg binary
 # Run by bash in WSL or on Linux: a CR would break them
 *.sh text eol=lf

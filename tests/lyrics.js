@@ -1,12 +1,8 @@
 /**
- * Lyrics model tests (services/LyricsService.js, services/psarc-lyrics.js).
- * Usage: node --import ./tests/alias-register.mjs tests/lyrics.js [path/to/song_p.psarc ...]
- * With PSARC paths it also reads their vocals and prints a short summary.
+ * Lyrics model tests (services/LyricsService.js).
+ * Usage: node --import ./tests/alias-register.mjs tests/lyrics.js
  */
-import fs from 'node:fs';
-import path from 'node:path';
 import {
-  lyricsFromRocksmithVocals,
   groupSyllablesIntoLines,
   applyLineEditText,
   mergeLineWithNext,
@@ -24,8 +20,6 @@ import {
   lineEndTime,
   LYRICS_TIMING_SCORE,
 } from '../src/services/LyricsService.js';
-import { readPsarcLyricsTracks } from '../src/services/psarc-lyrics.js';
-import { readPsarc } from '../src/psarc/psarc.js';
 import { ScoreDataExtractor } from '../src/services/ScoreDataExtractor.js';
 import * as at from '@coderline/alphatab';
 import { listScoreLyricsSources, lyricsFromScoreTrack } from '../src/services/LyricsService.js';
@@ -38,41 +32,18 @@ function near(a, b, eps = 1e-6) {
   return Math.abs(a - b) <= eps;
 }
 
-function testRocksmith() {
-  const vocals = [
-    { Time: 1.0, Length: 0.2, Note: 72, Lyrics: 'Shake-' },
-    { Time: 1.5, Length: 0.2, Note: 72, Lyrics: 'down+' },
-    { Time: 3.0, Length: 0.5, Note: 72, Lyrics: 'Cool ' },
-    { Time: 3.6, Length: 0.5, Note: 254, Lyrics: 'kids+' },
-  ];
-  const track = lyricsFromRocksmithVocals(vocals, { name: 'Vocals', timeOffset: -0.5 });
-  assert(track.lines.length === 2, 'RS: `+` must end lines');
-  assert(lineDisplayText(track.lines[0]) === 'Shakedown', 'RS: `-` must join syllables');
-  assert(lineDisplayText(track.lines[1]) === 'Cool kids', 'RS: trailing space must be trimmed');
-  assert(near(track.lines[0].syllables[0].time, 0.5), 'RS: time offset must apply');
-  assert(track.lines[0].syllables[0].midi === undefined, 'RS: a single placeholder note must be dropped');
-
-  const melodic = lyricsFromRocksmithVocals([
-    { Time: 0, Length: 0.1, Note: 60, Lyrics: 'a' },
-    { Time: 1, Length: 0.1, Note: 62, Lyrics: 'b' },
-    { Time: 2, Length: 0.1, Note: 254, Lyrics: 'c' },
-  ]);
-  const syl = melodic.lines[0].syllables;
-  assert(syl[0].midi === 60 && syl[1].midi === 62 && syl[2].midi === undefined, 'RS: real melody kept, 254 dropped');
-}
-
 function testLineGrouping() {
   const mk = (text, time, duration, join) => ({ text, time, duration, originalTime: time, originalDuration: duration, ...(join ? { join } : {}) });
   const lines = groupSyllablesIntoLines([
-    mk('Shake', 0, 0.5),
-    mk('down', 0.5, 0.5),
-    mk('Cool', 1.2, 0.3), // 0.2 s rest + capital → new line
-    mk('kids', 1.5, 0.3),
-    mk('nev', 3.0, 0.2, true), // 1.2 s rest → new line
-    mk('er', 3.2, 0.2),
+    mk('Bright', 0, 0.5),
+    mk('red', 0.5, 0.5),
+    mk('Six', 1.2, 0.3), // 0.2 s rest + capital → new line
+    mk('ships', 1.5, 0.3),
+    mk('sail', 3.0, 0.2, true), // 1.2 s rest → new line
+    mk('ing', 3.2, 0.2),
   ]);
   assert(lines.length === 3, `grouping: expected 3 lines, got ${lines.length}`);
-  assert(lineDisplayText(lines[2]) === 'never', 'grouping: joined word');
+  assert(lineDisplayText(lines[2]) === 'sailing', 'grouping: joined word');
 }
 
 function testEditing() {
@@ -138,13 +109,13 @@ function testDisplayLine() {
   assert(findDisplayLineIndex(track, 19) === 1, 'next line shows early');
 }
 
-/** Score path: GP-style lyrics on beats (alphaTex), headless tickCache like tools/psarc-verify. */
+/** Score path: GP-style lyrics on beats (alphaTex), headless tick cache. */
 function testScoreLyrics() {
   const tex = `
 \\tempo 120
 .
 \\track "Lead Vocals"
-\\lyrics "Shake down nine- teen _ Cool kids nev- er"
+\\lyrics "Bright red lan- tern _ Six ships sail- ing"
 :4 C4 D4 E4 F4 | G4 G4 r A4 | B4 C5 {t} C5 D5 | r r r r
 `;
   const settings = new at.Settings();
@@ -164,22 +135,10 @@ function testScoreLyrics() {
   const syl = track.lines.flatMap((l) => l.syllables);
   assert(track.timing === LYRICS_TIMING_SCORE, 'score: score timing');
   assert(syl.length === 8, `score: expected 8 syllables, got ${syl.length}`);
-  assert(syl[2].text === 'nine' && syl[2].join === true, 'score: `-` suffix joins');
+  assert(syl[2].text === 'lan' && syl[2].join === true, 'score: `-` suffix joins');
   assert(near(syl[3].duration, 1.0), 'score: `_` beat extends the previous syllable (melisma)');
   assert(near(syl[7].duration, 1.5), 'score: tied/unsung beats extend the last syllable until the rest');
   assert(syl[0].midi === 60, 'score: pitch from the note');
-}
-
-async function summarizePsarc(file) {
-  const psarc = await readPsarc(new Uint8Array(fs.readFileSync(file)));
-  const key = path.basename(file).replace(/_[pm]\.psarc$/i, '');
-  const vocalsEntry = psarc.entries.find((e) => /bin\/generic\/.*_vocals\.sng$/i.test(e.name));
-  const songKey = vocalsEntry ? vocalsEntry.name.replace(/^.*\/(.+)_vocals\.sng$/i, '$1') : key;
-  const tracks = await readPsarcLyricsTracks(psarc, songKey);
-  assert(tracks.length > 0, `${file}: no lyrics tracks`);
-  tracks.forEach((t) => {
-    console.log(`  ${path.basename(file)} | ${t.name} (${t.lang || '-'}) lines=${t.lines.length} | ${lineDisplayText(t.lines[0])}`);
-  });
 }
 
 function testTypedText() {
@@ -216,15 +175,11 @@ function testTypedText() {
 
 async function run() {
   testTypedText();
-  testRocksmith();
   testLineGrouping();
   testEditing();
   testSyncAndShift();
   testDisplayLine();
   testScoreLyrics();
-  for (const file of process.argv.slice(2)) {
-    await summarizePsarc(file);
-  }
   console.log('lyrics: OK');
 }
 

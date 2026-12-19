@@ -4,7 +4,6 @@ const { contextBridge, ipcRenderer } = require('electron')
 
 /**
  * Minimal, whitelisted IPC surface for the Vue renderer (Full edition).
- * Extend with invoke channels as desktop features land (Demucs, native fs, etc.).
  */
 contextBridge.exposeInMainWorld('musicEditorShell', {
   ping: () => ipcRenderer.invoke('shell:ping'),

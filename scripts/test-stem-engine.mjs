@@ -92,7 +92,7 @@ const chainRefused = await separateSong(sidecarDir, { input, outDir: path.join(w
 if (!chainRefused) fail('move: a chain of moves must be refused');
 console.log(`move guitar=bass: stems ${Object.keys(moved.stems).join(', ')}`);
 
-// A vocal extract (2026-12-06): every stem but Vocals into Other; Other itself never moves.
+// A vocal extract: every stem but Vocals into Other; Other itself never moves.
 const vocals = await separateSong(sidecarDir, {
   input, outDir: path.join(work, 'vocals'), model: STEM_MODEL_FAST, moves: { drums: 'other', bass: 'other', guitar: 'other', piano: 'other' }, ffmpeg,
 });

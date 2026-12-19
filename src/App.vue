@@ -223,7 +223,7 @@ export default {
     },
   },
   mounted() {
-    // The version tells which build a friend is running (desktop window title, browser tab).
+    // The version tells which build is running (desktop window title, browser tab).
     if (process.env.VUE_APP_VERSION) document.title = `Louditude Editor ${process.env.VUE_APP_VERSION}`;
     const handleBeforeUnload = (e) => {
       // Electron (file://): blocking beforeunload often ignores the tab close UX and

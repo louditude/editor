@@ -2,7 +2,7 @@ import Peaks from "peaks.js";
 import WaveformData from "waveform-data";
 import { projectStore } from "@/store/project";
 
-/** Max slider value (1 … SLIDER_MAX). Top quarter was unused zoom; tighter range. */
+/** Highest value of the zoom slider. */
 export const ZOOM_SLIDER_MAX = 450;
 
 let _blobUrl = null;

@@ -32,7 +32,7 @@
           :title="$t('transport.addSyncHint')"
           @click="placeSyncPoint"
         >{{ $t("transport.addSync") }}</v-btn>
-        <!-- Trim the end at the cursor (owner 2026-11-13); the dialog says what goes. docs/flows/trim-end.md -->
+        <!-- Trim the end at the cursor (owner 2026-11-13); the dialog says what goes. See docs/flows/trim-end.md -->
         <v-btn
           variant="outlined"
           size="small"
@@ -479,7 +479,7 @@ export default /** @type {any} */ (defineComponent({
           title: audio.description || this.$t("lanes.trackFallback", { n: index + 1 }),
           file: audio.file,
           active: index === this.selectedAudio,
-          // Split, into stems or by notes, of any track (owner 2026-12-06; before: stems only for a song's single track):
+          // Split, into stems or by notes, of any track (owner 2026-12-06):
           // stem engine, Full; Light shows the Full-only dialog. Merge: both editions.
           splittable: index === this.selectedAudio && this.stemSplitShown && audio.file instanceof Blob,
           mergeable: index === this.selectedAudio && audios.length >= 2 && audios.every((item) => item.file instanceof Blob),
@@ -799,7 +799,7 @@ export default /** @type {any} */ (defineComponent({
     updateCursorPosition: function () {
       let position = this.piano.getCursorPosition();
       if(position) {
-        // Sheet v2: the cursor comes from sheet{i}.json by score time (architecture/sheet-render.md)
+        // Sheet v2: the cursor comes from sheet{i}.json by score time (docs/architecture/sheet-render.md)
         const beat = this.sheetLayoutBeats
           ? findBeatBefore(this.sheetLayoutBeats, Number(position.originalTime ?? position.time))
           : null;
@@ -892,7 +892,7 @@ export default /** @type {any} */ (defineComponent({
         }
       });
 
-      // T-355 (docs/flows/sync-points.md § Limits): a gap to each neighbour; the first point shifts everything
+      // Limits (T-355, docs/flows/sync-points.md § Limits): a gap to each neighbour; the first point shifts everything
       // before it, so dragged left it stops where the earliest note or lyric reaches 0:00 (the beat grid does not
       // hold it: empty lead-in bars may go before 0:00).
       const earliest =
