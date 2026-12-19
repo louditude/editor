@@ -1,6 +1,6 @@
 /**
  * Where the Full edition is published (game ADR 0146): `https://dl.louditude.com/editor`, a folder on the game's
- * VPS, and its spare, an exact copy of that folder on Bunny. Every link inside is relative, so a copy works as it is.
+ * VPS. Every link inside is relative, so the folder can move to another address as it is.
  *
  *   index.html, test/index.html, assets/      the download page (landing-page.mjs)
  *   files/<sha256>                            the app packs' files, shared between versions
@@ -17,7 +17,6 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
-import { eachLimit, list as bunnyList, put as bunnyPut, readText as bunnyRead, remove as bunnyRemove } from './bunny-storage.mjs';
 import { root } from './pack-files.mjs';
 
 const core = createRequire(import.meta.url)('../shell/updater-core.cjs');
@@ -96,28 +95,6 @@ export function vpsHost({ url = HOST_URL, folder = HOST_ROOT, ...server } = {}) 
   };
 }
 
-/** The spare: the `editor` folder of the Bunny zone (bunny-storage.mjs). */
-export function bunnyHost(cfg, folder = 'editor') {
-  return {
-    name: 'Bunny',
-    url: `${cfg.cdnUrl}/${folder}`,
-    async files() {
-      const found = new Map();
-      const walk = async (dir) => {
-        for (const object of await bunnyList(cfg, `${folder}/${dir}`)) {
-          if (object.IsDirectory) await walk(`${dir}${object.ObjectName}/`);
-          else found.set(`${dir}${object.ObjectName}`, object.Length);
-        }
-      };
-      await walk('');
-      return found;
-    },
-    readText: (file) => bunnyRead(cfg, `${folder}/${file}`),
-    upload: (entries) => eachLimit(entries, 6, ({ path: name, file, content }) => bunnyPut(cfg, `${folder}/${name}`, file ? fs.readFileSync(file) : content)),
-    remove: (names) => eachLimit(names, 8, (name) => bunnyRemove(cfg, `${folder}/${name}`)),
-  };
-}
-
 /** A channel's manifest as the host holds it, checked; null when there is none. */
 export async function publishedManifest(host, channel, publicKeys) {
   const text = await host.readText(`${channel}/manifest.json`);
@@ -149,33 +126,6 @@ export async function pruneHost(host) {
   unwanted.push(...names.filter((name) => /^(files|installers)\//.test(name) && !keep.has(name)));
   await host.remove(unwanted);
   return unwanted;
-}
-
-/**
- * Makes `spare` the same as `host`: new files first, the manifests and pages last, then what the host no longer has
- * goes. `local` maps paths to files on this PC, the rest is downloaded from the host.
- */
-export async function copyHost(host, spare, local = new Map()) {
-  const source = await host.files();
-  if (!source.has('full/manifest.json')) throw new Error(`${host.name} holds no full version: the spare is left as it is`);
-  const target = await spare.files();
-  const entry = async (name) => {
-    if (local.has(name)) return { path: name, file: local.get(name) };
-    const response = await fetch(`${host.url}/${name}?t=${Date.now()}`, { cache: 'no-store' });
-    const content = Buffer.from(await response.arrayBuffer());
-    if (!response.ok || content.length !== source.get(name)) throw new Error(`${host.url}/${name}: HTTP ${response.status}, ${content.length} bytes`);
-    return { path: name, content };
-  };
-  // Named by content or by version: the same name and size is the same file.
-  const lasting = (name) => /^(files|installers)\//.test(name);
-  const missing = [...source.keys()].filter((name) => lasting(name) && target.get(name) !== source.get(name));
-  await eachLimit(missing, 4, async (name) => spare.upload([await entry(name)]));
-  const changing = [...source.keys()].filter((name) => !lasting(name));
-  changing.sort((a, b) => Number(a.endsWith('/manifest.json')) - Number(b.endsWith('/manifest.json')));
-  for (const name of changing) await spare.upload([await entry(name)]);
-  const gone = [...target.keys()].filter((name) => !source.has(name));
-  await spare.remove(gone);
-  return { copied: missing.length + changing.length, removed: gone };
 }
 
 /** What a player gets from the host: the manifest with this serial, the download page, the installers whole. Throws. */

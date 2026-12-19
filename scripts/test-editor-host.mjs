@@ -1,7 +1,6 @@
 /**
- * Publishing to the Full edition's host and its spare (scripts/editor-host.mjs) without either of them: the real
- * server script runs on a temporary folder (Windows: in WSL `lt-build`, Linux: here), a local web server hands the
- * folder out, the spare is in memory.
+ * Publishing to the Full edition's host (scripts/editor-host.mjs) without it: the real server script runs on a
+ * temporary folder (Windows: in WSL `lt-build`, Linux: here), a local web server hands the folder out.
  *
  *   node scripts/test-editor-host.mjs
  */
@@ -14,7 +13,7 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 
-import { KEEP_HISTORY, checkHost, copyHost, onServer, pruneHost, publishedManifest, vpsHost } from './editor-host.mjs';
+import { KEEP_HISTORY, checkHost, onServer, pruneHost, publishedManifest, vpsHost } from './editor-host.mjs';
 import { landingEntries } from './landing-page.mjs';
 
 const core = createRequire(import.meta.url)('../shell/updater-core.cjs');
@@ -44,17 +43,6 @@ async function serve(read) {
 const onDisk = await serve((name) => fs.existsSync(path.join(folder, name)) && fs.readFileSync(path.join(folder, name)));
 const host = vpsHost({ url: onDisk.url, folder: linuxPath(folder), ...server });
 
-const stored = new Map([['installers/Louditude-Editor-0.4.1-win-x64.exe', Buffer.from('old')], ['files/old', Buffer.from('x')], ['full/manifest.json', Buffer.from('{}')]]);
-const inMemory = await serve((name) => stored.get(name));
-const order = [];
-const spare = {
-  name: 'spare',
-  url: inMemory.url,
-  files: async () => new Map([...stored].map(([name, content]) => [name, content.length])),
-  upload: async (entries) => entries.forEach(({ path: name, file, content }) => { order.push(name); stored.set(name, file ? fs.readFileSync(file) : Buffer.from(content)); }),
-  remove: async (names) => names.forEach((name) => { order.push(`-${name}`); stored.delete(name); }),
-};
-
 /** A release of one shared file, one file of its own and a Windows installer; `publish-editor.mjs` uploads in this order. */
 async function release(version, serial, channel = 'full') {
   const contents = ['shared', `code of ${version}`];
@@ -81,8 +69,6 @@ try {
   assert.deepEqual(await pruneHost(host), []);
 
   await release('1.0.0-test.5', 5, 'test');
-  await assert.rejects(copyHost(host, spare), /holds no full version/, 'a spare is never emptied');
-  assert.equal(stored.size, 3);
 
   let body;
   for (let i = 0; i < 5; i++) {
@@ -99,23 +85,9 @@ try {
   assert(!names.some((name) => name.endsWith('.part')));
   assert.equal((await publishedManifest(host, 'full', PUBLIC)).version, '1.0.4');
 
-  // The spare becomes the same folder: its old versions go, the manifests come last.
-  await copyHost(host, spare);
-  assert.deepEqual([...stored.keys()].sort(), names.sort());
-  for (const name of names) assert(stored.get(name).equals(fs.readFileSync(path.join(folder, name))), name);
-  const added = order.filter((name) => !name.startsWith('-'));
-  assert.deepEqual(added.slice(-2).sort(), ['full/manifest.json', 'test/manifest.json']);
-  assert(order.includes('-installers/Louditude-Editor-0.4.1-win-x64.exe') && order.indexOf('-files/old') > order.indexOf('full/manifest.json'));
-  await checkHost(spare, body, PUBLIC);
-  order.length = 0;
-  await copyHost(host, spare);
-  assert(!order.some((name) => /^-|^files\/|^installers\//.test(name)), 'nothing to copy twice');
-
-  // A damaged copy is repaired; a release that did not reach the host is noticed.
-  stored.set('installers/Louditude-Editor-1.0.4-win-x64.exe', Buffer.from('half'));
-  await assert.rejects(checkHost(spare, { ...body, serial: 999 }, PUBLIC), /still serves 1\.0\.4/);
-  await copyHost(host, spare);
-  assert.equal(stored.get('installers/Louditude-Editor-1.0.4-win-x64.exe').toString(), 'installer 1.0.4');
+  // A release that did not reach the host, or not whole, is noticed.
+  await assert.rejects(checkHost(host, { ...body, serial: 999 }, PUBLIC), /still serves 1\.0\.4/);
+  await assert.rejects(checkHost(host, { ...body, installers: { win: 'installers/none.exe' } }, PUBLIC), /HTTP 404/);
 
   // Rollback: the old manifest with a new serial becomes the newest, so cleaning up keeps it.
   const old = core.parseManifest(await host.readText('full/history/1.0.2.json'), PUBLIC, 'full');
@@ -136,6 +108,5 @@ try {
   console.log('test-editor-host: all checks passed');
 } finally {
   onDisk.close();
-  inMemory.close();
   fs.rmSync(temporary, { recursive: true, force: true });
 }

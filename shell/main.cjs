@@ -24,8 +24,8 @@ const { PUBLIC_KEYS } = require('./keys.cjs')
 /** Bump when a pack needs something only a newer shell has (new Electron, loader change). 2 = mirrors, 3 = Electron 45. */
 const SHELL_VERSION = 3
 const PRODUCT_NAME = 'Louditude Editor'
-/** Where the editor's files are when the site's list and the remembered mirror both fail: ours, then its spare (game ADR 0146). */
-const BUILTIN_MIRRORS = ['https://dl.louditude.com/editor', 'https://louditude-editor.b-cdn.net/editor']
+/** Where the editor's files are when the site's list and the remembered mirror both fail (game ADR 0146). */
+const BUILTIN_MIRRORS = ['https://dl.louditude.com/editor']
 /** The game site's current list, `{ "mirrors": [...] }`. */
 const MIRRORS_URL = process.env.LOUDITUDE_EDITOR_MIRRORS_URL || 'https://louditude.com/api/editor/mirrors'
 /** Where the reinstall window's Download goes when the manifest names no installer: a page of the site that stays. */

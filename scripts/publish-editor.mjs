@@ -3,8 +3,7 @@
  * the Full app pack every installed shell updates itself from, the Windows installer (built
  * here), the universal Mac DMG (built on MacBook Pro 2019), the Linux deb (built in the `lt-build` WSL distro by the
  * game repo's tools/linux-build/build.sh, game ADR 0119) and the download page go to dl.louditude.com/editor on the
- * VPS, and from there to the spare on Bunny (scripts/editor-host.mjs, game ADR 0146); the Light web editor goes to
- * editor.louditude.com on the VPS. The pack manifest is signed with the pack key.
+ * VPS (scripts/editor-host.mjs, game ADR 0146); the Light web editor goes to editor.louditude.com there. The pack manifest is signed with the pack key.
  *
  *   npm run publish:editor -- --notes "What changed"     next patch version, channel full
  *   … --minor | --version 0.3.0                          another version
@@ -13,15 +12,13 @@
  *   … --rollback 0.2.0                                   full channel back to a published version, Light back one publish
  *   … --rollback-light                                   only Light back one publish
  *   … --light-only                                       only the Light web editor (no pack, installers, Mac)
- *   … --copy-to-spare                                  only make the spare the same as dl.louditude.com again
  *   … --init-keys                                        once: make the signing keys
  *
  * Channel full needs a clean music-editor tree; it bumps the version, commits it
  * ("Editor X: notes") and tags editor-vX. Nothing is pushed. A full release is posted to the
  * game's Discord when ~/.louditude/discord-webhooks.json has a webhook (a failed post only warns).
  * --light-only also needs a clean tree and commits and tags the same way; it posts nothing.
- * Needs: ssh aliases `mac2019` and `louditude`, keys in ~/.louditude/keys/, the Bunny zone password in
- * ~/.louditude/bunny-full.json (scripts/bunny-storage.mjs). A failure of the spare only warns.
+ * Needs: ssh aliases `mac2019` and `louditude`, keys in ~/.louditude/keys/.
  */
 import { execFileSync, spawn } from 'node:child_process';
 import crypto from 'node:crypto';
@@ -30,9 +27,8 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 
-import { BUNNY_FILE, bunnyConfig } from './bunny-storage.mjs';
 import { assertClean } from './check-bundle.mjs';
-import { KEEP_HISTORY, VPS_HOST, bunnyHost, checkHost, copyHost, onServer, pruneHost, publishedManifest, vpsHost } from './editor-host.mjs';
+import { KEEP_HISTORY, VPS_HOST, checkHost, onServer, pruneHost, publishedManifest, vpsHost } from './editor-host.mjs';
 import { BANNED_IN_RELEASE_TEXT, LIGHT_URL, landingEntries, landingPath, renderLanding } from './landing-page.mjs';
 import { listPack, makePack, packDir } from './make-pack.mjs';
 import { root } from './pack-files.mjs';
@@ -108,7 +104,6 @@ function parseArgs(argv) {
     else if (arg === '--no-discord') args.discord = false;
     else if (arg === '--rollback') args.rollback = value();
     else if (arg === '--rollback-light') args.rollbackLight = true;
-    else if (arg === '--copy-to-spare') args.copyToSpare = true;
     else if (arg === '--init-keys') args.initKeys = true;
     else if (arg === '--light-only') args.lightOnly = true;
     else fail(`unknown option ${arg}`);
@@ -175,23 +170,6 @@ function checkSsh(host, message) {
     capture('ssh', ['-o', 'ConnectTimeout=6', '-o', 'BatchMode=yes', host, 'true']);
   } catch {
     fail(message);
-  }
-}
-
-// ── The spare ───────────────────────────────────────────────────────────────
-
-/** Makes the spare on Bunny the same as dl.louditude.com. The release is out either way, so a failure only warns. */
-async function updateSpare(body, local) {
-  step('The spare on Bunny');
-  try {
-    const cfg = bunnyConfig();
-    if (!cfg) throw new Error(`no Bunny credentials in ${BUNNY_FILE}`);
-    const spare = bunnyHost(cfg);
-    const { copied, removed } = await copyHost(host, spare, local);
-    console.log(`${copied} file(s) copied, ${removed.length} removed`);
-    await checkHost(spare, body, PUBLIC_KEYS);
-  } catch (error) {
-    console.warn(`warning: ${error.message}\nThe release is fine; run again with --copy-to-spare.`);
   }
 }
 
@@ -553,7 +531,6 @@ async function publish(args) {
   if (channel === 'full') await verifyLight(version);
   const removed = await pruneHost(host).catch((error) => console.warn(`cleaning up failed, the release is fine: ${error.message}`));
   if (removed) console.log(`${removed.length} old file(s) removed`);
-  if (channel === 'full') await updateSpare(body, new Map([...files, ...installers].map((entry) => [entry.path, entry.file])));
   console.log(`\nPublished ${channel} ${version}.\n  ${downloadPage(channel)}`);
   if (channel === 'full') console.log(`  ${LIGHT_URL}\nNot pushed: git -C music-editor push && git -C music-editor push --tags when wanted.`);
   if (channel === 'full' && args.discord) await postToDiscord(version, args.notes, downloadPage());
@@ -580,7 +557,6 @@ async function rollback(args) {
   await checkHost(host, body, PUBLIC_KEYS).catch((error) => fail(error.message));
   step('Light back one publish');
   lightOnServer('light-rollback', target);
-  await updateSpare(body);
   console.log(`Full channel serves ${target} again (serial ${serial}); Light went back one publish.`);
 }
 
@@ -596,5 +572,4 @@ if (args.initKeys) initKeys();
 else if (args.rollbackLight) await rollbackLight();
 else if (args.rollback) await rollback(args);
 else if (args.lightOnly) await publishLight(args);
-else if (args.copyToSpare) await updateSpare(await publishedManifest(host, 'full', PUBLIC_KEYS) || fail(`${host.name} holds no full version`));
 else await publish(args);

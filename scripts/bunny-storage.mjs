@@ -1,12 +1,12 @@
 /**
- * The Full edition's host (game ADR 0117): a Bunny Storage Zone behind the pull zone
+ * The importer catalogue's host (game ADR 0145, 0146): a Bunny Storage Zone behind the pull zone
  * louditude-editor.b-cdn.net. Uploads go through the Storage API with the zone password from
  * ~/.louditude/bunny-full.json, which never enters the repo:
  *
  *   { "storageZone": "louditude-editor", "storageHost": "storage.bunnycdn.com",
  *     "password": "<Storage Zone → FTP & API Access → Password>", "cdnHost": "louditude-editor.b-cdn.net" }
  *
- * Docs: docs/architecture/updates.md § Host.
+ * Nothing else is kept there. Docs: docs/architecture/importers.md.
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -70,17 +70,6 @@ export async function list(cfg, dir) {
   return response.json();
 }
 
-/** A file's text straight from storage (no CDN cache), or null when it does not exist. */
-export async function readText(cfg, remote) {
-  const response = await request(cfg, 'GET', remote);
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`read ${remote}: HTTP ${response.status}`);
-  return response.text();
-}
-
-/** Uploads a local file. */
-export const putFile = (cfg, remote, file) => put(cfg, remote, fs.readFileSync(file));
-
 /** Uploads a Buffer or a string; Bunny checks the SHA-256 and refuses a damaged upload. */
 export async function put(cfg, remote, content) {
   const data = Buffer.isBuffer(content) ? content : Buffer.from(content);
@@ -93,13 +82,4 @@ export async function put(cfg, remote, content) {
 export async function remove(cfg, remote) {
   const response = await request(cfg, 'DELETE', remote);
   if (!response.ok && response.status !== 404) throw new Error(`delete ${remote}: HTTP ${response.status}`);
-}
-
-/** Runs `task` over `items`, `limit` at a time. */
-export async function eachLimit(items, limit, task) {
-  let next = 0;
-  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
-    while (next < items.length) await task(items[next++]);
-  });
-  await Promise.all(workers);
 }
