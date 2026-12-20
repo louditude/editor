@@ -32,7 +32,7 @@ The editor's own code is MIT. Everything else it ships keeps its licence, and ev
 
 ## LGPL and MPL
 
-`peaks.js`, `waveform-data` and `@breezystack/lamejs` are LGPL-3.0, `@coderline/alphatab` is MPL-2.0. They are minified into the bundle. The LGPL's right to run the app with a modified library is met by the public source and its build commands, so **the notices are only complete once `github.com/louditude/editor` holds the code** (`open-source.md`). The header of the file names that address since 2026-12-20 (next release); 1.0.0 still names the private GitLab repository.
+`peaks.js`, `waveform-data` and `@breezystack/lamejs` are LGPL-3.0, `@coderline/alphatab` is MPL-2.0. They are minified into the bundle. The LGPL's right to run the app with a modified library is met by the public source and its build commands, so the code has to be public: `github.com/louditude/editor`, since 2026-12-20 (`open-source.md`). The header of the file names that address since 2026-12-20 (next release); 1.0.0 still names the private GitLab repository.
 
 ## FFmpeg in the installers
 

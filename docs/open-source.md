@@ -1,7 +1,7 @@
 ---
 title: The Public Repositories
 type: workflow
-status: in-progress
+status: stable
 code:
   - scripts/export-open-source.mjs
   - open-source/
@@ -13,19 +13,19 @@ related:
   - architecture/importers.md
   - architecture/updates.md
   - reference/third-party-licences.md
-last_verified: 2026-12-20 @ 49e2768 (+ uncommitted: this page, the export)
+last_verified: 2026-12-20 @ 423d0c1 (published from this commit)
 ---
 
 # The Public Repositories
 
-The editor's source goes public on GitHub, in the organization `louditude` (owner, 2026-12-19 and 2026-12-20; game ADR 0145). Development stays here, in the private repository. The public ones get a cleaned copy with each release, one commit each, without our history.
+The editor's source is public on GitHub, in the organization `louditude` (owner, 2026-12-19 and 2026-12-20; game ADR 0145). Development stays here, in the private repository. The public ones get a cleaned copy with each release, one commit each, without our history.
 
 | Repository | What | Made from |
 |---|---|---|
 | `github.com/louditude/editor` | The editor, both editions, MIT | `node scripts/export-open-source.mjs <folder>` |
-| The example importer (name to be picked by the owner) | ABC notation, to copy | `node scripts/export-open-source.mjs <folder> --example` |
+| `github.com/louditude/importer-example` | The example importer (ABC notation), to copy, with its signed package | `node scripts/export-open-source.mjs <folder> --example` |
 
-Not published yet: the first copy was made and checked on 2026-12-20, and the owner looks at it first. The importers for CDLC and Songsterr stay on GitLab, and GitHub never links to them or to the catalogue.
+Both published on 2026-12-20 with the owner's approval: `c9e8769` (915 files, from our `423d0c1`) and `ec97b04` (11 files). The importers for CDLC and Songsterr stay on GitLab, and GitHub never links to them or to the catalogue.
 
 ## What the export does
 
@@ -42,10 +42,12 @@ Comments in `src/`, `electron/`, `shell/` and the public tests therefore name no
 
 ## Publishing a copy
 
-1. The release is out and the tree is clean. Export both into folders that hold the clones.
-2. In the editor's copy: `npm ci`, the tests, `npm run build`, `npx electron tests/importer-sandbox.cjs`, `npm run pack:stage`.
-3. A fresh look by somebody who did not make the copy (a subagent, read-only): the list in `FORBIDDEN` finds only what somebody thought of. Then the owner's approval.
-4. The second repository has to be `louditude/importer-example`: the guide and the README link to it.
-5. `git add -A`, then `git add --chmod=+x third-party/ffmpeg/darwin-universal/ffmpeg third-party/ffmpeg/linux-x64/ffmpeg third-party/ffmpeg/*.sh`: Windows keeps no executable bit. One commit per release, author and committer `Louditude <noreply@louditude.com>`, no AI attribution lines, no e-mail of a person. Push. GitHub shows the account that pushed in the repository's activity list.
+1. The release is out and the tree is clean. Clone both repositories into new folders and export into them: the export keeps `.git`.
+2. In the editor's copy: `npm ci`, `npm test`, `npm run lint`, `npm run build`, `npx electron tests/importer-sandbox.cjs`, `npm run pack:stage`.
+3. In the example: `node test.cjs`. When it changed, raise its version here (`importers/abc/manifest.json`), then `node pack.mjs pack . --key ~/.louditude/keys/importer-abc-p256.pem`. The export empties the folder, so pack it every time.
+4. A fresh look by somebody who did not make the copy (a subagent, read-only): the list in `FORBIDDEN` finds only what somebody thought of. Then the owner's approval.
+5. `git config user.name Louditude` and `user.email noreply@louditude.com` in each clone (the global ones name a person), `git add -A`, and in the editor `git add --chmod=+x third-party/ffmpeg/darwin-universal/ffmpeg third-party/ffmpeg/linux-x64/ffmpeg third-party/ffmpeg/*.sh`: Windows keeps no executable bit.
+6. One commit per release with `TZ=UTC`, message "Louditude Music Editor X.Y.Z", no AI attribution lines. Push `main`. GitHub shows the account that pushed in the repository's activity.
+7. From outside: a fresh clone builds, the links in the guides open, and the editor finds the example by its address.
 
 > [!GOTCHA] Never push from this repository to GitHub: its history holds the importers, the keys' names and our notes.
