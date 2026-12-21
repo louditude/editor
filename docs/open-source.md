@@ -47,7 +47,7 @@ Comments in `src/`, `electron/`, `shell/` and the public tests therefore name no
 3. In the example: `node test.cjs`. When it changed, raise its version here (`importers/abc/manifest.json`), then `node pack.mjs pack . --key ~/.louditude/keys/importer-abc-p256.pem`. The export empties the folder, so pack it every time.
 4. A fresh look by somebody who did not make the copy (a subagent, read-only): the list in `FORBIDDEN` finds only what somebody thought of. Then the owner's approval.
 5. `git config user.name Louditude` and `user.email noreply@louditude.com` in each clone (the global ones name a person), `git add -A`, and in the editor `git add --chmod=+x third-party/ffmpeg/darwin-universal/ffmpeg third-party/ffmpeg/linux-x64/ffmpeg third-party/ffmpeg/*.sh`: Windows keeps no executable bit.
-6. One commit per release with `TZ=UTC`, message "Louditude Music Editor X.Y.Z", no AI attribution lines. Push `main`. GitHub shows the account that pushed in the repository's activity.
+6. One commit per release with `TZ=UTC`, message "Louditude Song Editor X.Y.Z", no AI attribution lines. Push `main`. GitHub shows the account that pushed in the repository's activity.
 7. From outside: a fresh clone builds, the links in the guides open, and the editor finds the example by its address.
 
 > [!GOTCHA] Never push from this repository to GitHub: its history holds the importers, the keys' names and our notes.

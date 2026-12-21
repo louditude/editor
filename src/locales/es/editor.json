@@ -6,6 +6,7 @@
       "notAProject": "No es un proyecto de Louditude.",
       "titleRequired": "Antes de guardar, el proyecto necesita un título.",
       "audioRequired": "Para guardar el proyecto hace falta al menos una pista de audio con un archivo cargado.",
+      "fileNotWritten": "No se pudo escribir el archivo. Comprueba el espacio libre en el disco o guarda en otra carpeta.",
       "manifestMissing": "Falta el archivo de manifiesto.",
       "manifestInvalid": "El archivo de manifiesto no es un JSON válido.",
       "manifestNoMeta": "Al manifiesto le faltan metadatos obligatorios."

@@ -1,4 +1,4 @@
-# Music Editor glossary: Turkish (tr)
+# Song Editor glossary: Turkish (tr)
 
 Extends the game's Turkish glossary (`tools/localization/glossary.tr.md` in the game repo), which wins on any conflict:
 polite "siz", hints and dialog text in the polite imperative (-in / -ın / -un / -ün: "Seçin", "Ekleyin"), buttons and
@@ -16,7 +16,7 @@ forms `one | other`; a noun after a number stays singular, so both forms are oft
 | Score track (track of a Guitar Pro / Songsterr file) | Kanal | the same word; context tells it apart ("İşaretlediğiniz her kanal oyunda bir partisyon olur") |
 | Lyrics track | Söz kanalı | |
 | Song (being edited) / project | Şarkı / proje | "proje" only in technical errors |
-| Editor (the program, in prose) | editör | product name "Music Editor" / "Louditude Editor" stays Latin, never with a suffix ("Music Editor uygulamasında") |
+| Editor (the program, in prose) | editör | product name "Song Editor" / "Louditude Song Editor" stays Latin, never with a suffix ("Song Editor uygulamasında") |
 | Sync / sync point / to sync | Senkron / senkron noktası (pl. senkron noktaları) / senkronlamak | buttons "Senkron ekle" (12 chars), "Senkronu sil ({count})", "Önce senkronla" |
 | Lane (row of the track view) | Şerit | "soldaki şeritler", "IŞIKLAR şeritleri" |
 | Playhead / cursor | Oynatma imleci / imleç | "Oynatma imlecinde böl (S)" |

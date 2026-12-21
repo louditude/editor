@@ -18,7 +18,7 @@ related:
   - flows/import-notation.md
   - flows/import-songsterr.md
   - reference/chord-names.md
-last_verified: 2026-12-01 @ 16f0e8f
+last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-01 @ 16f0e8f
 ---
 
 # Sheet Render
@@ -50,7 +50,7 @@ Version 1 captured the editor's alphaTab DOM surface (`generateSheets` with html
 
 | Caller | Engine | Notes |
 |---|---|---|
-| `ScoreService.calculateData` / `calculateMergedData` (editor import, `flows/import-notation.md`) | `html5` | `renderSheet` renders and builds the layout; returns `sheets`, `sheetLayout`, `scoreTracks` for `projectStore.addInstrument`. Option `sheetLyrics` (the Songsterr import, through `importTrackToProject`) |
+| `ScoreService.calculateData` / `calculateMergedData` (editor import, `flows/import-notation.md`) | `html5` | `renderSheet` renders and builds the layout; returns `sheets`, `sheetLayout`, `scoreTracks` for `projectStore.addInstrument`. Option `sheetLyrics` (the Songsterr import, through `importTrackToProject`). A score with repeats is written out before (`flows/import-notation.md`), so a page shows every bar played, one after the other |
 | `refreshProjectChords` (`ProjectChordService.js`) | `html5` | redraws the guitar / keys parts with the project's score-timed lyrics |
 | `writeSngzip` (`src/songsterr/sngzip.js`, Songsterr CLI) | `skia` | `renderArrangementSheets`; `extractArrangements` records `scoreTracks`. No alphaSkia (packaged app) → warning, no sheets |
 | `writeSongZip` (`tools/technique-test/song-builder.mjs`: technique test, detection test songs) | `skia` | instrument `i` = score track `i` |

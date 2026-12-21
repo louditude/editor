@@ -6,6 +6,7 @@
       "notAProject": "To nie jest projekt Louditude.",
       "titleRequired": "Do zapisania potrzebny jest tytuł utworu.",
       "audioRequired": "Do zapisania potrzebna jest co najmniej jedna ścieżka audio z wczytanym plikiem.",
+      "fileNotWritten": "Nie udało się zapisać pliku. Sprawdź wolne miejsce na dysku albo zapisz w innym folderze.",
       "manifestMissing": "Brak pliku manifestu.",
       "manifestInvalid": "Plik manifestu zawiera nieprawidłowy JSON.",
       "manifestNoMeta": "W manifeście brakuje wymaganych metadanych."

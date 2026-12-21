@@ -7,12 +7,15 @@ import { AlphaTabApi } from '@coderline/alphatab';
 import { isFullEdition } from '@/platform/edition';
 import { assetUrl } from '@/utils/assetBaseUrl';
 import { t } from '@/i18n/t';
+import { writeOutRepeats } from './scoreRepeats.js';
 
 export class ScoreLoaderService {
   constructor() {
     this.api = null;
     this.container = null;
     this.currentScore = null;
+    /** Which written bar each bar of the score is, when its repeats were written out (scoreRepeats.js); else null. */
+    this.playedBars = null;
   }
 
   /**
@@ -94,9 +97,11 @@ export class ScoreLoaderService {
    * Loads a score file
    * @param {ArrayBuffer|string|Blob} source - file as ArrayBuffer, URL or Blob
    * @param {number[]} trackIndices - track indices to load (optional)
+   * @param {{ repeatsWrittenOut?: boolean }} [options] - a score to make parts from: every bar as often as it is played
+   *   (scoreRepeats.js). Not for a project's own score file: the project already counts its bars.
    * @returns {Promise<void>}
    */
-  async loadScore(source, trackIndices = null) {
+  async loadScore(source, trackIndices = null, { repeatsWrittenOut = false } = {}) {
     // AlphaTab keeps internal render/tickCache state on the API instance.
     // Reloading another track on the same instance (every part of an imported song)
     // can throw while resolving track indexes — reset before each load.
@@ -105,6 +110,7 @@ export class ScoreLoaderService {
       this.api = null;
       this.currentScore = null;
     }
+    this.playedBars = null;
 
     await this.initialize(this.container);
 
@@ -129,7 +135,7 @@ export class ScoreLoaderService {
       throw new Error('Invalid source type. Expected ArrayBuffer, URL string, or Blob.');
     }
 
-    return new Promise((resolve, reject) => {
+    await new Promise((resolve, reject) => {
       const timeout = setTimeout(() => {
         this.api.scoreLoaded.off(onScoreLoaded);
         this.api.error.off(onError);
@@ -166,6 +172,14 @@ export class ScoreLoaderService {
         reject(new Error(`Failed to call api.load(): ${loadError.message}`));
       }
     });
+
+    const written = repeatsWrittenOut ? writeOutRepeats(this.currentScore, this.api.settings) : null;
+    if (written) {
+      this.currentScore = written.score;
+      this.playedBars = written.playedBars;
+      // Makes the tickCache of the new bars.
+      this.api.renderScore(written.score, Array.isArray(trackIndices) ? trackIndices : undefined);
+    }
   }
 
   /**
@@ -197,5 +211,6 @@ export class ScoreLoaderService {
       this.container = null;
     }
     this.currentScore = null;
+    this.playedBars = null;
   }
 }

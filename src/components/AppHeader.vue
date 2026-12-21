@@ -1,10 +1,10 @@
 <template>
   <header class="app-header" :class="{ 'is-compact': compact }">
     <!-- The version tells which build is running (also in the window / tab title, App.vue). -->
-    <div class="app-header__brand">
+    <div class="app-header__brand" lang="en">
       <img class="app-header__icon" :src="iconUrl" alt="" />
       <span class="lt-display app-header__logo">Louditude</span>
-      <span class="app-header__product">{{ $t("header.product") }}</span>
+      <span class="app-header__product">{{ productName }}</span>
       <span v-if="version" class="app-header__version">{{ version }}</span>
     </div>
 
@@ -48,7 +48,7 @@
 
 <script>
 import { projectStore } from "@/store/project";
-import { isFullEdition } from "@/platform/edition";
+import { PRODUCT_NAME, isFullEdition } from "@/platform/edition";
 import LanguageMenu from "@/components/LanguageMenu.vue";
 import { onLanguageChange } from "@/i18n";
 import iconUrl from "@/assets/louditude-icon.png";
@@ -62,6 +62,7 @@ export default {
   data() {
     return {
       iconUrl,
+      productName: PRODUCT_NAME,
       /** The buttons show only their icons: their labels did not fit (narrow window, a long language). */
       compact: false,
       /** Header width the full labels need (measured when they overflowed). */

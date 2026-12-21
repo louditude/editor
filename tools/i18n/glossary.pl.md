@@ -1,4 +1,4 @@
-# Music Editor glossary: Polish (pl)
+# Song Editor glossary: Polish (pl)
 
 Extends the game's Polish glossary (`tools/localization/glossary.pl.md` in the game repo), which wins on any conflict:
 informal "ty" (lowercase), never a gendered form for the user or other people (no zrobiłeś / zrobiłaś: imperative,

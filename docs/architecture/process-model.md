@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - architecture/project-store.md
   - getting-started.md
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Process Model, Editions & Platform Adapters
@@ -44,7 +44,7 @@ The editor is one Vue 3 + Vuetify 3 single-page app built in two **editions** fr
 | Symbol | File | Role |
 |---|---|---|
 | `EDITION`, `isFullEdition`, `isLightEdition` | `src/platform/edition.js` | `'full'` iff `process.env.VUE_APP_EDITION === 'full'` (build-time), else `'light'` |
-| `EDITION_NAME` | `src/platform/edition.js` | `'Full'` / `'Light'`, shown on the start page next to "Song editor"; a product name, not translated |
+| `PRODUCT_NAME`, `EDITION_NAME` | `src/platform/edition.js` | `'Song Editor'`; `'Full'` / `'Light'`, shown on the start page next to it; a product name, not translated |
 | `initPlatform`, `getPlatform`, `PLATFORM_KEY` | `src/platform/registry.js` | Creates the adapter set once; `getPlatform()` throws if not initialized |
 | `installPlatformOnApp`, `usePlatform` | `src/platform/index.js`, `usePlatform.js` | Exposes adapters as `this.$platform` and via `inject` |
 | `PlatformAdapters` (JSDoc) | `src/platform/types.js` | `{ stemEngine, bulkQueue, fs }` |
@@ -62,7 +62,7 @@ The editor is one Vue 3 + Vuetify 3 single-page app built in two **editions** fr
 |---|---|---|
 | Build | `npm run build` / `serve` (`vue.config.cjs` sets `VUE_APP_EDITION=light` when nothing else did) | `npm run build:full` / `serve:full` (`--mode full` loads `.env.full` → `VUE_APP_EDITION=full`; `build:full` sets `NODE_ENV=production`: a custom mode defaults to development, so the Full edition shipped Vue's development build until 2026-10-23, 7.8 MB of vendor code with dev warnings instead of 2.9 MB) |
 | Runs in | Browser (`editor.louditude.com`, published with the Full edition) | Electron: the installed shell runs the newest app pack (`architecture/updates.md`) |
-| Version | Next to the name in the header (`AppHeader.vue`, kept visible on a narrow window) and in the window / tab title `Louditude Editor <version>` (`VUE_APP_VERSION`, set in `vue.config.cjs` from `EDITOR_VERSION` or `package.json`) | same |
+| Version | Next to the name in the header (`AppHeader.vue`, kept visible on a narrow window) and in the window / tab title `Louditude Song Editor <version>` (`VUE_APP_VERSION`, set in `vue.config.cjs` from `EDITOR_VERSION` or `package.json`) | same |
 | Source maps | none (`productionSourceMap: false`; the Light site published them with the full sources until 2026-10-23) | none |
 | `publicPath` | `/` by default; `EDITOR_PUBLIC_PATH` can set `/editor/` for the public site | `./` for `build` (file:// loading); `/` for `serve` (see `vue.config.cjs`) |
 | Adapters | `createWebAdapters` | `createDesktopAdapters` |
@@ -105,6 +105,7 @@ Packaged, `electron/main.cjs` runs from the app pack the shell picked (`resource
 - **New / Open** ask first while a song is open (`App.confirmCloseSong`, the editor's question dialog naming the song, `architecture/ui-theme.md` § Words and dialogs): they replace it and there is no undo. The project has no "saved" state, so the question comes after a save too. Imports need no question: they start only from the start page, shown with an empty project.
 - **Close** asks "Close the editor?" (native dialog) while a project is open. The renderer reports that through `setHasProject` (`App.vue` watches the audio track count).
 - **Navigation** away from the editor page is blocked; an `http(s)` link opens in the browser instead (a file dropped outside the drop zones used to replace the editor with the file). Links that ask for a new window go to the browser too (`setWindowOpenHandler`, 2026-12-19; they opened in a bare window of the app); our own licences file still opens in one.
+- **Downloads**: `reportDownloads` tells the page how each one ended (`shell:download-done` → `onDownloadDone` → `downloadResult(url)` in `src/platform/electronShell.js`; since 2026-12-20). A write error leaves an Electron download "interrupted", waiting to be resumed: here it is cancelled and reported as failed. The save waits for it (`flows/export.md`).
 - **Renderer crash** (`render-process-gone`, e.g. out of memory on a huge file) shows Reload / Quit instead of a dead window.
 
 IPC surface (`window.musicEditorShell` → channel):
@@ -112,7 +113,7 @@ IPC surface (`window.musicEditorShell` → channel):
 | Renderer call | Channel | Returns |
 |---|---|---|
 | `ping()` | `shell:ping` | `{ ok: true, message: 'pong' }` |
-| `getPaths()` | `shell:get-paths` | `{ userData, isPackaged }` (`userData` = `<appData>/Louditude Editor` when packaged, pinned by the shell) |
+| `getPaths()` | `shell:get-paths` | `{ userData, isPackaged }` (`userData` = `<appData>/Louditude Song Editor` when packaged, pinned by the shell) |
 | `importerNet.fetch(request)`, `importerNet.cancel(id)` | `importers:fetch`, `importers:cancel-fetch` | One request of an importer to a site it named (`architecture/importers.md` § Internet) |
 | `linkAudio.missing()`, `linkAudio.download(request)`, `linkAudio.cancel(id)`, `linkAudio.onProgress(callback)` | `link-audio:missing`, `link-audio:download`, `link-audio:cancel`, event `link-audio:progress` | Which programs are missing; the sound of one video as MP3 bytes; its steps and percent (`architecture/importers.md` § Audio from a link) |
 | `stems.status / install / cancelInstall / openJob / probe / separate / splitGuitars / splitParts / cancel / closeJob`, `onInstallProgress`, `onJobEvent` | `stems:*` | see `architecture/stem-engine.md` § IPC |

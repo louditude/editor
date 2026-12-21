@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Louditude song editor (audio, notation, lighting)",
+  "description": "Louditude Song Editor (audio, notation, lighting)",
   "author": "The Louditude authors",
   "homepage": "https://louditude.com",
   "main": "shell/main.cjs",
@@ -166,7 +166,7 @@
   ],
   "build": {
     "appId": "com.louditude.editor",
-    "productName": "Louditude Editor",
+    "productName": "Louditude Song Editor",
     "copyright": "Copyright © 2025-2026 The Louditude authors",
     "directories": {
       "output": "release"
@@ -191,7 +191,7 @@
       "category": "public.app-category.music",
       "identity": null,
       "hardenedRuntime": false,
-      "artifactName": "Louditude-Editor-${version}-${arch}.${ext}",
+      "artifactName": "Louditude-Song-Editor-${version}-${arch}.${ext}",
       "extraResources": [
         {
           "from": "third-party/ffmpeg/darwin-universal",
@@ -207,7 +207,7 @@
       "target": [
         "nsis"
       ],
-      "artifactName": "Louditude-Editor-${version}-win-${arch}.${ext}",
+      "artifactName": "Louditude-Song-Editor-${version}-win-${arch}.${ext}",
       "signAndEditExecutable": false,
       "extraResources": [
         {
@@ -223,7 +223,7 @@
       ],
       "category": "Audio",
       "icon": "build/icons",
-      "artifactName": "Louditude-Editor-${version}-linux-${arch}.${ext}",
+      "artifactName": "Louditude-Song-Editor-${version}-linux-${arch}.${ext}",
       "executableName": "louditude-editor",
       "maintainer": "The Louditude authors",
       "extraResources": [

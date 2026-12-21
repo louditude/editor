@@ -23,7 +23,7 @@ related:
   - formats/preset-chain.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, keys / drums without loudness curve); before: 2026-12-15 @ 2da6049 (+ uncommitted: Smash Compressor, Bass Preamp and the Studio Chorus Level in effects.json, the PED4 rows of the mapping, game T-450 / ADR 0138); before: 2026-12-15 @ 2da6049 (+ uncommitted: the amps' Bias / Sag knobs in effects.json, game T-450 / ADR 0136); before: 2026-12-15 @ 2da6049 (+ uncommitted: folded cabinet IDs, game T-450 / ADR 0135); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
+last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, keys / drums without loudness curve); before: 2026-12-15 @ 2da6049 (+ uncommitted: Smash Compressor, Bass Preamp and the Studio Chorus Level in effects.json, the PED4 rows of the mapping, game T-450 / ADR 0138); before: 2026-12-15 @ 2da6049 (+ uncommitted: the amps' Bias / Sag knobs in effects.json, game T-450 / ADR 0136); before: 2026-12-15 @ 2da6049 (+ uncommitted: folded cabinet IDs, game T-450 / ADR 0135); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
 ---
 
 # Game Integration Contract
@@ -37,7 +37,7 @@ This page is the **producer-side** view: what the editor writes and which of it 
 | Archive + manifest as parsed | [`Docs/Reference/SngzipFormat.md`](../../../Docs/Reference/SngzipFormat.md) |
 | `notesN.json` as parsed | [`Docs/Reference/NotesJsonFormat.md`](../../../Docs/Reference/NotesJsonFormat.md) |
 | Preset chain JSON | [`Docs/Reference/PresetChainFormat.md`](../../../Docs/Reference/PresetChainFormat.md) |
-| Editor ↔ game overview | [`Docs/Reference/MusicEditorIntegration.md`](../../../Docs/Reference/MusicEditorIntegration.md) |
+| Editor ↔ game overview | [`Docs/Reference/SongEditorIntegration.md`](../../../Docs/Reference/SongEditorIntegration.md) |
 
 (Links are relative to `music-editor/docs/integration/` inside the game checkout.) If this page and a game-side page disagree, the **game parser code** decides what works; fix both pages.
 
@@ -98,7 +98,7 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | `instruments[].loudnessAdjust` | R | `offsetDb`, `manual`, `manualLufs`, `manualMix` (`formats/sngzip.md` § loudnessAdjust): target = (1 − m) · (the game's leveling target + `offsetDb`) + m · `manualLufs`, m = `manualMix` only while `manual`. Absent = no change. Written by the editor since 2026-11-11 (guitar and bass only since 2026-12-16); the game reads it since the same day (`FLoudnessAdjust`, applied in `UPerformanceSongPresetWatcher::ApplyLoudnessAutoLevel` after the presence offset, also on the idle target; values clamped to the dialog's ranges, `manual` only as a JSON `true`). |
 | `instruments[].noteSpeed` | R | `FSongArrangement(Light)::NoteSpeed` (since 2026-12-08, game ADR 0121): the part's 3D highway speed, 1 = 100 %; absent or not positive = 1, clamped to 0.3 … 3. The game's note speed = the instrument's boost (1.75 guitar / bass, 1.8 3D piano) × the player's Note Speed setting (50–200 %) × this (`NoteSpeed::ForPlayer`, guitar, bass and 3D piano). Not sent to the lobby: each player reads it from their own copy of the song. |
 | `volumes` | — | Written by the editor, not read by the game. |
-| `_beats` | R | Each `data[k]` becomes an `FBeat`; `data[0]` is `bIsMainBeat`; array index = measure index. Effective tempo = beats/time span. |
+| `_beats` | R | Each `data[k]` becomes an `FBeat`; `data[0]` is `bIsMainBeat`; array index = measure index, in playing order (repeats are written out at import, `flows/import-notation.md`). Effective tempo = beats/time span. |
 | `_beatsOriginal`, `_multiSyncPoints`, `scoreFileName` | — | |
 | `instruments[].scoreTracks` | — | Editor / tools only (re-rendering the sheet). |
 | `instruments[].reviewed`, `instruments[].audioLinked`, `editor` | — | Editor only (the song checklist, `flows/new-song.md`). |

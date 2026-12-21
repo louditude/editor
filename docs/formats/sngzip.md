@@ -26,7 +26,7 @@ related:
   - integration/game-contract.md
   - flows/export.md
   - architecture/sheet-render.md
-last_verified: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Version in Song info, keys / drums without loudness curve); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
+last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Version in Song info, keys / drums without loudness curve); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
 ---
 
 # .sngzip Project Archive
@@ -44,14 +44,14 @@ File name on save: `{artist} - {title} v{version}.sngzip` (characters `\/?%*:|"<
 | Entry | Required | Written by | Notes |
 |---|:-:|---|---|
 | `manifest.json` | yes | `getSaveObject()` pretty-printed (2 spaces) | First entry in the ZIP. |
-| `audio{i}.ogg` | ≥ 1 | each `_audios[i].file` with a Blob | **Ogg Vorbis** (since 2026-09-29): save encodes every non-Ogg source (`encodeStemToOgg`, `src/utils/stemEncoding.js`: Web Audio decode at 48 kHz, `wasm-media-encoders` libvorbis, VBR quality 6 ≈ 192 kbps), stored without deflate. Index = position in `manifest.audios`. The game uses Ogg stems directly; MP3 stems it re-encoded at every song start (game `T-133`). Older archives have `audio{i}.mp3`; both load. |
+| `audio{i}.ogg` | ≥ 1 | each `_audios[i].file` with a Blob | **Ogg Vorbis** (since 2026-09-29): save encodes every source that is not Ogg Vorbis by its content (`isOggVorbis`: the first packet; Opus and FLAC come in `.ogg` files too and were stored as they were before 2026-12-20, the game cannot play them) (`encodeStemToOgg`, `src/utils/stemEncoding.js`: Web Audio decode at 48 kHz, `wasm-media-encoders` libvorbis, VBR quality 6 ≈ 192 kbps), stored without deflate. Index = position in `manifest.audios`. The game uses Ogg stems directly; MP3 stems it re-encoded at every song start (game `T-133`). Older archives have `audio{i}.mp3`; both load. |
 | `notes{i}.json` | one per instrument | `{ notes, notesOriginal, measures }` | Index = position in `manifest.instruments`. See `formats/notes-json.md`. |
 | `sheet{i}_{j}.png` | per sheet | `instrument.sheets[j].image` | `i` = instrument index, `j` = page index. Size is stored in `manifest.instruments[i].sheets[j]`. Sheet v2 (2026-09-30, `architecture/sheet-render.md`): **white ink on a transparent background**, 1536 px wide, pages ≤ 2048 px high cut between systems; stacked in order they are the coordinate space of `sheet{i}.json`. v1 pages: black ink on white, device-pixel sized. |
 | `sheet{i}.json` | with a sheet layout | `instrument.sheetLayout` (compact JSON) | Sheet layout v2 (2026-09-30): beats, note heads, bars on the pages, keyed by score time. See `formats/sheet-json.md`. |
 | `cover.png` | no | cover data-URL, base64-decoded | 512x512 (`COVER_SIZE`) from every source: manual pick, PSARC, Songsterr. Stretched (no crop), nearest-neighbour (no smoothing). Bytes may actually be JPEG if the data-URL was `image/jpeg` (the name is always `cover.png`). |
 | `preview.mp3` | no | `_previewAudio` | 30 s clip, see `flows/export.md`. |
 | `lyrics.json` | no | `lyricsToSaveObject(projectStore._lyrics)` | Only when a track has lines. See `formats/lyrics.md`. |
-| score file | no | `_scoreFile` under `manifest.scoreFileName` | `score.gp5` after PSARC import; the original GP/MusicXML file after manual import. Legacy projects: `music.xml`. Editor-only (the game ignores it). |
+| score file | no | `_scoreFile` under `manifest.scoreFileName` | `score.gp5` after PSARC import; the original GP/MusicXML file after manual import, or `score.gp` with the repeats written out (`flows/import-notation.md`, since 2026-12-20). Legacy projects: `music.xml`. Editor-only (the game ignores it). |
 
 Save refuses to run (`ensureValidProjectState`) unless `manifestMeta.title` is non-empty and at least one audio track has a loaded file.
 

@@ -6,6 +6,7 @@
       "notAProject": "Louditude 프로젝트가 아닙니다.",
       "titleRequired": "저장하려면 프로젝트 제목이 필요합니다.",
       "audioRequired": "프로젝트를 저장하려면 파일을 불러온 오디오 트랙이 하나 이상 필요합니다.",
+      "fileNotWritten": "파일을 쓸 수 없습니다. 디스크의 여유 공간을 확인하거나 다른 폴더에 저장하세요.",
       "manifestMissing": "매니페스트 파일이 없습니다.",
       "manifestInvalid": "매니페스트 파일이 올바른 JSON 형식이 아닙니다.",
       "manifestNoMeta": "매니페스트에 필요한 메타데이터가 없습니다."

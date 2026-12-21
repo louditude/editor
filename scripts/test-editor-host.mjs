@@ -46,7 +46,7 @@ const host = vpsHost({ url: onDisk.url, folder: linuxPath(folder), ...server });
 /** A release of one shared file, one file of its own and a Windows installer; `publish-editor.mjs` uploads in this order. */
 async function release(version, serial, channel = 'full') {
   const contents = ['shared', `code of ${version}`];
-  const installer = `installers/Louditude-Editor-${version}-win-x64.exe`;
+  const installer = `installers/Louditude-Song-Editor-${version}-win-x64.exe`;
   const body = {
     format: core.FORMAT, product: core.PRODUCT, channel, version, serial, minShell: 1, notes: `What's new in ${version}`,
     created: new Date(serial * 1000).toISOString(),

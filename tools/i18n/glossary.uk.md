@@ -1,4 +1,4 @@
-# Music Editor glossary: Ukrainian (uk)
+# Song Editor glossary: Ukrainian (uk)
 
 Extends the game's master glossary `tools/localization/glossary.uk.md` in the game repo; where the two differ, the
 game's glossary wins. Address: formal capitalised "Ви" (owner 2026-10-29), verbs in plural, no gendered forms for the

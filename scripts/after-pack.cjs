@@ -1,7 +1,7 @@
 /**
  * Mac and Linux: the bundled FFmpeg becomes executable, also from a checkout that lost the bit (Windows keeps none).
  *
- * Windows: puts the app icon into the exe. electron-builder's own way (signAndEditExecutable) needs its
+ * Windows: puts the app icon, name and version into the exe (Task Manager shows the name). electron-builder's own way (signAndEditExecutable) needs its
  * winCodeSign archive, and unpacking that fails without the symlink right (Developer Mode), so it stays off.
  */
 const fs = require('fs');
@@ -22,6 +22,15 @@ exports.default = async function afterPack(context) {
   const resources = NtExecutableResource.from(exe);
   const [group] = Resource.IconGroupEntry.fromEntries(resources.entries);
   Resource.IconGroupEntry.replaceIconsForResource(resources.entries, group.id, group.lang, iconFile.icons.map((icon) => icon.data));
+  const [info] = Resource.VersionInfo.fromEntries(resources.entries);
+  const { productName, version } = context.packager.appInfo;
+  for (const language of info.getAllLanguagesForStringValues()) {
+    info.setStringValues(language, { ProductName: productName, FileDescription: productName, InternalName: productName, OriginalFilename: path.basename(exePath), CompanyName: 'Louditude', ProductVersion: version, FileVersion: version });
+  }
+  const [major, minor, patch] = version.split(/[.-]/).map(Number);
+  info.setFileVersion(major, minor, patch, 0, 1033);
+  info.setProductVersion(major, minor, patch, 0, 1033);
+  info.outputToResourceEntries(resources.entries);
   resources.outputResource(exe);
   fs.writeFileSync(exePath, Buffer.from(exe.generate()));
 };

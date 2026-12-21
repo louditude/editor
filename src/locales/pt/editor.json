@@ -6,6 +6,7 @@
       "notAProject": "Não é um projeto Louditude.",
       "titleRequired": "O título do projeto é necessário antes de salvar.",
       "audioRequired": "É necessária pelo menos uma trilha de áudio com um arquivo carregado para salvar o projeto.",
+      "fileNotWritten": "Não foi possível gravar o arquivo. Verifique o espaço livre no disco ou salve em outra pasta.",
       "manifestMissing": "O arquivo de manifesto está faltando.",
       "manifestInvalid": "O arquivo de manifesto é JSON inválido.",
       "manifestNoMeta": "O manifesto não contém os metadados necessários."

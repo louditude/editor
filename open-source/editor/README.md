@@ -1,4 +1,4 @@
-# Louditude Music Editor
+# Louditude Song Editor
 
 The editor makes songs for [Louditude](https://louditude.com), a music game you play with a real instrument. From a recording and a score (Guitar Pro or MusicXML) it builds one `.sngzip` file: the audio, the parts with their notes in time with the recording, sheet music, lyrics, sounds and stage lights.
 

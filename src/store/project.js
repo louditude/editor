@@ -70,6 +70,11 @@ function normalizePresetEntry(entry, index) {
     const fallbackName = `Preset ${index + 1}`;
 
     if (typeof entry === "string") {
+        // "Name;Priority;DATA" of old packages. Nothing uses the priority.
+        const parts = entry.split(";").filter(Boolean);
+        if (parts.length >= 3) {
+            return { name: parts[0].trim() || fallbackName, code: parts[2], timestamps: [] };
+        }
         const trimmed = entry.trim();
         const name = trimmed || fallbackName;
         return { name, code: "", timestamps: [] };
@@ -353,10 +358,10 @@ export const projectStore =
             setScoreFile(file, fileName = null) {
                 this._scoreFile = file || null;
                 this._scoreFileName = fileName || (file ? file.name : null);
-                // Keep _musicXml for backward compatibility
-                if (file && (file.name.endsWith('.xml') || file.name.endsWith('.musicxml'))) {
-                    this._musicXml = file;
-                }
+                // Keep _musicXml for backward compatibility. It follows the score file: one that was removed or replaced
+                // must not come back from it (getScoreFile).
+                const isMusicXml = file && (file.name.endsWith('.xml') || file.name.endsWith('.musicxml'));
+                this._musicXml = isMusicXml ? file : null;
             },
             getScoreFileName() {
                 return this._scoreFileName || (this._scoreFile ? this._scoreFile.name : null) || 'music.xml';

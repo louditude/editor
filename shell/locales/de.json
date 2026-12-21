@@ -1,6 +1,6 @@
 {
-  "updateTitle": "Louditude Editor wird auf {version} aktualisiert",
-  "installerTitle": "Louditude Editor neu installieren",
+  "updateTitle": "Louditude Song Editor wird auf {version} aktualisiert",
+  "installerTitle": "Louditude Song Editor neu installieren",
   "installerStatus": "Diese Version kann sich nicht selbst auf {version} aktualisieren. Lade den neuen Editor herunter und installiere ihn über diesen. Bis dahin kannst du diese Version weiter benutzen.",
   "checkingFiles": "Dateien werden geprüft…",
   "copyingFiles": "Dateien werden kopiert…",
@@ -12,5 +12,5 @@
   "downloadInstaller": "Herunterladen",
   "continue": "Weiter",
   "couldNotStart": "Der Editor konnte nicht starten.\n\n{message}",
-  "filesMissing": "Die Dateien des Editors fehlen. Bitte installiere Louditude Editor neu."
+  "filesMissing": "Die Dateien des Editors fehlen. Bitte installiere Louditude Song Editor neu."
 }

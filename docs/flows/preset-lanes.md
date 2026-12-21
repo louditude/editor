@@ -13,7 +13,7 @@ related:
   - formats/preset-chain.md
   - flows/lighting-authoring.md
   - flows/sync-points.md
-last_verified: 2026-11-14 @ 510595f (+ uncommitted preset lanes and song sections)
+last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-11-14 @ 510595f (+ uncommitted preset lanes and song sections)
 ---
 
 # Preset Lanes
@@ -29,7 +29,7 @@ The song keeps `presets[].timestamps` (`formats/preset-chain.md`): each time is 
 
 ## Steps
 
-1. **Pick** a block: click it (Shift adds / removes, one part at a time). The light blocks are un-picked. A click before the first switch, Esc, or a click in a light lane's gap un-picks.
+1. **Pick** a block: click it (Shift adds / removes, one part at a time). The light blocks are un-picked. A click before the first switch, Esc, a click in a light lane's gap, or a part deleted un-picks (the pick holds the part's number, which is another part's then).
 2. **Move a switch**: drag a block's left edge. Snaps to the beats, the song's sections (thin lines on the lane) and the other switches (8 px); Alt turns the snap off. Kept 50 ms from its neighbours.
 3. **Split**: double-click a block, or **S** / the panel's **Split** at the playhead (both halves play the same preset; give one another).
 4. **Panel** under the lanes while blocks are picked (`PresetBlockPanel.vue`): the part, the block's time, the part's presets as buttons (the playing one outlined): a click gives it to every picked block. **Delete** / Backspace / the panel's **Delete** removes the picked blocks: the block before plays on over their time (a first block: the next one starts where it did); the last block left stays.

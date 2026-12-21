@@ -12,7 +12,7 @@ related:
   - formats/sngzip.md
   - flows/sync-points.md
   - flows/export.md
-last_verified: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Song info source files, keys / drums without loudness curve); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: Split on any track, Merge into, Move a fragment; part note speed)
+last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Song info source files, keys / drums without loudness curve); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: Split on any track, Merge into, Move a fragment; part note speed)
 ---
 
 # Project Store & History
@@ -42,7 +42,7 @@ last_verified: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Song in
 | `_cover` | data-URL string \| null | |
 | `_previewAudio` | `File` \| null | Always wrapped as `preview.mp3` |
 | `_scoreFile`, `_scoreFileName` | `File`, string | Last imported score (GP3/4/5, GPX, MusicXML) |
-| `_musicXml` | `File` | Deprecated mirror of `_scoreFile` for `.xml`/`.musicxml` |
+| `_musicXml` | `File` | Deprecated mirror of `_scoreFile` for `.xml`/`.musicxml`, `null` for any other score and when it is removed (before 2026-12-20 a removed or replaced MusicXML score came back from here) |
 | `_songKind` | `"stems"\|"split"\|"single"\|null` | What audio the song was made from (`flows/new-song.md`); manifest `editor.kind` |
 | `_splitSource` | `{ file, songKey, beatsKey, splitGuitars, stemMoves }` \| null | The mix a stem split replaced, kept until the song is closed for "Split again"; never saved |
 | `_audioUndo` | `[{ changes: [{ before: File, after: File }] }]` | Ctrl+Z of the fragment moves (`pushAudioUndo`, `popAudioUndo`, `canUndoAudio`; 20 deep, newest last), cleared by `clear()`; never saved (`architecture/stem-engine.md` § Move a fragment) |
@@ -62,12 +62,12 @@ last_verified: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Song in
 | `setPresetLoudness(index, values)` | Sets each preset's `loudness` (finite number) or removes it; called at save by `refreshPresetLoudness` (`formats/sngzip.md`) |
 | `remapAudioIds(map, changed)` | Audio tracks merged or split (`src/services/AudioTrackEditService.js`, 2026-11-12): moves every index reference with `map(old) → new indices` (`[]` = gone): parts' `audioIds` (deduplicated) and loudness curve sources, lyrics `audioIds`, light blocks that follow a track (`remapLightAudioIds`: the first new index, else `"0"`), the active track. A part over a `changed` track loses its curve source, so `refreshLinkedLoudnessCurves()` measures it again (the index alone may stay while the sound behind it changed) |
 | `remapInstrumentAudioIdsAfterAudioDeleted(i)` | Drop/shift instrument `audioIds` and `loudnessCurveSource`, and light blocks that follow a track (`source: "audio_channel"`, `remapLightAudioIds`: the deleted track → `"0"`, later ones − 1), after a track delete |
-| `initializeBeatsIfEmpty(beats)` | Sets `_beats` + `_beatsOriginal` only if `_beats` is empty (first import wins) |
+| `initializeBeatsIfEmpty(beats)` | Sets `_beats` + `_beatsOriginal` only if `_beats` is empty (first import wins); the import of a song's first part empties it before (`flows/import-notation.md`) |
 | `clearAllSyncPoints()` | `notes ← notesOriginal`, `_beats ← _beatsOriginal`, score-timed lyrics ← `originalTime`, the light blocks and preset switches back through the notes (`unsyncMap`, `flows/sync-points.md`, since 2026-11-14), sync points `[]` (measures are **not** restored) |
 | `setInstrumentPresets(index, presets)` | A part's presets with new switch times (the Presets lane, a sync-point move), through `normalizePresetList` (`flows/preset-lanes.md`) |
 | `getLyrics()`, `getLyricsTracks()`, `setLyrics(obj)`, `addLyricsTrack(track)`, `deleteLyricsTrack(i)` | Lyrics model; `setLyrics` normalizes. `remapInstrumentAudioIdsAfterAudioDeleted` also remaps lyrics `audioIds` |
 | `updateMeta(patch)` | Copies known fields; `lights` normalized |
-| `setScoreFile(file, name)` | Replaces the single score file |
+| `setScoreFile(file, name)` | Replaces the single score file; `null` removes it |
 | `getSaveObject()` | Manifest object (see `formats/sngzip.md`), with `updatedAt` = now on every call |
 | `applyProjectObject(jszip)` | Loads a parsed archive (called by `editorService.loadProject`, which returns `{ ok, error }` like `save()`; `App.vue` shows the error). Missing `notes{i}.json` → the part opens without notes, a missing `sheet{i}_{n}.png` → that page is skipped, both with a console warning (a package that saved fine could not be reopened before 2026-10-23) |
 | `clear()` | Resets meta, tracks, instruments, beats, sync points, volumes, cover, preview, score; destroys the waveform |

@@ -11,6 +11,12 @@ contextBridge.exposeInMainWorld('musicEditorShell', {
   /** A song is open: closing the window asks first (electron/main.cjs guardWindow). */
   setHasProject: (value) => ipcRenderer.send('shell:set-has-project', Boolean(value)),
   setLanguage: (language, texts) => ipcRenderer.send('shell:set-language', { language, texts }),
+  /** @returns {() => void} unsubscribe; `callback({ url, state: 'completed' | 'cancelled' | 'interrupted' })` */
+  onDownloadDone: (callback) => {
+    const handler = (_event, data) => callback(data)
+    ipcRenderer.on('shell:download-done', handler)
+    return () => ipcRenderer.removeListener('shell:download-done', handler)
+  },
   /** Stem separation (Full edition); implementation in electron/stem-engine-ipc.cjs. */
   stems: {
     status: () => ipcRenderer.invoke('stems:status'),

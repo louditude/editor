@@ -98,6 +98,11 @@ export async function importTrackToProject({
     beats: result?.beats,
   });
 
+  // The song's bars are its first part's. Bars left by parts deleted since may be another score's.
+  if (instrumentIndex === 0) {
+    projectStore.setBeats([]);
+    projectStore.setBeatsOriginal([]);
+  }
   projectStore.initializeBeatsIfEmpty(clone(result?.beats));
 
   // The curve is the game's leveling target: guitar and bass only (keys and drums are never leveled).

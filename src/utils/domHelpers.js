@@ -1,4 +1,5 @@
 // DOM utilities kept separate from core logic so services can stay testable.
+import { downloadResult } from "@/platform/electronShell";
 
 /**
  * Opens a hidden file input and resolves with the selected file (or null if none).
@@ -42,6 +43,8 @@ function pickFiles({ accept, multiple }) {
 
 /**
  * Triggers a download for the provided Blob and suggested filename.
+ *
+ * @returns {Promise<'completed' | 'cancelled' | 'interrupted' | 'unknown'>} how it ended; a browser does not tell
  */
 export function triggerDownload(blob, filename) {
   if (!(blob instanceof Blob)) {
@@ -56,9 +59,11 @@ export function triggerDownload(blob, filename) {
   link.download = safeName;
   link.style.display = "none";
 
+  const result = downloadResult(url);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
 
   URL.revokeObjectURL(url);
+  return result;
 }

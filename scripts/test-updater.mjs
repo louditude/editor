@@ -177,6 +177,23 @@ try {
     core.installPack({ body: bodyD, text: '', baseUrl: `${baseUrl}`, packsDir, localDirs: [], fetchImpl: (url, o) => fetch(url.replace(/files\/0+$/, 'files/stall'), o), stallMs: 300 }),
   /stalled/);
 
+  // A disk that fills up during the download: the install fails, it neither hangs nor takes the app down.
+  const open = fs.promises.open;
+  let writes = 0;
+  fs.promises.open = async (...args) => {
+    const handle = await open(...args);
+    handle.writeFile = async () => {
+      writes += 1;
+      throw Object.assign(new Error('ENOSPC: no space left on device, write'), { code: 'ENOSPC' });
+    };
+    return handle;
+  };
+  const bodyFull = { ...bodyC, serial: 350, files: body.files };
+  await throws('full disk fails the install', () =>
+    core.installPack({ body: bodyFull, text: '', baseUrl, packsDir, localDirs: [], fetchImpl: fetch, stallMs: 300 }), /ENOSPC/);
+  fs.promises.open = open;
+  check('…at a write, and leaves no .part', writes > 0 && !fs.existsSync(path.join(packsDir, '350.part')));
+
   // Offline.
   await throws('no server → error, caller runs what it has', () => core.fetchManifest({ ...opts, baseUrl: 'http://127.0.0.1:9/editor', timeoutMs: 1500 }));
 

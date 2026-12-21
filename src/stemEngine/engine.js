@@ -12,7 +12,6 @@
  */
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { once } from 'node:events';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
@@ -331,23 +330,28 @@ export async function engineStatus(sidecarDir) {
   };
 }
 
-async function downloadOnce(url, dest, sha256, onBytes, signal) {
+async function downloadOnce(url, dest, sha256, onBytes, signal, fetchImpl = fetch) {
   const partial = `${dest}.part`;
-  const response = await fetch(url, { signal, redirect: 'follow' });
+  const response = await fetchImpl(url, { signal, redirect: 'follow' });
   if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
   const hash = createHash('sha256');
-  const out = fs.createWriteStream(partial);
   let received = 0;
+  // A file handle, not a write stream: every write answers for itself, so a full disk or a lost drive fails the
+  // download here instead of waiting for a 'drain' that never comes (the editor's updater had the same fix).
+  let out;
   try {
-    for await (const chunk of response.body) {
+    out = await fsp.open(partial, 'w');
+    for await (const value of response.body) {
+      const chunk = Buffer.from(value.buffer, value.byteOffset, value.byteLength);
       hash.update(chunk);
       received += chunk.length;
+      await out.writeFile(chunk);
       onBytes?.(received);
-      if (!out.write(chunk)) await once(out, 'drain');
     }
-    await new Promise((resolve, reject) => out.end((error) => (error ? reject(error) : resolve())));
+    await out.close();
+    out = null;
   } catch (error) {
-    out.destroy();
+    await out?.close().catch(() => {});
     await fsp.rm(partial, { force: true });
     throw error;
   }
@@ -359,12 +363,12 @@ async function downloadOnce(url, dest, sha256, onBytes, signal) {
   await fsp.rename(partial, dest);
 }
 
-/** First URL that delivers the expected bytes wins. */
-async function downloadVerified(urls, dest, { sha256, onBytes, signal }) {
+/** First URL that delivers the expected bytes wins. `fetchImpl` is for the tests. */
+export async function downloadVerified(urls, dest, { sha256, onBytes, signal, fetchImpl }) {
   const failures = [];
   for (const url of urls) {
     try {
-      await downloadOnce(url, dest, sha256, onBytes, signal);
+      await downloadOnce(url, dest, sha256, onBytes, signal, fetchImpl);
       return;
     } catch (error) {
       if (signal?.aborted) throw abortError();

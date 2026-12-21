@@ -137,6 +137,7 @@ import { editorService } from "@/EditorService";
 import { projectStore } from "@/store/project";
 import { getStemBridge } from "@/platform/electronShell";
 import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { PRODUCT_NAME } from "@/platform/edition";
 import { FULL_FEATURES, requireFullVersion } from "@/platform/fullVersionGate";
 import { missingRequiredSteps, readChecklistSnapshot, songChecklistSteps } from "@/services/songChecklist";
 import { guitarPartsForSplit } from "@/stemEngine/guitarParts";
@@ -224,7 +225,7 @@ export default {
   },
   mounted() {
     // The version tells which build is running (desktop window title, browser tab).
-    if (process.env.VUE_APP_VERSION) document.title = `Louditude Editor ${process.env.VUE_APP_VERSION}`;
+    if (process.env.VUE_APP_VERSION) document.title = `Louditude ${PRODUCT_NAME} ${process.env.VUE_APP_VERSION}`;
     const handleBeforeUnload = (e) => {
       // Electron (file://): blocking beforeunload often ignores the tab close UX and
       // swallows the traffic-light / window close with no dialog — looks like a hang.
@@ -355,7 +356,7 @@ export default {
       // e.g. "Project title is required before saving." (only in the console before)
       if (!result.ok) alert(this.$t("app.errors.saveFailed", { error: result.error }));
       // e.g. notes after the end of the audio (game T-259): saved, but worth a look
-      else if (result.warnings?.length) {
+      else if (!result.cancelled && result.warnings?.length) {
         alert(this.$t("app.savedWithWarnings", { warnings: result.warnings.map((line) => `• ${line}`).join("\n\n") }));
       }
     },

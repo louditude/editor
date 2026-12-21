@@ -25,7 +25,7 @@ related:
   - flows/import-psarc.md
   - flows/import-songsterr.md
   - testing/test-scripts.md
-last_verified: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ 168a670 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: yt-dlp's JavaScript engine); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ c839d37 (0.5.0)
+last_verified: 2026-12-21 @ a5676f9 (+ uncommitted: lyrics and preset changes on every pass of a repeat); before: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ 168a670 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: yt-dlp's JavaScript engine); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ c839d37 (0.5.0)
 ---
 
 # Importers (import plugins)
@@ -173,7 +173,7 @@ There are no links and no picture addresses on purpose: an address can carry dat
 | `audio` | `[{ name, file }]`, at least one, 1 GB together |
 | `score` | `{ name, file }`: GP3–GP8, MusicXML or alphaTex; the extension says which. It may hold tracks that no part plays: the editor reads chord names and finds chords from all of them (`reference/chord-names.md`) |
 | `parts` | `[{ name, type, tracks, hands, capo, presets }]`: `guitar` / `bass` / `piano` / `drums`, score track numbers (several = merged), `"R"` / `"L"` per track for keys. `capo`: only when the score does not say it. `presets`: `{ name, code, timestamps }` as in a song file (`formats/preset-chain.md`) |
-| `barStarts` | Seconds in the recording where each bar starts; without them the score's tempo stays, for music made from the score or a song the author syncs by hand (lyrics and preset switches then on the score's tempo too) |
+| `barStarts` | Seconds in the recording where each bar starts, in playing order; a score with repeat signs may also give one per written bar, and the editor places the later passes by the score's tempo (`playedBarStarts`); without them the score's tempo stays, for music made from the score or a song the author syncs by hand (lyrics and preset switches then on the score's tempo too). Lyrics and preset changes stand on the same grid as `barStarts`; given per written bar (or with none), the editor puts each on every pass of its bar when it writes the repeats out (`draftTimesOnEveryPass` in `src/services/scoreRepeats.js`, since 2026-12-21): one on the first downbeat or before it (the starting sound) stays once |
 | `a4` | Tuning of A4 in Hz, 440 without it |
 | `lyrics` | Lyrics tracks (`formats/lyrics.md`) |
 | `stems` | What the `stems` element gave: `{ split, guitars, moves }` |

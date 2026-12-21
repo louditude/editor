@@ -56,7 +56,8 @@ function emptySummary() {
   return { tab: 0, shape: 0, detected: 0, detectedNames: [], written: [], changed: false, key: null };
 }
 
-function scoreToFile(score) {
+/** The score as the song keeps it once it is no longer the author's own file (GP7). */
+export function scoreToFile(score) {
   const bytes = exportScoreGp7(score);
   return new File([bytes], 'score.gp', { type: 'application/octet-stream' });
 }

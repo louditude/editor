@@ -59,6 +59,11 @@ export function getRawBendPoints(note) {
   return note?.[RAW_BEND_POINTS] ?? note?.bendPoints ?? null;
 }
 
+/** The file's bend points go along when a note is copied (scoreRepeats.js). */
+export function copyRawBendPoints(from, to) {
+  if (from?.[RAW_BEND_POINTS]) to[RAW_BEND_POINTS] = from[RAW_BEND_POINTS];
+}
+
 /**
  * Canonical curve: ascending positions (stable), positions rounded to 1e-4, at one position only the first and the
  * last step (an instant move; steps in between last no time), points on the line between their neighbours dropped.

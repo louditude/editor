@@ -23,7 +23,7 @@ const { PUBLIC_KEYS } = require('./keys.cjs')
 
 /** Bump when a pack needs something only a newer shell has (new Electron, loader change). 2 = mirrors, 3 = Electron 45. */
 const SHELL_VERSION = 3
-const PRODUCT_NAME = 'Louditude Editor'
+const PRODUCT_NAME = 'Louditude Song Editor'
 /** Where the editor's files are when the site's list and the remembered mirror both fail (game ADR 0146). */
 const BUILTIN_MIRRORS = ['https://dl.louditude.com/editor']
 /** The game site's current list, `{ "mirrors": [...] }`. */

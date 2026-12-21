@@ -1,6 +1,6 @@
 {
-  "updateTitle": "Louditude Editor を {version} に更新",
-  "installerTitle": "Louditude Editor を再インストールしてください",
+  "updateTitle": "Louditude Song Editor を {version} に更新",
+  "installerTitle": "Louditude Song Editor を再インストールしてください",
   "installerStatus": "このバージョンは {version} へ自動で更新できません。新しいエディターをダウンロードして、上書きインストールしてください。それまでは、このバージョンを引き続き使えます。",
   "checkingFiles": "ファイルをチェック中…",
   "copyingFiles": "ファイルをコピーしています…",
@@ -12,5 +12,5 @@
   "downloadInstaller": "ダウンロード",
   "continue": "続ける",
   "couldNotStart": "エディタを起動できませんでした。\n\n{message}",
-  "filesMissing": "エディターのファイルが見つかりません。Louditude Editor を再インストールしてください。"
+  "filesMissing": "エディターのファイルが見つかりません。Louditude Song Editor を再インストールしてください。"
 }

@@ -22,7 +22,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ f9f1fa0 (+ uncommitted: no copy on Bunny); before: 2026-12-20 @ 168a670 (1.0.0 live on dl.louditude.com); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ c839d37 (0.5.0)
+last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ a5676f9 (+ uncommitted: the name Song Editor); before: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ f9f1fa0 (+ uncommitted: no copy on Bunny); before: 2026-12-20 @ 168a670 (1.0.0 live on dl.louditude.com); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ c839d37 (0.5.0)
 ---
 
 # Desktop Updates & Publishing
@@ -31,14 +31,14 @@ The installed Full edition is a **shell**: Electron plus a small loader (`shell/
 
 ## Responsibilities
 
-- `shell/main.cjs` — `package.json` `main`. Pins `userData` to `<appData>/Louditude Editor`, holds the single-instance lock, picks a mirror and checks the channel manifest, shows the update window, builds the new pack, then `require`s the best pack's `electron/main.cjs`. `SHELL_VERSION` 3 (Electron 45, editor 0.5.0, 2026-12-19; 2 = mirrors, 2026-11-22). Dev (`electron .` without `LOUDITUDE_EDITOR_UPDATE_URL` / `LOUDITUDE_EDITOR_MIRRORS_URL`) goes straight to `../electron/main.cjs`.
+- `shell/main.cjs` — `package.json` `main`. Pins `userData` to `<appData>/Louditude Song Editor`, holds the single-instance lock, picks a mirror and checks the channel manifest, shows the update window, builds the new pack, then `require`s the best pack's `electron/main.cjs`. `SHELL_VERSION` 3 (Electron 45, editor 0.5.0, 2026-12-19; 2 = mirrors, 2026-11-22). Dev (`electron .` without `LOUDITUDE_EDITOR_UPDATE_URL` / `LOUDITUDE_EDITOR_MIRRORS_URL`) goes straight to `../electron/main.cjs`.
 - `shell/updater-core.cjs` — everything without Electron: manifest signing / checking, the mirror list, pack choice, delta install, crash guard, pruning. Tested by `npm run test:updater`.
-- `shell/update.html` + `shell/update-preload.cjs` — the update window (sandboxed): progress, Skip; or "Reinstall Louditude Editor" with the reason, Download and Continue (game `T-466`; shell 2 says "needs a new installer" without the reason). The game's look: Oswald from `shell/fonts/`, the colours of `src/styles/louditude.css` copied by hand. Its texts and the shell's error boxes are in `shell/locales/<lang>.json`, in the language picked in the editor (`<userData>/editor-language.json`), else the system's (`architecture/localization.md`).
+- `shell/update.html` + `shell/update-preload.cjs` — the update window (sandboxed): progress, Skip; or "Reinstall Louditude Song Editor" with the reason, Download and Continue (game `T-466`; shell 2 says "needs a new installer" without the reason). The game's look: Oswald from `shell/fonts/`, the colours of `src/styles/louditude.css` copied by hand. Its texts and the shell's error boxes are in `shell/locales/<lang>.json`, in the language picked in the editor (`<userData>/editor-language.json`), else the system's (`architecture/localization.md`).
 - `shell/keys.cjs` — the two trusted public keys.
 - `scripts/pack-files.mjs`, `scripts/make-pack.mjs` — what goes into a pack, staged in `.pack/app-pack`.
 - `scripts/publish-editor.mjs` — the publish / rollback command. `scripts/editor-host.mjs` is the Full host: upload, clean-up, the checks; `scripts/landing-page.mjs` fills `landing/index.html` (the download page); `scripts/server/install-editor.sh` does the work on the VPS (puts Full's files in place, swaps the Light build).
 
-**Not responsible for:** the stem engine download (→ `architecture/stem-engine.md`; it lives in `~/.cache/music-editor`, outside the packs), Light edition hosting config (game repo `tools/deploy/server/nginx/louditude.conf`), the site's mirror list (game repo `website/`, `Docs/Reference/WebsiteApi.md` § Music Editor mirrors).
+**Not responsible for:** the stem engine download (→ `architecture/stem-engine.md`; it lives in `~/.cache/music-editor`, outside the packs), Light edition hosting config (game repo `tools/deploy/server/nginx/louditude.conf`), the site's mirror list (game repo `website/`, `Docs/Reference/WebsiteApi.md` § Song Editor mirrors).
 
 ## The app pack
 
@@ -57,10 +57,10 @@ About 19 MB, 82 files (0.4.2 with the importers, 2026-12-19). No npm package is 
 
 ## Start-up (packaged shell)
 
-1. Packs: built-in `resources/app-pack` and the downloaded ones of the shell's channel in `%LOCALAPPDATA%\Louditude Editor\app-packs\<serial>` (Windows) / `~/Library/Application Support/Louditude Editor/app-packs/<serial>` (Mac) / `~/.config/Louditude Editor/app-packs/<serial>` (Linux). The highest serial not marked bad wins; a pack downloaded on another channel (a test run) is ignored. A **local build** (built-in pack without `pack.json`, from `electron:pack:*`) runs its own code and checks nothing, unless `LOUDITUDE_EDITOR_UPDATE_URL`, `LOUDITUDE_EDITOR_MIRRORS_URL` or `LOUDITUDE_EDITOR_CHANNEL` is set.
+1. Packs: built-in `resources/app-pack` and the downloaded ones of the shell's channel in `%LOCALAPPDATA%\Louditude Song Editor\app-packs\<serial>` (Windows) / `~/Library/Application Support/Louditude Song Editor/app-packs/<serial>` (Mac) / `~/.config/Louditude Song Editor/app-packs/<serial>` (Linux). The highest serial not marked bad wins; a pack downloaded on another channel (a test run) is ignored. A **local build** (built-in pack without `pack.json`, from `electron:pack:*`) runs its own code and checks nothing, unless `LOUDITUDE_EDITOR_UPDATE_URL`, `LOUDITUDE_EDITOR_MIRRORS_URL` or `LOUDITUDE_EDITOR_CHANNEL` is set.
 2. The mirrors, in this order (§ Mirrors): the site's list, the last mirror that worked, the built-in one. For each, `GET <mirror>/<channel>/manifest.json?t=…` through an in-memory session (no HTTP cache), 4 s timeout; the first valid manifest not older than the newest serial already seen wins, and its mirror is remembered. Channel `full` unless `LOUDITUDE_EDITOR_CHANNEL`.
-3. `decide`: newer serial (and not below one already seen on that channel, not bad) → **update**; its `minShell` above `SHELL_VERSION` → **installer** window ("Reinstall Louditude Editor": this version cannot update itself to X; link from the manifest, else `louditude.com/full-editor`; Continue keeps the current pack); else **none**. The same window comes when no mirror has a manifest this shell can read but one has a signed, newer one with a higher `format` (`error.tooNew`).
-4. Update: the window shows "Updating Louditude Editor to X", the notes and "a of b MB". Each file is copied from a local pack when the same path has the same size and SHA-256, else downloaded from `<mirror>/files/<sha256>` of the same mirror (20 s stall timeout) and checked. All in `<serial>.part`, renamed when complete. Skip aborts and starts the current pack; closing the window quits; a failure shows for 2.5 s, then the current pack starts.
+3. `decide`: newer serial (and not below one already seen on that channel, not bad) → **update**; its `minShell` above `SHELL_VERSION` → **installer** window ("Reinstall Louditude Song Editor": this version cannot update itself to X; link from the manifest, else `louditude.com/full-editor`; Continue keeps the current pack); else **none**. The same window comes when no mirror has a manifest this shell can read but one has a signed, newer one with a higher `format` (`error.tooNew`).
+4. Update: the window shows "Updating Louditude Song Editor to X", the notes and "a of b MB". Each file is copied from a local pack when the same path has the same size and SHA-256, else downloaded from `<mirror>/files/<sha256>` of the same mirror (20 s stall timeout) and checked; a file that cannot be written (a full disk) fails the update like any other error (shell code: reaches players with a new installer; before 2026-12-20 the window stayed at its last number). All in `<serial>.part`, renamed when complete. Skip aborts and starts the current pack; closing the window quits; a failure shows for 2.5 s, then the current pack starts.
 5. Launch: `state.json` gets `launch.pending`; the shell `require`s `<pack>/electron/main.cjs`. The editor window's creation closes the update window; its first `did-finish-load` clears `pending` and prunes packs (keeps the running one and the best one below it).
 
 No network, a bad signature, a server error on every mirror: one log line per mirror and the best local pack. Log: `app-packs/updater.log` (200 KB, one `.old`).
@@ -93,7 +93,7 @@ A launch whose window never loaded counts as a failure at the next start; two in
 | `minShell` | oldest `SHELL_VERSION` the pack runs on (`MIN_SHELL` in `publish-editor.mjs`) |
 | `notes`, `commit`, `created` | shown in the update window / for us |
 | `files[]` | `{ path, size, sha256 }`; paths with `..`, `\`, a drive or a leading `/`, and `pack.json`, are refused |
-| `installers` | `{ win, mac, linux }` installer paths relative to the mirror the manifest came from (`installers/Louditude-Editor-<version>-win-x64.exe`, `-universal.dmg`, `-linux-amd64.deb`), resolved by the shell for the installer window (by `process.platform`); `mac` / `linux` are missing in a `--no-mac` / `--no-linux` test publish. Shell 1 manifests carried absolute `dl.` links |
+| `installers` | `{ win, mac, linux }` installer paths relative to the mirror the manifest came from (`installers/Louditude-Song-Editor-<version>-win-x64.exe`, `-universal.dmg`, `-linux-amd64.deb`), resolved by the shell for the installer window (by `process.platform`); `mac` / `linux` are missing in a `--no-mac` / `--no-linux` test publish. Shell 1 manifests carried absolute `dl.` links |
 
 ## Host
 
@@ -106,7 +106,7 @@ A launch whose window never loaded counts as a failure at the next start; two in
 | `files/<sha256>` | files of every kept pack, shared between versions |
 | `<channel>/manifest.json` | current manifests (`full`, `test`) |
 | `<channel>/history/<version>.json` | last 3 manifests per channel (rollback) |
-| `installers/Louditude-Editor-<version>-win-x64.exe` / `-universal.dmg` / `-linux-amd64.deb` | installers, versioned names |
+| `installers/Louditude-Song-Editor-<version>-win-x64.exe` / `-universal.dmg` / `-linux-amd64.deb` | installers, versioned names |
 
 Every link inside is relative, so the folder can move to another address as it is. `editor-host.mjs` sends files as one tar to `/tmp/louditude-editor`, where `install-editor.sh full` puts each one beside its place and renames it, so nobody downloads half a file. Clean-up after each publish (`pruneHost`): the current manifest and the 3 newest of the history per channel stay, by their serial, with every file and installer they name; `install-editor.sh full-remove` deletes the rest and refuses anything outside `files/`, `installers/` and the two histories.
 
@@ -148,7 +148,7 @@ A failure after the commit keeps commit and tag; `--version X` with the tag on `
 
 - `files`: `shell/**`, `package.json`, `!**/node_modules/**/*` → `app.asar` ~32 KB; `npmRebuild: false`.
 - `extraResources`: `.pack/app-pack` → `resources/app-pack`.
-- `win.artifactName` `Louditude-Editor-${version}-win-${arch}.${ext}`, `mac.artifactName` `Louditude-Editor-${version}-${arch}.${ext}`, `linux.artifactName` `Louditude-Editor-${version}-linux-${arch}.${ext}` (deb arch `amd64`), `deb.packageName` `louditude-editor` (without it the package took `name` from `package.json`, `editor`, which is a Debian virtual package that nano and vim provide), `nsis.guid` pinned to the GUID of the first appId, so a new installer still upgrades old installs after the appId changed to `com.louditude.editor` (2026-10-30).
+- `win.artifactName` `Louditude-Song-Editor-${version}-win-${arch}.${ext}`, `mac.artifactName` `Louditude-Song-Editor-${version}-${arch}.${ext}`, `linux.artifactName` `Louditude-Song-Editor-${version}-linux-${arch}.${ext}` (deb arch `amd64`), `deb.packageName` `louditude-editor` (without it the package took `name` from `package.json`, `editor`, which is a Debian virtual package that nano and vim provide), `nsis.guid` pinned to the GUID of the first appId, so a new installer still upgrades old installs after the appId changed to `com.louditude.editor` (2026-10-30).
 - Installer ~89 MB (was ~245 MB with the old node_modules in the asar).
 - App icon: the exe's own icon (Explorer, shortcuts) lives in the shell, so it changes only with a new installer. The window and taskbar icon is set in `electron/main.cjs` from the pack's `dist/favicon.ico`, so it reaches installed editors with an update.
 
@@ -166,7 +166,7 @@ A failure after the commit keeps commit and tag; `--version X` with the tag on `
 
 > [!GOTCHA] Raise `SHELL_VERSION` (shell) and `MIN_SHELL` (publish) together whenever a pack needs the new shell — e.g. any Electron upgrade, since a pack runs on whatever Electron the installed shell has.
 
-> [!GOTCHA] A custom Vue CLI mode (`--mode full`) defaults to `NODE_ENV=development`. `build:full` and `publish:editor` set `NODE_ENV=production` (since 2026-10-23; the Full edition had shipped Vue's development build, unhashed `js/app.js`). Both editions are now minified with hashed names (`js/app.<hash>.js`) and no source maps; the minifier may fold the version into a longer string ("Louditude Editor 0.2.2"), so a check that looks for `"<version>"` only works where the code uses the version on its own (the Light build does).
+> [!GOTCHA] A custom Vue CLI mode (`--mode full`) defaults to `NODE_ENV=development`. `build:full` and `publish:editor` set `NODE_ENV=production` (since 2026-10-23; the Full edition had shipped Vue's development build, unhashed `js/app.js`). Both editions are now minified with hashed names (`js/app.<hash>.js`) and no source maps; the minifier may fold the version into a longer string ("Louditude Song Editor 0.2.2"), so a check that looks for `"<version>"` only works where the code uses the version on its own (the Light build does).
 
 ## Measured (2026-10-23, Windows)
 
@@ -178,7 +178,7 @@ Local server, pack with a changed `app.js`: 1.8 MB downloaded, the rest copied; 
 
 ## Measured (2026-11-23, Linux, the real host)
 
-Ubuntu 24.04 laptop, the deb of a `--channel test` publish installed from Bunny with `apt install` (it replaced a hand-installed `editor` 0.3.2 package). Channel test: the shell asked Bunny (`none`, same serial) and opened the editor. Then Full 0.4.0 published and the same install started without `LOUDITUDE_EDITOR_CHANNEL`: `update` → `installed 0.4.0` → the editor started from `~/.config/Louditude Editor/app-packs/1795441068`, about 20 s with the download. The site's mirror list was not live yet, so the built-in Bunny address answered.
+Ubuntu 24.04 laptop, the deb of a `--channel test` publish installed from Bunny with `apt install` (it replaced a hand-installed `editor` 0.3.2 package). Channel test: the shell asked Bunny (`none`, same serial) and opened the editor. Then Full 0.4.0 published and the same install started without `LOUDITUDE_EDITOR_CHANNEL`: `update` → `installed 0.4.0` → the editor started from `~/.config/Louditude Song Editor/app-packs/1795441068`, about 20 s with the download. The site's mirror list was not live yet, so the built-in Bunny address answered.
 
 ## Measured (2026-12-19, Electron 45.8.2, shell 3, nothing published)
 

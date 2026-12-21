@@ -1,4 +1,4 @@
-# Music Editor glossary: French (fr)
+# Song Editor glossary: French (fr)
 
 Extends the game's glossary `tools/localization/glossary.fr.md` (repo root), which wins on every term it lists
 (Morceau, Partie, preset, Accordage, Capodastre, Mesure, Métronome, Paroles, Partition / Tablature, Salle…). Same
@@ -40,7 +40,7 @@ JSON, LUFS, BPM, FFmpeg, yt-dlp, YouTube, GPU, CPU) and key caps (Space) stay as
 | Backing track / Playthrough | Backing track / Playthrough | YouTube clip kinds |
 | Left hand / Right hand chips | MG / MD | |
 | Light / Full edition | version Light / version Full | edition names kept |
-| Song editor / Editor | Éditeur de morceaux / Éditeur | product name "Louditude Editor" kept |
+| Editor (the program, in prose) | éditeur | product names "Song Editor" and "Louditude Song Editor" stay Latin |
 | Engine (stem separation) / model | Moteur / modèle | |
 | Buffer | Buffer | |
 | MB / GB | Mo / Go | |

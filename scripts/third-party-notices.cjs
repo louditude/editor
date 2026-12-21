@@ -64,7 +64,7 @@ const STATIC = [
   },
 ];
 
-const HEADER = `Louditude Editor: third-party notices
+const HEADER = `Louditude Song Editor: third-party notices
 
 Source code of this application, with build instructions: ${SOURCE_URL}
 

@@ -102,15 +102,15 @@ if (process.argv[1] && path.resolve(process.argv[1]).toLowerCase() === fileURLTo
     created: new Date().toISOString(),
     notes: 'Sample notes: what changed in this version.\nA second line.',
     installers: {
-      win: `installers/Louditude-Editor-${version}-win-x64.exe`,
-      mac: `installers/Louditude-Editor-${version}-universal.dmg`,
-      linux: `installers/Louditude-Editor-${version}-linux-amd64.deb`,
+      win: `installers/Louditude-Song-Editor-${version}-win-x64.exe`,
+      mac: `installers/Louditude-Song-Editor-${version}-universal.dmg`,
+      linux: `installers/Louditude-Song-Editor-${version}-linux-amd64.deb`,
     },
   });
   const sizes = {
-    [`Louditude-Editor-${version}-win-x64.exe`]: 118 * 1048576,
-    [`Louditude-Editor-${version}-universal.dmg`]: 236 * 1048576,
-    [`Louditude-Editor-${version}-linux-amd64.deb`]: 84 * 1048576,
+    [`Louditude-Song-Editor-${version}-win-x64.exe`]: 118 * 1048576,
+    [`Louditude-Song-Editor-${version}-universal.dmg`]: 236 * 1048576,
+    [`Louditude-Song-Editor-${version}-linux-amd64.deb`]: 84 * 1048576,
   };
   console.log(writeLanding(out, sample('full'), sizes));
   console.log(writeLanding(out, sample('test'), sizes));

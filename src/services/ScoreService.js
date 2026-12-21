@@ -27,7 +27,8 @@ export class ScoreService {
    * @param {ArrayBuffer|Blob} source
    */
   async loadScoreLyrics(source) {
-    await this.loader.loadScore(source, [-1]);
+    // Lyrics are kept by time, not by bar: their repeats are written out for a project's own score too.
+    await this.loader.loadScore(source, [-1], { repeatsWrittenOut: true });
     const score = this.loader.getScore();
     if (!score || !this.loader.getApi()?.tickCache) {
       throw new Error(t('score.errors.unavailable'));

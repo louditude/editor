@@ -1,6 +1,6 @@
 'use strict'
 
-const { app, BrowserWindow, dialog, ipcMain, Menu, shell } = require('electron')
+const { app, BrowserWindow, dialog, ipcMain, Menu, session, shell } = require('electron')
 const path = require('path')
 const fsPromises = require('fs/promises')
 const { registerStemEngineIpc } = require('./stem-engine-ipc.cjs')
@@ -177,7 +177,29 @@ function setApplicationMenu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate(template))
 }
 
+/**
+ * Tells the page how each of its downloads ended (src/platform/electronShell.js downloadResult): a page only
+ * starts one, the question where to save and the writing come after. A write error (a full disk, a lost drive) can be
+ * resumed for Electron, so it says "interrupted" and waits: here that is the end.
+ */
+function reportDownloads() {
+  session.defaultSession.on('will-download', (_event, item, contents) => {
+    let failed = false
+    item.on('updated', (_updated, state) => {
+      if (state !== 'interrupted' || failed) return
+      failed = true
+      item.cancel()
+    })
+    item.once('done', (_done, state) => {
+      if (contents.isDestroyed()) return
+      contents.send('shell:download-done', { url: item.getURL(), state: failed ? 'interrupted' : state })
+    })
+  })
+}
+
 function registerIpc() {
+  reportDownloads()
+
   ipcMain.handle('shell:ping', async () => ({ ok: true, message: 'pong' }))
 
   ipcMain.on('shell:set-has-project', (_event, value) => {

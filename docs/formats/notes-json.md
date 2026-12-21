@@ -19,7 +19,7 @@ related:
   - flows/sync-points.md
   - integration/game-contract.md
   - reference/chord-names.md
-last_verified: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
+last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
 ---
 
 # notesN.json (Arrangement Notes)
@@ -40,7 +40,7 @@ One file per instrument inside the `.sngzip` (`notes0.json`, `notes1.json`, …;
 |---|---|---|
 | `notes` | group[] | Note groups with sync-point timing applied. |
 | `notesOriginal` | group[] | Deep copy taken at import (before any sync). `clearAllSyncPoints` restores `notes` from it. |
-| `measures` | number[] | Bar start times in seconds (one per master bar), moved by sync points together with the notes. |
+| `measures` | number[] | Bar start times in seconds (one per played bar), moved by sync points together with the notes. |
 
 ### Note group (`notes[]` element)
 
@@ -73,7 +73,7 @@ A group = all notes that start at the same time (all staves of the track are mer
 | `bend` | number | always | Max bend in semitones (`0` = none, also when the curve never bends). Kept for compatibility. |
 | `vibrato` | number | always | AlphaTab vibrato value (`0` = none). |
 | `muted` | bool | always | Dead/muted note (`isDead`). |
-| `measure` | number | always | 0-based bar index. |
+| `measure` | number | always | 0-based bar index, in playing order: the repeats of a score are written out at import (`flows/import-notation.md`, since 2026-12-20). |
 | `tie` | string | always | `""`, `"start"`, `"stop"`, `"continue"`. Tied chains are merged into the origin note (durations summed, destination dropped), so merged origins end up `""`. |
 | `bendValues` | `{position, step}[]` | the note bends | `position` 0–1 of the note's own length (`bendPoint.offset / 60`; before 2026-09-29 the offset was read as quarter notes, game `T-109`), `step` in semitones. Built by `src/services/bendCurve.js` (game `T-159`, `Docs/Decisions/0022-bend-curve-semantics.md`): the raw Guitar Pro points (alphaTab's typed bends keep only the first and last point), ascending, a run at one position keeps its first and last step (an instant move), points on the line between their neighbours dropped. Tied notes: `mergeTiedNotes` → `mergeTieChainBend` — a bend spans following tied notes without bend / vibrato (alphaTab `extendBendArrowsOnTiedNotes`), a continued bend starts at the pitch the chain reached, a tied bend after an unbent note starts from the current pitch. The game reads the curve from 0 at the note start to the first point and holds the last step. Older packages: `tools/bend-refresh` (`testing/bend-refresh.md`) |
 | `maxBend` | number | the note bends | Max `step`. |

@@ -1,4 +1,4 @@
-# Music Editor glossary: Simplified Chinese (zh-Hans)
+# Song Editor glossary: Simplified Chinese (zh-Hans)
 
 The game's `tools/localization/glossary.zh-Hans.md` and `Docs/Systems/Localization.md` win on shared terms. First pass 2026-11-11; native review pending. Nothing saved into a song is translated.
 

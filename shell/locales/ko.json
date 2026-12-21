@@ -1,6 +1,6 @@
 {
-  "updateTitle": "Louditude Editor를 {version} 버전으로 업데이트하는 중",
-  "installerTitle": "Louditude Editor를 다시 설치하세요",
+  "updateTitle": "Louditude Song Editor를 {version} 버전으로 업데이트하는 중",
+  "installerTitle": "Louditude Song Editor를 다시 설치하세요",
   "installerStatus": "이 버전은 스스로 {version} 버전으로 업데이트할 수 없습니다. 새 에디터를 다운로드해 덮어쓰기로 설치하세요. 그때까지는 이 버전을 계속 사용할 수 있습니다.",
   "checkingFiles": "파일 확인 중…",
   "copyingFiles": "파일 복사 중…",
@@ -12,5 +12,5 @@
   "downloadInstaller": "다운로드",
   "continue": "계속",
   "couldNotStart": "에디터를 시작할 수 없습니다.\n\n{message}",
-  "filesMissing": "에디터 파일이 없습니다. Louditude Editor를 다시 설치하세요."
+  "filesMissing": "에디터 파일이 없습니다. Louditude Song Editor를 다시 설치하세요."
 }

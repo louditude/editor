@@ -1,4 +1,4 @@
-# Music Editor glossary: German (de)
+# Song Editor glossary: German (de)
 
 Extends the game's German glossary (`tools/localization/glossary.de.md` in the game repo), which wins on any conflict:
 address with "du" (lowercase), buttons in the infinitive ("Song speichern"), hints as du-imperatives, song data / stem

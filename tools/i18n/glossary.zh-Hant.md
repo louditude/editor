@@ -1,4 +1,4 @@
-# Music Editor glossary: Traditional Chinese for Taiwan (zh-Hant)
+# Song Editor glossary: Traditional Chinese for Taiwan (zh-Hant)
 
 Extends the game's Traditional Chinese glossary (`tools/localization/glossary.zh-Hant.md` in the game repo), which wins
 on any conflict: address with 您, Taiwan vocabulary (檔案, 資料夾, 儲存, 匯入, 載入, 預設 = default), full-width

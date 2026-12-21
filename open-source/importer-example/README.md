@@ -1,6 +1,6 @@
-# Example importer for the Louditude Music Editor
+# Example importer for the Louditude Song Editor
 
-An importer teaches the [Louditude Music Editor](https://github.com/louditude/editor) to read a file it does not know. This one reads a tune in [ABC notation](https://abcnotation.com) and makes a piano part with a simple recording to play along with. Copy it and make your own.
+An importer teaches the [Louditude Song Editor](https://github.com/louditude/editor) to read a file it does not know. This one reads a tune in [ABC notation](https://abcnotation.com) and makes a piano part with a simple recording to play along with. Copy it and make your own.
 
 **The full guide, with everything an importer can do: [the importer guide](https://github.com/louditude/editor/blob/main/docs/importers.md).**
 

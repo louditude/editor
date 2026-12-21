@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the Music Editor on the VPS (run with sudo by scripts/editor-host.mjs; docs/architecture/updates.md § Host).
+# Installs the Song Editor on the VPS (run with sudo by scripts/editor-host.mjs; docs/architecture/updates.md § Host).
 #   install-editor.sh light VERSION        the Light build uploaded to /tmp/louditude-editor/light goes live
 #   install-editor.sh light-rollback X     the Light build before it comes back (X is only logged)
 #   install-editor.sh full FOLDER          the files in /tmp/louditude-editor/full go into FOLDER, each one whole

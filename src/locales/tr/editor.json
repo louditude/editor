@@ -6,6 +6,7 @@
       "notAProject": "Bu bir Louditude projesi değil.",
       "titleRequired": "Kaydetmeden önce proje adı girilmeli.",
       "audioRequired": "Projeyi kaydetmek için dosyası yüklenmiş en az bir ses kanalı gerekir.",
+      "fileNotWritten": "Dosya yazılamadı. Diskteki boş alanı kontrol edin veya başka bir klasöre kaydedin.",
       "manifestMissing": "Manifest dosyası eksik.",
       "manifestInvalid": "Manifest dosyası geçerli bir JSON değil.",
       "manifestNoMeta": "Manifest dosyasında gerekli meta veriler eksik."

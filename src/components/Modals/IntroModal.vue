@@ -13,12 +13,12 @@
       </div>
 
       <div class="intro__inner">
-        <div class="intro__brand">
+        <div class="intro__brand" lang="en">
           <img class="intro__icon" :src="iconUrl" alt="" />
           <div class="lt-display intro__logo">Louditude</div>
           <!-- Which edition is running, Light (the web editor) or Full (the desktop app) (owner 2026-12-08) -->
           <div class="intro__product">
-            {{ $t("intro.product") }}
+            {{ productName }}
             <span class="intro__edition">{{ editionName }}</span>
             <span v-if="version" class="intro__version">{{ version }}</span>
           </div>
@@ -62,7 +62,7 @@
 <script>
 import LanguageMenu from "@/components/LanguageMenu.vue";
 import iconUrl from "@/assets/louditude-icon.png";
-import { EDITION_NAME } from "@/platform/edition";
+import { EDITION_NAME, PRODUCT_NAME } from "@/platform/edition";
 
 export default {
   components: { LanguageMenu },
@@ -76,6 +76,7 @@ export default {
   data() {
     return {
       iconUrl,
+      productName: PRODUCT_NAME,
       editionName: EDITION_NAME,
       isVisible: this.visible,
       dragging: false,

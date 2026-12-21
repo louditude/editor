@@ -7,7 +7,8 @@ import { projectStore } from "@/store/project";
 import { scoreService } from "@/services/ScoreService";
 import { importTrackToProject } from "@/services/ScoreImportService";
 import { fitToRecording } from "@/services/fit-to-recording";
-import { applyImportChords } from "@/services/chords/ProjectChordService";
+import { applyImportChords, scoreToFile } from "@/services/chords/ProjectChordService";
+import { draftTimesOnEveryPass, lyricsOnEveryPass, playedBarStarts } from "@/services/scoreRepeats";
 import { applyCoverColorsToLights, coverToPngDataUrl, findAlbumAndCover } from "@/services/AlbumLookupService";
 import { makeAutoPreview } from "@/services/PreviewService";
 import { processExistingPreviewMp3 } from "@/utils/previewAudio";
@@ -61,6 +62,10 @@ function audioFileName(file, index) {
   return `audio${index + 1}.${known[file.type] || "mp3"}`;
 }
 
+/** A part's preset changes on every pass of their bars (draftTimesOnEveryPass). */
+const presetsOnEveryPass = (presets, passes) =>
+  (presets ?? []).map((preset) => ({ ...preset, timestamps: preset.timestamps.flatMap((time) => passes.change(time)).sort((a, b) => a - b) }));
+
 /**
  * @param {object} draft - readSongDraft()'s result
  * @param {(message: string) => void} [onProgress]
@@ -89,8 +94,10 @@ export async function importSongDraft(draft, onProgress = () => {}) {
   const bytes = await draft.score.file.arrayBuffer();
   projectStore.setScoreFile(new File([bytes], draft.score.name, { type: "application/octet-stream" }), draft.score.name);
   let chords = null;
+  let playedBars = null;
   try {
-    await scoreService.loader.loadScore(bytes, [-1]);
+    await scoreService.loader.loadScore(bytes, [-1], { repeatsWrittenOut: true });
+    playedBars = scoreService.loader.playedBars;
     const score = scoreService.loader.getScore();
     const trackCount = score?.tracks?.length || 0;
     if (draft.parts.some((part) => part.tracks.some((track) => track >= trackCount))) {
@@ -101,11 +108,17 @@ export async function importSongDraft(draft, onProgress = () => {}) {
       extraCapoByTrack: new Map(draft.parts.flatMap((part) => part.tracks.map((track) => [track, part.capo]))),
     });
     chords = chordPass.summary;
-    if (chordPass.scoreFile) projectStore.setScoreFile(chordPass.scoreFile, "score.gp");
+    // An importer gives its lyrics and preset changes on the written bars (bar times one per written bar, or none):
+    // written out, each goes on every pass of its bar (game T-478; docs/architecture/importers.md).
+    const passes =
+      playedBars && draft.barStarts.length < playedBars.length ? draftTimesOnEveryPass(new Uint8Array(bytes), playedBars, draft.barStarts) : null;
+    const lyrics = passes ? draft.lyrics.map((track) => lyricsOnEveryPass(track, passes)) : draft.lyrics;
+    const scoreFile = chordPass.scoreFile ?? (playedBars ? scoreToFile(score) : null);
+    if (scoreFile) projectStore.setScoreFile(scoreFile, "score.gp");
 
     // Before the parts, so their sheets show the words. Audio times: the bars are fitted to the recording afterwards.
-    draft.lyrics.forEach((track) => projectStore.addLyricsTrack(track));
-    const sheetLyrics = draft.lyrics.some((track) => track?.timing === "score") ? sheetLyricSyllables({ tracks: draft.lyrics }) : null;
+    lyrics.forEach((track) => projectStore.addLyricsTrack(track));
+    const sheetLyrics = lyrics.some((track) => track?.timing === "score") ? sheetLyricSyllables({ tracks: lyrics }) : null;
 
     for (const [index, part] of draft.parts.entries()) {
       onProgress(t("importers.progress.part", { index: index + 1, count: draft.parts.length, name: part.name }));
@@ -117,7 +130,7 @@ export async function importSongDraft(draft, onProgress = () => {}) {
         instrumentType: part.type,
         extraCapo: part.capo,
         trackName: part.name || score.tracks[part.tracks[0]]?.name || "",
-        presets: part.presets,
+        presets: passes ? presetsOnEveryPass(part.presets, passes) : part.presets,
         hz: draft.a4,
         audioIds: [],
         useLoadedScore: true,
@@ -138,7 +151,9 @@ export async function importSongDraft(draft, onProgress = () => {}) {
     const { beats, syncPoints } = fitToRecording({
       beats: projectStore.getBeats(),
       instruments: projectStore.getInstruments(),
-      originalMeasureStarts: draft.barStarts,
+      originalMeasureStarts: playedBars
+        ? playedBarStarts(draft.barStarts, playedBars, projectStore.getBeats().map((bar) => bar.data[0]))
+        : draft.barStarts,
     });
     projectStore.setBeats(beats);
     projectStore.setMultiSyncPoints(syncPoints);

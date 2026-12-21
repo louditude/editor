@@ -77,7 +77,7 @@ import { projectStore } from "@/store/project";
 import { ScoreLoaderService } from "@/services/ScoreLoaderService";
 import { scoreService } from "@/services/ScoreService";
 import { importTrackToProject } from "@/services/ScoreImportService";
-import { applyImportChords } from "@/services/chords/ProjectChordService";
+import { applyImportChords, scoreToFile } from "@/services/chords/ProjectChordService";
 import { askAboutFoundChords } from "@/services/chords/chordQuestion";
 import { Tuning, applyMusicXmlTuning, musicXmlProgram } from "@/utils/tuning";
 import { isPercussionTrack } from "@/services/drums/drumHits";
@@ -126,6 +126,8 @@ export default {
       /** { title, value, trackIndexes, tuning, isPercussion, noteCount, role, type, selected, imported, bothHands? } */
       trackOptions: [],
       hideDynamics: false,
+      /** Number of the running parse: one that ends after the dialog closed or another file was picked changes nothing. */
+      parseRun: 0,
     };
   },
   watch: {
@@ -140,6 +142,7 @@ export default {
         // The track list belongs to the file it was parsed from: kept, the next open (another file
         // picked, another project) listed the old file's tracks and imported by their index.
         this.trackOptions = [];
+        this.parseRun += 1;
       } else {
         const existingScoreFile = projectStore.getScoreFile();
         if(existingScoreFile) {
@@ -227,6 +230,8 @@ export default {
       });
     },
     async parseTracks(event, loadfile) {
+      const run = ++this.parseRun;
+      const isStale = () => run !== this.parseRun;
       const file = this.resolveSelectedFile(event, loadfile);
       if (!file) {
         this.trackOptions = [];
@@ -244,6 +249,10 @@ export default {
         const reader = new FileReader();
         await new Promise((resolve) => {
           reader.onload = (e) => {
+            if (isStale()) {
+              resolve();
+              return;
+            }
             const parser = new DOMParser();
             this.originalXmlContent = e.target.result;
             this.updateFilteredXmlContent();
@@ -290,6 +299,10 @@ export default {
             resolve();
           };
           reader.onerror = () => {
+            if (isStale()) {
+              resolve();
+              return;
+            }
             alert(this.$t("importPart.errors.readMusicXmlFailed"));
             this.musicXmlFile = null;
             this.trackOptions = [];
@@ -303,6 +316,7 @@ export default {
         try {
           const arrayBuffer = await file.arrayBuffer();
           await loader.loadScore(arrayBuffer);
+          if (isStale()) return;
 
           const score = loader.getScore();
           if (!score || !score.tracks) {
@@ -339,6 +353,7 @@ export default {
           }
 
         } catch (error) {
+          if (isStale()) return;
           console.error('Error parsing score file:', error);
           alert(this.$t("importPart.errors.parseFailed", { error: error.message }));
           this.musicXmlFile = null;
@@ -347,6 +362,7 @@ export default {
           loader.clear();
         }
       }
+      if (isStale()) return;
       // Dynamics marks (p, mf, f) mean nothing on a guitar or bass sheet: hidden by default when the file has one.
       this.hideDynamics = this.trackOptions.some((option) => option.type === INSTRUMENT_TYPE.GUITAR || option.type === INSTRUMENT_TYPE.BASS);
     },
@@ -371,18 +387,24 @@ export default {
       });
     },
     async finishImport() {
-      const scoreFile = this.musicXmlFile;
+      const pickedFile = this.musicXmlFile;
+      // The file the song keeps: the author's own, or the score with its repeats written out.
+      let scoreFile = pickedFile;
+      const firstNew = projectStore.getInstruments().length;
+      // A part added from the song's own score counts the bars the way the parts already there do.
+      const repeatsWrittenOut = !(firstNew && pickedFile === projectStore.getScoreFile());
       const tracks = this.selectedTracks.map((option) => ({
         trackIndexes: [...option.trackIndexes],
         type: option.type,
-        musicXmlTuning: this.isMusicXml && isStringInstrumentType(option.type) ? option.tuning : null,
       }));
+      const musicXmlTunings = this.isMusicXml
+        ? this.trackOptions.filter((option) => isStringInstrumentType(option.type)).map((option) => [option.trackIndexes[0], option.tuning])
+        : [];
       const names = this.partNames(this.selectedTracks);
-      const firstNew = projectStore.getInstruments().length;
       const fileForImport = this.isMusicXml && this.hideDynamics && this.originalXmlContent
         // For MusicXML, dynamics can be filtered out
         ? new Blob([this.filteredXmlContent || this.stripDynamicsBlocks(this.originalXmlContent)], { type: "application/xml" })
-        : scoreFile;
+        : pickedFile;
       this.$emit("close");
       this.$emit("loading", true);
 
@@ -391,12 +413,13 @@ export default {
       try {
         fileUrl = URL.createObjectURL(fileForImport);
         // Every track loaded: the chord pass reads them all (chord names written anywhere, notes for the
-        // chords found). The parts get the names in their notes and sheets; the score file stays the author's.
-        await scoreService.loader.loadScore(fileUrl, [-1]);
+        // chords found). The parts get the names in their notes and sheets; the score file stays the author's, without
+        // the names.
+        await scoreService.loader.loadScore(fileUrl, [-1], { repeatsWrittenOut });
         const score = scoreService.loader.getScore();
-        for (const { trackIndexes, musicXmlTuning } of tracks) {
-          applyMusicXmlTuning(score.tracks[trackIndexes[0]], musicXmlTuning);
-        }
+        musicXmlTunings.forEach(([trackIndex, tuning]) => applyMusicXmlTuning(score.tracks[trackIndex], tuning));
+        // Repeats written out: the song's bars are the bars of this score, not of the file.
+        if (scoreService.loader.playedBars) scoreFile = scoreToFile(score);
         chords = applyImportChords(
           score,
           tracks.map((track) => ({ trackIndexes: track.trackIndexes, type: track.type }))

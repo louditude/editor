@@ -1,6 +1,6 @@
 {
-  "updateTitle": "将 Louditude Editor 更新至 {version}",
-  "installerTitle": "请重新安装 Louditude Editor",
+  "updateTitle": "将 Louditude Song Editor 更新至 {version}",
+  "installerTitle": "请重新安装 Louditude Song Editor",
   "installerStatus": "此版本无法自行更新到 {version}。请下载新的编辑器并覆盖安装。在此之前，您可以继续使用此版本。",
   "checkingFiles": "正在检查文件...",
   "copyingFiles": "正在复制文件...",
@@ -12,5 +12,5 @@
   "downloadInstaller": "下载",
   "continue": "继续",
   "couldNotStart": "编辑器无法启动。\n\n{message}",
-  "filesMissing": "编辑器文件缺失。请重新安装 Louditude Editor。"
+  "filesMissing": "编辑器文件缺失。请重新安装 Louditude Song Editor。"
 }

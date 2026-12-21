@@ -1,4 +1,4 @@
-# Music Editor glossary: Russian (ru)
+# Song Editor glossary: Russian (ru)
 
 Extends the game's glossary `tools/localization/glossary.ru.md` (in the game repo), which wins on any conflict: address
 with capitalised "Вы" (Вы, Ваш…), verbs in plural, no gendered forms for the user; buttons and menu items in the

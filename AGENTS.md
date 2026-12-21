@@ -1,4 +1,4 @@
-# AGENTS.md — Music Editor
+# AGENTS.md — Song Editor
 
 ## What this repo is
 

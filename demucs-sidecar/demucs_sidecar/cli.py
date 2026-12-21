@@ -37,7 +37,7 @@ def _fail(code: int, message: str) -> int:
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="demucs_sidecar", description="Louditude Music Editor stem engine")
+    parser = argparse.ArgumentParser(prog="demucs_sidecar", description="Louditude Song Editor stem engine")
     sub = parser.add_subparsers(dest="command", required=True)
 
     def common(p: argparse.ArgumentParser) -> None:

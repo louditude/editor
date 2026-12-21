@@ -62,8 +62,9 @@ export const editorService = {
     async save() {
         try {
             const { blob, filename, warnings } = await buildProjectZipFromStore();
-            triggerDownload(blob, filename);
-            return { ok: true, warnings };
+            const download = await triggerDownload(blob, filename);
+            if (download === "interrupted") return { ok: false, error: t("editor.errors.fileNotWritten") };
+            return { ok: true, cancelled: download === "cancelled", warnings };
         } catch (error) {
             console.error("Failed to save project:", error);
             return { ok: false, error: error instanceof Error ? error.message : String(error) };

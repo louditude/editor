@@ -1,5 +1,5 @@
 ---
-title: Music Editor Overview
+title: Song Editor Overview
 type: overview
 status: stable
 code:
@@ -11,12 +11,12 @@ related:
   - architecture/process-model.md
   - formats/sngzip.md
   - integration/game-contract.md
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them; Electron 45, shell 3)
+last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the name Song Editor); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them; Electron 45, shell 3)
 ---
 
-# Music Editor Overview
+# Song Editor Overview
 
-Louditude Editor is the content tool for the UE rhythm/instrument game in the parent folder. It builds one song package — the **`.sngzip`** — from audio and notation: notes timed to the audio, sheet images, a 30 s preview, cover, per-arrangement effect presets, loudness targets, and stage-lighting blocks. The game loads these files from its `Mods/` folder. Separate git repo, nested inside the game checkout (`music-editor/`).
+Louditude Song Editor is the content tool for the UE rhythm/instrument game in the parent folder. It builds one song package — the **`.sngzip`** — from audio and notation: notes timed to the audio, sheet images, a 30 s preview, cover, per-arrangement effect presets, loudness targets, and stage-lighting blocks. The game loads these files from its `Mods/` folder. Separate git repo, nested inside the game checkout (`music-editor/`).
 
 Guitar and bass parts can use extended tunings. The notation import preserves 7/8-string guitars and 5/6-string basses in packages.
 

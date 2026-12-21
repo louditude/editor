@@ -1,4 +1,4 @@
-# Music Editor glossary: Italian (it)
+# Song Editor glossary: Italian (it)
 
 Extends the game's Italian glossary (`tools/localization/glossary.it.md` in the game repo), which wins on any conflict:
 address with "tu", buttons and menu items as short tu imperatives ("Salva", "Importa parte"), question titles may use

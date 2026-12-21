@@ -6,6 +6,7 @@
       "notAProject": "Non è un progetto Louditude.",
       "titleRequired": "Per salvare serve il titolo del progetto.",
       "audioRequired": "Per salvare il progetto serve almeno una traccia audio con un file caricato.",
+      "fileNotWritten": "Impossibile scrivere il file. Controlla lo spazio libero sul disco o salva in un’altra cartella.",
       "manifestMissing": "Manca il file manifest.",
       "manifestInvalid": "Il file manifest non è un JSON valido.",
       "manifestNoMeta": "Nel manifest mancano metadati obbligatori."

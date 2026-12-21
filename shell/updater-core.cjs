@@ -347,6 +347,8 @@ async function findLocal(entry, localDirs) {
 }
 
 async function downloadBlob({ url, dest, entry, fetchImpl, signal, stallMs, onBytes }) {
+  // A file handle, not a write stream: every write answers for itself, so a full disk fails the update here.
+  const out = await fsp.open(dest, 'w')
   const controller = new AbortController()
   const abort = () => controller.abort()
   if (signal) {
@@ -356,7 +358,6 @@ async function downloadBlob({ url, dest, entry, fetchImpl, signal, stallMs, onBy
   let stall = setTimeout(abort, stallMs)
   const hash = crypto.createHash('sha256')
   let size = 0
-  const out = fs.createWriteStream(dest)
   try {
     const response = await fetchImpl(url, { signal: controller.signal, cache: 'no-store' })
     if (!response.ok) throw new Error(`${entry.path}: HTTP ${response.status}`)
@@ -369,7 +370,7 @@ async function downloadBlob({ url, dest, entry, fetchImpl, signal, stallMs, onBy
       const chunk = Buffer.from(value.buffer, value.byteOffset, value.byteLength)
       hash.update(chunk)
       size += chunk.length
-      if (!out.write(chunk)) await new Promise((resolve) => out.once('drain', resolve))
+      await out.writeFile(chunk)
       onBytes(chunk.length)
     }
   } catch (error) {
@@ -378,7 +379,7 @@ async function downloadBlob({ url, dest, entry, fetchImpl, signal, stallMs, onBy
   } finally {
     clearTimeout(stall)
     if (signal) signal.removeEventListener('abort', abort)
-    await new Promise((resolve) => out.end(resolve))
+    await out.close()
   }
   if (size !== entry.size || hash.digest('hex') !== entry.sha256) throw new Error(`${entry.path}: download does not match the manifest`)
 }

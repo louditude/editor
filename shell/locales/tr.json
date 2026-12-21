@@ -1,6 +1,6 @@
 {
-  "updateTitle": "Louditude Editor {version} sürümüne güncelleniyor",
-  "installerTitle": "Louditude Editor’ü yeniden yükleyin",
+  "updateTitle": "Louditude Song Editor {version} sürümüne güncelleniyor",
+  "installerTitle": "Louditude Song Editor’ü yeniden yükleyin",
   "installerStatus": "Bu sürüm kendini {version} sürümüne güncelleyemiyor. Yeni editörü indirip bunun üzerine yükleyin. O zamana kadar bu sürümü kullanabilirsiniz.",
   "checkingFiles": "Dosyalar denetleniyor…",
   "copyingFiles": "Dosyalar kopyalanıyor…",
@@ -12,5 +12,5 @@
   "downloadInstaller": "İndir",
   "continue": "Devam",
   "couldNotStart": "Editör başlatılamadı.\n\n{message}",
-  "filesMissing": "Editör dosyaları eksik. Lütfen Louditude Editor uygulamasını yeniden yükleyin."
+  "filesMissing": "Editör dosyaları eksik. Lütfen Louditude Song Editor uygulamasını yeniden yükleyin."
 }

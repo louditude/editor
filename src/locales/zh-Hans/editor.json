@@ -6,6 +6,7 @@
       "notAProject": "不是 Louditude 项目。",
       "titleRequired": "保存前需要提供项目标题。",
       "audioRequired": "保存项目需要至少一个带有加载文件的音轨。",
+      "fileNotWritten": "无法写入文件。请检查磁盘可用空间，或保存到其他文件夹。",
       "manifestMissing": "清单文件丢失。",
       "manifestInvalid": "清单文件是无效的 JSON。",
       "manifestNoMeta": "清单缺少所需的元数据。"

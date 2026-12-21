@@ -6,6 +6,7 @@
       "notAProject": "Kein Louditude-Projekt.",
       "titleRequired": "Vor dem Speichern braucht das Projekt einen Titel.",
       "audioRequired": "Zum Speichern braucht das Projekt mindestens eine Audiospur mit geladener Datei.",
+      "fileNotWritten": "Die Datei konnte nicht geschrieben werden. Prüfe den freien Speicherplatz oder speichere in einem anderen Ordner.",
       "manifestMissing": "Die Manifest-Datei fehlt.",
       "manifestInvalid": "Die Manifest-Datei ist kein gültiges JSON.",
       "manifestNoMeta": "Im Manifest fehlen erforderliche Metadaten."

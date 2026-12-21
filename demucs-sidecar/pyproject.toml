@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "demucs-sidecar"
 version = "0.1.0"
-description = "Music Editor stem engine: six stems with BS-RoFormer SW or Demucs htdemucs_6s (installed by the editor from locks/)"
+description = "Song Editor stem engine: six stems with BS-RoFormer SW or Demucs htdemucs_6s (installed by the editor from locks/)"
 readme = "README.md"
 requires-python = ">=3.10,<3.13"
 # Informational: the editor installs the exact, hash-pinned sets of locks/ instead.

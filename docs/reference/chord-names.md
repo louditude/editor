@@ -23,7 +23,7 @@ related:
   - flows/import-notation.md
   - flows/piano-from-guitar.md
   - architecture/sheet-render.md
-last_verified: 2026-12-20 @ 168a670 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ 168a670 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Chord Names
@@ -119,7 +119,7 @@ Kiss Me (capo 3) now reads `Eb | Ebmaj7 | Eb7 | Ebmaj7`, in the intro and in the
 |---|---|---|
 | Songsterr importer; CLI, `extractArrangements` | guitar and keys parts | The score holds the song's other tracks too. Songsterr frets are relative to the capo: a part's capo goes in `extraCapoByTrack`, the other tracks have theirs in the score. The project score becomes the GP7 with the names |
 | CDLC importer, any other importer | every guitar / keys arrangement | Same; `score.gp` replaces `score.gp5` when names changed |
-| Import part (GP / MusicXML) | the imported track | All tracks are loaded for the pass. The part's notes and sheets get the names; the score file stays the author's |
+| Import part (GP / MusicXML) | the imported track | All tracks are loaded for the pass. The part's notes and sheets get the names; the score file stays the author's (with repeats: the written-out one, `flows/import-notation.md`), without the names |
 | Generate piano part | the new piano track | The guitar's written names are moved to the piano (concert) |
 | Song info → **Chord names** | every guitar / keys part whose score tracks are in the score file | **Find chords** (`detect: true`) / **Remove found chords** (`detect: false`), see below |
 

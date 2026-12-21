@@ -1,4 +1,4 @@
-# Music Editor glossary: Spanish (es)
+# Song Editor glossary: Spanish (es)
 
 Extends the game's glossary `tools/localization/glossary.es.md` in the game repo (rules, style and terms there win on
 any conflict). Neutral international Spanish, "tú" forms, no "vosotros"; gender-neutral about the user; Title Case →

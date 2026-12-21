@@ -1,11 +1,11 @@
 ---
-title: Documentation Conventions (Music Editor)
+title: Documentation Conventions (Song Editor)
 type: meta
 status: stable
 last_verified: 2026-09-25 @ 1dd2d47
 ---
 
-# Documentation Conventions (Music Editor)
+# Documentation Conventions (Song Editor)
 
 This repo follows the **same conventions as the game repo's `Docs/CONVENTIONS.md`** (parent folder: `../Docs/CONVENTIONS.md`), including its page templates in `../Docs/_Templates/`. Read that file first. Below are only the editor-specific differences and the mandatory rules.
 
@@ -35,6 +35,10 @@ In the **same task** as any code/config change that alters behavior or structure
 5. Removed code → remove or rewrite its docs.
 
 Pure refactors with no behavioral change skip page updates but still get a CHANGELOG line if files moved or were renamed.
+
+## Name
+
+The product is **Song Editor**, in full **Louditude Song Editor**, never translated (game ADR 0148). The app takes it from `PRODUCT_NAME` (`src/platform/edition.js`). Identifiers keep their old form: `music-editor/`, `louditude-editor`, `musicEditorShell`.
 
 ## Language
 

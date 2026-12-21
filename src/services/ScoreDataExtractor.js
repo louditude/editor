@@ -262,6 +262,17 @@ export class ScoreDataExtractor {
   }
 
   /**
+   * Seconds of a stretch of ticks at one tempo. alphaTab counts 960 ticks per quarter: twice TICKS_PER_QUARTER, hence
+   * the tempo times 2.
+   * @param {number} ticks
+   * @param {number} tempo - quarter notes per minute
+   * @returns {number}
+   */
+  segmentSeconds(ticks, tempo) {
+    return (ticks / TICKS_PER_QUARTER) * (60 / (tempo * 2));
+  }
+
+  /**
    * Converts ticks to seconds, accounting for tempo changes
    * @param {number} tick - position in ticks
    * @param {object} tickCache - tickCache from the AlphaTab API
@@ -272,84 +283,29 @@ export class ScoreDataExtractor {
       return 0;
     }
 
+    // Every segment runs at its own tempo. The ticks of a bar's tempo changes are absolute, like its start and end,
+    // and a change may stand in the middle of a bar.
     let totalSeconds = 0;
-    let currentTick = 0;
-
-    // Find the master bar that contains this tick
-    for (const masterBarLookup of tickCache.masterBars) {
-      if (tick < masterBarLookup.start) {
+    for (const bar of tickCache.masterBars) {
+      if (tick < bar.start) {
         break;
       }
-
-      if (tick >= masterBarLookup.start && tick <= masterBarLookup.end) {
-        // This tick lies within this master bar
-        const tickInBar = tick - masterBarLookup.start;
-
-        // Handle tempo changes within this master bar
-        const tempoChanges = masterBarLookup.tempoChanges || [];
-        let lastTempoChangeTick = 0;
-        let currentTempo = tempoChanges.length > 0 ? tempoChanges[0].tempo : FALLBACK_BPM;
-
-        for (let i = 0; i < tempoChanges.length; i++) {
-          const tempoChange = tempoChanges[i];
-          const nextTempoChangeTick = i + 1 < tempoChanges.length
-            ? tempoChanges[i + 1].tick
-            : masterBarLookup.end - masterBarLookup.start;
-
-          if (tickInBar >= tempoChange.tick && tickInBar < nextTempoChangeTick) {
-            // Compute time for the segment before this tempo change
-            const segmentTicks = tempoChange.tick - lastTempoChangeTick;
-            // AlphaTab may store tempo as "quarter notes per minute" instead of "beats per minute"
-            // Multiply by 2 as a correction
-            const segmentSeconds = (segmentTicks / TICKS_PER_QUARTER) * (60 / (currentTempo * 2));
-            totalSeconds += segmentSeconds;
-
-            // Update for the current segment
-            currentTempo = tempoChange.tempo;
-            const remainingTicks = tickInBar - tempoChange.tick;
-            const remainingSeconds = (remainingTicks / TICKS_PER_QUARTER) * (60 / (currentTempo * 2));
-            totalSeconds += remainingSeconds;
-
-            return totalSeconds;
-          }
-
-          // Add time for this tempo segment
-          const segmentTicks = tempoChange.tick - lastTempoChangeTick;
-          // AlphaTab may store tempo as "quarter notes per minute" instead of "beats per minute"
-          // Multiply by 2 as a correction
-          const segmentSeconds = (segmentTicks / TICKS_PER_QUARTER) * (60 / (currentTempo * 2));
-          totalSeconds += segmentSeconds;
-
-          lastTempoChangeTick = tempoChange.tick;
-          currentTempo = tempoChange.tempo;
+      const tempoChanges = bar.tempoChanges || [];
+      const end = Math.min(tick, bar.end);
+      let segmentStart = bar.start;
+      let tempo = tempoChanges.length > 0 ? tempoChanges[0].tempo : FALLBACK_BPM;
+      for (const change of tempoChanges) {
+        if (change.tick >= end) {
+          break;
         }
-
-        // Add the remaining time within this master bar
-        const remainingTicks = tickInBar - lastTempoChangeTick;
-        // AlphaTab may store tempo as "quarter notes per minute" instead of "beats per minute"
-        // Multiply by 2 as a correction
-        const remainingSeconds = (remainingTicks / TICKS_PER_QUARTER) * (60 / (currentTempo * 2));
-        totalSeconds += remainingSeconds;
-
-        return totalSeconds;
+        totalSeconds += this.segmentSeconds(change.tick - segmentStart, tempo);
+        segmentStart = change.tick;
+        tempo = change.tempo;
       }
-
-      // Add the full time for this master bar (a preceding bar)
-      // Simplified logic: use the first tempo for the whole bar
-      // (preceding bars don't need detailed tempo-change handling)
-      const barDuration = masterBarLookup.end - masterBarLookup.start;
-      const tempoChanges = masterBarLookup.tempoChanges || [];
-      const barTempo = tempoChanges.length > 0 ? tempoChanges[0].tempo : FALLBACK_BPM;
-      
-      // AlphaTab may store tempo as "quarter notes per minute" instead of "beats per minute"
-      // Multiply by 2 as a correction
-      const barSeconds = (barDuration / TICKS_PER_QUARTER) * (60 / (barTempo * 2));
-      totalSeconds += barSeconds;
-      
-      // Log for diagnostics (only for the first few bars)
-      const barIndex = tickCache.masterBars.indexOf(masterBarLookup);
-      
-      currentTick = masterBarLookup.end;
+      totalSeconds += this.segmentSeconds(end - segmentStart, tempo);
+      if (tick <= bar.end) {
+        break;
+      }
     }
 
     return totalSeconds;
@@ -945,31 +901,13 @@ export class ScoreDataExtractor {
 
       const startTick = masterBarLookup.start;
       const endTick = masterBarLookup.end;
-      const startTimeSeconds = this.ticksToSeconds(startTick, tickCache);
-      const endTimeSeconds = this.ticksToSeconds(endTick, tickCache);
-
-      // Get the tempo
-      const tempoChanges = masterBarLookup.tempoChanges || [];
-      const tempo = tempoChanges.length > 0 ? tempoChanges[0].tempo : FALLBACK_BPM;
-      
-
       // Compute the number of beats in the measure (depends on time signature)
       const timeSignature = masterBar.timeSignatureNumerator || 4;
-      
-      // Duration of one beat in seconds
-      // For 4/4: beatDuration = (60 / tempo) / 1 = 60 / tempo (one quarter = one beat)
-      // For 3/4: beatDuration = (60 / tempo) / 1 = 60 / tempo (one quarter = one beat)
-      // Formula: (60 / tempo) / (timeSignature / 4) means beat = quarter note
-      const beatDuration = (60 / tempo) / (timeSignature / 4);
-      
-      // Alternatively, compute it from the measure duration
-      const barDurationSeconds = endTimeSeconds - startTimeSeconds;
-      const beatDurationFromBar = barDurationSeconds / timeSignature;
 
+      // Evenly spaced in ticks, not in seconds: the tempo can change inside the bar.
       const currentBeats = [];
       for (let i = 0; i < timeSignature; i++) {
-        // Use the measure-duration computation for accuracy
-        currentBeats.push(startTimeSeconds + i * beatDurationFromBar);
+        currentBeats.push(this.ticksToSeconds(startTick + ((endTick - startTick) * i) / timeSignature, tickCache));
       }
 
       beats.push({ data: currentBeats });

@@ -1,6 +1,6 @@
 {
-  "updateTitle": "Оновлення Louditude Editor до {version}",
-  "installerTitle": "Перевстановіть Louditude Editor",
+  "updateTitle": "Оновлення Louditude Song Editor до {version}",
+  "installerTitle": "Перевстановіть Louditude Song Editor",
   "installerStatus": "Ця версія не може сама оновитися до {version}. Завантажте новий редактор і встановіть його поверх цього. Доти можна користуватися цією версією.",
   "checkingFiles": "Перевірка файлів…",
   "copyingFiles": "Копіювання файлів…",
@@ -12,5 +12,5 @@
   "downloadInstaller": "Завантажити",
   "continue": "Продовжити",
   "couldNotStart": "Не вдалося запустити редактор.\n\n{message}",
-  "filesMissing": "Файли редактора відсутні. Перевстановіть Louditude Editor."
+  "filesMissing": "Файли редактора відсутні. Перевстановіть Louditude Song Editor."
 }

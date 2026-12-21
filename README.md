@@ -1,4 +1,4 @@
-# Music Editor
+# Song Editor
 
 Content editor for the UE game in the parent folder: builds `.sngzip` song packages (audio, notes timed to audio, sheet images, preview, cover, effect presets, loudness targets, stage lighting) from MP3 + Guitar Pro/MusicXML scores. Vue 3 + Vuetify 3; runs in the browser (Light edition) or as an Electron desktop app with Demucs stem separation (Full edition).
 

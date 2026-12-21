@@ -1,13 +1,13 @@
 ---
-title: Music Editor Documentation
+title: Song Editor Documentation
 type: meta
 status: stable
 last_verified: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
-# Music Editor Documentation
+# Song Editor Documentation
 
-Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electron content tool that produces `.sngzip` song packages for the UE game in the parent folder). Read `CONVENTIONS.md` before editing any page. Code is the source of truth; these pages describe it.
+Entry point for humans and AI agents working on the Song Editor (Vue 3 + Electron content tool that produces `.sngzip` song packages for the UE game in the parent folder). Read `CONVENTIONS.md` before editing any page. Code is the source of truth; these pages describe it.
 
 ## Start here
 
@@ -69,4 +69,4 @@ Entry point for humans and AI agents working on the Music Editor (Vue 3 + Electr
 
 ## Game-side docs
 
-The game repo (parent folder) documents the consumer side: `Docs/Reference/SngzipFormat.md`, `Docs/Reference/NotesJsonFormat.md`, `Docs/Reference/PresetChainFormat.md`, `Docs/Reference/MusicEditorIntegration.md`, and its conventions in `Docs/CONVENTIONS.md`.
+The game repo (parent folder) documents the consumer side: `Docs/Reference/SngzipFormat.md`, `Docs/Reference/NotesJsonFormat.md`, `Docs/Reference/PresetChainFormat.md`, `Docs/Reference/SongEditorIntegration.md`, and its conventions in `Docs/CONVENTIONS.md`.

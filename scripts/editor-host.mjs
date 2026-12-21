@@ -4,7 +4,7 @@
  *
  *   index.html, test/index.html, assets/      the download page (landing-page.mjs)
  *   files/<sha256>                            the app packs' files, shared between versions
- *   installers/Louditude-Editor-<version>-…
+ *   installers/Louditude-Song-Editor-<version>-…
  *   <channel>/manifest.json                   what an installed editor asks for; the newest KEEP_HISTORY are
  *   <channel>/history/<version>.json          kept for a rollback, with their files and installers
  *

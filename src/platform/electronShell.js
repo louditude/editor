@@ -61,6 +61,24 @@ export function getLinkAudioBridge() {
 }
 
 /**
+ * How the download of `url` ends (electron/main.cjs reportDownloads): ask before starting it. A browser does not tell.
+ *
+ * @param {string} url
+ * @returns {Promise<'completed' | 'cancelled' | 'interrupted' | 'unknown'>}
+ */
+export function downloadResult(url) {
+  const onDone = typeof window !== 'undefined' && window.musicEditorShell?.onDownloadDone
+  if (typeof onDone !== 'function') return Promise.resolve('unknown')
+  return new Promise((resolve) => {
+    const stop = onDone((download) => {
+      if (download.url !== url) return
+      stop()
+      resolve(download.state)
+    })
+  })
+}
+
+/**
  * The editor's language for the main process's own texts (dialogs, menus; electron/shell-texts.cjs).
  * No-op in the browser.
  *

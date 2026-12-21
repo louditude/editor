@@ -1,6 +1,6 @@
 # Stem engine (Python side)
 
-The Python half of the Music Editor's stem separation: splits a song into six stems (drums, bass,
+The Python half of the Song Editor's stem separation: splits a song into six stems (drums, bass,
 vocals, guitar, piano, other) with BS-RoFormer SW (best quality) or Demucs `htdemucs_6s` (fast).
 
 It is **not** packaged with a Python of its own. The editor installs a managed Python and the

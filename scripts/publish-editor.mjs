@@ -192,7 +192,7 @@ async function buildWindows(version) {
   await runAsync(process.execPath, [path.join(root, 'node_modules', 'electron-builder', 'cli.js'), '--win', 'nsis', ...builderArgs(version), `-c.directories.output=${out}`], {
     logFile: path.join(stage, 'win.log'),
   });
-  const exe = path.join(out, `Louditude-Editor-${version}-win-x64.exe`);
+  const exe = path.join(out, `Louditude-Song-Editor-${version}-win-x64.exe`);
   if (!fs.existsSync(exe)) throw new Error(`Windows installer missing: ${exe}`);
   checkAsar(path.join(out, 'win-unpacked', 'resources', 'app.asar'));
   if (!fs.existsSync(path.join(out, 'win-unpacked', 'resources', 'ffmpeg', 'ffmpeg.exe'))) {
@@ -222,7 +222,7 @@ async function buildLinux(version) {
   await runAsync('wsl.exe', ['-d', LINUX_DISTRO, '-u', 'root', '--', 'bash', wslPath(script), 'editor-publish', version], {
     logFile: path.join(stage, 'linux.log'),
   });
-  const deb = path.join(stage, 'linux', `Louditude-Editor-${version}-linux-amd64.deb`);
+  const deb = path.join(stage, 'linux', `Louditude-Song-Editor-${version}-linux-amd64.deb`);
   if (!fs.existsSync(deb)) throw new Error(`Linux installer missing: ${deb}`);
   return deb;
 }
@@ -257,7 +257,7 @@ async function buildMac(version) {
       `EDITOR_VERSION=${version} caffeinate -i node scripts/pack-mac.mjs`,
     ].join(' && '),
   );
-  const name = `Louditude-Editor-${version}-universal.dmg`;
+  const name = `Louditude-Song-Editor-${version}-universal.dmg`;
   const out = path.join(stage, 'mac');
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
@@ -300,7 +300,7 @@ async function postToDiscord(version, notes, page) {
   const message = {
     allowed_mentions: { parse: [] },
     embeds: [{
-      title: `Louditude Music Editor ${version}`,
+      title: `Louditude Song Editor ${version}`,
       url: page,
       description: notes.slice(0, 3500),
       color: 0xfd6f00, // the site's accent
@@ -470,9 +470,9 @@ async function publish(args) {
     commit += '-dirty';
   }
 
-  const exeName = `Louditude-Editor-${version}-win-x64.exe`;
-  const dmgName = `Louditude-Editor-${version}-universal.dmg`;
-  const debName = `Louditude-Editor-${version}-linux-amd64.deb`;
+  const exeName = `Louditude-Song-Editor-${version}-win-x64.exe`;
+  const dmgName = `Louditude-Song-Editor-${version}-universal.dmg`;
+  const debName = `Louditude-Song-Editor-${version}-linux-amd64.deb`;
   const body = {
     format: core.FORMAT,
     product: core.PRODUCT,

@@ -6,6 +6,7 @@
       "notAProject": "Louditude プロジェクトではありません。",
       "titleRequired": "保存する前にプロジェクトのタイトルが必要です。",
       "audioRequired": "プロジェクトを保存するには、ロードされたファイルを含む少なくとも 1 つのオーディオ トラックが必要です。",
+      "fileNotWritten": "ファイルを書き込めませんでした。ディスクの空き容量を確認するか、別のフォルダーに保存してください。",
       "manifestMissing": "マニフェストファイルがありません。",
       "manifestInvalid": "マニフェスト ファイルが無効な JSON です。",
       "manifestNoMeta": "マニフェストに必要なメタデータがありません。"

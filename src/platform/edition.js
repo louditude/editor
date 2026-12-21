@@ -14,6 +14,12 @@ export function isLightEdition() {
 }
 
 /**
+ * The program's name, the same in every language (game ADR 0148): "Song Editor" next to our logo, "Louditude Song Editor"
+ * where the logo is not: the window, the installer.
+ */
+export const PRODUCT_NAME = 'Song Editor'
+
+/**
  * The edition's name on screen (the start page). A product name: kept in Latin in every language,
  * like "Full version only" / "the Light version" in the locales.
  */

@@ -30,8 +30,8 @@ const ROOTS = [
   ...['alias-hook.mjs', 'alias-register.mjs', 'audio-file-rows.js', 'audio-track-edit.js', 'bend-curve.js', 'bundled-ffmpeg.js', 'chord-names.js', 'drum-hits.js',
     'importer-abc.cjs', 'importer-package.js', 'importer-sandbox.cjs', 'importer-updates.js', 'lights.js', 'link-audio.js',
     'loudness-adjust.js', 'lyrics.js', 'new-song-names.js', 'note-speed.js', 'piano-from-guitar.js', 'piano-hands.js', 'pitch-automation.js',
-    'playback-scheduler.js', 'preset-loudness.js', 'project-store-clear.js', 'sheet-lyrics.js', 'song-checklist.js', 'song-length.js', 'song-sections.js',
-    'song-trim.js', 'source-files.js', 'stem-apply.js', 'sync-point-limits.js', 'third-party-notices.js'].map((name) => `tests/${name}`),
+    'playback-scheduler.js', 'preset-loudness.js', 'project-store-clear.js', 'score-import.js', 'score-repeats.js', 'sheet-lyrics.js', 'song-checklist.js', 'song-length.js', 'song-sections.js',
+    'song-trim.js', 'source-files.js', 'stem-apply.js', 'stem-encoding.js', 'sync-point-limits.js', 'third-party-notices.js'].map((name) => `tests/${name}`),
   'tools/importer-kit/pack.mjs', 'tools/i18n/check-locales.mjs',
 ];
 
@@ -169,7 +169,7 @@ function publicPackage(text, files) {
   const manifest = JSON.parse(text);
   const code = [...files.keys()].filter((file) => /\.(js|vue|mjs|cjs)$/.test(file)).map((file) => files.get(file) ?? read(file)).join('\n');
   const used = (name) => KEPT_PACKAGES.has(name) || new RegExp(`(?:from|import|require\\(|import\\()\\s*['"]${name.replace(/[/.]/g, '\\$&')}(/[^'"]*)?['"]`).test(code);
-  manifest.description = 'Louditude Music Editor: makes songs for Louditude from a recording and a score';
+  manifest.description = 'Louditude Song Editor: makes songs for Louditude from a recording and a score';
   manifest.license = 'MIT';
   manifest.repository = { type: 'git', url: 'git+https://github.com/louditude/editor.git' };
   manifest.bugs = 'https://github.com/louditude/editor/issues';

@@ -461,6 +461,9 @@ export default /** @type {any} */ (defineComponent({
     syncPointCount() {
       return (projectStore.getMultiSyncPoints() || []).length;
     },
+    partCount() {
+      return projectStore.getInstruments().length;
+    },
     /**
      * The lane grid, top to bottom: AUDIO and its tracks, PARTS and the parts, LYRICS and its tracks.
      * `row` is the CSS grid row; the waveform takes the active audio track's row.
@@ -657,6 +660,11 @@ export default /** @type {any} */ (defineComponent({
     // markers, or the next Add Sync reuses `sync-0` and Peaks throws "duplicate id".
     syncPointCount(count, previous) {
       if (count < previous) this.rerenderInstrument();
+    },
+    // A part is gone (deleted, another song opened): the picked preset blocks are known by the part's number, which is
+    // another part's now.
+    partCount(count, previous) {
+      if (count < previous) this.presetSelection = { part: -1, indices: [] };
     },
     // Audio files replaced under the same index (stems for the mix): reload the waveform.
     audioRevision() {

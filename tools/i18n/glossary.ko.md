@@ -1,4 +1,4 @@
-# Music Editor glossary: Korean (ko)
+# Song Editor glossary: Korean (ko)
 
 Extends the game's Korean glossary (`tools/localization/glossary.ko.md` in the game repo), which wins on any conflict:
 formal polite register (instructions -하세요, statements -합니다 / -됩니다, offers -하시겠습니까?, questions about the
@@ -56,7 +56,7 @@ Plurals (vue-i18n): one form, no `|`. First pass 2026-11-20 (AI); a native-speak
 | Draft | 초안 | "초안 저장" |
 | Light / Full edition | Light 버전 / Full 버전 | edition names stay Latin; "데스크톱 (Full) 앱" |
 | Installer | 설치 프로그램 | updater |
-| Editor (in prose) | 에디터 | product names Louditude Editor, Music Editor stay Latin |
+| Editor (in prose) | 에디터 | product names Louditude Song Editor, Song Editor stay Latin |
 | Untitled song | 제목 없는 곡 | |
 | Other (Songsterr track kind) | 그 외 | never 기타 (= guitar) |
 | Backing track / isolated part / playthrough (YouTube clip kinds) | 반주 트랙 / 단독 파트 / 연주 영상 | |

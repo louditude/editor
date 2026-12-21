@@ -1,6 +1,5 @@
 {
   "intro": {
-    "product": "Under the big LOUDITUDE logo on the start page, in spaced capitals, followed by the version number.",
     "tagline": "Start page subtitle. \"Parts\" = playable instrument parts.",
     "open": {
       "title": "Start page card title, in capitals, card ~200 px wide. Opens a saved song file.",

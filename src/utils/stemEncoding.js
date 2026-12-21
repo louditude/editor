@@ -33,9 +33,18 @@ function getEncoder() {
 // Encoded result per source Blob: repeated saves of the same project do not encode again
 const _encodedCache = new WeakMap();
 
-export function isOggStem(file) {
-  const name = (file?.name || "").toLowerCase();
-  return name.endsWith(".ogg") || file?.type === "audio/ogg";
+/**
+ * Is it Ogg Vorbis, the one Ogg the game plays? By its content: Opus (YouTube's sound, voice recorders) and FLAC come in
+ * Ogg files too, often with the same name and type.
+ *
+ * @param {Blob} file
+ * @returns {Promise<boolean>}
+ */
+export async function isOggVorbis(file) {
+  // The first page holds one packet, the codec's: 27 bytes of page header, the segment table, "\x01vorbis".
+  const head = new Uint8Array(await file.slice(0, 27 + 255 + 7).arrayBuffer());
+  const text = (from, length) => String.fromCharCode(...head.subarray(from, from + length));
+  return text(0, 4) === "OggS" && text(27 + head[26], 7) === "\x01vorbis";
 }
 
 function appendChunk(chunks, data) {
@@ -47,18 +56,18 @@ function appendChunk(chunks, data) {
 
 /**
  * Encode an audio file (MP3 or anything the browser decodes) to an Ogg Vorbis Blob at 48 kHz.
- * Ogg files are returned unchanged.
+ * Ogg Vorbis files are returned unchanged.
  *
  * @param {Blob} file
  * @returns {Promise<Blob>}
  */
 export async function encodeStemToOgg(file) {
-  if (isOggStem(file)) {
-    return file;
-  }
   const cached = _encodedCache.get(file);
   if (cached) {
     return cached;
+  }
+  if (await isOggVorbis(file)) {
+    return file;
   }
 
   const audioBuffer = await getDecodeContext().decodeAudioData(await file.arrayBuffer());

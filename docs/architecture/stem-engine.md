@@ -33,7 +33,7 @@ related:
   - flows/import-songsterr.md
   - integration/game-contract.md
   - getting-started.md
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-21 @ a5676f9 (+ uncommitted: a write error fails the download); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Stem Engine (stem separation)
@@ -231,6 +231,8 @@ Stderr: progress lines `STEM_EVENT {"event":"stage"|"progress"|"fallback",...}` 
 - **Probe failures:** when SW fails in the probe (memory on a small computer), the probe still returns Demucs with `failed: { sw: reason }` and a `model-failed` event, and the editor splits with Demucs (`autoStemModel` picks the fast model when the best has no estimate); before 2026-10-23 the whole split failed. A Demucs failure still fails the probe.
 
 > [!GOTCHA] Memory: the sidecar commits ≈ 6 GB on Windows with CUDA whatever the song (torch + the CUDA context + the weights; a 40 s test signal and a 6-minute song both peak at ≈ 6.1–6.3 GB, measured 2026-10-29 on the RTX 3060 Ti), and the whole song stays in RAM (mix + six stems ≈ 1 GB for 6 minutes). With Unreal Editor, a DAW and a browser open, ~6 GB of free commit was not enough: torch died silently with 0xC0000005 or reported "not enough memory", ffmpeg "Cannot allocate memory". Writing the stems used to add ≈ 1.4 GB on top (three whole copies of each stem, six at once); streamed since 2026-10-29 (write peak 7.3 → 4.7 GB on that song).
+
+> [!GOTCHA] A download writes through a file handle (`downloadOnce`), not a write stream: a full disk or a lost drive fails it with the error, and the `.part` file goes. Before 2026-12-21 a write error left it waiting for a `drain` that never came (the editor's updater had the same fix the day before). Test: `tests/stem-engine-download.js`.
 
 > [!GOTCHA] On Windows the engine calls `%SystemRoot%\System32\tar.exe` by path to unpack uv: a GNU tar earlier on `PATH` (Git Bash) reads `C:` as a remote host.
 

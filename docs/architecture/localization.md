@@ -18,7 +18,7 @@ related:
   - architecture/process-model.md
   - architecture/updates.md
   - architecture/stem-engine.md
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the name Song Editor); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Localization (the editor's languages)
@@ -51,6 +51,7 @@ The switch is live: every text comes from `$t` in templates or computed properti
 
 ## Messages
 
+- **The product's name is not a message**: `PRODUCT_NAME` in `src/platform/edition.js`, the same in every language (game ADR 0148), in an element with `lang="en"`.
 - `src/locales/<lang>/<namespace>.json`, each holding `{ "<namespace>": { ... } }` (namespaces per area: `header`, `transport`, `lanes`, `checklist`, `editPart`, `pianoPart`, `importers`, `newSong`, `partTracks`, `stems`, `mergeTracks`, `splitByNotes`, `chords`, `errors`, …; `common` for shared words). `src/i18n/index.js` merges them per language (`import.meta.webpackContext`: the package is an ES module, so webpack's `require.context` is not defined). English: 865 messages in 39 files (2026-12-19; the importers have 96 of their own).
 - **Full-only messages never reach the Light build**: the desktop app's own windows (`shell`, left out of the Light `webpackContext` in `src/i18n/index.js`) and the programs it installs (`errors.ffmpeg`, `errors.ytDlp`, `importers.link`), deleted per file by the webpack loader `scripts/light-locales.cjs` (`FULL_ONLY_NAMESPACES`, `FULL_ONLY_KEYS`; `vue.config.cjs` applies it to every non-Full build). Never list a key Light code reads, or Light shows the key path. Until 2026-12-19 the list also held every text that named another product; those are the importers' now, and no text of the editor names one (`scripts/check-bundle.mjs`, `architecture/importers.md` § What the editor may not carry).
 - **An importer's texts** are in `importers/<name>/locales/<lang>.json` (one file, the same 14 languages, notes in `context.json`). Its build puts them into the package with the few editor texts it reuses (`readTexts`). `tools/i18n/check-locales.mjs` checks them with the editor's and fails on a key an importer uses and nobody has.

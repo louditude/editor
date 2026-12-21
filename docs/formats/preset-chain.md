@@ -22,7 +22,7 @@ related:
   - integration/game-contract.md
   - testing/psarc-tone-stats.md
   - testing/tone-mapping-check.md
-last_verified: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-21 @ a5676f9 (+ uncommitted: the game's new effects, `Sync`, Dual Path and the `Pedal` field, game T-468 to T-472; the fixes of the bug hunt); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Instrument Presets & Preset Chain JSON
@@ -34,6 +34,8 @@ Each instrument carries a list of effect presets (`manifest.instruments[].preset
 **Versioning:** chain field `Version`; the editor always writes `3`.
 
 ## Preset entry
+
+Old packages hold strings instead, `"Name;Priority;DATA"` (DATA = the chain): read as name and `code`, without times, and saved as objects (before 2026-12-20 the whole string became the name and the chain was lost).
 
 ```json
 { "name": "DontSpeak_intro", "code": "{\"Version\":3,\"Elements\":[...]}", "timestamps": [0, 45.2] }
@@ -68,6 +70,7 @@ Game behavior: every timestamp becomes an activation of that preset; if an arran
 | `Elements[].Sound` | string | `Synth` elements: the sound in the game's keys sound browser (`KeysSounds.cpp`: `GrandPiano`, `BrightPiano`, `RhoPiano`, `BasicOrgan`, `BasicSynth`, `BasicFM`, and the presets by GM program since 2026-11-13: `src/tones/keysPresets.js`). The keys templates write it; `PresetChainEditor` keeps it when it re-writes a chain (before 2026-11-12 it dropped it, so an edited Rho or Bright Piano preset fell back to the synth's default sound). |
 | `Elements[].ID` | string | Game effect ID, `DspEffect_<Name>`. Unknown IDs are skipped by the game. |
 | `Elements[].EffectsParams.IsBypass` | bool | Element bypassed. |
+| `Elements[].EffectsParams.Pedal` | object | Optional, `ParamID → [heel, toe]`: what the player's expression pedal moves (game `T-470`, 2026-12-20). Set in the game's preset editor; `PresetChainEditor` shows no control for it and keeps it as it is. |
 | `Elements[].EffectsParams.DSPParams` | object | `ParamID → number`, real units (not 0–1). Missing params get the game default; values are clamped/validated by the game. |
 
 ## Data files (effect metadata)
@@ -76,7 +79,7 @@ Both live in `docs/` and are imported by code via the `@/../docs/...` alias. The
 
 ### `docs/effects.json` → `src/utils/effectsRegistry.js`
 
-Array of 80 effects, the same as the game registers (`GameControllerEffectRegistration.cpp`; 2026-12-16, game `T-450` / ADR 0141: `Effect_VintageFuzz` (Drive), Studio Chorus's `Depth` up to 200 and `Sweep` (index 8, 25..400 %, default 100); 2026-12-15, game `T-450` PED4 / ADR 0138: `Effect_SmashCompressor` (Dynamics), `Effect_BassPreamp` (EQ, bass only) and Studio Chorus's `Level` (index 7); 2026-12-15, game `T-450` / ADR 0135: the ten recorded guitar cabinets became Models of the nine Studio cabinet families, whose entries carry `"Aliases": [{ "Key": "Effect_CabCaliforniaClosed412", "Model": 0 }, …]`; `resolveEffectAlias(chainId)` turns an old cabinet ID into `{ chainId: family, model }` and `PresetChainEditor`'s `parseChain` loads it as the family with that `Model`, reading index-based values in the old order; the Studio entries and the aliases are written by `tools/cab-mapping/apply.mjs` from the game's `tools/ir-prep/generic_cabs.json`; 2026-11-18: the 15 cabinets, the seven `*Stereo` drive pedals, Studio Graphic EQ and Synth Filter were missing and showed as "Unknown effect" in the factory presets; mono drive pedals had a `StereoSpread` knob only the `*Stereo` ones have; the never-registered `CabinetBase` stub removed). `npm run test:effects` (`tests/effects-registry.js`) fails when an effect of the game or a template's effect / knob is missing. `{ Name, DisplayName, Type, Category, Key, Knobs[], Bass, TypeEnum }`. Each knob: `{ Name, Key, UnitType, MinValue, MaxValue, ValueStep, DefaultValue, Index, EnumValues }`.
+Array of 87 effects, the same as the game registers (`GameControllerEffectRegistration.cpp`; 2026-12-20, game `T-468` to `T-472` / ADR 0149, ADR 0150: 11 new effects, `Sync` as the last knob of nine delays and modulation effects, the Dual Path markers `Effect_DualPathSplit` / `Effect_DualPathB` / `Effect_DualPathMerge`, told by their place in the chain, and the seven `*Stereo` drives removed; 2026-12-16, game `T-450` / ADR 0141: `Effect_VintageFuzz` (Drive), Studio Chorus's `Depth` up to 200 and `Sweep` (index 8, 25..400 %, default 100); 2026-12-15, game `T-450` PED4 / ADR 0138: `Effect_SmashCompressor` (Dynamics), `Effect_BassPreamp` (EQ, bass only) and Studio Chorus's `Level` (index 7); 2026-12-15, game `T-450` / ADR 0135: the ten recorded guitar cabinets became Models of the nine Studio cabinet families, whose entries carry `"Aliases": [{ "Key": "Effect_CabCaliforniaClosed412", "Model": 0 }, …]`; `resolveEffectAlias(chainId)` turns an old cabinet ID into `{ chainId: family, model }` and `PresetChainEditor`'s `parseChain` loads it as the family with that `Model`, reading index-based values in the old order; the Studio entries and the aliases are written by `tools/cab-mapping/apply.mjs` from the game's `tools/ir-prep/generic_cabs.json`; 2026-11-18: the 15 cabinets, the seven `*Stereo` drive pedals, Studio Graphic EQ and Synth Filter were missing and showed as "Unknown effect" in the factory presets; mono drive pedals had a `StereoSpread` knob only the `*Stereo` ones have; the never-registered `CabinetBase` stub removed). `npm run test:effects` (`tests/effects-registry.js`) fails when an effect of the game or a template's effect / knob is missing. `{ Name, DisplayName, Type, Category, Key, Knobs[], Bass, TypeEnum }`. Each knob: `{ Name, Key, UnitType, MinValue, MaxValue, ValueStep, DefaultValue, Index, EnumValues }`.
 
 - Chain ID = `Key` with `Effect_` replaced by `DspEffect_` (`Effect_StudioCompressor` → `DspEffect_StudioCompressor`).
 - Param name = last `_`-segment of the knob `Key` (`Effect_AcousticEmulator_MidShift` → `MidShift`).
