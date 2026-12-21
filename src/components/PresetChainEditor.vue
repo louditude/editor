@@ -284,6 +284,8 @@ function serializeChain(elements) {
       EffectsParams: {
         IsBypass: !!ep.isBypass,
         DSPParams: { ...dsp },
+        // What the expression pedal moves (set in the game's preset editor, game T-470): kept as it is
+        ...(ep.pedal ? { Pedal: ep.pedal } : {}),
       },
     };
     return payload;
@@ -343,6 +345,7 @@ function parseChain(jsonStr) {
         effectsParams: {
           isBypass: !!ep.IsBypass,
           dspParams,
+          pedal: ep.Pedal && typeof ep.Pedal === "object" ? ep.Pedal : null,
         },
         effectDef,
       };

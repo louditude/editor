@@ -63,7 +63,8 @@
     "Knobs": [
       {"Name": "Time", "Key": "Effect_ClassicDelay_Time", "UnitType": "ms", "MinValue": 10.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 350.0, "Index": 0, "EnumValues": []},
       {"Name": "Feedback", "Key": "Effect_ClassicDelay_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 30.0, "Index": 1, "EnumValues": []},
-      {"Name": "Mix", "Key": "Effect_ClassicDelay_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []}
+      {"Name": "Mix", "Key": "Effect_ClassicDelay_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_ClassicDelay_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 3, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -77,7 +78,8 @@
     "Knobs": [
       {"Name": "Time", "Key": "Effect_AnalogDelay_Time", "UnitType": "ms", "MinValue": 15.0, "MaxValue": 2000.0, "ValueStep": 1.0, "DefaultValue": 500.0, "Index": 0, "EnumValues": []},
       {"Name": "Feedback", "Key": "Effect_AnalogDelay_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 30.0, "Index": 1, "EnumValues": []},
-      {"Name": "Mix", "Key": "Effect_AnalogDelay_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []}
+      {"Name": "Mix", "Key": "Effect_AnalogDelay_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_AnalogDelay_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 3, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -91,7 +93,8 @@
     "Knobs": [
       {"Name": "Time", "Key": "Effect_LoFiDelay_Time", "UnitType": "ms", "MinValue": 10.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 350.0, "Index": 0, "EnumValues": []},
       {"Name": "Feedback", "Key": "Effect_LoFiDelay_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 30.0, "Index": 1, "EnumValues": []},
-      {"Name": "Mix", "Key": "Effect_LoFiDelay_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []}
+      {"Name": "Mix", "Key": "Effect_LoFiDelay_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_LoFiDelay_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 3, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -107,7 +110,8 @@
       {"Name": "Feedback", "Key": "Effect_ModulationDelay_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 30.0, "Index": 1, "EnumValues": []},
       {"Name": "Mix", "Key": "Effect_ModulationDelay_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
       {"Name": "Depth", "Key": "Effect_ModulationDelay_Depth", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 30.0, "Index": 3, "EnumValues": []},
-      {"Name": "Rate", "Key": "Effect_ModulationDelay_Rate", "UnitType": "Hz", "MinValue": 0.1, "MaxValue": 10.0, "ValueStep": 0.1, "DefaultValue": 1.0, "Index": 4, "EnumValues": []}
+      {"Name": "Rate", "Key": "Effect_ModulationDelay_Rate", "UnitType": "Hz", "MinValue": 0.1, "MaxValue": 10.0, "ValueStep": 0.1, "DefaultValue": 1.0, "Index": 4, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_ModulationDelay_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -122,7 +126,8 @@
       {"Name": "Time", "Key": "Effect_PingPongDelay_Time", "UnitType": "ms", "MinValue": 10.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 350.0, "Index": 0, "EnumValues": []},
       {"Name": "Feedback", "Key": "Effect_PingPongDelay_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 30.0, "Index": 1, "EnumValues": []},
       {"Name": "Mix", "Key": "Effect_PingPongDelay_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
-      {"Name": "Spread", "Key": "Effect_PingPongDelay_Spread", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 3, "EnumValues": []}
+      {"Name": "Spread", "Key": "Effect_PingPongDelay_Spread", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 3, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_PingPongDelay_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 4, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -138,7 +143,8 @@
       {"Name": "Filter", "Key": "Effect_StudioDelay_Filter", "UnitType": "number", "MinValue": 1.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
       {"Name": "Mix", "Key": "Effect_StudioDelay_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
       {"Name": "TimeL", "Key": "Effect_StudioDelay_TimeL", "UnitType": "ms", "MinValue": 20.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 350.0, "Index": 3, "EnumValues": []},
-      {"Name": "TimeR", "Key": "Effect_StudioDelay_TimeR", "UnitType": "ms", "MinValue": 20.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 350.0, "Index": 4, "EnumValues": []}
+      {"Name": "TimeR", "Key": "Effect_StudioDelay_TimeR", "UnitType": "ms", "MinValue": 20.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 350.0, "Index": 4, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_StudioDelay_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
     ],
     "Bass": false,
     "TypeEnum": 3,
@@ -153,7 +159,8 @@
       {"Name": "Depth", "Key": "Effect_ClassicFlanger_Depth", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
       {"Name": "Mix", "Key": "Effect_ClassicFlanger_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
       {"Name": "Rate", "Key": "Effect_ClassicFlanger_Rate", "UnitType": "number", "MinValue": 1.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
-      {"Name": "Feedback", "Key": "Effect_ClassicFlanger_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 61.0, "Index": 3, "EnumValues": []}
+      {"Name": "Feedback", "Key": "Effect_ClassicFlanger_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 61.0, "Index": 3, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_ClassicFlanger_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 4, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -170,7 +177,8 @@
       {"Name": "Mix", "Key": "Effect_Phaser_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
       {"Name": "Stages", "Key": "Effect_Phaser_Stages", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 3, "EnumValues": [{"Item1": "4", "Item2": "0"}, {"Item1": "6", "Item2": "1"}, {"Item1": "8", "Item2": "2"}]},
       {"Name": "Feedback", "Key": "Effect_Phaser_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 4, "EnumValues": []},
-      {"Name": "Stereo", "Key": "Effect_Phaser_Stereo", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": []}
+      {"Name": "Stereo", "Key": "Effect_Phaser_Stereo", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_Phaser_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 6, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -593,6 +601,51 @@
     "DisplayName": "Arsenic Drive"
   },
   {
+    "Name": "Auto Pan",
+    "Type": "Pedals",
+    "Category": "Modulation",
+    "Key": "Effect_AutoPan",
+    "Knobs": [
+      {"Name": "Rate", "Key": "Effect_AutoPan_Rate", "UnitType": "Hz", "MinValue": 0.05, "MaxValue": 10.0, "ValueStep": 0.1, "DefaultValue": 1.0, "Index": 0, "EnumValues": []},
+      {"Name": "Depth", "Key": "Effect_AutoPan_Depth", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 80.0, "Index": 1, "EnumValues": []},
+      {"Name": "Waveform", "Key": "Effect_AutoPan_Waveform", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 2, "EnumValues": [{"Item1": "Sine", "Item2": "0"}, {"Item1": "Triangle", "Item2": "1"}, {"Item1": "Square", "Item2": "2"}]},
+      {"Name": "Sync", "Key": "Effect_AutoPan_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 3, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Auto Pan"
+  },
+  {
+    "Name": "Auto Swell",
+    "Type": "Pedals",
+    "Category": "Dynamics",
+    "Key": "Effect_AutoSwell",
+    "Knobs": [
+      {"Name": "Attack", "Key": "Effect_AutoSwell_Attack", "UnitType": "ms", "MinValue": 20.0, "MaxValue": 3000.0, "ValueStep": 1.0, "DefaultValue": 350.0, "Index": 0, "EnumValues": []},
+      {"Name": "Sensitivity", "Key": "Effect_AutoSwell_Sensitivity", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Auto Swell"
+  },
+  {
+    "Name": "Barberpole Phaser",
+    "Type": "Pedals",
+    "Category": "Modulation",
+    "Key": "Effect_BarberpolePhaser",
+    "Knobs": [
+      {"Name": "Rate", "Key": "Effect_BarberpolePhaser_Rate", "UnitType": "Hz", "MinValue": 0.02, "MaxValue": 5.0, "ValueStep": 0.1, "DefaultValue": 0.3, "Index": 0, "EnumValues": []},
+      {"Name": "Direction", "Key": "Effect_BarberpolePhaser_Direction", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 1.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 1, "EnumValues": [{"Item1": "Up", "Item2": "0"}, {"Item1": "Down", "Item2": "1"}]},
+      {"Name": "Feedback", "Key": "Effect_BarberpolePhaser_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 35.0, "Index": 2, "EnumValues": []},
+      {"Name": "Mix", "Key": "Effect_BarberpolePhaser_Mix", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 3, "EnumValues": []},
+      {"Name": "Stereo", "Key": "Effect_BarberpolePhaser_Stereo", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 4, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_BarberpolePhaser_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Barberpole Phaser"
+  },
+  {
     "Name": "Mono Plate Reverb",
     "Type": "Pedals",
     "Category": "Reverb",
@@ -703,7 +756,8 @@
     "Knobs": [
       {"Name": "Mix", "Key": "Effect_Tremolo_Mix", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
       {"Name": "Speed", "Key": "Effect_Tremolo_Speed", "UnitType": "number", "MinValue": 1.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "Waveform", "Key": "Effect_Tremolo_Waveform", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 2, "EnumValues": [{"Item1": "Sine", "Item2": "0"}, {"Item1": "Triangle", "Item2": "1"}, {"Item1": "Square", "Item2": "2"}]}
+      {"Name": "Waveform", "Key": "Effect_Tremolo_Waveform", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 2, "EnumValues": [{"Item1": "Sine", "Item2": "0"}, {"Item1": "Triangle", "Item2": "1"}, {"Item1": "Square", "Item2": "2"}]},
+      {"Name": "Sync", "Key": "Effect_Tremolo_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 3, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -718,7 +772,10 @@
       {"Name": "IsAuto", "Key": "Effect_Wah_IsAuto", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 1.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "On", "Item2": "1"}]},
       {"Name": "Pedal", "Key": "Effect_Wah_Pedal", "UnitType": "number", "MinValue": 1.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
       {"Name": "Speed", "Key": "Effect_Wah_Speed", "UnitType": "number", "MinValue": 1.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
-      {"Name": "Sens", "Key": "Effect_Wah_Sens", "UnitType": "number", "MinValue": 2.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 3, "EnumValues": []}
+      {"Name": "Sens", "Key": "Effect_Wah_Sens", "UnitType": "number", "MinValue": 2.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 3, "EnumValues": []},
+      {"Name": "Low", "Key": "Effect_Wah_Low", "UnitType": "Hz", "MinValue": 80.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 300.0, "Index": 4, "EnumValues": []},
+      {"Name": "High", "Key": "Effect_Wah_High", "UnitType": "Hz", "MinValue": 1000.0, "MaxValue": 8000.0, "ValueStep": 1.0, "DefaultValue": 3000.0, "Index": 5, "EnumValues": []},
+      {"Name": "Q", "Key": "Effect_Wah_Q", "UnitType": "number", "MinValue": 1.0, "MaxValue": 15.0, "ValueStep": 0.1, "DefaultValue": 5.0, "Index": 6, "EnumValues": []}
     ],
     "Bass": false,
     "TypeEnum": 1,
@@ -1149,125 +1206,6 @@
     "DisplayName": "Studio Bass 8x10"
   },
   {
-    "Name": "Arsenic Drive Stereo",
-    "Type": "Pedals",
-    "Category": "Distortion",
-    "Key": "Effect_ArsenicDriveStereo",
-    "Knobs": [
-      {"Name": "Gain", "Key": "Effect_ArsenicDriveStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
-      {"Name": "Tone", "Key": "Effect_ArsenicDriveStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_ArsenicDriveStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_ArsenicDriveStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []},
-      {"Name": "Blend", "Key": "Effect_ArsenicDriveStereo_Blend", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 4, "EnumValues": []},
-      {"Name": "PreHPF", "Key": "Effect_ArsenicDriveStereo_PreHPF", "UnitType": "Hz", "MinValue": 0.0, "MaxValue": 1000.0, "ValueStep": 10.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": []}
-    ],
-    "Bass": false,
-    "TypeEnum": 1,
-    "DisplayName": "Arsenic Drive Stereo"
-  },
-  {
-    "Name": "Classic Distortion Stereo",
-    "Type": "Pedals",
-    "Category": "Distortion",
-    "Key": "Effect_ClassicDistortionStereo",
-    "Knobs": [
-      {"Name": "Gain", "Key": "Effect_ClassicDistortionStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
-      {"Name": "Tone", "Key": "Effect_ClassicDistortionStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_ClassicDistortionStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_ClassicDistortionStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []},
-      {"Name": "Blend", "Key": "Effect_ClassicDistortionStereo_Blend", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 4, "EnumValues": []},
-      {"Name": "PreHPF", "Key": "Effect_ClassicDistortionStereo_PreHPF", "UnitType": "Hz", "MinValue": 0.0, "MaxValue": 1000.0, "ValueStep": 10.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": []}
-    ],
-    "Bass": false,
-    "TypeEnum": 1,
-    "DisplayName": "Classic Distortion Stereo"
-  },
-  {
-    "Name": "Custom Overdrive Stereo",
-    "Type": "Pedals",
-    "Category": "Distortion",
-    "Key": "Effect_CustomOverdriveStereo",
-    "Knobs": [
-      {"Name": "Gain", "Key": "Effect_CustomOverdriveStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
-      {"Name": "Tone", "Key": "Effect_CustomOverdriveStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_CustomOverdriveStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_CustomOverdriveStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []},
-      {"Name": "Blend", "Key": "Effect_CustomOverdriveStereo_Blend", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 4, "EnumValues": []},
-      {"Name": "PreHPF", "Key": "Effect_CustomOverdriveStereo_PreHPF", "UnitType": "Hz", "MinValue": 0.0, "MaxValue": 1000.0, "ValueStep": 10.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": []}
-    ],
-    "Bass": false,
-    "TypeEnum": 1,
-    "DisplayName": "Custom Overdrive Stereo"
-  },
-  {
-    "Name": "First Standard Distortion Stereo",
-    "Type": "Pedals",
-    "Category": "Distortion",
-    "Key": "Effect_FirstStandardDistortionStereo",
-    "Knobs": [
-      {"Name": "Gain", "Key": "Effect_FirstStandardDistortionStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
-      {"Name": "Tone", "Key": "Effect_FirstStandardDistortionStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_FirstStandardDistortionStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_FirstStandardDistortionStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []},
-      {"Name": "Blend", "Key": "Effect_FirstStandardDistortionStereo_Blend", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 4, "EnumValues": []},
-      {"Name": "PreHPF", "Key": "Effect_FirstStandardDistortionStereo_PreHPF", "UnitType": "Hz", "MinValue": 0.0, "MaxValue": 1000.0, "ValueStep": 10.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": []}
-    ],
-    "Bass": false,
-    "TypeEnum": 1,
-    "DisplayName": "First Standard Distortion Stereo"
-  },
-  {
-    "Name": "Fuzzy Stereo",
-    "Type": "Pedals",
-    "Category": "Distortion",
-    "Key": "Effect_FuzzyStereo",
-    "Knobs": [
-      {"Name": "Gain", "Key": "Effect_FuzzyStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
-      {"Name": "Tone", "Key": "Effect_FuzzyStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_FuzzyStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_FuzzyStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []},
-      {"Name": "Blend", "Key": "Effect_FuzzyStereo_Blend", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 4, "EnumValues": []},
-      {"Name": "PreHPF", "Key": "Effect_FuzzyStereo_PreHPF", "UnitType": "Hz", "MinValue": 0.0, "MaxValue": 1000.0, "ValueStep": 10.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": []}
-    ],
-    "Bass": false,
-    "TypeEnum": 1,
-    "DisplayName": "Fuzzy Stereo"
-  },
-  {
-    "Name": "Heavy Distortion Stereo",
-    "Type": "Pedals",
-    "Category": "Distortion",
-    "Key": "Effect_HeavyDistortionStereo",
-    "Knobs": [
-      {"Name": "Gain", "Key": "Effect_HeavyDistortionStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
-      {"Name": "Tone", "Key": "Effect_HeavyDistortionStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_HeavyDistortionStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_HeavyDistortionStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []},
-      {"Name": "Blend", "Key": "Effect_HeavyDistortionStereo_Blend", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 4, "EnumValues": []},
-      {"Name": "PreHPF", "Key": "Effect_HeavyDistortionStereo_PreHPF", "UnitType": "Hz", "MinValue": 0.0, "MaxValue": 1000.0, "ValueStep": 10.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": []}
-    ],
-    "Bass": false,
-    "TypeEnum": 1,
-    "DisplayName": "Heavy Distortion Stereo"
-  },
-  {
-    "Name": "OverDrive Stereo",
-    "Type": "Pedals",
-    "Category": "Distortion",
-    "Key": "Effect_OverDriveStereo",
-    "Knobs": [
-      {"Name": "Gain", "Key": "Effect_OverDriveStereo_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
-      {"Name": "Tone", "Key": "Effect_OverDriveStereo_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
-      {"Name": "StereoSpread", "Key": "Effect_OverDriveStereo_StereoSpread", "UnitType": "number", "MinValue": -1.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
-      {"Name": "Level", "Key": "Effect_OverDriveStereo_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 3, "EnumValues": []},
-      {"Name": "Blend", "Key": "Effect_OverDriveStereo_Blend", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 4, "EnumValues": []},
-      {"Name": "PreHPF", "Key": "Effect_OverDriveStereo_PreHPF", "UnitType": "Hz", "MinValue": 0.0, "MaxValue": 1000.0, "ValueStep": 10.0, "DefaultValue": 0.0, "Index": 5, "EnumValues": []}
-    ],
-    "Bass": false,
-    "TypeEnum": 1,
-    "DisplayName": "OverDrive Stereo"
-  },
-  {
     "Name": "Bass Preamp",
     "Type": "Pedals",
     "Category": "EQ",
@@ -1285,6 +1223,152 @@
     "Bass": true,
     "TypeEnum": 1,
     "DisplayName": "Bass Preamp"
+  },
+  {
+    "Name": "Ducking Delay",
+    "Type": "Pedals",
+    "Category": "Delay",
+    "Key": "Effect_DuckingDelay",
+    "Knobs": [
+      {"Name": "Time", "Key": "Effect_DuckingDelay_Time", "UnitType": "ms", "MinValue": 10.0, "MaxValue": 2000.0, "ValueStep": 1.0, "DefaultValue": 400.0, "Index": 0, "EnumValues": []},
+      {"Name": "Feedback", "Key": "Effect_DuckingDelay_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
+      {"Name": "Mix", "Key": "Effect_DuckingDelay_Mix", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
+      {"Name": "Duck", "Key": "Effect_DuckingDelay_Duck", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 60.0, "Index": 3, "EnumValues": []},
+      {"Name": "Sensitivity", "Key": "Effect_DuckingDelay_Sensitivity", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 4, "EnumValues": []},
+      {"Name": "Release", "Key": "Effect_DuckingDelay_Release", "UnitType": "ms", "MinValue": 50.0, "MaxValue": 2000.0, "ValueStep": 1.0, "DefaultValue": 350.0, "Index": 5, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_DuckingDelay_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 6, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Ducking Delay"
+  },
+  {
+    "Name": "Frequency Shifter",
+    "Type": "Pedals",
+    "Category": "Pitch",
+    "Key": "Effect_FrequencyShifter",
+    "Knobs": [
+      {"Name": "Shift", "Key": "Effect_FrequencyShifter_Shift", "UnitType": "Hz", "MinValue": -1000.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 30.0, "Index": 0, "EnumValues": []},
+      {"Name": "Feedback", "Key": "Effect_FrequencyShifter_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 1, "EnumValues": []},
+      {"Name": "Mix", "Key": "Effect_FrequencyShifter_Mix", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Frequency Shifter"
+  },
+  {
+    "Name": "Merge",
+    "Type": "Racks",
+    "Category": "Routing",
+    "Key": "Effect_DualPathMerge",
+    "Knobs": [
+      {"Name": "LevelA", "Key": "Effect_DualPathMerge_LevelA", "UnitType": "dB", "MinValue": -40.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": -6.0, "Index": 0, "EnumValues": []},
+      {"Name": "PanA", "Key": "Effect_DualPathMerge_PanA", "UnitType": "number", "MinValue": -100.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 1, "EnumValues": []},
+      {"Name": "LevelB", "Key": "Effect_DualPathMerge_LevelB", "UnitType": "dB", "MinValue": -40.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": -6.0, "Index": 2, "EnumValues": []},
+      {"Name": "PanB", "Key": "Effect_DualPathMerge_PanB", "UnitType": "number", "MinValue": -100.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 3, "EnumValues": []},
+      {"Name": "InvertB", "Key": "Effect_DualPathMerge_InvertB", "UnitType": "number", "MinValue": 0.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 4, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 3,
+    "DisplayName": "Merge"
+  },
+  {
+    "Name": "Multi-Head Delay",
+    "Type": "Pedals",
+    "Category": "Delay",
+    "Key": "Effect_MultiHeadDelay",
+    "Knobs": [
+      {"Name": "Time", "Key": "Effect_MultiHeadDelay_Time", "UnitType": "ms", "MinValue": 80.0, "MaxValue": 2000.0, "ValueStep": 1.0, "DefaultValue": 600.0, "Index": 0, "EnumValues": []},
+      {"Name": "Feedback", "Key": "Effect_MultiHeadDelay_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 30.0, "Index": 1, "EnumValues": []},
+      {"Name": "Mix", "Key": "Effect_MultiHeadDelay_Mix", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
+      {"Name": "Head1", "Key": "Effect_MultiHeadDelay_Head1", "UnitType": "number", "MinValue": 0.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 1.0, "Index": 3, "EnumValues": []},
+      {"Name": "Head2", "Key": "Effect_MultiHeadDelay_Head2", "UnitType": "number", "MinValue": 0.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 0.0, "Index": 4, "EnumValues": []},
+      {"Name": "Head3", "Key": "Effect_MultiHeadDelay_Head3", "UnitType": "number", "MinValue": 0.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 1.0, "Index": 5, "EnumValues": []},
+      {"Name": "Head4", "Key": "Effect_MultiHeadDelay_Head4", "UnitType": "number", "MinValue": 0.0, "MaxValue": 1.0, "ValueStep": 0.01, "DefaultValue": 1.0, "Index": 6, "EnumValues": []},
+      {"Name": "Spread", "Key": "Effect_MultiHeadDelay_Spread", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 7, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_MultiHeadDelay_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 8, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Multi-Head Delay"
+  },
+  {
+    "Name": "Octave Fuzz",
+    "Type": "Pedals",
+    "Category": "Distortion",
+    "Key": "Effect_OctaveFuzz",
+    "Knobs": [
+      {"Name": "Gain", "Key": "Effect_OctaveFuzz_Gain", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 0, "EnumValues": []},
+      {"Name": "Tone", "Key": "Effect_OctaveFuzz_Tone", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 1, "EnumValues": []},
+      {"Name": "Level", "Key": "Effect_OctaveFuzz_Level", "UnitType": "dB", "MinValue": -24.0, "MaxValue": 12.0, "ValueStep": 0.5, "DefaultValue": 0.0, "Index": 2, "EnumValues": []},
+      {"Name": "Blend", "Key": "Effect_OctaveFuzz_Blend", "UnitType": "%", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 3, "EnumValues": []},
+      {"Name": "PreHPF", "Key": "Effect_OctaveFuzz_PreHPF", "UnitType": "Hz", "MinValue": 0.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 4, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Octave Fuzz"
+  },
+  {
+    "Name": "Path B",
+    "Type": "Racks",
+    "Category": "Routing",
+    "Key": "Effect_DualPathB",
+    "Knobs": [],
+    "Bass": false,
+    "TypeEnum": 3,
+    "DisplayName": "Path B"
+  },
+  {
+    "Name": "Pattern Tremolo",
+    "Type": "Pedals",
+    "Category": "Modulation",
+    "Key": "Effect_PatternTremolo",
+    "Knobs": [
+      {"Name": "Rate", "Key": "Effect_PatternTremolo_Rate", "UnitType": "Hz", "MinValue": 0.5, "MaxValue": 20.0, "ValueStep": 0.1, "DefaultValue": 8.0, "Index": 0, "EnumValues": []},
+      {"Name": "Mix", "Key": "Effect_PatternTremolo_Mix", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 1, "EnumValues": []},
+      {"Name": "Smooth", "Key": "Effect_PatternTremolo_Smooth", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 10.0, "Index": 2, "EnumValues": []},
+      {"Name": "Length", "Key": "Effect_PatternTremolo_Length", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 5.0, "ValueStep": 1.0, "DefaultValue": 5.0, "Index": 3, "EnumValues": [{"Item1": "3", "Item2": "0"}, {"Item1": "4", "Item2": "1"}, {"Item1": "5", "Item2": "2"}, {"Item1": "6", "Item2": "3"}, {"Item1": "7", "Item2": "4"}, {"Item1": "8", "Item2": "5"}]},
+      {"Name": "Step1", "Key": "Effect_PatternTremolo_Step1", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 4, "EnumValues": []},
+      {"Name": "Step2", "Key": "Effect_PatternTremolo_Step2", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 5, "EnumValues": []},
+      {"Name": "Step3", "Key": "Effect_PatternTremolo_Step3", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 90.0, "Index": 6, "EnumValues": []},
+      {"Name": "Step4", "Key": "Effect_PatternTremolo_Step4", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 7, "EnumValues": []},
+      {"Name": "Step5", "Key": "Effect_PatternTremolo_Step5", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 8, "EnumValues": []},
+      {"Name": "Step6", "Key": "Effect_PatternTremolo_Step6", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 90.0, "Index": 9, "EnumValues": []},
+      {"Name": "Step7", "Key": "Effect_PatternTremolo_Step7", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 10, "EnumValues": []},
+      {"Name": "Step8", "Key": "Effect_PatternTremolo_Step8", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 20.0, "Index": 11, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_PatternTremolo_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 12, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Pattern Tremolo"
+  },
+  {
+    "Name": "Reverse Delay",
+    "Type": "Pedals",
+    "Category": "Delay",
+    "Key": "Effect_ReverseDelay",
+    "Knobs": [
+      {"Name": "Time", "Key": "Effect_ReverseDelay_Time", "UnitType": "ms", "MinValue": 60.0, "MaxValue": 1000.0, "ValueStep": 1.0, "DefaultValue": 500.0, "Index": 0, "EnumValues": []},
+      {"Name": "Feedback", "Key": "Effect_ReverseDelay_Feedback", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 30.0, "Index": 1, "EnumValues": []},
+      {"Name": "Mix", "Key": "Effect_ReverseDelay_Mix", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 65.0, "Index": 2, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_ReverseDelay_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 3, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Reverse Delay"
+  },
+  {
+    "Name": "Split",
+    "Type": "Racks",
+    "Category": "Routing",
+    "Key": "Effect_DualPathSplit",
+    "Knobs": [
+      {"Name": "Mode", "Key": "Effect_DualPathSplit_Mode", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 1.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 0, "EnumValues": [{"Item1": "Even", "Item2": "0"}, {"Item1": "Crossover", "Item2": "1"}]},
+      {"Name": "Frequency", "Key": "Effect_DualPathSplit_Frequency", "UnitType": "Hz", "MinValue": 60.0, "MaxValue": 2000.0, "ValueStep": 1.0, "DefaultValue": 250.0, "Index": 1, "EnumValues": []}
+    ],
+    "Bass": false,
+    "TypeEnum": 3,
+    "DisplayName": "Split"
   },
   {
     "Name": "Studio Graphic EQ",
@@ -1323,5 +1407,39 @@
     "Bass": false,
     "TypeEnum": 1,
     "DisplayName": "Synth Filter"
+  },
+  {
+    "Name": "Talk Box",
+    "Type": "Pedals",
+    "Category": "Filter",
+    "Key": "Effect_TalkBox",
+    "Knobs": [
+      {"Name": "Vowel1", "Key": "Effect_TalkBox_Vowel1", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 4.0, "ValueStep": 1.0, "DefaultValue": 4.0, "Index": 0, "EnumValues": [{"Item1": "A", "Item2": "0"}, {"Item1": "E", "Item2": "1"}, {"Item1": "I", "Item2": "2"}, {"Item1": "O", "Item2": "3"}, {"Item1": "U", "Item2": "4"}]},
+      {"Name": "Vowel2", "Key": "Effect_TalkBox_Vowel2", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 4.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 1, "EnumValues": [{"Item1": "A", "Item2": "0"}, {"Item1": "E", "Item2": "1"}, {"Item1": "I", "Item2": "2"}, {"Item1": "O", "Item2": "3"}, {"Item1": "U", "Item2": "4"}]},
+      {"Name": "Morph", "Key": "Effect_TalkBox_Morph", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 2, "EnumValues": []},
+      {"Name": "Mode", "Key": "Effect_TalkBox_Mode", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 2.0, "ValueStep": 1.0, "DefaultValue": 2.0, "Index": 3, "EnumValues": [{"Item1": "Manual", "Item2": "0"}, {"Item1": "Auto", "Item2": "1"}, {"Item1": "Envelope", "Item2": "2"}]},
+      {"Name": "Rate", "Key": "Effect_TalkBox_Rate", "UnitType": "Hz", "MinValue": 0.1, "MaxValue": 10.0, "ValueStep": 0.1, "DefaultValue": 1.5, "Index": 4, "EnumValues": []},
+      {"Name": "Sensitivity", "Key": "Effect_TalkBox_Sensitivity", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 50.0, "Index": 5, "EnumValues": []},
+      {"Name": "Mix", "Key": "Effect_TalkBox_Mix", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 100.0, "Index": 6, "EnumValues": []},
+      {"Name": "Sync", "Key": "Effect_TalkBox_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 7, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Talk Box"
+  },
+  {
+    "Name": "Uni-Vibe",
+    "Type": "Pedals",
+    "Category": "Modulation",
+    "Key": "Effect_UniVibe",
+    "Knobs": [
+      {"Name": "Rate", "Key": "Effect_UniVibe_Rate", "UnitType": "Hz", "MinValue": 0.3, "MaxValue": 12.0, "ValueStep": 0.1, "DefaultValue": 2.5, "Index": 0, "EnumValues": []},
+      {"Name": "Depth", "Key": "Effect_UniVibe_Depth", "UnitType": "number", "MinValue": 0.0, "MaxValue": 100.0, "ValueStep": 1.0, "DefaultValue": 70.0, "Index": 1, "EnumValues": []},
+      {"Name": "Mode", "Key": "Effect_UniVibe_Mode", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 1.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 2, "EnumValues": [{"Item1": "Chorus", "Item2": "0"}, {"Item1": "Vibrato", "Item2": "1"}]},
+      {"Name": "Sync", "Key": "Effect_UniVibe_Sync", "UnitType": "enum", "MinValue": 0.0, "MaxValue": 13.0, "ValueStep": 1.0, "DefaultValue": 0.0, "Index": 3, "EnumValues": [{"Item1": "Off", "Item2": "0"}, {"Item1": "1/1", "Item2": "1"}, {"Item1": "1/2.", "Item2": "2"}, {"Item1": "1/2", "Item2": "3"}, {"Item1": "1/2T", "Item2": "4"}, {"Item1": "1/4.", "Item2": "5"}, {"Item1": "1/4", "Item2": "6"}, {"Item1": "1/4T", "Item2": "7"}, {"Item1": "1/8.", "Item2": "8"}, {"Item1": "1/8", "Item2": "9"}, {"Item1": "1/8T", "Item2": "10"}, {"Item1": "1/16.", "Item2": "11"}, {"Item1": "1/16", "Item2": "12"}, {"Item1": "1/16T", "Item2": "13"}]}
+    ],
+    "Bass": false,
+    "TypeEnum": 1,
+    "DisplayName": "Uni-Vibe"
   }
 ]
