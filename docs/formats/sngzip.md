@@ -26,7 +26,7 @@ related:
   - integration/game-contract.md
   - flows/export.md
   - architecture/sheet-render.md
-last_verified: 2026-12-20 @ c9c3da0 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Version in Song info, keys / drums without loudness curve); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
+last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ b8a7db6 (+ uncommitted: manifestMeta.author, Version in Song info, keys / drums without loudness curve); before: 2026-12-11 @ f2d17e0 (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ f2d17e0 (+ uncommitted: part note speed, game ADR 0121)
 ---
 
 # .sngzip Project Archive

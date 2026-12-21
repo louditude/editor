@@ -33,7 +33,7 @@ related:
   - architecture/process-model.md
   - flows/sync-points.md
   - flows/lighting-authoring.md
-last_verified: 2026-12-19 @ 6fd5704 (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # UI Theme, Layout & Song Checklist

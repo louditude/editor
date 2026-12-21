@@ -12,7 +12,7 @@ related:
   - formats/sngzip.md
   - flows/lighting-authoring.md
   - integration/game-contract.md
-last_verified: 2026-12-07 @ 16f0e8f (+ uncommitted: Split on any track, Merge into, Move a fragment)
+last_verified: 2026-12-07 @ f2d17e0 (+ uncommitted: Split on any track, Merge into, Move a fragment)
 ---
 
 # Lighting Data (manifestMeta.lights)

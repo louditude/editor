@@ -10,7 +10,7 @@ related:
   - testing/psarc-verify.md
   - integration/game-contract.md
   - testing/detection-test.md
-last_verified: 2026-11-05 @ 628f946
+last_verified: 2026-11-05 @ c2f2aaf
 ---
 
 # Technique Test Song

@@ -33,7 +33,7 @@ related:
   - flows/import-songsterr.md
   - integration/game-contract.md
   - getting-started.md
-last_verified: 2026-12-21 @ c9c3da0 (+ uncommitted: a write error fails the download); before: 2026-12-19 @ 6fd5704 (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-21 @ 3d76227 (+ uncommitted: a write error fails the download); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Stem Engine (stem separation)

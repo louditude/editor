@@ -19,7 +19,7 @@ related:
   - flows/sync-points.md
   - integration/game-contract.md
   - reference/chord-names.md
-last_verified: 2026-12-20 @ c9c3da0 (+ uncommitted: the fixes of the bug hunt); before: 2026-11-14 @ 510595f (+ uncommitted light blocks, preset lanes and song sections)
+last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-11-14 @ e28d9f7 (+ uncommitted light blocks, preset lanes and song sections)
 ---
 
 # notesN.json (Arrangement Notes)

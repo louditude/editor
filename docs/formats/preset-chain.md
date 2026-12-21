@@ -22,7 +22,7 @@ related:
   - integration/game-contract.md
   - testing/psarc-tone-stats.md
   - testing/tone-mapping-check.md
-last_verified: 2026-12-21 @ c9c3da0 (+ uncommitted: the game's new effects, `Sync`, Dual Path and the `Pedal` field, game T-468 to T-472; the fixes of the bug hunt); before: 2026-12-19 @ 6fd5704 (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-21 @ 3d76227 (+ uncommitted: the game's new effects, `Sync`, Dual Path and the `Pedal` field, game T-468 to T-472; the fixes of the bug hunt); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Instrument Presets & Preset Chain JSON

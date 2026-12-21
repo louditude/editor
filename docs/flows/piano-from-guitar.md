@@ -18,7 +18,7 @@ related:
   - architecture/project-store.md
   - formats/notes-json.md
   - reference/chord-names.md
-last_verified: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Song info source files, keys / drums without loudness curve); before: 2026-11-20 @ 9147859 (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
+last_verified: 2026-12-16 @ b8a7db6 (+ uncommitted: manifestMeta.author, Song info source files, keys / drums without loudness curve); before: 2026-11-20 @ b29b9f3 (+ uncommitted guitar / bass Sound picker, folded Presets, open Advanced; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
 ---
 
 # Piano Part from a Guitar Part

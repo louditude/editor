@@ -18,7 +18,7 @@ related:
   - flows/import-notation.md
   - flows/import-songsterr.md
   - reference/chord-names.md
-last_verified: 2026-12-20 @ c9c3da0 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-01 @ 16f0e8f
+last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-01 @ f2d17e0
 ---
 
 # Sheet Render

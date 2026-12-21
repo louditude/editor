@@ -23,7 +23,7 @@ related:
   - flows/import-notation.md
   - flows/piano-from-guitar.md
   - architecture/sheet-render.md
-last_verified: 2026-12-20 @ c9c3da0 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ e88e7bd (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 29b6274 (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 6fd5704 (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ a5e3770 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ af9670c (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Chord Names

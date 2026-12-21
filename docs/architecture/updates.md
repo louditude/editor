@@ -22,7 +22,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-12-20 @ c9c3da0 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ c9c3da0 (+ uncommitted: the name Song Editor); before: 2026-12-20 @ f1e0d69 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ 080e686 (+ uncommitted: no copy on Bunny); before: 2026-12-20 @ e88e7bd (1.0.0 live on dl.louditude.com); before: 2026-12-19 @ 29b6274 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ b030e2c (0.5.0)
+last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ 3d76227 (+ uncommitted: the name Song Editor); before: 2026-12-20 @ 2db74d5 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ 58d59ea (+ uncommitted: no copy on Bunny); before: 2026-12-20 @ a5e3770 (1.0.0 live on dl.louditude.com); before: 2026-12-19 @ af9670c (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 2fa9895 (0.5.0)
 ---
 
 # Desktop Updates & Publishing

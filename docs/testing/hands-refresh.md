@@ -10,7 +10,7 @@ related:
   - formats/sngzip.md
   - integration/game-contract.md
   - testing/bend-refresh.md
-last_verified: 2026-11-07 @ 72c5d73
+last_verified: 2026-11-07 @ 264fe9d
 ---
 
 # Hands Refresh Tool

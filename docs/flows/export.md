@@ -25,7 +25,7 @@ related:
   - integration/game-contract.md
   - architecture/project-store.md
   - reference/chord-names.md
-last_verified: 2026-12-20 @ c9c3da0 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Song info source files, keys / drums without loudness curve); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-11-20 @ 9147859 (+ uncommitted; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114; the save warns about notes and lyrics before 0:00 (beats there are the score's empty lead-in bars, allowed), game T-355)
+last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ b8a7db6 (+ uncommitted: manifestMeta.author, Song info source files, keys / drums without loudness curve); before: 2026-12-11 @ f2d17e0 (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-11-20 @ b29b9f3 (+ uncommitted; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114; the save warns about notes and lyrics before 0:00 (beats there are the score's empty lead-in bars, allowed), game T-355)
 ---
 
 # Save / Open a Project (.sngzip)

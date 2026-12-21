@@ -18,7 +18,7 @@ related:
   - architecture/process-model.md
   - architecture/updates.md
   - architecture/stem-engine.md
-last_verified: 2026-12-20 @ c9c3da0 (+ uncommitted: the name Song Editor); before: 2026-12-19 @ 6fd5704 (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the name Song Editor); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Localization (the editor's languages)
