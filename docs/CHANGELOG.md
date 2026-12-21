@@ -2,7 +2,7 @@
 title: Changelog
 type: meta
 status: stable
-last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ 168a670 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: templates version 6); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ c839d37 (0.5.0)
+last_verified: 2026-12-20 @ c9c3da0 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ f1e0d69 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ e88e7bd (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 29b6274 (+ uncommitted: templates version 6); before: 2026-12-19 @ 29b6274 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 29b6274 (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ b030e2c (0.5.0)
 ---
 
 # Changelog

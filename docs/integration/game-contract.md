@@ -23,7 +23,7 @@ related:
   - formats/preset-chain.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, keys / drums without loudness curve); before: 2026-12-15 @ 2da6049 (+ uncommitted: Smash Compressor, Bass Preamp and the Studio Chorus Level in effects.json, the PED4 rows of the mapping, game T-450 / ADR 0138); before: 2026-12-15 @ 2da6049 (+ uncommitted: the amps' Bias / Sag knobs in effects.json, game T-450 / ADR 0136); before: 2026-12-15 @ 2da6049 (+ uncommitted: folded cabinet IDs, game T-450 / ADR 0135); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
+last_verified: 2026-12-20 @ c9c3da0 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, keys / drums without loudness curve); before: 2026-12-15 @ 2da6049 (+ uncommitted: Smash Compressor, Bass Preamp and the Studio Chorus Level in effects.json, the PED4 rows of the mapping, game T-450 / ADR 0138); before: 2026-12-15 @ 2da6049 (+ uncommitted: the amps' Bias / Sag knobs in effects.json, game T-450 / ADR 0136); before: 2026-12-15 @ 2da6049 (+ uncommitted: folded cabinet IDs, game T-450 / ADR 0135); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ 16f0e8f (+ uncommitted: part note speed, game ADR 0121)
 ---
 
 # Game Integration Contract

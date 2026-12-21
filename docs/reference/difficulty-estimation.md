@@ -16,7 +16,7 @@ related:
   - integration/game-contract.md
   - flows/import-psarc.md
   - flows/import-songsterr.md
-last_verified: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-20 @ f1e0d69 (+ uncommitted: the public copy for GitHub); before: 2026-12-19 @ 6fd5704 (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Automatic Difficulty Estimation

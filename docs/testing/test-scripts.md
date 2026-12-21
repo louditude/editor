@@ -14,7 +14,7 @@ code:
 related:
   - testing/psarc-verify.md
   - getting-started.md
-last_verified: 2026-12-21 @ a5676f9 (+ uncommitted: stem-engine-download.js, the every-pass checks); before: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ 168a670 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-21 @ c9c3da0 (+ uncommitted: stem-engine-download.js, the every-pass checks); before: 2026-12-20 @ c9c3da0 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ f1e0d69 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ e88e7bd (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ 29b6274 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 6fd5704 (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Test Scripts

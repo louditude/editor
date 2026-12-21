@@ -2,7 +2,7 @@
 title: Song Editor Documentation
 type: meta
 status: stable
-last_verified: 2026-12-20 @ 49e2768 (+ uncommitted: the public copy for GitHub); before: 2026-12-19 @ 2fe7b14 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-20 @ f1e0d69 (+ uncommitted: the public copy for GitHub); before: 2026-12-19 @ 29b6274 (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 6fd5704 (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Song Editor Documentation

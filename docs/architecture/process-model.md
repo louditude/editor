@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - architecture/project-store.md
   - getting-started.md
-last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-20 @ c9c3da0 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-19 @ 6fd5704 (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Process Model, Editions & Platform Adapters

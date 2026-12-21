@@ -11,7 +11,7 @@ related:
   - architecture/process-model.md
   - formats/sngzip.md
   - integration/game-contract.md
-last_verified: 2026-12-20 @ a5676f9 (+ uncommitted: the name Song Editor); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them; Electron 45, shell 3)
+last_verified: 2026-12-20 @ c9c3da0 (+ uncommitted: the name Song Editor); before: 2026-12-19 @ 6fd5704 (+ uncommitted: the built-in imports are gone, importers replace them; Electron 45, shell 3)
 ---
 
 # Song Editor Overview

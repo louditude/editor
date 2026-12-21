@@ -13,7 +13,7 @@ related:
   - architecture/importers.md
   - architecture/updates.md
   - reference/third-party-licences.md
-last_verified: 2026-12-20 @ 423d0c1 (published from this commit)
+last_verified: 2026-12-20 @ 2013164 (published from this commit)
 ---
 
 # The Public Repositories
@@ -25,7 +25,7 @@ The editor's source is public on GitHub, in the organization `louditude` (owner,
 | `github.com/louditude/editor` | The editor, both editions, MIT | `node scripts/export-open-source.mjs <folder>` |
 | `github.com/louditude/importer-example` | The example importer (ABC notation), to copy, with its signed package | `node scripts/export-open-source.mjs <folder> --example` |
 
-Both published on 2026-12-20 with the owner's approval: `c9e8769` (915 files, from our `423d0c1`) and `ec97b04` (11 files). The importers for CDLC and Songsterr stay on GitLab, and GitHub never links to them or to the catalogue.
+Both published on 2026-12-20 with the owner's approval: `c9e8769` (915 files, from our `2013164`) and `ec97b04` (11 files). The importers for CDLC and Songsterr stay on GitLab, and GitHub never links to them or to the catalogue.
 
 ## What the export does
 

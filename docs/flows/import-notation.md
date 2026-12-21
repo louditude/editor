@@ -23,7 +23,7 @@ related:
   - architecture/project-store.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-12-21 @ a5676f9 (+ uncommitted: slurs and an importer's lyrics and preset changes on every pass); before: 2026-12-20 @ a5676f9 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Song info source files, keys / drums without loudness curve); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-01 @ 16f0e8f
+last_verified: 2026-12-21 @ c9c3da0 (+ uncommitted: slurs and an importer's lyrics and preset changes on every pass); before: 2026-12-20 @ c9c3da0 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ 2da6049 (+ uncommitted: manifestMeta.author, Song info source files, keys / drums without loudness curve); before: 2026-12-11 @ 16f0e8f (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-01 @ 16f0e8f
 ---
 
 # Guitar Pro / MusicXML Import

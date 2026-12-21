@@ -16,7 +16,7 @@ related:
   - testing/psarc-verify.md
   - testing/bend-refresh.md
   - testing/psarc-tone-stats.md
-last_verified: 2026-12-19 @ 2fe7b14 (+ uncommitted: the run for templates version 6); before: 2026-12-19 @ 928b36d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-19 @ 29b6274 (+ uncommitted: the run for templates version 6); before: 2026-12-19 @ 6fd5704 (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Preset Refresh Tools
