@@ -19,12 +19,12 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-function panel({ name, version, author, editions, about, repository }) {
+function panel({ name, author, editions, about, repository }) {
   const where = editions.includes('light') ? 'Desktop editor and browser editor' : 'Desktop editor only';
   return `        <div class="panel panel-default">
             <div class="panel-body">
                 <h2>${escapeHtml(name)}</h2>
-                <p class="entry-meta">${escapeHtml(version)} · by ${escapeHtml(author)} · ${where}</p>
+                <p class="entry-meta">By ${escapeHtml(author)} · ${where}</p>
                 <p>${escapeHtml(about)}</p>
                 <div class="input-group">
                     <input class="form-control" type="text" readonly value="${escapeHtml(repository)}" aria-label="Address of ${escapeHtml(name)}">
