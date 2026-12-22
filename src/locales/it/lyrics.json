@@ -11,17 +11,22 @@
       "button": "Scrivi il testo",
       "menuItem": "Scrivi o incolla il testo…",
       "title": "Scrivi il testo",
-      "help": "Ogni riga del riquadro è una riga sullo schermo. Le parole di una riga si riempiono una dopo l’altra mentre viene cantata.",
+      "help": "Una riga di testo è una riga sullo schermo.",
       "label": "Testo",
       "add": "Aggiungi testo"
     },
     "tap": {
-      "start": "Cronometra le righe",
-      "stop": "Termina il cronometraggio",
       "hold": "Tieni premuto mentre si canta",
-      "help": "Riproduci il brano e tieni premuto Space (o questo pulsante) per tutto il tempo in cui ogni riga viene cantata. Clicca il tempo di una riga per tornare indietro e rifare da lì.",
+      "help": "Avvia il brano. Tieni premuto Spazio (o questo pulsante) dall'inizio della riga alla sua fine. La riga successiva aspetta la sua pressione. Nel gioco una riga così si illumina per intero.",
       "progress": "Riga {n} di {total}",
-      "scoreTrack": "Questo testo segue i punti di sincronia, quindi le sue righe non si possono cronometrare a mano."
+      "scoreTrack": "Questo testo segue i punti di sincronia, quindi le sue righe non si possono cronometrare a mano.",
+      "pickLine": "Scegli una riga dall'elenco per darle un tempo.",
+      "allTimed": "Tutte le righe hanno un tempo.",
+      "byLines": "Per righe",
+      "byWords": "Per parole",
+      "press": "Premi a ogni parola",
+      "helpWords": "Avvia il brano. Premi Spazio (o questo pulsante) all'inizio di ogni parola e tienilo premuto sull'ultima finché la riga finisce. La parola successiva è sottolineata.",
+      "allByWords": "Ogni parola ha il suo tempo."
     },
     "track": "Traccia",
     "trackItem": "{n}. {name}",
@@ -34,7 +39,6 @@
       "score": "Tempo dello spartito (segue i punti di sincronia)",
       "audio": "Tempo dell’audio (i punti di sincronia non lo spostano)"
     },
-    "lineCount": "{n} riga | {n} righe",
     "syllableCount": "{n} sillaba | {n} sillabe",
     "shiftSeconds": "Spostamento (s)",
     "shiftTrack": "Sposta traccia",
@@ -59,6 +63,38 @@
     "deleteTrackButton": "Elimina traccia",
     "keepTrackButton": "Tieni la traccia",
     "scoreTimingButton": "Rimuovi i punti di sincronia",
-    "keepSyncPointsButton": "Non aggiungere il testo"
+    "keepSyncPointsButton": "Non aggiungere il testo",
+    "timedCount": "{count} righe con un tempo",
+    "undo": "Annulla (Ctrl+Z)",
+    "back": "Indietro di {n} s",
+    "forward": "Avanti di {n} s",
+    "trackSettings": "Impostazioni della traccia",
+    "laneHint": "Nella traccia sotto la forma d'onda, trascina una riga per spostarla o il suo bordo per cambiarne l'inizio o la fine.",
+    "keys": {
+      "title": "Tasti e mouse",
+      "space": "Spazio",
+      "hold": "tieni premuto mentre si canta la riga",
+      "play": "riproduci / pausa",
+      "seek": "{n} s indietro / avanti",
+      "pick": "scegli un'altra riga",
+      "takeBack": "togli il tempo all'ultima riga",
+      "word": "premi a ogni parola, tieni l'ultima",
+      "again": "torna indietro e rifai la riga"
+    },
+    "line": {
+      "goTo": "Vai a questa riga",
+      "untimed": "Ancora senza tempo: il gioco non mostra questa riga",
+      "playFrom": "Riproduci da qui",
+      "startHere": "Inizia qui",
+      "startHereHint": "La riga scelta inizia alla testina, la sua durata resta uguale",
+      "startAllHere": "Inizia qui con il resto",
+      "startAllHereHint": "La riga scelta inizia alla testina e tutte le righe successive si spostano con lei",
+      "edit": "Modifica il testo",
+      "clear": "Togli il tempo",
+      "byWords": "Con i tempi delle parole"
+    },
+    "speed": "Velocità. Più lento suona anche più grave.",
+    "wordTimedCount": "{count} righe con i tempi delle parole",
+    "laneHintWords": "Trascina il confine tra due parole della riga scelta per spostare l'inizio della seconda."
   }
 }

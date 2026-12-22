@@ -1,13 +1,11 @@
 import Peaks from "peaks.js";
 import WaveformData from "waveform-data";
 import { projectStore } from "@/store/project";
+import { songPlayer } from "@/playback/songPlayer";
 
 /** Highest value of the zoom slider. */
 export const ZOOM_SLIDER_MAX = 450;
 
-let _blobUrl = null;
-let _audioElement = null;
-let _audioContext = null;
 /** Bumped by every createWaveform / destroyWaveform: a waveform still waiting for its container gives way. */
 let _generation = 0;
 
@@ -37,11 +35,23 @@ function runNextBuild() {
   if (next) next.run();
 }
 
-/** Decodes the file with the shared AudioContext and builds its peaks in waveform-data's worker. */
+/**
+ * Decodes the file (the player's own decoding: the waveform shows the very samples that sound) and builds its peaks
+ * in waveform-data's worker.
+ */
 function decodeWaveform(audioFile) {
-  return audioFile.arrayBuffer().then((arrayBuffer) => new Promise((resolve, reject) => {
+  return songPlayer.decode(audioFile).then((decoded) => new Promise((resolve, reject) => {
     WaveformData.createFromAudio(
-      { audio_context: sharedAudioContext(), array_buffer: arrayBuffer, scale: BASE_SCALE },
+      {
+        // The worker takes the channels away with it: it gets copies, the player needs its samples
+        audio_buffer: {
+          length: decoded.length,
+          sampleRate: decoded.sampleRate,
+          numberOfChannels: decoded.numberOfChannels,
+          getChannelData: (channel) => decoded.getChannelData(channel).slice(),
+        },
+        scale: BASE_SCALE,
+      },
       (err, waveform) => (err ? reject(err) : resolve(waveform.toArrayBuffer())),
     );
   }));
@@ -137,18 +147,8 @@ function waitForSize(el, start) {
   attempt();
 }
 
-/**
- * One AudioContext for every waveform (Peaks decodes the audio with it and never closes it): a new one
- * per track switch / reload piled up, and browsers cap how many may be open.
- */
-function sharedAudioContext() {
-  if (!_audioContext || _audioContext.state === "closed") {
-    _audioContext = new AudioContext();
-  }
-  return _audioContext;
-}
-
-export function destroyWaveform() {
+/** @param {{ keepSound?: boolean }} [options] - another track follows: the song plays on until it takes over */
+export function destroyWaveform({ keepSound = false } = {}) {
   // A waveform still waiting for its container is dropped too (its Peaks.init would fail on a hidden one).
   _generation++;
   const peaks = projectStore.getWaveformComponent();
@@ -165,15 +165,7 @@ export function destroyWaveform() {
     projectStore.setWatchLoopComponent(null);
   }
 
-  if (_blobUrl) {
-    URL.revokeObjectURL(_blobUrl);
-    _blobUrl = null;
-  }
-
-  if (_audioElement) {
-    _audioElement.removeAttribute("src");
-    _audioElement.load();
-  }
+  if (!keepSound) songPlayer.unload();
 }
 
 /**
@@ -250,7 +242,6 @@ export function applyZoomSliderToView(peaks, slider, containerEl) {
 export function createWaveform({
   containerEl,
   scrollbarEl,
-  audioElement,
   audioFile,
   volume = 1,
   zoomValue = 10,
@@ -258,21 +249,17 @@ export function createWaveform({
   onPointDragEnd,
   onError,
 } = {}) {
-  destroyWaveform();
+  const usable = audioFile instanceof Blob && Boolean(containerEl);
+  destroyWaveform({ keepSound: usable });
   const generation = ++_generation;
 
-  if (!(audioFile instanceof Blob)) {
+  if (!usable) {
     return null;
   }
 
-  if (!containerEl || !audioElement) {
-    return null;
-  }
-
-  _audioElement = audioElement;
-  _blobUrl = URL.createObjectURL(audioFile);
-  audioElement.src = _blobUrl;
-  audioElement.volume = volume;
+  songPlayer.setVolume(volume);
+  // The waveform may be cached and up long before the samples are decoded: Play waits for them.
+  const loaded = songPlayer.load(audioFile);
 
   const options = {
     // The game's colours (docs/architecture/ui-theme.md): light waveform, the paint for what has played.
@@ -287,7 +274,7 @@ export function createWaveform({
       fontFamily: "Oswald, sans-serif",
       wheelMode: "scroll",
     },
-    mediaElement: audioElement,
+    player: songPlayer.peaksAdapter(),
     // Filled in below from the cache (buildWaveformData) instead of Peaks decoding the file itself.
     waveformData: null,
     zoomLevels: [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768],
@@ -314,6 +301,7 @@ export function createWaveform({
     // A newer waveform started while this one was being built: leave the container to it.
     if (generation !== _generation) return;
     options.waveformData = { arraybuffer };
+    songPlayer.expectDuration(WaveformData.create(arraybuffer).duration);
     Peaks.init(options, (err, peaks) => {
       if (err) {
         fail(err);
@@ -351,9 +339,15 @@ export function createWaveform({
 
   // A track picked right after a project opens can find the container not laid out yet (zero size):
   // Peaks.init then failed and the main area stayed empty (no waveform, no audio). Wait for a size.
-  waitForSize(containerEl, () => buildWaveformData(audioFile, { urgent: true }).then(init, (err) => {
+  const failed = (err) => {
     if (generation === _generation) fail(err);
-  }));
+  };
+  waitForSize(containerEl, () => {
+    const cached = _waveformCache.has(audioFile);
+    buildWaveformData(audioFile, { urgent: true }).then(init, failed);
+    // A track that cannot be decoded has no waveform either and says so there
+    loaded.catch(cached ? failed : () => {});
+  });
 
   return null;
 }
@@ -367,9 +361,5 @@ export function getRegions() {
 }
 
 export function isPlaying() {
-  return _audioElement ? !_audioElement.paused : false;
-}
-
-export function getAudioElement() {
-  return _audioElement;
+  return songPlayer.isPlaying();
 }

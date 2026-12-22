@@ -16,7 +16,7 @@
         "title": "Audio",
         "hint": {
           "stems": "Twoje ścieżki, po jednej na instrument. Dodawaj je, zmieniaj ich nazwy lub usuwaj je na pasach po lewej.",
-          "split": "Cały utwór w jednym pliku. Edytor rozdzieli go na instrumenty, gdy nuty będą zgrane w czasie (późniejszy krok).",
+          "split": "Cały utwór w jednym pliku. Następny krok rozdzieli go na instrumenty.",
           "single": "Cały utwór w jednym pliku. W grze oryginalna partia gra razem z twoją."
         },
         "action": "Dodaj ścieżkę audio"
@@ -43,11 +43,17 @@
       },
       "split": {
         "title": "Rozdziel na instrumenty",
-        "hint": "Edytor oddzieli perkusję, bas, wokal, gitary i klawisze, żeby gra mogła wyciszać partię, którą grasz. Gitary rozróżnia po nutach: najpierw zsynchronizuj nuty.",
+        "hint": "Edytor oddzieli perkusję, bas, wokal, gitary i klawisze, żeby gra mogła wyciszać partię, którą grasz. Potrwa to kilka minut.",
         "hintDone": "Utwór jest rozdzielony na instrumenty. Każda partia zastępuje swoją ścieżkę.",
         "hintAgain": "Synchronizacja zmieniła się po podziale. Rozdziel ponownie, aby ścieżki gitar podążały za nutami.",
         "action": "Rozdziel",
         "actionAgain": "Rozdziel ponownie"
+      },
+      "guitars": {
+        "title": "Rozdziel gitary",
+        "hint": "Wszystkie Twoje partie gitary korzystają z jednej ścieżki Guitar. Edytor może dać każdej partii własną ścieżkę na podstawie jej nut: najpierw ustaw nuty w rytmie.",
+        "hintDone": "Każda partia gitary ma swoją ścieżkę.",
+        "action": "Rozdziel gitary"
       },
       "cover": {
         "title": "Okładka i fragment",

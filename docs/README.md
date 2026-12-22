@@ -34,7 +34,7 @@ Entry point for humans and AI agents working on the Song Editor (Vue 3 + Electro
 | `formats/notes-json.md` | reference | `notesN.json` groups and notes |
 | `formats/sheet-json.md` | reference | `sheetN.json` sheet layout (v2): beats, note heads, bars |
 | `formats/lighting.md` | reference | `manifestMeta.lights` |
-| `formats/lyrics.md` | reference | `lyrics.json`, lyrics import (importers, GP) and the Lyrics dialog |
+| `formats/lyrics.md` | reference | `lyrics.json`, lyrics import (importers, GP) and the Lyrics panel |
 | `formats/preset-chain.md` | reference | Instrument presets, chain JSON, `effects.json`, `rocksmith_effects_mapping.json` |
 | `flows/import-psarc.md` | workflow | CDLC (PSARC) importer: pipeline, intro cut, stems |
 | `flows/import-notation.md` | workflow | GP/MusicXML import via AlphaTab, merged multi-track parts |

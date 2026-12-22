@@ -5,22 +5,33 @@
  *   node tests/song-checklist.js
  */
 import assert from 'node:assert/strict';
-import { songChecklistSteps, missingRequiredSteps, effectiveSongKind, beatsKey } from '../src/services/songChecklist.js';
-import { guessPartTracks, trackRole } from '../src/utils/partTracks.js';
+import { songChecklistSteps, missingRequiredSteps, effectiveSongKind, beatsKey, songGuitars } from '../src/services/songChecklist.js';
+import { guessPartTracks, guessSplitPartTracks, splitLyricsTracks, trackRole } from '../src/utils/partTracks.js';
 import { groupHandTracks, isPlayableRole, scoreTrackRole, trackHand, typeForRole } from '../src/utils/scoreTracks.js';
 import { INSTRUMENT_TYPE } from '../src/constants/instrumentTypes.js';
 
 const empty = {
   kind: null, title: '', artist: '', audioCount: 0, parts: [], syncPointCount: 0,
-  hasCover: false, hasPreview: false, lyricsCount: 0, lightBlocks: 0, splitAgain: false,
+  hasCover: false, hasPreview: false, lyricsCount: 0, lightBlocks: 0, guitars: null, splitAgain: false,
 };
 const ids = (snapshot) => songChecklistSteps({ ...empty, ...snapshot }).map((step) => step.id);
 const step = (snapshot, id) => songChecklistSteps({ ...empty, ...snapshot }).find((s) => s.id === id);
 
-// The order, per kind: "link" only for separate tracks, "split" only for one file to split.
+// The order, per kind: "link" only for separate tracks, "split" only for one file to split, right after the audio.
 assert.deepEqual(ids({ kind: 'stems', audioCount: 4 }), ['info', 'audio', 'parts', 'checkParts', 'link', 'sync', 'cover', 'lyrics', 'lights']);
-assert.deepEqual(ids({ kind: 'split', audioCount: 1 }), ['info', 'audio', 'parts', 'checkParts', 'sync', 'split', 'cover', 'lyrics', 'lights']);
+assert.deepEqual(ids({ kind: 'split', audioCount: 1 }), ['info', 'audio', 'split', 'parts', 'checkParts', 'sync', 'cover', 'lyrics', 'lights']);
 assert.deepEqual(ids({ kind: 'single', audioCount: 1 }), ['info', 'audio', 'parts', 'checkParts', 'sync', 'cover', 'lyrics', 'lights']);
+
+// A split song: "guitars" after the sync, optional, once two guitar parts can have tracks of their own; "link" only for
+// a part that found no track.
+assert.deepEqual(ids({ kind: 'split', audioCount: 6, guitars: 'shared', parts: [{ linked: true }] }),
+  ['info', 'audio', 'split', 'parts', 'checkParts', 'sync', 'guitars', 'cover', 'lyrics', 'lights']);
+assert.deepEqual([step({ kind: 'split', audioCount: 6, guitars: 'shared' }, 'guitars').optional, step({ kind: 'split', audioCount: 6, guitars: 'shared' }, 'guitars').done], [true, false]);
+assert.equal(step({ kind: 'split', audioCount: 8, guitars: 'split' }, 'guitars').done, true);
+assert.equal(step({ kind: 'stems', audioCount: 6, guitars: 'shared' }, 'guitars'), undefined);
+assert.equal(step({ kind: 'split', audioCount: 6, parts: [{ linked: true }, { linked: false }] }, 'link').done, false);
+assert.equal(step({ kind: 'split', audioCount: 6, parts: [{ linked: true }] }, 'link'), undefined);
+assert.equal(step({ kind: 'split', audioCount: 1, parts: [{ linked: false }] }, 'link'), undefined, 'not split yet');
 
 // A song without a kind (older songs): several tracks are separate tracks.
 assert.equal(effectiveSongKind(null, 6), 'stems');
@@ -43,7 +54,7 @@ assert.equal(step({ kind: 'stems', audioCount: 4, parts: [] }, 'link').done, fal
 
 // What saving a draft names: the required steps left, never the optional ones.
 const steps = songChecklistSteps({ ...empty, kind: 'split', title: 'Creep', artist: 'Radiohead', audioCount: 1 });
-assert.deepEqual(missingRequiredSteps(steps).map((s) => s.id), ['parts', 'sync', 'split']);
+assert.deepEqual(missingRequiredSteps(steps).map((s) => s.id), ['split', 'parts', 'sync']);
 
 assert.equal(beatsKey([{ data: [0.1234, 1] }, { data: [2.5] }]), '123,2500');
 assert.notEqual(beatsKey([{ data: [0.1] }]), beatsKey([{ data: [0.2] }]));
@@ -89,6 +100,26 @@ assert.deepEqual(
 );
 // One guitar track for every guitar part.
 assert.deepEqual(guessPartTracks([{ type: G, name: 'Lead' }, { type: G, name: 'Rhythm' }], ['Guitars', 'Drums']), [[0], [0]]);
+
+// A split song's parts: by the stem's name; an instrument the song "does not have" over the stem that took its sound.
+const stems = ['Drums', 'Bass', 'Vocals', 'Guitar', 'Piano', 'Other'];
+const band = [{ type: G, name: 'Lead' }, { type: G, name: 'Rhythm' }, { type: B, name: 'Bass' }, { type: D, name: 'Drums' }, { type: P, name: 'Organ' }];
+assert.deepEqual(guessSplitPartTracks(band, stems), [[3], [3], [1], [0], [4]]);
+assert.deepEqual(guessSplitPartTracks(band, ['Drums', 'Bass', 'Vocals', 'Other'], { guitar: 'bass', piano: 'other' }), [[1], [1], [1], [0], [3]]);
+assert.deepEqual(guessSplitPartTracks([{ type: P, name: 'Organ' }], ['Drums', 'Other']), [[]], 'nobody knows where it went');
+
+assert.deepEqual([splitLyricsTracks(stems), splitLyricsTracks(['Drums', 'Other'], { vocals: 'other' }), splitLyricsTracks(['Drums'])], [[2], [1], []]);
+
+// The guitar parts of a split song: over one Guitar track until they are split by their notes.
+const audios = (names) => names.map((description) => ({ description }));
+const guitar = (audioIds, notes = [{}]) => ({ type: G, notes, audioIds });
+assert.deepEqual(songGuitars([guitar([3]), { type: B, notes: [{}], audioIds: [1] }, guitar([3])], audios(stems)), { shared: true, track: 3, parts: [0, 2] });
+assert.deepEqual(songGuitars([guitar([3, 4]), guitar([4])], audios(['Drums', 'Bass', 'Vocals', 'Lead', 'Lead & Rhythm'])), { shared: false, track: -1, parts: [0, 1] });
+assert.equal(songGuitars([guitar([3])], audios(stems)), null, 'one guitar part');
+assert.equal(songGuitars([guitar([3]), guitar([3], [])], audios(stems)), null, 'one without notes');
+assert.equal(songGuitars([guitar([3]), guitar([])], audios(stems)), null, 'one without a track');
+assert.equal(songGuitars([guitar([1]), guitar([1])], audios(stems)), null, 'no guitar: its sound is in the bass');
+assert.equal(songGuitars([guitar([3]), guitar([3])], audios([...stems, 'A', 'B'])), null, 'no room for another track');
 
 // What a score track is: the name first (alphaTab makes up a tuning for keyboards), then the MIDI program, then strings.
 assert.equal(scoreTrackRole({ name: 'piano (right hand)', program: 0, stringCount: 6 }), 'piano');

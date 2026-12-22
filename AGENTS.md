@@ -22,7 +22,7 @@
 | Package (local test build) | `npm run electron:pack:win` / `electron:pack:mac` (on a Mac: one universal ad-hoc signed DMG, `scripts/pack-mac.mjs`); both stage the app pack first (`npm run pack:stage`). No Python bundle: the stem engine downloads itself, see `docs/architecture/stem-engine.md` |
 | Release ("release the editor") | `npm run publish:editor -- --notes "…"`: needs MacBook Pro 2019 awake and a clean tree; commits the version bump, tags `editor-vX`, uploads the signed pack, both installers and the Light web editor; installed editors update at their next start. `--channel test` for trials, `--rollback X` to go back. See `docs/architecture/updates.md` |
 | Lint | `npm run lint` |
-| Tests | `npm run test:project-clear`, `npm run test:stem-apply`, `npm run test:stems` (installs the stem engine), `node tests/pitch-automation.js`, `node tests/bend-curve.js`, `node tools/psarc-verify/verify.mjs` (import regression gate). `test:tuning`, `test:psarc`, `test:psarc-to-musicxml` are currently broken — see `docs/testing/test-scripts.md` |
+| Tests | `npm run test:project-clear`, `npm run test:stem-apply`, `npm run test:stems` (installs the stem engine), `node tests/note-phrases.js`, `node tests/bend-curve.js`, `node tools/psarc-verify/verify.mjs` (import regression gate). `test:tuning`, `test:psarc`, `test:psarc-to-musicxml` are currently broken — see `docs/testing/test-scripts.md` |
 
 ## Mandatory rules
 

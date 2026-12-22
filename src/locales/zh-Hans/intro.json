@@ -15,6 +15,8 @@
     },
     "dropHint": "或将 .sngzip 文件拖放到任何位置",
     "dropOverlay": "拖放 .sngzip 文件",
-    "licences": "第三方许可"
+    "licences": "第三方许可",
+    "github": "GitHub 上的源代码",
+    "fullVersion": "适用于电脑和 Mac 的免费完整版"
   }
 }

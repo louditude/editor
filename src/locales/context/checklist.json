@@ -16,7 +16,7 @@
         "action": "Button inside the opened step.",
         "hint": {
           "stems": "Opened step \"Audio\" when the song is made of separate instrument tracks. Lanes = the track rows on the left of the editor.",
-          "split": "Opened step \"Audio\" when the song is one file the editor will split into instruments (stems).",
+          "split": "Opened step \"Audio\" when the song is one file; the step after it splits the file into instruments (stems).",
           "single": "Opened step \"Audio\" when the song is one file kept as it is: the game cannot mute the player's part."
         }
       },
@@ -42,11 +42,17 @@
       },
       "split": {
         "title": "Checklist step (one file to split only): stem separation of the song.",
-        "hint": "Shown before the split.",
+        "hint": "Shown when the song is not split yet (the split was stopped, or an older song).",
         "hintDone": "Shown after the split.",
         "hintAgain": "Shown when sync points changed after a guitar split: the guitar tracks were made from the old note times.",
         "action": "Button inside the opened step; opens the split dialog.",
         "actionAgain": "Button inside the opened step; splits the kept original file again."
+      },
+      "guitars": {
+        "title": "Optional checklist step of a split song with two or more guitar parts: they share the one Guitar track.",
+        "hint": "Shown before the guitars are split. \"Guitar\" is the track's name in the song: keep it in English. \"On the beat\" = the sync step above.",
+        "hintDone": "Shown once the guitar parts have tracks of their own.",
+        "action": "Button inside the opened step; starts the split."
       },
       "cover": {
         "title": "Checklist step. Cover = album art; preview = a short audio clip the game plays in the song list.",

@@ -11,17 +11,22 @@
       "button": "Escribir letra",
       "menuItem": "Escribir o pegar el texto…",
       "title": "Escribir letra",
-      "help": "Cada fila es una línea en pantalla. Las palabras de una línea se rellenan una tras otra mientras se canta.",
+      "help": "Cada fila es una línea en pantalla.",
       "label": "Letra",
       "add": "Añadir letra"
     },
     "tap": {
-      "start": "Marcar las líneas",
-      "stop": "Detener",
       "hold": "Mantén mientras se canta",
-      "help": "Reproduce la canción y mantén la barra espaciadora (o este botón) mientras se canta cada línea. Haz clic en el tiempo de una línea para volver y rehacer desde ahí.",
+      "help": "Reproduce la canción. Mantén pulsado Espacio (o este botón) desde el inicio de la línea hasta su final. La línea siguiente espera su propia pulsación. En el juego, una línea así se ilumina entera.",
       "progress": "Línea {n} de {total}",
-      "scoreTrack": "Esta letra sigue los puntos de sincronización, así que sus líneas no se pueden marcar a mano."
+      "scoreTrack": "Esta letra sigue los puntos de sincronización, así que sus líneas no se pueden marcar a mano.",
+      "pickLine": "Elige una línea de la lista para darle un tiempo.",
+      "allTimed": "Todas las líneas tienen tiempo.",
+      "byLines": "Por líneas",
+      "byWords": "Por palabras",
+      "press": "Pulsa en cada palabra",
+      "helpWords": "Reproduce la canción. Pulsa Espacio (o este botón) al inicio de cada palabra y mantenlo en la última hasta que acabe la línea. La palabra siguiente está subrayada.",
+      "allByWords": "Cada palabra tiene su tiempo."
     },
     "track": "Pista",
     "trackItem": "{n}. {name}",
@@ -34,7 +39,6 @@
       "score": "Tiempo de partitura (sigue los puntos de sincronización)",
       "audio": "Tiempo de audio (los puntos de sincronización no lo mueven)"
     },
-    "lineCount": "{n} línea | {n} líneas",
     "syllableCount": "{n} sílaba | {n} sílabas",
     "shiftSeconds": "Desplazar (s)",
     "shiftTrack": "Desplazar pista",
@@ -59,6 +63,38 @@
     "deleteTrackButton": "Eliminar pista",
     "keepTrackButton": "Conservar pista",
     "scoreTimingButton": "Quitar puntos de sincronización",
-    "keepSyncPointsButton": "No añadir la letra"
+    "keepSyncPointsButton": "No añadir la letra",
+    "timedCount": "{count} líneas con tiempo",
+    "undo": "Deshacer (Ctrl+Z)",
+    "back": "Atrás {n} s",
+    "forward": "Adelante {n} s",
+    "trackSettings": "Ajustes de la pista",
+    "laneHint": "En la pista bajo la forma de onda, arrastra una línea para moverla o su borde para cambiar cuándo empieza o termina.",
+    "keys": {
+      "title": "Teclas y ratón",
+      "space": "Espacio",
+      "hold": "mantén mientras se canta la línea",
+      "play": "reproducir / pausa",
+      "seek": "{n} s atrás / adelante",
+      "pick": "elegir otra línea",
+      "takeBack": "borrar el tiempo de la última línea",
+      "word": "pulsar en cada palabra, mantener la última",
+      "again": "volver y repetir la línea"
+    },
+    "line": {
+      "goTo": "Ir a esta línea",
+      "untimed": "Aún sin tiempo: el juego no muestra esta línea",
+      "playFrom": "Reproducir desde aquí",
+      "startHere": "Empezar aquí",
+      "startHereHint": "La línea elegida empieza en el cursor y conserva su duración",
+      "startAllHere": "Empezar aquí con el resto",
+      "startAllHereHint": "La línea elegida empieza en el cursor y todas las posteriores se mueven con ella",
+      "edit": "Editar el texto",
+      "clear": "Quitar el tiempo",
+      "byWords": "Con tiempos por palabra"
+    },
+    "speed": "Velocidad. Más lento también suena más grave.",
+    "wordTimedCount": "{count} líneas con tiempos por palabra",
+    "laneHintWords": "Arrastra el borde entre dos palabras de la línea elegida para mover el inicio de la segunda."
   }
 }

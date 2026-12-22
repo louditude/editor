@@ -16,7 +16,7 @@
         "title": "Ses",
         "hint": {
           "stems": "Her enstrüman için bir tane olmak üzere kanallarınız. Onları soldaki şeritlerde ekleyin, yeniden adlandırın ya da kaldırın.",
-          "split": "Şarkının tamamı tek dosyada. Notalar zamana oturunca (sonraki bir adım) editör onu enstrümanlara ayırır.",
+          "split": "Şarkının tamamı tek dosyada. Sonraki adım onu enstrümanlara ayırır.",
           "single": "Şarkının tamamı tek dosyada. Oyunda orijinal partisyon sizinkiyle birlikte çalar."
         },
         "action": "Ses kanalı ekle"
@@ -43,11 +43,17 @@
       },
       "split": {
         "title": "Enstrümanlara ayırın",
-        "hint": "Editör davulu, bası, vokali, gitarları ve klavyeyi ayırır; böylece oyun çaldığınız partisyonu susturabilir. Gitarları notalarına göre ayırt eder: önce notaları senkronlayın.",
+        "hint": "Editör davulu, bası, vokali, gitarları ve klavyeyi ayırır; böylece oyun çaldığınız partisyonu susturabilir. Bu birkaç dakika sürer.",
         "hintDone": "Şarkı enstrümanlara ayrıldı. Her partisyon kendi kanalının üzerinde çalar.",
         "hintAgain": "Ayırmadan sonra senkronu değiştirdiniz. Gitar kanalları notaları izlesin diye yeniden ayırın.",
         "action": "Ayır",
         "actionAgain": "Yeniden ayır"
+      },
+      "guitars": {
+        "title": "Gitarları ayırın",
+        "hint": "Tüm gitar partisyonlarınız tek bir Guitar kanalının üzerinde çalar. Editör, notalarına bakarak her partisyona kendi kanalını verebilir: önce notaları zamana oturtun.",
+        "hintDone": "Her gitar partisyonu kendi kanalının üzerinde çalar.",
+        "action": "Gitarları ayır"
       },
       "cover": {
         "title": "Kapak ve önizleme",

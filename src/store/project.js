@@ -1,4 +1,4 @@
-import { reactive } from "vue";
+import { markRaw, reactive } from "vue";
 import { DEFAULT_PROJECT_VERSION } from "@/constants/project";
 import { INSTRUMENT_TYPE, INSTRUMENT_TYPE_NAME, isLeveledInstrumentType } from "@/constants/instrumentTypes";
 import { STANDARD_A4, clampSongA4 } from "@/constants/songPitch";
@@ -615,7 +615,8 @@ export const projectStore =
                 return this.waveformComponent;
             },
             setWaveformComponent(component) {
-                this.waveformComponent = component || null;
+                // Raw: Peaks reads its samples one by one when it zooms, through a reactive proxy that took seconds.
+                this.waveformComponent = component ? markRaw(component) : null;
             },
             getRegionsComponent() {
                 return this.regionsComponent;

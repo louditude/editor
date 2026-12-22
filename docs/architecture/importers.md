@@ -25,7 +25,7 @@ related:
   - flows/import-psarc.md
   - flows/import-songsterr.md
   - testing/test-scripts.md
-last_verified: 2026-12-21 @ 3d76227 (+ uncommitted: lyrics and preset changes on every pass of a repeat); before: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ 2db74d5 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ a5e3770 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ af9670c (+ uncommitted: yt-dlp's JavaScript engine); before: 2026-12-19 @ af9670c (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ af9670c (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ 2fa9895 (0.5.0)
+last_verified: 2026-12-22 @ d359bda (+ uncommitted: the catalogue has its own assets); before: 2026-12-21 @ d359bda (+ uncommitted: barPlan.js and soundPresets.js shared); before: 2026-12-21 @ 3d76227 (+ uncommitted: lyrics and preset changes on every pass of a repeat); before: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ 2db74d5 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ a5e3770 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ af9670c (+ uncommitted: yt-dlp's JavaScript engine); before: 2026-12-19 @ af9670c (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ af9670c (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ 2fa9895 (0.5.0)
 ---
 
 # Importers (import plugins)
@@ -185,7 +185,7 @@ There are no links and no picture addresses on purpose: an address can carry dat
 `scripts/check-bundle.mjs` fails a build that holds an archive key or one of the words Rocksmith, Songsterr, PSARC, in any case, anywhere: in a text, in a comment, inside a name of a variable, in a file name (game ADR 0114, 0117, 0145). "CDLC" is allowed. It runs at the end of `npm run pack:stage` and on both editions at a publish.
 
 - `src/psarc/`, `src/sng/`, `src/wem/` and `src/songsterr/` stay in this repository as the importers' code (and the command-line tools'). No file of the app imports them.
-- What both sides need lives outside them: `src/tones/` (tone templates, keys presets), `src/utils/albumLookup.js`, `src/utils/loadScoreHeadless.js`, `src/audioTools/audioTools.js`.
+- What both sides need lives outside them: `src/tones/` (tone templates, keys presets, `soundPresets.js`: a sound's template and a part's presets), `src/services/partMerge/barPlan.js` (tracks merged by bars, also used by Import parts), `src/utils/albumLookup.js`, `src/utils/loadScoreHeadless.js`, `src/audioTools/audioTools.js`.
 - An importer's messages are in its own `locales/`, checked together with the editor's (`tools/i18n/check-locales.mjs`); its licences are in its own `third-party/`.
 
 ## Making one
@@ -212,7 +212,7 @@ The output folder of `build.mjs` is the importer's repository, to commit as it i
 - **Pushing:** commits carry the account's own name and GitLab's no-reply address, and no AI attribution lines (owner, 2026-12-19). The remote is `https://oauth2@gitlab.com/…`: Git Credential Manager keeps a GitLab sign-in under the name `oauth2`, so any other name in the address asks to sign in at every push.
 - **Checked 2026-12-19** from the real addresses: CDLC Import installs in Full and Light, Online Tab Import in Full and is refused in Light with the reason, and Full finds CDLC Import through the catalogue.
 - **Keys:** one per importer, `~/.louditude/keys/importer-<name>-p256.pem`, made 2026-12-19. A lost key means a new id and a new install for every player.
-- **The catalogue:** `node importers/catalogue/build.mjs [--out <folder>] [--publish]` (the second uploads it to the zone) → `.pack/importers/catalogue/`: `index.html` with each importer's address and a Copy button (the look of the editor's download page, `landing/assets`; texts in `catalogue.json`, checked for product names), and `<id>.json` with `movedTo`, the second update address. When a repository moves, change `home.json` and publish the catalogue again.
+- **The catalogue:** `node importers/catalogue/build.mjs [--out <folder>] [--publish]` (the second uploads it to the zone) → `.pack/importers/catalogue/`: `index.html` with each importer's address and a Copy button (Bootstrap 3 from its own `importers/catalogue/assets/`, the look the editor's download page had until 2026-12-22; texts in `catalogue.json`, checked for product names), and `<id>.json` with `movedTo`, the second update address. When a repository moves, change `home.json` and publish the catalogue again.
 
 ## The CDLC importer (`importers/cdlc/`)
 

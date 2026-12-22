@@ -1,6 +1,6 @@
 {
   "lyrics": {
-    "title": "Title of the Lyrics dialog (the song's sung words, timed to the music).",
+    "title": "Title of the lyrics panel (the song's sung words, timed to the music).",
     "import": {
       "button": "Button that opens the menu of lyrics import sources. Short.",
       "fromProjectScore": "Menu item: take lyrics from the score file already loaded in the project. GP / MusicXML scores.",
@@ -17,27 +17,31 @@
       "score": "Timing mode of the lyrics: times follow the score, so moving sync points (note-to-audio alignment marks) moves them too.",
       "audio": "Timing mode of the lyrics: times are fixed to the audio; sync points (note-to-audio alignment marks) do not affect them."
     },
-    "lineCount": "Count of lyrics lines, shown in a short summary row.",
     "syllableCount": "Count of syllables, shown in a short summary row.",
     "shiftSeconds": "Field label: how many seconds to move the whole lyrics track by. Short.",
     "shiftTrack": "Button: move the whole lyrics track by the seconds entered. Also quoted in another message.",
     "deleteTrack": "Button: delete the whole lyrics track.",
-    "playPause": "Tooltip of the play / pause button of the lyrics preview.",
+    "playPause": "Tooltip of the play / pause button of the lyrics panel.",
     "write": {
       "button": "Button under the empty lyrics message: start typing the song's words by hand. Short.",
       "menuItem": "Item of the lyrics Import menu: type or paste the words as text.",
       "title": "Title of the small window where the words are typed or pasted.",
-      "help": "Help above the text box. 'Row' = a row of the text box, 'line' = a lyrics line shown in the game.",
+      "help": "Help in the dialog for writing lyrics: one row of the text box is one line on screen.",
       "label": "Label of the text box with the words.",
       "add": "Button: add the typed words as a lyrics track."
     },
     "tap": {
-      "start": "Button: start setting each lyrics line's time by holding a key while the song plays.",
-      "stop": "Button: leave the timing mode.",
       "hold": "Button held down for as long as the current lyrics line is sung. Short.",
-      "help": "Help of the timing mode. Space is the keyboard's space bar.",
+      "help": "Help under the button when lines are timed. The last sentence: without word times the game does not fill the line word by word.",
       "progress": "Which lyrics line is being timed, out of how many.",
-      "scoreTrack": "Shown instead of the timing button on lyrics timed from the score. Sync points are note-to-audio alignment marks."
+      "scoreTrack": "Shown instead of the timing button on lyrics timed from the score. Sync points are note-to-audio alignment marks.",
+      "pickLine": "Shown when no line is picked.",
+      "allTimed": "Shown when every line got its time.",
+      "byLines": "Button of a two-button switch in the lyrics panel: one press of the key times one line. Short.",
+      "byWords": "Button of the same switch: one press of the key per word. Short.",
+      "press": "Large button the user presses (or uses Space) at the start of every word. Short, imperative.",
+      "helpWords": "Help under the button when words are timed.",
+      "allByWords": "Shown instead of the next line when nothing is left to time by words."
     },
     "syntaxHelp": "Help text. {dash} is a literal '-', {slash} a literal '/', {example} and {joined} are the example below.",
     "syntaxExample": "Example of two syllables joined by a trailing '-'. Translate with a word of your language split into syllables; keep '- ' (dash then space) after the first syllable.",
@@ -50,6 +54,38 @@
     "deleteTrackButton": "Action button of the delete-lyrics-track question.",
     "keepTrackButton": "Other button: the lyrics track stays.",
     "scoreTimingButton": "Action button after confirmScoreTiming: remove the sync points and add the score's lyrics.",
-    "keepSyncPointsButton": "Other button after confirmScoreTiming: the lyrics are not added, sync points stay."
+    "keepSyncPointsButton": "Other button after confirmScoreTiming: the lyrics are not added, sync points stay.",
+    "timedCount": "Progress line of the lyrics panel; {count} = \"12 / 40\" (lines that have a time / all lines), shown big.",
+    "undo": "Tooltip of the undo button. Ctrl+Z is the keyboard shortcut.",
+    "back": "Tooltip: jump back by {n} seconds.",
+    "forward": "Tooltip: jump forward by {n} seconds.",
+    "trackSettings": "Folding section with the lyrics track's name, language, audio track and shift.",
+    "laneHint": "Hint: lyrics lines are blocks in a lane right under the audio waveform.",
+    "keys": {
+      "title": "Folding section with the keyboard keys and the mouse hint of the lyrics panel. Short.",
+      "space": "The keyboard's space bar, as a key name in a short list of keys. Short.",
+      "hold": "What the space bar does (list of keys).",
+      "play": "What Enter does (list of keys).",
+      "seek": "What the left / right arrow keys do.",
+      "pick": "What the up / down arrow keys do.",
+      "takeBack": "What Backspace does: the line timed last has no time again, and the song goes back to it.",
+      "word": "Key legend for Space when words are timed. Lower case.",
+      "again": "Key legend for Backspace when words are timed. Lower case."
+    },
+    "line": {
+      "goTo": "Tooltip of a line's time: the song jumps to it.",
+      "untimed": "Tooltip of the dash shown instead of a time.",
+      "playFrom": "Button: play the song from the picked line. Short.",
+      "startHere": "Button: the picked line starts where the song is now. Short.",
+      "startHereHint": "Tooltip of the button.",
+      "startAllHere": "Button: like 'Start here', and the lines after it move along. Short.",
+      "startAllHereHint": "Tooltip of the button.",
+      "edit": "Tooltip of the pencil button.",
+      "clear": "Tooltip: the picked line has no time again.",
+      "byWords": "Tooltip of a small mark on a line whose words all have a time."
+    },
+    "speed": "Tooltip of the button that shows the playback speed (100%, 75%, 50%). The pitch drops with the speed.",
+    "wordTimedCount": "Count at the top of the panel, e.g. \"12 / 38 lines are timed by words\". {count} is the number pair.",
+    "laneHintWords": "Follows laneHint in the same paragraph."
   }
 }

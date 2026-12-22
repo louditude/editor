@@ -6,7 +6,7 @@
  *
  * `--publish` uploads it to `importers/` on the Bunny zone of scripts/bunny-storage.mjs; the owner says when.
  *
- * The look is the editor's download page (landing/assets). Docs: docs/architecture/importers.md.
+ * The look is its own assets/ (Bootstrap 3). Docs: docs/architecture/importers.md.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,7 +52,7 @@ const html = fs.readFileSync(path.join(here, 'index.html'), 'utf8').replace('{{i
 const banned = BANNED_IN_RELEASE_TEXT.exec(html.replace(/songsterr/gi, ''));
 if (banned) throw new Error(`the catalogue names "${banned[1]}" (game ADR 0117)`);
 fs.writeFileSync(path.join(out, 'index.html'), html);
-fs.cpSync(path.join(root, 'landing/assets'), path.join(out, 'assets'), { recursive: true });
+fs.cpSync(path.join(here, 'assets'), path.join(out, 'assets'), { recursive: true });
 console.log(path.join(out, 'index.html'));
 
 if (process.argv.includes('--publish')) {

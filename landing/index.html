@@ -1,111 +1,148 @@
 <!doctype html>
 <!--
   The Full editor's download page, https://dl.louditude.com/editor/ (game ADR 0146; docs/architecture/updates.md § Download page).
-  A template: scripts/publish-editor.mjs fills the {{…}} fields and uploads it with the release.
+  A template: scripts/landing-page.mjs fills the {{…}} fields, once per language ({{t.…}} from landing/texts/<language>.json),
+  and scripts/publish-editor.mjs uploads the pages with the release.
+  The look, the header and the footer are louditude.com's (game repo website/resources/views/layouts/page.blade.php).
   Wording rule: "CDLC and tabs", never a game, a store or a tab site by name.
 -->
-<html lang="en">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#08080A">
 <title>Song Editor · Louditude</title>
 <link rel="icon" href="{{root}}assets/favicon.ico?v={{v}}" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="{{root}}assets/icon-192.png?v={{v}}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
-<link rel="stylesheet" href="{{root}}assets/bootstrap.min.css?v={{v}}">
+{{pickLanguage}}
 <link rel="stylesheet" href="{{root}}assets/landing.css?v={{v}}">
 </head>
 <body>
-<nav class="navbar navbar-default navbar-static-top">
-    <div class="container">
-        <div class="navbar-header">
-            <a class="navbar-brand" href="{{root}}index.html"><img class="brand-icon" src="{{root}}assets/icon-192.png?v={{v}}" alt="">louditude<span class="dot">.</span></a>
-        </div>
-        <ul class="nav navbar-nav navbar-right hidden-xs">
-            <li><a href="{{lightUrl}}" rel="noopener">Light editor <span class="external" aria-hidden="true">&#8599;</span></a></li>
-            <li><a href="{{gameUrl}}" rel="noopener">The game <span class="external" aria-hidden="true">&#8599;</span></a></li>
-        </ul>
+<header class="top">
+    <div class="wrap top-in">
+        <a class="brand" href="{{siteUrl}}"><img src="{{root}}assets/icon-80.png?v={{v}}" width="40" height="40" alt=""><span lang="en">Louditude</span></a>
+        <nav class="nav" aria-label="Louditude">
+            <a href="{{siteUrl}}/how-to-play">{{t.nav.how_to_play}}</a>
+            <a href="{{here}}" aria-current="page">{{t.nav.editor}}</a>
+            <a href="{{gameUrl}}/news">{{t.nav.news}}</a>
+            <a class="nav-discord" href="{{gameUrl}}/discord">Discord</a>
+        </nav>
+        <a class="dbtn dbtn-s" href="{{gameUrl}}/discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span></a>
+        <a class="gb gb-p gb-sm wipe t2" href="{{siteUrl}}/download"><span>{{t.nav.game}}</span></a>
+        <details class="langsel">
+            <summary class="lang-btn" aria-label="{{t.nav.language}}: {{langName}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-cur">{{langShort}}</span><svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></summary>
+            <ul class="lang-menu">
+{{languages}}
+            </ul>
+        </details>
     </div>
-</nav>
+</header>
 
-<main class="container">
-{{testBanner}}
-<div class="row">
-    <div class="col-md-8">
-        <div class="panel panel-default">
-            <div class="panel-body">
-                <h1>Song Editor</h1>
-                <div class="prose">
-                    <p>The Song Editor makes the songs for Louditude: import CDLC and tabs, check the notes, the lyrics and the timing, and save a song file the game opens with a double-click.</p>
-                    <p>It is free. It installs on Windows, macOS and Linux and updates itself every time it starts.</p>
-                    <p>CDLC and other formats and services come as importers, which you add in the editor's <strong>Import</strong> window. <a href="{{catalogueUrl}}" rel="noopener">See the importers</a></p>
-                </div>
-            </div>
-            <div class="panel-body">
-                <div class="small-caps">Download</div>
-{{downloads}}
-            </div>
-            <div class="panel-body">
-                <div class="small-caps">Version {{version}} · {{date}}</div>
-                <div class="prose notes">{{notes}}</div>
-            </div>
-            <div class="panel-body prose">
-                <div class="small-caps">What the installed editor adds</div>
-                <ul>
-                    <li><strong>Online tabs</strong>: their importer works only in the installed editor.</li>
-                    <li><strong>Split into stems</strong>: a mixed song becomes separate tracks for guitars, bass, drums, vocals and the rest.</li>
-                </ul>
-                <p class="entry-meta">Nothing to install: <a href="{{lightUrl}}" rel="noopener">the Light editor in your browser</a> opens song files, makes new ones and imports CDLC, without these two.</p>
-            </div>
-        </div>
+<main class="wrap page">
+    {{testBanner}}
+    <header class="page-head">
+        <h1 lang="en">Song Editor</h1>
+        <p class="lead">{{t.lead}}</p>
+    </header>
+    <p class="mob">{{t.mobile}}</p>
+
+    <div class="ftabs" role="group" aria-label="{{t.system}}" data-mine="{{t.your_system}}">
+        <a href="#windows" data-ospick="windows">Windows</a>
+        <a href="#mac" data-ospick="mac">macOS</a>
+        <a href="#linux" data-ospick="linux">Linux</a>
     </div>
 
-    <div class="col-md-4">
-        <div class="panel panel-default">
-            <div class="panel-heading"><h2 class="panel-title">Windows</h2></div>
-            <div class="panel-body prose">
-                <p>The installer is not signed yet, so Windows SmartScreen may say <em>Windows protected your PC</em>. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
-            </div>
+    <section class="box osp" id="windows" aria-label="Windows">
+        <div>
+            <h2>Windows</h2>
+            <p class="req">{{t.req.win}}</p>
+            {{downloadWin}}
         </div>
-        <div class="panel panel-default" id="mac">
-            <div class="panel-heading"><h2 class="panel-title">macOS</h2></div>
-            <div class="panel-body prose">
-                <p>The editor needs macOS 13 or newer.</p>
-                <p>It is not notarized by Apple yet, so macOS blocks it on the first start. Do this once:</p>
-                <ol>
-                    <li>Open the downloaded <code>.dmg</code> and drag the app to <strong>Applications</strong>.</li>
-                    <li>Open it from Applications. macOS says it cannot verify the app. Click <strong>Done</strong> (not <em>Move to Trash</em>).</li>
-                    <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to the line that says the app was blocked and click <strong>Open Anyway</strong>. Confirm with your password.</li>
-                    <li>On macOS 14 and older you can instead Control-click the app, choose <strong>Open</strong>, then <strong>Open</strong> again.</li>
-                </ol>
-                <p>If macOS still refuses it, run this in Terminal:</p>
-                <pre>xattr -dr com.apple.quarantine "/Applications/Louditude Song Editor.app"</pre>
-            </div>
+        <div>
+            <h3>{{t.after}}</h3>
+            <ol class="ol">
+                <li>{{t.win.1}}</li>
+                <li>{{t.win.2}}</li>
+            </ol>
         </div>
-        <div class="panel panel-default" id="linux">
-            <div class="panel-heading"><h2 class="panel-title">Linux</h2></div>
-            <div class="panel-body prose">
-                <p>Open a terminal in the folder with the downloaded <code>.deb</code> and run:</p>
-                <pre>sudo apt install ./Louditude-Song-Editor-*-linux-amd64.deb</pre>
-                <p>The editor then appears in your applications as <strong>Louditude Song Editor</strong>. To remove it: <code>sudo apt remove louditude-editor</code>.</p>
-            </div>
+    </section>
+
+    <section class="box osp" id="mac" aria-label="macOS">
+        <div>
+            <h2>macOS</h2>
+            <p class="req">{{t.req.mac}}</p>
+            {{downloadMac}}
         </div>
-    </div>
-</div>
+        <div>
+            <h3>{{t.after}}</h3>
+            <ol class="ol">
+                <li>{{t.mac.1}}</li>
+                <li>{{t.mac.2}}</li>
+                <li>{{t.mac.3}}</li>
+                <li>{{t.mac.4}}</li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="box osp" id="linux" aria-label="Linux">
+        <div>
+            <h2>Linux</h2>
+            <p class="req">{{t.req.linux}}</p>
+            {{downloadLinux}}
+        </div>
+        <div>
+            <h3>{{t.after}}</h3>
+            <ol class="ol">
+                <li>{{t.linux.1}}</li>
+                <li>{{t.linux.2}}</li>
+                <li>{{t.linux.3}}</li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="dsec">
+        <h2>{{t.whats_new}}</h2>
+        <div class="box">
+            <span class="when">{{date}}</span>
+            <div class="prose" lang="en">{{notes}}</div>
+        </div>
+    </section>
+
+    <section class="dsec">
+        <h2>{{t.importers.title}}</h2>
+        <p>{{t.importers.text}}</p>
+        <div class="acts-row"><a class="gb gb-s wipe t1" href="{{catalogueUrl}}" rel="noopener"><span>{{t.importers.button}}</span></a></div>
+    </section>
+
+    <section class="dsec">
+        <h2>{{t.light.title}}</h2>
+        <p>{{t.light.text}}</p>
+        <div class="prose">
+            <ul>
+                <li>{{t.light.1}}</li>
+                <li>{{t.light.2}}</li>
+            </ul>
+        </div>
+        <div class="acts-row"><a class="gb gb-s wipe t2" href="{{lightUrl}}" rel="noopener"><span>{{t.light.button}}</span></a></div>
+    </section>
+
+    <section class="box join">
+        <div><h2>{{t.help.title}}</h2><p>{{t.help.text}}</p></div>
+        <a class="dbtn" href="{{gameUrl}}/discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>{{t.help.button}}</span></a>
+    </section>
 </main>
 
-<footer class="site-footer">
-    <div class="container">
-        <div class="row">
-            <div class="col-sm-6">© {{year}} Louditude</div>
-            <div class="col-sm-6 text-right">
-                <a href="{{lightUrl}}" rel="noopener">Light editor</a>
-                <a href="{{gameUrl}}" rel="noopener">The game</a>
-            </div>
-        </div>
+<footer class="foot">
+    <div class="wrap foot-row">
+        <small>© 2024–{{year}} Louditude<a href="{{gameUrl}}/legal">{{t.footer.legal}}</a></small>
+        <nav class="foot-r" aria-label="{{t.footer.contacts}}">
+            <a href="mailto:hello@louditude.com">hello@louditude.com</a>
+            <a class="ico" href="https://www.youtube.com/@Louditude" rel="me noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+            <a class="ico" href="{{gameUrl}}/discord" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+        </nav>
     </div>
 </footer>
+<script src="{{root}}assets/landing.js?v={{v}}"></script>
 </body>
 </html>

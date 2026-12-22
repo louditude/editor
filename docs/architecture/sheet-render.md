@@ -18,7 +18,7 @@ related:
   - flows/import-notation.md
   - flows/import-songsterr.md
   - reference/chord-names.md
-last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-01 @ f2d17e0
+last_verified: 2026-12-21 @ d359bda (+ uncommitted: every voice in full ink); before: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-01 @ f2d17e0
 ---
 
 # Sheet Render
@@ -36,7 +36,7 @@ Version 1 captured the editor's alphaTab DOM surface (`generateSheets` with html
 
 ## How it works
 
-1. `renderSheetPartials(score, trackIndexes, instrumentType, engine)` (`sheetRender.js`): sets the staff display (`applySheetStaffDisplay`: tablature for guitar / bass, standard notation for piano + `applyLowRegisterClef`, the percussion staff for drums: standard notation of a percussion track with the neutral clef on every bar), then runs alphaTab's `ScoreRenderer` with `createSheetSettings`: page layout, width `SHEET_LAYOUT_WIDTH × SHEET_SCALE` (1024 × 1.5 = 1536), `includeNoteBounds`, no lazy loading, **white ink** (every resource colour white, secondary glyphs white at 110 alpha). Layout units are PNG pixels.
+1. `renderSheetPartials(score, trackIndexes, instrumentType, engine)` (`sheetRender.js`): sets the staff display (`applySheetStaffDisplay`: tablature for guitar / bass, standard notation for piano + `applyLowRegisterClef`, the percussion staff for drums: standard notation of a percussion track with the neutral clef on every bar), then runs alphaTab's `ScoreRenderer` with `createSheetSettings`: page layout, width `SHEET_LAYOUT_WIDTH × SHEET_SCALE` (1024 × 1.5 = 1536), `includeNoteBounds`, no lazy loading, **white ink** (every resource colour white; since 2026-12-21 also the secondary glyphs, voice 2 and up, which were white at 110 alpha: a Guitar Pro piano with its whole left hand in voice 2 came out grey, in the editor and on the game's sheet; packages made before keep the grey until `tools/sheet-render` renders them again). Layout units are PNG pixels.
    Chord names (`reference/chord-names.md`) get their own row above the bar: `keepChordNamesOnOwnRow` turns off `canShareBand` of alphaTab's chord-name effect once per process (in `at.Environment.defaultRenderers`), because alphaTab put them in the section markers' band and they overlapped ("[verse 1] verse 1" over "Cm").
    A piano part made of two tracks is drawn in staff order, the highest track on top like a grand staff (`sheetTrackOrder` in `sheetLayout.js`, called by `renderSheetPartials`): the mean pitch decides, not the score's order or the track names (Songsterr keeps the left hand first). `scoreTracks` keeps the order it was given; only the drawing sorts. A saved song keeps its PNGs until a re-import or `tools/sheet-render`.
 2. `planSheetPages` cuts the layout into pages of at most `SHEET_MAX_PAGE_HEIGHT` (2048), only between partial results (about one system each). Pages start at 0 and are contiguous, so a layout Y is a Y on the pages stacked in order.

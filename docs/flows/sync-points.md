@@ -5,6 +5,10 @@ status: stable
 code:
   - src/components/AppContent.vue
   - src/composables/useWaveform.js
+  - src/composables/useMetronome.js
+  - src/composables/usePiano.js
+  - src/playback/
+  - src/utils/playbackScheduler.js
   - src/utils/timeScaling.js
   - src/utils/syncPointLimits.js
   - src/services/fit-to-recording.js
@@ -17,7 +21,7 @@ related:
   - formats/notes-json.md
   - formats/sngzip.md
   - testing/psarc-verify.md
-last_verified: 2026-12-20 @ 2db74d5 (+ uncommitted: the public copy for GitHub); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-22 @ d359bda (+ uncommitted: the playback speed); before: 2026-12-22 @ d359bda (+ uncommitted: the song, the clicks and the notes on one clock, a new preview sound); before: 2026-12-20 @ 2db74d5 (+ uncommitted: the public copy for GitHub); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Sync Points & Start-Beat Shift
@@ -93,18 +97,49 @@ The integer is not recoverable from the file, so it is a human decision: the imp
 
 ## Playback: metronome and part preview
 
-While the song plays (`AppContent.initWatchLoop`, a 30 ms loop), the metronome (`useMetronome`) and the selected part's preview (`usePiano`: sines, the synthesized kit for drums) are scheduled up to 150 ms ahead on their Web Audio clock (`createSongScheduler`, `src/utils/playbackScheduler.js`): each sound at the context time that leaves the speakers together with its song time (`getOutputTimestamp`, so the two output paths' latencies cancel out). A sound found more than 50 ms late (the page stalled) is skipped. A pause or a seek (the element's `pause` / `seeking` events) silences what is already scheduled.
+The song, the metronome and the selected part's preview play on **one clock**: one `AudioContext` at 48 kHz, owned by `songPlayer` (`src/playback/songPlayer.js`). The active track is decoded once and its samples play from an `AudioBuffer`, started at a whole sample; `songPlayer.timeline()` says at which context time which song time sounds. The metronome (`useMetronome`) and the preview (`usePiano`) are scheduled on that same timeline up to 1.5 s ahead (`createSongScheduler`, `src/utils/playbackScheduler.js`), so nothing is estimated and a busy page cannot move a sound. `AppContent.initWatchLoop` (30 ms) only hands over the next sounds. A pause or a seek silences what is scheduled; moved notes or beats (a sync point dropped while playing) replace it at the next step, a note already sounding goes on from its middle.
 
-Measured 2026-10-23 on Windows (loopback recording of a click track against the metronome, Guns For Hands): **+72 ms late, 56–90 ms, before; +1.4 ms, spread 0.4 ms, after**; the drum preview against the kicks −1.4 ms, spread 1.5 ms. Before, a 30 ms timer played a sound once the song had passed it (0–30 ms late plus timer jitter) and on top of that the Web Audio output latency, while the waveform showed everything on the beat. Test: `tests/playback-scheduler.js`.
+- **Speed** (`songPlayer.setRate`, since 2026-12-22, only the Lyrics panel uses it): the samples play slower and lower, like a tape. The timeline carries the `rate`: clicks and notes come at their song times, the preview's notes get longer and lower by the same amount, so they stay in tune with the song. Another speed while playing is a new timeline from the same place, without a pause or seek event.
+- The waveform on screen, the sound, the clicks and the notes come from the same decoded samples. Peaks.js gets the player as its `player` option (`songPlayer.peaksAdapter()`); there is no `<audio>` element. The place shown is what leaves the speakers (`heardContextTime`).
+- Play starts 60 ms after the button. A track still being decoded (its waveform may be cached and up already) starts when its samples are there.
+- **Another track while the song plays:** the old one sounds on until the new one is decoded, then the new one takes over in the same place with a 4 ms crossfade. The clock goes on, so the clicks and notes do too; Pause works meanwhile. Several switches in one frame build only the last one (`waveformTurn`).
+- Decoded tracks are kept for switching back, up to about ten minutes of stereo (230 MB); the track that plays is always kept.
 
-> [!GOTCHA] Sync points moved by ear against the metronome before 2026-10-23 may sit early (to meet the late clicks); the waveform was always right. Check such projects against the waveform peaks.
+**Why not an `<audio>` element** (until 2026-12-22): after a seek it plays a compressed file from another place than its `currentTime` says, a different amount for each place, and right only from 0:00. Measured 2026-12-22 on the editor's own output (tab capture, click against the song, Play from 0:00 / 5.23 / 17.9 / 30.4 s):
+
+| Song | Before | After |
+|---|---|---|
+| Test song, Ogg from the editor | +0.3 / −170 / +22 / +22 ms, +56 ms after sync point drags | within ±0.2 ms everywhere, during and after the drags too |
+| Test song, VBR MP3 | +0.5 / −23 / −116 / +1 ms, −22 ms after the drags | within ±0.2 ms |
+| Creep | +0.8 / −63 / +22 / +22 ms | +0.2 to +0.7 ms (means) |
+| Don't Look Back in Anger, 17.9 and 30.4 s | +23 ms | +0.4 ms |
+
+Three track switches while playing: every click there, +0.1 ms. The measurement ends inside Chromium; the speakers add the same delay to all three. Tests: `tests/song-player.js`, `tests/playback-scheduler.js`.
+
+> [!GOTCHA] **Sync points set by ear before 2026-12-22 may be off** by the seek's error of that moment (tens of ms, either way), those before 2026-10-23 also early to meet the late clicks. The waveform was always right: check such projects against its peaks.
+
+### What the preview plays
+
+`buildPreviewSounds` (`src/playback/notePhrases.js`) turns a part's notes into sounds with the game's rules (`SongDataParser.cpp`), so the ear hears what the highway shows. Notes on one string that need no new pick are one phrase: the string rings on and its pitch moves.
+
+| Written | Heard |
+|---|---|
+| Slide to the next note (`slide`, `slideOutType` 2 or none) | The first note holds, glides in its last half (at most 0.3 s) and arrives with the next note, which is not picked. `slidePosition` is not read: it is 0 in most songs, and the old preview played those slides backwards |
+| Shift slide (`slideOutType` 1) | The same glide, the landing is picked |
+| Slide off (`unpitchUp` / `unpitchDown`, `slideOutType` 3–6) | 12 frets that way (not past the nut or fret 24), or to a close next note that way, fading out |
+| Slide in (`slideInType`) | From three frets away in 0.12 s |
+| Hammer-on, pull-off (`hopo` right after `hopo`, same string, gap up to 0.15 s) | The pitch steps, no pick |
+| `bendValues` | The curve from 0 to its first point, the last step held; a written jump takes 40 ms |
+| Vibrato, tremolo picking, palm mute, dead note, harmonics | Each sounds; the old preview had none of them |
+
+The sound is made in the editor, no samples: a plucked string (`stringVoice.js`, guitar and bass), a simple piano (`pianoVoice.js`), the synthesized kit for drums (`utils/drumVoice.js`). `noteVoices.js` renders each note once (about 4 to 6 ms per second of sound) and keeps it. A note of a chord is softer than one alone. It is a clean, plain sound for checking pitch and time, not the part's preset. Tests: `tests/note-phrases.js`, `tests/string-voice.js` (pitch in cents over slides and bends, loudness, sustain).
 - For PSARC: `node tools/psarc-verify/verify.mjs` → the "sync (abs)" metric ≈ 0 ms.
 
 ## Waveform view and note overlay
 
 The waveform (`createWaveform` in `src/composables/useWaveform.js`) is a Peaks.js zoomview plus its built-in scrollbar; the notes of the selected instrument and the beat lines (`AppContent.drawBeatsOnCanvas`, the first beat of each group darker) are drawn by `AppContent.drawNotesOnCanvas` on a separate canvas on top, mapped with the zoomview's visible time range. Only the sync points are Peaks points (they are dragged); until 2026-10-29 every beat was a Peaks point marker too, hundreds per song rebuilt on every track switch. Since 2026-10-29 it sits in the active audio track's lane, and every other lane follows its visible window (`architecture/ui-theme.md`). Peaks.js sizes its Konva stages once at init, so `AppContent.attachWaveformResizeObserver` watches `waveformWrapper` with a `ResizeObserver` and, once per animation frame, calls `fitToContainer()` on the zoomview and the scrollbar, then redraws the notes. The zoom (auto or seconds) is kept across a resize.
 
-`createWaveform` waits (up to 3 s) for its container to have a size before `Peaks.init`, which refuses a hidden container; a newer `createWaveform` or a `destroyWaveform` drops a waveform still waiting. Each track switch reuses one `AudioContext` (`sharedAudioContext`); a new one per switch piled up until the browser's limit.
+`createWaveform` waits (up to 3 s) for its container to have a size before `Peaks.init`, which refuses a hidden container; a newer `createWaveform` or a `destroyWaveform` drops a waveform still waiting. Every decode goes through the player's one `AudioContext` (`songPlayer.decode`), so a track on screen is decoded once for its waveform and its sound.
 
 **Waveform cache (2026-10-29).** Peaks no longer decodes the audio itself: `buildWaveformData` decodes the file once and builds its peaks (8-bit, `BASE_SCALE` 32 samples a pixel, the finest zoom) in waveform-data's worker, and keeps the binary data per audio `Blob` in a `WeakMap`; `Peaks.init` gets it as `waveformData.arraybuffer`. Once the first waveform shows, `prefetchWaveforms` builds the other tracks' waveforms one at a time in the background. A replaced file (stems applied, a track edited) is a new `Blob` and is built again; a failed build is not cached. The zoom warm-up (up to 32 synchronous `setZoom` calls after every init, ≈ 120 ms of frozen UI) is gone: measured zoom changes cost the same without it. Measured on Do I Wanna Know (7 tracks, 4:30, Light build, headless Chrome, part selected): switching tracks showed the new waveform after 650–1230 ms with the page frozen 150–300 ms; now 47–72 ms and ≈ 25 ms. When the sync points are cleared outside the view (lyrics from the score, Import part), `AppContent` redraws the markers (`syncPointCount` watcher): the stale ones made the next **Add Sync** fail with Peaks' "duplicate id" until a reload (before 2026-10-23).
 

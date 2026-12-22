@@ -38,6 +38,40 @@ function words(name) {
     .filter((word) => word && !GENERIC_WORDS.has(word));
 }
 
+/** Part roles by the stem engine's names, as the "song has no ..." choices use them (src/stemEngine/stemMoves.js). */
+const ROLE_STEM = { drums: "drums", bass: "bass", keys: "piano", guitar: "guitar" };
+
+/**
+ * guessPartTracks for a song the editor split: a part whose instrument the song "does not have" plays over the
+ * track that took its sound.
+ * @param {{ type: number, name?: string }[]} parts
+ * @param {string[]} trackNames
+ * @param {Record<string, string>} [stemMoves] { guitar: "bass" }
+ * @returns {number[][]}
+ */
+export function guessSplitPartTracks(parts, trackNames, stemMoves = {}) {
+  return guessPartTracks(parts, trackNames).map((tracks, index) => {
+    const target = stemMoves[ROLE_STEM[PART_ROLE[parts[index]?.type]]];
+    return tracks.length || !target ? tracks : stemTracks(trackNames, target);
+  });
+}
+
+/**
+ * The track the lyrics of a song the editor split are sung on: Vocals, or the one that took its sound.
+ * @param {string[]} trackNames
+ * @param {Record<string, string>} [stemMoves]
+ * @returns {number[]}
+ */
+export function splitLyricsTracks(trackNames, stemMoves = {}) {
+  return stemTracks(trackNames, stemMoves.vocals || "vocals");
+}
+
+/** The track with a stem's name ("bass" -> Bass). */
+function stemTracks(trackNames, stem) {
+  const track = trackNames.findIndex((name) => String(name || "").toLowerCase() === stem);
+  return track >= 0 ? [track] : [];
+}
+
 /**
  * @param {{ type: number, name?: string }[]} parts
  * @param {string[]} trackNames audio track names, in track order

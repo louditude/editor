@@ -4,7 +4,13 @@
  * sync-point scaling, timing shift, timing by hand and line text editing.
  *
  * Model: { tracks: [ { name, lang, timing, audioIds, lines: [ { syllables: [
- *   { text, join?, time, duration, originalTime, originalDuration, midi? } ] } ] } ] }
+ *   { text, join?, time, duration, originalTime, originalDuration, midi? } ], whole? } ] } ] }
+ *
+ * A line has a time as a whole or not at all. A line that nobody timed yet keeps its text with `time: null` here and
+ * no time fields in the file: the editor never makes a time up, and the game passes over such a line.
+ *
+ * `whole: true`: only the start and the end of the line are known. Its syllables are spread evenly for readers that
+ * know nothing else; the preview and the game light such a line up as a whole instead of filling it word by word.
  *
  * `timing`: "audio" = times are already audio seconds; sync points never move them.
  *           "score" = times come from the score tempo; sync points move them like notes.
@@ -29,11 +35,10 @@ const LINE_BREAK_MIN_GAP_SECONDS = 0.15;
 const LINE_BREAK_LONG_GAP_SECONDS = 1.5;
 /** Lines longer than this (characters) are split at their widest word gap. */
 const MAX_LINE_CHARS = 42;
-/** Typed text: where a line sits until it is timed by hand (seconds per line, gap between lines). */
-const TYPED_LINE_SECONDS = 3;
-const TYPED_LINE_GAP_SECONDS = 0.2;
 /** Timing by hand: a very short press still gives every syllable this long (seconds). */
 const MIN_SYLLABLE_SECONDS = 0.05;
+/** Up to this much between two syllables is no rest (rounding in the file). */
+const JOINED_SECONDS = 0.01;
 
 function round3(value) {
   return Math.round(value * 1000) / 1000;
@@ -44,11 +49,16 @@ function toFiniteNumber(value, fallback = null) {
   return Number.isFinite(n) ? n : fallback;
 }
 
+function untimedSyllable(text) {
+  return { text, time: null, duration: 0, originalTime: null, originalDuration: 0 };
+}
+
 function normalizeSyllable(raw) {
   if (!raw || typeof raw !== "object") return null;
   const text = typeof raw.text === "string" ? raw.text : "";
-  const time = toFiniteNumber(raw.time);
-  if (!text || time === null) return null;
+  if (!text) return null;
+  const time = raw.time == null ? null : toFiniteNumber(raw.time);
+  if (time === null) return raw.join === true ? { ...untimedSyllable(text), join: true } : untimedSyllable(text);
   const duration = Math.max(0, toFiniteNumber(raw.duration, 0));
   const out = {
     text,
@@ -72,9 +82,11 @@ function normalizeAudioIds(list) {
 export function normalizeLyricsTrack(raw, index = 0) {
   const src = raw && typeof raw === "object" ? raw : {};
   const lines = (Array.isArray(src.lines) ? src.lines : [])
-    .map((line) => ({
-      syllables: (Array.isArray(line?.syllables) ? line.syllables : []).map(normalizeSyllable).filter(Boolean),
-    }))
+    .map((line) => {
+      const syllables = (Array.isArray(line?.syllables) ? line.syllables : []).map(normalizeSyllable).filter(Boolean);
+      const timed = syllables.filter((s) => s.time !== null);
+      return line?.whole === true && timed.length ? { whole: true, syllables: timed } : { syllables: timed.length ? timed : syllables };
+    })
     .filter((line) => line.syllables.length > 0);
   return {
     name: typeof src.name === "string" && src.name.trim() ? src.name.trim() : `Lyrics ${index + 1}`,
@@ -91,17 +103,25 @@ export function normalizeLyrics(raw) {
   return { tracks: tracks.map(normalizeLyricsTrack).filter((t) => t.lines.length > 0) };
 }
 
-/** Object written to lyrics.json (rounded times, optional fields only when set). */
+/**
+ * Object written to lyrics.json (rounded times, optional fields only when set). The game reads the lines in file
+ * order, so the timed ones are written by time, wherever they stand in the text; the others keep their places.
+ */
 export function lyricsToSaveObject(lyrics) {
   const tracks = normalizeLyrics(lyrics).tracks.map((track) => {
     const out = { name: track.name };
     if (track.lang) out.lang = track.lang;
     out.timing = track.timing;
     if (track.audioIds.length) out.audioIds = track.audioIds;
-    out.lines = track.lines.map((line) => ({
+    const byTime = timedLineOrder(track);
+    let next = 0;
+    const lines = track.lines.map((line) => (isLineTimed(line) ? track.lines[byTime[next++]] : line));
+    out.lines = lines.map((line) => ({
+      ...(line.whole ? { whole: true } : {}),
       syllables: line.syllables.map((s) => {
         const o = { text: s.text };
         if (s.join) o.join = true;
+        if (s.time === null) return o;
         o.time = round3(s.time);
         o.duration = round3(s.duration);
         o.originalTime = round3(s.originalTime);
@@ -117,6 +137,43 @@ export function lyricsToSaveObject(lyrics) {
 
 export function countSyllables(track) {
   return (track?.lines || []).reduce((sum, line) => sum + line.syllables.length, 0);
+}
+
+export function isLineTimed(line) {
+  return Number.isFinite(line?.syllables?.[0]?.time);
+}
+
+/** Every word of the line has a time of its own (not only its start and its end). */
+export function hasWordTimes(line) {
+  return isLineTimed(line) && !line.whole;
+}
+
+/** The line's words: for each the indexes of its first and last syllable. */
+export function lineWords(line) {
+  const words = [];
+  (line?.syllables || []).forEach((s, i, all) => {
+    if (i > 0 && all[i - 1].join) words[words.length - 1].last = i;
+    else words.push({ first: i, last: i });
+  });
+  return words;
+}
+
+/** The syllable is being sung or was, for the karaoke fill (the game: ULyricsDisplay::GetSyllableFill). */
+export function isSyllableSung(line, index, time) {
+  return time >= (line.whole ? lineStartTime(line) : line.syllables[index].time);
+}
+
+export function countUntimedLines(track) {
+  return (track?.lines || []).filter((line) => !isLineTimed(line)).length;
+}
+
+/** Indexes of the lines that have a time, by their start (lines that start together stay in text order). */
+export function timedLineOrder(track) {
+  const lines = track?.lines || [];
+  return lines
+    .map((line, index) => index)
+    .filter((index) => isLineTimed(lines[index]))
+    .sort((a, b) => lineStartTime(lines[a]) - lineStartTime(lines[b]) || a - b);
 }
 
 /** Display text of a line: syllables joined, a space after every syllable without `join`. */
@@ -324,7 +381,7 @@ export function lyricsFromScoreTrack(track, score, tickCache, lineIndex, ticksTo
 export function scaleLyrics(lyrics, borders, minValue, maxValue) {
   (lyrics?.tracks || []).forEach((track) => {
     if (track.timing !== LYRICS_TIMING_SCORE) return;
-    track.lines.forEach((line) => {
+    track.lines.filter(isLineTimed).forEach((line) => {
       line.syllables.forEach((s) => {
         const start = rescaleTime(s.time, borders, minValue, maxValue);
         const end = rescaleTime(s.time + s.duration, borders, minValue, maxValue);
@@ -352,11 +409,13 @@ export function resetLyricsToOriginal(lyrics) {
 export function shiftLyricsTrack(track, seconds) {
   const delta = toFiniteNumber(seconds, 0);
   if (!delta) return;
-  (track?.lines || []).forEach((line) => {
-    line.syllables.forEach((s) => {
-      s.time += delta;
-      s.originalTime += delta;
-    });
+  (track?.lines || []).filter(isLineTimed).forEach((line) => shiftLine(line, delta));
+}
+
+function shiftLine(line, delta) {
+  line.syllables.forEach((s) => {
+    s.time += delta;
+    s.originalTime += delta;
   });
 }
 
@@ -379,8 +438,8 @@ function parseEditText(text) {
 
 /**
  * Replace the text of one line. Syntax: see `lineToEditText`; a standalone `/` splits the line.
- * Same syllable count → timing kept. Different count → the line's span is divided evenly.
- * Empty text removes the line. Mutates the track in place.
+ * Same syllable count → timing kept. Different count → the words lose their times, the line keeps its span.
+ * A line without a time stays without one. Empty text removes the line. Mutates the track in place.
  */
 export function applyLineEditText(track, lineIndex, text) {
   const line = track?.lines?.[lineIndex];
@@ -402,6 +461,8 @@ export function applyLineEditText(track, lineIndex, text) {
       else delete s.join;
       return s;
     });
+  } else if (!isLineTimed(line)) {
+    timed = parsed.map((p) => (p.join ? { ...untimedSyllable(p.text), join: true } : untimedSyllable(p.text)));
   } else {
     const first = old[0];
     const last = old[old.length - 1];
@@ -427,6 +488,7 @@ export function applyLineEditText(track, lineIndex, text) {
     newLines.push({ syllables: timed.slice(cursor, cursor + seg.length) });
     cursor += seg.length;
   });
+  if (line.whole || (isLineTimed(line) && parsed.length !== old.length)) newLines.forEach(markWhole);
   track.lines.splice(lineIndex, 1, ...newLines);
 }
 
@@ -434,8 +496,22 @@ export function mergeLineWithNext(track, lineIndex) {
   const line = track?.lines?.[lineIndex];
   const next = track?.lines?.[lineIndex + 1];
   if (!line || !next) return;
+  const timed = [line, next].filter(isLineTimed);
+  const inOrder = timed.length === 2 && lineStartTime(next) >= lineStartTime(line);
+  const start = Math.min(...timed.map(lineStartTime));
+  const end = Math.max(...timed.map(lineEndTime));
+  const whole = Boolean(line.whole || next.whole);
   line.syllables.push(...next.syllables);
   track.lines.splice(lineIndex + 1, 1);
+  if (whole) markWhole(line);
+  // Only one of them had a time, or the second is sung first: the words share what time there is.
+  if (timed.length && !inOrder) spreadLine(line, start, end);
+}
+
+/** Only the line's span is known. A line of one word has nothing more to know. */
+function markWhole(line) {
+  if (lineWords(line).length > 1) line.whole = true;
+  else delete line.whole;
 }
 
 /** Sets a line's span and spreads its syllables evenly over it (current and original times). */
@@ -448,22 +524,18 @@ function spreadLine(line, start, end) {
     s.originalTime = s.time;
     s.originalDuration = each;
   });
+  markWhole(line);
 }
 
 /**
  * A track from typed text: one line per row, same syntax as the line editor.
- * Audio timing: the times are set by hand against the recording. Until then the
- * lines sit one after another from 0, so the track is always valid.
+ * Audio timing: the times are set by hand against the recording, until then the lines have none.
  */
 export function lyricsTrackFromText(text, options = {}) {
   const lines = String(text || "")
     .split(/\r?\n/)
     .flatMap(parseEditText)
-    .map((seg, i) => {
-      const line = { syllables: seg.map((p) => ({ ...p })) };
-      spreadLine(line, i * TYPED_LINE_SECONDS, (i + 1) * TYPED_LINE_SECONDS - TYPED_LINE_GAP_SECONDS);
-      return line;
-    });
+    .map((syllables) => ({ syllables }));
   return normalizeLyricsTrack({
     name: options.name || "Vocals",
     lang: options.lang || "",
@@ -474,28 +546,105 @@ export function lyricsTrackFromText(text, options = {}) {
 }
 
 /**
- * Times one line by hand: its syllables spread evenly over [start, end]. Keeps the
- * lines in order: the start cannot go before the previous line's end, and later
- * lines the new span runs into move back, keeping their lengths. Mutates in place.
+ * Times one line: it is sung from `start` to `end`. No other line moves, also when the two overlap. A line that had a
+ * time keeps the rhythm of its syllables, stretched; the others know only their span (`whole`). Mutates in place.
  */
 export function setLineTiming(track, lineIndex, start, end) {
-  const lines = track?.lines || [];
-  const line = lines[lineIndex];
+  const line = track?.lines?.[lineIndex];
   if (!line) return;
-  const from = Math.max(0, toFiniteNumber(start, 0), lineIndex > 0 ? lineEndTime(lines[lineIndex - 1]) : 0);
+  const from = Math.max(0, toFiniteNumber(start, 0));
   const to = Math.max(toFiniteNumber(end, 0), from + MIN_SYLLABLE_SECONDS * line.syllables.length);
-  spreadLine(line, from, to);
-
-  let cursor = to;
-  for (let i = lineIndex + 1; i < lines.length; i++) {
-    const delta = cursor - lineStartTime(lines[i]);
-    if (delta <= 0) break;
-    lines[i].syllables.forEach((s) => {
-      s.time += delta;
-      s.originalTime += delta;
-    });
-    cursor = lineEndTime(lines[i]);
+  const oldStart = lineStartTime(line);
+  const oldSpan = isLineTimed(line) ? lineEndTime(line) - oldStart : 0;
+  if (!(oldSpan > 0)) {
+    spreadLine(line, from, to);
+    return;
   }
+  const scale = (to - from) / oldSpan;
+  line.syllables.forEach((s) => {
+    s.time = from + (s.time - oldStart) * scale;
+    s.duration *= scale;
+    s.originalTime = s.time;
+    s.originalDuration = s.duration;
+  });
+}
+
+/**
+ * Times a line word by word: word i is sung from `starts[i]` to the next word's start, the last one to `end`. The
+ * syllables of a word share its time, in the rhythm they had when it was their own. Mutates in place.
+ * @param {number[]} starts - rising, one per word (`lineWords`)
+ */
+export function setWordTiming(track, lineIndex, starts, end) {
+  const line = track?.lines?.[lineIndex];
+  const words = lineWords(line);
+  if (!words.length || starts.length !== words.length) return;
+  const known = hasWordTimes(line);
+  let from = Math.max(0, starts[0]);
+  words.forEach(({ first, last }, i) => {
+    const syllables = line.syllables.slice(first, last + 1);
+    const to = Math.max(i + 1 < words.length ? starts[i + 1] : end, from + MIN_SYLLABLE_SECONDS * syllables.length);
+    const shares = syllables.map((s) => (known ? s.duration : 1));
+    const total = shares.reduce((sum, share) => sum + share, 0);
+    let at = from;
+    syllables.forEach((s, k) => {
+      s.time = at;
+      s.duration = (to - from) * (total > 0 ? shares[k] / total : 1 / syllables.length);
+      s.originalTime = s.time;
+      s.originalDuration = s.duration;
+      at += s.duration;
+    });
+    from = to;
+  });
+  delete line.whole;
+}
+
+/** Between which times the start of a syllable (not the line's first) can be moved. */
+export function syllableStartRange(line, index) {
+  const before = line.syllables[index - 1];
+  const syllable = line.syllables[index];
+  return { from: before.time + MIN_SYLLABLE_SECONDS, to: syllable.time + syllable.duration - MIN_SYLLABLE_SECONDS };
+}
+
+/**
+ * Moves the border between a syllable and the one before it: this one starts at `time` and ends where it ended, the
+ * one before it lasts up to there (a rest between them stays one). No other syllable moves. Mutates in place.
+ */
+export function moveSyllableStart(track, lineIndex, index, time) {
+  const line = track?.lines?.[lineIndex];
+  if (!isLineTimed(line) || !(index > 0) || index >= line.syllables.length) return;
+  const { from, to } = syllableStartRange(line, index);
+  if (!(to > from)) return;
+  const before = line.syllables[index - 1];
+  const syllable = line.syllables[index];
+  const start = Math.min(to, Math.max(from, time));
+  const end = syllable.time + syllable.duration;
+  const joined = before.time + before.duration >= syllable.time - JOINED_SECONDS;
+  if (joined || before.time + before.duration > start) before.duration = start - before.time;
+  syllable.time = start;
+  syllable.duration = end - start;
+  [before, syllable].forEach((s) => {
+    s.originalTime = s.time;
+    s.originalDuration = s.duration;
+  });
+  delete line.whole;
+}
+
+/** The line has no time any more. Mutates in place. */
+export function clearLineTiming(track, lineIndex) {
+  const line = track?.lines?.[lineIndex];
+  if (!line) return;
+  delete line.whole;
+  line.syllables.forEach((s) => Object.assign(s, { time: null, duration: 0, originalTime: null, originalDuration: 0 }));
+}
+
+/** Moves a timed line to start at `start`, its length stays; with `later`, every line sung after it moves along. */
+export function moveLineTo(track, lineIndex, start, { later = false } = {}) {
+  const line = track?.lines?.[lineIndex];
+  if (!isLineTimed(line)) return;
+  const from = lineStartTime(line);
+  const delta = Math.max(0, toFiniteNumber(start, 0)) - from;
+  const moved = later ? track.lines.filter((other) => isLineTimed(other) && lineStartTime(other) >= from) : [line];
+  moved.forEach((item) => shiftLine(item, delta));
 }
 
 export function lineStartTime(line) {
@@ -508,20 +657,20 @@ export function lineEndTime(line) {
 }
 
 /**
- * Line to show at `time` (the game uses the same rule). Line i is visible from `leadSeconds` before
- * its start until it ends plus `holdSeconds`, but it gives way to the next line's lead-in once sung,
- * and always at the next line's start.
+ * Line to show at `time` (the game uses the same rule, on the lines by time). Line i is visible from `leadSeconds`
+ * before its start until it ends plus `holdSeconds`, but it gives way to the next line's lead-in once sung,
+ * and always at the next line's start. Lines without a time are never shown.
  * @returns {number} line index or -1
  */
 export function findDisplayLineIndex(track, time, leadSeconds = 2, holdSeconds = 1.5) {
-  const lines = track?.lines || [];
-  for (let i = 0; i < lines.length; i++) {
-    const start = lineStartTime(lines[i]);
-    const end = lineEndTime(lines[i]);
-    const nextStart = i + 1 < lines.length ? lineStartTime(lines[i + 1]) : Infinity;
+  const order = timedLineOrder(track);
+  for (let i = 0; i < order.length; i++) {
+    const line = track.lines[order[i]];
+    const end = lineEndTime(line);
+    const nextStart = i + 1 < order.length ? lineStartTime(track.lines[order[i + 1]]) : Infinity;
     const visibleUntil = Math.min(nextStart, Math.max(end, Math.min(nextStart - leadSeconds, end + holdSeconds)));
     if (time < visibleUntil) {
-      return time >= start - leadSeconds ? i : -1;
+      return time >= lineStartTime(line) - leadSeconds ? order[i] : -1;
     }
   }
   return -1;

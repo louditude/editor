@@ -15,6 +15,8 @@
     },
     "dropHint": "or drop a .sngzip file anywhere",
     "dropOverlay": "Drop .sngzip file",
-    "licences": "Third-party licences"
+    "licences": "Third-party licences",
+    "github": "Source code on GitHub",
+    "fullVersion": "Free Full version for PC and Mac"
   }
 }

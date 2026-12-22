@@ -11,17 +11,22 @@
       "button": "Write lyrics",
       "menuItem": "Write or paste the text…",
       "title": "Write lyrics",
-      "help": "One row is one line on screen. The words of a line fill in one after another while it is sung.",
+      "help": "One row is one line on screen.",
       "label": "Lyrics",
       "add": "Add lyrics"
     },
     "tap": {
-      "start": "Time the lines",
-      "stop": "Stop timing",
       "hold": "Hold while sung",
-      "help": "Play the song and hold Space (or this button) for as long as each line is sung. Click a line's time to go back and redo it from there.",
+      "help": "Play the song. Hold Space (or this button) from the start of the line to its end. The next line then waits for its own press. The game lights such a line up as a whole.",
       "progress": "Line {n} of {total}",
-      "scoreTrack": "These lyrics follow the sync points, so their lines cannot be timed by hand."
+      "scoreTrack": "These lyrics follow the sync points, so their lines cannot be timed by hand.",
+      "pickLine": "Pick a line in the list to time it.",
+      "allTimed": "Every line has a time.",
+      "byLines": "By lines",
+      "byWords": "By words",
+      "press": "Press on every word",
+      "helpWords": "Play the song. Press Space (or this button) at the start of every word and hold it on the last one until the line ends. The next word is underlined.",
+      "allByWords": "Every word has its time."
     },
     "track": "Track",
     "trackItem": "{n}. {name}",
@@ -34,7 +39,6 @@
       "score": "Score time (follows sync points)",
       "audio": "Audio time (sync points do not move it)"
     },
-    "lineCount": "{n} line | {n} lines",
     "syllableCount": "{n} syllable | {n} syllables",
     "shiftSeconds": "Shift (s)",
     "shiftTrack": "Shift track",
@@ -59,6 +63,38 @@
     "deleteTrackButton": "Delete track",
     "keepTrackButton": "Keep track",
     "scoreTimingButton": "Remove sync points",
-    "keepSyncPointsButton": "Don't add lyrics"
+    "keepSyncPointsButton": "Don't add lyrics",
+    "timedCount": "{count} lines have a time",
+    "undo": "Undo (Ctrl+Z)",
+    "back": "Back {n} s",
+    "forward": "Forward {n} s",
+    "trackSettings": "Track settings",
+    "laneHint": "In the lane under the waveform, drag a line to move it, or its edge to change when it starts or ends.",
+    "keys": {
+      "title": "Keys and mouse",
+      "space": "Space",
+      "hold": "hold while the line is sung",
+      "play": "play / pause",
+      "seek": "{n} s back / forward",
+      "pick": "pick another line",
+      "takeBack": "take the last line's time back",
+      "word": "press at every word, hold the last one",
+      "again": "go back and do the line again"
+    },
+    "line": {
+      "goTo": "Go to this line",
+      "untimed": "No time yet: the game does not show this line",
+      "playFrom": "Play from here",
+      "startHere": "Start here",
+      "startHereHint": "The picked line starts at the playhead, its length stays",
+      "startAllHere": "Start here with the rest",
+      "startAllHereHint": "The picked line starts at the playhead, and every line sung after it moves along",
+      "edit": "Edit the text",
+      "clear": "Take the time away",
+      "byWords": "Timed by words"
+    },
+    "speed": "Speed. Slower also sounds lower.",
+    "wordTimedCount": "{count} lines are timed by words",
+    "laneHintWords": "Drag the border between two words of the picked line to move where the second one starts."
   }
 }

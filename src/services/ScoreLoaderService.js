@@ -183,6 +183,17 @@ export class ScoreLoaderService {
   }
 
   /**
+   * Makes a score changed in memory the loaded one (a score with merged tracks, src/services/partMerge/scoreBars.js):
+   * rendered with every track, so the tickCache follows its bars and tracks.
+   * @param {object} score - alphaTab score
+   */
+  useScore(score) {
+    if (!this.api) throw new Error(t('score.errors.notLoaded'));
+    this.currentScore = score;
+    this.api.renderScore(score, [-1]);
+  }
+
+  /**
    * Returns the current score
    * @returns {object|null}
    */

@@ -31,6 +31,8 @@
           :too-few-text="$t('newSong.files.onlyOne')"
           @files-changed="guessSong"
         />
+        <!-- The split starts when the song is made: what it should not look for is asked here -->
+        <StemMoveOptions v-if="kind === 'split' && rows.length" v-model="stemMoves" class="mt-4" />
       </v-card-text>
 
       <!-- 3. Title, artist, cover -->
@@ -73,6 +75,7 @@
 <script>
 import { projectStore } from "@/store/project";
 import AudioFileList from "@/components/AudioFileList.vue";
+import StemMoveOptions from "@/components/StemMoveOptions.vue";
 import { MAX_GAME_AUDIO_TRACKS } from "@/constants/stemAudio";
 import { refreshSongLength } from "@/services/SongLengthService";
 import { findAlbumAndCover, applyCoverColorsToLights } from "@/services/AlbumLookupService";
@@ -84,7 +87,7 @@ import { FULL_FEATURES, requireFullVersion } from "@/platform/fullVersionGate";
 const SEARCH_DELAY_MS = 700;
 
 export default {
-  components: { AudioFileList },
+  components: { AudioFileList, StemMoveOptions },
   props: {
     visible: { type: Boolean, default: false },
   },
@@ -96,6 +99,8 @@ export default {
       kind: "",
       /** AudioFileList's rows: { id, file, name, autoName, seconds (null while measuring, NaN when unreadable) } */
       rows: [],
+      /** One file to split: instruments the song does not have (src/stemEngine/stemMoves.js). */
+      stemMoves: {},
       title: "",
       artist: "",
       /** The title / artist the files suggested: replaced when other files are picked, unless typed over. */
@@ -157,7 +162,10 @@ export default {
     pickKind(kind) {
       // Light: the split needs the desktop Full edition; the dialog says so and the choice stays open.
       if (kind === "split" && !requireFullVersion(FULL_FEATURES.stemSplit)) return;
-      if (kind !== this.kind) this.rows = [];
+      if (kind !== this.kind) {
+        this.rows = [];
+        this.stemMoves = {};
+      }
       this.kind = kind;
       this.step = "files";
     },
@@ -241,7 +249,7 @@ export default {
         await refreshSongLength();
         // The checklist's steps follow it (src/services/songChecklist.js); saved as manifest `editor.kind`.
         projectStore.setSongKind(this.kind);
-        this.$emit("created", { kind: this.kind });
+        this.$emit("created", { kind: this.kind, stemMoves: { ...this.stemMoves } });
       } finally {
         this.creating = false;
       }

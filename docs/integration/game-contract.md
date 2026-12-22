@@ -23,7 +23,7 @@ related:
   - formats/preset-chain.md
   - architecture/sheet-render.md
   - reference/chord-names.md
-last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ b8a7db6 (+ uncommitted: manifestMeta.author, keys / drums without loudness curve); before: 2026-12-15 @ b8a7db6 (+ uncommitted: Smash Compressor, Bass Preamp and the Studio Chorus Level in effects.json, the PED4 rows of the mapping, game T-450 / ADR 0138); before: 2026-12-15 @ b8a7db6 (+ uncommitted: the amps' Bias / Sag knobs in effects.json, game T-450 / ADR 0136); before: 2026-12-15 @ b8a7db6 (+ uncommitted: folded cabinet IDs, game T-450 / ADR 0135); before: 2026-12-11 @ f2d17e0 (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ f2d17e0 (+ uncommitted: part note speed, game ADR 0121)
+last_verified: 2026-12-22 @ d359bda (+ uncommitted: lyrics lines without a time); before: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ b8a7db6 (+ uncommitted: manifestMeta.author, keys / drums without loudness curve); before: 2026-12-15 @ b8a7db6 (+ uncommitted: Smash Compressor, Bass Preamp and the Studio Chorus Level in effects.json, the PED4 rows of the mapping, game T-450 / ADR 0138); before: 2026-12-15 @ b8a7db6 (+ uncommitted: the amps' Bias / Sag knobs in effects.json, game T-450 / ADR 0136); before: 2026-12-15 @ b8a7db6 (+ uncommitted: folded cabinet IDs, game T-450 / ADR 0135); before: 2026-12-11 @ f2d17e0 (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ f2d17e0 (+ uncommitted: part note speed, game ADR 0121)
 ---
 
 # Game Integration Contract
@@ -68,7 +68,7 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | `sheet{i}_{j}.png` | R | File name derived from indices in `sheets[]`. Sheet v2 pages are white ink on transparent (the game tints them). |
 | `sheet{i}.json` | planned | Sheet layout v2 (`formats/sheet-json.md`) for the game's native sheet view (`T-156`). Until then ignored. |
 | `preview.mp3` | R | Optional. |
-| `lyrics.json` | R | Optional. `FSongDataParser::ParseLyrics` reads `name`, `lang`, `audioIds`, syllable `text`/`join`/`time`/`duration`/`midi`; `timing`, `originalTime`, `originalDuration` are editor-only. Shown by the game's karaoke overlay. See `formats/lyrics.md`. |
+| `lyrics.json` | R | Optional. `FSongDataParser::ParseLyrics` reads `name`, `lang`, `audioIds`, syllable `text`/`join`/`time`/`duration`/`midi`; `timing`, `originalTime`, `originalDuration` are editor-only. A line the user has not given a time yet has syllables without `time`: the parser skips them and drops the line. `lines[].whole` = only the line's start and end are known: the overlay lights it up as a whole (game builds from 2026-12-22; older ones fill its even spread). Shown by the game's karaoke overlay. See `formats/lyrics.md`. |
 | `cover.png` | R | `USongLibrarySubsystem` cover lookup: first `.png/.jpg/.jpeg` entry whose name contains `cover`, `album` or `art` (or the name in `manifestMeta.cover` / `coverFile` / `coverPath`, which the editor never writes). |
 | score file (`score.gp5`, `music.xml`, …) | — | |
 

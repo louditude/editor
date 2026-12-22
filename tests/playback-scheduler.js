@@ -1,90 +1,98 @@
 /**
- * Metronome / preview-note scheduling (`createSongScheduler`, src/utils/playbackScheduler.js) on a fake
- * audio clock: each sound is scheduled at the context time heard with its song time, ahead of the song,
- * late ones are played at once or skipped, a seek silences what was scheduled (a plain timer
- * plays clicks and drum hits up to 30 ms late, different for each).
+ * Metronome / preview-note scheduling (`createSongScheduler`, src/utils/playbackScheduler.js) on a fake song clock:
+ * every sound at the exact context time of its song time, ahead of the song; a late click is skipped, a sound that
+ * already runs starts in its middle; pause, seek and new events silence what was scheduled.
  *
  *   node tests/playback-scheduler.js
  */
 import assert from 'node:assert/strict';
-import { createSongScheduler, heardContextTime, LATE_LIMIT_SECONDS, LOOKAHEAD_SECONDS } from '../src/utils/playbackScheduler.js';
+import { createSongScheduler, passedIndex, LOOKAHEAD_SECONDS } from '../src/utils/playbackScheduler.js';
 
-/** A context whose speakers play context time `heard` right now and whose renderer is `ahead` s further. */
-function fakeContext(heard, ahead = 0.04) {
-  const buses = [];
-  const context = {
-    state: 'running',
-    destination: {},
-    get currentTime() { return context.heard + ahead; },
-    heard,
-    getOutputTimestamp: () => ({ contextTime: context.heard, performanceTime: performance.now() }),
-    createGain() {
-      const bus = { connected: true, connect() {}, disconnect() { bus.connected = false; } };
-      buses.push(bus);
-      return bus;
-    },
-  };
-  return { context, buses };
-}
-
-const close = (actual, expected, label) => assert.ok(Math.abs(actual - expected) < 0.002, `${label}: ${actual} vs ${expected}`);
-
-const { context, buses } = fakeContext(100);
+const buses = [];
+const context = {
+  currentTime: 100,
+  destination: {},
+  createGain() {
+    const bus = { faded: false, gain: { value: 1, setValueAtTime() {}, linearRampToValueAtTime() { bus.faded = true; }, setTargetAtTime() {} }, connect() {}, disconnect() {} };
+    buses.push(bus);
+    return bus;
+  },
+};
+let timeline = null;
 const played = [];
 const scheduler = createSongScheduler({
-  getContext: () => context,
-  play: (_context, bus, event, when) => played.push({ time: event.time, when, bus }),
-  audible: (event) => !event.silent,
+  player: { context: () => context, timeline: () => timeline },
+  play: (_context, bus, event, when, offset) => played.push({ time: event.time, when, offset, bus }),
 });
-const events = [4.9, 5.0, 5.1, 5.2, 5.25, 6.0].map((time) => ({ time }));
-events.push({ time: 6.05, silent: true });
-scheduler.setEvents(events, 5.0);
+const take = () => played.splice(0);
+const near = (actual, expected, label) => assert.ok(Math.abs(actual - expected) < 1e-9, `${label}: ${actual} vs ${expected}`);
 
-// Song at 5.0 while the speakers play context time 100: 5.0 → 100 is behind the renderer (100.04) by
-// 40 ms, inside the late limit, so it plays at once; 5.1 → 100.1 ahead; 5.2 is past the lookahead.
-close(heardContextTime(context), 100, 'heard time');
-scheduler.tick(5.0);
-assert.deepEqual(played.map((p) => p.time), [5.0, 5.1]);
-close(played[0].when, 100.04, '5.0 at once');
-close(played[1].when, 100.1, '5.1 ahead');
-assert.equal(scheduler.passedIndex(), 0, 'cursor on 4.9');
+// Nothing sounds while the song stands.
+scheduler.setEvents([4.9, 5, 5.1, 6.4, 6.7].map((time) => ({ time })));
+scheduler.tick();
+assert.equal(played.length, 0);
 
-// 30 ms later: everything up to 5.03 + lookahead is scheduled, each at its own time.
-context.heard += 0.03;
-scheduler.tick(5.03);
-assert.deepEqual(played.map((p) => p.time), [5.0, 5.1]);
-context.heard += 0.03;
-scheduler.tick(5.06);
-assert.ok(5.06 + LOOKAHEAD_SECONDS >= 5.2);
-assert.deepEqual(played.map((p) => p.time), [5.0, 5.1, 5.2]);
-close(played[2].when, 100.2, '5.2 lands on its song time');
-assert.equal(scheduler.passedIndex(), 1, 'cursor on 5.0');
+// The song starts from 5.0 at context time 100.06: the click on 5.0 sounds with its first sample, 4.9 is over.
+timeline = { at: 100.06, song: 5 };
+scheduler.tick();
+let sounds = take();
+assert.deepEqual(sounds.map((p) => p.time), [5, 5.1, 6.4]);
+sounds.forEach((p) => near(p.when, 100.06 + p.time - 5, `${p.time}`));
 
-// The page stalls: 5.25 is found 90 ms late and skipped instead of played out of time.
-context.heard += 0.33;
-scheduler.tick(5.39);
-assert.ok(0.09 > LATE_LIMIT_SECONDS);
-assert.deepEqual(played.map((p) => p.time), [5.0, 5.1, 5.2]);
+// The page stalls for a second: what was scheduled needs nobody, the rest is still on its exact time.
+context.currentTime = 101.06;
+scheduler.tick();
+sounds = take();
+assert.deepEqual(sounds.map((p) => p.time), [6.7]);
+near(sounds[0].when, 101.76, '6.7 after a stall');
+assert.ok(LOOKAHEAD_SECONDS > 1);
 
-// A seek back silences the scheduled sounds (their bus is dropped) and plays from there again.
-const firstBus = played[0].bus;
-scheduler.tick(5.05);
-assert.equal(firstBus.connected, false, 'scheduled sounds silenced');
-assert.deepEqual(played.slice(3).map((p) => p.time), [5.1, 5.2]);
-assert.notEqual(played[3].bus, firstBus);
+// A seek is a new start: the old sounds go silent, the events come again from there.
+const old = sounds[0].bus;
+timeline = { at: 101.2, song: 5.05 };
+scheduler.tick();
+sounds = take();
+assert.equal(old.faded, true, 'scheduled sounds silenced');
+assert.deepEqual(sounds.map((p) => p.time), [5.1, 6.4]);
+near(sounds[0].when, 101.25, '5.1 after the seek');
 
-// Silent events move the cursor but make no sound; rate 2 halves the distance in context time.
-scheduler.seek(5.9);
-context.heard = 200;
-scheduler.tick(5.9, 2);
-assert.deepEqual(played.slice(5).map((p) => p.time), [6.0]);
-close(played[5].when, 200.05, 'rate 2');
-scheduler.tick(6.1, 2);
-assert.equal(played.length, 6, 'silent event not played');
-assert.equal(scheduler.passedIndex(), 6);
+// Beats moved while it plays (a sync point): the new ones take over at the next tick, on their exact times.
+context.currentTime = 101.3;
+scheduler.setEvents([5.12, 5.5].map((time) => ({ time })));
+assert.equal(sounds[0].bus.faded, false, 'the old ones sound until then');
+scheduler.tick();
+assert.equal(sounds[0].bus.faded, true);
+sounds = take();
+// 5.12 was due at 101.27: 35 ms late, a click out of time is worse than none.
+assert.deepEqual(sounds.map((p) => p.time), [5.5]);
+near(sounds[0].when, 101.65, '5.5 moved');
 
-// Without an output timestamp yet: the render clock minus the output latency.
-close(heardContextTime({ currentTime: 3, outputLatency: 0.02, getOutputTimestamp: () => ({ contextTime: 0, performanceTime: 0 }) }), 2.98, 'fallback');
-assert.ok(buses.length >= 2);
+// A note that already sounds starts in its middle, in time with the song; one that is over does not.
+scheduler.setEvents([{ time: 4, end: 5.1 }, { time: 4.5, end: 6 }, { time: 5.15, end: 5.17 }]);
+scheduler.tick();
+sounds = take();
+assert.deepEqual(sounds.map((p) => p.time), [4.5]);
+near(sounds[0].when - sounds[0].offset, 101.2 + 4.5 - 5.05, 'the middle of the note is where the song is');
+
+// Pause: silent at once, and nothing new until the next start.
+timeline = null;
+scheduler.silence();
+assert.equal(sounds[0].bus.faded, true);
+scheduler.tick();
+assert.equal(played.length, 0);
+
+// The cursor: the last event the song has passed.
+const stops = [{ time: 1 }, { time: 2 }, { time: 2 }, { time: 3 }];
+assert.deepEqual([0.5, 1, 1.5, 2.5, 9].map((time) => passedIndex(stops, time)), [-1, -1, 0, 2, 3]);
+
+// The song at half the speed: twice as long between two sounds.
+context.currentTime = 200;
+scheduler.setEvents([{ time: 5.1 }, { time: 6.4 }]);
+timeline = { at: 200.1, song: 5.05, rate: 0.5 };
+scheduler.tick();
+sounds = take();
+near(sounds[0].when, 200.2, '5.1 at half the speed');
+near(sounds[1].when, 200.1 + (6.4 - 5.05) * 2, '6.4 at half the speed');
 
 console.log('playback-scheduler: all checks passed');
+process.exit(0);

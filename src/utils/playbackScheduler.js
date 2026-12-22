@@ -1,51 +1,54 @@
 /**
- * Plays sounds (metronome clicks, the part's preview notes) at song times while an <audio> element
- * plays the song: each sound is scheduled ahead on the Web Audio clock, at the context time that is
- * heard together with its song time.
+ * Plays sounds (metronome clicks, the part's preview notes) at song times: each one is scheduled ahead at the exact
+ * context time its song time sounds at. The song plays on the same clock (src/playback/songPlayer.js, `timeline()`),
+ * so nothing is estimated and a busy page cannot move a sound.
  *
- * Not a timer that plays a note once the song has passed it: every click and hit would come 0–30 ms late
- * (more when the page is busy), different for each one, and flam against the recording.
- *
- * Used by src/composables/useMetronome.js and src/composables/usePiano.js; driven by
- * AppContent.initWatchLoop with the element's current time.
+ * Used by src/composables/useMetronome.js and src/composables/usePiano.js; driven by AppContent.initWatchLoop.
  */
 
-/** How far ahead sounds are scheduled (s of song time). More than the watch loop's 30 ms plus a busy frame. */
-export const LOOKAHEAD_SECONDS = 0.15;
-/** A sound found later than this (the page stalled) is skipped instead of played out of time. */
-export const LATE_LIMIT_SECONDS = 0.05;
+/** How far ahead sounds are scheduled: a page busy with a dropped sync point, or a timer slowed down in a covered window. */
+export const LOOKAHEAD_SECONDS = 1.5;
+/** A sound that cannot start in its middle is skipped when it is found later than this. */
+export const LATE_LIMIT_SECONDS = 0.005;
+/** Sounds are handed over at least this much before they are rendered. */
+const HANDOVER_SECONDS = 0.005;
+/** Past the first moments the next sounds are prepared in portions, so the page stays smooth. */
+const URGENT_SECONDS = 0.4;
+const PORTION_MS = 8;
+/** Fade when scheduled sounds are dropped. */
+const SILENCE_SECONDS = 0.008;
+/** The rest of a sound already running is not worth starting below this. */
+const MIN_REST_SECONDS = 0.04;
 
 /**
- * Context time that leaves the speakers now: the output timestamp moved on to this moment, else the
- * render clock minus the output latency (before the context has rendered anything).
- * @param {BaseAudioContext} context
- * @param {number} [nowMs] - performance.now()
- */
-export function heardContextTime(context, nowMs = typeof performance !== "undefined" ? performance.now() : 0) {
-  const stamp = typeof context.getOutputTimestamp === "function" ? context.getOutputTimestamp() : null;
-  if (stamp && stamp.performanceTime > 0) {
-    return stamp.contextTime + (nowMs - stamp.performanceTime) / 1000;
-  }
-  return context.currentTime - (context.outputLatency || context.baseLatency || 0);
-}
-
-/**
- * Schedules sorted `{ time }` events against the song position.
+ * Schedules sorted `{ time, end? }` events against the song.
  *
  * @param {object} options
- * @param {() => BaseAudioContext} options.getContext - the context the sounds play on
- * @param {(context: BaseAudioContext, destination: AudioNode, event: object, when: number) => void} options.play
- * @param {(event: object) => boolean} [options.audible] - events that make a sound (others only move the cursor)
+ * @param {{ context: () => BaseAudioContext, timeline: () => ({ at: number, song: number, rate?: number }|null) }} options.player
+ * @param {(context: BaseAudioContext, destination: AudioNode, event: object, when: number, offset: number, rate: number) => void} options.play -
+ *   `offset`: song seconds into the sound to start at (only for events with an `end`); `rate`: the song's speed
  */
-export function createSongScheduler({ getContext, play, audible = () => true }) {
+export function createSongScheduler({ player, play }) {
   let events = [];
+  /** Longest sound of the list: how far back one may still be sounding. */
+  let longest = 0;
   /** First event not scheduled yet. */
   let next = 0;
-  /** Last event whose time the song has passed (the cursor). */
-  let passed = -1;
-  let lastSongTime = null;
-  /** Scheduled sounds go through this node; dropping it silences them all (pause, seek). */
+  /** The start (play, seek) the scheduled sounds belong to; null: start over at the next tick. */
+  let current = null;
+  let output = null;
+  let volume = 1;
+  /** Scheduled sounds go through this node; dropping it silences them all. */
   let bus = null;
+
+  function ensureOutput(context) {
+    if (!output) {
+      output = context.createGain();
+      output.gain.value = volume;
+      output.connect(context.destination);
+    }
+    return output;
+  }
 
   function firstAtOrAfter(time) {
     let lo = 0;
@@ -58,69 +61,89 @@ export function createSongScheduler({ getContext, play, audible = () => true }) 
     return lo;
   }
 
-  /** Silences what is scheduled and starts again from `songTime` on the next tick. */
-  function seek(songTime) {
-    if (bus) {
-      bus.disconnect();
-      bus = null;
-    }
-    next = firstAtOrAfter(songTime);
-    passed = next - 1;
-    lastSongTime = songTime;
+  function dropScheduled() {
+    if (!bus) return;
+    const context = player.context();
+    const old = bus;
+    bus = null;
+    old.gain.setValueAtTime(1, context.currentTime);
+    old.gain.linearRampToValueAtTime(0, context.currentTime + SILENCE_SECONDS);
+    setTimeout(() => old.disconnect(), 100);
   }
 
-  /** @param {object[]} list - sorted by `time` */
-  function setEvents(list, songTime) {
-    events = list;
-    seek(songTime);
-  }
-
-  /** New events (beats moved, notes edited) from the current song position. */
-  function replaceEvents(list) {
-    setEvents(list, lastSongTime ?? 0);
+  /** Silences everything scheduled (pause, seek); the next tick starts from where the song is. */
+  function silence() {
+    dropScheduled();
+    current = null;
   }
 
   /**
-   * One watch-loop step while the song plays.
-   * @param {number} songTime - the element's current time
-   * @param {number} [rate] - its playback rate
+   * New events (another part, notes or beats moved by a sync point). What is scheduled sounds on until the next tick
+   * puts the new ones in its place.
+   * @param {object[]} list - sorted by `time`
    */
-  function tick(songTime, rate = 1) {
-    // The element never goes back while it plays, and a jump of more than a second is a seek.
-    if (lastSongTime === null || songTime < lastSongTime - 0.01 || songTime > lastSongTime + 1) {
-      seek(songTime);
-    }
-    lastSongTime = songTime;
-    while (passed + 1 < events.length && events[passed + 1].time < songTime) passed++;
+  function setEvents(list) {
+    events = list;
+    longest = list.reduce((max, event) => Math.max(max, (event.end ?? event.time) - event.time), 0);
+    current = null;
+  }
 
-    const context = getContext();
-    if (!context) return;
-    if (context.state === "suspended" && typeof context.resume === "function") context.resume();
-    if (!bus) {
+  /** One watch-loop step; does nothing while the song does not sound. */
+  function tick() {
+    const timeline = player.timeline();
+    if (!timeline) return;
+    const { rate = 1 } = timeline;
+    /** Context time at which a song time sounds. */
+    const when = (time) => timeline.at + (time - timeline.song) / rate;
+    const context = player.context();
+    const ready = context.currentTime + HANDOVER_SECONDS;
+    /** Song time of the first moment that can still be filled. */
+    const from = timeline.song + Math.max(0, ready - timeline.at) * rate;
+    if (timeline !== current) {
+      dropScheduled();
       bus = context.createGain();
-      bus.connect(context.destination);
+      bus.connect(ensureOutput(context));
+      // Also what started before and still sounds
+      next = firstAtOrAfter(from - longest);
+      current = timeline;
     }
-    const speed = rate > 0 ? rate : 1;
-    const horizon = songTime + LOOKAHEAD_SECONDS * speed;
-    const heardNow = heardContextTime(context);
-    while (next < events.length && events[next].time <= horizon) {
-      const event = events[next++];
-      if (!audible(event)) continue;
-      let when = heardNow + (event.time - songTime) / speed;
-      if (when < context.currentTime) {
-        if (context.currentTime - when > LATE_LIMIT_SECONDS) continue;
-        when = context.currentTime;
+
+    const started = Date.now();
+    while (next < events.length && events[next].time <= from + LOOKAHEAD_SECONDS) {
+      const event = events[next];
+      if (event.time > from + URGENT_SECONDS && Date.now() - started > PORTION_MS) break;
+      next++;
+      const late = from - event.time;
+      if (late <= 0) {
+        play(context, bus, event, when(event.time), 0, rate);
+      } else if (event.end !== undefined) {
+        if (event.end - from >= MIN_REST_SECONDS) play(context, bus, event, when(from), late, rate);
+      } else if (late <= LATE_LIMIT_SECONDS) {
+        play(context, bus, event, when(from), 0, rate);
       }
-      play(context, bus, event, when);
     }
   }
 
-  return {
-    setEvents,
-    replaceEvents,
-    seek,
-    tick,
-    /** Index of the last event the song has passed, or -1. */
-    passedIndex: () => passed,
-  };
+  function setVolume(value) {
+    volume = Math.max(0, Math.min(1, Number(value) || 0));
+    if (output) output.gain.setTargetAtTime(volume, player.context().currentTime, 0.01);
+  }
+
+  return { setEvents, silence, tick, setVolume };
+}
+
+/**
+ * Index of the last of the sorted `{ time }` events that `time` has passed, or -1 (the sheet's cursor).
+ * @param {{ time: number }[]} events
+ * @param {number} time
+ */
+export function passedIndex(events, time) {
+  let lo = 0;
+  let hi = events.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (events[mid].time < time) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo - 1;
 }

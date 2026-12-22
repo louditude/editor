@@ -16,7 +16,7 @@
         "title": "Audio",
         "hint": {
           "stems": "Tus pistas, una por instrumento. Añádelas, cámbiales el nombre o quítalas en las filas de la izquierda.",
-          "split": "Toda la canción en un archivo. El editor la separa en instrumentos cuando las notas estén a tiempo (un paso posterior).",
+          "split": "Toda la canción en un archivo. El siguiente paso la separa en instrumentos.",
           "single": "Toda la canción en un archivo. En el juego la parte original suena junto con la tuya."
         },
         "action": "Añadir pista de audio"
@@ -43,11 +43,17 @@
       },
       "split": {
         "title": "Separar en instrumentos",
-        "hint": "El editor separa la batería, el bajo, la voz, las guitarras y los teclados para que el juego pueda silenciar la parte que tocas. Distingue las guitarras por sus notas: sincroniza las notas primero.",
+        "hint": "El editor separa la batería, el bajo, la voz, las guitarras y los teclados para que el juego pueda silenciar la parte que tocas. Tarda unos minutos.",
         "hintDone": "La canción está separada en instrumentos. Cada parte suena sobre su propia pista.",
         "hintAgain": "Has cambiado la sincronización después de separar. Vuelve a separar para que las pistas de guitarra sigan las notas.",
         "action": "Separar",
         "actionAgain": "Volver a separar"
+      },
+      "guitars": {
+        "title": "Separar las guitarras",
+        "hint": "Todas tus partes de guitarra suenan sobre una sola pista, Guitar. El editor puede dar a cada parte su propia pista guiándose por sus notas: pon antes las notas a tiempo.",
+        "hintDone": "Cada parte de guitarra suena sobre su propia pista.",
+        "action": "Separar guitarras"
       },
       "cover": {
         "title": "Portada y fragmento",

@@ -48,7 +48,10 @@ function forEachBeatTime(beats, visit) {
 function forEachSyllableTime(lyrics, visit, { scoreTimedOnly = false } = {}) {
   (lyrics?.tracks || []).forEach((track) => {
     if (scoreTimedOnly && track?.timing !== SCORE_TIMING) return;
-    (track?.lines || []).forEach((line) => (line?.syllables || []).forEach((syllable) => visit(finite(syllable?.time))));
+    (track?.lines || []).forEach((line) => (line?.syllables || []).forEach((syllable) => {
+      // A line nobody timed yet has no place in the song.
+      if (syllable?.time != null) visit(finite(syllable.time));
+    }));
   });
 }
 

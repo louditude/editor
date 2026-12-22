@@ -24,3 +24,6 @@ export const PRODUCT_NAME = 'Song Editor'
  * like "Full version only" / "the Light version" in the locales.
  */
 export const EDITION_NAME = EDITION === 'full' ? 'Full' : 'Light'
+
+/** The editor's public source code (MIT, docs/open-source.md): linked from the start page. */
+export const SOURCE_CODE_URL = 'https://github.com/louditude/editor'

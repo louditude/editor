@@ -29,9 +29,9 @@ const ROOTS = [
     'test-stem-engine.mjs', 'test-guitar-split.mjs', 'test-note-split.mjs'].map((name) => `scripts/${name}`),
   ...['alias-hook.mjs', 'alias-register.mjs', 'audio-file-rows.js', 'audio-track-edit.js', 'bend-curve.js', 'bundled-ffmpeg.js', 'chord-names.js', 'drum-hits.js',
     'importer-abc.cjs', 'importer-package.js', 'importer-sandbox.cjs', 'importer-updates.js', 'lights.js', 'link-audio.js',
-    'loudness-adjust.js', 'lyrics.js', 'new-song-names.js', 'note-speed.js', 'piano-from-guitar.js', 'piano-hands.js', 'pitch-automation.js',
-    'playback-scheduler.js', 'preset-loudness.js', 'project-store-clear.js', 'score-import.js', 'score-repeats.js', 'sheet-lyrics.js', 'song-checklist.js', 'song-length.js', 'song-sections.js',
-    'song-trim.js', 'source-files.js', 'stem-apply.js', 'stem-encoding.js', 'sync-point-limits.js', 'third-party-notices.js'].map((name) => `tests/${name}`),
+    'loudness-adjust.js', 'lyrics.js', 'new-song-names.js', 'note-phrases.js', 'note-speed.js', 'piano-from-guitar.js', 'piano-hands.js',
+    'playback-scheduler.js', 'preset-loudness.js', 'project-store-clear.js', 'score-import.js', 'score-repeats.js', 'sheet-lyrics.js', 'song-checklist.js', 'song-length.js', 'song-player.js', 'song-sections.js',
+    'song-trim.js', 'source-files.js', 'stem-apply.js', 'stem-encoding.js', 'string-voice.js', 'sync-point-limits.js', 'third-party-notices.js'].map((name) => `tests/${name}`),
   'tools/importer-kit/pack.mjs', 'tools/i18n/check-locales.mjs',
 ];
 

@@ -11,17 +11,22 @@
       "button": "Söz yaz",
       "menuItem": "Metni yaz ya da yapıştır…",
       "title": "Söz yaz",
-      "help": "Metin kutusundaki her satır ekranda bir söz satırıdır. Satırın kelimeleri, satır söylenirken birbiri ardına dolar.",
+      "help": "Her sıra ekranda bir satırdır.",
       "label": "Sözler",
       "add": "Sözleri ekle"
     },
     "tap": {
-      "start": "Satırları zamanla",
-      "stop": "Zamanlamayı bitir",
       "hold": "Söylenirken basılı tut",
-      "help": "Şarkıyı oynatın ve her satır söylendiği sürece Space tuşunu (ya da bu düğmeyi) basılı tutun. Oradan itibaren yeniden yapmak için bir satırın zamanına tıklayın.",
+      "help": "Şarkıyı çal. Satırın başından sonuna kadar Boşluk tuşunu (ya da bu düğmeyi) basılı tut. Sonraki satır kendi basışını bekler. Oyunda böyle bir satır bütün olarak yanar.",
       "progress": "Satır {n} / {total}",
-      "scoreTrack": "Bu sözler senkron noktalarını izler, bu yüzden satırları elle zamanlanamaz."
+      "scoreTrack": "Bu sözler senkron noktalarını izler, bu yüzden satırları elle zamanlanamaz.",
+      "pickLine": "Zaman vermek için listeden bir satır seçin.",
+      "allTimed": "Tüm satırların zamanı var.",
+      "byLines": "Satır satır",
+      "byWords": "Kelime kelime",
+      "press": "Her kelimede bas",
+      "helpWords": "Şarkıyı çal. Her kelimenin başında Boşluk tuşuna (ya da bu düğmeye) bas, son kelimede satır bitene kadar basılı tut. Sıradaki kelimenin altı çizilidir.",
+      "allByWords": "Her kelimenin zamanı var."
     },
     "track": "Söz kanalı",
     "trackItem": "{n}. {name}",
@@ -34,7 +39,6 @@
       "score": "Nota zamanı (senkron noktalarını izler)",
       "audio": "Ses zamanı (senkron noktaları onu taşımaz)"
     },
-    "lineCount": "{n} satır | {n} satır",
     "syllableCount": "{n} hece | {n} hece",
     "shiftSeconds": "Kaydır (sn)",
     "shiftTrack": "Kanalı kaydır",
@@ -59,6 +63,38 @@
     "deleteTrackButton": "Kanalı sil",
     "keepTrackButton": "Kanal kalsın",
     "scoreTimingButton": "Senkron noktalarını sil",
-    "keepSyncPointsButton": "Sözleri eklemekten vazgeç"
+    "keepSyncPointsButton": "Sözleri eklemekten vazgeç",
+    "timedCount": "{count} satırın zamanı var",
+    "undo": "Geri al (Ctrl+Z)",
+    "back": "{n} sn geri",
+    "forward": "{n} sn ileri",
+    "trackSettings": "Kanal ayarları",
+    "laneHint": "Dalga formunun altındaki şeritte satırı sürükleyerek taşıyın, kenarını sürükleyerek başlangıcını veya bitişini değiştirin.",
+    "keys": {
+      "title": "Tuşlar ve fare",
+      "space": "Boşluk",
+      "hold": "satır söylenirken basılı tutun",
+      "play": "oynat / duraklat",
+      "seek": "{n} sn geri / ileri",
+      "pick": "başka bir satır seç",
+      "takeBack": "son satırın zamanını sil",
+      "word": "her kelimede bas, sonuncuda basılı tut",
+      "again": "geri dön ve satırı yeniden yap"
+    },
+    "line": {
+      "goTo": "Bu satıra git",
+      "untimed": "Henüz zamanı yok: oyun bu satırı göstermez",
+      "playFrom": "Buradan oynat",
+      "startHere": "Burada başlat",
+      "startHereHint": "Seçilen satır oynatma imlecinde başlar, uzunluğu değişmez",
+      "startAllHere": "Kalanlarla burada başlat",
+      "startAllHereHint": "Seçilen satır oynatma imlecinde başlar, sonraki tüm satırlar da onunla kayar",
+      "edit": "Metni düzenle",
+      "clear": "Zamanı kaldır",
+      "byWords": "Kelime kelime zamanlandı"
+    },
+    "speed": "Hız. Yavaşladıkça ses de kalınlaşır.",
+    "wordTimedCount": "{count} satır kelime kelime zamanlandı",
+    "laneHintWords": "Seçili satırda iki kelime arasındaki sınırı sürükleyerek ikincinin başlangıcını kaydır."
   }
 }

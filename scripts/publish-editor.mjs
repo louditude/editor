@@ -12,6 +12,7 @@
  *   … --rollback 0.2.0                                   full channel back to a published version, Light back one publish
  *   … --rollback-light                                   only Light back one publish
  *   … --light-only                                       only the Light web editor (no pack, installers, Mac)
+ *   … --page-only [--channel test]                      only the download page of the version that is out (landing/)
  *   … --init-keys                                        once: make the signing keys
  *
  * Channel full needs a clean music-editor tree; it bumps the version, commits it
@@ -106,6 +107,7 @@ function parseArgs(argv) {
     else if (arg === '--rollback-light') args.rollbackLight = true;
     else if (arg === '--init-keys') args.initKeys = true;
     else if (arg === '--light-only') args.lightOnly = true;
+    else if (arg === '--page-only') args.pageOnly = true;
     else fail(`unknown option ${arg}`);
   }
   if (args.lightOnly && (args.channel !== 'full' || args.rollback)) fail('--light-only goes with neither --channel nor --rollback');
@@ -561,6 +563,18 @@ async function rollback(args) {
   console.log(`Full channel serves ${target} again (serial ${serial}); Light went back one publish.`);
 }
 
+/** The download page of the version that is out, from landing/ as it is now; the release itself stays. */
+async function publishPage({ channel }) {
+  checkSsh(VPS_HOST, 'the VPS (ssh louditude) is not reachable.');
+  const body = await publishedManifest(host, channel, PUBLIC_KEYS);
+  if (!body) fail(`nothing is published on channel ${channel}`);
+  step(`Download page of ${channel} ${body.version}`);
+  const sizes = Object.fromEntries([...await host.files()].map(([name, size]) => [path.posix.basename(name), size]));
+  await host.upload(landingEntries(body, sizes));
+  await checkHost(host, body, PUBLIC_KEYS).catch((error) => fail(error.message));
+  console.log(`  ${downloadPage(channel)}`);
+}
+
 async function rollbackLight() {
   checkSsh(VPS_HOST, 'the VPS (ssh louditude) is not reachable.');
   step('Light back one publish');
@@ -573,4 +587,5 @@ if (args.initKeys) initKeys();
 else if (args.rollbackLight) await rollbackLight();
 else if (args.rollback) await rollback(args);
 else if (args.lightOnly) await publishLight(args);
+else if (args.pageOnly) await publishPage(args);
 else await publish(args);

@@ -16,7 +16,7 @@
         "title": "Áudio",
         "hint": {
           "stems": "Suas faixas, uma por instrumento. Adicione, renomeie ou remova-os nas pistas à esquerda.",
-          "split": "A música inteira em um arquivo. O editor o divide em instrumentos assim que as notas estão no tempo (uma etapa posterior).",
+          "split": "A música inteira em um arquivo. A próxima etapa a divide em instrumentos.",
           "single": "A música inteira em um arquivo. No jogo, a parte original atua junto com a sua."
         },
         "action": "Adicionar faixa de áudio"
@@ -42,12 +42,18 @@
         "hint": "Toque a música com o metrônomo. Pare em uma batida em que as notas se desviem da gravação, pressione {addSync} e arraste o marcador verde para a batida. Comece na primeira nota e adicione um ponto onde as notas se desviarem novamente."
       },
       "split": {
-        "title": "Dividido em instrumentos",
-        "hint": "O editor separa bateria, baixo, vocais, guitarras e teclas, para que o jogo possa silenciar a parte que você toca. Ele diferencia as guitarras pelas notas: sincronize as notas primeiro.",
-        "hintDone": "A música é dividida em instrumentos. Cada parte toca em sua própria trilha.",
+        "title": "Dividir em instrumentos",
+        "hint": "O editor separa bateria, baixo, vocais, guitarras e teclas, para que o jogo possa silenciar a parte que você toca. Isso leva alguns minutos.",
+        "hintDone": "A música está dividida em instrumentos. Cada parte toca sobre sua própria faixa.",
         "hintAgain": "Você alterou a sincronização após a divisão. Divida novamente para que as faixas de guitarra sigam as notas.",
         "action": "Dividir",
         "actionAgain": "Dividir novamente"
+      },
+      "guitars": {
+        "title": "Dividir as guitarras",
+        "hint": "Todas as suas partes de guitarra tocam sobre uma única faixa, Guitar. O editor pode dar a cada parte uma faixa própria com base nas notas dela: primeiro coloque as notas no tempo.",
+        "hintDone": "Cada parte de guitarra toca sobre sua própria faixa.",
+        "action": "Dividir guitarras"
       },
       "cover": {
         "title": "Capa e visualização",

@@ -11,7 +11,7 @@ related:
   - architecture/process-model.md
   - formats/sngzip.md
   - integration/game-contract.md
-last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the name Song Editor); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them; Electron 45, shell 3)
+last_verified: 2026-12-22 @ d359bda (+ uncommitted: playback on one clock); before: 2026-12-21 @ d359bda (+ uncommitted: Import parts with merges); before: 2026-12-20 @ 3d76227 (+ uncommitted: the name Song Editor); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them; Electron 45, shell 3)
 ---
 
 # Song Editor Overview
@@ -26,12 +26,12 @@ Guitar and bass parts can use extended tunings. The notation import preserves 7/
 |---|---|---|
 | New song: what audio, the files, title and cover; then the checklist in dependency order | `NewSong.vue`, `SongChecklist.vue`, `PartTracks.vue` | `flows/new-song.md` |
 | Audio tracks (MP3), duration detection | `ImportAudio.vue`, `EditAudio.vue` | `formats/sngzip.md` |
-| Instrument import from GP3/4/5, GPX, MusicXML via AlphaTab (notes, measures, beats, tuning, sheet PNGs) | `ImportInstrument.vue`, `src/services/Score*` | `flows/import-notation.md` |
+| Instrument import from GP3/4/5, GPX, MusicXML via AlphaTab (notes, measures, beats, tuning, sheet PNGs); several tracks as one part (guitars by bars, keys and drums by notes), hands, copies, presets per track | `ImportInstrument.vue`, `src/services/Score*`, `src/services/partMerge/` | `flows/import-notation.md` |
 | Songs of other programs and services: importers (signed packages in a sandbox, installed by the player), both editions | `ImportHub.vue`, `src/importers/`, `importers/` | `architecture/importers.md` |
 | CDLC importer: audio, preview, cover, metadata, all arrangements, tone → presets, auto-sync, intro cut, start-beat fix | `importers/cdlc/`, `src/psarc/`, `src/sng/`, `src/wem/` | `flows/import-psarc.md` |
 | Songsterr importer (Full edition only): tracks → parts (split piano hands merged, a hand per piano track, any pitched track as piano), YouTube audio, per-bar sync, album / cover lookup; plus a CLI | `importers/songsterr/`, `src/songsterr/`, `tools/songsterr-import/` | `flows/import-songsterr.md` |
 | Stem separation into six stems with BS-RoFormer SW or Demucs `htdemucs_6s`, engine installed on first use, runs in the background after an import (Full edition); Split on any audio track, into stems or by the parts' notes (Full); Merge tracks, Merge into and Move a fragment with Ctrl+Z (both editions) | `src/stemEngine/`, `demucs-sidecar/`, `electron/stem-engine-ipc.cjs`, `StemSplit.vue`, `AudioTrackEditService.js`, `SplitStems.vue`, `MergeTracks.vue`, `src/utils/fragmentMove.js` | `architecture/stem-engine.md` |
-| Waveform + sheet + note cursor playback, metronome, piano preview | `AppContent.vue`, `src/composables/`, `src/utils/playbackScheduler.js` (clicks and notes scheduled ahead in time with the song) | `flows/sync-points.md` |
+| Waveform + sheet + note cursor playback, metronome, the part's preview (string, piano and drum voices with slides, bends, hammer-ons) | `AppContent.vue`, `src/composables/`, `src/playback/` (the song's samples and the voices), `src/utils/playbackScheduler.js` (clicks and notes on the song's clock) | `flows/sync-points.md` |
 | Manual sync points (stretch notes/beats onto audio) | `AppContent.vue`, `src/utils/timeScaling.js` | `flows/sync-points.md` |
 | Instrument settings: audio links, difficulty, tuning/capo, presets with activation times, loudness curve | `EditInstrument.vue`, `PresetChainEditor.vue` | `formats/preset-chain.md` |
 | Lighting: blocks per channel (primary / secondary / accent) on the LIGHTS lanes, drawn as the game lights them; palette from the cover | `LaneLights.vue`, `LightBlockPanel.vue`, `src/utils/lights.js`, `colorExtractor.js` | `flows/lighting-authoring.md` |

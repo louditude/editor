@@ -2,7 +2,7 @@
   "lyrics": {
     "title": "歌词",
     "import": {
-      "button": "进口",
+      "button": "导入",
       "fromProjectScore": "从项目乐谱文件",
       "fromScoreFile": "从乐谱文件（GP、GPX、MusicXML）…"
     },
@@ -11,19 +11,24 @@
       "button": "写歌词",
       "menuItem": "写入或粘贴文本...",
       "title": "写歌词",
-      "help": "一行是屏幕上的一行。唱时，一句一句的歌词一个接一个地填满。",
+      "help": "每一行文字就是屏幕上的一行。",
       "label": "歌词",
       "add": "添加歌词"
     },
     "tap": {
-      "start": "时间线",
-      "stop": "停止计时",
-      "hold": "唱歌时按住",
-      "help": "播放歌曲并按住 Space（或此按钮）直至唱完每行。单击某行的时间可返回并从那里重做。",
-      "progress": "{total} 线 {n}",
-      "scoreTrack": "这些歌词遵循同步点，因此无法手动对它们的线条进行计时。"
+      "hold": "演唱时按住",
+      "help": "播放歌曲，从这一行开始到结束一直按住空格键（或此按钮）。下一行会等待你再次按下。游戏中，这样的一行会整行点亮。",
+      "progress": "第 {n} 行，共 {total} 行",
+      "scoreTrack": "这些歌词遵循同步点，因此无法手动对它们的线条进行计时。",
+      "pickLine": "请在列表中选择一行来设置时间。",
+      "allTimed": "每一行都有时间了。",
+      "byLines": "按行",
+      "byWords": "按词",
+      "press": "每个词按一下",
+      "helpWords": "播放歌曲，在每个词开始时按一下空格键（或此按钮），最后一个词要按住直到这一行结束。下一个词带有下划线。",
+      "allByWords": "每个词都有时间。"
     },
-    "track": "音轨",
+    "track": "歌词轨",
     "trackItem": "{n}。 {name}",
     "trackItemWithLanguage": "{n}。 {name} ({lang})",
     "name": "名称",
@@ -34,11 +39,10 @@
       "score": "乐谱时间（遵循同步点）",
       "audio": "音频时间（同步点不移动它）"
     },
-    "lineCount": "{n}线",
     "syllableCount": "{n} 音节",
-    "shiftSeconds": "Shift（秒）",
-    "shiftTrack": "Shift轨道",
-    "deleteTrack": "删除曲目",
+    "shiftSeconds": "偏移（秒）",
+    "shiftTrack": "整轨偏移",
+    "deleteTrack": "删除歌词轨",
     "playPause": "播放/暂停",
     "syntaxHelp": "音节之间用空格分隔。尾随 {dash} 将一个音节连接到下一个音节（{example} 读作“{joined}”）。独立的 {slash} 将线路分开。更改音节数可以均匀地分散该行的时间。",
     "syntaxExample": "九岁",
@@ -59,6 +63,38 @@
     "deleteTrackButton": "删除曲目",
     "keepTrackButton": "跟踪",
     "scoreTimingButton": "删除同步点",
-    "keepSyncPointsButton": "不添加歌词"
+    "keepSyncPointsButton": "不添加歌词",
+    "timedCount": "{count} 行已有时间",
+    "undo": "撤销 (Ctrl+Z)",
+    "back": "后退 {n} 秒",
+    "forward": "前进 {n} 秒",
+    "trackSettings": "轨道设置",
+    "laneHint": "在波形下方的歌词轨上，拖动一行可移动它，拖动边缘可更改开始或结束时间。",
+    "keys": {
+      "title": "按键与鼠标",
+      "space": "空格键",
+      "hold": "唱这一行时按住",
+      "play": "播放 / 暂停",
+      "seek": "后退 / 前进 {n} 秒",
+      "pick": "选择其他行",
+      "takeBack": "清除上一行的时间",
+      "word": "每个词按一下，最后一个按住",
+      "again": "返回并重做这一行"
+    },
+    "line": {
+      "goTo": "转到这一行",
+      "untimed": "尚无时间：游戏中不会显示这一行",
+      "playFrom": "从这里播放",
+      "startHere": "从这里开始",
+      "startHereHint": "所选行从播放位置开始，长度不变",
+      "startAllHere": "连同后面的行从这里开始",
+      "startAllHereHint": "所选行从播放位置开始，之后的所有行随之移动",
+      "edit": "编辑文字",
+      "clear": "清除时间",
+      "byWords": "已按词定时"
+    },
+    "speed": "速度。放慢后音调也会变低。",
+    "wordTimedCount": "{count} 行已按词定时",
+    "laneHintWords": "拖动所选行中两个词之间的边界，可移动后一个词的起点。"
   }
 }

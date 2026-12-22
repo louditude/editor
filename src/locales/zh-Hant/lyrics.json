@@ -11,17 +11,22 @@
       "button": "輸入歌詞",
       "menuItem": "輸入或貼上文字……",
       "title": "輸入歌詞",
-      "help": "每一列就是畫面上的一行。演唱時，一行中的字詞會依序亮起。",
+      "help": "每一列文字就是畫面上的一行。",
       "label": "歌詞",
       "add": "新增歌詞"
     },
     "tap": {
-      "start": "設定各行時間",
-      "stop": "停止設定時間",
       "hold": "演唱時按住",
-      "help": "播放歌曲，在每一行演唱期間按住 Space（或這個按鈕）。按一下某行的時間，即可回到那裡重新設定。",
+      "help": "播放歌曲，從這一行開始到結束一直按住空白鍵（或此按鈕）。下一行會等待你再次按下。遊戲中，這樣的一行會整行亮起。",
       "progress": "第 {n} 行，共 {total} 行",
-      "scoreTrack": "這些歌詞依照同步點，因此無法手動設定各行時間。"
+      "scoreTrack": "這些歌詞依照同步點，因此無法手動設定各行時間。",
+      "pickLine": "請在清單中選擇一行來設定時間。",
+      "allTimed": "每一行都有時間了。",
+      "byLines": "按行",
+      "byWords": "按詞",
+      "press": "每個詞按一下",
+      "helpWords": "播放歌曲，在每個詞開始時按一下空白鍵（或此按鈕），最後一個詞要按住直到這一行結束。下一個詞帶有底線。",
+      "allByWords": "每個詞都有時間。"
     },
     "track": "歌詞軌",
     "trackItem": "{n}. {name}",
@@ -34,7 +39,6 @@
       "score": "樂譜時間（依照同步點）",
       "audio": "音訊時間（不受同步點影響）"
     },
-    "lineCount": "{n} 行",
     "syllableCount": "{n} 個音節",
     "shiftSeconds": "偏移（秒）",
     "shiftTrack": "整軌偏移",
@@ -59,6 +63,38 @@
     "deleteTrackButton": "刪除歌詞軌",
     "keepTrackButton": "保留歌詞軌",
     "scoreTimingButton": "移除同步點",
-    "keepSyncPointsButton": "不要新增歌詞"
+    "keepSyncPointsButton": "不要新增歌詞",
+    "timedCount": "{count} 行已有時間",
+    "undo": "復原 (Ctrl+Z)",
+    "back": "後退 {n} 秒",
+    "forward": "前進 {n} 秒",
+    "trackSettings": "音軌設定",
+    "laneHint": "在波形下方的歌詞軌上，拖曳一行可移動它，拖曳邊緣可變更開始或結束時間。",
+    "keys": {
+      "title": "按鍵與滑鼠",
+      "space": "空白鍵",
+      "hold": "唱這一行時按住",
+      "play": "播放 / 暫停",
+      "seek": "後退 / 前進 {n} 秒",
+      "pick": "選擇其他行",
+      "takeBack": "清除上一行的時間",
+      "word": "每個詞按一下，最後一個按住",
+      "again": "返回並重做這一行"
+    },
+    "line": {
+      "goTo": "前往這一行",
+      "untimed": "尚無時間：遊戲中不會顯示這一行",
+      "playFrom": "從這裡播放",
+      "startHere": "從這裡開始",
+      "startHereHint": "所選行從播放位置開始，長度不變",
+      "startAllHere": "連同後面的行從這裡開始",
+      "startAllHereHint": "所選行從播放位置開始，之後的所有行隨之移動",
+      "edit": "編輯文字",
+      "clear": "清除時間",
+      "byWords": "已按詞定時"
+    },
+    "speed": "速度。放慢後音調也會變低。",
+    "wordTimedCount": "{count} 行已按詞定時",
+    "laneHintWords": "拖曳所選行中兩個詞之間的邊界，可移動後一個詞的起點。"
   }
 }

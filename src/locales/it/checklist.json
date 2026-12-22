@@ -16,7 +16,7 @@
         "title": "Audio",
         "hint": {
           "stems": "Le tue tracce, una per strumento. Aggiungile, rinominale o rimuovile nelle corsie a sinistra.",
-          "split": "Tutto il brano in un solo file. L’editor lo separa in strumenti quando le note sono a tempo (un passo successivo).",
+          "split": "Tutto il brano in un solo file. Il passo successivo lo separa in strumenti.",
           "single": "Tutto il brano in un solo file. Nel gioco la parte originale suona insieme alla tua."
         },
         "action": "Aggiungi traccia audio"
@@ -43,11 +43,17 @@
       },
       "split": {
         "title": "Separa in strumenti",
-        "hint": "L’editor separa batteria, basso, voce, chitarre e tastiere, così il gioco può silenziare la parte che suoni. Distingue le chitarre dalle loro note: prima sincronizza le note.",
+        "hint": "L’editor separa batteria, basso, voce, chitarre e tastiere, così il gioco può silenziare la parte che suoni. Ci vuole qualche minuto.",
         "hintDone": "Il brano è separato in strumenti. Ogni parte suona sulla propria traccia.",
         "hintAgain": "Hai cambiato la sincronia dopo la separazione. Separa di nuovo, così le tracce delle chitarre seguono le note.",
         "action": "Separa",
         "actionAgain": "Separa di nuovo"
+      },
+      "guitars": {
+        "title": "Separa le chitarre",
+        "hint": "Tutte le tue parti di chitarra suonano su un’unica traccia, Guitar. L’editor può dare a ogni parte una traccia propria in base alle sue note: prima metti le note a tempo.",
+        "hintDone": "Ogni parte di chitarra suona sulla propria traccia.",
+        "action": "Separa chitarre"
       },
       "cover": {
         "title": "Copertina e anteprima",

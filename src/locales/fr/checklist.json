@@ -16,7 +16,7 @@
         "title": "Audio",
         "hint": {
           "stems": "Vos pistes, une par instrument. Ajoutez-les, renommez-les ou supprimez-les dans les pistes à gauche.",
-          "split": "Tout le morceau dans un seul fichier. L’éditeur le sépare en instruments une fois les notes calées (une étape plus loin).",
+          "split": "Tout le morceau dans un seul fichier. L’étape suivante le sépare en instruments.",
           "single": "Tout le morceau dans un seul fichier. Dans le jeu, la partie d’origine joue en même temps que la vôtre."
         },
         "action": "Ajouter une piste audio"
@@ -43,11 +43,17 @@
       },
       "split": {
         "title": "Séparer en instruments",
-        "hint": "L’éditeur sépare la batterie, la basse, la voix, les guitares et les claviers, pour que le jeu puisse couper la partie que vous jouez. Il distingue les guitares par leurs notes : calez d’abord les notes.",
+        "hint": "L’éditeur sépare la batterie, la basse, la voix, les guitares et les claviers, pour que le jeu puisse couper la partie que vous jouez. Cela prend quelques minutes.",
         "hintDone": "Le morceau est séparé en instruments. Chaque partie joue sur sa propre piste.",
         "hintAgain": "Vous avez changé la synchro après la séparation. Séparez à nouveau pour que les pistes de guitare suivent les notes.",
         "action": "Séparer",
         "actionAgain": "Séparer à nouveau"
+      },
+      "guitars": {
+        "title": "Séparer les guitares",
+        "hint": "Toutes vos parties de guitare jouent sur une seule piste, Guitar. L’éditeur peut donner à chaque partie sa propre piste d’après ses notes : calez d’abord les notes.",
+        "hintDone": "Chaque partie de guitare joue sur sa propre piste.",
+        "action": "Séparer les guitares"
       },
       "cover": {
         "title": "Pochette et extrait",

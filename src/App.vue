@@ -1,7 +1,7 @@
 <template>
   <v-app>
     <AppHeader
-        :checklist-open="checklistOpen"
+        :checklist-open="checklistOpen && !lyricsEditor.open"
         @new-project="newProject"
         @open-project="openProject"
         @edit-project="editProject"
@@ -11,7 +11,7 @@
         @debug-colors="showDebugColors = true"
     />
     <!-- Lanes, waveform and sheet; the song checklist on the right (docs/architecture/ui-theme.md) -->
-    <div v-if="hasAudioTracks" class="workspace" :class="{ 'has-checklist': checklistOpen }">
+    <div v-if="hasAudioTracks" class="workspace" :class="{ 'has-checklist': checklistOpen && !lyricsEditor.open, 'has-lyrics': lyricsEditor.open }">
       <AppContent ref="content"
                   :selected-audio="activeAudioId"
                   :selected-instrument="activeInstrumentId"
@@ -19,14 +19,23 @@
                   @import-audio="openImportAudio"
                   @import-instrument="openImportInstrument"
                   @edit-instrument="openEditInstrument"
-                  @edit-lyrics="showEditLyrics = true"
+                  @edit-lyrics="openLyrics"
                   @split-audio="openSplitStems"
                   @merge-audio="mergeTracksIndex = $event"
                   @trim-end="trimEndAt = $event"
       />
-      <transition name="checklist-slide">
+      <transition name="checklist-slide" mode="out-in">
+        <!-- In the checklist's place, so the waveform and the lanes stay in reach (docs/formats/lyrics.md) -->
+        <LyricsPanel
+          v-if="lyricsEditor.open"
+          class="workspace__checklist"
+          @close="closeLyrics"
+          @play-pause="$refs.content.playPause()"
+          @seek="$refs.content.seekTo($event)"
+          @reveal="$refs.content.revealTime($event)"
+        />
         <SongChecklist
-          v-if="checklistOpen"
+          v-else-if="checklistOpen"
           class="workspace__checklist"
           :revision="checklistRevision"
           @close="toggleChecklist"
@@ -37,7 +46,8 @@
           @link-parts="showPartTracks = true"
           @split-song="splitSong"
           @split-again="splitAgain"
-          @edit-lyrics="showEditLyrics = true"
+          @split-guitars="splitGuitars"
+          @edit-lyrics="openLyrics()"
           @edit-lights="editLights"
           @save-project="saveProject"
         />
@@ -67,7 +77,6 @@
     <StemSplit ref="stemSplit" />
 
     <EditInstrument :visible="showEditInstrumentModal" :instrumentIndex="selectedInstrument" @close="closeEditInstrument" @open-part="openGeneratedPart" />
-    <EditLyrics v-model:visible="showEditLyrics" />
     <v-dialog v-model="showDebugTiming" max-width="1400px" fullscreen>
       <v-card>
         <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -- debug-only, stays English -->
@@ -128,19 +137,23 @@ import ImportHub from "@/components/Modals/ImportHub.vue";
 import ImportInstrument from "@/components/Modals/ImportInstrument.vue";
 import PartTracks from "@/components/Modals/PartTracks.vue";
 import EditInstrument from "@/components/Modals/EditInstrument.vue";
-import EditLyrics from "@/components/Modals/EditLyrics.vue";
+import LyricsPanel from "@/components/LyricsPanel.vue";
 import FullVersionOnly from "@/components/Modals/FullVersionOnly.vue";
 import StemSplit from "@/components/StemSplit.vue";
 import DebugScoreTiming from "@/components/DebugScoreTiming.vue";
 import DebugColorExtractor from "@/components/DebugColorExtractor.vue";
 import { editorService } from "@/EditorService";
 import { projectStore } from "@/store/project";
+import { closeLyrics, lyricsEditor, openLyrics } from "@/composables/useLyricsEditor";
 import { getStemBridge } from "@/platform/electronShell";
 import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
 import { PRODUCT_NAME } from "@/platform/edition";
 import { FULL_FEATURES, requireFullVersion } from "@/platform/fullVersionGate";
-import { missingRequiredSteps, readChecklistSnapshot, songChecklistSteps } from "@/services/songChecklist";
+import { missingRequiredSteps, readChecklistSnapshot, songChecklistSteps, songGuitars } from "@/services/songChecklist";
+import { refreshLinkedLoudnessCurves } from "@/services/PresetLoudnessService";
+import { MAX_GAME_AUDIO_TRACKS } from "@/constants/stemAudio";
 import { guitarPartsForSplit } from "@/stemEngine/guitarParts";
+import { guessSplitPartTracks } from "@/utils/partTracks";
 
 /** The song checklist is open unless the user closed it (per browser / desktop profile). */
 const CHECKLIST_KEY = "louditude-editor.checklist-open";
@@ -156,7 +169,7 @@ function readChecklistOpen() {
 const stemJobName = (title) => String(title || "song").replace(/[^\w-]+/g, "_").replace(/^_+|_+$/g, "") || "song";
 
 export default {
-  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, MergeTracks, TrimEnd, EditInstrument, IntroModal, NewSong, ImportHub, EditProject, ImportAudio, ImportInstrument, PartTracks, FullVersionOnly, StemSplit, EditLyrics, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
+  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, MergeTracks, TrimEnd, EditInstrument, IntroModal, NewSong, ImportHub, EditProject, ImportAudio, ImportInstrument, PartTracks, FullVersionOnly, StemSplit, LyricsPanel, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
   data() {
     return {
       projectStore: projectStore,
@@ -181,7 +194,7 @@ export default {
       showImportInstrument: false,
       /** The checklist's "Which part plays over which track" (separate tracks). */
       showPartTracks: false,
-      showEditLyrics: false,
+      lyricsEditor,
       showDebugTiming: false,
       showDebugColors: false,
       showLoading: false,
@@ -206,7 +219,7 @@ export default {
     },
     anyDialogOpen() {
       return this.showEditAudioModal || this.showEditProject || this.showEditInstrumentModal || this.showImportAudio || this.showNewSong || this.showImportHub
-        || this.showImportInstrument || this.showPartTracks || this.showEditLyrics || this.showLoading || this.splitStemsIndex > -1 || this.mergeTracksIndex > -1
+        || this.showImportInstrument || this.showPartTracks || this.lyricsEditor.open || this.showLoading || this.splitStemsIndex > -1 || this.mergeTracksIndex > -1
         || this.trimEndAt > -1;
     },
   },
@@ -245,20 +258,32 @@ export default {
     }
   },
   methods: {
+    openLyrics,
+    closeLyrics,
     introToOpen() {
       this.openProject();
     },
     introToNew() {
       this.showNewSong = true;
     },
-    /** New song made its tracks, title and cover: the start page goes, the song opens with its checklist. */
-    newSongCreated() {
+    /**
+     * New song made its tracks, title and cover: the start page goes, the song opens with its checklist.
+     * @param {{ kind: string, stemMoves?: Record<string, string> }} song
+     */
+    newSongCreated({ kind, stemMoves = {} }) {
       this.showNewSong = false;
       this.showIntroModal = false;
       // The checklist leads from here (owner 2026-11-09), also when it was folded away for another song.
       if (!this.checklistOpen) this.toggleChecklist();
       // The first track's waveform: the lanes draw it when the active track changes after they mount.
-      this.$nextTick(() => projectStore.setActiveAudioId(0));
+      this.$nextTick(() => {
+        projectStore.setActiveAudioId(0);
+        // "One file: split it into instruments": now, the notes are not needed for it (stopped: the checklist has it).
+        if (kind === "split") {
+          const songKey = stemJobName(projectStore.getMetaSnapshot().title);
+          this.startStemSplit({ mixFile: projectStore.getAudios()[0]?.file, songKey }, { stemMoves });
+        }
+      });
     },
     toIntro() {
       this.showIntroModal = true;
@@ -269,6 +294,7 @@ export default {
      */
     async newProject() {
       if (!(await this.confirmCloseSong("newSong"))) return;
+      closeLyrics();
       editorService.clear();
       this.showNewSong = false;
       this.showIntroModal = true;
@@ -320,11 +346,13 @@ export default {
      * (audio and metadata, no parts) must not stay, or it can be saved as a package without parts.
      */
     dropFailedImport() {
+      closeLyrics();
       editorService.clear();
       this.showIntroModal = true;
     },
     /** Opens a .sngzip; a broken one leaves an empty project, so say why and show the start screen. */
     async loadProjectFile(file) {
+      closeLyrics();
       const result = await editorService.loadProject(file);
       if (!result.ok) {
         this.showIntroModal = true;
@@ -377,7 +405,13 @@ export default {
       });
     },
     toggleChecklist() {
-      this.checklistOpen = !this.checklistOpen;
+      // The lyrics panel stands in its place: the button brings the checklist back.
+      if (this.lyricsEditor.open) {
+        closeLyrics();
+        this.checklistOpen = true;
+      } else {
+        this.checklistOpen = !this.checklistOpen;
+      }
       try {
         localStorage.setItem(CHECKLIST_KEY, this.checklistOpen ? "1" : "0");
       } catch (e) {
@@ -437,6 +471,19 @@ export default {
         stemMoves: { ...source.stemMoves },
         again: true,
       });
+    },
+    /**
+     * The checklist's "Split the guitars": the guitar parts of a split song share its Guitar track; each gets a track
+     * of its own by its notes. The kept mix then follows the notes too: a sync change offers "Split again".
+     */
+    async splitGuitars() {
+      if (!requireFullVersion(FULL_FEATURES.stemSplit)) return;
+      const guitars = songGuitars(projectStore.getInstruments(), projectStore.getAudios());
+      if (!guitars?.shared) return;
+      const parts = guitarPartsForSplit(projectStore.getInstruments()).filter((part) => guitars.parts.includes(part.index));
+      // A track per part and one for the rest, as far as the game has room.
+      const room = MAX_GAME_AUDIO_TRACKS - (projectStore.getAudioCount() - 1);
+      await this.splitTrackByNotes({ audioIndex: guitars.track, parts, maxTracks: Math.min(room, parts.length + 1) });
     },
     /**
      * The split dialog's Start, into stems: the song's single full-mix track is split like after an import; a track of
@@ -577,6 +624,22 @@ export default {
     /** Parts imported: the first new part's sheet shows; their windows open from the checklist's "Check the parts". */
     afterImportInstrument({ first }) {
       projectStore.setActiveInstrumentId(first);
+      this.linkNewParts(first);
+    },
+    /**
+     * A song split before its notes came: each new part plays over the track of its instrument (the game turns it
+     * down while the part is played). Separate tracks of the author's own are picked in "Parts and their tracks".
+     */
+    linkNewParts(first) {
+      if (projectStore.getSongKind() !== "split" || projectStore.getAudioCount() < 2) return;
+      const instruments = projectStore.getInstruments();
+      const names = projectStore.getAudios().map((audio) => audio.description);
+      const guesses = guessSplitPartTracks(instruments, names, projectStore.getSplitSource()?.stemMoves);
+      instruments.forEach((instrument, index) => {
+        if (index >= first && !instrument.audioLinked && !instrument.audioIds?.length) instrument.audioIds = guesses[index];
+      });
+      // Measured on the song's first track until now
+      refreshLinkedLoudnessCurves();
     },
   },
 };
@@ -592,6 +655,9 @@ export default {
 }
 .workspace.has-checklist {
   grid-template-columns: minmax(0, 1fr) 300px;
+}
+.workspace.has-lyrics {
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 32vw, 430px);
 }
 .workspace__checklist {
   position: sticky;

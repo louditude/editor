@@ -16,7 +16,7 @@
         "title": "Audio",
         "hint": {
           "stems": "Deine Spuren, eine pro Instrument. Links in den Spuren kannst du sie hinzufügen, umbenennen oder entfernen.",
-          "split": "Der ganze Song in einer Datei. Der Editor teilt ihn in Instrumente auf, sobald die Noten im Takt sind (ein späterer Schritt).",
+          "split": "Der ganze Song in einer Datei. Der nächste Schritt teilt ihn in Instrumente auf.",
           "single": "Der ganze Song in einer Datei. Im Spiel läuft der Original-Part zusammen mit deinem."
         },
         "action": "Audiospur hinzufügen"
@@ -43,11 +43,17 @@
       },
       "split": {
         "title": "In Instrumente aufteilen",
-        "hint": "Der Editor trennt Schlagzeug, Bass, Gesang, Gitarren und Keys, damit das Spiel den Part stummschalten kann, den du spielst. Die Gitarren unterscheidet er an ihren Noten: Synchronisiere die Noten zuerst.",
+        "hint": "Der Editor trennt Schlagzeug, Bass, Gesang, Gitarren und Keys, damit das Spiel den Part stummschalten kann, den du spielst. Das dauert ein paar Minuten.",
         "hintDone": "Der Song ist in Instrumente aufgeteilt. Jeder Part läuft zu seiner eigenen Spur.",
         "hintAgain": "Du hast die Synchronisation nach dem Aufteilen geändert. Teil noch einmal auf, damit die Gitarrenspuren zu den Noten passen.",
         "action": "Aufteilen",
         "actionAgain": "Noch einmal aufteilen"
+      },
+      "guitars": {
+        "title": "Gitarren aufteilen",
+        "hint": "Alle deine Gitarren-Parts laufen zu einer einzigen Spur, Guitar. Der Editor kann jedem Part anhand seiner Noten eine eigene Spur geben: Bring zuerst die Noten in den Takt.",
+        "hintDone": "Jeder Gitarren-Part läuft zu seiner eigenen Spur.",
+        "action": "Gitarren aufteilen"
       },
       "cover": {
         "title": "Cover und Hörprobe",

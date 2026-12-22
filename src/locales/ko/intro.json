@@ -15,6 +15,8 @@
     },
     "dropHint": "또는 .sngzip 파일을 아무 곳에나 끌어다 놓으세요",
     "dropOverlay": ".sngzip 파일을 놓으세요",
-    "licences": "서드파티 라이선스"
+    "licences": "서드파티 라이선스",
+    "github": "GitHub 소스 코드",
+    "fullVersion": "PC·Mac용 무료 Full 버전"
   }
 }

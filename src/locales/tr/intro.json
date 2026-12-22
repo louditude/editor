@@ -15,6 +15,8 @@
     },
     "dropHint": "ya da herhangi bir yere .sngzip dosyası bırakın",
     "dropOverlay": ".sngzip dosyasını bırakın",
-    "licences": "Üçüncü taraf lisansları"
+    "licences": "Üçüncü taraf lisansları",
+    "github": "GitHub’da kaynak kodu",
+    "fullVersion": "PC ve Mac için ücretsiz tam sürüm"
   }
 }

@@ -124,7 +124,7 @@ import { refreshLinkedLoudnessCurves } from "@/services/PresetLoudnessService";
 import { STEM_MODEL_BEST, STEM_MODEL_FAST, autoStemModel } from "@/stemEngine/choice";
 import { guitarTrackBudget } from "@/constants/stemAudio";
 import { guitarPartsForSplit } from "@/stemEngine/guitarParts";
-import { beatsKey } from "@/services/songChecklist";
+import { beatsKey, songGuitars } from "@/services/songChecklist";
 import TabularText from "@/components/TabularText.vue";
 import { errorText } from "@/i18n/errors";
 import { formatNumber } from "@/i18n";
@@ -425,6 +425,7 @@ export default {
         parts: parts.map(({ index, name, notes }) => ({ index, name, notes: notes.map((note) => ({ ...toRaw(note) })) })),
         partInstruments: parts.map((part) => toRaw(instruments[part.index])),
         maxTracks: Math.max(2, Number(maxTracks) || 2),
+        beatsKey: beatsKey(projectStore.getBeats()),
       });
       this.error = "";
       this.errorRaw = "";
@@ -673,6 +674,9 @@ export default {
       if (result.cancelled) return this.finish();
       if (!result.ok) return this.fail(result);
       let applied = false;
+      // The song's Guitar track (not another one the author splits): read before the parts move to the new tracks.
+      const guitars = songGuitars(projectStore.getInstruments(), projectStore.getAudios());
+      const isSongGuitar = Boolean(guitars?.shared) && projectStore.getAudios()[guitars.track].file === this.mixFile;
       try {
         applied = applyPartSplit({
           sourceFile: this.mixFile,
@@ -691,6 +695,11 @@ export default {
       this.notify(applied
         ? this.$t("stems.notesSplit.added", { track, names: names.join(", ") })
         : this.$t("stems.notesSplit.dropped", { track }));
+      // The guitar tracks now follow the notes: a sync change after this offers "Split again" from the kept mix.
+      const source = projectStore.getSplitSource();
+      if (applied && isSongGuitar && source) {
+        projectStore.setSplitSource({ ...source, splitGuitars: true, beatsKey: this.noteSplit.beatsKey });
+      }
       // The parts' loudness curves were measured on the old track: measure them on their new tracks.
       if (applied) refreshLinkedLoudnessCurves();
       this.finish();

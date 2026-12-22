@@ -65,6 +65,7 @@
 import { projectStore } from "@/store/project";
 import { effectiveSongKind, readChecklistSnapshot, songChecklistSteps } from "@/services/songChecklist";
 import { instrumentColor } from "@/constants/instrumentTypes";
+import { isFullEdition } from "@/platform/edition";
 
 /**
  * The beginner's guide (owner 2026-10-29): what a song needs before the game can play it, in the order the
@@ -74,7 +75,7 @@ import { instrumentColor } from "@/constants/instrumentTypes";
 export default {
   emits: [
     "close", "edit-project", "import-audio", "import-instrument", "edit-instrument", "link-parts",
-    "split-song", "split-again", "edit-lyrics", "edit-lights", "save-project",
+    "split-song", "split-again", "split-guitars", "edit-lyrics", "edit-lights", "save-project",
   ],
   props: {
     /** Bumped by the parent after edits the store does not make reactive (sync points, cover). */
@@ -87,7 +88,9 @@ export default {
   computed: {
     snapshot() {
       this.revision;
-      return readChecklistSnapshot(projectStore);
+      const snapshot = readChecklistSnapshot(projectStore);
+      // The guitar split needs the stem engine: no step the Light editor could never finish.
+      return snapshot.guitars === "shared" && !isFullEdition() ? { ...snapshot, guitars: null } : snapshot;
     },
     kind() {
       return effectiveSongKind(this.snapshot.kind, this.snapshot.audioCount);
@@ -150,6 +153,17 @@ export default {
               });
             }
             break;
+          case "guitars":
+            if (step.done) {
+              item.hint = this.$t("checklist.items.guitars.hintDone");
+            } else {
+              Object.assign(item, {
+                hint: this.$t("checklist.items.guitars.hint"),
+                action: "split-guitars",
+                actionLabel: this.$t("checklist.items.guitars.action"),
+              });
+            }
+            break;
           case "lyrics":
           case "lights":
             Object.assign(item, {
@@ -162,10 +176,16 @@ export default {
         return item;
       });
     },
-    /** The open step: the user's pick, else a split to redo, else the next required step left. */
+    /**
+     * The open step: the user's pick, else a split to redo, else the next required step left, else the guitars that
+     * still share one track (optional, but nobody would look for it).
+     */
     shownId() {
       if (this.openId !== undefined) return this.openId;
-      return (this.items.find((item) => item.again) || this.items.find((item) => !item.optional && !item.done))?.id ?? null;
+      const next = this.items.find((item) => item.again)
+        || this.items.find((item) => !item.optional && !item.done)
+        || this.items.find((item) => item.id === "guitars" && !item.done);
+      return next?.id ?? null;
     },
     required() {
       return this.items.filter((item) => !item.optional);

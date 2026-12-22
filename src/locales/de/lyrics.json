@@ -11,17 +11,22 @@
       "button": "Text schreiben",
       "menuItem": "Text schreiben oder einfügen…",
       "title": "Text schreiben",
-      "help": "Eine Reihe hier ist eine Zeile auf dem Bildschirm. Die Wörter einer Zeile füllen sich nacheinander, während sie gesungen wird.",
+      "help": "Eine Textzeile ist eine Zeile auf dem Bildschirm.",
       "label": "Songtext",
       "add": "Text hinzufügen"
     },
     "tap": {
-      "start": "Zeilen timen",
-      "stop": "Beenden",
       "hold": "Halten, solange gesungen wird",
-      "help": "Starte den Song und halte die Leertaste (oder diesen Button), solange jede Zeile gesungen wird. Klick auf die Zeit einer Zeile, um ab dort neu zu timen.",
+      "help": "Starte den Song. Halte die Leertaste (oder diesen Button) vom Anfang der Zeile bis zu ihrem Ende. Die nächste Zeile wartet dann auf ihren eigenen Druck. Im Spiel leuchtet so eine Zeile als Ganzes auf.",
       "progress": "Zeile {n} von {total}",
-      "scoreTrack": "Dieser Text folgt den Sync-Punkten, darum lassen sich seine Zeilen nicht von Hand timen."
+      "scoreTrack": "Dieser Text folgt den Sync-Punkten, darum lassen sich seine Zeilen nicht von Hand timen.",
+      "pickLine": "Wähle eine Zeile in der Liste, um ihr eine Zeit zu geben.",
+      "allTimed": "Alle Zeilen haben eine Zeit.",
+      "byLines": "Nach Zeilen",
+      "byWords": "Nach Wörtern",
+      "press": "Bei jedem Wort drücken",
+      "helpWords": "Starte den Song. Drücke die Leertaste (oder diesen Button) am Anfang jedes Wortes und halte sie beim letzten, bis die Zeile endet. Das nächste Wort ist unterstrichen.",
+      "allByWords": "Jedes Wort hat seine Zeit."
     },
     "track": "Textspur",
     "trackItem": "{n}. {name}",
@@ -34,7 +39,6 @@
       "score": "Noten-Timing (folgt den Sync-Punkten)",
       "audio": "Audio-Timing (Sync-Punkte verschieben es nicht)"
     },
-    "lineCount": "{n} Zeile | {n} Zeilen",
     "syllableCount": "{n} Silbe | {n} Silben",
     "shiftSeconds": "Versatz (s)",
     "shiftTrack": "Spur verschieben",
@@ -59,6 +63,38 @@
     "deleteTrackButton": "Spur löschen",
     "keepTrackButton": "Spur behalten",
     "scoreTimingButton": "Sync-Punkte entfernen",
-    "keepSyncPointsButton": "Songtext nicht hinzufügen"
+    "keepSyncPointsButton": "Songtext nicht hinzufügen",
+    "timedCount": "{count} Zeilen haben eine Zeit",
+    "undo": "Rückgängig (Strg+Z)",
+    "back": "{n} s zurück",
+    "forward": "{n} s vor",
+    "trackSettings": "Spureinstellungen",
+    "laneHint": "In der Spur unter der Wellenform lässt sich eine Zeile verschieben; an ihrem Rand ziehst du Anfang oder Ende.",
+    "keys": {
+      "title": "Tasten und Maus",
+      "space": "Leertaste",
+      "hold": "halten, solange die Zeile gesungen wird",
+      "play": "Abspielen / Pause",
+      "seek": "{n} s zurück / vor",
+      "pick": "andere Zeile wählen",
+      "takeBack": "Zeit der letzten Zeile zurücknehmen",
+      "word": "bei jedem Wort drücken, das letzte halten",
+      "again": "zurück und die Zeile noch einmal"
+    },
+    "line": {
+      "goTo": "Zu dieser Zeile springen",
+      "untimed": "Noch keine Zeit: Das Spiel zeigt diese Zeile nicht",
+      "playFrom": "Ab hier abspielen",
+      "startHere": "Hier beginnen",
+      "startHereHint": "Die gewählte Zeile beginnt am Abspielkopf, ihre Länge bleibt",
+      "startAllHere": "Hier beginnen, mit dem Rest",
+      "startAllHereHint": "Die gewählte Zeile beginnt am Abspielkopf, alle später gesungenen Zeilen rücken mit",
+      "edit": "Text bearbeiten",
+      "clear": "Zeit entfernen",
+      "byWords": "Mit Wortzeiten"
+    },
+    "speed": "Tempo. Langsamer klingt auch tiefer.",
+    "wordTimedCount": "{count} Zeilen haben Wortzeiten",
+    "laneHintWords": "Zieh die Grenze zwischen zwei Wörtern der gewählten Zeile, um den Anfang des zweiten zu verschieben."
   }
 }

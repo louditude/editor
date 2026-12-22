@@ -6,7 +6,7 @@
         type="button"
         class="transport__play"
         :class="{ 'is-playing': playing }"
-        :disabled="!hasWaveform"
+        :disabled="!hasWaveform && !playing"
         :title="playing ? $t('transport.pause') : $t('transport.play')"
         @click="playPause"
       >
@@ -147,7 +147,21 @@
               :active="row.active"
               :revision="notesRevision"
             />
-            <LaneLyrics v-else-if="row.kind === 'lyrics'" :track="row.track" :start="viewStart" :end="viewEnd" />
+            <LaneLyrics
+              v-else-if="row.kind === 'lyrics'"
+              :track="row.track"
+              :start="viewStart"
+              :end="viewEnd"
+              :duration="duration"
+              :editable="row.editable"
+              :selected="row.active ? lyricsEditor.lineIndex : -1"
+              :held="row.active ? heldLyricLine : null"
+              :playhead="playheadTime"
+              @select="pickLyricLine(row.index, $event)"
+              @change="changeLyricLine"
+              @cut="moveLyricWord"
+              @seek="lyricsGapClick(row.index, $event)"
+            />
             <LaneLights
               v-else-if="row.kind === 'light'"
               :blocks="lights[row.channel].blocks"
@@ -223,7 +237,6 @@
             aria-hidden="true"
           ></div>
         </div>
-        <audio ref="audioElement" style="display:none"></audio>
       </div>
       <div v-if="selectedAudio < 0 && audioLaneCount" class="lanes__pick" :style="{ gridRow: `${firstAudioRow} / span ${audioLaneCount}` }">
         {{ $t("lanes.pickAudio") }}
@@ -304,9 +317,9 @@ import {
   getWaveform,
   applyZoomSliderToView,
   sliderFromVisibleSeconds,
+  visibleSecondsFromSlider,
   ZOOM_SLIDER_MAX,
   isPlaying,
-  getAudioElement,
   prefetchWaveforms,
 } from "@/composables/useWaveform";
 import { rescaleTime, scaleAllInstrumentNotes, scaleBeats } from "@/utils/timeScaling";
@@ -320,7 +333,9 @@ import {
   setPresetOfBlocks,
   splitPresetBlock,
 } from "@/utils/presetBlocks";
-import { scaleLyrics } from "@/services/LyricsService";
+import { LYRICS_TIMING_SCORE, isLineTimed, lineStartTime, moveSyllableStart, scaleLyrics, setLineTiming } from "@/services/LyricsService";
+import { editLyrics, lyricsEditor, openLyrics } from "@/composables/useLyricsEditor";
+import { songPlayer } from "@/playback/songPlayer";
 import { createPianoService } from "@/composables/usePiano";
 import { DRUM_PIECES } from "@/services/drums/drumHits";
 import { INSTRUMENT_TYPE, extendedStringCount, instrumentColor } from "@/constants/instrumentTypes";
@@ -333,6 +348,10 @@ import LaneWaveform from "@/components/lanes/LaneWaveform.vue";
 const SYNC_POINT_COLOR = "#3ee08f";
 /** The notes over the waveform: a 300 px pitch area (piano range) or one row per drum piece. */
 const NOTE_AREA_HEIGHT = 300;
+/** The window of the song on screen while its lyrics are timed: a few lines, wide enough to drag. */
+const LYRICS_VIEW_SECONDS = 30;
+/** By words: enough to tell the words apart. */
+const LYRIC_WORDS_VIEW_SECONDS = 10;
 const PIANO_MIN_MIDI = 21;
 const PIANO_MAX_MIDI = 108;
 /** Message keys of the instrument types (`lanes.instrumentTypes.*`), shown in the part lanes. */
@@ -367,6 +386,7 @@ import { isFullFeatureLocked } from "@/platform/fullVersionGate";
 import { moveAudioFragment, undoAudioEdit } from "@/services/AudioTrackEditService";
 import { refreshLinkedLoudnessCurves } from "@/services/PresetLoudnessService";
 import { MIN_FRAGMENT_SECONDS } from "@/utils/fragmentMove";
+import { trackRole } from "@/utils/partTracks";
 
 export default /** @type {any} */ (defineComponent({
   components: { LaneWaveform, LaneNotes, LaneLyrics, LaneLights, LightBlockPanel, LanePresets, PresetBlockPanel, TabularText },
@@ -426,6 +446,10 @@ export default /** @type {any} */ (defineComponent({
       lightSelection: [],
       /** Picked preset blocks: one part's block indices (presetBlocks of its presets). */
       presetSelection: { part: -1, indices: [] },
+      /** The lyrics panel: the picked track and line, the press being timed (useLyricsEditor.js). */
+      lyricsEditor,
+      /** The volumes, zoom and track from before the lyrics panel opened, and what it set (enterLyrics). */
+      beforeLyrics: null,
     }
   },
   computed: {
@@ -471,6 +495,22 @@ export default /** @type {any} */ (defineComponent({
     laneRows() {
       const rows = [];
       const push = (row) => rows.push({ ...row, row: rows.length + 1 });
+      const lyrics = projectStore.getLyricsTracks();
+      const lyricsRow = (track, index) => {
+        const active = this.lyricsEditor.open && index === this.lyricsEditor.trackIndex;
+        return {
+          kind: "lyrics",
+          key: `l-${index}`,
+          index,
+          title: track.lang ? `${track.name} (${track.lang})` : track.name,
+          subtitle: this.$t("lanes.lyricsSubtitle", { count: track.lines.length }, track.lines.length),
+          track,
+          active,
+          editable: active && track.timing !== LYRICS_TIMING_SCORE,
+          editEvent: "edit-lyrics",
+          editTitle: this.$t("lanes.editLyrics"),
+        };
+      };
       const audios = projectStore.getAudios();
       push({ kind: "section", key: "s-audio", title: this.$t("lanes.sections.audio"), action: "import-audio", actionLabel: this.$t("lanes.addTrack"), icon: "mdi-plus", disabled: audios.length >= 8 });
       audios.forEach((audio, index) => {
@@ -489,6 +529,9 @@ export default /** @type {any} */ (defineComponent({
           editEvent: "edit-audio",
           editTitle: this.$t("lanes.editTrack"),
         });
+        // The lyrics being timed stand right under the waveform they are timed by.
+        const timed = this.lyricsEditor.open && index === this.selectedAudio && lyrics[this.lyricsEditor.trackIndex];
+        if (timed) push(lyricsRow(timed, this.lyricsEditor.trackIndex));
       });
       const instruments = projectStore.getInstruments();
       push({ kind: "section", key: "s-parts", title: this.$t("lanes.sections.parts"), action: "import-instrument", actionLabel: this.$t("lanes.importPart"), icon: "mdi-plus" });
@@ -531,19 +574,10 @@ export default /** @type {any} */ (defineComponent({
           });
         }
       });
-      const lyrics = projectStore.getLyricsTracks();
       push({ kind: "section", key: "s-lyrics", title: this.$t("lanes.sections.lyrics"), action: "edit-lyrics", actionLabel: lyrics.length ? this.$t("lanes.edit") : this.$t("lanes.add"), icon: lyrics.length ? "mdi-pencil" : "mdi-plus" });
       lyrics.forEach((track, index) => {
-        push({
-          kind: "lyrics",
-          key: `l-${index}`,
-          index,
-          title: track.lang ? `${track.name} (${track.lang})` : track.name,
-          subtitle: this.$t("lanes.lyricsSubtitle", { count: track.lines.length }, track.lines.length),
-          track,
-          editEvent: "edit-lyrics",
-          editTitle: this.$t("lanes.editLyrics"),
-        });
+        const shownAbove = this.lyricsEditor.open && index === this.lyricsEditor.trackIndex && this.selectedAudio > -1;
+        if (!shownAbove) push(lyricsRow(track, index));
       });
       push({
         kind: "section",
@@ -649,6 +683,19 @@ export default /** @type {any} */ (defineComponent({
       const row = this.laneRows.find((r) => r.kind === "audio" && r.active);
       return row ? row.row : this.firstAudioRow;
     },
+    /** The line being timed by the pressed key, up to now. */
+    heldLyricLine() {
+      const { taps, byWords } = this.lyricsEditor;
+      if (!taps.length) return null;
+      return { from: taps[0], to: Math.max(taps[taps.length - 1], this.playTime), starts: byWords ? taps : null };
+    },
+    /** The audio track the lyrics are sung on: the linked one, else one that is called vocals. */
+    lyricsVocalTrack() {
+      if (!this.lyricsEditor.open) return -1;
+      const track = projectStore.getLyricsTracks()[this.lyricsEditor.trackIndex]?.audioIds?.[0];
+      if (Number.isInteger(track) && track < projectStore.getAudioCount()) return track;
+      return projectStore.getAudios().findIndex((audio) => trackRole(audio.description) === "vocals");
+    },
     playheadLeft() {
       const span = this.viewEnd - this.viewStart;
       if (!this.hasWaveform || !(span > 0) || this.playTime < this.viewStart || this.playTime > this.viewEnd) return null;
@@ -660,6 +707,18 @@ export default /** @type {any} */ (defineComponent({
     // markers, or the next Add Sync reuses `sync-0` and Peaks throws "duplicate id".
     syncPointCount(count, previous) {
       if (count < previous) this.rerenderInstrument();
+    },
+    "lyricsEditor.open"(open) {
+      if (open) this.enterLyrics();
+      else this.leaveLyrics();
+    },
+    "lyricsEditor.byWords"() {
+      this.zoomToLyrics();
+      const line = projectStore.getLyricsTracks()[this.lyricsEditor.trackIndex]?.lines[this.lyricsEditor.lineIndex];
+      this.$nextTick(() => this.revealTime(isLineTimed(line) && !this.playing ? lineStartTime(line) : songPlayer.currentTime()));
+    },
+    lyricsVocalTrack(track) {
+      if (track > -1 && this.beforeLyrics) this.showVocalTrack(track);
     },
     // A part is gone (deleted, another song opened): the picked preset blocks are known by the part's number, which is
     // another part's now.
@@ -680,10 +739,7 @@ export default /** @type {any} */ (defineComponent({
       this.rerenderInstrument();
     },
     volAudio(value) {
-      const audioEl = getAudioElement();
-      if (audioEl) {
-        audioEl.volume = value;
-      }
+      songPlayer.setVolume(value);
     },
     volInstrument(value) {
       this.piano.setVolume(value);
@@ -718,10 +774,6 @@ export default /** @type {any} */ (defineComponent({
       this.scheduleZoomRedraw();
     },
     playPause() {
-      const peaks = getWaveform();
-      if (!peaks) {
-        return;
-      }
       if (isPlaying()) {
         this.stop();
       } else {
@@ -733,57 +785,45 @@ export default /** @type {any} */ (defineComponent({
       if (!peaks) {
         return;
       }
-      this.metronome.updateAndSetStartTime(peaks.player.getCurrentTime());
+      this.piano.updateNotes();
+      this.metronome.refreshBeats();
+      this.piano.prepare(peaks.player.getCurrentTime());
       peaks.player.play();
       this.playing = true;
       this.initWatchLoop();
     },
     stop() {
-      const peaks = getWaveform();
-      if (!peaks) {
-        return;
-      }
       this.removeWatchLoop();
-      peaks.player.pause();
+      songPlayer.pause();
+      // Another track's waveform is on its way: it comes up paused here
+      if (this.pendingPlace) Object.assign(this.pendingPlace, { playing: false, time: songPlayer.currentTime() });
       this.playing = false;
     },
     initWatchLoop: function () {
       this.removeWatchLoop();
-      const peaks = getWaveform();
-      if (!peaks) {
+      if (!getWaveform()) {
         return;
       }
-      this.piano.updateAndSetStartTime(peaks.player.getCurrentTime());
-      this.metronome.updateAndSetStartTime(peaks.player.getCurrentTime());
-      // Notes and clicks are scheduled up to 150 ms ahead: a pause or a seek from anywhere (waveform
-      // click, the lyrics dialog) silences what is already scheduled.
-      const audio = getAudioElement();
+      // Notes and clicks are scheduled ahead: a pause or a seek from anywhere (waveform click, the lyrics panel)
+      // silences what is already scheduled.
       const silenceScheduled = () => this.silenceScheduled();
-      if (audio) {
-        audio.addEventListener("pause", silenceScheduled);
-        audio.addEventListener("seeking", silenceScheduled);
-        this.detachAudioListeners = () => {
-          audio.removeEventListener("pause", silenceScheduled);
-          audio.removeEventListener("seeking", silenceScheduled);
-        };
-      }
-      const loop = setInterval(() => {
-        const currentPeaks = getWaveform();
-        if (!currentPeaks) {
+      const removals = [songPlayer.on("pause", silenceScheduled), songPlayer.on("seeking", silenceScheduled)];
+      this.detachAudioListeners = () => removals.forEach((remove) => remove());
+      const step = () => {
+        // Between two tracks' waveforms the song sounds on, and so do its clicks and notes
+        if (!getWaveform() && !isPlaying()) {
           this.removeWatchLoop();
           return;
         }
-        this.playTime = currentPeaks.player.getCurrentTime();
+        this.metronome.tick();
+        this.piano.tick();
+        this.playTime = songPlayer.currentTime();
         this.playing = isPlaying();
-        if (this.playing) {
-          const time = currentPeaks.player.getCurrentTime();
-          const rate = getAudioElement()?.playbackRate || 1;
-          this.piano.currentPlaying(time, rate);
-          this.metronome.currentPlaying(time, rate);
-        }
         this.updateCursorPosition();
-      }, 30);
-      projectStore.setWatchLoopComponent(loop);
+      };
+      projectStore.setWatchLoopComponent(setInterval(step, 30));
+      // The first notes at once: the song starts in a moment
+      step();
     },
     removeWatchLoop: function () {
       if (this.detachAudioListeners) {
@@ -799,13 +839,12 @@ export default /** @type {any} */ (defineComponent({
       projectStore.setWatchLoopComponent(null);
     },
     silenceScheduled() {
-      const time = getWaveform()?.player.getCurrentTime() ?? 0;
-      this.piano.stop(time);
-      this.metronome.stop(time);
+      this.piano.silence();
+      this.metronome.silence();
     },
     /** @returns {void} */
     updateCursorPosition: function () {
-      let position = this.piano.getCursorPosition();
+      let position = this.piano.getCursorPosition(songPlayer.currentTime());
       if(position) {
         // Sheet v2: the cursor comes from sheet{i}.json by score time (docs/architecture/sheet-render.md)
         const beat = this.sheetLayoutBeats
@@ -944,7 +983,6 @@ export default /** @type {any} */ (defineComponent({
       instruments.forEach((instrument, index) => {
         if (instrument.presets?.length) projectStore.setInstrumentPresets(index, mapPresetTimes(instrument.presets, move));
       });
-      this.initWatchLoop();
     },
     moveBeats(LeftBorder, RightBorder, oldStart, newStart) {
       const beats = projectStore.getBeats();
@@ -983,13 +1021,7 @@ export default /** @type {any} */ (defineComponent({
       }
 
       this.sheetRenderKey++;
-      const peaks = getWaveform();
-      if (peaks) {
-        this.piano.updateAndSetStartTime(peaks.player.getCurrentTime());
-      } else {
-        this.piano.updateNotes();
-        this.piano.updateAndSetStartTime(0);
-      }
+      this.piano.updateNotes();
       this.updateCursorPosition();
     },
     rerenderFull(){
@@ -1002,10 +1034,12 @@ export default /** @type {any} */ (defineComponent({
       // previous one still loads takes that one's place.
       const place = audioFile instanceof Blob ? this.currentPlace() || this.pendingPlace : null;
       this.pendingPlace = place;
+      // Several switches before the next frame: only the last one is built, from its own place
+      const turn = this.waveformTurn = (this.waveformTurn || 0) + 1;
 
       this.hasWaveform = false;
-      this.playing = false;
       if (!(audioFile instanceof Blob)) {
+        this.playing = false;
         destroyWaveform();
         this.waveformInitializing = false;
         this.clearCanvasOverlay();
@@ -1017,10 +1051,10 @@ export default /** @type {any} */ (defineComponent({
       this.$nextTick(() => {
         // One frame so scrollbar container has layout width (Peaks requires non-zero width)
         requestAnimationFrame(() => {
+          if (turn !== this.waveformTurn) return;
           createWaveform({
             containerEl: this.$refs.zoomviewContainer,
             scrollbarEl: this.$refs.waveformScrollbarContainer,
-            audioElement: this.$refs.audioElement,
             audioFile,
             volume: this.volAudio,
             zoomValue: this.zoom,
@@ -1034,13 +1068,15 @@ export default /** @type {any} */ (defineComponent({
               this.pendingPlace = null;
               this.duration = getWaveform()?.player.getDuration() || 0;
               this.playTime = getWaveform()?.player.getCurrentTime() || 0;
+              this.zoomToLyrics();
               this.setupCanvasOverlay();
               this.updateLaneWindow();
               this.rerenderInstrument();
               this.initWatchLoop();
               // The other tracks' waveforms, so switching to them shows at once.
               prefetchWaveforms(projectStore.getAudios().map((audio) => audio?.file));
-              if (place?.playing) {
+              // Else it has sounded on under the loading waveform, or was paused meanwhile
+              if (place?.playing && !isPlaying()) {
                 this.play();
               }
             },
@@ -1073,7 +1109,8 @@ export default /** @type {any} */ (defineComponent({
       }
       const duration = peaks.player.getDuration() || 0;
       const time = Math.min(place.time, duration);
-      if (time > 0) {
+      // While it plays, the song has gone on under the new waveform
+      if (time > 0 && !isPlaying()) {
         peaks.player.seek(time);
       }
       const view = peaks.views.getView("zoomview");
@@ -1408,8 +1445,8 @@ export default /** @type {any} */ (defineComponent({
     },
     /** A click on a lane makes its track or part the active one. */
     /**
-     * A click only picks (owner, 2026-10-29): a picked part stays picked (sync needs one). Lyrics have
-     * nothing to pick, so a click opens them.
+     * A click only picks: a picked part stays picked (sync needs one). A click on lyrics opens
+     * their panel.
      */
     selectLane(row) {
       if (row.active) return;
@@ -1418,8 +1455,77 @@ export default /** @type {any} */ (defineComponent({
       } else if (row.kind === "part") {
         projectStore.setActiveInstrumentId(row.index);
       } else if (row.kind === "lyrics") {
-        this.$emit("edit-lyrics");
+        this.$emit("edit-lyrics", row.index);
       }
+    },
+    playheadTime() {
+      return this.playTime;
+    },
+    /**
+     * The lyrics panel opened: the click and the part fall silent, the singing's own track is heard and shown, close
+     * enough to see single lines. leaveLyrics puts back what the user did not change meanwhile.
+     */
+    enterLyrics() {
+      const { volInstrument, volMetronome, zoom } = this;
+      this.clearPicks();
+      this.volInstrument = 0;
+      this.volMetronome = 0;
+      this.beforeLyrics = { volInstrument, volMetronome, zoom, zoomSet: null, audio: this.selectedAudio, audioSet: -1 };
+      this.zoomToLyrics();
+      // Without a vocal track any will do: with none picked there is nothing to hear.
+      const track = this.lyricsVocalTrack > -1 ? this.lyricsVocalTrack : Math.max(0, this.selectedAudio);
+      if (track < projectStore.getAudioCount()) this.showVocalTrack(track);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    /** Once the song's length is known, and again between lines and words; a zoom of the user's own stays. */
+    zoomToLyrics() {
+      const before = this.beforeLyrics;
+      // Peaks rounds the window a little, so the slider may stand a touch off.
+      if (!before || !(this.duration > 0) || (before.zoomSet !== null && Math.abs(this.zoom - before.zoomSet) >= 1)) return;
+      const most = this.lyricsEditor.byWords ? LYRIC_WORDS_VIEW_SECONDS : LYRICS_VIEW_SECONDS;
+      const seconds = Math.min(most, visibleSecondsFromSlider(before.zoom, this.duration));
+      const zoom = sliderFromVisibleSeconds(seconds, this.duration);
+      if (Math.abs(zoom - this.zoom) >= 1) {
+        this.zoom = zoom;
+        // At once: another track's waveform takes the place of this one with its view.
+        this.applyPeaksZoomFromSlider();
+      }
+      before.zoomSet = this.zoom;
+    },
+    leaveLyrics() {
+      const before = this.beforeLyrics;
+      this.beforeLyrics = null;
+      if (!before) return;
+      if (this.volInstrument === 0) this.volInstrument = before.volInstrument;
+      if (this.volMetronome === 0) this.volMetronome = before.volMetronome;
+      // Peaks rounds the window a little, so the slider may stand a touch off.
+      if (before.zoomSet !== null && Math.abs(this.zoom - before.zoomSet) < 1) this.zoom = before.zoom;
+      if (before.audioSet > -1 && this.selectedAudio === before.audioSet && before.audio > -1 && before.audio < projectStore.getAudioCount()) {
+        projectStore.setActiveAudioId(before.audio);
+      }
+    },
+    showVocalTrack(track) {
+      if (track === this.selectedAudio) return;
+      this.beforeLyrics.audioSet = track;
+      projectStore.setActiveAudioId(track);
+    },
+    /** A click on a line in the lane: the panel opens with it, or picks it. */
+    pickLyricLine(track, line) {
+      openLyrics(track, line);
+    },
+    changeLyricLine({ index, start, end }) {
+      editLyrics((track) => setLineTiming(track, index, start, end));
+      Object.assign(this.lyricsEditor, { lineIndex: index, lastTimed: -1 });
+    },
+    /** The border between two words of the picked line was dragged. */
+    moveLyricWord({ index, syllable, time }) {
+      editLyrics((track) => moveSyllableStart(track, index, syllable, time));
+      this.lyricsEditor.lastTimed = -1;
+    },
+    /** A click beside the lines: the playhead goes there; with the panel closed (or on another track) it opens. */
+    lyricsGapClick(track, time) {
+      if (this.lyricsEditor.open && this.lyricsEditor.trackIndex === track) this.seekTo(time);
+      else openLyrics(track);
     },
     /** Double click: the lane's settings, like its pencil (lyrics already open on a click). */
     openLane(row) {
@@ -1537,7 +1643,7 @@ export default /** @type {any} */ (defineComponent({
         return;
       }
       if (event.code === "Space") {
-        if (!this.hasWaveform) return;
+        if (!this.hasWaveform && !this.playing) return;
         event.preventDefault();
         this.playPause();
       } else if ((event.code === "Delete" || event.code === "Backspace") && this.pickedPresetBlocks.length) {
@@ -1692,10 +1798,20 @@ export default /** @type {any} */ (defineComponent({
       const added = after.length - before.length;
       this.showNotice(added ? this.$t("presetLane.atSectionsDone", { count: added }, added) : this.$t("presetLane.atSectionsNone"));
     },
-    /** Click in a light lane's gap: the playhead goes there. */
+    /** The playhead goes there (a click in a lane's gap, the lyrics panel). */
     seekTo(time) {
       const peaks = getWaveform();
-      if (peaks) peaks.player.seek(Math.min(time, peaks.player.getDuration() || time));
+      if (!peaks) return;
+      const to = Math.min(time, peaks.player.getDuration() || time);
+      peaks.player.seek(to);
+      this.revealTime(to);
+    },
+    /** Scrolls the waveform and the lanes to a time that is out of the window on screen. */
+    revealTime(time) {
+      const view = getWaveform()?.views.getView("zoomview");
+      if (!view) return;
+      const [from, to] = [view.getStartTime(), view.getEndTime()];
+      if (time < from || time > to) view.setStartTime(Math.max(0, time - (to - from) * 0.15));
     },
     /** Header -> Lights, checklist -> Lights: the LIGHTS lanes come into view. */
     revealLights() {
@@ -1717,23 +1833,18 @@ export default /** @type {any} */ (defineComponent({
       this.refreshSheetDisplay();
     }
     window.addEventListener("keydown", this.onKeyDown);
-    // The time and the play button follow the media element itself: a seek while paused, a pause from
-    // the lyrics dialog.
-    const audio = this.$refs.audioElement;
-    if (audio) {
-      const syncTime = () => {
-        this.playTime = audio.currentTime || 0;
-      };
-      const syncState = () => {
-        this.playing = !audio.paused;
-      };
-      ["timeupdate", "seeked", "loadedmetadata"].forEach((name) => audio.addEventListener(name, syncTime));
-      ["play", "pause", "ended"].forEach((name) => audio.addEventListener(name, syncState));
-      this.detachMediaListeners = () => {
-        ["timeupdate", "seeked", "loadedmetadata"].forEach((name) => audio.removeEventListener(name, syncTime));
-        ["play", "pause", "ended"].forEach((name) => audio.removeEventListener(name, syncState));
-      };
-    }
+    // The time and the play button follow the player itself: a seek while paused, a pause from the lyrics panel.
+    const syncTime = () => {
+      this.playTime = songPlayer.currentTime();
+    };
+    const syncState = () => {
+      this.playing = songPlayer.isPlaying();
+    };
+    const removals = [
+      ...["timeupdate", "seeked", "canplay"].map((name) => songPlayer.on(name, syncTime)),
+      ...["play", "pause", "ended"].map((name) => songPlayer.on(name, syncState)),
+    ];
+    this.detachMediaListeners = () => removals.forEach((remove) => remove());
   },
   beforeUnmount() {
     window.removeEventListener("keydown", this.onKeyDown);
@@ -1899,6 +2010,14 @@ export default /** @type {any} */ (defineComponent({
 .lane__head.lane--lyrics,
 .lane__body.lane--lyrics {
   height: 36px;
+}
+/* Being timed: taller, room to drag the lines */
+.lane__head.lane--lyrics.is-active,
+.lane__body.lane--lyrics.is-active {
+  height: 48px;
+}
+.lane__body.lane--lyrics.is-active {
+  cursor: default;
 }
 /* A part's preset lane sits under it, indented, in its colour (docs/flows/preset-lanes.md) */
 .lane__head.lane--presets,

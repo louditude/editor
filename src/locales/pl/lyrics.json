@@ -11,17 +11,22 @@
       "button": "Napisz tekst",
       "menuItem": "Napisz lub wklej tekst…",
       "title": "Napisz tekst",
-      "help": "Jeden wiersz to jeden wers na ekranie. Słowa wersu wypełniają się po kolei, gdy jest śpiewany.",
+      "help": "Jeden wiersz to jeden wers na ekranie.",
       "label": "Tekst",
       "add": "Dodaj tekst"
     },
     "tap": {
-      "start": "Ustaw czasy wersów",
-      "stop": "Zakończ ustawianie",
       "hold": "Trzymaj w trakcie śpiewu",
-      "help": "Odtwórz utwór i przytrzymuj Space (lub ten przycisk) tak długo, jak śpiewany jest każdy wers. Kliknij czas wersu, aby wrócić i powtórzyć od tego miejsca.",
+      "help": "Włącz utwór. Trzymaj spację (lub ten przycisk) od początku wersu do jego końca. Następny wers czeka na własne naciśnięcie. W grze taki wers podświetla się w całości.",
       "progress": "Wers {n} z {total}",
-      "scoreTrack": "Ten tekst podąża za punktami synchronizacji, więc czasów jego wersów nie można ustawić ręcznie."
+      "scoreTrack": "Ten tekst podąża za punktami synchronizacji, więc czasów jego wersów nie można ustawić ręcznie.",
+      "pickLine": "Wybierz wers z listy, aby nadać mu czas.",
+      "allTimed": "Wszystkie wersy mają czas.",
+      "byLines": "Wersami",
+      "byWords": "Słowami",
+      "press": "Naciskaj przy każdym słowie",
+      "helpWords": "Włącz utwór. Naciskaj spację (lub ten przycisk) na początku każdego słowa, a na ostatnim przytrzymaj ją do końca wersu. Następne słowo jest podkreślone.",
+      "allByWords": "Każde słowo ma swój czas."
     },
     "track": "Ścieżka",
     "trackItem": "{n}. {name}",
@@ -34,7 +39,6 @@
       "score": "Czas partytury (podąża za punktami synchronizacji)",
       "audio": "Czas nagrania (punkty synchronizacji go nie przesuwają)"
     },
-    "lineCount": "{n} wers | {n} wersy | {n} wersów",
     "syllableCount": "{n} sylaba | {n} sylaby | {n} sylab",
     "shiftSeconds": "Przesunięcie (s)",
     "shiftTrack": "Przesuń ścieżkę",
@@ -59,6 +63,38 @@
     "deleteTrackButton": "Usuń ścieżkę",
     "keepTrackButton": "Zostaw ścieżkę",
     "scoreTimingButton": "Usuń punkty synchronizacji",
-    "keepSyncPointsButton": "Nie dodawaj tekstu"
+    "keepSyncPointsButton": "Nie dodawaj tekstu",
+    "timedCount": "{count} wersów z czasem",
+    "undo": "Cofnij (Ctrl+Z)",
+    "back": "{n} s wstecz",
+    "forward": "{n} s naprzód",
+    "trackSettings": "Ustawienia ścieżki",
+    "laneHint": "Na ścieżce pod falą przeciągnij wers, aby go przesunąć, albo jego krawędź, aby zmienić początek lub koniec.",
+    "keys": {
+      "title": "Klawisze i mysz",
+      "space": "Spacja",
+      "hold": "trzymaj, gdy śpiewany jest wers",
+      "play": "odtwórz / pauza",
+      "seek": "{n} s wstecz / naprzód",
+      "pick": "wybierz inny wers",
+      "takeBack": "usuń czas ostatniego wersu",
+      "word": "naciskać przy każdym słowie, ostatnie przytrzymać",
+      "again": "wrócić i powtórzyć wers"
+    },
+    "line": {
+      "goTo": "Przejdź do tego wersu",
+      "untimed": "Jeszcze bez czasu: gra nie pokazuje tego wersu",
+      "playFrom": "Odtwórz stąd",
+      "startHere": "Zacznij tutaj",
+      "startHereHint": "Wybrany wers zacznie się w miejscu kursora, jego długość się nie zmieni",
+      "startAllHere": "Zacznij tutaj z resztą",
+      "startAllHereHint": "Wybrany wers zacznie się w miejscu kursora, a wszystkie późniejsze przesuną się razem z nim",
+      "edit": "Edytuj tekst",
+      "clear": "Usuń czas",
+      "byWords": "Z czasem słów"
+    },
+    "speed": "Tempo. Wolniej znaczy też niżej.",
+    "wordTimedCount": "{count} wersów z czasem słów",
+    "laneHintWords": "Przeciągnij granicę między dwoma słowami wybranego wersu, aby przesunąć początek drugiego."
   }
 }

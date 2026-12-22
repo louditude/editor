@@ -11,17 +11,22 @@
       "button": "Écrire les paroles",
       "menuItem": "Écrire ou coller le texte…",
       "title": "Écrire les paroles",
-      "help": "Une rangée correspond à une ligne à l'écran. Les mots d'une ligne se remplissent l'un après l'autre pendant qu'elle est chantée.",
+      "help": "Une rangée est une ligne à l'écran.",
       "label": "Paroles",
       "add": "Ajouter les paroles"
     },
     "tap": {
-      "start": "Caler les lignes",
-      "stop": "Arrêter",
       "hold": "Maintenez pendant le chant",
-      "help": "Lancez la chanson et maintenez Espace (ou ce bouton) tant que chaque ligne est chantée. Cliquez sur le temps d'une ligne pour revenir et refaire à partir de là.",
+      "help": "Lancez la chanson. Maintenez Espace (ou ce bouton) du début de la ligne jusqu'à sa fin. La ligne suivante attend ensuite son propre appui. Dans le jeu, une telle ligne s'allume en entier.",
       "progress": "Ligne {n} sur {total}",
-      "scoreTrack": "Ces paroles suivent les points de synchro : leurs lignes ne peuvent pas être calées à la main."
+      "scoreTrack": "Ces paroles suivent les points de synchro : leurs lignes ne peuvent pas être calées à la main.",
+      "pickLine": "Choisissez une ligne dans la liste pour la caler.",
+      "allTimed": "Toutes les lignes sont calées.",
+      "byLines": "Par lignes",
+      "byWords": "Par mots",
+      "press": "Appuyez à chaque mot",
+      "helpWords": "Lancez la chanson. Appuyez sur Espace (ou ce bouton) au début de chaque mot et maintenez sur le dernier jusqu'à la fin de la ligne. Le mot suivant est souligné.",
+      "allByWords": "Chaque mot est calé."
     },
     "track": "Piste",
     "trackItem": "{n}. {name}",
@@ -34,7 +39,6 @@
       "score": "Temps de la partition (suit les points de synchro)",
       "audio": "Temps de l’audio (les points de synchro ne le déplacent pas)"
     },
-    "lineCount": "{n} ligne | {n} lignes",
     "syllableCount": "{n} syllabe | {n} syllabes",
     "shiftSeconds": "Décalage (s)",
     "shiftTrack": "Décaler la piste",
@@ -59,6 +63,38 @@
     "deleteTrackButton": "Supprimer la piste",
     "keepTrackButton": "Garder la piste",
     "scoreTimingButton": "Supprimer les points de synchro",
-    "keepSyncPointsButton": "Ne pas ajouter les paroles"
+    "keepSyncPointsButton": "Ne pas ajouter les paroles",
+    "timedCount": "{count} lignes calées",
+    "undo": "Annuler (Ctrl+Z)",
+    "back": "Reculer de {n} s",
+    "forward": "Avancer de {n} s",
+    "trackSettings": "Réglages de la piste",
+    "laneHint": "Sur la piste sous la forme d'onde, faites glisser une ligne pour la déplacer, ou son bord pour changer son début ou sa fin.",
+    "keys": {
+      "title": "Touches et souris",
+      "space": "Espace",
+      "hold": "maintenir tant que la ligne est chantée",
+      "play": "lecture / pause",
+      "seek": "{n} s en arrière / en avant",
+      "pick": "choisir une autre ligne",
+      "takeBack": "effacer le temps de la dernière ligne",
+      "word": "appuyer à chaque mot, maintenir le dernier",
+      "again": "revenir et refaire la ligne"
+    },
+    "line": {
+      "goTo": "Aller à cette ligne",
+      "untimed": "Pas encore de temps : le jeu n'affiche pas cette ligne",
+      "playFrom": "Lire à partir d'ici",
+      "startHere": "Commencer ici",
+      "startHereHint": "La ligne choisie commence à la tête de lecture, sa durée ne change pas",
+      "startAllHere": "Commencer ici avec la suite",
+      "startAllHereHint": "La ligne choisie commence à la tête de lecture et toutes les lignes suivantes se décalent avec elle",
+      "edit": "Modifier le texte",
+      "clear": "Effacer le temps",
+      "byWords": "Calée par mots"
+    },
+    "speed": "Vitesse. Plus lent, le son est aussi plus grave.",
+    "wordTimedCount": "{count} lignes calées par mots",
+    "laneHintWords": "Faites glisser la limite entre deux mots de la ligne choisie pour déplacer le début du second."
   }
 }

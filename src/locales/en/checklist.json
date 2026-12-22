@@ -16,7 +16,7 @@
         "title": "Audio",
         "hint": {
           "stems": "Your tracks, one per instrument. Add, rename or remove them in the lanes on the left.",
-          "split": "The whole song in one file. The editor splits it into instruments once the notes are in time (a later step).",
+          "split": "The whole song in one file. The next step splits it into instruments.",
           "single": "The whole song in one file. In the game the original part plays together with yours."
         },
         "action": "Add audio track"
@@ -43,11 +43,17 @@
       },
       "split": {
         "title": "Split into instruments",
-        "hint": "The editor separates the drums, bass, vocals, guitars and keys, so the game can mute the part you play. It tells the guitars apart by their notes: sync the notes first.",
+        "hint": "The editor separates the drums, bass, vocals, guitars and keys, so the game can mute the part you play. It takes a few minutes.",
         "hintDone": "The song is split into instruments. Each part plays over its own track.",
         "hintAgain": "You changed the sync after the split. Split again so the guitar tracks follow the notes.",
         "action": "Split",
         "actionAgain": "Split again"
+      },
+      "guitars": {
+        "title": "Split the guitars",
+        "hint": "All your guitar parts play over one Guitar track. The editor can give each part a track of its own by its notes: put the notes on the beat first.",
+        "hintDone": "Each guitar part plays over its own track.",
+        "action": "Split guitars"
       },
       "cover": {
         "title": "Cover and preview",

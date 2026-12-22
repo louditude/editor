@@ -141,7 +141,9 @@ export function createSheetSettings(engine, musicFontFamily) {
   res.barSeparatorColor = ink;
   res.barNumberColor = ink;
   res.mainGlyphColor = ink;
-  res.secondaryGlyphColor = new at.model.Color(255, 255, 255, 110);
+  // alphaTab draws voice 2 and up in this colour. Every note on the sheet is played, so every voice gets the full ink:
+  // a dimmed voice read as notes to leave out (a Guitar Pro piano with its whole left hand in voice 2 came out grey).
+  res.secondaryGlyphColor = ink;
   res.scoreInfoColor = ink;
   return settings;
 }

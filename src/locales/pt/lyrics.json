@@ -11,17 +11,22 @@
       "button": "Escreva letras",
       "menuItem": "Escreva ou cole o texto…",
       "title": "Escreva letras",
-      "help": "Uma linha é uma linha na tela. As palavras de uma linha são preenchidas uma após a outra enquanto ela é cantada.",
+      "help": "Cada fileira é uma linha na tela.",
       "label": "Letras",
       "add": "Adicionar letras"
     },
     "tap": {
-      "start": "Cronometre as linhas",
-      "stop": "Pare de cronometrar",
       "hold": "Segure enquanto canta",
-      "help": "Toque a música e segure Space (ou este botão) enquanto cada linha for cantada. Clique no tempo de uma linha para voltar e refazer a partir daí.",
+      "help": "Reproduza a música. Segure Espaço (ou este botão) do início da linha até o fim dela. A próxima linha espera o próprio toque. No jogo, uma linha assim acende inteira.",
       "progress": "Linha {n} de {total}",
-      "scoreTrack": "Essas letras seguem os pontos de sincronização, portanto suas falas não podem ser cronometradas manualmente."
+      "scoreTrack": "Essas letras seguem os pontos de sincronização, portanto suas falas não podem ser cronometradas manualmente.",
+      "pickLine": "Escolha uma linha da lista para dar um tempo a ela.",
+      "allTimed": "Todas as linhas têm um tempo.",
+      "byLines": "Por linhas",
+      "byWords": "Por palavras",
+      "press": "Pressione em cada palavra",
+      "helpWords": "Reproduza a música. Pressione Espaço (ou este botão) no início de cada palavra e segure na última até a linha terminar. A próxima palavra está sublinhada.",
+      "allByWords": "Cada palavra tem seu tempo."
     },
     "track": "Faixa",
     "trackItem": "{n}. {name}",
@@ -34,10 +39,9 @@
       "score": "Tempo de partitura (segue os pontos de sincronização)",
       "audio": "Tempo de áudio (os pontos de sincronização não o movem)"
     },
-    "lineCount": "Linha {n} | Linhas {n}",
-    "syllableCount": "Sílaba {n} | Sílabas {n}",
-    "shiftSeconds": "Shift(s)",
-    "shiftTrack": "Trilha Shift",
+    "syllableCount": "{n} sílaba | {n} sílabas",
+    "shiftSeconds": "Deslocar (s)",
+    "shiftTrack": "Deslocar faixa",
     "deleteTrack": "Excluir faixa",
     "playPause": "Reproduzir/pausar",
     "syntaxHelp": "As sílabas são separadas por espaços. Um {dash} final une uma sílaba à próxima ({example} é lido como “{joined}”). Um {slash} independente divide a linha. Alterar a contagem de sílabas distribui o tempo da linha uniformemente.",
@@ -59,6 +63,38 @@
     "deleteTrackButton": "Excluir faixa",
     "keepTrackButton": "Acompanhe",
     "scoreTimingButton": "Remover pontos de sincronização",
-    "keepSyncPointsButton": "Não adicione letras"
+    "keepSyncPointsButton": "Não adicione letras",
+    "timedCount": "{count} linhas com tempo",
+    "undo": "Desfazer (Ctrl+Z)",
+    "back": "Voltar {n} s",
+    "forward": "Avançar {n} s",
+    "trackSettings": "Configurações da faixa",
+    "laneHint": "Na faixa abaixo da forma de onda, arraste uma linha para movê-la ou a borda para mudar quando ela começa ou termina.",
+    "keys": {
+      "title": "Teclas e mouse",
+      "space": "Espaço",
+      "hold": "segure enquanto a linha é cantada",
+      "play": "reproduzir / pausar",
+      "seek": "{n} s para trás / para a frente",
+      "pick": "escolher outra linha",
+      "takeBack": "apagar o tempo da última linha",
+      "word": "pressionar em cada palavra, segurar a última",
+      "again": "voltar e refazer a linha"
+    },
+    "line": {
+      "goTo": "Ir para esta linha",
+      "untimed": "Ainda sem tempo: o jogo não mostra esta linha",
+      "playFrom": "Tocar daqui",
+      "startHere": "Começar aqui",
+      "startHereHint": "A linha escolhida começa no cursor e mantém a duração",
+      "startAllHere": "Começar aqui com o resto",
+      "startAllHereHint": "A linha escolhida começa no cursor e todas as linhas seguintes se movem junto",
+      "edit": "Editar o texto",
+      "clear": "Tirar o tempo",
+      "byWords": "Com tempo por palavra"
+    },
+    "speed": "Velocidade. Mais devagar também soa mais grave.",
+    "wordTimedCount": "{count} linhas com tempo por palavra",
+    "laneHintWords": "Arraste a divisa entre duas palavras da linha escolhida para mover o início da segunda."
   }
 }

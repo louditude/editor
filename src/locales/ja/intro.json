@@ -15,6 +15,8 @@
     },
     "dropHint": "または、.sngzip ファイルを任意の場所にドロップします",
     "dropOverlay": ".sngzip ファイルをドロップします",
-    "licences": "サードパーティライセンス"
+    "licences": "サードパーティライセンス",
+    "github": "GitHub のソースコード",
+    "fullVersion": "PC・Mac 用の無料フルバージョン"
   }
 }

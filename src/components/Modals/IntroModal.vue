@@ -48,6 +48,17 @@
           <v-icon icon="mdi-tray-arrow-down" size="18"></v-icon>
           {{ $t("intro.dropHint") }}
         </div>
+        <!-- The source on GitHub; the Light (web) editor also points to the free Full download (owner 2026-12-21) -->
+        <div class="intro__links">
+          <a class="intro__link" :href="sourceUrl" target="_blank" rel="noopener">
+            <v-icon icon="mdi-github" size="18"></v-icon>
+            {{ $t("intro.github") }}
+          </a>
+          <a v-if="isLight" class="intro__link intro__link--full" :href="fullEditorUrl" target="_blank" rel="noopener">
+            <v-icon icon="mdi-download" size="18"></v-icon>
+            {{ $t("intro.fullVersion") }}
+          </a>
+        </div>
         <a class="intro__licences" :href="noticesUrl" target="_blank" rel="noopener">{{ $t("intro.licences") }}</a>
       </div>
 
@@ -62,7 +73,8 @@
 <script>
 import LanguageMenu from "@/components/LanguageMenu.vue";
 import iconUrl from "@/assets/louditude-icon.png";
-import { EDITION_NAME, PRODUCT_NAME } from "@/platform/edition";
+import { EDITION_NAME, PRODUCT_NAME, SOURCE_CODE_URL, isLightEdition } from "@/platform/edition";
+import { FULL_EDITOR_URL } from "@/platform/fullVersionGate";
 
 export default {
   components: { LanguageMenu },
@@ -78,6 +90,9 @@ export default {
       iconUrl,
       productName: PRODUCT_NAME,
       editionName: EDITION_NAME,
+      isLight: isLightEdition(),
+      sourceUrl: SOURCE_CODE_URL,
+      fullEditorUrl: FULL_EDITOR_URL,
       isVisible: this.visible,
       dragging: false,
     };
@@ -254,9 +269,34 @@ export default {
   font-size: 14px;
   color: var(--lt-text-faint);
 }
+.intro__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+  margin-top: 18px;
+}
+.intro__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--lt-text-dim);
+  text-decoration: none;
+  transition: color var(--lt-fast) var(--lt-ease);
+}
+.intro__link:hover,
+.intro__link:focus-visible {
+  color: var(--lt-text);
+  text-decoration: underline;
+}
+.intro__link--full {
+  color: var(--lt-text);
+  font-weight: 700;
+}
 .intro__licences {
   display: block;
-  margin-top: 12px;
+  margin-top: 14px;
   text-align: center;
   font-size: 13px;
   color: var(--lt-text-faint);
