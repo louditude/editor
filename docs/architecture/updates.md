@@ -22,7 +22,7 @@ related:
   - architecture/stem-engine.md
   - getting-started.md
   - testing/test-scripts.md
-last_verified: 2026-12-22 @ d359bda (+ uncommitted: the download page in the look of louditude.com); before: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ 3d76227 (+ uncommitted: the name Song Editor); before: 2026-12-20 @ 2db74d5 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ 58d59ea (+ uncommitted: no copy on Bunny); before: 2026-12-20 @ a5e3770 (1.0.0 live on dl.louditude.com); before: 2026-12-19 @ af9670c (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 2fa9895 (0.5.0)
+last_verified: 2026-12-23 @ 2160783 (notes of several lines); before: 2026-12-22 @ d359bda (+ uncommitted: the download page in the look of louditude.com); before: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ 3d76227 (+ uncommitted: the name Song Editor); before: 2026-12-20 @ 2db74d5 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ 58d59ea (+ uncommitted: no copy on Bunny); before: 2026-12-20 @ a5e3770 (1.0.0 live on dl.louditude.com); before: 2026-12-19 @ af9670c (+ uncommitted: the Full host on dl.louditude.com); before: 2026-12-19 @ 2fa9895 (0.5.0)
 ---
 
 # Desktop Updates & Publishing
@@ -122,7 +122,7 @@ Light: `https://editor.louditude.com` = `/var/www/louditude/editor` on the VPS, 
 
 `npm run publish:editor -- --light-only --notes "What changed"`: the Light web editor alone. Clean tree, next patch version (`--version`, `--minor` work), lint and the `test:stem-apply` / `test:project-clear` / `test:lyrics` tests, `build:light --dest .pack/light`, `assertClean` (no archive key and no Rocksmith / Songsterr / PSARC anywhere, `scripts/check-bundle.mjs`), commit "Editor X (Light only): notes" + tag `editor-vX` (not pushed), one tar with `light/` → `sudo install-editor.sh light X`, which swaps `editor` ↔ `editor.prev`; then the version check of the live `app.<hash>.js`. No pack, installers, Mac build or Discord post. Same owner approval as any publish.
 
-`npm run publish:editor -- --notes "What changed"` (agent runs it when the owner says to release the editor). Before it runs, the owner approves the Russian list of changes and the English notes (the game's `Docs/Workflows/Release.md`, owner 2026-11-16):
+`node scripts/publish-editor.mjs --notes "$(cat notes.txt)"` for notes of several lines (on Windows `npm run` cuts them after the first line, seen 2026-12-23), or `npm run publish:editor -- --notes "What changed"` (agent runs it when the owner says to release the editor). Before it runs, the owner approves the Russian list of changes and the English notes (the game's `Docs/Workflows/Release.md`, owner 2026-11-16):
 
 1. Preflight: notes free of banned words (§ Download page), `ssh louditude`, `ssh mac2019` (else "wake MacBook Pro 2019"), the WSL distro `lt-build` starts (unless `--no-linux`), signing key. Channel `full`: clean tree; version = next patch (`--minor`, `--version X.Y.Z`), newer than the one published on the host, or the same one when its tag is on `HEAD` (to finish a publish that stopped, or to replace a release nobody has yet, as 1.0.0 on 2026-12-20: installed editors take it by its newer serial).
 2. `npm version` (full), lint, `test:updater`, `test:editor-host`, `test:stem-apply`, `test:project-clear`, `test:lyrics`; a failure undoes the version bump.
