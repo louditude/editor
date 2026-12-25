@@ -5,7 +5,7 @@
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildImporter as build, readTexts, runBuild } from '../../tools/importer-kit/build.mjs';
+import { buildImporter as build, readTexts, runBuild } from '@louditude/importer-kit';
 
 const folder = path.dirname(fileURLToPath(import.meta.url));
 

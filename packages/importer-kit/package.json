@@ -15,7 +15,8 @@
     ".": "./index.mjs",
     "./pack": "./pack.mjs",
     "./format": "./format.mjs",
-    "./build": "./build.mjs"
+    "./build": "./build.mjs",
+    "./notices": "./notices.mjs"
   },
   "bin": {
     "louditude-pack": "bin/louditude-pack.mjs"
@@ -25,6 +26,7 @@
     "format.mjs",
     "pack.mjs",
     "build.mjs",
+    "notices.mjs",
     "bin/"
   ],
   "engines": {

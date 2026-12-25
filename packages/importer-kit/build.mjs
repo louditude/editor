@@ -3,11 +3,13 @@
  * Standalone — does not need the editor source tree.
  */
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import TerserPlugin from 'terser-webpack-plugin';
 import webpack from 'webpack';
 import { PACKAGE_EXTENSION, REPOSITORY_FILE } from './format.mjs';
+import { ThirdPartyNoticesPlugin } from './notices.mjs';
 import { makeKeyPair, packImporter } from './pack.mjs';
 
 /**
@@ -31,13 +33,26 @@ export function readTexts(folder) {
   return texts;
 }
 
-function bundle({ entry, outDir, filename, define }) {
+function alphaTabCoreAlias(entry) {
+  try {
+    const require = createRequire(pathToFileURL(entry));
+    const resolved = require.resolve('@coderline/alphatab');
+    const core = path.join(path.dirname(resolved), 'alphaTab.core.mjs');
+    if (fs.existsSync(core)) return { '@coderline/alphatab$': core };
+  } catch { /* alphaTab is optional */ }
+  return {};
+}
+
+function bundle({ entry, outDir, filename, define, others }) {
   const compiler = webpack({
     mode: 'production',
     target: 'webworker',
     entry,
     output: { path: outDir, filename },
-    resolve: { fallback: { crypto: false } },
+    resolve: {
+      fallback: { crypto: false },
+      alias: alphaTabCoreAlias(entry),
+    },
     module: {
       rules: [{ test: /\.js$/, resolve: { fullySpecified: false } }],
       parser: { javascript: { dynamicImportMode: 'eager' } },
@@ -47,6 +62,7 @@ function bundle({ entry, outDir, filename, define }) {
         ...Object.fromEntries(Object.entries(define).map(([name, value]) => [name, JSON.stringify(value)])),
         'import.meta.url': '""',
       }),
+      new ThirdPartyNoticesPlugin({ others }),
     ],
     optimization: { splitChunks: false, runtimeChunk: false, minimizer: [new TerserPlugin({ extractComments: false, terserOptions: { compress: { passes: 2 } } })] },
     performance: false,
@@ -55,8 +71,10 @@ function bundle({ entry, outDir, filename, define }) {
     compiler.close(() => {
       if (error || stats.hasErrors()) { reject(error ?? new Error(stats.toString('errors-only'))); return; }
       const scripts = Object.keys(stats.compilation.assets).filter((name) => /\.m?js$/.test(name));
-      if (scripts.length === 1) resolve();
-      else reject(new Error(`more than one script: ${scripts.join(', ')}`));
+      if (scripts.length !== 1) { reject(new Error(`expected one script, got: ${scripts.join(', ')}`)); return; }
+      const code = fs.readFileSync(path.join(outDir, scripts[0]), 'utf8');
+      if (/file:\/\/\//.test(code)) { reject(new Error('the bundle leaks a local path (file:///)')); return; }
+      resolve();
     });
   }));
 }
@@ -70,9 +88,11 @@ function bundle({ entry, outDir, filename, define }) {
  * @param {string[]} [params.updates] - https URLs for the update check (written into the manifest)
  * @param {string} [params.outDir] - where the package lands (default: .pack/ next to the folder)
  * @param {string} [params.privateKey] - PEM signing key; without one a throwaway key is used
+ * @param {Array<{ name: string, license: string, url: string, usage: string, text: () => string }>} [params.others] -
+ *   non-npm code bundled in the script, for the third-party notices
  * @returns {Promise<{ manifest: object, code: string, packageFile: string }>}
  */
-export async function buildImporter({ folder, define, updates = [], outDir, privateKey }) {
+export async function buildImporter({ folder, define, updates = [], outDir, privateKey, others = [] }) {
   const source = JSON.parse(fs.readFileSync(path.join(folder, 'manifest.json'), 'utf8'));
   source.updates = updates;
   const { main, ...manifest } = source;
@@ -82,7 +102,7 @@ export async function buildImporter({ folder, define, updates = [], outDir, priv
   } else {
     fs.mkdirSync(outDir, { recursive: true });
   }
-  await bundle({ entry: path.join(folder, main), outDir, filename: main, define: define({ release: Boolean(privateKey) }) });
+  await bundle({ entry: path.join(folder, main), outDir, filename: main, define: define({ release: Boolean(privateKey) }), others });
   for (const name of ['README.md', 'LICENSE'].filter((file) => fs.existsSync(path.join(folder, file)))) {
     fs.copyFileSync(path.join(folder, name), path.join(outDir, name));
   }

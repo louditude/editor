@@ -1,2 +1,2 @@
-export { QUARTER, writeBars, writeScore } from '../../importers/shared/notation.js';
-export { readMidi, clockOf, barsOf } from '../../importers/shared/midi.js';
+export { QUARTER, writeBars, writeScore } from './notation.mjs';
+export { readMidi, clockOf, barsOf } from './midi.mjs';

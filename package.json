@@ -70,7 +70,9 @@
     "vue-i18n": "^11.4.13",
     "vuetify": "^3.0.0-beta.0",
     "wasm-media-encoders": "^0.7.0",
-    "waveform-data": "^4.5.2"
+    "waveform-data": "^4.5.2",
+    "@louditude/importer-kit": "file:packages/importer-kit",
+    "@louditude/importer-utils": "file:packages/importer-utils"
   },
   "devDependencies": {
     "@babel/core": "^7.12.16",
