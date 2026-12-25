@@ -157,10 +157,11 @@ const ATTEMPTS = ['database', 'fetch', 'no-cors', 'xhr', 'socket', 'events', 'tr
 
 const problems = []
 async function main() {
-  const { makeKeyPair, packImporter } = await import(pathToFileURL(path.join(root, 'tools/importer-kit/pack.mjs')).href)
+  const { makeKeyPair, packImporter } = await import(pathToFileURL(path.join(root, 'tests/fixtures/pack.mjs')).href)
   const { privateKey } = makeKeyPair()
-  const { main: script, ...manifest } = JSON.parse(fs.readFileSync(path.join(root, 'importers/abc/manifest.json'), 'utf8'))
-  const abc = packImporter({ manifest, code: fs.readFileSync(path.join(root, 'importers/abc', script), 'utf8'), privateKey })
+  const abcDir = path.join(root, 'tests/fixtures/abc-example')
+  const { main: script, ...manifest } = JSON.parse(fs.readFileSync(path.join(abcDir, 'manifest.json'), 'utf8'))
+  const abc = packImporter({ manifest, code: fs.readFileSync(path.join(abcDir, script), 'utf8'), privateKey })
   const outside = await serve((request, response) => {
     leaks.push(request.url)
     response.setHeader('Access-Control-Allow-Origin', '*')
@@ -228,7 +229,7 @@ async function main() {
     }
     fs.writeFileSync(path.join(shots, `${name}.png`), (await window.webContents.capturePage()).toPNG())
   }
-  const tune = fs.readFileSync(path.join(root, 'importers/abc/example.abc'), 'utf8')
+  const tune = fs.readFileSync(path.join(abcDir, 'example.abc'), 'utf8')
 
   // A song nothing opens yet: the window says so.
   await waitFor('the start page', "return document.querySelector('.intro__cards')")

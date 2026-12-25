@@ -20,7 +20,6 @@ const SELF = new Set([
   'scripts/export-open-source.mjs',
   'scripts/landing-page.mjs',
   'importers/catalogue/build.mjs',
-  'tests/importer-feedpak.js',
   'docs/architecture/restructuring-plan.md',
 ]);
 

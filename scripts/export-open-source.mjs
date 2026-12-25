@@ -1,12 +1,11 @@
 /**
- * Writes the public copies into a folder: the editor (https://github.com/louditude/editor) or, with --example, the example
- * importer as a repository of its own. The repository here stays private: it also holds importers, their tools, the
- * release scripts and internal notes.
+ * Writes the public copy of the editor into a folder (https://github.com/louditude/editor).
+ * The repository here stays private: it also holds release scripts and internal notes.
  *
- *   node scripts/export-open-source.mjs <folder> [--example] [--dirty]
+ *   node scripts/export-open-source.mjs <folder> [--dirty]
  *
  * - Takes only what the app, its build and the public tests reach by imports (ROOTS, FILES), plus `open-source/editor/`
- *   (README, docs), which lies over it. The example is `EXAMPLE` plus `open-source/importer-example/`.
+ *   (README, docs), which lies over it.
  * - Takes internal references out of comments: task numbers, decisions, notes to us, pages of the private docs.
  * - Cuts package.json down to the scripts and packages the copy needs.
  * - Stops when a file still holds something the copy may not say (FORBIDDEN).
@@ -37,12 +36,12 @@ const ROOTS = [
 
 /** Copied without following anything. */
 const FILES = [
-  'demucs-sidecar/', 'third-party/', 'build/', 'importers/abc/', 'src/platform/types.js', 'src/assets/fonts/README.md', 'src/assets/fonts/Oswald-OFL.txt', 'src/assets/fonts/DelaGothicOne-OFL.txt',
+  'demucs-sidecar/', 'third-party/', 'build/', 'src/platform/types.js', 'src/assets/fonts/README.md', 'src/assets/fonts/Oswald-OFL.txt', 'src/assets/fonts/DelaGothicOne-OFL.txt',
   'tools/technique-test/all-techniques.gp', 'LICENSE', 'package.json', 'package-lock.json', 'jsconfig.json', '.env.full', '.gitattributes', '.eslintignore',
 ];
 
 /** Never in the copy, whatever imports it: everything that only releases use. */
-const PRIVATE = /^(importers\/(?!abc\/)|scripts\/(publish|editor-host|bunny|landing|check-bundle|export|server)|landing\/|docs\/(?!effects\.json$)|open-source\/|AGENTS\.md|CLAUDE\.md|demucs-sidecar\/demucs_sidecar\.egg-info\/)/;
+const PRIVATE = /^(importers\/|scripts\/(publish|editor-host|bunny|landing|check-bundle|export|server)|landing\/|docs\/(?!effects\.json$)|open-source\/|AGENTS\.md|CLAUDE\.md|demucs-sidecar\/demucs_sidecar\.egg-info\/)/;
 
 /** Only a list of changes of the font, its licence does not ask for it. */
 const SKIPPED = new Set(['public/font/Bravura-FONTLOG.txt']);
@@ -180,33 +179,6 @@ function publicPackage(text, files) {
   return `${JSON.stringify(manifest, null, 2)}\n`;
 }
 
-const GUIDE = 'https://github.com/louditude/editor/blob/main/docs/importers.md';
-const EXAMPLE_OVERLAY = 'open-source/importer-example/';
-/** Where each file of the example comes from, and what its new place changes in it. */
-const EXAMPLE = {
-  LICENSE: ['LICENSE'],
-  'manifest.json': ['importers/abc/manifest.json'],
-  'importer.js': ['importers/abc/importer.js'],
-  'example.abc': ['importers/abc/example.abc'],
-  'packageFormat.mjs': ['src/importers/packageFormat.js', ['(tests, tools/importer-kit)', '(pack.mjs)'], [' (src/i18n/errors.js)', '']],
-  'pack.mjs': ['tools/importer-kit/pack.mjs', [/tools\/importer-kit\/pack\.mjs/g, 'pack.mjs'], ["'../../src/importers/packageFormat.js'", "'./packageFormat.mjs'"]],
-  'test.cjs': ['tests/importer-abc.cjs', ['(importers/abc)', '(importer.js)'], ['tests/importer-abc.cjs', 'test.cjs'], [/\.\.\/importers\/abc\//g, '']],
-};
-
-function exampleFiles() {
-  const files = new Map();
-  for (const [name, [source, ...changes]] of Object.entries(EXAMPLE)) {
-    let text = read(source).replace(/\r\n/g, '\n');
-    for (const [from, to] of changes) {
-      if (text.replace(from, to) === text) throw new Error(`${source}: nothing to change for the example (${from})`);
-      text = text.replace(from, to);
-    }
-    files.set(name, COMMENTED.test(source) ? cleanComments(name, text).split('docs/importers.md').join(GUIDE) : text);
-  }
-  for (const file of under([EXAMPLE_OVERLAY])) files.set(file.slice(EXAMPLE_OVERLAY.length), read(file).replace(/\r\n/g, '\n'));
-  return files;
-}
-
 function editorFiles() {
   const start = under(ROOTS);
   for (const item of [...ROOTS, ...FILES]) if (!under([item]).length) throw new Error(`no such file: ${item}`);
@@ -267,18 +239,17 @@ async function write(files, out) {
 
 const [out, ...flags] = process.argv.slice(2);
 if (!out) {
-  console.error('Usage: node scripts/export-open-source.mjs <folder> [--example] [--dirty]');
+  console.error('Usage: node scripts/export-open-source.mjs <folder> [--dirty]');
   process.exit(2);
 }
 if (!flags.includes('--dirty') && git('status', '--porcelain').trim()) {
   console.error('export: uncommitted changes here (commit them, or --dirty for a trial)');
   process.exit(1);
 }
-const example = flags.includes('--example');
-const { count, problems } = await write(example ? exampleFiles() : editorFiles(), path.resolve(out));
+const { count, problems } = await write(editorFiles(), path.resolve(out));
 console.log(`export: ${count} files in ${path.resolve(out)}`);
 // The lock file without the packages the copy does not have.
-if (!example) execFileSync('npm', ['install', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: path.resolve(out), stdio: ['ignore', 'ignore', 'inherit'], shell: process.platform === 'win32' });
+execFileSync('npm', ['install', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: path.resolve(out), stdio: ['ignore', 'ignore', 'inherit'], shell: process.platform === 'win32' });
 if (problems.length) {
   console.error(`export: NOT to publish, ${problems.length} problem(s):\n  ${problems.join('\n  ')}`);
   process.exit(1);

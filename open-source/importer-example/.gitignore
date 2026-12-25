@@ -1,3 +1,0 @@
-.DS_Store
-# The signing key stays out of every repository
-*.pem
