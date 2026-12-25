@@ -39,7 +39,7 @@
       },
       "sync": {
         "title": "Notalar zamanında",
-        "hint": "Şarkıyı metronomla oynatın. Notaların kayıttan kaydığı bir vuruşta durdurun, {addSync} düğmesine basın ve yeşil işareti kayıtta duyulan vuruşun üzerine sürükleyin. İlk notadan başlayın, sonra notalar her yeniden kaydığında bir nokta daha ekleyin."
+        "hint": "Şarkıyı metronomla oynatın ve vuruşların kayıttan kaydığı yerde durdurun. Dalga formundaki bir vuruş çizgisini tutup kayıtta duyulan vuruşun üzerine sürükleyin ya da {addSync} düğmesine basın: imleçteki vuruşu işaretler, siz de yeşil bayrağı sürüklersiniz. İlk notadan başlayın, sonra notalar her yeniden kaydığında aynısını yapın."
       },
       "split": {
         "title": "Enstrümanlara ayırın",

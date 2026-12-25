@@ -21,7 +21,7 @@ This repo follows the **same conventions as the game repo's `Docs/CONVENTIONS.md
 - **`last_verified`** = `YYYY-MM-DD @ <short hash>` of **this** repo: `git -C music-editor rev-parse --short HEAD` (not the game repo hash).
 - Layout: `overview.md`, `getting-started.md`, `architecture/`, `formats/`, `flows/`, `integration/`, `testing/`, `reference/`. Page types map to the game templates: architecture = System, formats/integration/reference = Reference, flows/testing/getting-started = Workflow.
 - `formats/*` describe files **from the producer side**. Anything the game reads must also be reflected in `integration/game-contract.md` and stay consistent with the game repo's `Docs/Reference/*.md` and its parser (`Source/Louditude/Private/SongData/SongDataParser.cpp`).
-- `docs/effects.json` and `docs/rocksmith_effects_mapping.json` are code data, not docs. Moving them breaks imports.
+- `docs/effects.json` is code data, not docs. Moving it breaks imports.
 - Reference symbols, not line numbers. ≤ 400 lines per page. Callouts: `> [!GOTCHA]`, `> [!UNVERIFIED]`, `> [!PLANNED]`.
 
 ## Mandatory maintenance (every change)

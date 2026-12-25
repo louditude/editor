@@ -39,7 +39,7 @@
       },
       "sync": {
         "title": "Notas sobre a batida",
-        "hint": "Toque a música com o metrônomo. Pare em uma batida em que as notas se desviem da gravação, pressione {addSync} e arraste o marcador verde para a batida. Comece na primeira nota e adicione um ponto onde as notas se desviarem novamente."
+        "hint": "Toque a música com o metrônomo e pare onde as batidas se afastam da gravação. Pegue uma linha de batida na forma de onda e arraste-a até o ataque, ou pressione {addSync}: a batida no cursor é marcada e você arrasta a bandeira verde. Comece pela primeira nota e faça o mesmo sempre que as notas voltarem a se afastar."
       },
       "split": {
         "title": "Dividir em instrumentos",

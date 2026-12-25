@@ -189,8 +189,11 @@
     return {
       title: tune.title || file.name.replace(/\.abc$/i, ""),
       artist: tune.composer || "Traditional",
+      author: "ABC Import",
       audio: [{ name: "Full song", file: render(times) }],
       score: { name: "score.musicxml", file: new Blob([toMusicXml(tune, tempo)], { type: "application/xml" }) },
+      // audioIds on a part: indices into the audio array above, so the editor knows which tracks this part plays over.
+      // With one audio track the editor figures it out; with stems, list the matching indices here.
       parts: [{ name: "Piano", type: "piano", tracks: [0] }],
       barStarts: times.barStarts,
     };

@@ -48,6 +48,12 @@
             <span class="import-hub__tile-title">{{ entry.title }}</span>
             <span class="import-hub__tile-text">{{ tileText(entry) }}</span>
           </button>
+          <!-- A folder or several files, one after another (docs/flows/batch-import.md) -->
+          <button v-for="entry in batches" :key="`${entry.importer.manifest.id}/${entry.id}/batch`" type="button" class="import-hub__tile" @click="$emit('batch', [], entry)">
+            <v-icon icon="mdi-folder-multiple-outline" size="32"></v-icon>
+            <span class="import-hub__tile-title">{{ entry.batch }}</span>
+            <span class="import-hub__tile-text">{{ $t("importers.batch.tileText") }}</span>
+          </button>
         </div>
         <p v-else-if="state.loaded && !error" class="import-hub__empty">{{ $t("importers.none") }}</p>
 
@@ -117,15 +123,18 @@ import { EDITION } from "@/platform/edition";
 import { currentLanguage } from "@/i18n";
 import { errorText } from "@/i18n/errors";
 import { askQuestion } from "@/services/askQuestion";
-import { openFileDialog } from "@/utils/domHelpers";
+import { droppedFiles, isManyFiles, openFileDialog, openFilesDialog } from "@/utils/domHelpers";
 import { PACKAGE_EXTENSION } from "@/importers/packageFormat";
 import { runImporter } from "@/importers/runImporter";
 import { checkForUpdates, importerState, importsForFile, inspectImporter, installImporter, installedImports, loadImporters, removeImporter, updatePlaces } from "@/importers/importerStore";
+import { fileKinds, pickerFilter, wantsFile } from "@/importers/fileMatch";
 import ImporterWindow from "@/components/Importers/ImporterWindow.vue";
 import LinkAudioDialog from "@/components/Importers/LinkAudioDialog.vue";
 
 /** A page that lists importers, if the build names one (.env); the editor itself lists none (game ADR 0145). */
 const CATALOGUE_URL = process.env.VUE_APP_CATALOGUE_URL || "";
+
+const openOneFile = async (options) => [await openFileDialog(options)].filter(Boolean);
 
 /** The host of an address as people paste it, with or without "https://". */
 const hostOf = (place) => new URL(/^https:/i.test(place) ? place : `https://${place}`).hostname;
@@ -137,7 +146,7 @@ export default {
     /** A file dropped on the start page: an importer to install, or a song for one of the installed. */
     initialFile: { type: Object, default: null },
   },
-  emits: ["close", "draft"],
+  emits: ["close", "draft", "batch"],
   data() {
     return {
       state: importerState,
@@ -156,13 +165,18 @@ export default {
       status: "",
       /** The import's own window as it stands (runImporter's onWindow), null while it shows none. */
       shown: null,
-      /** A dropped song several importers open: the tiles show those, the user picks. */
+      /** A dropped song several importers open: the tiles show those (`matching`), the user picks. */
       file: null,
+      matching: [],
     };
   },
   computed: {
     imports() {
-      return this.file ? importsForFile(this.file.name) : this.state.items.length ? installedImports() : [];
+      return this.file ? this.matching : this.state.items.length ? installedImports() : [];
+    },
+    /** The imports that take many files, on tiles of their own; a dropped song needs one import only. */
+    batches() {
+      return this.file ? [] : this.imports.filter((entry) => entry.batch);
     },
     /** An importer from a file that names no address for updates leaves nothing to ask. */
     updatable() {
@@ -200,7 +214,7 @@ export default {
   },
   methods: {
     tileText(entry) {
-      return entry.description || (entry.extensions.length ? this.$t("importers.dropFile", { extensions: entry.extensions.join(" / ") }) : "");
+      return entry.description || (wantsFile(entry) ? this.$t("importers.dropFile", { extensions: fileKinds(entry) }) : "");
     },
     close() {
       if (this.running || this.busy) return;
@@ -227,13 +241,15 @@ export default {
     onDragLeave(event) {
       if (!event.currentTarget.contains(event.relatedTarget)) this.dragging = false;
     },
-    onDrop(event) {
+    async onDrop(event) {
       this.dragging = false;
       const file = event.dataTransfer?.files?.[0];
-      if (file && !this.running && !this.busy) this.take(file);
+      if (!file || this.running || this.busy) return;
+      if (isManyFiles(event.dataTransfer)) this.$emit("batch", await droppedFiles(event.dataTransfer));
+      else this.take(file);
     },
     /** A file from outside: an importer, or a song for the importer that takes it. */
-    take(file) {
+    async take(file) {
       this.error = "";
       this.file = null;
       this.candidate = null;
@@ -241,14 +257,15 @@ export default {
         this.inspect({ file });
         return;
       }
-      const matching = importsForFile(file.name);
+      const matching = await importsForFile(file);
+      if (this.running || this.busy) return;
       if (!matching.length) {
         const dot = file.name.lastIndexOf(".");
         const none = this.$t("importers.noneFor", { extension: dot > 0 ? file.name.slice(dot).toLowerCase().slice(0, 20) : file.name.slice(0, 40) });
         this.error = CATALOGUE_URL ? `${none} ${this.$t("importers.lookInCatalogue")}` : none;
         return;
       }
-      if (matching.length > 1) this.file = file;
+      if (matching.length > 1) Object.assign(this, { file, matching: matching.map(markRaw) });
       else this.start(matching[0], file);
     },
     async chooseFile() {
@@ -301,8 +318,13 @@ export default {
       this.error = "";
       this.file = null;
       let chosen = file;
-      if (!chosen && entry.extensions.length) {
-        chosen = await openFileDialog({ accept: entry.extensions.join(",") });
+      if (!chosen && wantsFile(entry)) {
+        const files = await (entry.batch ? openFilesDialog : openOneFile)({ accept: pickerFilter(entry) });
+        if (files.length > 1) {
+          this.$emit("batch", files, entry);
+          return;
+        }
+        [chosen] = files;
         if (!chosen) return;
       }
       this.shown = null;

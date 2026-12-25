@@ -3,7 +3,7 @@
     "play": "播放（Space）",
     "pause": "暫停（Space）",
     "addSync": "新增同步點",
-    "addSyncHint": "標記所選聲部的某個小節在音訊中的起點",
+    "addSyncHint": "在離播放位置最近的拍子上放一個同步點，再把它拖到音訊中的起音處",
     "volume": {
       "audio": "音訊",
       "audioHint": "音軌音量",

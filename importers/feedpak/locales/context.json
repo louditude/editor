@@ -1,0 +1,10 @@
+{
+  "feedpakImport": {
+    "partsHeading": "Heading over a switch for every part of the song (guitar, bass, drums...), with the names from the file.",
+    "useStems": "A switch. {names} lists the tracks in the file: Guitar, Bass, Drums... Name the stems as src/locales/<lang> does. Off: only the full mix comes along.",
+    "unread": "A warning and a notice. {names} lists the parts of the song whose files are missing or broken.",
+    "guessedBars": "A notice after the import, 200 characters at most. Beats = the moments of the metronome. Name the sync points as src/locales/<lang> does.",
+    "stemsRefused": "A notice after the import, 200 characters at most. The full mix = the whole song in one recording.",
+    "import": "Main button of the dialog. Keep short."
+  }
+}

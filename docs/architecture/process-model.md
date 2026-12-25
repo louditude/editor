@@ -18,7 +18,7 @@ related:
   - architecture/stem-engine.md
   - architecture/project-store.md
   - getting-started.md
-last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-24 @ d41d0f6 (+ uncommitted: batch import); before: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Process Model, Editions & Platform Adapters
@@ -95,6 +95,8 @@ Since 2026-10-29 (owner) a locked control looks like any other: **no lock icon, 
 | `bulkQueue` | sequential loop | sequential loop | nothing |
 | `fs.pickFiles` / `pickDirectory` | `<input type=file>` / `showDirectoryPicker` | stubs | nothing |
 
+`songFolder.js` (since 2026-12-24) is used: where a batch import saves (`flows/batch-import.md`), the desktop bridge below or the browser's `showDirectoryPicker`; `canSaveToFolder()` is false in Firefox and Safari.
+
 > [!GOTCHA] `stemEngine`, `bulkQueue` and `fs` are scaffolding with no callers (stem separation uses the `stems` bridge directly from `StemSplit.vue`); file dialogs use `openFileDialog` in `src/utils/domHelpers.js` in both editions.
 
 ## Electron main process
@@ -116,7 +118,10 @@ IPC surface (`window.musicEditorShell` → channel):
 | `getPaths()` | `shell:get-paths` | `{ userData, isPackaged }` (`userData` = `<appData>/Louditude Song Editor` when packaged, pinned by the shell) |
 | `importerNet.fetch(request)`, `importerNet.cancel(id)` | `importers:fetch`, `importers:cancel-fetch` | One request of an importer to a site it named (`architecture/importers.md` § Internet) |
 | `linkAudio.missing()`, `linkAudio.download(request)`, `linkAudio.cancel(id)`, `linkAudio.onProgress(callback)` | `link-audio:missing`, `link-audio:download`, `link-audio:cancel`, event `link-audio:progress` | Which programs are missing; the sound of one video as MP3 bytes; its steps and percent (`architecture/importers.md` § Audio from a link) |
-| `stems.status / install / cancelInstall / openJob / probe / separate / splitGuitars / splitParts / cancel / closeJob`, `onInstallProgress`, `onJobEvent` | `stems:*` | see `architecture/stem-engine.md` § IPC |
+| `stems.status / install / cancelInstall / openJob / probe / separate / splitGuitars / splitParts / encode / cancel / closeJob`, `onInstallProgress`, `onJobEvent` | `stems:*` | see `architecture/stem-engine.md` § IPC |
+| `keepAwake(bool)` | `shell:keep-awake` (send) | — ; the computer does not fall asleep, and a minimised window keeps its processor time, while a batch import runs |
+| `songFolder.current()` / `choose()` | `song-folder:current` / `:choose` | `{ ok, path }`; the folder window opens at the last folder, else at the game's `Mods`. Kept in `<userData>/song-folder.json` |
+| `songFolder.files()` / `read(name)` (text) / `song(name)` (bytes) / `write(name, bytes)` / `open()` | `song-folder:files` … | `{ ok, … }`; only in the chosen folder, only `*.sngzip` and the batch's own list; writes through `<name>.part` |
 | `setHasProject(bool)` | `shell:set-has-project` (send) | — ; arms the close confirmation |
 | `setLanguage(code, texts)` | `shell:set-language` (send) | — ; the main process's dialogs / menus in the editor's language, `<userData>/editor-language.json` for the update window (`architecture/localization.md`) |
 

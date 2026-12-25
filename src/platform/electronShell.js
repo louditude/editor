@@ -61,6 +61,23 @@ export function getLinkAudioBridge() {
 }
 
 /**
+ * The folder many imported songs are saved into (electron/song-folder.cjs), null in a browser: src/platform/songFolder.js.
+ *
+ * @returns {null | {
+ *   current: () => Promise<{ ok: boolean, path?: string | null, error?: string }>,
+ *   choose: () => Promise<{ ok: boolean, path?: string | null, error?: string }>,
+ *   files: () => Promise<{ ok: boolean, names?: string[], error?: string }>,
+ *   read: (name: string) => Promise<{ ok: boolean, text?: string | null, error?: string }>,
+ *   song: (name: string) => Promise<{ ok: boolean, bytes?: Uint8Array, error?: string, code?: string }>,
+ *   write: (name: string, bytes: ArrayBuffer | string) => Promise<{ ok: boolean, error?: string, code?: string }>,
+ *   open: () => Promise<{ ok: boolean, error?: string }>,
+ * }}
+ */
+export function getSongFolderBridge() {
+  return (typeof window !== 'undefined' && window.musicEditorShell?.songFolder) || null
+}
+
+/**
  * How the download of `url` ends (electron/main.cjs reportDownloads): ask before starting it. A browser does not tell.
  *
  * @param {string} url

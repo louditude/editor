@@ -4,6 +4,7 @@
  *   node tests/importer-package.js
  */
 import assert from 'node:assert/strict';
+import { fileKinds, importsThatTake, pickerFilter, wantsFile } from '../src/importers/fileMatch.js';
 import { cleanText, comparePackages, compareVersions, readManifest, readPackage } from '../src/importers/packageFormat.js';
 import { lookUp, resolveAddress } from '../src/importers/repository.js';
 import { readWindow } from '../src/importers/importerWindow.js';
@@ -22,15 +23,28 @@ const manifest = (changes) => ({ ...MANIFEST, ...changes });
 
 // --- manifest
 {
+  const named = { id: 'named', extensions: ['.abc'], startsWith: [] };
+  const lettered = { id: 'lettered', extensions: [], startsWith: ['CON ', 'LIVE'] };
+  const own = { id: 'own', extensions: [], startsWith: [] };
+  const ids = async (content, name) => (await importsThatTake([named, lettered, own], new File([content], name))).map(({ id }) => id);
+  assert.deepEqual([await ids('CON 123', 'song_rb'), await ids('LIVE', 'a.ABC'), await ids('CO', 'x'), await ids('', 'x.abc'), await ids('xCON ', 'x')], [['lettered'], ['named', 'lettered'], [], ['named'], []]);
+  assert.deepEqual([named, lettered, own].map((entry) => [wantsFile(entry), fileKinds(entry), pickerFilter(entry)]), [[true, '.abc', '.abc'], [true, 'CON / LIVE', ''], [false, '', '']]);
+  assert.deepEqual(await importsThatTake([named, lettered], { name: 'gone', slice: () => ({ arrayBuffer: () => Promise.reject(new Error('gone')) }) }), [], 'a file that cannot be read');
+}
+
+{
   const read = readManifest(JSON.stringify({ ...MANIFEST, surprise: 1 }));
   assert.equal(read.surprise, undefined, 'unknown fields are dropped');
-  assert.deepEqual(read.imports[0], { id: 'file', title: 'Test file', description: '', icon: 'mdi-puzzle-outline', extensions: ['.tst'] });
+  assert.deepEqual(read.imports[0], { id: 'file', title: 'Test file', description: '', icon: 'mdi-puzzle-outline', extensions: ['.tst'], startsWith: [], batch: '' });
+  assert.equal(readManifest(manifest({ imports: [{ id: 'a', title: 'A', extensions: ['.a'], batch: 'Many A' }] })).imports[0].batch, 'Many A');
+  assert.deepEqual(readManifest(manifest({ imports: [{ id: 'a', title: 'A', startsWith: ['ABC ', 'ABC '], batch: 'Many A' }] })).imports[0].startsWith, ['ABC '], 'files without an ending');
   for (const [changes, why] of [
     [{ id: 'Test' }, 'id'], [{ id: '../x.y' }, 'id with a path'], [{ version: '1.2' }, 'version'], [{ api: undefined }, 'api'],
     [{ editions: [] }, 'no edition'], [{ editions: ['full', 'other'] }, 'unknown edition'], [{ name: ' \u202e ' }, 'an invisible name'],
     [{ editions: ['full'], internet: 'yes' }, 'internet as a text'], [{ internet: true }, 'the internet in the light edition'],
     [{ imports: [] }, 'no import'],
     [{ imports: [{ id: 'a', title: 'A', extensions: ['.sngzip'] }] }, "the editor's own file"],
+    [{ imports: [{ id: 'a', title: 'A', batch: 'Many A' }] }, 'a batch without files'], [{ imports: [{ id: 'a', title: 'A', startsWith: ['AB'] }] }, 'two letters fit too many files'], [{ imports: [{ id: 'a', title: 'A', startsWith: ['\u0000abc'] }] }, 'a start that is not text'], [{ imports: [{ id: 'a', title: 'A', startsWith: [1234] }] }, 'a start that is a number'], [{ imports: [{ id: 'a', title: 'A', startsWith: ['    '] }] }, 'a start of spaces'], [{ imports: [{ id: 'a', title: 'A', extensions: ['.a'], batch: true }] }, 'a batch tile without a title'],
     [{ updates: ['http://example.com/x.json'] }, 'an update without https'], [{ updates: ['https://me:pw@example.com/'] }, 'a login'],
   ]) assert.throws(() => readManifest(manifest(changes)), failsWith('badManifest'), why);
   assert.throws(() => readManifest(manifest({ api: 2 })), failsWith('needsNewerEditor'));

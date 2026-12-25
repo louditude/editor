@@ -9,7 +9,7 @@
  */
 import { projectStore } from "@/store/project";
 import { audioFileSeconds } from "@/services/SongLengthService";
-import { encodeWav } from "@/utils/previewAudio";
+import { encodeWav } from "@/utils/encodeWav";
 import { roundSongSeconds } from "@/utils/songLength";
 import { trimPreview, trimSongData } from "@/utils/songTrim";
 
@@ -112,6 +112,7 @@ export async function trimSongEnd({ end, fadeSeconds = 0 }) {
   projectStore.setBeats(song.beats);
   projectStore.setBeatsOriginal(song.beatsOriginal);
   projectStore.setMultiSyncPoints(song.syncPoints);
+  projectStore.clearSyncUndo();
   projectStore.setLyrics(song.lyrics);
   projectStore.updateMeta({ lights: song.lights });
 

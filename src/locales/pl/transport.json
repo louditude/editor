@@ -3,7 +3,7 @@
     "play": "Odtwórz (Space)",
     "pause": "Pauza (Space)",
     "addSync": "Synchronizuj",
-    "addSyncHint": "Zaznacz, gdzie w nagraniu zaczyna się takt wybranej partii",
+    "addSyncHint": "Stawia punkt synchronizacji na mierze najbliższej kursora; potem przeciągnij go na uderzenie w nagraniu",
     "volume": {
       "audio": "Audio",
       "audioHint": "Głośność ścieżki audio",

@@ -246,7 +246,6 @@ export function createWaveform({
   volume = 1,
   zoomValue = 10,
   onReady,
-  onPointDragEnd,
   onError,
 } = {}) {
   const usable = audioFile instanceof Blob && Boolean(containerEl);
@@ -278,7 +277,6 @@ export function createWaveform({
     // Filled in below from the cache (buildWaveformData) instead of Peaks decoding the file itself.
     waveformData: null,
     zoomLevels: [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768],
-    pointMarkerColor: "#3ee08f",
   };
 
   // Peaks.js built-in horizontal scrollbar (Konva); syncs with zoomview when zoomed in
@@ -325,10 +323,6 @@ export function createWaveform({
           const visibleSeconds = visibleSecondsFromSlider(zoomValue, duration);
           view.setZoom({ seconds: visibleSeconds });
         }
-      }
-
-      if (onPointDragEnd) {
-        peaks.on("points.dragend", (event) => onPointDragEnd(event));
       }
 
       if (typeof onReady === "function") {

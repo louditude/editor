@@ -2,15 +2,21 @@
   "content": {
     "clearSync": {
       "title": "¿Borrar todos los puntos de sincronización?",
-      "text": "El punto de sincronización desaparece, y las notas, los tiempos, la letra en tiempo de partitura, los bloques de luz y los cambios de preset vuelven a su lugar en la partitura. No se puede deshacer. | Los {count} puntos de sincronización desaparecen, y las notas, los tiempos, la letra en tiempo de partitura, los bloques de luz y los cambios de preset vuelven a su lugar en la partitura. No se puede deshacer.",
+      "text": "El punto de sincronización desaparece, y las notas, los tiempos, la letra en tiempo de partitura, los bloques de luz y los cambios de preset vuelven a su lugar en la partitura. Ctrl+Z (Cmd+Z) lo deshace. | Los {count} puntos de sincronización desaparecen, y las notas, los tiempos, la letra en tiempo de partitura, los bloques de luz y los cambios de preset vuelven a su lugar en la partitura. Ctrl+Z (Cmd+Z) lo deshace.",
       "keep": "Conservarlo | Conservarlos",
       "confirm": "Borrar sincro"
     },
     "notices": {
       "pickPartFirst": "Primero elige una parte: haz clic en ella en {section}. La sincronización alinea sus notas con el audio, así que reproduce la canción y escucha ambos.",
-      "syncPointBlocked": "Un punto de sincronización no puede rebasar a sus vecinos: volvió a su sitio.",
       "syncPointGap": "Los puntos de sincronización quedan a {ms} ms como mínimo entre sí.",
-      "syncPointZero": "El primer punto de sincronización se detiene aquí: más a la izquierda, una nota o la letra quedarían antes de 0:00."
+      "syncPointZero": "El primer punto de sincronización se detiene aquí: más a la izquierda, una nota o la letra quedarían antes de 0:00.",
+      "syncPointThere": "Este tiempo ya tiene un punto de sincronización.",
+      "syncUndone": "Se deshizo el último cambio de sincronización."
+    },
+    "syncPoint": {
+      "hint": "Arrástralo hasta el golpe. Supr o un clic derecho lo quita.",
+      "beatHint": "Arrastra este tiempo hasta el golpe en el audio",
+      "remove": "Quitar este punto de sincronización"
     }
   }
 }

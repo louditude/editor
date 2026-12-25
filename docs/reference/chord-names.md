@@ -8,18 +8,18 @@ code:
   - src/components/Modals/EditProject.vue
   - src/services/ScoreDataExtractor.js
   - src/utils/mergeNoteGroups.js
-  - src/songsterr/convert.js
-  - src/songsterr/vendor/songsterr-to-alphatab.converter.js
+  - src/tones/convert.js
+  - src/tones/vendor/online-tab-to-alphatab.converter.js
   - src/importers/SongDraftImportService.js
-  - src/psarc/core/score-to-gp5.js
+  - src/import/core/score-to-gp5.js
   - src/components/Modals/ImportInstrument.vue
   - src/services/pianoPart/PianoPartService.js
   - src/services/sheet/sheetRender.js
 related:
   - formats/notes-json.md
   - integration/game-contract.md
-  - flows/import-songsterr.md
-  - flows/import-psarc.md
+ 
+ 
   - flows/import-notation.md
   - flows/piano-from-guitar.md
   - architecture/sheet-render.md
@@ -30,17 +30,17 @@ last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); 
 
 **Producer:** the chord pass (`src/services/chords/`), run by every import and by Song info. It writes alphaTab chords into the score's guitar and keys tracks. `ScoreDataExtractor` turns them into `chordName` on note groups, and the sheet render draws them.
 **Consumer:** the game reads group `chordName` (guitar: the chord label on the 3D highway; piano: game `T-103`) and the sheet PNGs. `chordDetected` is written for later use; the game does not read it yet.
-**Versioning:** none. Both fields are optional. Packages made before 2026-11-06 have no names from Songsterr, so a song needs a re-import to get them, or **Song info → Find chords**.
+**Versioning:** none. Both fields are optional. Packages made before 2026-11-06 have no names from the tab site, so a song needs a re-import to get them, or **Song info → Find chords**.
 
-Owner request (game `T-299`, 2026-11-06): Songsterr's chord symbols were dropped (Yesterday had none); some tabs have no chords at all (The Sacrament); written names do not always follow the sounding pitch (Yesterday in D standard is named as if in E); keyboard players want the name of the chord they play.
+Owner request (game `T-299`, 2026-11-06): the tab site's chord symbols were dropped (Yesterday had none); some tabs have no chords at all (The Sacrament); written names do not always follow the sounding pitch (Yesterday in D standard is named as if in E); keyboard players want the name of the chord they play.
 
 ## Where names come from
 
 1. **Written by people.** Any chord name on a beat of any track of the song:
-   - Songsterr `beat.chord.text` (the vendored converter keeps it since 2026-11-06, local change 5 in `src/songsterr/vendor/README.md`), from the imported tracks and from the tracks that were not imported: they go into the score behind the imported ones (`fetchOtherTracks`, `buildGp7` in `src/songsterr/convert.js`, since 2026-12-19; before, as lists of notes beside it), so **Find chords** hears them later too;
+   - the tab site `beat.chord.text` (the vendored converter keeps it since 2026-11-06, local change 5 in `src/tones/vendor/README.md`), from the imported tracks and from the tracks that were not imported: they go into the score behind the imported ones (`fetchOtherTracks`, `buildGp7` in `src/tones/convert.js`, since 2026-12-19; before, as lists of notes beside it), so **Find chords** hears them later too;
    - Guitar Pro / MusicXML chord symbols;
-   - PSARC chord templates (Rocksmith names its shapes).
-   `parseChordSymbol` (`chordSymbols.js`) reads the first word and accepts only a chord: a root, a known suffix and an optional `/bass`; "Chorus" or "Riff A" are not chords. "N.C." is kept as no chord. Rocksmith's own spellings are read since 2026-11-09: `Maj` (`EbMaj7`, `CMaj` = C, `FMajb5`), a left-out tone in brackets (`EMaj7(no 3)`, `C/E(no 5)`, spaces inside brackets ignored), and `maj7(#11)` without an implied ninth. Before that, every `Maj` name was dropped, and Kiss Me's `Eb | EbMaj7 | Eb7 | EbMaj7` showed as `Eb | Eb | Eb7 | Eb7`. Our spelling of these is `Ebmaj7`, `C(no5)/E`.
+   - CDLC chord templates (the source format names its shapes).
+   `parseChordSymbol` (`chordSymbols.js`) reads the first word and accepts only a chord: a root, a known suffix and an optional `/bass`; "Chorus" or "Riff A" are not chords. "N.C." is kept as no chord. the source format's own spellings are read since 2026-11-09: `Maj` (`EbMaj7`, `CMaj` = C, `FMajb5`), a left-out tone in brackets (`EMaj7(no 3)`, `C/E(no 5)`, spaces inside brackets ignored), and `maj7(#11)` without an implied ninth. Before that, every `Maj` name was dropped, and Kiss Me's `Eb | EbMaj7 | Eb7 | EbMaj7` showed as `Eb | Eb | Eb7 | Eb7`. Our spelling of these is `Ebmaj7`, `C(no5)/E`.
 2. **Named from the shape** (`chordFromPitches`, `chordShape.js`) where a guitar or keys track marks a chord without a name we read, see [Shapes without a name](#shapes-without-a-name).
 3. **Found from the notes** (`detectChords`, `chordDetect.js`) where nobody wrote a name.
 
@@ -87,7 +87,7 @@ The same tuning frame works for seven- and eight-string guitar and five- and six
 
 ## Shapes without a name
 
-Owner request (2026-11-09, Kiss Me): a written name held over the next chord when that chord had no readable name, and the next shape is the first one minus a finger. Rocksmith leaves about a quarter of its chord events unnamed (partial shapes, double stops); `scoreToGp5` now writes them as chord diagrams named `UNNAMED_CHORD` (one space, `flows/import-psarc.md` step 9). A Guitar Pro or Songsterr name the parser cannot read ("Riff A" on a strum) is treated the same.
+Owner request (2026-11-09, Kiss Me): a written name held over the next chord when that chord had no readable name, and the next shape is the first one minus a finger. the source format leaves about a quarter of its chord events unnamed (partial shapes, double stops); `scoreToGp5` now writes them as chord diagrams named `UNNAMED_CHORD` (one space step 9). A Guitar Pro or the tab site name the parser cannot read ("Riff A" on a strum) is treated the same.
 
 At each such mark of a guitar or keys track, the notes that start on that beat decide:
 
@@ -100,10 +100,10 @@ At each such mark of a guitar or keys track, the notes that start on that beat d
 
 `chordFromPitches(pitches)`, concert pitch:
 
-- Two pitch classes a fifth apart: a power chord, `G5` with the root lowest and `G5/D` with the fifth below (Rocksmith names both `G5`). Any other two notes belong to several chords and give none.
+- Two pitch classes a fifth apart: a power chord, `G5` with the root lowest and `G5/D` with the fifth below (the source format names both `G5`). Any other two notes belong to several chords and give none.
 - Three or more: a quality from `SHAPE_QUALITIES` (the detector's 17 plus `m(maj7)`, `7b5`, `7#5`, `add11`, `madd11`, `9`, `m9`, `maj9`, `7b9`, `7#9`, `69`, `maj7#11`) whose tones hold every note. Only a seventh chord may leave out its fifth (C E Bb is C7; C E A is Am/C, not C6). Fewer missing tones win, then the lowest note as the root, then the simpler chord. The lowest note other than the root is the bass.
 
-Measured against Rocksmith's own names (`chordFromPitches` on the frets of every named template of the 1,204 packs of the owner's DLC folder, 2,810 arrangements, 42,251 readable names, each arrangement in the frame its names fit best). The shape gets a name for 93.4 % of them. Of those, 94.0 % have Rocksmith's root, 88.7 % its root and tones, and 79.7 % its exact name with the bass. Most of the rest are the same notes read another way: `C6` against `Am/C`, a rootless `C7` as `Edim`, a rootless `Am7` as `C`, `Csus2` against `Gsus4`.
+Measured against the source format's own names (`chordFromPitches` on the frets of every named template of the 1,204 packs of the owner's DLC folder, 2,810 arrangements, 42,251 readable names, each arrangement in the frame its names fit best). The shape gets a name for 93.4 % of them. Of those, 94.0 % have the source format's root, 88.7 % its root and tones, and 79.7 % its exact name with the bass. Most of the rest are the same notes read another way: `C6` against `Am/C`, a rootless `C7` as `Edim`, a rootless `Am7` as `C`, `Csus2` against `Gsus4`.
 
 The used unnamed templates (11,208 templates, 219,654 chord events in the hardest level) are: 9.7 % three or more pitch classes (91.5 % of them get a name), 42.9 % a fifth or a fourth (`X5`), 30.3 % other two notes (breaks), and 17.1 % one pitch class.
 
@@ -117,7 +117,7 @@ Kiss Me (capo 3) now reads `Eb | Ebmaj7 | Eb7 | Ebmaj7`, in the intro and in the
 
 | Entry | Targets | Notes |
 |---|---|---|
-| Songsterr importer; CLI, `extractArrangements` | guitar and keys parts | The score holds the song's other tracks too. Songsterr frets are relative to the capo: a part's capo goes in `extraCapoByTrack`, the other tracks have theirs in the score. The project score becomes the GP7 with the names |
+| online tab importer; CLI, `extractArrangements` | guitar and keys parts | The score holds the song's other tracks too. the tab site frets are relative to the capo: a part's capo goes in `extraCapoByTrack`, the other tracks have theirs in the score. The project score becomes the GP7 with the names |
 | CDLC importer, any other importer | every guitar / keys arrangement | Same; `score.gp` replaces `score.gp5` when names changed |
 | Import part (GP / MusicXML) | the imported track | All tracks are loaded for the pass. The part's notes and sheets get the names; the score file stays the author's (with repeats: the written-out one, `flows/import-notation.md`), without the names |
 | Generate piano part | the new piano track | The guitar's written names are moved to the piano (concert) |
@@ -158,7 +158,7 @@ alphaTab draws chord names and section markers in one effect band, so they overl
 
 - A guitar mark on a beat a part does not play moves to that part's next note; if the part is silent until the next chord, the name is not shown for it.
 - Hidden repeat groups (`hidden`) can carry a name. The game decides whether to show it.
-- PSARC: Rocksmith's chord template names are read like any written name; their frame is checked against the notes like a tab's. Packages imported before 2026-11-09 keep the old names (`Maj` names dropped, unnamed shapes held over). **Find chords** cannot fix them, because the pass already replaced Rocksmith's names in `score.gp`. Only a re-import does.
+- CDLC: the source format's chord template names are read like any written name; their frame is checked against the notes like a tab's. Packages imported before 2026-11-09 keep the old names (`Maj` names dropped, unnamed shapes held over). **Find chords** cannot fix them, because the pass already replaced the source format's names in `score.gp`. Only a re-import does.
 - Test: `npm run test:chords` (`tests/chord-names.js`): parser spellings, `SHAPE_QUALITIES` suffixes parsing back to their intervals, shapes, and the timeline rules above.
 - Old projects: their notes keep names from the old rule (chord on the beat itself, repeated names in a bar dropped) until a re-import or **Find chords**.
 
@@ -166,6 +166,6 @@ alphaTab draws chord names and section markers in one effect band, so they overl
 
 > [!GOTCHA] Written names are trusted, but only after their frame is checked against the notes. A tab with wrong names (a few chord sheets name a different song section) stays wrong.
 
-> [!UNVERIFIED] The question dialog, Song info's buttons and the PSARC and Import part paths have not been run in the editor UI (Electron or browser). The Songsterr path was checked headless: Yesterday, Numb, The Sacrament and Skyfall, the GP7 round trip and the sheet PNGs. Find chords was run headless on three game packages (Feeling Good, Boulevard Of Broken Dreams with capo 1 in Eb, Mr. Brightside in Eb) and the results played in the game.
+> [!UNVERIFIED] The question dialog, Song info's buttons and the CDLC and Import part paths have not been run in the editor UI (Electron or browser). The the tab site path was checked headless: Yesterday, Numb, The Sacrament and Skyfall, the GP7 round trip and the sheet PNGs. Find chords was run headless on three game packages (Feeling Good, Boulevard Of Broken Dreams with capo 1 in Eb, Mr. Brightside in Eb) and the results played in the game.
 
 > [!GOTCHA] A single-note riff gives the detector little: Mr. Brightside's intro (a riff over a bass walking Db, C, Gb, the chart's Db, Dbmaj7, Gbmaj7) came out as a new power chord every beat or two and `F5/C`, `Cm` where `Db/C` is meant.

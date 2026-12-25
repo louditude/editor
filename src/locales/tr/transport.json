@@ -3,7 +3,7 @@
     "play": "Oynat (Space)",
     "pause": "Duraklat (Space)",
     "addSync": "Senkron ekle",
-    "addSyncHint": "Seçili partisyonun bir ölçüsünün seste nerede başladığını işaretleyin",
+    "addSyncHint": "Oynatma imlecine en yakın vuruşa bir senkron noktası koyar; sonra onu seste duyulan vuruşun üzerine sürükleyin",
     "volume": {
       "audio": "Ses",
       "audioHint": "Ses kanalı seviyesi",

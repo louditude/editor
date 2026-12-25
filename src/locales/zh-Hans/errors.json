@@ -29,6 +29,7 @@
       "failed": "插件已停止：{detail}",
       "badSong": "插件返回的歌曲无法在编辑器中使用：{detail}。",
       "noAudio": "这首歌没有录音，而编辑器需要录音。",
+      "fileInUse": "歌曲文件正在被其他程序使用。请关闭该程序后重新开始。",
       "badLink": "导入插件请求的声音不是来自 YouTube 视频：{link}"
     },
     "ytDlp": {

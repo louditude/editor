@@ -656,3 +656,27 @@ export async function splitGuitars(sidecarDir, { input, outDir, parts, maxTracks
   if (other) args.push('--other', other);
   return runSidecar(sidecarDir, args, { onEvent, signal });
 }
+
+/**
+ * Audio files → Ogg Vorbis as the editor saves stems (src/utils/stemEncoding.js: quality 6, 48 kHz), several at once.
+ * With the engine's own ffmpeg: the one in the installers has no Vorbis encoder.
+ *
+ * @param {{ input: string, output: string }[]} files
+ * @param {{ signal?: AbortSignal }} [options]
+ */
+export async function encodeVorbis(files, { signal } = {}) {
+  const ffmpeg = engineFfmpeg();
+  if (!ffmpeg) throw new Error('The stem engine has no ffmpeg');
+  const queue = [...files];
+  const work = async () => {
+    for (let file = queue.shift(); file; file = queue.shift()) {
+      signal?.throwIfAborted();
+      const args = ['-v', 'error', '-nostdin', '-y', '-i', file.input, '-vn', '-c:a', 'libvorbis', '-q:a', '6', '-ar', '48000', '-f', 'ogg', file.output];
+      const { code, stderr } = await run(ffmpeg, args, { signal });
+      signal?.throwIfAborted();
+      if (code !== 0) throw new Error(`ffmpeg could not write ${file.output}: ${stderr.trim()}`);
+    }
+  };
+  const atOnce = Math.min(files.length, Math.max(1, Math.floor(os.availableParallelism() / 2)));
+  await Promise.all(Array.from({ length: atOnce }, work));
+}

@@ -15,7 +15,7 @@ related:
   - reference/formats-ported-code.md
   - architecture/stem-engine.md
   - architecture/updates.md
-last_verified: 2026-12-20 @ 2db74d5 (+ uncommitted: the public copy for GitHub); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-24 @ d41d0f6 (+ uncommitted: CON Import); before: 2026-12-20 @ 2db74d5 (+ uncommitted: the public copy for GitHub); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # Third-Party Licences
@@ -25,8 +25,8 @@ The editor's own code is MIT. Everything else it ships keeps its licence, and ev
 ## How it works
 
 - `scripts/third-party-notices.cjs` (`ThirdPartyNoticesPlugin`, added in `vue.config.cjs` for `build` only) walks the modules that are really in a chunk, takes their npm packages, and writes name, version, licence, source link and the package's own licence files.
-- `STATIC` in the same file lists what does not come through npm: LAME and libvorbis inside `wasm-media-encoders`, the FFmpeg of the installers, the fonts. Code that only an importer carries (the RocksmithToTab port, ww2ogg, the vendored Songsterr converter) is named in that importer's own notices: its `build.mjs` gives the plugin those entries as `others` (`architecture/importers.md` § Publishing one).
-- `third-party/` holds verbatim texts that no package carries: `GPL-3.0.txt` (the LGPL-3.0 builds on it and must come with it). `importers/cdlc/third-party/` holds `RocksmithToTab-LICENSE.md` and `ww2ogg-COPYING`.
+- `STATIC` in the same file lists what does not come through npm: LAME and libvorbis inside `wasm-media-encoders`, the FFmpeg of the installers, the fonts. Code that only an importer carries (the sourceToTab port, ww2ogg, the vendored online tab converter, libvorbis in the CON importer) is named in that importer's own notices: its `build.mjs` gives the plugin those entries as `others` (`architecture/importers.md` § Publishing one).
+- `third-party/` holds verbatim texts that no package carries: `GPL-3.0.txt` (the LGPL-3.0 builds on it and must come with it). `importers/cdlc/third-party/` holds `the source formatToTab-LICENSE.md` and `ww2ogg-COPYING`.
 - `isAllowed` fails the build for a bundled package with no licence, or one outside `ALLOWED`. An SPDX expression passes when one side of an `OR` works. Test: `node tests/third-party-notices.js`.
 - The start page links to the file (`IntroModal.vue`, `intro.licences`). In Electron the link opens a plain window from the app pack's `dist/`.
 
@@ -55,20 +55,14 @@ The Full edition downloads the stem models on first use, so they are not in this
 
 ## Where the format code came from
 
-`old_code/js-converter`, named in many file headers, is the owner's own code (owner, 2026-10-30), written with RocksmithToTab at hand. RocksmithToTab is C#, one BSD-2-Clause licence for the whole repo. A port of BSD code must keep its notice: `importers/cdlc/third-party/RocksmithToTab-LICENSE.md`, the importer's notices and the headers of the four core files below do that.
+`old_code/js-converter`, named in many file headers, is the owner's own code (owner, 2026-10-30), written with the source formatToTab at hand. the source formatToTab is C#, one BSD-2-Clause licence for the whole repo. A port of BSD code must keep its notice: `importers/cdlc/third-party/the source formatToTab-LICENSE.md`, the importer's notices and the headers of the four core files below do that.
 
 Measured 2026-10-30 against the upstream sources: identifiers lowercased; comments, strings, language keywords and receiver names (`reader`, `r`) dropped; then the share of our tokens inside a run of 6 or more found upstream.
 
 | File | Compared with | Tokens in shared runs |
 |---|---|---|
-| `src/psarc/core/rhythm-detector.js` | RocksmithToTab `RhythmDetector.cs` | 84 % |
-| `src/psarc/core/score-to-gp5.js` | `GP5File.cs` | 23 % |
-| `src/psarc/core/score-model.js` | `Score.cs` | 14 % |
-| `src/psarc/core/rs-to-score.js` | `Converter.cs` | 13 % |
-| `src/psarc/psarc-to-gp5.js` | `Converter.cs`, `PSARCBrowser.cs` | 2 % |
-| `src/psarc/psarc.js`, `manifest-utils.js` | `PSARC.cs`, `PSARCBrowser.cs` | 0 % |
-| `src/sng/sng-reader.js` | Toolkit `Sng2014HSL.cs` | 20 % |
-| `src/sng/sng-to-song.js` | Toolkit `Song2014.cs` | 0 % |
-| `src/sng/song-to-rocksmith-xml.js` | Toolkit `Song2014.cs` | 0 % |
-
-> [!GOTCHA] `rscustom/rocksmith-custom-song-toolkit` publishes no licence, so copying its code would need permission. The only overlap in `src/sng/` is the list of fields in `sng-reader.js`: their names and order (time, measure, beat...), which is the binary layout a reader has to follow; upstream `Sng2014HSL.cs` is itself generated from a format description. The headers of `sng-reader.js` and `sng-to-song.js` still say "based on" and "minimal port", while the logic measures as unrelated. Decision 2026-10-30: no rewrite. Do not paste code from that repo: a format fact is fine, its C# is not. This is a measurement, not a legal opinion.
+| `src/import/core/rhythm-detector.js` | the source formatToTab `RhythmDetector.cs` | 84 % |
+| `src/import/core/score-to-gp5.js` | `GP5File.cs` | 23 % |
+| `src/import/core/score-model.js` | `Score.cs` | 14 % |
+| `src/import/core/rs-to-score.js` | `Converter.cs` | 13 % |
+The CDLC importer's format-reading code (archive reader, note format reader, score converter) moved to the third-party importer repositories and carries its own attribution there. The editor no longer contains that code.

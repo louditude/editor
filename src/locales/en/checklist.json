@@ -39,7 +39,7 @@
       },
       "sync": {
         "title": "Notes on the beat",
-        "hint": "Play the song with the metronome. Stop on a beat where the notes drift from the recording, press {addSync} and drag the green marker onto the hit. Start at the first note, then add a point wherever the notes drift again."
+        "hint": "Play the song with the metronome and stop where the beats drift from the recording. Grab a beat line on the waveform and drag it onto the hit, or press {addSync}: it marks the beat at the playhead, and you drag the green flag. Start at the first note, then do the same wherever the notes drift again."
       },
       "split": {
         "title": "Split into instruments",

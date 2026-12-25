@@ -11,7 +11,7 @@ plural form (no `|`). First pass by AI, 2026-11-20; native review pending. Below
 |---|---|---|
 | Part (playable part from tabs) | 聲部 | as in the game; 「匯入聲部」, 「聲部 {n}」; never 部分 / 角色 |
 | Audio track | 音軌 | 「新增音軌」, counted with 條; the lane caption AUDIO = 音訊 |
-| Score track (a track of a Guitar Pro / Songsterr file) | 音軌 | the context (import dialogs) tells it apart from an audio track |
+| Score track (a track of a score file) | 音軌 | the context (import dialogs) tells it apart from an audio track |
 | Lyrics track | 歌詞軌 | 「刪除歌詞軌」 |
 | Song (being edited) / project | 歌曲 / 專案 | 專案 only in technical errors and "project score file" |
 | Sync point / Add sync / Clear sync | 同步點 / 新增同步點 / 清除同步 | game glossary: Add sync = 新增同步點 |
@@ -43,7 +43,7 @@ plural form (no `|`). First pass by AI, 2026-11-20; native review pending. Below
 | Preview (listen in a dialog, part preview) | 試聽 | part preview volume = 聲部試聽音量 |
 | Cover | 封面 | |
 | Song info / title / artist / album / credits | 歌曲資訊 / 歌名 / 藝人 / 專輯 / 製作名單 | dialog name written 「歌曲資訊」 in quotes |
-| Clip (YouTube video on Songsterr) | 影片 | Original recording / Re-upload / Backing track / Isolated part / Playthrough = 原始錄音 / 原始錄音的轉載 / 伴奏 / 單獨樂器 / 演奏示範 |
+| Clip (YouTube video) | 影片 | Original recording / Re-upload / Backing track / Isolated part / Playthrough = 原始錄音 / 原始錄音的轉載 / 伴奏 / 單獨樂器 / 演奏示範 |
 | Loudness / loudness curve / level | 響度 / 響度曲線 / 準位 | LUFS stays |
 | Offset / shift | 偏移 | 「起始拍偏移」, 「整軌偏移」 |
 | Timestamp | 時間點 | |

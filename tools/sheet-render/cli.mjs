@@ -16,7 +16,7 @@
  *
  * The score tracks of an arrangement come from `scoreTracks` when the manifest
  * has it, otherwise from the notes (detectScoreTracks). Score-timed lyrics in
- * lyrics.json (a Songsterr import's) are drawn on every sheet (sheetLyrics.js).
+ * lyrics.json are drawn on every sheet (sheetLyrics.js).
  */
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';

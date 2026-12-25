@@ -1,0 +1,37 @@
+{
+  "name": "@louditude/importer-kit",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Build, sign and package Louditude Song Editor importers",
+  "author": "The Louditude authors",
+  "license": "MIT",
+  "homepage": "https://louditude.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/louditude/song-editor.git",
+    "directory": "packages/importer-kit"
+  },
+  "exports": {
+    ".": "./index.mjs",
+    "./pack": "./pack.mjs",
+    "./format": "./format.mjs",
+    "./build": "./build.mjs"
+  },
+  "bin": {
+    "louditude-pack": "bin/louditude-pack.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "format.mjs",
+    "pack.mjs",
+    "build.mjs",
+    "bin/"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "terser-webpack-plugin": "^5.3.10",
+    "webpack": "^5.90.0"
+  }
+}

@@ -351,6 +351,28 @@ function registerStemEngineIpc(ipcMain) {
     }
   })
 
+  // The tracks of a job as the song file wants them. The page can do it too, one after another and many times slower
+  // (src/utils/stemEncoding.js); the batch import has a queue of songs waiting for it.
+  ipcMain.handle('stems:encode', async (_event, payload) => {
+    const job = jobs.get(payload?.jobId)
+    if (!job) return codedFailure('Unknown stem job', 'stemEngine.unknownJob')
+    const controller = new AbortController()
+    job.controller = controller
+    try {
+      const { engine } = await loadModules()
+      const dir = path.join(job.dir, 'encoded')
+      await fsPromises.mkdir(dir, { recursive: true })
+      const files = payload.tracks.map((_, i) => ({ input: path.join(dir, `${i}.in`), output: path.join(dir, `${i}.ogg`) }))
+      await Promise.all(files.map((file, i) => fsPromises.writeFile(file.input, payload.tracks[i])))
+      await engine.encodeVorbis(files, { signal: controller.signal })
+      return { ok: true, tracks: await Promise.all(files.map(async (file) => new Uint8Array(await fsPromises.readFile(file.output)))) }
+    } catch (error) {
+      return failure(error, { cancelled: isAbort(error) })
+    } finally {
+      if (job.controller === controller) job.controller = null
+    }
+  })
+
   ipcMain.handle('stems:cancel', async (_event, payload) => {
     jobs.get(payload?.jobId)?.controller?.abort()
     return { ok: true }

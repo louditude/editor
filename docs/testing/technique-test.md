@@ -7,7 +7,7 @@ code:
 related:
   - flows/import-notation.md
   - formats/notes-json.md
-  - testing/psarc-verify.md
+ 
   - integration/game-contract.md
   - testing/detection-test.md
 last_verified: 2026-11-05 @ c2f2aaf
@@ -46,7 +46,7 @@ node --import ./tests/alias-register.mjs tools/technique-test/build-guide.mjs [-
 ## How it works
 
 - alphaTex → AlphaTab score → `.gp` bytes → `ScoreLoader.loadScoreFromBytes` (the model Import part gets).
-- Notes / measures / beats: the production `ScoreDataExtractor` with a headless tick lookup (`MidiFileGenerator`), as in `tools/psarc-verify/convert-headless.mjs`.
+- Notes / measures / beats: the production `ScoreDataExtractor` with a headless tick lookup (`MidiFileGenerator`), as in the CDLC verification tool.
 - Manifest: the production `projectStore` (`addInstrument`, `initializeBeatsIfEmpty`, `getSaveObject`), zip layout as `EditorService` `buildProjectZipFromStore`.
 - Shared with `tools/detection-test`: `tools/technique-test/song-builder.mjs` (alphaTex load, tick lookup, synth render, WAV / ffmpeg, `importIntoStore`, `writeSongZip`).
 - Audio: `AlphaSynth.prototype.exportAudio` (the exporter class is not exported by AlphaTab) → WAV → `ffmpeg` MP3.

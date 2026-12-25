@@ -26,6 +26,7 @@
     "lint": "vue-cli-service lint --no-fix",
     "test": "node scripts/run-tests.mjs",
     "check:i18n": "node tools/i18n/check-locales.mjs",
+    "check:source": "node scripts/check-source.mjs",
     "test:updater": "node scripts/test-updater.mjs",
     "test:editor-host": "node scripts/test-editor-host.mjs",
     "test:stems": "node scripts/test-stem-engine.mjs",
@@ -37,7 +38,6 @@
     "test:lyrics": "node --import ./tests/alias-register.mjs tests/lyrics.js",
     "test:piano-hands": "node --import ./tests/alias-register.mjs tests/piano-hands.js",
     "test:audio-track-edit": "node --import ./tests/alias-register.mjs tests/audio-track-edit.js",
-    "test:bar-merge": "node --import ./tests/alias-register.mjs tests/songsterr-bar-merge.js",
     "test:part-merge": "node --import ./tests/alias-register.mjs tests/part-merge.js",
     "test:chords": "node --import ./tests/alias-register.mjs tests/chord-names.js",
     "test:extended-range": "node --import ./tests/alias-register.mjs tests/extended-range.js",
@@ -46,7 +46,7 @@
     "test:song-trim": "node tests/song-trim.js",
     "test:lights": "node tests/lights.js",
     "test:song-sections": "node tests/song-sections.js",
-    "test:sync-points": "node tests/sync-point-limits.js",
+    "test:sync-points": "node tests/sync-point-limits.js && node --import ./tests/alias-register.mjs tests/sync-points.js",
     "test:effects": "node --import ./tests/alias-register.mjs tests/effects-registry.js"
   },
   "dependencies": {
@@ -82,6 +82,8 @@
     "@vue/cli-plugin-babel": "~5.0.0",
     "@vue/cli-plugin-eslint": "~5.0.0",
     "@vue/cli-service": "~5.0.0",
+    "@wasm-audio-decoders/common": "^9.0.7",
+    "@wasm-audio-decoders/ogg-vorbis": "^0.1.20",
     "canvas": "^2.11.2",
     "concurrently": "^9.1.2",
     "cross-env": "^7.0.3",
@@ -93,7 +95,8 @@
     "resedit": "1.7.2",
     "vue-cli-plugin-vuetify": "~2.5.8",
     "wait-on": "^8.0.1",
-    "webpack-plugin-vuetify": "^2.0.0-alpha.0"
+    "webpack-plugin-vuetify": "^2.0.0-alpha.0",
+    "yaml": "^1.10.2"
   },
   "eslintConfig": {
     "root": true,

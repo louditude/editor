@@ -29,13 +29,13 @@ Editor-only terms:
 | Cover | обложка | |
 | Preview (short clip in the song list) | превью | indeclinable |
 | Tuning / capo | строй / каподастр | |
-| Preset / tone (Rocksmith) | пресет | |
+| Preset | пресет | |
 | Offset / shift | сдвиг | |
 | Beat / bar / bar grid | доля / такт / сетка тактов | |
 | Metronome / click (volume caption) | метроном | |
 | Playback / play | воспроизведение / воспроизвести | |
 | Listen (preview player) | прослушивание | |
-| Import / export / save | импорт, импортировать / экспорт / сохранить | dialog titles: «Импорт PSARC», «Импорт Songsterr» |
+| Import / export / save | импорт, импортировать / экспорт / сохранить | |
 | Song info | данные песни | |
 | Lyrics / lyrics track | текст песни, текст / дорожка текста | |
 | Syllable / line | слог / строка | |

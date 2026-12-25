@@ -10,6 +10,8 @@ contextBridge.exposeInMainWorld('musicEditorShell', {
   getPaths: () => ipcRenderer.invoke('shell:get-paths'),
   /** A song is open: closing the window asks first (electron/main.cjs guardWindow). */
   setHasProject: (value) => ipcRenderer.send('shell:set-has-project', Boolean(value)),
+  /** A long import runs: the computer may not fall asleep. */
+  keepAwake: (on) => ipcRenderer.send('shell:keep-awake', Boolean(on)),
   setLanguage: (language, texts) => ipcRenderer.send('shell:set-language', { language, texts }),
   /** @returns {() => void} unsubscribe; `callback({ url, state: 'completed' | 'cancelled' | 'interrupted' })` */
   onDownloadDone: (callback) => {
@@ -34,6 +36,8 @@ contextBridge.exposeInMainWorld('musicEditorShell', {
     separate: (jobId, model, stemMoves) => ipcRenderer.invoke('stems:separate', { jobId, model, stemMoves }),
     splitGuitars: (jobId, parts, maxTracks) => ipcRenderer.invoke('stems:split-guitars', { jobId, parts, maxTracks }),
     splitParts: (jobId, parts, maxTracks) => ipcRenderer.invoke('stems:split-parts', { jobId, parts, maxTracks }),
+    /** @param {Uint8Array[]} tracks - audio files; answers with the same as Ogg Vorbis */
+    encode: (jobId, tracks) => ipcRenderer.invoke('stems:encode', { jobId, tracks }),
     cancel: (jobId) => ipcRenderer.invoke('stems:cancel', { jobId }),
     closeJob: (jobId) => ipcRenderer.invoke('stems:close-job', { jobId }),
     /** @returns {() => void} unsubscribe */
@@ -42,6 +46,17 @@ contextBridge.exposeInMainWorld('musicEditorShell', {
       ipcRenderer.on('stems:job-event', handler)
       return () => ipcRenderer.removeListener('stems:job-event', handler)
     },
+  },
+  /** The folder many imported songs are saved into; implementation in electron/song-folder.cjs. */
+  songFolder: {
+    current: () => ipcRenderer.invoke('song-folder:current'),
+    choose: () => ipcRenderer.invoke('song-folder:choose'),
+    files: () => ipcRenderer.invoke('song-folder:files'),
+    read: (name) => ipcRenderer.invoke('song-folder:read', { name }),
+    song: (name) => ipcRenderer.invoke('song-folder:song', { name }),
+    /** @param {ArrayBuffer | string} bytes */
+    write: (name, bytes) => ipcRenderer.invoke('song-folder:write', { name, bytes }),
+    open: () => ipcRenderer.invoke('song-folder:open'),
   },
   /** Requests of an importer to the sites its manifest names; implementation in electron/importer-net.cjs. */
   importerNet: {

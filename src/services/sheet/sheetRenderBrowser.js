@@ -31,6 +31,17 @@ async function waitForMusicFont(family) {
 }
 
 /**
+ * Not `canvas.toBlob`: Chrome encodes its pictures while the page is idle, and a page in a minimised window waits up to a
+ * second for each (a batch import took several times as long). The pictures are the same, byte for byte.
+ */
+async function pngOf(canvas) {
+  const url = canvas.toDataURL('image/png');
+  // "data:," is what a canvas without a size gives.
+  if (!url.startsWith('data:image/png')) throw new Error(t('sheet.errors.pageEncoding'));
+  return (await fetch(url)).blob();
+}
+
+/**
  * @param {object} score - alphaTab score (its tracks' staff display is changed)
  * @param {number[]} trackIndexes
  * @param {number} instrumentType - 0 = Piano, 1 = Guitar, 2 = Bass
@@ -58,9 +69,7 @@ export async function renderSheetBrowser(score, trackIndexes, instrumentType, mu
       context.globalCompositeOperation = 'source-in';
       context.fillStyle = '#fff';
       context.fillRect(0, 0, page.width, page.height);
-      return new Promise((resolve, reject) => {
-        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error(t('sheet.errors.pageEncoding')))), 'image/png');
-      });
+      return pngOf(canvas);
     },
   });
 }

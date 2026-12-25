@@ -14,9 +14,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
-import { engineFfmpeg, engineStatus, installEngine, probeSong, separateSong } from '../src/stemEngine/engine.js';
+import { encodeVorbis, engineFfmpeg, engineStatus, installEngine, probeSong, separateSong } from '../src/stemEngine/engine.js';
 import { autoStemModel, formatBytes, formatDuration, STEM_MODEL_BEST, STEM_MODEL_FAST } from '../src/stemEngine/choice.js';
 import { STEM_ENGINE_NAMES } from '../src/constants/stemAudio.js';
+import { isOggVorbis } from '../src/utils/stemEncoding.js';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sidecarDir = path.join(repo, 'demucs-sidecar');
@@ -102,4 +103,10 @@ if (!otherRefused) fail('move: Other must never move');
 console.log(`vocal extract: stems ${Object.keys(vocals.stems).join(', ')}`);
 
 fs.rmSync(work, { recursive: true, force: true });
+// The tracks of a batch import as the song file wants them.
+const encoded = Object.values(vocals.stems).map((file, i) => ({ input: file, output: path.join(work, `encoded-${i}.ogg`) }));
+await encodeVorbis(encoded);
+for (const { output } of encoded) if (!(await isOggVorbis(new Blob([fs.readFileSync(output)])))) fail(`${output} is no Ogg Vorbis`);
+console.log(`Ogg Vorbis: ${encoded.length} tracks`);
+
 console.log('test:stems OK');

@@ -2,15 +2,21 @@
   "content": {
     "clearSync": {
       "title": "Usunąć wszystkie punkty synchronizacji?",
-      "text": "Punkt synchronizacji zniknie, a nuty, miary, tekst z czasem partytury, bloki świateł i zmiany presetów wrócą na miejsca wyznaczone przez partyturę. Tego nie można cofnąć. | Wszystkie punkty synchronizacji ({count}) znikną, a nuty, miary, tekst z czasem partytury, bloki świateł i zmiany presetów wrócą na miejsca wyznaczone przez partyturę. Tego nie można cofnąć. | Wszystkie punkty synchronizacji ({count}) znikną, a nuty, miary, tekst z czasem partytury, bloki świateł i zmiany presetów wrócą na miejsca wyznaczone przez partyturę. Tego nie można cofnąć.",
+      "text": "Punkt synchronizacji zniknie, a nuty, miary, tekst z czasem partytury, bloki świateł i zmiany presetów wrócą na miejsca wyznaczone przez partyturę. Ctrl+Z (Cmd+Z) to cofa. | Wszystkie punkty synchronizacji ({count}) znikną, a nuty, miary, tekst z czasem partytury, bloki świateł i zmiany presetów wrócą na miejsca wyznaczone przez partyturę. Ctrl+Z (Cmd+Z) to cofa. | Wszystkie punkty synchronizacji ({count}) znikną, a nuty, miary, tekst z czasem partytury, bloki świateł i zmiany presetów wrócą na miejsca wyznaczone przez partyturę. Ctrl+Z (Cmd+Z) to cofa.",
       "keep": "Zostaw go | Zostaw je | Zostaw je",
       "confirm": "Usuń synchronizację"
     },
     "notices": {
       "pickPartFirst": "Najpierw wybierz partię: kliknij ją w sekcji {section}. Synchronizacja dopasowuje jej nuty do nagrania, więc odtwórz utwór i słuchaj obu.",
-      "syncPointBlocked": "Punkt synchronizacji nie może minąć sąsiednich: wraca na swoje miejsce.",
       "syncPointGap": "Punkty synchronizacji dzieli co najmniej {ms} ms.",
-      "syncPointZero": "Pierwszy punkt synchronizacji zatrzymuje się tutaj: dalej w lewo nuta lub tekst trafiłyby przed 0:00."
+      "syncPointZero": "Pierwszy punkt synchronizacji zatrzymuje się tutaj: dalej w lewo nuta lub tekst trafiłyby przed 0:00.",
+      "syncPointThere": "Na tej mierze jest już punkt synchronizacji.",
+      "syncUndone": "Cofnięto ostatnią zmianę synchronizacji."
+    },
+    "syncPoint": {
+      "hint": "Przeciągnij go na uderzenie. Delete lub kliknięcie prawym przyciskiem go usuwa.",
+      "beatHint": "Przeciągnij tę miarę na uderzenie w nagraniu",
+      "remove": "Usuń ten punkt synchronizacji"
     }
   }
 }

@@ -22,7 +22,7 @@ export const PART_TYPES = Object.freeze({
 /** Score files alphaTab reads, by extension. */
 const SCORE_NAME = /\.(gp|gp3|gp4|gp5|gpx|xml|musicxml|mxl|atex)$/i;
 const MB = 1024 * 1024;
-const LIMITS = Object.freeze({ audios: 24, audioBytes: 1024 * MB, dataChars: 32 * MB, scoreBytes: 64 * MB, coverBytes: 32 * MB, parts: 32, bars: 5000, presets: 400, lyrics: 8 });
+const LIMITS = Object.freeze({ audios: 24, audioBytes: 1024 * MB, dataChars: 32 * MB, scoreBytes: 64 * MB, coverBytes: 32 * MB, parts: 32, bars: 5000, presets: 400, lyrics: 8, songs: 1000 });
 
 function bad(detail) {
   return importerError("badSong", `The importer returned a song the editor cannot use: ${detail}`, { detail });
@@ -75,6 +75,9 @@ function plain(value, field) {
   return JSON.parse(json);
 }
 
+/** What the player chose in an importer's own options for a batch, handed back to it with every song. */
+export const readBatchOptions = (raw) => plain(raw, "the options");
+
 /**
  * @param {object} raw - the importer's answer
  * @returns {object} the checked draft
@@ -103,6 +106,7 @@ export function readSongDraft(raw) {
     }
     const hands = list(entry.hands, `parts[${index}].hands`, 16).map((hand) => (hand === "R" || hand === "L" ? hand : null));
     const capo = Number(entry.capo) || 0;
+    const audioIds = list(entry.audioIds, `parts[${index}].audioIds`, LIMITS.audios).map(Number).filter((n) => Number.isInteger(n) && n >= 0);
     return {
       name: string(entry.name, 60),
       type,
@@ -110,6 +114,7 @@ export function readSongDraft(raw) {
       hands: type === INSTRUMENT_TYPE.PIANO && hands.length === tracks.length ? hands : null,
       capo: Number.isInteger(capo) && capo > 0 && capo <= 24 ? capo : 0,
       presets: plain(list(entry.presets, `parts[${index}].presets`, LIMITS.presets), `parts[${index}].presets`),
+      audioIds,
     };
   });
   if (!parts.length) throw bad("parts is empty");
@@ -126,6 +131,7 @@ export function readSongDraft(raw) {
     album: string(raw.album),
     year: string(raw.year, 10),
     credits: string(raw.credits, 2000),
+    author: string(raw.author, 60),
     cover: blob(raw.cover, "cover", LIMITS.coverBytes, "image/png"),
     preview: blob(raw.preview, "preview", LIMITS.coverBytes, "audio/mpeg"),
     audio,
@@ -136,5 +142,9 @@ export function readSongDraft(raw) {
     a4: Number.isFinite(a4) && a4 >= 380 && a4 <= 500 ? a4 : 440,
     lyrics: plain(list(raw.lyrics, "lyrics", LIMITS.lyrics), "lyrics"),
     findAlbum: raw.findAlbum === true,
+    notice: string(raw.notice, 200),
+    // For a batch (batch/batchImport.js): how many songs the file holds, and what is wrong with a badly made one.
+    songs: Number.isInteger(raw.songs) && raw.songs > 1 ? Math.min(raw.songs, LIMITS.songs) : 1,
+    broken: string(raw.broken, 200),
   };
 }

@@ -13,7 +13,7 @@
  * the song hash changes: with --aliases (the game's Mods/song-hash-aliases.json) old -> new song hash is added. With
  * --backup the original file is copied there first. --verbose prints every changed note.
  *
- * Songs converted from a PSARC before 2026-10-01 carry broken bends in score.gp5 itself (rs-to-score split every
+ * Songs converted from a CDLC before 2026-10-01 carry broken bends in score.gp5 itself (rs-to-score split every
  * sustained bend wrongly across its tied notes): this tool removes the extra rises, exact timing needs a re-import.
  */
 import fs from 'node:fs';

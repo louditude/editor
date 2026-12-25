@@ -13,7 +13,7 @@ forms `one | other`; a noun after a number stays singular, so both forms are oft
 |---|---|---|
 | Part (playable part from tabs) | Partisyon (pl. partisyonlar) | as in the game; "Partisyonu düzenle", "Piyano partisyonu oluştur"; never "parça" (reads as "song") |
 | Audio track | Ses kanalı; short: Kanal | game: track / stem = Kanal; "Ses kanalı ekle"; lane button "Kanal ekle"; fallback names "Kanal {n}", "Ses {n}" |
-| Score track (track of a Guitar Pro / Songsterr file) | Kanal | the same word; context tells it apart ("İşaretlediğiniz her kanal oyunda bir partisyon olur") |
+| Score track (track of a score file) | Kanal | the same word; context tells it apart ("İşaretlediğiniz her kanal oyunda bir partisyon olur") |
 | Lyrics track | Söz kanalı | |
 | Song (being edited) / project | Şarkı / proje | "proje" only in technical errors |
 | Editor (the program, in prose) | editör | product name "Song Editor" / "Louditude Song Editor" stays Latin, never with a suffix ("Song Editor uygulamasında") |
@@ -42,13 +42,13 @@ forms `one | other`; a noun after a number stays singular, so both forms are oft
 | Playback / Play (audio) | Oynat; Pause = Duraklat | the editor's Play is audio playback; the game's Play a Song = “Şarkı çal” (kept as the game names it) |
 | Preview (clip in the song list; listening in a dialog) | Önizleme | "Önizleme sesi", "Partisyon önizlemesinin sesi"; Listen / Stop = Dinle / Durdur |
 | Cover | Kapak / kapak görseli | |
-| Import / export | İçe aktar / dışa aktar | dialog and card titles "PSARC içe aktar", "Songsterr içe aktar"; as a feature name "Songsterr içe aktarma" (no suffix on Songsterr) |
+| Import / export | İçe aktar / dışa aktar | |
 | Install (FFmpeg, yt-dlp, stem engine) | Kur / kurulum | "Kur", "yt-dlp kurulamadı"; the launcher installs the game with "Yükle" (Steam wording) |
 | Upload / download | Yükle / İndir | |
 | Tuning / tuning preset | Akort | select label just "Akort"; Custom = Özel; "String {n}" = Tel {n} |
 | Base frequency (A4) | Kaydın A4 frekansı | cents = sent; decimals with a comma (451,6) |
 | Capo | Kapo | |
-| Preset / tone / factory preset | Preset (pl. presetler) / hazır preset | Rocksmith "tones" = Tonlar (import progress only) |
+| Preset / factory preset | Preset (pl. presetler) / hazır preset | |
 | Preset switch / preset change | Preset geçişi / preset değişimi | |
 | Effect chain / bypass | Efekt zinciri / Bypass | |
 | Offset / shift | Kaydırma / kaydır | "Seviye kaydırma", "Kanalı kaydır", "Kaydır (sn)" |

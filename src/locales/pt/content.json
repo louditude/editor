@@ -2,15 +2,21 @@
   "content": {
     "clearSync": {
       "title": "Limpar todos os pontos de sincronização?",
-      "text": "O ponto de sincronização vai, e as notas, batidas, letras cronometradas pela partitura, blocos de luz e trocas de preset voltam para onde a partitura as colocou. Isto não pode ser desfeito. | Todos os pontos de sincronização {count} vão, e as notas, batidas, letras cronometradas pela partitura, blocos de luz e trocas de preset voltam para onde a partitura as colocou. Isto não pode ser desfeito.",
+      "text": "O ponto de sincronização é removido, e as notas, batidas, letras cronometradas pela partitura, blocos de luz e trocas de preset voltam para onde a partitura as colocou. Ctrl+Z (Cmd+Z) desfaz. | Todos os {count} pontos de sincronização são removidos, e as notas, batidas, letras cronometradas pela partitura, blocos de luz e trocas de preset voltam para onde a partitura as colocou. Ctrl+Z (Cmd+Z) desfaz.",
       "keep": "Mantenha-o | Mantenha-os",
       "confirm": "Limpar sincronização"
     },
     "notices": {
       "pickPartFirst": "Escolha uma parte primeiro: clique nela em {section}. O Sync alinha suas notas com o áudio, então toque a música e ouça ambas.",
-      "syncPointBlocked": "Um ponto de sincronização não pode passar pelos seus vizinhos: ele voltou.",
       "syncPointGap": "Os pontos de sincronização ficam a pelo menos {ms} ms uns dos outros.",
-      "syncPointZero": "O primeiro ponto de sincronização para aqui: mais à esquerda, uma nota ou a letra ficaria antes de 0:00."
+      "syncPointZero": "O primeiro ponto de sincronização para aqui: mais à esquerda, uma nota ou a letra ficaria antes de 0:00.",
+      "syncPointThere": "Esta batida já tem um ponto de sincronização.",
+      "syncUndone": "A última alteração de sincronização foi desfeita."
+    },
+    "syncPoint": {
+      "hint": "Arraste-o até o ataque. Delete ou um clique direito o remove.",
+      "beatHint": "Arraste esta batida até o ataque no áudio",
+      "remove": "Remover este ponto de sincronização"
     }
   }
 }

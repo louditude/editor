@@ -20,7 +20,7 @@ const GAP = MIN_SYNC_POINT_GAP_SECONDS;
 const near = (actual, expected, message, eps = 1e-9) =>
   assert.ok(Math.abs(actual - expected) <= eps, `${message}: ${actual} is not ${expected}`);
 
-// AppContent's borders when a side has no neighbour (edge mode of timeScaling: that side shifts, not stretches).
+// The borders when a side has no neighbour (syncBorders; edge mode of timeScaling: that side shifts, not stretches).
 const MIN_NOTE_V = -9999999;
 const MAX_NOTE_V = 9999999;
 
@@ -35,7 +35,7 @@ const bars = (from, count, length = 2) =>
   Array.from({ length: count }, (_, bar) => ({ data: [0, 1, 2, 3].map((beat) => from + bar * length + (beat * length) / 4) }));
 const scoreLyrics = (times) => ({ tracks: [{ timing: "score", lines: [{ syllables: times.map((time) => ({ time, duration: 0.2 })) }] }] });
 
-/** What AppContent.pointMoved does with a drop: the limits, then the same rescaling of every item. */
+/** What a drag of a point does (SyncPointService.moveSyncPoint): the limits, then the same rescaling of every item. */
 function dragPoint(song, points, index, dropped) {
   const oldStart = points[index];
   let left = null;
@@ -46,7 +46,7 @@ function dragPoint(song, points, index, dropped) {
     if (start > oldStart && (right === null || start < right)) right = start;
   });
   const drop = syncPointDrop(dropped, { oldStart, left, right, earliest: left === null ? earliestMovedTime(song) : null });
-  if (!drop.refused && Math.abs(drop.time - oldStart) > 1e-9) {
+  if (Math.abs(drop.time - oldStart) > 1e-9) {
     const borders = { leftBorder: left ?? MIN_NOTE_V, rightBorder: right ?? MAX_NOTE_V, oldStart, newStart: drop.time };
     scaleAllInstrumentNotes(song.instruments, borders, MIN_NOTE_V, MAX_NOTE_V);
     scaleBeats(song.beats, borders, MIN_NOTE_V, MAX_NOTE_V);
@@ -62,20 +62,20 @@ const increasing = (times) => times.every((time, index) => index === 0 || time >
 // ---- The gap between two points ----
 {
   // On the neighbour: stops a gap after it (it collapsed everything between onto one time before).
-  assert.deepEqual(syncPointDrop(10, { oldStart: 20, left: 10, right: 30 }), { time: 10 + GAP, refused: false, stop: "gap" });
-  assert.deepEqual(syncPointDrop(30, { oldStart: 20, left: 10, right: 30 }), { time: 30 - GAP, refused: false, stop: "gap" });
+  assert.deepEqual(syncPointDrop(10, { oldStart: 20, left: 10, right: 30 }), { time: 10 + GAP, stop: "gap" });
+  assert.deepEqual(syncPointDrop(30, { oldStart: 20, left: 10, right: 30 }), { time: 30 - GAP, stop: "gap" });
   // Inside the gap, on either side.
   assert.equal(syncPointDrop(10.01, { oldStart: 20, left: 10, right: 30 }).time, 10 + GAP);
   assert.equal(syncPointDrop(29.99, { oldStart: 20, left: 10, right: 30 }).stop, "gap");
-  // Past a neighbour: refused, as before.
-  assert.deepEqual(syncPointDrop(9.9, { oldStart: 20, left: 10, right: 30 }), { time: 20, refused: true, stop: null });
-  assert.equal(syncPointDrop(30.1, { oldStart: 20, left: 10, right: 30 }).refused, true);
+  // Past a neighbour it stops there too (the drag shows it: until 2026-12-24 the point went back).
+  assert.deepEqual(syncPointDrop(2, { oldStart: 20, left: 10, right: 30 }), { time: 10 + GAP, stop: "gap" });
+  assert.deepEqual(syncPointDrop(80, { oldStart: 20, left: 10, right: 30 }), { time: 30 - GAP, stop: "gap" });
   // A free drop lands where it was dropped.
-  assert.deepEqual(syncPointDrop(14, { oldStart: 20, left: 10, right: 30 }), { time: 14, refused: false, stop: null });
+  assert.deepEqual(syncPointDrop(14, { oldStart: 20, left: 10, right: 30 }), { time: 14, stop: null });
   // The last point has nothing to its right.
-  assert.deepEqual(syncPointDrop(80, { oldStart: 20, left: 10 }), { time: 80, refused: false, stop: null });
+  assert.deepEqual(syncPointDrop(80, { oldStart: 20, left: 10 }), { time: 80, stop: null });
   // A point of an older project already closer than the gap never moves the wrong way.
-  assert.deepEqual(syncPointDrop(10.005, { oldStart: 10.02, left: 10, right: 30 }), { time: 10.02, refused: false, stop: "gap" });
+  assert.deepEqual(syncPointDrop(10.005, { oldStart: 10.02, left: 10, right: 30 }), { time: 10.02, stop: "gap" });
   assert.equal(syncPointDrop(15, { oldStart: 10.02, left: 10, right: 30 }).time, 15, "away from it is free");
 
   // The whole way: a point dropped on its neighbour keeps the notes, beats and lyrics between them apart, and
@@ -98,12 +98,12 @@ const increasing = (times) => times.every((time, index) => index === 0 || time >
 // ---- The first point stops where the earliest note or lyric reaches 0:00 ----
 {
   // Notes from 2 s, the first point at 5 s: dragged to 1 s, it stops at 3 s (the note at 2 s reaches 0:00).
-  assert.deepEqual(syncPointDrop(1, { oldStart: 5, right: 20, earliest: 2 }), { time: 3, refused: false, stop: "zero" });
-  assert.deepEqual(syncPointDrop(4, { oldStart: 5, right: 20, earliest: 2 }), { time: 4, refused: false, stop: null });
+  assert.deepEqual(syncPointDrop(1, { oldStart: 5, right: 20, earliest: 2 }), { time: 3, stop: "zero" });
+  assert.deepEqual(syncPointDrop(4, { oldStart: 5, right: 20, earliest: 2 }), { time: 4, stop: null });
   assert.equal(syncPointDrop(12, { oldStart: 5, right: 20, earliest: 2 }).time, 12, "to the right: no limit");
   assert.equal(syncPointDrop(0, { oldStart: 5, right: 20, earliest: 6 }).time, 0, "nothing before the point: nothing shifts");
   assert.equal(syncPointDrop(0, { oldStart: 5, right: 20, earliest: null }).time, 0, "an empty song");
-  assert.deepEqual(syncPointDrop(4, { oldStart: 5, earliest: 0 }), { time: 5, refused: false, stop: "zero" }, "an item at 0:00 holds the point");
+  assert.deepEqual(syncPointDrop(4, { oldStart: 5, earliest: 0 }), { time: 5, stop: "zero" }, "an item at 0:00 holds the point");
 
   const song = {
     instruments: [part(2.5, 12)],

@@ -25,6 +25,8 @@ export const EDITIONS = Object.freeze(["full", "light"]);
 const ID = /^[a-z0-9]+(?:[.-][a-z0-9]+)+$/;
 const VERSION = /^(\d{1,5})\.(\d{1,5})\.(\d{1,5})$/;
 const FILE_EXTENSION = /^\.[a-z0-9]{1,12}$/;
+/** The first letters of a file (fileMatch.js): plain ASCII. */
+const FILE_START = /^[\x20-\x7e]{3,16}$/;
 /** Files the editor opens itself: an importer may not take them over. */
 const OWN_EXTENSIONS = Object.freeze([".sngzip", PACKAGE_EXTENSION]);
 
@@ -122,13 +124,21 @@ export function readManifest(source) {
     for (const extension of extensions) {
       if (!FILE_EXTENSION.test(extension) || OWN_EXTENSIONS.includes(extension)) throw badManifest(`${at}.extensions is not usable`);
     }
+    // Files without an ending are known by their first letters. Editors up to 1.0.2 do not know the field.
+    const startsWith = [...new Set(list(entry.startsWith, `${at}.startsWith`, 12))];
+    if (startsWith.some((start) => typeof start !== "string" || !FILE_START.test(start) || !start.trim())) throw badManifest(`${at}.startsWith is not usable`);
     const icon = text(entry.icon, `${at}.icon`, { max: 60 });
+    // The title of a second tile, for many files in a row (batch/batchImport.js); empty: one file at a time.
+    const batch = text(entry.batch, `${at}.batch`, { max: 40 });
+    if (batch && !extensions.length && !startsWith.length) throw badManifest(`${at}.batch needs extensions or startsWith`);
     return {
       id: importId,
       title: text(entry.title, `${at}.title`, { max: 40, required: true }),
       description: text(entry.description, `${at}.description`, { max: 120 }),
       icon: /^mdi-[a-z0-9-]+$/.test(icon) ? icon : "mdi-puzzle-outline",
       extensions,
+      startsWith,
+      batch,
     };
   });
   if (!imports.length) throw badManifest("imports is empty");

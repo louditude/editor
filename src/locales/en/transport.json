@@ -3,7 +3,7 @@
     "play": "Play (Space)",
     "pause": "Pause (Space)",
     "addSync": "Add sync",
-    "addSyncHint": "Mark where a bar of the picked part starts in the audio",
+    "addSyncHint": "Put a sync point on the beat nearest to the playhead, then drag it onto the hit in the audio",
     "volume": {
       "audio": "Audio",
       "audioHint": "Audio track volume",

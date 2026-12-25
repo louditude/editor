@@ -1,0 +1,22 @@
+{
+  "feedpakImport": {
+    "partsHeading": "Partie",
+    "useStems": "Użyj stemów z pakietu: {names}",
+    "unread": "Nie udało się odczytać: {names}.",
+    "guessedBars": "Pakiet nie podaje uderzeń, więc takty są szacunkowe. Ustaw je punktami synchronizacji.",
+    "stemsRefused": "Stemy w tym pakiecie nie należą do pełnego miksu, więc zaimportowano tylko pełny miks.",
+    "import": "Importuj",
+    "progress": {
+      "reading": "Odczytywanie pakietu",
+      "notation": "Tworzenie zapisu nutowego",
+      "audio": "Odczytywanie nagrania"
+    },
+    "errors": {
+      "notPack": "To nie jest utwór FeedPak",
+      "damaged": "Ten pakiet jest uszkodzony",
+      "newer": "Ten pakiet utworzono dla nowszej wersji formatu. Zaktualizuj importer.",
+      "noParts": "Ten pakiet nie ma partii do grania, więc nie ma czego importować.",
+      "noSound": "W tym pakiecie nie ma nagrania"
+    }
+  }
+}

@@ -39,7 +39,7 @@
       },
       "sync": {
         "title": "Notes calées sur les temps",
-        "hint": "Jouez le morceau avec le métronome. Arrêtez-vous sur un temps où les notes s’écartent de l’enregistrement, appuyez sur « {addSync} » et faites glisser le repère vert sur l’attaque. Commencez par la première note, puis ajoutez un point partout où les notes s’écartent à nouveau."
+        "hint": "Jouez le morceau avec le métronome et arrêtez-vous là où les temps s’écartent de l’enregistrement. Attrapez une ligne de temps sur la forme d’onde et faites-la glisser sur l’attaque, ou appuyez sur « {addSync} » : le temps sous la tête de lecture est marqué, et vous faites glisser le drapeau vert. Commencez par la première note, puis recommencez partout où les notes s’écartent à nouveau."
       },
       "split": {
         "title": "Séparer en instruments",

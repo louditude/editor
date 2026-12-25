@@ -1,5 +1,6 @@
 {
   "stemMoves": {
+    "title": "Deixar alguns stems de fora",
     "hint": "A divisão pode confundir um instrumento com outro. Marque o que não existe ou o que você não precisa como faixa: ele não ganha faixa e seu som vai para onde você escolher. Other sempre fica: marque tudo menos a voz para extrair a voz.",
     "no": {
       "drums": "Sem bateria",

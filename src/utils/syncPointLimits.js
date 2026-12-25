@@ -76,23 +76,20 @@ export function earliestMovedTime({ instruments, lyrics } = {}) {
 }
 
 /**
- * Where a dropped sync point lands. Past a neighbour the drop is refused (the point goes back); closer than `gap` to
- * one it stops `gap` away; the first point dragged left stops where `earliest` reaches 0:00. A point already closer
- * than allowed (an older project) never moves the wrong way: it stays where it was.
+ * Where a dragged sync point lands. Closer than `gap` to a neighbour, or past it, it stops `gap` away; the first point
+ * dragged left stops where `earliest` reaches 0:00. A point already closer than allowed (an older project) never moves
+ * the wrong way: it stays where it was.
  *
- * @param {number} dropped - the time the point was dropped at
+ * @param {number} dropped - the time under the mouse
  * @param {object} around
  * @param {number} around.oldStart - where it was
  * @param {number|null} [around.left] - the neighbour point before it; null for the first point
  * @param {number|null} [around.right] - the neighbour point after it; null for the last point
  * @param {number|null} [around.earliest] - earliestMovedTime(); only the first point uses it
  * @param {number} [around.gap]
- * @returns {{ time: number, refused: boolean, stop: null | "gap" | "zero" }} `stop`: why it did not land where dropped
+ * @returns {{ time: number, stop: null | "gap" | "zero" }} `stop`: why it did not land where dropped
  */
 export function syncPointDrop(dropped, { oldStart, left = null, right = null, earliest = null, gap = MIN_SYNC_POINT_GAP_SECONDS }) {
-  if ((left !== null && dropped < left) || (right !== null && dropped > right)) {
-    return { time: oldStart, refused: true, stop: null };
-  }
   const time = Math.max(0, dropped);
   if (time < oldStart) {
     let floor = 0;
@@ -106,13 +103,13 @@ export function syncPointDrop(dropped, { oldStart, left = null, right = null, ea
       stop = "zero";
     }
     floor = Math.min(floor, oldStart);
-    return time < floor ? { time: floor, refused: false, stop } : { time, refused: false, stop: null };
+    return time < floor ? { time: floor, stop } : { time, stop: null };
   }
   if (time > oldStart && right !== null) {
     const ceiling = Math.max(right - gap, oldStart);
-    return time > ceiling ? { time: ceiling, refused: false, stop: "gap" } : { time, refused: false, stop: null };
+    return time > ceiling ? { time: ceiling, stop: "gap" } : { time, stop: null };
   }
-  return { time, refused: false, stop: null };
+  return { time, stop: null };
 }
 
 /**

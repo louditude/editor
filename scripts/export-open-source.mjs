@@ -27,7 +27,7 @@ const ROOTS = [
   'vue.config.cjs', 'babel.config.cjs',
   ...['after-pack.cjs', 'make-pack.mjs', 'pack-files.mjs', 'pack-mac.mjs', 'light-locales.cjs', 'third-party-notices.cjs', 'run-tests.mjs', 'test-updater.mjs',
     'test-stem-engine.mjs', 'test-guitar-split.mjs', 'test-note-split.mjs'].map((name) => `scripts/${name}`),
-  ...['alias-hook.mjs', 'alias-register.mjs', 'audio-file-rows.js', 'audio-track-edit.js', 'bend-curve.js', 'bundled-ffmpeg.js', 'chord-names.js', 'drum-hits.js',
+  ...['alias-hook.mjs', 'alias-register.mjs', 'audio-file-rows.js', 'audio-track-edit.js', 'batch-import.js', 'bend-curve.js', 'bundled-ffmpeg.js', 'chord-names.js', 'drum-hits.js',
     'importer-abc.cjs', 'importer-package.js', 'importer-sandbox.cjs', 'importer-updates.js', 'lights.js', 'link-audio.js',
     'loudness-adjust.js', 'lyrics.js', 'new-song-names.js', 'note-phrases.js', 'note-speed.js', 'piano-from-guitar.js', 'piano-hands.js',
     'playback-scheduler.js', 'preset-loudness.js', 'project-store-clear.js', 'score-import.js', 'score-repeats.js', 'sheet-lyrics.js', 'song-checklist.js', 'song-length.js', 'song-player.js', 'song-sections.js',
@@ -41,8 +41,8 @@ const FILES = [
   'tools/technique-test/all-techniques.gp', 'LICENSE', 'package.json', 'package-lock.json', 'jsconfig.json', '.env.full', '.gitattributes', '.eslintignore',
 ];
 
-/** Never in the copy, whatever imports it: the importers' own code and everything that only releases use. */
-const PRIVATE = /^(src\/(psarc|sng|songsterr|wem)\/|src\/services\/psarc-|importers\/(?!abc\/)|scripts\/(publish|editor-host|bunny|landing|check-bundle|export|server)|landing\/|docs\/(?!effects\.json$)|open-source\/|AGENTS\.md|CLAUDE\.md|demucs-sidecar\/demucs_sidecar\.egg-info\/)/;
+/** Never in the copy, whatever imports it: everything that only releases use. */
+const PRIVATE = /^(importers\/(?!abc\/)|scripts\/(publish|editor-host|bunny|landing|check-bundle|export|server)|landing\/|docs\/(?!effects\.json$)|open-source\/|AGENTS\.md|CLAUDE\.md|demucs-sidecar\/demucs_sidecar\.egg-info\/)/;
 
 /** Only a list of changes of the font, its licence does not ask for it. */
 const SKIPPED = new Set(['public/font/Bravura-FONTLOG.txt']);
@@ -176,7 +176,7 @@ function publicPackage(text, files) {
   manifest.scripts['pack:stage'] = 'npm run build:full && node scripts/make-pack.mjs';
   manifest.scripts = Object.fromEntries(Object.entries(manifest.scripts).filter(([, command]) => [...command.matchAll(/(?:scripts|tests|tools)\/[\w./-]+/g)].every(([file]) => files.has(file))));
   manifest.dependencies = Object.fromEntries(Object.entries(manifest.dependencies).filter(([name]) => used(name)));
-  for (const name of ['canvas', 'jsdom', '@coderline/alphaskia', '@coderline/alphaskia-windows']) if (!used(name)) delete manifest.devDependencies[name];
+  for (const name of ['canvas', 'jsdom', '@coderline/alphaskia', '@coderline/alphaskia-windows', '@wasm-audio-decoders/common', '@wasm-audio-decoders/ogg-vorbis']) if (!used(name)) delete manifest.devDependencies[name];
   return `${JSON.stringify(manifest, null, 2)}\n`;
 }
 

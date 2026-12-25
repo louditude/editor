@@ -4,8 +4,8 @@ type: reference
 status: stable
 code:
   - src/services/LyricsService.js
-  - src/services/psarc-lyrics.js
-  - src/songsterr/lyrics.js
+  - src/services/cdlc-lyrics.js
+  - src/tones/lyrics.js
   - src/composables/useLyricsEditor.js
   - src/components/LyricsPanel.vue
   - src/components/LyricsPreview.vue
@@ -14,7 +14,7 @@ code:
   - src/EditorService.js
 related:
   - formats/sngzip.md
-  - flows/import-psarc.md
+ 
   - flows/import-notation.md
   - flows/sync-points.md
   - integration/game-contract.md
@@ -23,7 +23,7 @@ last_verified: 2026-12-22 @ d359bda (+ uncommitted: the Lyrics panel, lines with
 
 # lyrics.json (Song Lyrics)
 
-Optional entry in the `.sngzip`, one per song. Design, source research (Rocksmith 2014 PSARC, Songsterr) and owner decisions: game repo `Docs/Decisions/0012-lyrics-format.md`.
+Optional entry in the `.sngzip`, one per song. Design, source research (the source format 2014 CDLC, the tab site) and owner decisions: game repo `Docs/Decisions/0012-lyrics-format.md`.
 
 **Producer:** `lyricsToSaveObject` in `src/services/LyricsService.js`, written by `buildProjectZipFromStore` (`src/EditorService.js`) only when at least one track has lines.
 **Consumers:** the editor (`projectStore.applyProjectObject` → `setLyrics`) and the game (`FSongDataParser::ParseLyrics`, karaoke overlay `ULyricsDisplay`).
@@ -33,18 +33,18 @@ Optional entry in the `.sngzip`, one per song. Design, source research (Rocksmit
 
 ```json
 { "tracks": [ {
-    "name": "Vocals (Romaji)", "lang": "ja-Latn", "timing": "audio", "audioIds": [2],
+    "name": "Vocals (Romaji)", "lang": "ja-Latn", "timing": "audio", "audioIds": [2]
     "lines": [ { "syllables": [
-      { "text": "Atara", "join": true, "time": 12.597, "duration": 0.911,
+      { "text": "Atara", "join": true, "time": 12.597, "duration": 0.911
         "originalTime": 12.597, "originalDuration": 0.911, "midi": 67 } ] } ] } ] }
 ```
 
 | Field | Type | Meaning |
 |---|---|---|
 | `tracks[].name` | string | Display name (`Vocals`, `Vocals (Japanese)`, score track name). |
-| `tracks[].lang` | string | BCP-47 tag, optional. PSARC: `ja` for `jvocals`, `ja-Latn` for the romaji `vocals` of the same song, else empty. |
-| `tracks[].timing` | `"audio"` \| `"score"` | `audio`: already in audio time (PSARC). Sync points never move it. `score`: from the score tempo (GP/Songsterr). Sync points move it like notes, "Clear All Sync Points" restores `originalTime`. |
-| `tracks[].audioIds` | number[] | Vocal stem indices into `manifest.audios`, optional. PSARC import with stems → `[2]` (Vocals). New lyrics in a song the editor split → its Vocals, or the track that took its sound (`splitLyricsTracks`, since 2026-12-22). |
+| `tracks[].lang` | string | BCP-47 tag, optional. CDLC: `ja` for `jvocals`, `ja-Latn` for the romaji `vocals` of the same song, else empty. |
+| `tracks[].timing` | `"audio"` \| `"score"` | `audio`: already in audio time (CDLC). Sync points never move it. `score`: from the score tempo (GP/the tab site). Sync points move it like notes, "Clear All Sync Points" restores `originalTime`. |
+| `tracks[].audioIds` | number[] | Vocal stem indices into `manifest.audios`, optional. CDLC import with stems → `[2]` (Vocals). New lyrics in a song the editor split → its Vocals, or the track that took its sound (`splitLyricsTracks`, since 2026-12-22). |
 | `lines[].whole` | bool | Only when `true`: just the start and the end of the line are known (below). |
 | `lines[].syllables[]` | object[] | One display line. |
 | `text` | string | Syllable text without markup. |
@@ -74,9 +74,9 @@ One press per line says when the line starts and ends, not when its words are su
 
 | Source | Code | Lines | `join` | Time |
 |---|---|---|---|---|
-| PSARC `songs/bin/generic/<key>_vocals.sng` or `songs/bin/macos/…` (Mac packs, `findSngEntry`), `_jvocals.sng` (SNG `Vocals` section) | `readPsarcLyricsTracks` → `lyricsFromRocksmithVocals` | Split after RS suffix `+` | RS suffix `-` | `Time` + `timeOffset` (PSARC import passes `-finalCutSeconds`). Syllables ending before 0 are dropped |
-| Songsterr import (editor and CLI): the lead vocal track's JSON (`newLyrics`) | `lyricSyllablesFromRevision` → `songsterrLyricsTrack` (`src/songsterr/lyrics.js`) | `groupSyllablesByCapitals`: break before a capitalized word ("I", "I'm", … only after `.` `?` `!`) or at a rest ≥ 1.5 s, even inside a word; 42-character cap | GP suffix `-` | Syllables aligned to the notes by DP (text lines to phrases between rests; grace / slurred notes and text left out after `...` cheap to skip), then bar positions on the clip grid (`time`) and the score bar starts (`originalTime`). 74% of words within 0.3 s of Whisper on six songs. Details: `flows/import-songsterr.md` |
-| Score file: GP3/4/5/GPX/MusicXML, incl. Songsterr GP exports (AlphaTab `Beat.lyrics[line]`) | `scoreService.loadScoreLyrics` + `extractLoadedScoreLyrics` → `lyricsFromScoreTrack` | `groupSyllablesIntoLines`: break at a rest ≥ 0.6 s, or ≥ 0.15 s before a capitalized word; lines over 42 characters split at the widest word gap | GP suffix `-` | Beat start via `tickCache`. A syllable lasts over tied and empty-lyric beats (GP `_`) until the next syllable or rest |
+| CDLC: the vocals data inside the archive | `readCdlcLyricsTracks` → `lyricsFromCdlcVocals` | Split after suffix `+` | Suffix `-` | `Time` + `timeOffset` (CDLC import passes `-finalCutSeconds`). Syllables ending before 0 are dropped |
+| the tab site import (editor and CLI): the lead vocal track's JSON (`newLyrics`) | `lyricSyllablesFromRevision` → `onlineTabLyricsTrack` (`src/tones/lyrics.js`) | `groupSyllablesByCapitals`: break before a capitalized word ("I", "I'm", … only after `.` `?` `!`) or at a rest ≥ 1.5 s, even inside a word; 42-character cap | GP suffix `-` | Syllables aligned to the notes by DP (text lines to phrases between rests; grace / slurred notes and text left out after `...` cheap to skip), then bar positions on the clip grid (`time`) and the score bar starts (`originalTime`). 74% of words within 0.3 s of Whisper on six songs. Details: |
+| Score file: GP3/4/5/GPX/MusicXML, incl. the tab site GP exports (AlphaTab `Beat.lyrics[line]`) | `scoreService.loadScoreLyrics` + `extractLoadedScoreLyrics` → `lyricsFromScoreTrack` | `groupSyllablesIntoLines`: break at a rest ≥ 0.6 s, or ≥ 0.15 s before a capitalized word; lines over 42 characters split at the widest word gap | GP suffix `-` | Beat start via `tickCache`. A syllable lasts over tied and empty-lyric beats (GP `_`) until the next syllable or rest |
 | Written by hand in the panel (typed or pasted) | `lyricsTrackFromText` | One per row, `/` splits, blank rows skipped | Line-editor suffix `-` | `audio` timing; no line has a time until it is given one by hand (below). Until 2026-12-22 a placeholder, one line every 3 s |
 
 ## Editing: the Lyrics panel
@@ -108,7 +108,7 @@ The keys go to a window capture listener, never while typing in a field or with 
 **The rest of the panel:**
 
 - "38 / 38 lines have a time" (by words: "… are timed by words") with a progress bar; a line with word times has a "…" mark in the list; the list shows each line's start, or "—". The checklist's Lyrics step is done when every line has a time (`untimedLyricLines`).
-- Import menu: project score file, another score file, **Write lyrics** (a text box, one row per line). Score import asks to clear sync points (score timing must start unscaled) only once a line with lyrics is chosen. Until 2026-12-19 Full also read a PSARC into the open song; the CDLC importer brings the lyrics with the whole song (game ADR 0145).
+- Import menu: project score file, another score file, **Write lyrics** (a text box, one row per line). Score import asks to clear sync points (score timing must start unscaled) only once a line with lyrics is chosen. Until 2026-12-19 Full also read a CDLC into the open song; the CDLC importer brings the lyrics with the whole song (game ADR 0145).
 - Line text (double click or the pencil): syllables separated by spaces, trailing `-` joins the next one, a standalone `/` splits the line. The same syllable count keeps the timing; with another count the line keeps its span and its words lose their times (`whole`). Empty text deletes the line.
 - Track settings (folded): name, language, vocal audio link, **Shift track** by N seconds, delete.
 - Preview (`LyricsPreview.vue`): the current line with the sung part highlighted and the next line, on the song player's clock. The same line-visibility rule as the game (`findDisplayLineIndex`: 2 s lead-in, 1.5 s hold).
@@ -117,6 +117,6 @@ The keys go to a window capture listener, never while typing in a field or with 
 
 - `normalizeLyrics` drops syllables without text, empty lines and empty tracks; unknown `timing` → `audio`. A line where only some syllables have a time keeps those and loses the others.
 - A lyric that really ends in `-` cannot be typed in the line editor (the suffix means "join").
-- AlphaTab assigns GP lyric chunks to every non-rest beat, including tied beats. Songsterr counts only played (non-tied) beats, so lyrics of a Songsterr GP export can drift by one syllable after a tie. Check the preview and fix with line edits. The Songsterr import does not have this problem: it reads the lyrics from the Songsterr JSON itself.
+- AlphaTab assigns GP lyric chunks to every non-rest beat, including tied beats. the tab site counts only played (non-tied) beats, so lyrics of a the tab site GP export can drift by one syllable after a tie. Check the preview and fix with line edits. The the tab site import does not have this problem: it reads the lyrics from the the tab site JSON itself.
 - Deleting an audio track remaps `audioIds` (`remapLyricsAudioIdsAfterAudioDeleted`); merging tracks or splitting one by notes moves them too (`projectStore.remapAudioIds`, since 2026-11-12: a merged track takes its tracks' lyrics, a split track hands them to every new track).
-- Test: `npm run test:lyrics [path/to/song_p.psarc ...]` (see `testing/test-scripts.md`).
+- Test: `npm run test:lyrics [path/to/song_p.cdlc ...]` (see `testing/test-scripts.md`).

@@ -6,6 +6,7 @@ const fsPromises = require('fs/promises')
 const { registerStemEngineIpc } = require('./stem-engine-ipc.cjs')
 const { registerImporterNetIpc } = require('./importer-net.cjs')
 const { registerLinkAudioIpc } = require('./link-audio.cjs')
+const { registerSongFolderIpc } = require('./song-folder.cjs')
 const { shellText, setShellTexts, shellLanguage } = require('./shell-texts.cjs')
 
 /** @type {BrowserWindow | null} */
@@ -226,6 +227,7 @@ function registerIpc() {
   registerStemEngineIpc(ipcMain)
   registerImporterNetIpc(ipcMain)
   registerLinkAudioIpc(ipcMain)
+  registerSongFolderIpc(ipcMain)
 }
 
 app.whenReady().then(() => {

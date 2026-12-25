@@ -3,7 +3,7 @@
     "play": "Tooltip of the round play button. Space = the keyboard key.",
     "pause": "Tooltip of the round play button while playing. Space = the keyboard key.",
     "addSync": "Small button, keep short (max ~12 chars). Adds a sync point: a marker tying a bar of the score to a moment in the audio. Also quoted in checklist.items.sync.hint.",
-    "addSyncHint": "Tooltip of Add sync. \"Part\" = a playable instrument part (guitar, bass, keys, drums).",
+    "addSyncHint": "Tooltip of Add sync. The point lands on the beat of the score nearest to the playback position; the author then drags it to where that beat is heard (\"hit\" = the audible attack in the recording).",
     "volume": {
       "audio": "Tiny caption over a 76 px volume slider, shown in capitals; max ~8 chars. The song's audio track.",
       "audioHint": "Tooltip of the audio volume slider.",

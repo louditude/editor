@@ -1,7 +1,7 @@
 {
   "repositories": {
-    "insomnia.cdlc-import": "https://gitlab.com/insomnia-ltd/louditude-cdlc-import",
-    "insomnia.songsterr-import": "https://gitlab.com/insomnia-ltd/louditude-sngstr-import"
+    "louditude.feedpak-import": "https://github.com/louditude/feedpak-import",
+    "louditude.midi-import": "https://github.com/louditude/midi-import"
   },
   "catalogue": "https://louditude-editor.b-cdn.net/importers/"
 }

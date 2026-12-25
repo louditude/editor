@@ -210,6 +210,7 @@ async function start(message) {
       file: message.file,
       language: message.language,
       edition: message.edition,
+      batch: message.batch ? Object.freeze(message.batch) : null,
       progress: (text) => send({ type: "progress", text: String(text ?? "") }),
       ask,
       dialog,

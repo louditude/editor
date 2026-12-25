@@ -29,6 +29,7 @@
       "failed": "The importer stopped: {detail}",
       "badSong": "The importer returned a song the editor cannot use: {detail}.",
       "noAudio": "The song has no recording, and the editor needs one.",
+      "fileInUse": "The song’s file is open in another program. Close it and start again.",
       "badLink": "The importer asked for the sound of something that is not a YouTube video: {link}"
     },
     "ytDlp": {

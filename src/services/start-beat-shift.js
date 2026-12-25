@@ -10,9 +10,9 @@
  * The fix must happen BEFORE the GP5 conversion, because the AlphaTab score/partitura is
  * built from the GP5: we rotate which ebeats are bar starts (Measure>=0) on the Song2014
  * model, so getBars() regroups every bar correctly. The notes keep their times; only the bar
- * lines move. The integer amount is NOT recoverable from the file (notes, sections, phrases
- * are all self-consistent within the authored grid), so it is a human call — detect only
- * gates the dialog, and `guess*` is just an editable suggestion.
+ * lines move. By how many beats: the downbeat detector hears it in the recording and the
+ * notes. Where it cannot (not in 4/4, no sound), `detect*` says whether to ask the user and
+ * `guess*` fills in a suggestion.
  */
 
 const SQUEEZE_RATIO_THRESHOLD = 0.9; // first bar duration / median bar duration below this = squeezed

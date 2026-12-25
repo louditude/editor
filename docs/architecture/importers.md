@@ -22,17 +22,19 @@ code:
 related:
   - open-source.md
   - architecture/process-model.md
-  - flows/import-psarc.md
-  - flows/import-songsterr.md
+ 
+  - flows/import-con.md
+  - flows/import-feedpak.md
+ 
   - testing/test-scripts.md
-last_verified: 2026-12-23 @ 5c4ae0d (+ the catalogue without versions); before: 2026-12-22 @ d359bda (+ uncommitted: the catalogue has its own assets); before: 2026-12-21 @ d359bda (+ uncommitted: barPlan.js and soundPresets.js shared); before: 2026-12-21 @ 3d76227 (+ uncommitted: lyrics and preset changes on every pass of a repeat); before: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ 2db74d5 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ a5e3770 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ af9670c (+ uncommitted: yt-dlp's JavaScript engine); before: 2026-12-19 @ af9670c (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ af9670c (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ 2fa9895 (0.5.0)
+last_verified: 2026-12-25 @ d41d0f6 (+ uncommitted: song draft gains author and audioIds, shared/midi.js); before: 2026-12-25 @ d41d0f6 (+ uncommitted: CON Import takes an open .mogg, Unlicense); before: 2026-12-24 @ d41d0f6 (+ uncommitted: CON Import in batches, files known by their first letters); before: 2026-12-24 @ d41d0f6 (+ uncommitted: batch import); before: 2026-12-24 @ d41d0f6 (+ uncommitted: CON Import); before: 2026-12-24 @ d41d0f6 (+ uncommitted: the importer finds the downbeat); before: 2026-12-23 @ 5c4ae0d (+ the catalogue without versions); before: 2026-12-22 @ d359bda (+ uncommitted: the catalogue has its own assets); before: 2026-12-21 @ d359bda (+ uncommitted: barPlan.js and soundPresets.js shared); before: 2026-12-21 @ 3d76227 (+ uncommitted: lyrics and preset changes on every pass of a repeat); before: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-20 @ 2db74d5 (+ uncommitted: the public copy for GitHub); before: 2026-12-20 @ a5e3770 (+ uncommitted: fewer starts of yt-dlp, one question at a time); before: 2026-12-19 @ af9670c (+ uncommitted: yt-dlp's JavaScript engine); before: 2026-12-19 @ af9670c (+ uncommitted: the other tracks in the score); before: 2026-12-19 @ af9670c (+ uncommitted: importers without a list of sites); before: 2026-12-19 @ 2fa9895 (0.5.0)
 ---
 
 # Importers (import plugins)
 
 An importer turns a foreign file into a song. It is a separate, signed package that a player installs; the editor itself names none and ships none (game ADR 0145, task `T-464`). Both editions have the window, and an importer states which of them it runs in. Everything that is not `.sngzip`, Guitar Pro, MusicXML or audio comes in this way: the editor has no archive code, no keys and no site of another company, and names none (§ What the editor may not carry).
 
-Built: the Import window, installing and updating, the sandbox, windows of the importers' own, internet access (desktop app), the song draft, an example (ABC notation), audio from a link (desktop app), the CDLC importer (`importers/cdlc/`), the Songsterr importer (`importers/songsterr/`, Songsterr Import) and the catalogue page (`importers/catalogue/`). Both importers (CDLC Import 1.0.1, and Songsterr Import 1.0.0 under its first name Online Tab Import) and the catalogue are published since 2026-12-19; the editor with the window is not. The built-in **Import PSARC** and **Import Songsterr** of the desktop app are gone from the working copy since the same day: the next release has neither.
+Built: the Import window, installing and updating, the sandbox, windows of the importers' own, internet access (desktop app), the song draft, an example (ABC notation), audio from a link (desktop app), the CDLC importer (`importers/cdlc/`), the online tab importer (`importers/online-tab/`, Online Tab Import) and the catalogue page (`importers/catalogue/`). Both importers (CDLC Import 1.0.1, and Online Tab Import 1.0.0 under its first name Online Tab Import) and the catalogue are published since 2026-12-19; the editor with the window is not. The built-in **Import CDLC** and **Import Online Tab** of the desktop app are gone from the working copy since the same day: the next release has neither.
 
 ## The window (`ImportHub.vue`)
 
@@ -40,6 +42,7 @@ Start page → **Import** ("CDLC and other formats and services"). From top to b
 
 - Any file dropped on the start page that is not a `.sngzip` opens the window. An importer is offered for installing. A song goes to the importer that takes its extension; with several, the tiles show those and the player picks; with none, the window says so.
 - Before installing, the window shows the author ("not checked"), the author's own description in quotes, where the package came from, which hosts are asked for updates, and what an importer can reach: only the file it is given, or also the internet.
+- **Many songs** (since 2026-12-24, not published yet): a tile of its own when an installed importer has `batch`; several files or a folder dropped or picked open the same window (`flows/batch-import.md`).
 - While an import runs, the window shows its progress text or the importer's own window. The importer's name stays at the bottom left, and Cancel (ours, always there) ends it at once.
 
 ## Package (`packageFormat.js`)
@@ -54,7 +57,7 @@ A `.ltimporter` file is JSON: `{ louditudeImporter: 1, manifest: "<JSON text>", 
 | `name`, `author`, `description` | Shown to the player; no product names of other companies in ours (game ADR 0117) |
 | `editions` | `["full"]` or `["full", "light"]`; refused in the other edition |
 | `internet` | `true` = it may connect to any site, Full only; the player is told before installing. Missing = no internet |
-| `imports` | One tile each: `id`, `title`, `description`, `icon` (`mdi-…`), `extensions` (`[".abc"]`; empty = asks by itself, no file) |
+| `imports` | One tile each: `id`, `title`, `description`, `icon` (`mdi-…`), `extensions` (`[".abc"]`; empty = asks by itself, no file), `startsWith` (the first letters of files without an ending, `["CON "]`, 3 to 16 ASCII characters; `src/importers/fileMatch.js`), `batch` (the title of a second tile, for many files: § Many files; needs `extensions` or `startsWith`). Song Editor 1.0.2 and older leave `startsWith` and `batch` out |
 | `updates` | Up to five https addresses asked for a newer version besides the one it was installed from |
 
 Signature: ECDSA P-256 / SHA-256 over the exact manifest and code text (chosen when Full ran on Electron 34, which had no Ed25519 in WebCrypto). It proves that an update comes from the maker of the installed version. It says nothing about who that is or whether the importer is good. An update with another key is refused.
@@ -116,7 +119,7 @@ In Light the function ends with "only in the full version". An importer that can
 
 ```js
 louditude.onImport(async ({ importId, file, language, edition, ask, dialog, decodeAudio, audioFromLink, progress }) => {
-  const { tempo } = await ask({ title: "…", text: "…", confirm: "Import",
+  const { tempo } = await ask({ title: "…", text: "…", confirm: "Import"
     fields: [{ id: "tempo", type: "number", label: "Tempo", value: 120, min: 30, max: 300 }] });
   progress("Reading the notes");
   return { title, artist, audio: [{ name, file }], score: { name: "score.gp5", file }, parts: [{ name, type: "guitar", tracks: [0] }], barStarts };
@@ -131,15 +134,15 @@ The importer describes the window, the editor draws it with its own controls (`i
 
 ```js
 const picked = await dialog((data, { close }) => ({
-  title: data.song?.title ?? "Find a song",
-  wide: Boolean(data.song),
+  title: data.song?.title ?? "Find a song"
+  wide: Boolean(data.song)
   content: [
-    !data.song && { type: "text", bind: "link", label: "Link" },
-    data.song && { type: "table", columns: ["", "Track"], rows: data.song.tracks.map((track) => [{ type: "switch", bind: [track, "on"] }, track.name]) },
-  ],
+    !data.song && { type: "text", bind: "link", label: "Link" }
+    data.song && { type: "table", columns: ["", "Track"], rows: data.song.tracks.map((track) => [{ type: "switch", bind: [track, "on"] }, track.name]) }
+  ]
   buttons: [data.song
     ? { label: "Import", primary: true, click: () => close(data) }
-    : { label: "Find", primary: true, disabled: !data.link, click: async () => { data.song = await load(data.link); } }],
+    : { label: "Find", primary: true, disabled: !data.link, click: async () => { data.song = await load(data.link); } }]
 }), { link: "", song: null });
 ```
 
@@ -151,7 +154,7 @@ const picked = await dialog((data, { close }) => ({
 | `draw()` | Shows the window again after something that did not come from the player (a slow comparison that was not awaited) |
 | `false`, `null` | Leave a gap. Keep the gaps: the place in the list is how the editor knows a field again |
 
-Texts: a plain string, `heading`, `note`, `alert` (`kind`), `steps`, `progress`, `divider`. Layout: `row`, `column`, `box`, `group` (folds), `table`; `grow` and `width` on anything. Media: `image` (a Blob; `click` gets `{ x, y }` from 0 to 1), `player` (a Blob). Fields: `text`, `number`, `slider`, `switch`, `select`, `choice` (one of a list), `choices` (several), `files`, `audioFiles` (names, lengths and order, as in New song), `stems` (below). Options: `{ value, label, note, icon, image }` or a plain text. An element the editor does not know stops the import with its name.
+Texts: a plain string, `heading`, `note`, `alert` (`kind`), `steps`, `progress`, `divider`. Layout: `row`, `column`, `box`, `group` (folds), `table`; `grow` and `width` on anything. Media: `image` (a Blob; `click` gets `{ x, y }` from 0 to 1), `player` (a Blob; starting one stops the others of the window, since 2026-12-24). Fields: `text`, `number`, `slider`, `switch`, `select`, `choice` (one of a list), `choices` (several), `files`, `audioFiles` (names, lengths and order, as in New song), `stems` (below). Options: `{ value, label, note, icon, image }` or a plain text. An element the editor does not know stops the import with its name.
 
 `ask({ title, text, fields, confirm })` is the short way: fields with an `id`, one button, the values by id.
 
@@ -168,23 +171,41 @@ There are no links and no picture addresses on purpose: an address can carry dat
 | Field | Meaning |
 |---|---|
 | `title`, `artist`, `album`, `year`, `credits` | Texts |
+| `author` | "Chart by …", up to 60 characters; set into the project's `author` metadata (since 2026-12-25) |
 | `findAlbum` | `true`: when the draft has neither an album nor a cover, the editor looks them up by title and artist (iTunes, MusicBrainz) |
-| `cover`, `preview` | Image / MP3 blobs; without a preview the editor makes one, at save when there are no `barStarts` |
+| `cover`, `preview` | Image / MP3 blobs; without a preview, or with one over 60 s (some packs carry the whole song), the editor makes its own, at save when there are no `barStarts` |
 | `audio` | `[{ name, file }]`, at least one, 1 GB together |
 | `score` | `{ name, file }`: GP3–GP8, MusicXML or alphaTex; the extension says which. It may hold tracks that no part plays: the editor reads chord names and finds chords from all of them (`reference/chord-names.md`) |
-| `parts` | `[{ name, type, tracks, hands, capo, presets }]`: `guitar` / `bass` / `piano` / `drums`, score track numbers (several = merged), `"R"` / `"L"` per track for keys. `capo`: only when the score does not say it. `presets`: `{ name, code, timestamps }` as in a song file (`formats/preset-chain.md`) |
+| `parts` | `[{ name, type, tracks, hands, capo, presets, audioIds }]`: `guitar` / `bass` / `piano` / `drums`, score track numbers (several = merged), `"R"` / `"L"` per track for keys. `capo`: only when the score does not say it. `presets`: `{ name, code, timestamps }` as in a song file (`formats/preset-chain.md`). `audioIds`: indices into the `audio` array that tell the editor which audio tracks this part plays over, instead of guessing after the stem split (since 2026-12-25) |
 | `barStarts` | Seconds in the recording where each bar starts, in playing order; a score with repeat signs may also give one per written bar, and the editor places the later passes by the score's tempo (`playedBarStarts`); without them the score's tempo stays, for music made from the score or a song the author syncs by hand (lyrics and preset switches then on the score's tempo too). Lyrics and preset changes stand on the same grid as `barStarts`; given per written bar (or with none), the editor puts each on every pass of its bar when it writes the repeats out (`draftTimesOnEveryPass` in `src/services/scoreRepeats.js`, since 2026-12-21): one on the first downbeat or before it (the starting sound) stays once |
 | `a4` | Tuning of A4 in Hz, 440 without it |
 | `lyrics` | Lyrics tracks (`formats/lyrics.md`) |
 | `stems` | What the `stems` element gave: `{ split, guitars, moves }` |
+| `notice` | A sentence for the author, 200 characters at most, shown at the bottom for 10 s once the song is open and the question about found chords is answered. For something the importer decided by itself (since 2026-12-24; Song Editor 1.0.2 and older leave it out) |
+| `songs` | How many songs the file holds, 1 without it. A batch asks for the others one by one (since 2026-12-24) |
+| `broken` | A sentence about what is wrong with the file, 200 characters at most. In a batch the player decides whether such songs are imported, and the report shows it (since 2026-12-24) |
 
 `SongDraftImportService.js` builds the project from it, then comes the question about found chords, and only after its answer the stem split (`handleSongDraft` in `App.vue`): the first split on a computer opens windows of its own, which lay over the question in 1.0.0.
 
+### Many files
+
+An importer whose import has `"batch": "Many CDLC"` takes part in the batch import (`flows/batch-import.md`); the text is the title of its second tile, next to the one for a single file. Its context has `batch` then (`null` in a single import).
+
+First it is started once without a file, with `batch: { song: null }`, for its options for all songs: it opens a window with them and returns what was chosen, as plain data. The editor shows the window's content among its own settings (the stems are not the importer's here) and leaves its buttons out: Start presses the `primary` one. No options: return `null` right away.
+
+Then it is started once per song as always, with `batch: { song, options }`: the number of the song in the file, from 0, and the data from before. It
+
+- takes those options instead of asking for them, and opens a window only for a question about this very song. The editor runs the song again at the end to ask it, so the same file has to come to the same question;
+- opens that window with a usable choice and a `primary` button: Default for all presses it;
+- returns `songs` when the file holds several, and `broken` instead of a warning window.
+
+What it decided by itself goes into `notice`, which the report shows. `api` stays 1.
+
 ## What the editor may not carry
 
-`scripts/check-bundle.mjs` fails a build that holds an archive key or one of the words Rocksmith, Songsterr, PSARC, in any case, anywhere: in a text, in a comment, inside a name of a variable, in a file name (game ADR 0114, 0117, 0145). "CDLC" is allowed. It runs at the end of `npm run pack:stage` and on both editions at a publish.
+`scripts/check-bundle.mjs` fails a build that holds an archive key or one of the words the source format, the tab site, CDLC, in any case, anywhere: in a text, in a comment, inside a name of a variable, in a file name (game ADR 0114, 0117, 0145). "CDLC" is allowed. It runs at the end of `npm run pack:stage` and on both editions at a publish.
 
-- `src/psarc/`, `src/sng/`, `src/wem/` and `src/songsterr/` stay in this repository as the importers' code (and the command-line tools'). No file of the app imports them.
+- `src/import/`, `src/import/`, `src/import/` and `src/tones/` stay in this repository as the importers' code (and the command-line tools'). No file of the app imports them.
 - What both sides need lives outside them: `src/tones/` (tone templates, keys presets, `soundPresets.js`: a sound's template and a part's presets), `src/services/partMerge/barPlan.js` (tracks merged by bars, also used by Import parts), `src/utils/albumLookup.js`, `src/utils/loadScoreHeadless.js`, `src/audioTools/audioTools.js`.
 - An importer's messages are in its own `locales/`, checked together with the editor's (`tools/i18n/check-locales.mjs`); its licences are in its own `third-party/`.
 
@@ -216,11 +237,11 @@ The output folder of `build.mjs` is the importer's repository, to commit as it i
 
 ## The CDLC importer (`importers/cdlc/`)
 
-Reads `.psarc` in both editions. `build.mjs` bundles the editor's own `src/psarc` and `src/sng` with `importer.js` into one script (texts, the Vorbis codebook `packed_codebooks_aoTuV_603.bin` inside) and packs it: `node importers/cdlc/build.mjs [--key <key file>]` → `.pack/importers/cdlc/` (ignored by git; a throwaway key without `--key`).
+Reads `.cdlc` in both editions. `build.mjs` bundles the editor's own `src/import` and `src/import` with `importer.js` into one script (texts, the Vorbis codebook `packed_codebooks_aoTuV_603.bin` inside) and packs it: `node importers/cdlc/build.mjs [--key <key file>]` → `.pack/importers/cdlc/` (ignored by git; a throwaway key without `--key`).
 
-Its window: the song (a list when the archive holds several), splitting into stems, and under Advanced **Cut the silence before the music** (on) and **Start beat shift**. A squeezed first bar brings up a question. The rules: `src/psarc/song-timing.js`, `src/utils/leadingSilence.js`, `src/services/start-beat-shift.js`. How it reads a song: `flows/import-psarc.md`.
+Its window: the song (a list when the archive holds several), splitting into stems, and under Advanced **Cut the silence before the music** (on) and **Start beat shift** (Auto, or a number of beats). On Auto it finds the downbeat by itself, turns the bars when it is more than 0.9 sure and says so; otherwise the author picks one of the versions with a metronome by ear (`metronomeVersions.js`). A file whose notes do not keep to its beats gets a warning instead, with **Import anyway**. The listening window uses only elements that Song Editor 1.0.2 knows: a row of a `choice` with one option and a `player`. The rules: `src/services/downbeat.js`, `src/import/song-timing.js`, `src/utils/leadingSilence.js`, `src/services/start-beat-shift.js`. How it reads a song:.
 
-The archives of the game's own installation are refused in every copy signed with the importer's key (`RELEASE`, game ADR 0114); a local build follows the owner's switch in `src/psarc/game-archives.js`.
+The archives of the game's own installation are refused in every copy signed with the importer's key (`RELEASE`, game ADR 0114); a local build follows the owner's switch in `src/import/game-archives.js`.
 
 > [!GOTCHA] 1.0.0 went out without that refusal: it was built while the owner's switch was off, and the build did not look at it (found the same day). 1.0.1, published the same day, has it, and `tests/importer-cdlc.js` tests the signed build. An installed 1.0.0 is offered the update.
 
@@ -228,17 +249,35 @@ Compared with the built-in import it replaced, on real files, 2026-12-19: 270 so
 
 - The recording stays the archive's own Ogg instead of a 128 kbps MP3, so files can be larger and are mostly 44.1 kHz.
 - A song without a recording is refused; the built-in import made one without audio.
-- The silence is cut between two Vorbis packets (`wemToTimedOgg(wem, codebooks, cutSeconds)`), so up to 0.05 s more of it stays. Notes, bars, presets and lyrics move by what was really cut.
+- The silence is cut between two Vorbis packets (`decodeToTimedOgg(audio data, codebooks, cutSeconds)`), so up to 0.05 s more of it stays. Notes, bars, presets and lyrics move by what was really cut.
 
-> [!GOTCHA] The shared WEM converter writes position 0 on every Ogg page. The built-in import never noticed, because it encoded the audio again. Kept as it is, such a file shows a wrong length (4:04 for 3:46) in the editor, and the game reads the length from the same positions. `wemAudio.js` writes the right ones.
+> [!GOTCHA] The shared encoded audio converter writes position 0 on every Ogg page. The built-in import never noticed, because it encoded the audio again. Kept as it is, such a file shows a wrong length (4:04 for 3:46) in the editor, and the game reads the length from the same positions. `wemAudio.js` writes the right ones.
 
-## The Songsterr importer (`importers/songsterr/`)
+## The CON importer (`importers/conpack/`)
 
-Reads a Songsterr tab by its link or song id, Full only: it needs the internet and, for the recording, audio from a link. `node importers/songsterr/build.mjs [--key <key file>]` → `.pack/importers/songsterr/`. It reads `www.songsterr.com` and the host that keeps the notation, a CloudFront address. When that one fails, the importer takes the address from the song's page, which names it for the browser (`findCdnBase`, `src/songsterr/client.js`, since 1.0.1). The second, spare host of 1.0.0 refuses every file (403 on three songs, 2026-12-19) and is gone.
+Reads Rock Band 3 CON packages in both editions (game `T-497`): `node importers/conpack/build.mjs [--key <key file>]` → `.pack/importers/conpack/`. Not published: no key and no catalogue entry yet; its repository is local only, `C:/Projects/louditude-con-import` (`--out` builds into it: the build empties the folder but keeps `.git`, since 2026-12-25; the owner, 2026-12-24), with a package signed by a throwaway key. Its commits carry the name `CON Import authors` and the no-reply address of `insomnia-ltd`, as the published importers do (the owner, 2026-12-25; set in that repository's git config). These files often have no ending, so the manifest names their first letters (`startsWith`); in Song Editor 1.0.2, which does not know the field, the importer asks for the file in its own window. It takes many files. The editor itself knows nothing of the format. Encrypted recordings are not opened. Its licence is the Unlicense, not MIT. How it reads a song: `flows/import-con.md`.
 
-Its window has two steps: the link; then the tracks with type, hand and part, the tracks that fit together, conflicts by bars, the clip, YouTube or own files, splitting into stems. The rules are the editor's own modules (`src/songsterr/client.js`, `convert.js`, `barMerge.js`, `tones.js`, `lyrics.js`); `parts.js` holds the table's rules. The song draft carries no album: `findAlbum` lets the editor find it.
+## The FeedPak importer (`importers/feedpak/`)
 
-The site gives no bar times since 2026-12-19 at the latest, so a song comes on the tab's own tempo and is synced by hand (`flows/import-songsterr.md` § Without bar times).
+Official Louditude importer (`louditude.feedpak-import`). Reads `.feedpak` packages, an open format, in both editions (game `T-504`): `node importers/feedpak/build.mjs [--key <key file>]` → `.pack/importers/feedpak/`. Repository: `github.com/louditude/feedpak-import`. Its licence is MIT. It takes many files. What comes along and what does not: `flows/import-feedpak.md`.
+
+`importers/shared/notation.js` writes a Guitar Pro file from notes in ticks. The CON and the FeedPak importers use it; a new importer without a score of its own can, too.
+
+`importers/shared/midi.js` reads a Standard MIDI File into named tracks of notes and texts, with a tempo map. The CON and the MIDI importers use it. Moved from `importers/conpack/midiFile.js` on 2026-12-25.
+
+## The MIDI importer (`importers/midi/`)
+
+Official Louditude importer (`louditude.midi-import`). Reads Standard MIDI Files in both editions: `node importers/midi/build.mjs [--key <key file>]` → `.pack/importers/midi/`. Repository: `github.com/louditude/midi-import`. Its licence is MIT. The dialog shows every named track with a guessed type (piano, guitar, bass, drums from channel, name and program change); the player picks what to import. Piano and drum tracks go through as MIDI keys; guitar and bass tracks run through a string/fret assignment algorithm (`strings.js`) with automatic tuning detection. Audio: a simple synth rendering by default, or the player's own audio file.
+
+The song draft (since 2026-12-25) carries two optional fields that were missing: `author` ("Chart by …", up to 60 characters, set into the project's `author` metadata) and `audioIds` on each part (audio track indices that tell the editor which stems belong to this part instead of guessing). Both are backwards-compatible: an older editor ignores them, an older importer does not send them.
+
+## The online tab importer (`importers/online-tab/`)
+
+Reads an online tab by its link or song id, Full only: it needs the internet and, for the recording, audio from a link. `node importers/online-tab/build.mjs [--key <key file>]` → `.pack/importers/online-tab/`. It reads `www.online-tab.com` and the host that keeps the notation, a CloudFront address. When that one fails, the importer takes the address from the song's page, which names it for the browser (`findCdnBase`, `src/tones/client.js`, since 1.0.1). The second, spare host of 1.0.0 refuses every file (403 on three songs, 2026-12-19) and is gone.
+
+Its window has two steps: the link; then the tracks with type, hand and part, the tracks that fit together, conflicts by bars, the clip, YouTube or own files, splitting into stems. The rules are the editor's own modules (`src/tones/client.js`, `convert.js`, `barMerge.js`, `tones.js`, `lyrics.js`); `parts.js` holds the table's rules. The song draft carries no album: `findAlbum` lets the editor find it.
+
+The site gives no bar times since 2026-12-19 at the latest, so a song comes on the tab's own tempo and is synced by hand ( § Without bar times).
 
 Compared with the built-in import it replaced, in Electron, 2026-12-19: 4 real tabs, 5 imports of 2 to 12 parts, with an own audio file and the site's real answers; the same notes, hands, presets, beats, words, chords and A4. Two of the imports once more with made-up bar times, also the same. The only difference seen: the album's name in another case, which changes from one lookup to the next. "Bohemian Rhapsody" went through the real window in 3.4 s, with a stand-in for the download; a sync point dragged with the mouse then moved the words, presets and lights by the same distance.
 
@@ -247,7 +286,7 @@ Compared with the built-in import it replaced, in Electron, 2026-12-19: 4 real t
 Until editor 1.0.0 nobody but us writes importers, so the contract may change without a new `api` number. From then on a field or function keeps its meaning; new ones may be added, and an importer that needs one raises `api`. Looked through for this on 2026-12-19 (owner: "now we make the best architecture"):
 
 - **The list of sites** is gone (§ Internet).
-- **Songsterr Import** is the tab importer's name, id `insomnia.songsterr-import` (owner, 2026-12-19: tab downloaders with that name live on GitHub anyway). It was Online Tab Import, `insomnia.online-tab-import`. To the editor a new id is another importer, so a copy of the old one is removed by hand. Only the importer, its repository and the catalogue say the name; the editor, its download page and its release notes still name no other product (game ADR 0117).
+- **Online Tab Import** is the tab importer's name, id `insomnia.online-tab-import` (owner, 2026-12-19: tab downloaders with that name live on GitHub anyway). It was Online Tab Import, `insomnia.online-tab-import`. To the editor a new id is another importer, so a copy of the old one is removed by hand. Only the importer, its repository and the catalogue say the name; the editor, its download page and its release notes still name no other product (game ADR 0117).
 - **`chordSources`** is gone from the song draft. It was the chord detector's own note lists (ticks, voices, roles), so the detector could never have changed again. The tracks go into the score instead.
 - What a draft still shares with the editor are formats that song files have anyway: presets (`formats/preset-chain.md`), lyrics (`formats/lyrics.md`), Guitar Pro / MusicXML.
 
@@ -259,4 +298,4 @@ Until editor 1.0.0 nobody but us writes importers, so the contract may change wi
 - No logins: requests carry no cookies, so a service that shows songs only to a signed-in player cannot be read.
 - The editor asks for newer versions only when the user presses **Check for updates** in the Import window (owner, 2026-12-20; `checkForUpdates`). One request per importer: the address it came from, and the next one (the repository, then the catalogue) only when that does not answer or no longer has the importer. The owners of those addresses see the request; the hosts are shown before installing. A repository that still answers but hides an update is not noticed.
 - GitLab answers 60 requests an hour from one network without a login, its web pages included (docs.gitlab.com, GitLab.com rate limits; hit on 2026-12-19, `429` with `Retry-After: 3600`). Installing from an address costs two, a check one per importer. Past the limit the window says "Too many requests to gitlab.com from your network" (`importers.tooManyRequests`; `Retry-After` is not readable from a page). Players behind one shared address share the 60. The first build of 1.0.0 asked twice per importer at every opening and said "does not answer".
-- No lyrics from a CDLC file into a song that is already open: Lyrics → **From Rocksmith PSARC** went with the built-in import (2026-12-19). An importer makes whole songs only.
+- No lyrics from a CDLC file into a song that is already open: Lyrics → **From the source format CDLC** went with the built-in import (2026-12-19). An importer makes whole songs only.

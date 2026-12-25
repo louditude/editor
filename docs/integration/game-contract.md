@@ -9,13 +9,13 @@ code:
   - src/services/chords/chordAttach.js
   - src/services/drums/drumHits.js
   - src/constants/instrumentTypes.js
-  - src/utils/rocksmithGearToPresetChain.js
+  - src/utils/importedToneToPresetChain.js
   - src/utils/loudnessAnalysis.js
   - src/utils/loudnessAdjust.js
   - src/utils/noteSpeed.js
   - src/utils/presetLoudness.js
   - docs/effects.json
-  - docs/rocksmith_effects_mapping.json
+  - docs/the tone mapping data
 related:
   - formats/sngzip.md
   - formats/notes-json.md
@@ -90,9 +90,9 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | `instruments[].sheets[]` | R | `width`, `height`. |
 | `instruments[].presets[]` | R | Objects `{name, code, timestamps}`; legacy strings `"Name;Priority;DATA"` also accepted. |
 | `instruments[].presets[].autoGain/additionalGain` | G | Defaults: auto-gain on, +0 dB. |
-| `instruments[].presets[].template/templateVersion/templatePedals/templateHash` | - | Editor / tools only: link of a Songsterr template preset (`tools/preset-refresh`). Kept by the Part dialog's Save since 2026-10-23 (it rebuilt each preset from name, code and times, so a save cut the link). |
+| `instruments[].presets[].template/templateVersion/templatePedals/templateHash` | - | Editor / tools only: link of a the tab site template preset (`tools/preset-refresh`). Kept by the Part dialog's Save since 2026-10-23 (it rebuilt each preset from name, code and times, so a save cut the link). |
 | `instruments[].presets[].loudness` | R | Integrated loudness (LUFS) of the instrument's stems (`audioIds`; `loudnessCurveSource` until 2026-10-23, stale after a stem split) over the preset's zones (`formats/sngzip.md`), the one target of the game's guitar leveling per preset (owner 2026-10-03; parsed into `FDspPreset::LoudnessLufs` / `bHasLoudness`). Absent without a stem or a measurable zone. |
-| `updatedAt` | - | ISO time of the last save, written by the editor and the Songsterr CLI on every save; the game writes it when it saves a preset into a package (game `T-155`). |
+| `updatedAt` | - | ISO time of the last save, written by the editor and the the tab site CLI on every save; the game writes it when it saves a preset into a package (game `T-155`). |
 | `instruments[].loudnessCurve` | R | `step` (default 0.5), `t0`, `lufs[]` (null entries → previous value or −15). `durationSec`, `held` ignored. Written on guitar and bass parts only since 2026-12-16: the game levels only an audio-input player (`SessionAllowsLoudnessAutoLevel`), never keys (MIDI) or drums. |
 | `instruments[].loudnessCurveSource` | — | |
 | `instruments[].loudnessAdjust` | R | `offsetDb`, `manual`, `manualLufs`, `manualMix` (`formats/sngzip.md` § loudnessAdjust): target = (1 − m) · (the game's leveling target + `offsetDb`) + m · `manualLufs`, m = `manualMix` only while `manual`. Absent = no change. Written by the editor since 2026-11-11 (guitar and bass only since 2026-12-16); the game reads it since the same day (`FLoudnessAdjust`, applied in `UPerformanceSongPresetWatcher::ApplyLoudnessAutoLevel` after the presence offset, also on the idle target; values clamped to the dialog's ranges, `manual` only as a JSON `true`). |
@@ -108,7 +108,7 @@ Legend: **R** = game reads it, **—** = editor-only (game ignores), **G** = gam
 | Field | Game |
 |---|:-:|
 | `notes[]` groups: `time`, `originalTime`, `chordName`, `weight`, `section`, `left`, `top`, `height`, `hidden`, `g[]` | R |
-| group `chordName` (since 2026-11-06 also on keys parts, from Songsterr and found from the notes; `reference/chord-names.md`) | R: guitar chord label (`UStringInstrumentComponent`), piano chord label left of the chord's lowest note (`UMidiInstrumentComponent::AddChordLabel`, game `T-103`) |
+| group `chordName` (since 2026-11-06 also on keys parts, from the tab site and found from the notes; `reference/chord-names.md`) | R: guitar chord label (`UStringInstrumentComponent`), piano chord label left of the chord's lowest note (`UMidiInstrumentComponent::AddChordLabel`, game `T-103`) |
 | group `chordDetected` | — (written for a later "hide found chords" option) |
 | group `cursorOnly`, `duration`, `fretMute` | — (cursor-only groups arrive as empty note groups) |
 | note: `midi`, `time`, `originalTime`, `duration`, `originalDuration`, `string`, `fret`, `bend`, `vibrato`, `muted`, `tie`, `measure` | R |
@@ -144,7 +144,7 @@ Seven- and eight-string guitar and five- and six-string bass use the existing ma
 
 > [!GOTCHA] Audio tracks must be written densely and in index order. The game maps audio by ZIP entry order, while `instruments[].audioIds` and `audio_channel` use the `audios[]` index. The editor writes `manifest.json` first and `audio0…N` in order, so this holds unless a track has no file loaded (the save loop then skips it and every later index shifts).
 
-> [!GOTCHA] Effect and param IDs in `docs/effects.json` / `docs/rocksmith_effects_mapping.json` must match the game's registered effects (`DspEffect_*` classes registered in `RegisterControllerEffects`, game repo `Source/Louditude/Private/UI/GameControllerEffectRegistration.cpp`). `npm run test:effects` checks `effects.json` against it when the game repo is around (since 2026-11-18). Since 2026-12-15 (game `T-450`, ADR 0135) the ten recorded guitar cabinets (`DspEffect_CabCaliforniaClosed412` …) are no longer registered: the game reads them as their Studio family with a `Model` (its alias table), so songs that name them keep their cabinet; new chains use the family IDs (`effects.json` `Aliases`).
+> [!GOTCHA] Effect and param IDs in `docs/effects.json` / the tone mapping data must match the game's registered effects (`DspEffect_*` classes registered in `RegisterControllerEffects`, game repo `Source/Louditude/Private/UI/GameControllerEffectRegistration.cpp`). `npm run test:effects` checks `effects.json` against it when the game repo is around (since 2026-11-18). Since 2026-12-15 (game `T-450`, ADR 0135) the ten recorded guitar cabinets (`DspEffect_CabCaliforniaClosed412` …) are no longer registered: the game reads them as their Studio family with a `Model` (its alias table), so songs that name them keep their cabinet; new chains use the family IDs (`effects.json` `Aliases`).
 
 ## Change checklist
 

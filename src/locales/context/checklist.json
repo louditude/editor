@@ -38,7 +38,7 @@
       },
       "sync": {
         "title": "Checklist step: lining the score's notes up with the recording (sync points).",
-        "hint": "{addSync} = the transport button's label (transport.addSync). Hit = the drum or note attack heard in the recording."
+        "hint": "Checklist hint. {addSync} = the button transport.addSync. Beat line = the thin vertical line of a beat over the waveform; green flag = the head of a sync point. \"Hit\" = the audible attack in the recording."
       },
       "split": {
         "title": "Checklist step (one file to split only): stem separation of the song.",

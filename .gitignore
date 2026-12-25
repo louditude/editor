@@ -32,9 +32,6 @@ node_modules
 /demucs-sidecar/build/
 /demucs-sidecar/dist/
 /demucs-sidecar-test-out/
-/tools/psarc-tone-stats/tones.json
-/tools/psarc-tone-refresh/.legacy/
-/tools/tone-mapping-check/out/
 
 # Python bytecode
 __pycache__/

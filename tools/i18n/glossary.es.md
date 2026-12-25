@@ -40,7 +40,6 @@ First version: 2026-10-29 (T-263).
 | Timestamp (preset switch time) | Momento | |
 | Loudness / loudness curve | Sonoridad / curva de sonoridad | LUFS stays |
 | Import / export / save | Importar / exportar / guardar | |
-| Import from Songsterr | Importar de Songsterr | |
 | Upload (choose a file) | Subir / Elegir | |
 | Light / Full edition | versión Light / versión Full | edition names stay |
 | Lyrics (track / line / syllable) | Letra (pista de letra / línea / sílaba) | |
@@ -49,6 +48,6 @@ First version: 2026-10-29 (T-263).
 | Backing track / playthrough (clip kinds) | Pista de acompañamiento / Playthrough | |
 | Bypass (effect) | Bypass | |
 | Synth | Sintetizador | |
-| Two-files mode (PSARC) | Modo de dos archivos | |
+| Two-files mode | Modo de dos archivos | |
 | this computer | este PC | as in the game |
 | Ready (setup step) | Todo listo | |

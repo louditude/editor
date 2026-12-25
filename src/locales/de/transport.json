@@ -3,7 +3,7 @@
     "play": "Abspielen (Space)",
     "pause": "Pause (Space)",
     "addSync": "Sync setzen",
-    "addSyncHint": "Markiere, wo im Audio ein Takt des gewählten Parts beginnt",
+    "addSyncHint": "Setzt einen Sync-Punkt auf den Schlag, der dem Abspielkopf am nächsten ist; zieh ihn dann auf den hörbaren Schlag",
     "volume": {
       "audio": "Audio",
       "audioHint": "Lautstärke der Audiospur",

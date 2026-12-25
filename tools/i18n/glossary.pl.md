@@ -14,7 +14,7 @@ by a native speaker. Below: the editor-only terms.
 | Song (being edited) / project | Utwór / projekt | "projekt" only in technical errors |
 | Part (playable part from tabs) | Partia (pl. partie, gen. pl. partii) | as in the game; "Importuj partię", "Partia pianina" |
 | Audio track | Ścieżka audio; short: ścieżka | "Dodaj ścieżkę audio"; lane button "Dodaj ścieżkę" |
-| Track (of a score / Songsterr tab) | Ścieżka | "ścieżka #2", "ścieżki w partyturze" |
+| Track (of a score file) | Ścieżka | "ścieżka #2", "ścieżki w partyturze" |
 | Play over (a part mutes its tracks in the game) | zastępować ("partia zastępuje ścieżkę") | "Która partia zastępuje które ścieżki?" |
 | Sync / sync point | Synchronizacja / punkt synchronizacji (pl. punkty, gen. pl. punktów) | buttons: "Synchronizuj", "Usuń synchronizację ({count})" |
 | Lane (row of the track view) | pas | in prose usually "po lewej"; the lane sections are AUDIO / PARTIE / TEKST / ŚWIATŁA |
@@ -37,14 +37,14 @@ by a native speaker. Below: the editor-only terms.
 | Listen (preset / model preview) | Posłuchaj | not "Odsłuch" (the game's word for monitoring) |
 | Lyrics / lyrics line / syllable | Tekst / wers / sylaba | a row of the text box = wiersz |
 | Tuning / capo | Strój / kapodaster | Custom = Własny |
-| Preset / tones (Rocksmith) / factory preset | Preset / presety / preset fabryczny | keys "Sound" list = Brzmienie |
+| Preset / factory preset | Preset / presety / preset fabryczny | keys "Sound" list = Brzmienie |
 | Bypass | Bypass | |
 | Offset / shift | Przesunięcie / przesuń | |
 | Beat | miara (pl. miary, gen. pl. miar) | "Każda miara", "Pierwsza miara taktu" |
 | Bar / bar grid | Takt / siatka taktów | |
 | Metronome / click | Metronom / klik | volume chip KLIK |
 | Playback / play | Odtwarzanie / Odtwórz | the game's Play a Song = „Zagraj utwór” |
-| Import / export | Import, importuj / eksport | dialog titles: "Import PSARC", "Import z Songsterr" |
+| Import / export | Import, importuj / eksport | |
 | Upload (a file from the computer) | Wybierz | "Wybierz plik audio", "Wybierz MP3…" |
 | Song info (dialog) | Dane utworu | quoted as "w oknie „Dane utworu”" |
 | Artist / credits | Wykonawca / Autorzy | |

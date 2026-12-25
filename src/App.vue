@@ -11,7 +11,7 @@
         @debug-colors="showDebugColors = true"
     />
     <!-- Lanes, waveform and sheet; the song checklist on the right (docs/architecture/ui-theme.md) -->
-    <div v-if="hasAudioTracks" class="workspace" :class="{ 'has-checklist': checklistOpen && !lyricsEditor.open, 'has-lyrics': lyricsEditor.open }">
+    <div v-if="hasAudioTracks && !batchRunning" class="workspace" :class="{ 'has-checklist': checklistOpen && !lyricsEditor.open, 'has-lyrics': lyricsEditor.open }">
       <AppContent ref="content"
                   :selected-audio="activeAudioId"
                   :selected-instrument="activeInstrumentId"
@@ -56,9 +56,11 @@
 
 
 
-    <IntroModal :visible="showIntroModal && !audioCount" @openProject="introToOpen" @newProject="introToNew" @openProjectFile="onDropSngzip" @openImport="openImportHub()" @importFile="openImportHub" />
+    <IntroModal :visible="showIntroModal && (!audioCount || batchRunning)" @openProject="introToOpen" @newProject="introToNew" @openProjectFile="onDropSngzip" @openImport="openImportHub()" @importFile="openImportHub" @importFiles="openBatchImport" />
     <!-- Over the start page, like New song (docs/architecture/importers.md) -->
-    <ImportHub :visible="showImportHub" :initialFile="importHubFile" @close="closeImportHub" @draft="handleSongDraft" />
+    <ImportHub :visible="showImportHub" :initialFile="importHubFile" @close="closeImportHub" @draft="handleSongDraft" @batch="openBatchImport" />
+    <!-- Many files, each saved as a song; nothing opens in the editor (docs/flows/batch-import.md) -->
+    <BatchImport v-if="showBatchImport" visible :initialFiles="batchFiles" :initialEntry="batchEntry" @running="batchRunning = $event" @close="showBatchImport = false" />
     <!-- Over the start page, which shows again when it is cancelled (docs/flows/new-song.md) -->
     <NewSong :visible="showNewSong" @close="showNewSong = false" @created="newSongCreated" />
     <EditProject v-model:visible="showEditProject" @close="showEditProject = false"/>
@@ -134,6 +136,7 @@ import { askAboutFoundChords } from "@/services/chords/chordQuestion";
 import IntroModal from "@/components/Modals/IntroModal.vue";
 import NewSong from "@/components/Modals/NewSong.vue";
 import ImportHub from "@/components/Modals/ImportHub.vue";
+import BatchImport from "@/components/Modals/BatchImport.vue";
 import ImportInstrument from "@/components/Modals/ImportInstrument.vue";
 import PartTracks from "@/components/Modals/PartTracks.vue";
 import EditInstrument from "@/components/Modals/EditInstrument.vue";
@@ -169,7 +172,7 @@ function readChecklistOpen() {
 const stemJobName = (title) => String(title || "song").replace(/[^\w-]+/g, "_").replace(/^_+|_+$/g, "") || "song";
 
 export default {
-  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, MergeTracks, TrimEnd, EditInstrument, IntroModal, NewSong, ImportHub, EditProject, ImportAudio, ImportInstrument, PartTracks, FullVersionOnly, StemSplit, LyricsPanel, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
+  components: {AppHeader, SongChecklist, AppContent, EditAudio, SplitStems, MergeTracks, TrimEnd, EditInstrument, IntroModal, NewSong, ImportHub, BatchImport, EditProject, ImportAudio, ImportInstrument, PartTracks, FullVersionOnly, StemSplit, LyricsPanel, DebugScoreTiming, DebugColorExtractor, ChordsFound, QuestionDialog},
   data() {
     return {
       projectStore: projectStore,
@@ -190,6 +193,11 @@ export default {
       /** Import: the installed importers (ImportHub.vue) and a file dropped on the start page for them. */
       showImportHub: false,
       importHubFile: null,
+      showBatchImport: false,
+      batchFiles: [],
+      batchEntry: null,
+      /** The batch puts one song after another into the project store: the workspace stays away meanwhile. */
+      batchRunning: false,
       showImportAudio: false,
       showImportInstrument: false,
       /** The checklist's "Which part plays over which track" (separate tracks). */
@@ -208,6 +216,10 @@ export default {
     audioCount() {
       return projectStore.getAudioCount();
     },
+    /** A song is open or a batch runs: leaving the editor asks first. */
+    unsaved() {
+      return this.audioCount > 0 || this.batchRunning;
+    },
     hasAudioTracks() {
       return this.audioCount > 0;
     },
@@ -218,7 +230,7 @@ export default {
       return projectStore.getActiveInstrumentId();
     },
     anyDialogOpen() {
-      return this.showEditAudioModal || this.showEditProject || this.showEditInstrumentModal || this.showImportAudio || this.showNewSong || this.showImportHub
+      return this.showEditAudioModal || this.showEditProject || this.showEditInstrumentModal || this.showImportAudio || this.showNewSong || this.showImportHub || this.showBatchImport
         || this.showImportInstrument || this.showPartTracks || this.lyricsEditor.open || this.showLoading || this.splitStemsIndex > -1 || this.mergeTracksIndex > -1
         || this.trimEndAt > -1;
     },
@@ -229,10 +241,10 @@ export default {
       if (!open) this.checklistRevision++;
     },
     // Desktop: closing the window with a song open asks first (the browser does it via beforeunload).
-    audioCount: {
+    unsaved: {
       immediate: true,
-      handler(count) {
-        window.musicEditorShell?.setHasProject?.(count > 0);
+      handler(value) {
+        window.musicEditorShell?.setHasProject?.(value);
       },
     },
   },
@@ -243,7 +255,7 @@ export default {
       // Electron (file://): blocking beforeunload often ignores the tab close UX and
       // swallows the traffic-light / window close with no dialog — looks like a hang.
       if (typeof window !== 'undefined' && window.musicEditorShell) return;
-      if (projectStore.getAudioCount() > 0) {
+      if (this.unsaved) {
         e.preventDefault();
         e.returnValue = '';
         return '';
@@ -569,6 +581,13 @@ export default {
       this.importHubFile = file;
       this.showImportHub = true;
     },
+    /** Several files or a folder, from the start page or the Import window. */
+    openBatchImport(files, entry = null) {
+      this.closeImportHub();
+      this.batchFiles = files;
+      this.batchEntry = entry;
+      this.showBatchImport = true;
+    },
     closeImportHub() {
       this.showImportHub = false;
       this.importHubFile = null;
@@ -588,6 +607,7 @@ export default {
         // One question at a time: a first split opens windows of its own (installing, measuring).
         this.showLoading = false;
         await askAboutFoundChords(imported.chords);
+        if (draft.notice) this.$refs.content?.showNotice(draft.notice, 10000);
         if (draft.stems?.split && imported.mixFile && getStemBridge()) {
           const { guitars, moves } = draft.stems;
           const guitarParts = draft.parts.filter((part) => part.type === INSTRUMENT_TYPE.GUITAR).length;

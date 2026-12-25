@@ -1,5 +1,6 @@
 {
   "stemMoves": {
+    "title": "Leave some stems out",
     "hint": "The split can mistake one instrument for another. Tick what is not there or what you do not need as a track: it gets no track, and its sound goes where you choose. Other always stays: tick everything but the vocals to pull the vocals out.",
     "no": {
       "drums": "No drums",

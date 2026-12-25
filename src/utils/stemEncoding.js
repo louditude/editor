@@ -55,6 +55,16 @@ function appendChunk(chunks, data) {
 }
 
 /**
+ * An encoding made elsewhere: encodeStemToOgg takes it instead of making its own.
+ *
+ * @param {Blob} file
+ * @param {Blob} encoded - `file` as Ogg Vorbis, quality 6, 48 kHz
+ */
+export function setEncodedStem(file, encoded) {
+  _encodedCache.set(file, encoded);
+}
+
+/**
  * Encode an audio file (MP3 or anything the browser decodes) to an Ogg Vorbis Blob at 48 kHz.
  * Ogg Vorbis files are returned unchanged.
  *

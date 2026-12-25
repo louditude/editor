@@ -36,6 +36,21 @@ function near(actual, expected, tolerance, label) {
   assert.ok(actual !== null && Math.abs(actual - expected) <= tolerance, `${label}: ${actual} != ${expected} ± ${tolerance}`);
 }
 
+// ---- silence after a sound: no slower than the sound (a stem is silent for minutes), and the levels stay ----
+{
+  const timed = (samples) => {
+    const start = performance.now();
+    applyKWeighting(samples);
+    return performance.now() - start;
+  };
+  const spent = { sound: Infinity, silence: Infinity };
+  for (let i = 0; i < 3; i++) {
+    spent.sound = Math.min(spent.sound, timed(sections([[60, 0.3]])));
+    spent.silence = Math.min(spent.silence, timed(sections([[2, 0.3], [58, 0]])));
+  }
+  assert.ok(spent.silence < spent.sound * 8, `silence took ${spent.silence.toFixed(0)} ms, sound ${spent.sound.toFixed(0)} ms`);
+}
+
 // ---- K-weighting reference level ----
 {
   const [full] = computePresetLoudness(sections([[10, 1]]), [{ timestamps: [0] }]);

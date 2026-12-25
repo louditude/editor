@@ -19,7 +19,7 @@ last_verified: 2026-12-07 @ f2d17e0 (+ uncommitted: Split on any track, Merge in
 
 The song's stage light, stored in `manifest.json` → `manifestMeta.lights`: three channels (`primary`, `secondary`, `accent`), each a list of **blocks**. A block lights its channel from its start to its end with its own colour, source, brightness and fade; between blocks the channel is dark. The channels are independent: their blocks need not line up. Since 2026-11-13 (game ADR 0100); before, one colour per track and a `color_timeline` of cues.
 
-**Producer:** the LIGHTS lanes and their panel (`flows/lighting-authoring.md`); PSARC import and the album lookup recolour from the cover (`recolorLights`). All writes go through `normalizeLights` (`src/utils/lights.js`, called by `projectStore.updateMeta`).
+**Producer:** the LIGHTS lanes and their panel (`flows/lighting-authoring.md`); CDLC import and the album lookup recolour from the cover (`recolorLights`). All writes go through `normalizeLights` (`src/utils/lights.js`, called by `projectStore.updateMeta`).
 **Consumer:** game `FSongDataParser::ParseManifestLight` → `UEffectsSubsystem` (game `Systems/StageLighting.md`).
 **Versioning:** none. Types: `ProjectLights`, `LightTrack`, `LightBlock` in `src/types/project.d.ts`.
 
@@ -72,10 +72,10 @@ An empty `blocks` array is a channel that stays dark, not the default.
 ```json
 {
   "primary": { "blocks": [
-      { "start": 0, "end": 45.2, "color": "#EEDD22", "source": "puls_bpm", "source_param": "0", "brightness": 0.75, "fade": 0 },
-      { "start": 45.2, "end": null, "color": "#FF00AA", "source": "constant", "source_param": "0", "brightness": 1, "fade": 2 } ] },
+      { "start": 0, "end": 45.2, "color": "#EEDD22", "source": "puls_bpm", "source_param": "0", "brightness": 0.75, "fade": 0 }
+      { "start": 45.2, "end": null, "color": "#FF00AA", "source": "constant", "source_param": "0", "brightness": 1, "fade": 2 } ] }
   "secondary": { "blocks": [
-      { "start": 0, "end": null, "color": "#FFFFFF", "source": "puls", "source_param": "3", "brightness": 0.5, "fade": 0 } ] },
+      { "start": 0, "end": null, "color": "#FFFFFF", "source": "puls", "source_param": "3", "brightness": 0.5, "fade": 0 } ] }
   "accent": { "blocks": [] }
 }
 ```
@@ -88,4 +88,4 @@ An empty `blocks` array is a channel that stays dark, not the default.
 - Trim end (`trimLightBlocks`, `flows/trim-end.md`): blocks that start at or after the end go, an open block or one past the end ends there.
 - `lightsFromSections(lights, sections)`: one block per song section on every channel with the light it has there (a section in a gap takes the block before, else the first, else the default), cuts; in a chorus primary and secondary swap the colours of the last section before it that is not a chorus. The same lights when there are no sections (`flows/lighting-authoring.md`).
 - A sync-point move maps the starts and ends through the notes' warp (`mapLightTimes`, `flows/sync-points.md`); open ends stay open, fades stay inside their blocks.
-- New colours for the song (`recolorLights`, Colours from the cover, PSARC import, album lookup): the song's n-th colour becomes the cover's n-th, in every block; colours past the cover's list stay. `replaceLightColor(lights, from, to)` changes one colour in every block.
+- New colours for the song (`recolorLights`, Colours from the cover, CDLC import, album lookup): the song's n-th colour becomes the cover's n-th, in every block; colours past the cover's list stay. `replaceLightColor(lights, from, to)` changes one colour in every block.

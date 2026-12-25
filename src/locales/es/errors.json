@@ -29,6 +29,7 @@
       "failed": "El importador se detuvo: {detail}",
       "badSong": "El importador devolvió una canción que el editor no puede usar: {detail}.",
       "noAudio": "La canción no incluye grabación y el editor necesita una.",
+      "fileInUse": "El archivo de la canción está abierto en otro programa. Ciérralo y empieza de nuevo.",
       "badLink": "El importador pidió el sonido de algo que no es un video de YouTube: {link}"
     },
     "ytDlp": {

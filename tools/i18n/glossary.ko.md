@@ -35,13 +35,13 @@ Plurals (vue-i18n): one form, no `|`. First pass 2026-11-20 (AI); a native-speak
 | Metronome / click | 메트로놈 / 클릭 | volume chip CLICK = 클릭 |
 | Play (transport, playback) | 재생 | "재생 (Space)", "재생 / 일시 정지"; playing an instrument stays 연주 |
 | Playhead / cursor | 재생 위치 / 커서 | |
-| Import / export | 가져오기 / 내보내기 | "PSARC 가져오기", "Songsterr 가져오기" |
+| Import / export | 가져오기 / 내보내기 | |
 | Preview (clip in the song list, part preview, listen) | 미리 듣기 | "커버와 미리 듣기", "미리 듣기 만들기" |
 | Cover | 커버 | "커버 이미지", "커버 찾기" |
 | Tuning / tuning preset / Custom | 튜닝 / 튜닝 프리셋 / 사용자 지정 | "String {n}" = {n}번 줄 |
 | A4 of the recording | 녹음의 A4 | retune = 튜닝 변경 (game) |
 | Capo | 카포 | |
-| Preset / factory preset / bypass | 프리셋 / 기본 제공 프리셋 / 바이패스 | Rocksmith "tones" = 톤; "Copy as Text" = ‘텍스트로 복사’ (game) |
+| Preset / factory preset / bypass | 프리셋 / 기본 제공 프리셋 / 바이패스 | "Copy as Text" = ‘텍스트로 복사’ (game) |
 | Effect / effect chain | 이펙트 / 이펙트 체인 | |
 | Sound (preset list label) | 사운드 | |
 | Shift (move by beats / seconds) / offset | 이동 / 오프셋 | "트랙 이동", "레벨 오프셋" |
@@ -58,7 +58,7 @@ Plurals (vue-i18n): one form, no `|`. First pass 2026-11-20 (AI); a native-speak
 | Installer | 설치 프로그램 | updater |
 | Editor (in prose) | 에디터 | product names Louditude Song Editor, Song Editor stay Latin |
 | Untitled song | 제목 없는 곡 | |
-| Other (Songsterr track kind) | 그 외 | never 기타 (= guitar) |
+| Other (track kind) | 그 외 | never 기타 (= guitar) |
 | Backing track / isolated part / playthrough (YouTube clip kinds) | 반주 트랙 / 단독 파트 / 연주 영상 | |
 | Remove (a file from a list) | 빼기 | as the game; delete = 삭제 |
 | Durations | 약 {minutes}분 / 약 {hours}시간 / 1분 미만 | seconds: {value}초 |

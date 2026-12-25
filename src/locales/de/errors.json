@@ -29,6 +29,7 @@
       "failed": "Der Importer wurde beendet: {detail}",
       "badSong": "Der Importer hat einen Song geliefert, den der Editor nicht verwenden kann: {detail}.",
       "noAudio": "Der Song enthält keine Aufnahme, und der Editor braucht eine.",
+      "fileInUse": "Die Datei des Songs ist in einem anderen Programm geöffnet. Schließe es und starte noch einmal.",
       "badLink": "Der Importer fragte nach dem Ton von etwas, das kein YouTube-Video ist: {link}"
     },
     "ytDlp": {

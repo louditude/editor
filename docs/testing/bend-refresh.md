@@ -8,7 +8,7 @@ code:
 related:
   - formats/notes-json.md
   - flows/import-notation.md
-  - flows/import-psarc.md
+ 
   - architecture/sheet-render.md
   - testing/test-scripts.md
 last_verified: 2026-10-01 @ e759cdb
@@ -41,6 +41,6 @@ node tools/bend-refresh/cli.mjs ../Mods --backup ../Saved/ModsBackup/bends-<date
 
 > [!GOTCHA] The arrangement hash is the MD5 of `notes{i}.json`. A rewrite orphans the game's profile stats and preset overrides of that arrangement (there is no arrangement-hash alias). `--aliases` only maps the song hash.
 
-> [!GOTCHA] Songs converted from a PSARC before 2026-10-01 have wrong bends in `score.gp5` itself (`rs-to-score` split every sustained bend wrongly across its tied beats, `flows/import-psarc.md`). The refresh removes the extra rises but keeps that timing; exact curves need a re-import from the PSARC.
+> [!GOTCHA] Songs converted from a CDLC before 2026-10-01 have wrong bends in `score.gp5` itself (`rs-to-score` split every sustained bend wrongly across its tied beats). The refresh removes the extra rises but keeps that timing; exact curves need a re-import from the CDLC.
 
 - A zero-length spike (up and down at one offset) becomes no bend at all, so "bends before → after" can drop by one.

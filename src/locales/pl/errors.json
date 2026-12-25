@@ -29,6 +29,7 @@
       "failed": "Wtyczka przerwała pracę: {detail}",
       "badSong": "Wtyczka zwróciła utwór, którego edytor nie może użyć: {detail}.",
       "noAudio": "Utwór nie zawiera nagrania, a edytor go potrzebuje.",
+      "fileInUse": "Plik utworu jest otwarty w innym programie. Zamknij go i zacznij ponownie.",
       "badLink": "Wtyczka poprosiła o dźwięk czegoś, co nie jest filmem z YouTube: {link}"
     },
     "ytDlp": {

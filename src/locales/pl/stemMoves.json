@@ -1,5 +1,6 @@
 {
   "stemMoves": {
+    "title": "Pomiń niektóre stemy",
     "hint": "Podział może pomylić jeden instrument z innym. Zaznacz, czego nie ma lub czego nie potrzebujesz jako ścieżki: nie dostanie ścieżki, a jego dźwięk trafi tam, gdzie wybierzesz. Other zostaje zawsze: zaznacz wszystko oprócz wokalu, aby wydobyć wokal.",
     "no": {
       "drums": "Bez perkusji",

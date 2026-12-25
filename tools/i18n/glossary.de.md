@@ -25,21 +25,21 @@ names / note names in Latin, quotes „…“, ellipsis …, Song = der Song, Pa
 | Color timeline | Farb-Zeitleiste | |
 | Sheet (notation under the lanes) | Noten | "in den Noten ausblenden" |
 | Score / score file | Notendatei; Noten | "Noten-Timing" = score timing |
-| Notation (Songsterr download) | Noten | |
+| Notation | Noten | |
 | Cover | Cover / Coverbild | das Cover |
 | Preview (clip in the song list) | Hörprobe | "Cover und Hörprobe" |
 | Preview (listening in a dialog, part preview) | Vorschau / Vorhören | "Audio-Vorschau", "Part-Vorschau" |
 | Tuning / tuning preset | Stimmung | select label just "Stimmung"; Custom = Eigene |
 | Base frequency (A) | Kammerton (Hz) | |
 | Capo | Kapodaster | |
-| Preset / tone | Preset | Rocksmith "tones" = Presets |
+| Preset | Preset | |
 | Effect chain / bypass | Effektkette / Bypass | |
 | Offset / shift | Versatz / Verschiebung, verschieben | "Versatz (s)", "Spur verschieben" |
 | Beat | Schlag (pl. Schläge) | "Jeder Schlag", "Startverschiebung (Schläge, 0 = automatisch)" |
 | Bar / bar grid | Takt / Taktraster | |
 | Metronome / click | Metronom / Klick | volume chip: KLICK |
 | Playback / play | Wiedergabe / Abspielen | |
-| Import / export | Import, importieren / Export, exportieren | dialog and card titles: "PSARC-Import", "Songsterr-Import" |
+| Import / export | Import, importieren / Export, exportieren | |
 | Save | Speichern | |
 | Lyrics / lyrics track / line / syllable | Songtext / Textspur / Zeile / Silbe | vocal audio = Gesangsspur |
 | Loudness / loudness curve | Lautheit / Lautheitskurve | avg = Ø; LUFS stays |

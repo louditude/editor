@@ -3,7 +3,7 @@
     "play": "Lecture (Space)",
     "pause": "Pause (Space)",
     "addSync": "Synchroniser",
-    "addSyncHint": "Marquer où une mesure de la partie choisie commence dans l’audio",
+    "addSyncHint": "Place un point de synchro sur le temps le plus proche de la tête de lecture ; faites-le ensuite glisser sur l’attaque dans l’audio",
     "volume": {
       "audio": "Audio",
       "audioHint": "Volume de la piste audio",

@@ -26,8 +26,8 @@ import { TEMPLATES_VERSION, buildTemplateCode, resolveTemplate, templateCodeHash
 const TEMPLATE_KEYS = ['clean', 'cleanNeck', 'drive', 'distortion', 'fuzz', 'acoustic', 'ambient', 'tremolo', 'lead', 'bass', 'bassPick', 'bassDrive'];
 const PEDAL_LABELS = ['Octave', 'Phaser', 'Flanger', 'Chorus', 'Tremolo', 'Delay'];
 const ALIASES_NOTE = 'Old song hash (MD5 of the .sngzip) -> new one after a tool rewrote the file '
-  + '(tools/stem-converter, music-editor/tools/sheet-render, music-editor/tools/bend-refresh, '
-  + 'music-editor/tools/preset-refresh, music-editor/tools/psarc-tone-refresh). Read by USongLibrarySubsystem::ResolveSongHash.';
+  + '(tools/stem-converter, song-editor/tools/sheet-render, song-editor/tools/bend-refresh, '
+  + 'song-editor/tools/preset-refresh). Read by USongLibrarySubsystem::ResolveSongHash.';
 
 const md5 = (bytes) => crypto.createHash('md5').update(bytes).digest('hex');
 

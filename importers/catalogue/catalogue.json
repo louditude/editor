@@ -1,10 +1,1 @@
-[
-  {
-    "importer": "cdlc",
-    "about": "Opens CDLC song files: the recording, every guitar and bass part with its tones, the lyrics and the cover."
-  },
-  {
-    "importer": "songsterr",
-    "about": "Opens a Songsterr tab by its link: the guitar, bass, piano and drum parts, with sounds, lyrics and cover."
-  }
-]
+[]

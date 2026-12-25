@@ -2,9 +2,9 @@
 
     python tools/difficulty/train_drums.py <work dir> [--out src/services/difficulty/difficultyModelDrums.js]
 
-<work dir> holds ss_drums_features.csv (songsterr-features.mjs over songsterr-collect.mjs ... drums): one
-drum track per song with two independent ratings, Songsterr's track difficulty (`ss_diff`) and the official
-Rock Band drum tier (`rb`, 0 Warmup .. 6 Impossible, from rb-drums-collect.mjs).
+<work dir> holds drums_features.csv: one drum track per song with two independent ratings, a community
+difficulty (`community_diff`) and an official tier (`tier`, 0 Warmup .. 6 Impossible). The collector
+tools that produce the CSV live in the importer repositories.
 Needs numpy, pandas, scipy, scikit-learn. See tools/difficulty/README.md.
 
 Same model form as train.py: value = a + b * (intercept + sum_i w_i * z_i), z_i = (log1p(k_i * x_i) - mu_i) / sd_i,
@@ -87,18 +87,18 @@ def main():
     ap.add_argument('--out', default=os.path.join(os.path.dirname(__file__), '..', '..', 'src', 'services', 'difficulty', 'difficultyModelDrums.js'))
     args = ap.parse_args()
 
-    df = pd.read_csv(os.path.join(args.work, 'ss_drums_features.csv'))
-    df = df[(df.n_onsets >= 30) & df.ss_diff.notna() & df.rb.notna()]
+    df = pd.read_csv(os.path.join(args.work, 'drums_features.csv'))
+    df = df[(df.n_onsets >= 30) & df.community_diff.notna() & df.tier.notna()]
     df = df.sort_values('views', ascending=False).drop_duplicates('songId').reset_index(drop=True)
     song = df.songId.astype(str).values
-    ss_rank = df.ss_diff.rank(pct=True).values
-    rb_rank = df.rb.rank(pct=True).values
-    y = (ss_rank + rb_rank) / 2
+    community_rank = df.community_diff.rank(pct=True).values
+    tier_rank = df.tier.rank(pct=True).values
+    y = (community_rank + tier_rank) / 2
     X = transform(df)
     report = []
-    report.append(f'parts: {len(df)} drum tracks (one per song), Songsterr difficulty {int(df.ss_diff.min())}..{int(df.ss_diff.max())}, '
-                  f'Rock Band tier {int(df.rb.min())}..{int(df.rb.max())}')
-    report.append(f'rater agreement (Songsterr vs Rock Band): Spearman {spearmanr(df.ss_diff, df.rb).statistic:.3f}')
+    report.append(f'parts: {len(df)} drum tracks (one per song), community difficulty {int(df.community_diff.min())}..{int(df.community_diff.max())}, '
+                  f'official tier {int(df.tier.min())}..{int(df.tier.max())}')
+    report.append(f'rater agreement (community vs official): Spearman {spearmanr(df.community_diff, df.tier).statistic:.3f}')
 
     best = None
     for alpha in ALPHAS:
@@ -114,13 +114,12 @@ def main():
     lvl = lambda x: np.digitize(x, cuts)
     ly, lp = lvl(y), lvl(v)
     report.append(f'5-fold CV grouped by song (alpha {alpha}): Spearman {spearmanr(v, y).statistic:.3f} vs both raters, '
-                  f'{spearmanr(v, df.ss_diff).statistic:.3f} vs Songsterr, {spearmanr(v, df.rb).statistic:.3f} vs Rock Band; '
+                  f'{spearmanr(v, df.community_diff).statistic:.3f} vs community, {spearmanr(v, df.tier).statistic:.3f} vs official; '
                   f'level exact {np.mean(ly == lp):.0%}, within 1 level {np.mean(abs(ly - lp) <= 1):.0%}')
-    # One rater as the target, the other one as the judge: does the model learn difficulty, not one rater's formula?
-    p_ss = cv_predict(X, ss_rank, song, alpha)
-    p_rb = cv_predict(X, rb_rank, song, alpha)
-    report.append(f'cross-rater: trained on Songsterr -> Spearman {spearmanr(p_ss, df.rb).statistic:.3f} with Rock Band; '
-                  f'trained on Rock Band -> {spearmanr(p_rb, df.ss_diff).statistic:.3f} with Songsterr')
+    p_community = cv_predict(X, community_rank, song, alpha)
+    p_tier = cv_predict(X, tier_rank, song, alpha)
+    report.append(f'cross-rater: trained on community -> Spearman {spearmanr(p_community, df.tier).statistic:.3f} with official; '
+                  f'trained on official -> {spearmanr(p_tier, df.community_diff).statistic:.3f} with community')
 
     model = fit(X, y, alpha)
     out = {'version': 1, 'model': export(model, cal, cuts, X)}

@@ -32,6 +32,36 @@
       "asks": "In the editor's own question before a download. {name} = the importer; the video's address stands on the next line.",
       "installs": "{programs} = \"yt-dlp\", \"FFmpeg\" or \"yt-dlp + FFmpeg\": program names.",
       "cookies": "Setting: the browser whose YouTube login the download may use."
+    },
+    "batch": {
+      "pick": "{extensions} = \".abc / .xyz\".",
+      "saveTo": "Heading above the target folder.",
+      "saveToHint": "Under \"Save to\" while no folder is chosen (desktop app). Mods is a folder name.",
+      "saveToHintBrowser": "The same in a browser, which cannot open the game's folder.",
+      "keepBroken": "Checkbox. Badly made = the file itself is wrong, see the hint.",
+      "time": "{time} = \"about 25 min\".",
+      "left": "{time} = \"about 25 min\", \"under a minute\".",
+      "waiting": "While the import runs. The questions come after all other songs.",
+      "unsure": "Window title at the end, in capitals: the importer asks about these songs one by one.",
+      "defaults": "Button: the preselected answer for this song and all that follow.",
+      "count": "Which song of how many.",
+      "savingAnswered": "Window title while the songs the player answered for are saved.",
+      "twins": "The same song in two files (for PC and Mac, or downloaded twice); saved once.",
+      "lookAt": "Heading of the report: saved songs with a remark.",
+      "broken": "Heading of the report.",
+      "unanswered": "Heading of the report: the import was stopped before these questions.",
+      "noFolder": "In Firefox and Safari, instead of the window's contents.",
+      "folderFailed": "{error} = the system's own words, e.g. \"no space left on device\".",
+      "splitGuitars": "Checkbox under \"Split mix into stems\": the same as importers.splitGuitars, for many songs at once.",
+      "thereGetStems": "Follows \"… songs are in this folder already and will be skipped\": those that get stems now.",
+      "stemsTime": "Follows \"time\": the time of the stems is not known on this computer yet.",
+      "startStems": "Button: all songs are imported already, only the stems are missing.",
+      "stemsNext": "While the import runs.",
+      "splitting": "What happens to the current song.",
+      "patience": "Under a question to the player.",
+      "split": "In the report.",
+      "withoutStems": "In the report: stopped before their stems, or the split failed.",
+      "noStems": "Heading of the report: the split of these songs failed."
     }
   }
 }

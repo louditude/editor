@@ -30,7 +30,7 @@
           prepend-icon="mdi-map-marker-plus"
           :disabled="!hasWaveform"
           :title="$t('transport.addSyncHint')"
-          @click="placeSyncPoint"
+          @click="placeSyncPoint($event)"
         >{{ $t("transport.addSync") }}</v-btn>
         <!-- Trim the end at the cursor (owner 2026-11-13); the dialog says what goes. See docs/flows/trim-end.md -->
         <v-btn
@@ -146,6 +146,7 @@
               :end="viewEnd"
               :active="row.active"
               :revision="notesRevision"
+              :sync-drag="syncDrag"
             />
             <LaneLyrics
               v-else-if="row.kind === 'lyrics'"
@@ -207,6 +208,20 @@
           >
             <div ref="zoomviewContainer" id="zoomview-container"></div>
             <canvas ref="notesCanvas" class="waveform-notes-canvas"></canvas>
+            <!-- Sync points: their flags, and every beat line that can be dragged onto its hit (docs/flows/sync-points.md) -->
+            <SyncPointLayer
+              :start="viewStart"
+              :end="viewEnd"
+              :points="syncPoints"
+              :beats="syncBeats"
+              :selected="syncSelection"
+              :grab-beats="selectedInstrument > -1 && !lyricsEditor.open"
+              @select="selectSyncPoint"
+              @drag="onSyncDrag"
+              @drop="dropSyncPoint"
+              @remove="removeSyncPoint"
+              @seek="seekTo"
+            />
             <!-- Shift + drag picks a fragment to move into another track (owner 2026-12-06) -->
             <div v-if="fragmentBox" class="waveform-fragment" :style="fragmentBox"></div>
             <div v-if="fragment && !fragmentDrag" class="waveform-fragment-bar" :style="fragmentBarStyle">
@@ -301,7 +316,7 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-    <v-snackbar v-model="notice.open" :timeout="5000">{{ notice.text }}</v-snackbar>
+    <v-snackbar v-model="notice.open" :timeout="notice.timeout">{{ notice.text }}</v-snackbar>
   </div>
 </template>
 
@@ -322,9 +337,10 @@ import {
   isPlaying,
   prefetchWaveforms,
 } from "@/composables/useWaveform";
-import { rescaleTime, scaleAllInstrumentNotes, scaleBeats } from "@/utils/timeScaling";
-import { MIN_SYNC_POINT_GAP_SECONDS, earliestMovedTime, syncPointDrop } from "@/utils/syncPointLimits";
-import { mapLightTimes, mapPresetTimes, songSections } from "@/utils/songSections";
+import { MIN_SYNC_POINT_GAP_SECONDS } from "@/utils/syncPointLimits";
+import { beatList, movedSyncTime } from "@/utils/syncPoints";
+import { addSyncPoint, clearSyncPoints, moveSyncPoint, removeSyncPoint, syncPointAt, syncPointTarget, undoSync } from "@/services/SyncPointService";
+import { songSections } from "@/utils/songSections";
 import {
   presetBlocks,
   presetBlocksAtSections,
@@ -333,7 +349,7 @@ import {
   setPresetOfBlocks,
   splitPresetBlock,
 } from "@/utils/presetBlocks";
-import { LYRICS_TIMING_SCORE, isLineTimed, lineStartTime, moveSyllableStart, scaleLyrics, setLineTiming } from "@/services/LyricsService";
+import { LYRICS_TIMING_SCORE, isLineTimed, lineStartTime, moveSyllableStart, setLineTiming } from "@/services/LyricsService";
 import { editLyrics, lyricsEditor, openLyrics } from "@/composables/useLyricsEditor";
 import { songPlayer } from "@/playback/songPlayer";
 import { createPianoService } from "@/composables/usePiano";
@@ -344,8 +360,6 @@ import { decimalSeparator } from "@/i18n";
 import { createMetronomeService } from "@/composables/useMetronome";
 import { findBeatBefore } from "@/services/sheet/sheetLayout";
 import LaneWaveform from "@/components/lanes/LaneWaveform.vue";
-/** Sync point markers: the drag handle and line (a label read black on the dark waveform). */
-const SYNC_POINT_COLOR = "#3ee08f";
 /** The notes over the waveform: a 300 px pitch area (piano range) or one row per drum piece. */
 const NOTE_AREA_HEIGHT = 300;
 /** The window of the song on screen while its lyrics are timed: a few lines, wide enough to drag. */
@@ -362,6 +376,7 @@ const INSTRUMENT_TYPE_KEY = Object.freeze({
   [INSTRUMENT_TYPE.DRUMS]: "drums",
 });
 import LaneNotes from "@/components/lanes/LaneNotes.vue";
+import SyncPointLayer from "@/components/lanes/SyncPointLayer.vue";
 import LaneLyrics from "@/components/lanes/LaneLyrics.vue";
 import LaneLights from "@/components/lanes/LaneLights.vue";
 import LightBlockPanel from "@/components/lanes/LightBlockPanel.vue";
@@ -389,7 +404,7 @@ import { MIN_FRAGMENT_SECONDS } from "@/utils/fragmentMove";
 import { trackRole } from "@/utils/partTracks";
 
 export default /** @type {any} */ (defineComponent({
-  components: { LaneWaveform, LaneNotes, LaneLyrics, LaneLights, LightBlockPanel, LanePresets, PresetBlockPanel, TabularText },
+  components: { LaneWaveform, LaneNotes, LaneLyrics, LaneLights, LightBlockPanel, LanePresets, PresetBlockPanel, SyncPointLayer, TabularText },
   props: ["selectedAudio", "selectedInstrument"],
   emits: ["edit-audio", "import-audio", "import-instrument", "edit-instrument", "edit-lyrics", "split-audio", "merge-audio", "trim-end"],
   data() {
@@ -408,7 +423,7 @@ export default /** @type {any} */ (defineComponent({
       volInstrument: 1,
       volMetronome: 0.6,
       confirmClearSync: false,
-      notice: { open: false, text: "" },
+      notice: { open: false, text: "", timeout: 5000 },
       /** The fragment picked on the waveform with Shift + drag, in seconds: { start, end }, null when none. */
       fragment: null,
       /** Set while Shift + drag picks it: { anchor } (the time the drag started at). */
@@ -422,8 +437,6 @@ export default /** @type {any} */ (defineComponent({
       sheetInverted: false,
       sheetCoordScale: 1,
       sheetLayoutBeats: null,
-      maxNoteV : 9999999,
-      minNoteV : -9999999,
       piano: createPianoService(),
       metronome: createMetronomeService(),
       notesCanvasContext: null,
@@ -446,6 +459,10 @@ export default /** @type {any} */ (defineComponent({
       lightSelection: [],
       /** Picked preset blocks: one part's block indices (presetBlocks of its presets). */
       presetSelection: { part: -1, indices: [] },
+      /** The picked sync point's index, -1 when none. */
+      syncSelection: -1,
+      /** A sync point or a beat being dragged: its stretch (syncBorders). Notes and beats are drawn through it. */
+      syncDrag: null,
       /** The lyrics panel: the picked track and line, the press being timed (useLyricsEditor.js). */
       lyricsEditor,
       /** The volumes, zoom and track from before the lyrics panel opened, and what it set (enterLyrics). */
@@ -482,8 +499,14 @@ export default /** @type {any} */ (defineComponent({
         .map((audio, index) => ({ index, file: audio.file, title: audio.description || this.$t("editTrack.fallbackName", { n: index + 1 }) }))
         .filter((item) => item.index !== this.selectedAudio && item.file instanceof Blob);
     },
+    syncPoints() {
+      return projectStore.getMultiSyncPoints() || [];
+    },
     syncPointCount() {
-      return (projectStore.getMultiSyncPoints() || []).length;
+      return this.syncPoints.length;
+    },
+    syncBeats() {
+      return beatList(projectStore.getBeats());
     },
     partCount() {
       return projectStore.getInstruments().length;
@@ -703,9 +726,9 @@ export default /** @type {any} */ (defineComponent({
     },
   },
   watch: {
-    // Sync points cleared outside this view (lyrics from the score, Import Instrument): drop the stale
-    // markers, or the next Add Sync reuses `sync-0` and Peaks throws "duplicate id".
+    // Sync points cleared outside this view (lyrics from the score, Import Instrument): the notes moved back.
     syncPointCount(count, previous) {
+      if (this.syncSelection >= count) this.syncSelection = -1;
       if (count < previous) this.rerenderInstrument();
     },
     "lyricsEditor.open"(open) {
@@ -719,6 +742,13 @@ export default /** @type {any} */ (defineComponent({
     },
     lyricsVocalTrack(track) {
       if (track > -1 && this.beforeLyrics) this.showVocalTrack(track);
+    },
+    // One thing is picked at a time: Delete takes away what was picked last.
+    lightSelection(picked) {
+      if (picked.length) this.syncSelection = -1;
+    },
+    presetSelection({ indices }) {
+      if (indices.length) this.syncSelection = -1;
     },
     // A part is gone (deleted, another song opened): the picked preset blocks are known by the part's number, which is
     // another part's now.
@@ -860,34 +890,58 @@ export default /** @type {any} */ (defineComponent({
         this.cursorHeight = "0px";
       }
     },
-    placeSyncPoint() {
+    /** Add sync: a point on the beat nearest to the playhead, picked and ready to be dragged onto its hit. */
+    placeSyncPoint(event) {
       const peaks = getWaveform();
       if (!peaks) {
         return;
       }
+      // A mouse click leaves the keyboard with the button: Space would add again instead of playing.
+      if (event?.detail) event.currentTarget?.blur();
       // Sync is done by ear against a part's notes (its preview plays with the audio): without a part
       // there is nothing to line up (owner, 2026-10-29).
       if (!(this.selectedInstrument > -1)) {
         this.showNotice(this.$t("content.notices.pickPartFirst", { section: this.$t("lanes.sections.parts").toLocaleUpperCase() }));
         return;
       }
-      const currentTime = peaks.player.getCurrentTime();
-      const syncPoints = projectStore.getMultiSyncPoints() || [];
-      // Two points stay apart (T-355): one on top of another squeezes everything between them onto one time.
-      if (syncPoints.some((value) => Math.abs(value.start - currentTime) < MIN_SYNC_POINT_GAP_SECONDS)) {
-        this.showNotice(this.$t("content.notices.syncPointGap", { ms: Math.round(MIN_SYNC_POINT_GAP_SECONDS * 1000) }));
-        return;
-      }
-      const nextIndex = syncPoints.length;
-      peaks.points.add({
-        id: `sync-${nextIndex}`,
-        time: currentTime,
-        labelText: "",
-        color: SYNC_POINT_COLOR,
-        editable: true,
+      const time = syncPointTarget(peaks.player.getCurrentTime());
+      const there = syncPointAt(time);
+      if (there > -1) this.showNotice(this.$t("content.notices.syncPointThere"));
+      this.selectSyncPoint(there > -1 ? there : addSyncPoint(time));
+      this.revealTime(time);
+    },
+    selectSyncPoint(index) {
+      if (index > -1) this.clearPicks();
+      this.syncSelection = index;
+    },
+    /** While a point or a beat is dragged: the notes and beats are drawn where they would land. Null: the drag is over. */
+    onSyncDrag(borders) {
+      // The view stays put under the mouse while the song plays on.
+      if (Boolean(borders) !== Boolean(this.syncDrag)) getWaveform()?.views.getView("zoomview")?.enableAutoScroll(!borders);
+      this.syncDrag = borders;
+      if (this.syncDragFrame) return;
+      this.syncDragFrame = requestAnimationFrame(() => {
+        this.syncDragFrame = 0;
+        this.drawNotesOnCanvas();
       });
-      const updatedSyncPoints = [...syncPoints, { start: currentTime }];
-      projectStore.setMultiSyncPoints(updatedSyncPoints);
+    },
+    /** The dragged point (`index`), or the beat at `from` (index -1: it gets a point), goes to `time`. */
+    dropSyncPoint({ index, from, time, stop }) {
+      // Held where it was from the start: it only says why, and a beat gets no point for that.
+      const held = time === from;
+      const at = index > -1 ? moveSyncPoint(index, time) : held ? -1 : addSyncPoint(from, time);
+      if (stop === "gap" || (at < 0 && !held)) {
+        this.showNotice(this.$t("content.notices.syncPointGap", { ms: Math.round(MIN_SYNC_POINT_GAP_SECONDS * 1000) }));
+      } else if (stop === "zero") {
+        this.showNotice(this.$t("content.notices.syncPointZero"));
+      }
+      this.selectSyncPoint(at);
+      this.rerenderInstrument();
+    },
+    removeSyncPoint(index) {
+      this.syncSelection = -1;
+      removeSyncPoint(index);
+      this.rerenderInstrument();
     },
     /** Trim end: paused, at the cursor's time. */
     openTrimEnd() {
@@ -902,97 +956,8 @@ export default /** @type {any} */ (defineComponent({
     },
     clearAllSyncPoints() {
       this.confirmClearSync = false;
-      projectStore.clearAllSyncPoints();
+      clearSyncPoints();
       this.rerenderInstrument();
-    },
-
-    pointMoved: function (event) {
-      const point = event.point;
-      const pointId = point.id;
-
-      if (!pointId || !String(pointId).startsWith("sync-")) {
-        return;
-      }
-
-      const syncIndex = parseInt(String(pointId).replace("sync-", ""), 10);
-      const syncPoints = projectStore.getMultiSyncPoints() || [];
-
-      if (syncIndex < 0 || syncIndex >= syncPoints.length) {
-        return;
-      }
-
-      const oldStart = syncPoints[syncIndex].start;
-
-      // The neighbour points; none before it = the first point, none after it = the last.
-      let left = null;
-      let right = null;
-      syncPoints.forEach((borderPoint, borderIndex) => {
-        if (borderIndex === syncIndex) {
-          return;
-        }
-        const currentBorderStart = borderPoint.start;
-        if (currentBorderStart < oldStart && (left === null || currentBorderStart > left)) {
-          left = currentBorderStart;
-        }
-        if (currentBorderStart > oldStart && (right === null || currentBorderStart < right)) {
-          right = currentBorderStart;
-        }
-      });
-
-      // Limits (T-355, docs/flows/sync-points.md § Limits): a gap to each neighbour; the first point shifts everything
-      // before it, so dragged left it stops where the earliest note or lyric reaches 0:00 (the beat grid does not
-      // hold it: empty lead-in bars may go before 0:00).
-      const earliest =
-        left === null
-          ? earliestMovedTime({ instruments: projectStore.getInstruments(), lyrics: projectStore.getLyrics() })
-          : null;
-      const drop = syncPointDrop(point.time, { oldStart, left, right, earliest });
-      if (drop.refused) {
-        this.showNotice(this.$t("content.notices.syncPointBlocked"));
-        this.rerenderInstrument();
-        return;
-      }
-      if (drop.stop === "gap") {
-        this.showNotice(this.$t("content.notices.syncPointGap", { ms: Math.round(MIN_SYNC_POINT_GAP_SECONDS * 1000) }));
-      } else if (drop.stop === "zero") {
-        this.showNotice(this.$t("content.notices.syncPointZero"));
-      }
-      const newStart = drop.time;
-      if (Math.abs(newStart - oldStart) <= 1e-9) {
-        this.rerenderInstrument();
-        return;
-      }
-
-      const LeftBorder = left ?? this.minNoteV;
-      const RightBorder = right ?? this.maxNoteV;
-      this.moveNotes(LeftBorder, RightBorder, oldStart, newStart);
-      this.moveBeats(LeftBorder, RightBorder, oldStart, newStart);
-
-      syncPoints[syncIndex].start = newStart;
-      projectStore.setMultiSyncPoints([...syncPoints]);
-      this.rerenderInstrument();
-    },
-    moveNotes: function (LeftBorder, RightBorder, oldStart, newStart) {
-      const instruments = projectStore.getInstruments();
-      const borders = { leftBorder: LeftBorder, rightBorder: RightBorder, oldStart, newStart };
-      scaleAllInstrumentNotes(instruments, borders, this.minNoteV, this.maxNoteV);
-      scaleLyrics(projectStore.getLyrics(), borders, this.minNoteV, this.maxNoteV);
-      // The light blocks and the preset switches follow the notes (owner, 2026-11-14); what starts at 0 stays there
-      const move = (time) => (time <= 0.001 ? time : rescaleTime(time, borders, this.minNoteV, this.maxNoteV));
-      projectStore.updateMeta({ lights: mapLightTimes(this.lights, LIGHT_CHANNELS, move) });
-      instruments.forEach((instrument, index) => {
-        if (instrument.presets?.length) projectStore.setInstrumentPresets(index, mapPresetTimes(instrument.presets, move));
-      });
-    },
-    moveBeats(LeftBorder, RightBorder, oldStart, newStart) {
-      const beats = projectStore.getBeats();
-      scaleBeats(
-        beats,
-        { leftBorder: LeftBorder, rightBorder: RightBorder, oldStart, newStart },
-        this.minNoteV,
-        this.maxNoteV
-      );
-      projectStore.setBeats(beats);
     },
     revokeSheetImageUrls() {
       this.sheetImageUrls.forEach((url) => {
@@ -1058,9 +1023,6 @@ export default /** @type {any} */ (defineComponent({
             audioFile,
             volume: this.volAudio,
             zoomValue: this.zoom,
-            onPointDragEnd: (event) => {
-              this.pointMoved(event);
-            },
             onReady: () => {
               this.waveformInitializing = false;
               this.hasWaveform = true;
@@ -1123,23 +1085,8 @@ export default /** @type {any} */ (defineComponent({
       this.refreshSheetDisplay();
       this.notesRevision++;
 
-      const peaks = getWaveform();
-      if (!peaks) {
+      if (!getWaveform()) {
         return;
-      }
-
-      peaks.points.removeAll();
-
-      const syncPoints = projectStore.getMultiSyncPoints() || [];
-      const syncPointsToAdd = syncPoints.map((value, index) => ({
-        id: `sync-${index}`,
-        time: value.start,
-        labelText: "",
-        color: SYNC_POINT_COLOR,
-        editable: true,
-      }));
-      if (syncPointsToAdd.length) {
-        peaks.points.add(syncPointsToAdd);
       }
 
       // Beats are drawn on the notes canvas (drawBeatsOnCanvas): hundreds of Peaks point markers made
@@ -1246,28 +1193,30 @@ export default /** @type {any} */ (defineComponent({
 
       instrument.notes.forEach((value) => {
         value.g.forEach((noteValue) => {
-          const noteEnd = noteValue.time + noteValue.duration;
-          if (noteEnd < startTime || noteValue.time > endTime) {
+          const noteStart = movedSyncTime(noteValue.time, this.syncDrag);
+          const noteEnd = movedSyncTime(noteValue.time + noteValue.duration, this.syncDrag);
+          if (noteEnd < startTime || noteStart > endTime) {
             return;
           }
-          const x = (noteValue.time - startTime) * pixelsPerSecond;
+          const x = (noteStart - startTime) * pixelsPerSecond;
           // A drum hit has no length: a short mark, not its notated duration.
           const widthPx = isDrums
             ? Math.max(Math.min(0.04 * pixelsPerSecond, 8), 2)
-            : Math.max(noteValue.duration * pixelsPerSecond, 1);
+            : Math.max((noteEnd - noteStart) * pixelsPerSecond, 1);
           const row = isDrums ? this.drumNoteRow(noteValue.piece) : this.pitchNoteRow(noteValue.midi);
           ctx.fillRect(x, row.top, widthPx, row.height);
         });
       });
       this.setNotesHidden(false);
     },
-    /** Beat lines in the visible window, the first beat of each group darker (were Peaks points before). */
+    /** Beat lines in the visible window, the first beat of each bar brighter: it is the one mostly dragged. */
     drawBeatsOnCanvas(ctx, startTime, endTime, pixelsPerSecond, height) {
       const groups = projectStore.getBeats() || [];
       const strong = new Path2D();
       const weak = new Path2D();
       groups.forEach((beatsGroup) => {
-        (beatsGroup?.data || []).forEach((beatTime, index) => {
+        (beatsGroup?.data || []).forEach((written, index) => {
+          const beatTime = movedSyncTime(written, this.syncDrag);
           if (beatTime < startTime || beatTime > endTime) {
             return;
           }
@@ -1278,9 +1227,9 @@ export default /** @type {any} */ (defineComponent({
         });
       });
       ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(211,211,211,0.3)";
+      ctx.strokeStyle = "rgba(255,255,255,0.2)";
       ctx.stroke(weak);
-      ctx.strokeStyle = "rgba(100,100,100,0.3)";
+      ctx.strokeStyle = "rgba(255,255,255,0.5)";
       ctx.stroke(strong);
     },
     // Peaks.js sizes its Konva stages once at init; refit them whenever the wrapper resizes
@@ -1532,8 +1481,8 @@ export default /** @type {any} */ (defineComponent({
       if (row.kind === "audio" || row.kind === "part") this.$emit(row.editEvent, row.index);
       else if (row.kind === "presets") this.$emit("edit-instrument", row.index);
     },
-    showNotice(text) {
-      this.notice = { open: true, text };
+    showNotice(text, timeout = 5000) {
+      this.notice = { open: true, text, timeout };
     },
     /** The time under a point of the waveform (clamped to the view and the song), null without a waveform. */
     waveformTimeAt(clientX) {
@@ -1601,6 +1550,13 @@ export default /** @type {any} */ (defineComponent({
         this.fragmentBusy = false;
       }
     },
+    /** Ctrl+Z: the last change of the sync points goes back. */
+    undoSyncChange() {
+      if (!undoSync()) return;
+      this.syncSelection = -1;
+      this.showNotice(this.$t("content.notices.syncUndone"));
+      this.rerenderInstrument();
+    },
     /** Ctrl+Z: the last fragment move goes back. */
     undoFragmentMove() {
       const result = undoAudioEdit();
@@ -1619,18 +1575,20 @@ export default /** @type {any} */ (defineComponent({
       return `${minutes}:${rest.toFixed(1).padStart(4, "0").replace(".", decimalSeparator())}`;
     },
     /**
-     * Space plays / pauses; with light blocks picked Delete removes them and Esc un-picks them; S splits the lights at
-     * the playhead.
+     * Space plays / pauses; with light blocks or a sync point picked Delete removes them and Esc un-picks them; S splits
+     * the lights at the playhead.
      * Not while typing or with a dialog open.
      */
     onKeyDown(event) {
       const target = event.target;
       const typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-      // Ctrl+Z (Cmd+Z): the last fragment move; typing undo stays with the text fields.
+      // Ctrl+Z (Cmd+Z): the last fragment move or sync change; typing undo stays with the text fields.
       if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.code === "KeyZ" && !typing) {
-        if (projectStore.canUndoAudio() && !document.querySelector(".v-overlay--active:not(.v-snackbar)")) {
+        const newest = projectStore.newestUndo();
+        if (newest && !this.syncDrag && !document.querySelector(".v-overlay--active:not(.v-snackbar)")) {
           event.preventDefault();
-          this.undoFragmentMove();
+          if (newest === "sync") this.undoSyncChange();
+          else this.undoFragmentMove();
         }
         return;
       }
@@ -1646,6 +1604,9 @@ export default /** @type {any} */ (defineComponent({
         if (!this.hasWaveform && !this.playing) return;
         event.preventDefault();
         this.playPause();
+      } else if ((event.code === "Delete" || event.code === "Backspace") && this.syncSelection > -1) {
+        event.preventDefault();
+        this.removeSyncPoint(this.syncSelection);
       } else if ((event.code === "Delete" || event.code === "Backspace") && this.pickedPresetBlocks.length) {
         event.preventDefault();
         this.removePickedPresetBlocks();
@@ -1656,8 +1617,9 @@ export default /** @type {any} */ (defineComponent({
         event.preventDefault();
         if (this.pickedPresetBlocks.length) this.splitPresetsAtPlayhead();
         else this.splitLightsAtPlayhead();
-      } else if (event.code === "Escape" && (this.lightSelection.length || this.presetSelection.indices.length)) {
+      } else if (event.code === "Escape" && (this.syncSelection > -1 || this.lightSelection.length || this.presetSelection.indices.length)) {
         this.clearPicks();
+        this.syncSelection = -1;
       }
     },
     /** A click in a light or preset lane's gap: nothing picked any more, and the playhead goes there. */
@@ -1850,6 +1812,7 @@ export default /** @type {any} */ (defineComponent({
     window.removeEventListener("keydown", this.onKeyDown);
     this.detachMediaListeners?.();
     if (this.laneWindowFrame) cancelAnimationFrame(this.laneWindowFrame);
+    if (this.syncDragFrame) cancelAnimationFrame(this.syncDragFrame);
     this.revokeSheetImageUrls();
     if (this.zoomApplyTimer) {
       clearTimeout(this.zoomApplyTimer);

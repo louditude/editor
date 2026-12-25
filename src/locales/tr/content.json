@@ -2,15 +2,21 @@
   "content": {
     "clearSync": {
       "title": "Tüm senkron noktaları silinsin mi?",
-      "text": "Senkron noktası silinir; notalar, vuruşlar, nota zamanlı sözler, ışık blokları ve preset geçişleri nota dosyasının koyduğu yere geri döner. Bu geri alınamaz. | {count} senkron noktasının tümü silinir; notalar, vuruşlar, nota zamanlı sözler, ışık blokları ve preset geçişleri nota dosyasının koyduğu yere geri döner. Bu geri alınamaz.",
+      "text": "Senkron noktası silinir; notalar, vuruşlar, nota zamanlı sözler, ışık blokları ve preset geçişleri nota dosyasının koyduğu yere geri döner. Ctrl+Z (Cmd+Z) geri alır. | {count} senkron noktasının tümü silinir; notalar, vuruşlar, nota zamanlı sözler, ışık blokları ve preset geçişleri nota dosyasının koyduğu yere geri döner. Ctrl+Z (Cmd+Z) geri alır.",
       "keep": "Kalsın | Kalsınlar",
       "confirm": "Senkronu sil"
     },
     "notices": {
       "pickPartFirst": "Önce bir partisyon seçin: {section} bölümünde ona tıklayın. Senkron, partisyonun notalarını sesle hizalar; bu yüzden şarkıyı oynatıp ikisini birlikte dinleyin.",
-      "syncPointBlocked": "Bir senkron noktası komşularının ötesine geçemez: geri döndü.",
       "syncPointGap": "Senkron noktaları arasında en az {ms} ms kalır.",
-      "syncPointZero": "İlk senkron noktası burada durur: daha sola giderse bir nota ya da söz 0:00’dan önceye düşer."
+      "syncPointZero": "İlk senkron noktası burada durur: daha sola giderse bir nota ya da söz 0:00’dan önceye düşer.",
+      "syncPointThere": "Bu vuruşta zaten bir senkron noktası var.",
+      "syncUndone": "Son senkron değişikliği geri alındı."
+    },
+    "syncPoint": {
+      "hint": "Duyulan vuruşun üzerine sürükleyin. Delete ya da sağ tık onu kaldırır.",
+      "beatHint": "Bu vuruşu seste duyulan vuruşun üzerine sürükleyin",
+      "remove": "Bu senkron noktasını kaldır"
     }
   }
 }

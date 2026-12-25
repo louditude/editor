@@ -83,10 +83,10 @@ A group = all notes that start at the same time (all staves of the track are mer
 | `slideId` | number | slide | AlphaTab note id linking origin and target. |
 | `slidePosition` | number | slide | `0` on every sliding note (the start). The landing note is not flagged; the game derives it (a note after a `toNext` slide on the same string at `slideTarget`). Until 2026-09-29 the extractor wrote `1` on slide starts and the game hid them (game `T-110`). |
 | `slideInType`, `slideOutType` | number | slide | Raw AlphaTab enums (`slideInType` 1 = from below, 2 = from above; `slideOutType` 1 = shift, 2 = legato, 3 / 4 = out up / down, 5 / 6 = pick slide). The game reads both since 2026-10-01 (shift vs legato, slide in). A slide in alone has `slideType` `none` and no `slideTarget` (before: a swapped unpitched slide out, game `T-153`). |
-| `tremolo`, `hopo`, `harmonic`, `pinchHarmonic`, `palmMuted`, `tapped`, `slapped`, `popped`, `accent` | bool | when `true` | Techniques. `harmonic` excludes pinch (`harmonicType 3`). PSARC imports set `slapped` / `popped` since 2026-10-23 (never before) and no longer lose chord-level palm mutes and accents. |
+| `tremolo`, `hopo`, `harmonic`, `pinchHarmonic`, `palmMuted`, `tapped`, `slapped`, `popped`, `accent` | bool | when `true` | Techniques. `harmonic` excludes pinch (`harmonicType 3`). CDLC imports set `slapped` / `popped` since 2026-10-23 (never before) and no longer lose chord-level palm mutes and accents. |
 | `leftFingering`, `rightFingering` | number | when ≥ 0 | AlphaTab finger enums. |
 | `pickDirection` | string | when set | `"up"` / `"down"` (beat `pickStroke`). |
-| `hand` | string | keys parts with both hands | `"R"` / `"L"`: the hand that plays the note (since 2026-11-07, game `T-303`, game ADR 0080; the manifest part then has `hands: true`). From the staff of a two-staff track (staff 0 = right, 1 = left), or, for tracks merged into one part (Songsterr `Piano RH` + `Piano LH`), from the hand picked for each track in the Songsterr import's **Hand** column (since 2026-11-12: right, left or no hand, applied as is by `applyChosenHands`; `flows/import-songsterr.md`), else (other imports) from the track names (whole words in six languages: `LH`, `left`, `bass`, `links`, `gauche`, `izquierda`, `ліва` …), else the lower track is the left hand. A note no staff or track places takes it by pitch (middle C and up = right). Written only on Piano parts with notes of both hands (`finalizeHands`); the Part dialog can swap the hands or split every note by pitch. The game greys the notes of the hand the game plays in one-hand practice. |
+| `hand` | string | keys parts with both hands | `"R"` / `"L"`: the hand that plays the note (since 2026-11-07, game `T-303`, game ADR 0080; the manifest part then has `hands: true`). From the staff of a two-staff track (staff 0 = right, 1 = left), or, for tracks merged into one part (the tab site `Piano RH` + `Piano LH`), from the hand picked for each track in the the tab site import's **Hand** column (since 2026-11-12: right, left or no hand, applied as is by `applyChosenHands`;), else (other imports) from the track names (whole words in six languages: `LH`, `left`, `bass`, `links`, `gauche`, `izquierda`, `ліва` …), else the lower track is the left hand. A note no staff or track places takes it by pitch (middle C and up = right). Written only on Piano parts with notes of both hands (`finalizeHands`); the Part dialog can swap the hands or split every note by pitch. The game greys the notes of the hand the game plays in one-hand practice. |
 
 ### Drum hits (drum parts, manifest `type` 4)
 
@@ -107,8 +107,8 @@ A drum part's note is one hit (`src/services/drums/drumHits.js`, game `T-217`). 
 Toms are put on three lanes per part (`assignTomLanes`): the part's toms keep their usual lane (GM 48 / 50 → `tom1`, 45 / 47 → `tom2`, 41 / 43 → `tom3`) unless two would share one; then they are spread by pitch (two toms → `tom1` + `tom3`, three → one each, more → the highest `tom1`, the lowest `tom3`, the rest `tom2`). `midi` keeps the original tom, so the game can fold the part onto a smaller kit.
 
 ```json
-{ "midi": 46, "time": 12.5, "originalTime": 10.0, "duration": 0.13, "originalDuration": 0.13,
-  "string": -1, "fret": -1, "bend": 0, "vibrato": 0, "muted": false, "measure": 6, "tie": "",
+{ "midi": 46, "time": 12.5, "originalTime": 10.0, "duration": 0.13, "originalDuration": 0.13
+  "string": -1, "fret": -1, "bend": 0, "vibrato": 0, "muted": false, "measure": 6, "tie": ""
   "piece": "hihat", "hihat": "open", "velocity": 111, "accent": true }
 ```
 
@@ -117,11 +117,11 @@ Toms are put on three lanes per part (`assignTomLanes`): the part's toms keep th
 ```json
 {
   "g": [
-    { "midi": 52, "time": 12.34, "originalTime": 10.0, "duration": 0.41, "originalDuration": 0.4,
-      "string": 5, "fret": 7, "bend": 1, "vibrato": 0, "muted": false, "measure": 6, "tie": "",
-      "bendValues": [{ "position": 0, "step": 0 }, { "position": 0.5, "step": 1 }], "maxBend": 1,
+    { "midi": 52, "time": 12.34, "originalTime": 10.0, "duration": 0.41, "originalDuration": 0.4
+      "string": 5, "fret": 7, "bend": 1, "vibrato": 0, "muted": false, "measure": 6, "tie": ""
+      "bendValues": [{ "position": 0, "step": 0 }, { "position": 0.5, "step": 1 }], "maxBend": 1
       "palmMuted": true }
-  ],
+  ]
   "time": 12.34, "originalTime": 10.0, "left": 412.5, "top": 118, "height": 96, "weight": 6
 }
 ```

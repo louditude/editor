@@ -52,7 +52,7 @@ A song saved before 2026-11-13 (`color` + `color_timeline`) opens with the defau
 ## Verify
 
 - `npm run test:lights` (`tests/lights.js`: normalize, find, fade, edits, trim, remap, recolor; the numbers match the game's `Louditude.Lighting.Blocks.*`); `npm run test:song-sections` (lights from sections, the sync warp).
-- 2026-11-14, packaged Windows build over CDP on Creep (Songsterr): By song sections → 8 blocks per channel, "The lights are cut at 8 sections"; primary at 40 s orange and at 70 s (chorus) white, secondary the other way round; Clear all sync points (92) moved every boundary back with the notes; a new sync point dragged 70 → 74 s moved them all on; no page errors.
+- 2026-11-14, packaged Windows build over CDP on Creep (the tab site): By song sections → 8 blocks per channel, "The lights are cut at 8 sections"; primary at 40 s orange and at 70 s (chorus) white, secondary the other way round; Clear all sync points (92) moved every boundary back with the notes; a new sync point dragged 70 → 74 s moved them all on; no page errors.
 - In the game: the song in `Mods/`, a stage with lamps on all three channels; each channel changes at its blocks.
 
 ## Pitfalls

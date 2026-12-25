@@ -65,7 +65,7 @@ Keep the key private, outside the repository, and backed up. An update signed wi
 | `name`, `author`, `description` | Shown to the player before installing |
 | `editions` | `["full"]` or `["full", "light"]` |
 | `internet` | `true`: it may connect to any site. Full edition only; the player is told before installing. Leave it out otherwise |
-| `imports` | One tile in the window each: `id`, `title`, `description`, `icon` (a [Material Design icon](https://pictogrammers.com/library/mdi/), `mdi-…`), `extensions`. An empty list of extensions means the importer asks for what it needs itself |
+| `imports` | One tile in the window each: `id`, `title`, `description`, `icon` (a [Material Design icon](https://pictogrammers.com/library/mdi/), `mdi-…`), `extensions`. For files without an ending, `startsWith` names the first letters inside them, 3 to 16 ASCII characters: `["CON "]` (after Song Editor 1.0.2). Without both, the importer asks for what it needs itself. `batch`: the title of a second tile when it can take many files, see below |
 | `updates` | Up to five https addresses that are asked for a newer version, besides the one it was installed from |
 | `main` | The script's file name |
 
@@ -84,7 +84,8 @@ In a worker inside a sandboxed frame. It has no page, no DOM, no Web Audio and n
 | | |
 |---|---|
 | `importId` | Which tile the player picked (`imports[].id`) |
-| `file` | The file, or `null` for an import without extensions |
+| `file` | The file, or `null` for an import without `extensions` and `startsWith` |
+| `batch` | `null`, or `{ song, options }` when players import many files, see below |
 | `language`, `edition` | The editor's language (`"en"`, `"de"` …), `"full"` or `"light"` |
 | `ask(…)`, `dialog(…)` | Windows, see below |
 | `progress(text)` | A line under the progress bar |
@@ -158,8 +159,25 @@ There are no links and no picture addresses on purpose: an address could carry t
 | `a4` | The tuning of A4 in Hz, 440 without it |
 | `lyrics` | Lyrics tracks, as in `lyrics.json` of a song file (`src/services/LyricsService.js`) |
 | `stems` | What the `stems` element gave |
+| `notice` | A sentence for the author, 200 characters at most, shown for a moment when the song is open. Say here what you decided by yourself |
+| `songs` | How many songs the file holds, 1 without it |
+| `broken` | What is wrong with the file, 200 characters at most, when the song will not be right |
 
 The editor checks every field (`src/importers/songDraft.js`) and says which one is wrong.
+
+## Many files
+
+With `"batch": "Many songs"` in an import of the manifest, a second tile with that title takes a folder or many files at once, and the editor saves each song by itself.
+
+Your function is first called once without a file, with `batch.song` = `null`. Open a window with the options that are worth setting for all songs and return what was chosen, as plain data. The editor puts the window's content among its own settings and presses its `primary` button when the player starts. Without such options return `null`.
+
+Then it is called once per song. `batch.song` is the number of the song in the file, from 0; return `songs` when there are more, and the editor asks for the others. `batch.options` is what you returned before.
+
+- Take those options and open no window for them. Whether songs are split into stems is the editor's own setting here.
+- Open a window only for a question about this song that you cannot answer. The editor puts the song aside and calls you again at the end, when the player is asked. Give the window a usable choice and a `primary` button: the player can take the default for all songs that are left.
+- Return `broken` instead of showing a warning. The player says beforehand whether such songs are wanted.
+
+`notice` and `broken` are shown in the report at the end.
 
 ## What stays the same
 

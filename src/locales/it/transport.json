@@ -3,7 +3,7 @@
     "play": "Riproduci (Space)",
     "pause": "Pausa (Space)",
     "addSync": "Sincronizza",
-    "addSyncHint": "Segna dove inizia nell’audio una battuta della parte scelta",
+    "addSyncHint": "Mette un punto di sincronia sul movimento più vicino al cursore; poi trascinalo sul colpo nell’audio",
     "volume": {
       "audio": "Audio",
       "audioHint": "Volume della traccia audio",

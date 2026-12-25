@@ -39,7 +39,7 @@
       },
       "sync": {
         "title": "Noten im Takt",
-        "hint": "Spiel den Song mit Metronom ab. Halte auf einem Schlag an, wo die Noten von der Aufnahme abweichen, drück {addSync} und zieh die grüne Markierung auf den hörbaren Schlag. Fang bei der ersten Note an und setz dann überall einen Punkt, wo die Noten wieder abweichen."
+        "hint": "Spiel den Song mit Metronom ab und halte an, wo die Schläge von der Aufnahme abweichen. Pack eine Schlaglinie in der Wellenform und zieh sie auf den hörbaren Schlag, oder drück {addSync}: Das markiert den Schlag am Abspielkopf, und du ziehst die grüne Fahne. Fang bei der ersten Note an und mach dasselbe überall, wo die Noten wieder abweichen."
       },
       "split": {
         "title": "In Instrumente aufteilen",

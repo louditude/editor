@@ -122,16 +122,12 @@ import { applyStemsToProject } from "@/services/StemApplyService";
 import { applyPartSplit, applyTrackStems, remainderTrackName } from "@/services/AudioTrackEditService";
 import { refreshLinkedLoudnessCurves } from "@/services/PresetLoudnessService";
 import { STEM_MODEL_BEST, STEM_MODEL_FAST, autoStemModel } from "@/stemEngine/choice";
-import { guitarTrackBudget } from "@/constants/stemAudio";
-import { guitarPartsForSplit } from "@/stemEngine/guitarParts";
+import { splitGuitarStem } from "@/services/GuitarSplitService";
 import { beatsKey, songGuitars } from "@/services/songChecklist";
 import TabularText from "@/components/TabularText.vue";
 import { errorText } from "@/i18n/errors";
-import { formatNumber } from "@/i18n";
-
-// torch ("not enough memory", "CUDA out of memory"), ffmpeg ("Cannot allocate memory"), Python (MemoryError)
-// and Windows' silent crash (0xC0000005, exit code 3221225477): seen with ~6 GB of memory free.
-const LOW_MEMORY_ERROR = /memory|allocat|0xC0000005|3221225477|-1073741819/i;
+import { durationText } from "@/utils/durationText";
+import { bytesText, installAmountText, installText, isLowMemory, variantText } from "@/utils/stemEngineText";
 
 /** "mp3" / "ogg" / "wav" of a track's file (its name, else its type): the job's input file name. */
 function audioExtension(file) {
@@ -141,12 +137,6 @@ function audioExtension(file) {
   if (/wav/.test(file?.type || "")) return "wav";
   return "mp3";
 }
-
-/** Engine package sets (src/stemEngine/engine.js VARIANTS) -> stemEngine.variants.* */
-const VARIANT_KEYS = { "win-x64-cuda": "nvidiaGpu", "win-x64-cpu": "cpu", "linux-x64-cuda": "nvidiaGpu", "linux-x64-cpu": "cpu", "mac-arm64": "appleSilicon", "mac-x64": "intelMac" };
-
-/** Install steps with a label (stemEngine.install.*; `step` of engine.js installEngine's progress). */
-const INSTALL_STEPS = ["starting", "installer", "python", "engine", "verify", "bestModel", "fastModel", "ready"];
 
 /**
  * Stem split of the current project's mix (Full edition): engine setup on first use, speed probe,
@@ -232,7 +222,7 @@ export default {
       return this.title || this.$t("stems.thisSong");
     },
     variantName() {
-      return this.variantLabel(this.engine?.variant, this.engine?.variantLabel);
+      return variantText(this.engine?.variant, this.engine?.variantLabel);
     },
     /** A note about the GPU (too old, old driver) from the engine, coded (src/stemEngine/engine.js pickVariant). */
     engineNote() {
@@ -240,18 +230,16 @@ export default {
       return errorText({ code: this.engine.noteCode, params: this.engine.noteParams, error: this.engine.note });
     },
     downloadText() {
-      return this.bytesText(this.engine?.downloadBytes);
+      return bytesText(this.engine?.downloadBytes);
     },
     installPercent() {
       return Math.round((this.install.done / Math.max(this.install.total, 1)) * 100);
     },
     installLabel() {
-      const { step, params, label } = this.install;
-      if (!INSTALL_STEPS.includes(step)) return label;
-      return this.$t(`stemEngine.install.${step}`, { variant: this.variantLabel(params?.variant, "") });
+      return installText(this.install);
     },
     installAmountText() {
-      return this.$t("stems.installAmount", { done: this.bytesText(this.install.done), total: this.bytesText(this.install.total) });
+      return installAmountText(this.install);
     },
     probeStepText() {
       if (!this.probeStep) return this.$t("stems.startingEngine");
@@ -282,7 +270,7 @@ export default {
     },
     /** The failure reads like a lack of memory (RAM or video memory): the dialog says so. */
     lowMemory() {
-      return LOW_MEMORY_ERROR.test(this.errorRaw);
+      return isLowMemory(this.errorRaw);
     },
     /** A failed split can run again on the same mix while it is still in the project. */
     canRetry() {
@@ -322,29 +310,7 @@ export default {
     etaFor(model) {
       return this.durationText(this.probe?.models?.[model]?.estimateSeconds);
     },
-    /**
-     * "about 2 h 30 min", "about 15 min", "under a minute" in the editor's language. src/stemEngine/choice.js
-     * formatDuration is the English copy for Node, which has no translator.
-     */
-    durationText(seconds) {
-      if (!Number.isFinite(seconds) || seconds < 60) return this.$t("stems.duration.underMinute");
-      const minutes = Math.round(seconds / 60);
-      if (minutes < 60) return this.$t("stems.duration.minutes", { minutes });
-      const hours = Math.floor(minutes / 60);
-      const rest = minutes % 60;
-      return rest ? this.$t("stems.duration.hoursMinutes", { hours, minutes: rest }) : this.$t("stems.duration.hours", { hours });
-    },
-    /** "3,6 GB", "750 MB" (choice.js formatBytes, with the language's decimal separator). */
-    bytesText(bytes) {
-      if (!Number.isFinite(bytes) || bytes <= 0) return this.$t("stems.megabytes", { value: formatNumber(0) });
-      if (bytes >= 1e9) return this.$t("stems.gigabytes", { value: formatNumber(bytes / 1e9, 1) });
-      return this.$t("stems.megabytes", { value: formatNumber(Math.max(1, Math.round(bytes / 1e6))) });
-    },
-    /** "NVIDIA GPU acceleration", "CPU" ... for an engine package set; `fallback` for one without a label. */
-    variantLabel(variant, fallback) {
-      const key = VARIANT_KEYS[variant];
-      return key ? this.$t(`stemEngine.variants.${key}`) : fallback || "";
-    },
+    durationText,
     /**
      * @param {{ mixFile: File, songKey: string, title: string, splitGuitars?: boolean, stemMoves?: Record<string, string>,
      *   again?: boolean, inPlace?: boolean, trackName?: string }} params
@@ -558,7 +524,14 @@ export default {
       if (this.splitGuitars) {
         this.guitarStage = true;
         this.guitarsStopped = false;
-        const outcome = await this.runGuitarSplit(jobId);
+        this.guitarBeatsKey = beatsKey(projectStore.getBeats());
+        const outcome = await splitGuitarStem(jobId, {
+          replaceAll: this.again,
+          onStart: () => {
+            this.runStage = "guitars";
+            this.runProgress = { done: 0, total: 0 };
+          },
+        });
         this.guitarStage = false;
         // Cancelled as a whole (cancelJob already finished it; a new split may be running now).
         if (jobId !== this.jobId) return;
@@ -614,41 +587,6 @@ export default {
       if (names) refreshLinkedLoudnessCurves();
       if (result.manifest?.fallbackReason) console.warn("[stems] split ran on the CPU:", result.manifest.fallbackReason);
       this.finish();
-    },
-    /**
-     * Second stage: the guitar stem -> one track per guitar part. A failure keeps one Guitar
-     * stem (the six stems still apply). Resolves "cancelled" or { guitars, note }.
-     */
-    async runGuitarSplit(jobId) {
-      const parts = guitarPartsForSplit(projectStore.getInstruments());
-      // The parts themselves, not their indices: a part deleted during the split must not hand its
-      // tracks to the part that took its place.
-      const partInstruments = parts.map((part) => projectStore.getInstruments()[part.index]);
-      // A split again replaces every track: the budget is that of a song with only its mix.
-      const budget = guitarTrackBudget(this.again ? 1 : projectStore.getAudioCount());
-      this.guitarBeatsKey = beatsKey(projectStore.getBeats());
-      if (parts.length < 2) return { guitars: null, note: this.$t("stems.guitarNotes.fewParts") };
-      if (budget < 2) return { guitars: null, note: this.$t("stems.guitarNotes.noRoom") };
-      this.runStage = "guitars";
-      this.runProgress = { done: 0, total: 0 };
-      const result = await getStemBridge().splitGuitars(jobId, parts.map(({ name, notes }) => ({ name, notes })), budget);
-      if (result.cancelled) return "cancelled";
-      if (!result.ok) {
-        console.warn("[stems] guitar split failed:", result.error);
-        return { guitars: null, note: this.$t("stems.guitarNotes.failed", { error: errorText(result) }) };
-      }
-      // Track names are saved into the song ("Guitar other" too, src/services/StemApplyService.js): English.
-      const names = result.tracks.map((track) => track.name).concat(result.guitarOther ? ["Guitar other"] : []);
-      return {
-        guitars: {
-          tracks: result.tracks.map((track) => ({ name: track.name, data: track.bytes })),
-          partTracks: result.manifest.partTracks,
-          guitarParts: partInstruments.map((instrument) => projectStore.getInstruments().indexOf(instrument)),
-          guitarOther: result.guitarOther,
-          other: result.other,
-        },
-        note: this.$t("stems.guitarNotes.tracks", { names: names.join(", ") }, names.length),
-      };
     },
     /** Split by notes, once the job holds the track: the sidecar, then the new tracks replace the track. */
     async runNoteSplit() {

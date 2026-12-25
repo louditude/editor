@@ -29,14 +29,14 @@ related:
   - architecture/stem-engine.md
   - flows/import-notation.md
   - flows/sync-points.md
-  - flows/import-songsterr.md
+ 
   - flows/export.md
-last_verified: 2026-12-22 @ d359bda (+ uncommitted: the split starts with Create song); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
+last_verified: 2026-12-24 @ d41d0f6 (+ uncommitted: sync points by the line, removed one by one, undone); before: 2026-12-22 @ d359bda (+ uncommitted: the split starts with Create song); before: 2026-12-19 @ 81f054d (+ uncommitted: the built-in imports are gone, importers replace them)
 ---
 
 # New Song (from your own audio)
 
-**When:** a song made from the user's own recording, not from a PSARC or Songsterr. Written for absolute beginners (owner, 2026-11-09, game `T-310`, game ADR 0084): a few dialogs ask only what has to be chosen, then the editor with the song checklist leads through the rest in the order the work depends on.
+**When:** a song made from the user's own recording, not from a CDLC or the tab site. Written for absolute beginners (owner, 2026-11-09, game `T-310`, game ADR 0084): a few dialogs ask only what has to be chosen, then the editor with the song checklist leads through the rest in the order the work depends on.
 **Status:** built (2026-11-09): the dialogs and Find cover, then the checklist in dependency order and the steps it needs.
 
 ## Entry
@@ -61,7 +61,7 @@ last_verified: 2026-12-22 @ d359bda (+ uncommitted: the split starts with Create
    - `split` / `single`: one file; the track is named **Full song**, like the imports' mix.
    - `split`, once the file is there: **No drums / bass / vocals / guitar / piano**, each with where its sound goes (`StemMoveOptions.vue`, `architecture/stem-engine.md`), because the split starts with Create song. Another kind picked: the ticks are cleared.
    - Files that are not audio are skipped and listed; an unreadable file blocks Next until removed.
-   - The drop area and the rows are `AudioFileList.vue` (`v-model:rows`; rules in `src/utils/audioFileRows.js`, `tests/audio-file-rows.js`), shared with the Songsterr import's **Use my audio files** since 2026-11-15 (`flows/import-songsterr.md`); its texts stay under `newSong.files.*`.
+   - The drop area and the rows are `AudioFileList.vue` (`v-model:rows`; rules in `src/utils/audioFileRows.js`, `tests/audio-file-rows.js`), shared with the the tab site import's **Use my audio files** since 2026-11-15 (); its texts stay under `newSong.files.*`.
 3. **Song title and artist.** Prefilled from the file names (`songFromFileNames`: "Artist - Title", "03 - Artist - Title"; with several files, what their names share), unless the user typed over them. As soon as both are set the album, year and cover are looked up (700 ms after the typing stops): `findAlbumAndCover` (`AlbumLookupService.js`) runs the shared decision (`src/utils/albumLookup.js`: iTunes + MusicBrainz / Cover Art Archive, Deezer only outside a page) with a 20 s limit and makes the cover a 512 px PNG. Found: the cover, "Album (year)", "Not this one" drops it. Not found: the cover can be added later in Song info.
 4. **Create song** adds the tracks in their order, sets title, artist, album, year and cover, gives the stage lights the cover's colours (`applyCoverColorsToLights`, as the imports do) and measures the song length. `App.newSongCreated` then hides the start page and picks the first track once the lanes exist (the lanes draw a waveform only when the active track changes after they mount).
 
@@ -89,12 +89,12 @@ last_verified: 2026-12-22 @ d359bda (+ uncommitted: the split starts with Create
 | Notes file | | a part | Import notes (`flows/import-notation.md`: several score tracks at once) |
 | Check the parts (optional) | | every part's window was opened (`instruments[].reviewed`) | one button per part |
 | Parts and their tracks | `stems`; `split` only while a part has no track | every part has tracks or went through the dialog (`audioLinked`) | Pick the tracks |
-| Notes on the beat | | the first sync point | none (the hint names Add sync) |
+| Notes on the beat | | the first sync point | none (the hint: drag a beat line onto its hit, or Add sync) |
 | Split the guitars (optional) | `split` with two or more guitar parts over one Guitar track and room for another track (`songGuitars`); not in Light | the guitar parts play over different tracks | Split guitars |
 | Cover and preview (optional) | | both set | Add cover and preview |
 | Lyrics, Stage lights (optional) | | as before | Edit |
 
-Kind: `split` / `single` / `stems` from New song; the PSARC and Songsterr imports say `split` when "Split mix into stems" was on, else `single`; an older package without one counts as `stems` with several tracks, `single` with one (`effectiveSongKind`). So opened and imported songs show the same list, already filled. A split from the lane makes the song `split`.
+Kind: `split` / `single` / `stems` from New song; the CDLC and the tab site imports say `split` when "Split mix into stems" was on, else `single`; an older package without one counts as `stems` with several tracks, `single` with one (`effectiveSongKind`). So opened and imported songs show the same list, already filled. A split from the lane makes the song `split`.
 
 **Parts and their tracks** (`PartTracks.vue`): one row per part with its tracks (`audioIds`: the game turns them down while the part is played). A part without tracks starts from a guess by the names (`guessPartTracks`, `src/utils/partTracks.js`: the role of the track's name against the part's type; guitars by the most words in common, else one each in order, else all guitar tracks). Save marks every part `audioLinked`, also one left without a track on purpose, and refreshes the loudness curves.
 
@@ -112,7 +112,7 @@ The checklist handles extended guitar and bass parts through the same review and
 
 `node tests/new-song-names.js` (name guessing). Checked 2026-11-09 in the Light build in headless Chrome (CDP scratch script, three sine "stems" named `Radiohead - Creep - *.wav`): names Bass / Drums / Vocals, the length warning (0:07 to 0:12), Radiohead / Creep prefilled, Pablo Honey (1993) with its Cover Art Archive cover in ~4 s (three runs; one earlier run said "not found" at once and did not happen again), the song opened with three lanes and the first waveform, `split` → "Full version only", header New → the dialogs → `single` → one "Full song" lane, Song info → Find cover, the Ukrainian step 1. Not run then: dropping files with the mouse, the other four languages on screen.
 
-The checklist, 2026-11-09: `node tests/song-checklist.js`. Light build in headless Chrome with a real song (Skyfall, 8 stems + a Guitar Pro file): 5 parts at once (the piano's two hands one part, 1308 notes), no Part dialog, the next step opens by itself, every part's tracks guessed right, Check the parts, the draft question, the saved manifest (`editor.kind`, `reviewed`, `audioLinked`), a 480 KB `preview.mp3` made at save, the same checklist after reopening. Full build in Electron with a 40 s clip of a two-guitar song: the sync question, Sync first starts nothing, a real split with guitars (8 tracks, Lead / Rhythm on their tracks and Lead & Rhythm), the mix kept, a sync change (emulated in the store) → Split again → a second real split, the mark gone. Not run: the PSARC and Songsterr imports after the change, dropping files with the mouse, the other languages on screen.
+The checklist, 2026-11-09: `node tests/song-checklist.js`. Light build in headless Chrome with a real song (Skyfall, 8 stems + a Guitar Pro file): 5 parts at once (the piano's two hands one part, 1308 notes), no Part dialog, the next step opens by itself, every part's tracks guessed right, Check the parts, the draft question, the saved manifest (`editor.kind`, `reviewed`, `audioLinked`), a 480 KB `preview.mp3` made at save, the same checklist after reopening. Full build in Electron with a 40 s clip of a two-guitar song: the sync question, Sync first starts nothing, a real split with guitars (8 tracks, Lead / Rhythm on their tracks and Lead & Rhythm), the mix kept, a sync change (emulated in the store) → Split again → a second real split, the mark gone. Not run: the CDLC and the tab site imports after the change, dropping files with the mouse, the other languages on screen.
 
 The split right after Create song, 2026-12-22: `node tests/song-checklist.js`; `npm test`. The built Full editor in a hidden window with a stand-in engine that hands over a real song's stems: the whole path (No piano ticked, the parts and lyrics on their tracks, the guitars, a sync change, Split again), the split stopped, failed and tried again, the engine's setup declined; the links in the saved manifest. The built Light editor: "Full version only". The packaged Windows editor with the real engine (RTX 3060 Ti, a 3:16 song): six stems 39 s after Create song, 5 parts, a sync point, the guitars split 10 s after the question; no errors. Not run: the engine's first download from this flow, Mac and Linux, the other languages on screen.
 

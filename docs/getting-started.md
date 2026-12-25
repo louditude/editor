@@ -53,7 +53,7 @@ electron-builder config lives in `package.json` → `build`: `appId com.louditud
 - App opens with the intro dialog (Open / New / Import).
 - Full edition: New song from one recording offers the split into stems. `npm run test:stems` passes.
 - Both editions: the start screen's **Import** card opens the Import window (`architecture/importers.md`). To try the CDLC importer: `node importers/cdlc/build.mjs`, then drop `.pack/importers/cdlc/insomnia.cdlc-import.ltimporter` on the window.
-- `npm run test:project-clear` passes; `node tools/psarc-verify/verify.mjs` passes on the local corpus.
+- `npm run test:project-clear` passes; `node the CDLC verification tool/verify.mjs` passes on the local corpus.
 
 ## Pitfalls
 

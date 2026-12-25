@@ -29,6 +29,7 @@
       "failed": "Eklenti durdu: {detail}",
       "badSong": "Eklenti, düzenleyicinin kullanamayacağı bir şarkı döndürdü: {detail}.",
       "noAudio": "Şarkıda ses kaydı yok; düzenleyicinin buna ihtiyacı var.",
+      "fileInUse": "Şarkının dosyası başka bir programda açık. O programı kapatıp yeniden başlayın.",
       "badLink": "İçe aktarıcı, YouTube videosu olmayan bir şeyin sesini istedi: {link}"
     },
     "ytDlp": {

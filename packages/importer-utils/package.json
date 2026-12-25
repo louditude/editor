@@ -1,0 +1,27 @@
+{
+  "name": "@louditude/importer-utils",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Shared modules for Louditude Song Editor importers: Guitar Pro notation writer and Standard MIDI File reader",
+  "author": "The Louditude authors",
+  "license": "MIT",
+  "homepage": "https://louditude.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/louditude/song-editor.git",
+    "directory": "packages/importer-utils"
+  },
+  "exports": {
+    ".": "./index.mjs",
+    "./notation": "./notation.mjs",
+    "./midi": "./midi.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "notation.mjs",
+    "midi.mjs"
+  ],
+  "dependencies": {
+    "@coderline/alphatab": "^1.8.1"
+  }
+}

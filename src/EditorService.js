@@ -138,7 +138,8 @@ function ensureValidProjectState(meta, audios) {
     }
 }
 
-async function buildProjectZipFromStore() {
+/** The open song as a .sngzip: for Save, and for a batch import (src/importers/batch/buildSong.js). */
+export async function buildProjectZipFromStore() {
     const meta = projectStore.getMetaSnapshot();
     const audios = projectStore.getAudios() || [];
     ensureValidProjectState(meta, audios);

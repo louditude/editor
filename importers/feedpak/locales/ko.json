@@ -1,0 +1,22 @@
+{
+  "feedpakImport": {
+    "partsHeading": "파트",
+    "useStems": "패키지에 든 스템 사용: {names}",
+    "unread": "읽을 수 없음: {names}.",
+    "guessedBars": "패키지에 박자 정보가 없어 마디는 추정한 것입니다. 동기화 지점으로 맞추세요.",
+    "stemsRefused": "이 패키지의 스템은 전체 믹스와 맞지 않아 전체 믹스만 가져왔습니다.",
+    "import": "가져오기",
+    "progress": {
+      "reading": "패키지 읽는 중",
+      "notation": "악보 만드는 중",
+      "audio": "녹음 읽는 중"
+    },
+    "errors": {
+      "notPack": "FeedPak 곡이 아닙니다",
+      "damaged": "이 패키지는 손상되었습니다",
+      "newer": "이 패키지는 더 새로운 버전의 형식으로 만들어졌습니다. 가져오기 도구를 업데이트하세요.",
+      "noParts": "이 패키지에는 연주할 파트가 없어 가져올 것이 없습니다.",
+      "noSound": "이 패키지에는 녹음이 없습니다"
+    }
+  }
+}

@@ -7,7 +7,7 @@ import { errorText } from "@/i18n/errors";
 import { readWindow } from "./importerWindow";
 import { audioFromLink } from "./linkAudio";
 import { cleanText, importerError } from "./packageFormat";
-import { readSongDraft } from "./songDraft";
+import { readBatchOptions, readSongDraft } from "./songDraft";
 
 /** An importer that does not even register within this time is broken; after that it may take as long as it needs. */
 const START_TIMEOUT_MS = 20000;
@@ -32,14 +32,17 @@ async function decode({ file, sampleRate }) {
  * @param {File|null} params.file
  * @param {string} params.language
  * @param {"full"|"light"} params.edition
+ * @param {{ song: number|null, options?: object }} [params.batch] - many files (batch/batchImport.js). First once without a
+ *   file, `song` null: the importer shows its options, and they are the result. Then every song with these `options`:
+ *   the one with the number `song` in the file, without asking for them
  * @param {(text: string) => void} params.onProgress
  * @param {(shown: object|null) => void} params.onWindow - the importer's window changed, null = it is closed:
  *   `{ window (importerWindow.js), seq, busy, error, use(call, value) }`; `use` tells the importer what the user did and
  *   returns its number, which comes back as `seq` with the first window that knows about it
  * @param {AbortSignal} params.signal - the user cancelled
- * @returns {Promise<object|null>} the draft (songDraft.js), null when there is nothing to import
+ * @returns {Promise<object|null>} the draft (songDraft.js) or the options, null when there is nothing to import
  */
-export function runImporter({ importer, importId, file, language, edition, onProgress, onWindow, signal }) {
+export function runImporter({ importer, importId, file, language, edition, batch = null, onProgress, onWindow, signal }) {
   return new Promise((resolve, reject) => {
     if (signal.aborted) {
       resolve(null);
@@ -129,7 +132,7 @@ export function runImporter({ importer, importId, file, language, edition, onPro
             finish(resolve, null);
             break;
           case "done":
-            finish(resolve, readSongDraft(data.draft));
+            finish(resolve, batch?.song === null ? readBatchOptions(data.draft) : readSongDraft(data.draft));
             break;
           case "error": {
             const detail = cleanText(data.message ?? "").slice(0, 500);
@@ -144,7 +147,7 @@ export function runImporter({ importer, importId, file, language, edition, onPro
 
     frame.addEventListener("load", () => {
       startWorker(channel.port2);
-      port.postMessage({ type: "start", code: importer.code, importId, file, language, edition });
+      port.postMessage({ type: "start", code: importer.code, importId, file, language, edition, batch });
     }, { once: true });
     document.body.append(frame);
   });

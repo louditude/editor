@@ -39,7 +39,7 @@
       },
       "sync": {
         "title": "Notas a tiempo",
-        "hint": "Reproduce la canción con el metrónomo. Detente en un tiempo donde las notas se separen de la grabación, pulsa {addSync} y arrastra el marcador verde hasta el golpe. Empieza por la primera nota y añade un punto cada vez que las notas vuelvan a separarse."
+        "hint": "Reproduce la canción con el metrónomo y detente donde los tiempos se separen de la grabación. Agarra una línea de tiempo en la forma de onda y arrástrala hasta el golpe, o pulsa {addSync}: marca el tiempo del cursor y tú arrastras la bandera verde. Empieza por la primera nota y haz lo mismo cada vez que las notas vuelvan a separarse."
       },
       "split": {
         "title": "Separar en instrumentos",

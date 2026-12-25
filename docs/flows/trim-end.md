@@ -18,7 +18,7 @@ related:
   - formats/lighting.md
   - flows/sync-points.md
   - architecture/project-store.md
-last_verified: 2026-11-20 @ b29b9f3 (+ uncommitted; App.vue / import services: the PSARC, SNG and Songsterr importers load on demand, Full only, game ADR 0114)
+last_verified: 2026-12-24 @ d41d0f6 (+ uncommitted: sync points by the line, removed one by one, undone); before: 2026-11-20 @ b29b9f3 (+ uncommitted; App.vue / import services: the CDLC and online tab importers load on demand, Full only, game ADR 0114)
 ---
 
 # Trim the End of a Song
@@ -51,7 +51,7 @@ All times compare with a 1 ms tolerance: something at `end` + 0.4 ms starts at t
 | `presets[].timestamps` | Changes at or after `end` go (a preset may be left with none). `loudness` is measured again on save |
 | `loudnessCurve` | Steps from `end` on are dropped, `durationSec` = `end` (the steps before measured the same sound) |
 | `_beats` / `_beatsOriginal` | Beats at or after `end` go, then empty bars; `_beatsOriginal` loses the same bars and beats (matched by position) |
-| `_multiSyncPoints` | Points at or after `end` go |
+| `_multiSyncPoints` | Points at or after `end` go; the undo steps of the sync points are dropped (`flows/sync-points.md` § Undo) |
 | Lyrics | Syllables starting at or after `end` go, a syllable held past it is shortened (`originalDuration` scaled); empty lines and tracks go |
 | Lights (`manifestMeta.lights`) | Cues starting at or after `end` go (a cue lasts until the next one, so none needs shortening) |
 | `manifestMeta.seconds` | `end`, rounded to 1 ms, when at least one track was cut. The save measures the audio again and gets the same value |

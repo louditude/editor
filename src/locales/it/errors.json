@@ -29,6 +29,7 @@
       "failed": "Il modulo si è fermato: {detail}",
       "badSong": "Il modulo ha restituito un brano che l’editor non può usare: {detail}.",
       "noAudio": "Il brano non contiene una registrazione e l’editor ne ha bisogno.",
+      "fileInUse": "Il file del brano è aperto in un altro programma. Chiudilo e ricomincia.",
       "badLink": "L’importatore ha chiesto l’audio di qualcosa che non è un video di YouTube: {link}"
     },
     "ytDlp": {

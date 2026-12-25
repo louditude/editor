@@ -1,0 +1,22 @@
+{
+  "feedpakImport": {
+    "partsHeading": "Partes",
+    "useStems": "Usar os stems do pacote: {names}",
+    "unread": "Não foi possível ler: {names}.",
+    "guessedBars": "O pacote não informa os tempos, então os compassos são uma estimativa. Ajuste-os com os pontos de sincronização.",
+    "stemsRefused": "Os stems deste pacote não fazem parte da mixagem completa, então só a mixagem foi importada.",
+    "import": "Importar",
+    "progress": {
+      "reading": "Lendo o pacote",
+      "notation": "Criando a notação",
+      "audio": "Lendo a gravação"
+    },
+    "errors": {
+      "notPack": "Isto não é uma música FeedPak",
+      "damaged": "Este pacote está danificado",
+      "newer": "Este pacote foi feito para uma versão mais nova do formato. Atualize o importador.",
+      "noParts": "Este pacote não tem nenhuma parte para tocar, então não há nada para importar.",
+      "noSound": "Não há gravação neste pacote"
+    }
+  }
+}

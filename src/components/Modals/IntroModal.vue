@@ -75,6 +75,7 @@ import LanguageMenu from "@/components/LanguageMenu.vue";
 import iconUrl from "@/assets/louditude-icon.png";
 import { EDITION_NAME, PRODUCT_NAME, SOURCE_CODE_URL, isLightEdition } from "@/platform/edition";
 import { FULL_EDITOR_URL } from "@/platform/fullVersionGate";
+import { droppedFiles, isManyFiles } from "@/utils/domHelpers";
 
 export default {
   components: { LanguageMenu },
@@ -124,11 +125,16 @@ export default {
     onDragOver(e) {
       this.dragging = true;
     },
-    onDrop(e) {
+    async onDrop(e) {
       this.dragging = false;
       const file = e.dataTransfer?.files?.[0];
       if (!file) return;
-      this.$emit(file.name.toLowerCase().endsWith(".sngzip") ? "openProjectFile" : "importFile", file);
+      const isSong = file.name.toLowerCase().endsWith(".sngzip");
+      if (!isSong && isManyFiles(e.dataTransfer)) {
+        this.$emit("importFiles", await droppedFiles(e.dataTransfer));
+        return;
+      }
+      this.$emit(isSong ? "openProjectFile" : "importFile", file);
     },
   },
 };

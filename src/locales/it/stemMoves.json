@@ -1,5 +1,6 @@
 {
   "stemMoves": {
+    "title": "Tralascia alcuni stem",
     "hint": "La separazione può scambiare uno strumento per un altro. Spunta ciò che manca o che non ti serve come traccia: non riceve una traccia e il suo suono va dove scegli tu. Other resta sempre: spunta tutto tranne la voce per estrarre la voce.",
     "no": {
       "drums": "Senza batteria",

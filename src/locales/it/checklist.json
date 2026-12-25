@@ -39,7 +39,7 @@
       },
       "sync": {
         "title": "Note a tempo",
-        "hint": "Riproduci il brano con il metronomo. Fermati su un movimento in cui le note si scostano dalla registrazione, premi {addSync} e trascina l’indicatore verde sul colpo. Parti dalla prima nota, poi aggiungi un punto ovunque le note si scostino di nuovo."
+        "hint": "Riproduci il brano con il metronomo e fermati dove i movimenti si scostano dalla registrazione. Afferra la linea di un movimento sulla forma d’onda e trascinala sul colpo, oppure premi {addSync}: segna il movimento al cursore e tu trascini la bandierina verde. Parti dalla prima nota, poi fai lo stesso ovunque le note si scostino di nuovo."
       },
       "split": {
         "title": "Separa in strumenti",

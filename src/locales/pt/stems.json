@@ -46,9 +46,9 @@
     "unknownError": "Erro desconhecido",
     "duration": {
       "underMinute": "menos de um minuto",
-      "minutes": "sobre {minutes} min",
-      "hours": "sobre {hours} h",
-      "hoursMinutes": "sobre {hours} h {minutes} min"
+      "minutes": "cerca de {minutes} min",
+      "hours": "cerca de {hours} h",
+      "hoursMinutes": "cerca de {hours} h {minutes} min"
     },
     "megabytes": "{value}MB",
     "gigabytes": "{value} GB",

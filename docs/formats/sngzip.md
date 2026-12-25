@@ -26,7 +26,7 @@ related:
   - integration/game-contract.md
   - flows/export.md
   - architecture/sheet-render.md
-last_verified: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ b8a7db6 (+ uncommitted: manifestMeta.author, Version in Song info, keys / drums without loudness curve); before: 2026-12-11 @ f2d17e0 (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ f2d17e0 (+ uncommitted: part note speed, game ADR 0121)
+last_verified: 2026-12-24 @ d41d0f6 (+ uncommitted: the loudness filter in silence); before: 2026-12-20 @ 3d76227 (+ uncommitted: the fixes of the bug hunt); before: 2026-12-16 @ b8a7db6 (+ uncommitted: manifestMeta.author, Version in Song info, keys / drums without loudness curve); before: 2026-12-11 @ f2d17e0 (+ uncommitted game T-418: extended range imports, settings and package checks); before: 2026-12-08 @ f2d17e0 (+ uncommitted: part note speed, game ADR 0121)
 ---
 
 # .sngzip Project Archive
@@ -48,10 +48,10 @@ File name on save: `{artist} - {title} v{version}.sngzip` (characters `\/?%*:|"<
 | `notes{i}.json` | one per instrument | `{ notes, notesOriginal, measures }` | Index = position in `manifest.instruments`. See `formats/notes-json.md`. |
 | `sheet{i}_{j}.png` | per sheet | `instrument.sheets[j].image` | `i` = instrument index, `j` = page index. Size is stored in `manifest.instruments[i].sheets[j]`. Sheet v2 (2026-09-30, `architecture/sheet-render.md`): **white ink on a transparent background**, 1536 px wide, pages ≤ 2048 px high cut between systems; stacked in order they are the coordinate space of `sheet{i}.json`. v1 pages: black ink on white, device-pixel sized. |
 | `sheet{i}.json` | with a sheet layout | `instrument.sheetLayout` (compact JSON) | Sheet layout v2 (2026-09-30): beats, note heads, bars on the pages, keyed by score time. See `formats/sheet-json.md`. |
-| `cover.png` | no | cover data-URL, base64-decoded | 512x512 (`COVER_SIZE`) from every source: manual pick, PSARC, Songsterr. Stretched (no crop), nearest-neighbour (no smoothing). Bytes may actually be JPEG if the data-URL was `image/jpeg` (the name is always `cover.png`). |
+| `cover.png` | no | cover data-URL, base64-decoded | 512x512 (`COVER_SIZE`) from every source: manual pick, CDLC, the tab site. Stretched (no crop), nearest-neighbour (no smoothing). Bytes may actually be JPEG if the data-URL was `image/jpeg` (the name is always `cover.png`). |
 | `preview.mp3` | no | `_previewAudio` | 30 s clip, see `flows/export.md`. |
 | `lyrics.json` | no | `lyricsToSaveObject(projectStore._lyrics)` | Only when a track has lines. See `formats/lyrics.md`. |
-| score file | no | `_scoreFile` under `manifest.scoreFileName` | `score.gp5` after PSARC import; the original GP/MusicXML file after manual import, or `score.gp` with the repeats written out (`flows/import-notation.md`, since 2026-12-20). Legacy projects: `music.xml`. Editor-only (the game ignores it). |
+| score file | no | `_scoreFile` under `manifest.scoreFileName` | `score.gp5` after CDLC import; the original GP/MusicXML file after manual import, or `score.gp` with the repeats written out (`flows/import-notation.md`, since 2026-12-20). Legacy projects: `music.xml`. Editor-only (the game ignores it). |
 
 Save refuses to run (`ensureValidProjectState`) unless `manifestMeta.title` is non-empty and at least one audio track has a loaded file.
 
@@ -59,15 +59,15 @@ Save refuses to run (`ensureValidProjectState`) unless `manifestMeta.title` is n
 
 ```json
 {
-  "manifestMeta": { "artist": "", "title": "", "album": "", "year": "", "seconds": "", "credits": "", "version": "1", "lights": { } },
-  "updatedAt": "2026-10-02T09:15:00.000Z",
-  "audios": ["Drums", "Bass", "Vocals", "Other"],
-  "instruments": [ { } ],
-  "volumes": [ { "time": 0, "volume": 0.412 } ],
-  "_beats": [ { "data": [0.121, 0.914, 1.708, 2.501] } ],
-  "_beatsOriginal": [ ],
-  "_multiSyncPoints": [ { "start": 0.121, "reg": null } ],
-  "scoreFileName": "score.gp5",
+  "manifestMeta": { "artist": "", "title": "", "album": "", "year": "", "seconds": "", "credits": "", "version": "1", "lights": { } }
+  "updatedAt": "2026-10-02T09:15:00.000Z"
+  "audios": ["Drums", "Bass", "Vocals", "Other"]
+  "instruments": [ { } ]
+  "volumes": [ { "time": 0, "volume": 0.412 } ]
+  "_beats": [ { "data": [0.121, 0.914, 1.708, 2.501] } ]
+  "_beatsOriginal": [ ]
+  "_multiSyncPoints": [ { "start": 0.121, "reg": null } ]
+  "scoreFileName": "score.gp5"
   "editor": { "kind": "split" }
 }
 ```
@@ -78,14 +78,14 @@ Editor-only, the game ignores it (since 2026-11-09, game ADR 0084); absent in ol
 
 ### updatedAt
 
-ISO 8601 UTC time of the last save (since 2026-10-02, owner decision for game `T-155`). The editor (`getSaveObject`) and the Songsterr CLI (`src/songsterr/sngzip.js`) write it on **every** save, even without changes; the game writes it too when it saves a preset into the package (game `T-155`, preset editor "Save into a Song File…"; it then changes only that preset's `code` and `updatedAt`, see `integration/game-contract.md`). Older packages have none. It tells which copy of a song is newer; it also changes the package bytes, and so the game's song hash, on every save.
+ISO 8601 UTC time of the last save (since 2026-10-02, owner decision for game `T-155`). The editor (`getSaveObject`) and the the tab site CLI (`src/tones/sngzip.js`) write it on **every** save, even without changes; the game writes it too when it saves a preset into the package (game `T-155`, preset editor "Save into a Song File…"; it then changes only that preset's `code` and `updatedAt`, see `integration/game-contract.md`). Older packages have none. It tells which copy of a song is newer; it also changes the package bytes, and so the game's song hash, on every save.
 
 ### manifestMeta
 
 | Field | Type | Meaning |
 |---|---|---|
 | `artist`, `title`, `album`, `year`, `credits` | string | Song metadata. `title` is required to save. |
-| `seconds` | number (a string in older packages) | Song length in seconds: the **longest audio track**, decoded, millisecond precision (`224.514`). The game ends the song here. Measured on every save (`refreshSongLength`, `src/services/SongLengthService.js`; rules in `src/utils/songLength.js`), after Import Audio and the Songsterr import, and when Edit Project / Edit Lights open; Edit Project shows it read-only. **Trim end** (`flows/trim-end.md`, since 2026-11-13) cuts the tracks and sets it to the new end. Before 2026-10-28 (game `T-259`) the Songsterr import wrote the clip's last bar point (It's My Life: 274 on a 224.5 s recording, ~50 s of silence; most songs 3–6 s short, the last bar cut), Import Audio measured only the first track and the field could be typed; PSARC imports wrote a rounded integer string. Existing packages: `tools/song-length-refresh` (`flows/export.md`). |
+| `seconds` | number (a string in older packages) | Song length in seconds: the **longest audio track**, decoded, millisecond precision (`224.514`). The game ends the song here. Measured on every save (`refreshSongLength`, `src/services/SongLengthService.js`; rules in `src/utils/songLength.js`), after Import Audio and the the tab site import, and when Edit Project / Edit Lights open; Edit Project shows it read-only. **Trim end** (`flows/trim-end.md`, since 2026-11-13) cuts the tracks and sets it to the new end. Before 2026-10-28 (game `T-259`) the the tab site import wrote the clip's last bar point (It's My Life: 274 on a 224.5 s recording, ~50 s of silence; most songs 3–6 s short, the last bar cut), Import Audio measured only the first track and the field could be typed; CDLC imports wrote a rounded integer string. Existing packages: `tools/song-length-refresh` (`flows/export.md`). |
 | `author` | string | Who made the song package (the chart), since 2026-12-16 (owner): the **Author** field of Song info, trimmed; `""` when not given. The game shows it on the song list's details panel ("Chart by …"); older packages have none. Not the song's composer (that is `artist`), and not `credits` (free text the game does not read). |
 | `version` | string | Project version, default `"1"`, the **Version** field of Song info (since 2026-12-16; before, nothing in the editor set it). Only used in the file name. |
 | `lights` | object | Lighting, see `formats/lighting.md`. Always written (defaults if never edited). |
@@ -98,19 +98,19 @@ Array of strings: the description of each audio track. `audios[i]` ↔ `audio{i}
 
 | Field | Type | Meaning |
 |---|---|---|
-| `name` | string | Display name (defaults: `Piano` / `Guitar` / `Bass` / `Drums`; PSARC import uses the GP5 track name, e.g. `Lead`). |
+| `name` | string | Display name (defaults: `Piano` / `Guitar` / `Bass` / `Drums`; CDLC import uses the GP5 track name, e.g. `Lead`). |
 | `type` | number | `0` Piano, `1` Guitar, `2` Bass, `4` Drums (`src/constants/instrumentTypes.js`; drums since 2026-10-09, game `T-217`). No other values are produced. A drum part has `tuning: []`, no `presets`, and its notes are hits (`formats/notes-json.md`, "Drum hits"). |
-| `tuning` | number[] | Open-string MIDI notes without the capo, **thin → thick** (e.g. `[64,59,55,50,45,40]`): a note on one-based string `s` sounds `tuning[tuning.length - s] + capo + fret`. The array holds 6–8 guitar or 4–6 bass strings. An extra Songsterr capo lowers every stored open pitch, and notation import corrects a detected written octave. |
-| `hz` | number | The song's A4 in Hz, the pitch the recording is tuned to: `440`, or `440·2^(cents/1200)` from the RS2014 `CentOffset` on PSARC import, or what the author typed in **Song info → A4 of the recording** (two decimals, no musical limit: 441 stays 441; only 220–880 Hz, the game's tape range; since 2026-11-09, game ADR 0088), or on a Songsterr import the A4 the tab's author wrote in its description ("A = 446 Hz", `a4FromText`). One value for the whole song: Song info writes it to every part, and a part added at 440 to a song off 440 takes the song's. The game reads the guitar / bass parts first and asks the player to play the song as recorded or retuned to 440 Hz. |
-| `capo` | number | Capo fret, `0` = none. Frets in `notes{i}.json` count from it. From the score's staff (Guitar Pro, the PSARC GP5) plus a Songsterr part's capo. Packages imported from a PSARC or a Guitar Pro file with a capo before 2026-11-09 have `0` here (import: `flows/import-notation.md`). |
+| `tuning` | number[] | Open-string MIDI notes without the capo, **thin → thick** (e.g. `[64,59,55,50,45,40]`): a note on one-based string `s` sounds `tuning[tuning.length - s] + capo + fret`. The array holds 6–8 guitar or 4–6 bass strings. An extra the tab site capo lowers every stored open pitch, and notation import corrects a detected written octave. |
+| `hz` | number | The song's A4 in Hz, the pitch the recording is tuned to: `440`, or `440·2^(cents/1200)` from the RS2014 `CentOffset` on CDLC import, or what the author typed in **Song info → A4 of the recording** (two decimals, no musical limit: 441 stays 441; only 220–880 Hz, the game's tape range; since 2026-11-09, game ADR 0088), or on a the tab site import the A4 the tab's author wrote in its description ("A = 446 Hz", `a4FromText`). One value for the whole song: Song info writes it to every part, and a part added at 440 to a song off 440 takes the song's. The game reads the guitar / bass parts first and asks the player to play the song as recorded or retuned to 440 Hz. |
+| `capo` | number | Capo fret, `0` = none. Frets in `notes{i}.json` count from it. From the score's staff (Guitar Pro, the CDLC GP5) plus a the tab site part's capo. Packages imported from a CDLC or a Guitar Pro file with a capo before 2026-11-09 have `0` here (import: `flows/import-notation.md`). |
 | `hands` | bool | Only `true`, only on a Piano part whose notes carry both `hand` values (`formats/notes-json.md`; since 2026-11-07, game `T-303`). The game then asks which hands the player plays in Play a Song and an online practice. |
 | `difficulty` | number | `0` Very Easy … `4` Expert (`editorService.getDifficulty`). Preselected on import from the notes (`reference/difficulty-estimation.md`), editable in the Part dialog. Packages saved before 2026-09-28 usually hold `0`. |
 | `audioIds` | number[] | Sorted, unique indices into `audios`. Legacy readers accept a single `audioId` (`-1` = none). |
 | `sheets` | `{width,height}[]` | Page sizes of `sheet{i}_{j}.png`. |
-| `scoreTracks` | number[] | Editor-only (the game ignores it), since 2026-09-30: indices into the score file's tracks the part was made from (two for a merged piano). Written by the editor import (when the whole score was loaded), the Songsterr CLI and `tools/sheet-render`; used to re-render the sheet. |
+| `scoreTracks` | number[] | Editor-only (the game ignores it), since 2026-09-30: indices into the score file's tracks the part was made from (two for a merged piano). Written by the editor import (when the whole score was loaded), the the tab site CLI and `tools/sheet-render`; used to re-render the sheet. |
 | `reviewed` | bool | Editor-only, only `true` (since 2026-11-09): the part's window was opened, the checklist's "Check the parts". |
 | `audioLinked` | bool | Editor-only, only `true` (since 2026-11-09): the part went through "Parts and their tracks", also when left without a track. |
-| `presets` | object[] | Effect presets with activation times, see `formats/preset-chain.md`. Template presets of the Songsterr import also carry `template`, `templateVersion`, `templatePedals`, `templateHash` (editor / tools only, `flows/import-songsterr.md`). Each preset may carry `loudness`, see below. |
+| `presets` | object[] | Effect presets with activation times, see `formats/preset-chain.md`. Template presets of the the tab site import also carry `template`, `templateVersion`, `templatePedals`, `templateHash` (editor / tools only). Each preset may carry `loudness`, see below. |
 | `loudnessCurve` | object \| null | Target loudness contour, see below. **Guitar and bass parts only** (`isLeveledInstrumentType`): left out on Piano and Drums parts since 2026-12-16, see below. |
 | `loudnessCurveSource` | number[] | Audio indices that were analyzed for `loudnessCurve`. Editor bookkeeping only; remapped when a track is deleted, and the curve is measured again after a stem split (`refreshLinkedLoudnessCurves`). Guitar and bass only. |
 | `loudnessAdjust` | object (optional) | The author's hand adjustment of the game's leveling target for this part, see below. Left out when it changes nothing, and always on Piano and Drums parts. |
@@ -154,7 +154,7 @@ Target = (1 − m) · (the game's own target + `offsetDb`) + m · `manualLufs`, 
 Since 2026-10-03 (owner: the game levels the player's instrument to **one** loudness per preset per song instead of following the curve). Number, LUFS rounded to 0.01: the integrated loudness of the instrument's own audio (`audioIds`: the stems it mutes) over all zones where the preset is active. Until 2026-10-23 it was measured on `loudnessCurveSource`, which went stale when a stem split or a deleted track moved the audio (after a split both guitar parts were measured on the Drums stem). Computed on every save (`refreshPresetLoudness`, `src/services/PresetLoudnessService.js`) by `computePresetLoudness` (`src/utils/presetLoudness.js`); existing packages: `tools/preset-loudness-refresh` (`testing/preset-tools.md`).
 
 - **Zones:** a zone of preset P starts at each of P's timestamps and ends at the next timestamp of **any** preset that is greater, or at the end of the audio.
-- **Signal:** each source rendered to mono 48 kHz (0.5 · (L + R)), summed, K-weighted (`applyKWeighting`, shared with the curve), measured as **one channel** (a 997 Hz sine of peak A reads −3.01 + 20·log10(A) LUFS).
+- **Signal:** each source rendered to mono 48 kHz (0.5 · (L + R)), summed, K-weighted (`applyKWeighting`, shared with the curve; below -400 dB it counts as 0, else the filter is 40 times slower in silence), measured as **one channel** (a 997 Hz sine of peak A reads −3.01 + 20·log10(A) LUFS).
 - **Gating (BS.1770-4):** 400 ms blocks, 100 ms hop, stepped from each zone start, only blocks fully inside the zone (a zone shorter than 0.4 s adds nothing); the blocks of all the preset's zones are pooled; blocks at or below −70 LUFS dropped, then those at or below (energy mean of the rest − 10 LU); result = loudness of the mean square of the kept blocks.
 - **Omitted** when the instrument has no stem (`audioIds` empty: then the curve came from audio track 0, the mix), when a source has no loaded file or fails to decode (warning in the console; the save goes on), and when no block survives (no timestamps, zones too short or silent).
 
@@ -175,7 +175,7 @@ Mix envelope from `computeVolumes` in `src/utils/volumeAnalysis.js`: all audio t
 
 ### _multiSyncPoints
 
-`[{ "start": seconds, "reg": null }]`. Anchors placed on the waveform (manual) or generated by PSARC import. `reg` is legacy UI state (always `null` from PSARC import; absent from manual points). The notes and beats are already moved when saved; sync points are kept only to continue editing. See `flows/sync-points.md`.
+`[{ "start": seconds, "reg": null }]`. Anchors placed on the waveform (manual) or generated by CDLC import. `reg` is legacy UI state (always `null` from CDLC import; absent from manual points). The notes and beats are already moved when saved; sync points are kept only to continue editing. See `flows/sync-points.md`.
 
 ### scoreFileName
 

@@ -47,8 +47,8 @@
     "duration": {
       "underMinute": "1分以内に",
       "minutes": "約{minutes}分",
-      "hours": "{hours}hについて",
-      "hoursMinutes": "約 {hours} h {minutes} 分"
+      "hours": "約{hours}時間",
+      "hoursMinutes": "約{hours}時間{minutes}分"
     },
     "megabytes": "{value} MB",
     "gigabytes": "{value} GB",

@@ -2,15 +2,21 @@
   "content": {
     "clearSync": {
       "title": "Alle Sync-Punkte löschen?",
-      "text": "Der Sync-Punkt wird entfernt, und Noten, Schläge, Songtext mit Noten-Timing, Lichtblöcke und Preset-Wechsel springen an ihre Stelle aus der Notendatei zurück. Das lässt sich nicht rückgängig machen. | Alle {count} Sync-Punkte werden entfernt, und Noten, Schläge, Songtext mit Noten-Timing, Lichtblöcke und Preset-Wechsel springen an ihre Stelle aus der Notendatei zurück. Das lässt sich nicht rückgängig machen.",
+      "text": "Der Sync-Punkt wird entfernt, und Noten, Schläge, Songtext mit Noten-Timing, Lichtblöcke und Preset-Wechsel springen an ihre Stelle aus der Notendatei zurück. Strg+Z (Cmd+Z) macht es rückgängig. | Alle {count} Sync-Punkte werden entfernt, und Noten, Schläge, Songtext mit Noten-Timing, Lichtblöcke und Preset-Wechsel springen an ihre Stelle aus der Notendatei zurück. Strg+Z (Cmd+Z) macht es rückgängig.",
       "keep": "Behalten | Behalten",
       "confirm": "Sync löschen"
     },
     "notices": {
       "pickPartFirst": "Wähle zuerst einen Part: Klick ihn unter {section} an. Sync richtet seine Noten am Audio aus, also spiel den Song ab und hör auf beides.",
-      "syncPointBlocked": "Ein Sync-Punkt kann nicht an seinen Nachbarn vorbei: Er ist zurückgesprungen.",
       "syncPointGap": "Sync-Punkte bleiben mindestens {ms} ms auseinander.",
-      "syncPointZero": "Der erste Sync-Punkt stoppt hier: Weiter links kämen Noten oder Songtext vor 0:00."
+      "syncPointZero": "Der erste Sync-Punkt stoppt hier: Weiter links kämen Noten oder Songtext vor 0:00.",
+      "syncPointThere": "Auf diesem Schlag sitzt schon ein Sync-Punkt.",
+      "syncUndone": "Die letzte Sync-Änderung wurde rückgängig gemacht."
+    },
+    "syncPoint": {
+      "hint": "Zieh ihn auf den hörbaren Schlag. Entf oder ein Rechtsklick entfernt ihn.",
+      "beatHint": "Zieh diesen Schlag auf den hörbaren Schlag im Audio",
+      "remove": "Diesen Sync-Punkt entfernen"
     }
   }
 }

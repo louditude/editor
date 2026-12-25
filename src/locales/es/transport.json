@@ -3,7 +3,7 @@
     "play": "Reproducir (Space)",
     "pause": "Pausa (Space)",
     "addSync": "Sincronizar",
-    "addSyncHint": "Marca dónde empieza en el audio un compás de la parte elegida",
+    "addSyncHint": "Pone un punto de sincronización en el tiempo más cercano al cursor; luego arrástralo hasta el golpe en el audio",
     "volume": {
       "audio": "Audio",
       "audioHint": "Volumen de la pista de audio",

@@ -9,7 +9,7 @@ Song data (part, section, stem names: Drums, Bass, Vocals, Guitar, Piano, Other)
 |---|---|---|
 | Part (playable instrument part) | Партія | game: Part {0} → Партія {0}; arrangement = партія too |
 | Audio track | Аудіодоріжка | short form "доріжка" where audio is clear |
-| Track (score / Songsterr) | Доріжка | "Доріжка в партитурі" |
+| Track (score file) | Доріжка | "Доріжка в партитурі" |
 | Song | Пісня | |
 | Sync / sync point | Синхронізація / точка синхронізації | tight buttons: "Точка синхр.", "Скинути синхр." |
 | Lane (row in the track view) | Доріжка | the lanes on the left = "список ліворуч" |
@@ -27,7 +27,7 @@ Song data (part, section, stem names: Drums, Bass, Vocals, Guitar, Piano, Other)
 | Preview (short clip in the song list) | Прев’ю | listening in a dialog = прослуховування |
 | Lyrics / lyrics line / syllable | Текст пісні (short: текст) / рядок / склад | |
 | Tuning / capo | Стрій / каподастр | |
-| Preset / tones (Rocksmith) | Пресет | Rocksmith "tones" = пресети |
+| Preset | Пресет | |
 | Bypass | Байпас | |
 | Offset / shift | Зсув | |
 | Beat / bar / bar grid | Доля / такт / сітка тактів | |
@@ -37,7 +37,7 @@ Song data (part, section, stem names: Drums, Bass, Vocals, Guitar, Piano, Other)
 | Loudness curve | Крива гучності | |
 | Backing track (YouTube clip) | Мінусовка | |
 | Playthrough (YouTube clip) | Плейтру | |
-| Import / export | Імпорт, імпортувати / експорт | dialog titles: "Імпорт PSARC", "Імпорт Songsterr" |
+| Import / export | Імпорт, імпортувати / експорт | |
 | Save / download / choose a file | Зберегти / завантажити / вибрати файл | "upload" from the computer = вибрати |
 | Song info | Дані пісні | |
 | Credits | Автори | |

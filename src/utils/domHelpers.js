@@ -13,12 +13,49 @@ export function openFilesDialog({ accept = "*/*" } = {}) {
   return pickFiles({ accept, multiple: true });
 }
 
-function pickFiles({ accept, multiple }) {
+/** Every file of a folder the user picks, subfolders included. */
+export function openFolderDialog() {
+  return pickFiles({ accept: "", multiple: true, folder: true });
+}
+
+/** More than one plain file was dropped: a folder, or several files. */
+export function isManyFiles(dataTransfer) {
+  const items = [...(dataTransfer?.items ?? [])].filter((item) => item.kind === "file");
+  return items.length > 1 || items.some((item) => item.webkitGetAsEntry?.()?.isDirectory);
+}
+
+/** The dropped files, folders with everything in them. Call it in the drop event itself: later its list is empty. */
+export async function droppedFiles(dataTransfer) {
+  const entries = [];
+  const files = [];
+  for (const item of dataTransfer?.items ?? []) {
+    const entry = item.webkitGetAsEntry?.();
+    if (entry) entries.push(entry);
+    else if (item.kind === "file") files.push(item.getAsFile());
+  }
+  const add = async (entry) => {
+    if (entry.isFile) files.push(await new Promise((resolve, reject) => entry.file(resolve, reject)));
+    else {
+      const reader = entry.createReader();
+      // A folder's entries come in portions; an empty one is the end.
+      for (;;) {
+        const portion = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
+        if (!portion.length) break;
+        for (const child of portion) await add(child);
+      }
+    }
+  };
+  for (const entry of entries) await add(entry);
+  return files;
+}
+
+function pickFiles({ accept, multiple, folder = false }) {
   return new Promise((resolve) => {
     const input = document.createElement("input");
     input.type = "file";
     input.accept = accept;
     input.multiple = multiple;
+    input.webkitdirectory = folder;
 
     const handleChange = (event) => {
       const fileList = event.target?.files;

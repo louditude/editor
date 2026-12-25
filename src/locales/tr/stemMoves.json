@@ -1,5 +1,6 @@
 {
   "stemMoves": {
+    "title": "Bazı stem'leri çıkar",
     "hint": "Ayırma bir enstrümanı başka biriyle karıştırabilir. Olmayanı ya da ayrı kanal olarak istemediğinizi işaretleyin: ona kanal verilmez ve sesi seçtiğiniz yere gider. Other her zaman kalır: vokali çıkarmak için vokal dışındaki her şeyi işaretleyin.",
     "no": {
       "drums": "Davul yok",

@@ -29,6 +29,7 @@
       "failed": "Le module s’est arrêté : {detail}",
       "badSong": "Le module a renvoyé un morceau que l’éditeur ne peut pas utiliser : {detail}.",
       "noAudio": "Le morceau ne contient pas d’enregistrement, et l’éditeur en a besoin.",
+      "fileInUse": "Le fichier du morceau est ouvert dans un autre programme. Fermez-le et relancez.",
       "badLink": "L’importateur a demandé le son de quelque chose qui n’est pas une vidéo YouTube : {link}"
     },
     "ytDlp": {

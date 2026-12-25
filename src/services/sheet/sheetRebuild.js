@@ -1,6 +1,6 @@
 /**
  * Sheet render + layout for one arrangement, shared by the editor import
- * (ScoreService), the Songsterr CLI, the test song builders and tools/sheet-render.
+ * (ScoreService), import tools, the test song builders and tools/sheet-render.
  */
 import { attachSheetLayout, buildSheetLayout, detectScoreTracks } from './sheetLayout.js';
 import { applySheetLyrics } from './sheetLyrics.js';

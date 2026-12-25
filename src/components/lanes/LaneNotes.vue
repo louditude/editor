@@ -5,6 +5,7 @@
 <script>
 import { DRUM_PIECES } from "@/services/drums/drumHits";
 import { INSTRUMENT_TYPE, instrumentColor } from "@/constants/instrumentTypes";
+import { movedSyncTime } from "@/utils/syncPoints";
 import { hasWindow, observeLaneSize, prepareLaneCanvas } from "./laneCanvas";
 
 /** Opacity of the notes of a part that is not picked: the dark purple of the piano still has to read. */
@@ -22,6 +23,8 @@ export default {
     active: { type: Boolean, default: false },
     /** Bumped by the parent when notes move (sync points): the notes array is changed in place. */
     revision: { type: Number, default: 0 },
+    /** A sync point being dragged (syncBorders): the notes are drawn where they would land. */
+    syncDrag: { type: Object, default: null },
   },
   watch: {
     start() {
@@ -31,6 +34,9 @@ export default {
       this.queueDraw();
     },
     active() {
+      this.queueDraw();
+    },
+    syncDrag() {
       this.queueDraw();
     },
     revision() {
@@ -87,8 +93,8 @@ export default {
       ctx.globalAlpha = this.active ? 1 : IDLE_NOTES_ALPHA;
       groups.forEach((group) => {
         (group?.g || []).forEach((note) => {
-          const time = Number(note.time);
-          const length = isDrums ? 0 : Number(note.duration) || 0;
+          const time = movedSyncTime(Number(note.time), this.syncDrag);
+          const length = isDrums ? 0 : movedSyncTime(Number(note.time) + (Number(note.duration) || 0), this.syncDrag) - time;
           if (time + length < this.start || time > this.end) return;
           const row = isDrums ? DRUM_PIECES.length - 1 - Math.max(0, DRUM_PIECES.indexOf(note.piece)) : this.range.high - note.midi;
           const x = (time - this.start) * pixelsPerSecond;

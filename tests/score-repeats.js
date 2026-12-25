@@ -7,7 +7,7 @@ import { ScoreDataExtractor } from '../src/services/ScoreDataExtractor.js';
 import { getRawBendPoints } from '../src/services/bendCurve.js';
 import { exportScoreGp7 } from '../src/services/pianoPart/guitarToPiano.js';
 import { draftTimesOnEveryPass, lyricsOnEveryPass, playedBarStarts, timesOnEveryPass, writeOutRepeats } from '../src/services/scoreRepeats.js';
-import { songsterrLyricsTrack } from '../src/songsterr/lyrics.js';
+import { groupSyllablesByCapitals, LYRICS_TIMING_SCORE } from '../src/services/LyricsService.js';
 import { loadScoreHeadless } from '../src/utils/loadScoreHeadless.js';
 
 const extractor = new ScoreDataExtractor();
@@ -252,13 +252,28 @@ checkWrittenOut('endings 1-2 and 3', scoreFromTex(`\\tempo 120 . \\ro ${bar(1)} 
   assert.deepEqual(passes.change(changeAt(1) - 0.0004), [3, 7], 'a time rounded to just before a bar line');
   assert.deepEqual(passes.change(changeAt(2.25)), [9.5]);
 
-  // Lyrics as the Songsterr import makes them: bar positions on both bar grids.
+  // Lyrics placed on bar grids: bar positions → seconds, then grouped into lines.
   const syllables = [
     { text: 'One', start: 0.5, end: 1 },
     { text: 'two', start: 1, end: 1.5 },
     { text: 'Three', start: 2, end: 2.5 },
   ];
-  const track = songsterrLyricsTrack({ name: 'Lead Vocals', syllables, scoreBarStarts: scoreFrom, recordingBarStarts: recordingFrom });
+  const barPosToSec = (pos, starts) => {
+    const i = Math.max(0, Math.min(starts.length - 1, Math.floor(pos)));
+    const len = (starts[i + 1] ?? 2 * starts[i] - (starts[i - 1] ?? starts[i])) - starts[i];
+    return starts[i] + len * (pos - i);
+  };
+  const buildLyricsTrack = (name, syls, scoreStarts, recStarts) => ({
+    name, lang: '', timing: LYRICS_TIMING_SCORE, audioIds: [],
+    lines: groupSyllablesByCapitals(syls.map((s) => ({
+      text: s.text,
+      time: barPosToSec(s.start, recStarts),
+      duration: Math.max(0, barPosToSec(s.end, recStarts) - barPosToSec(s.start, recStarts)),
+      originalTime: barPosToSec(s.start, scoreStarts),
+      originalDuration: Math.max(0, barPosToSec(s.end, scoreStarts) - barPosToSec(s.start, scoreStarts)),
+    }))),
+  });
+  const track = buildLyricsTrack('Lead Vocals', syllables, scoreFrom, recordingFrom);
   assert.deepEqual(track.lines.map((line) => line.syllables.length), [2, 1]);
   const out = lyricsOnEveryPass(track, passes);
   const all = out.lines.flatMap((line) => line.syllables);
@@ -276,7 +291,7 @@ checkWrittenOut('endings 1-2 and 3', scoreFromTex(`\\tempo 120 . \\ro ${bar(1)} 
   assert.deepEqual(lyricsOnEveryPass(track, fromFile), out);
   assert.deepEqual(fromFile.change(changeAt(1.5)), [4, 8]);
   // Without bar times the score's own tempo: the importer timed everything on the written score.
-  const untimed = songsterrLyricsTrack({ name: 'Lead Vocals', syllables, scoreBarStarts: scoreFrom, recordingBarStarts: scoreFrom });
+  const untimed = buildLyricsTrack('Lead Vocals', syllables, scoreFrom, scoreFrom);
   const onScore = lyricsOnEveryPass(untimed, draftTimesOnEveryPass(exportScoreGp7(score), result.playedBars, []));
   assert.deepEqual(onScore.lines.flatMap((line) => line.syllables.map((syllable) => syllable.time)), [1, 2, 5, 6, 8]);
   assert.equal(draftTimesOnEveryPass(exportScoreGp7(score), [0, 1, 2], recordingFrom), null, 'other bars than the editor loaded');

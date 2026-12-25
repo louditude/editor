@@ -58,7 +58,7 @@
   />
   <div v-else-if="element.type === 'player' && url" :style="size">
     <p v-if="element.label" class="importer-element__note">{{ element.label }}</p>
-    <audio :src="url" controls class="importer-element__player"></audio>
+    <audio :src="url" controls class="importer-element__player" @play="playAlone"></audio>
   </div>
 
   <v-text-field
@@ -257,6 +257,10 @@ export default {
     async chooseFiles() {
       const files = await openFilesDialog({ accept: this.element.extensions.join(",") });
       if (files.length) this.change(this.element.multiple ? [...this.value, ...files] : files.slice(0, 1));
+    },
+    /** Players of one window are there to be compared: only the last one started sounds. */
+    playAlone(event) {
+      for (const player of event.currentTarget.closest(".importer-window").querySelectorAll("audio")) if (player !== event.currentTarget) player.pause();
     },
     /** Where in the picture, 0 to 1 each way (a waveform, a page). */
     onImageClick(event) {

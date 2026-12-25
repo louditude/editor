@@ -7,6 +7,7 @@ import { serializeLoudnessAdjust } from "@/utils/loudnessAdjust";
 import { normalizeNoteSpeed, serializeNoteSpeed } from "@/utils/noteSpeed";
 import { LIGHT_CHANNELS, createDefaultLights, normalizeLights, remapLightAudioIds } from "@/utils/lights";
 import { mapLightTimes, mapPresetTimes, unsyncMap } from "@/utils/songSections";
+import { mapThroughPairs, scoreTimePairs } from "@/utils/syncPoints";
 import { LYRICS_FILENAME, normalizeLyrics, normalizeLyricsTrack, resetLyricsToOriginal } from "@/services/LyricsService";
 
 function slugifyPresetCode(value, fallback) {
@@ -196,6 +197,10 @@ export const projectStore =
              * closed (never saved): [{ changes: [{ before: File, after: File }] }].
              */
             _audioUndo: [],
+            /** Undo of the sync points (SyncPointService), newest last, kept until the song is closed (never saved). */
+            _syncUndo: [],
+            /** Counts the steps of both lists, so Ctrl+Z takes back the newest one of either (`newestUndo`). */
+            _undoSteps: 0,
 
             //components
             waveformComponent: null, // Waveform
@@ -272,6 +277,7 @@ export const projectStore =
                     audioLinked: false,
                 });
                 this.setMultiSyncPoints([]);
+                this.clearSyncUndo();
             },
             getSongKind() {
                 return this._songKind;
@@ -287,7 +293,7 @@ export const projectStore =
             },
             /** Remembers an audio edit for Ctrl+Z; the oldest goes past `limit` (each keeps its old files in memory). */
             pushAudioUndo(entry, limit = 20) {
-                this._audioUndo.push(entry);
+                this._audioUndo.push(Object.assign(entry, { step: ++this._undoSteps }));
                 if (this._audioUndo.length > limit) this._audioUndo.splice(0, this._audioUndo.length - limit);
             },
             popAudioUndo() {
@@ -295,6 +301,24 @@ export const projectStore =
             },
             canUndoAudio() {
                 return this._audioUndo.length > 0;
+            },
+            pushSyncUndo(entry, limit = 200) {
+                this._syncUndo.push(markRaw({ ...entry, step: ++this._undoSteps }));
+                if (this._syncUndo.length > limit) this._syncUndo.shift();
+            },
+            popSyncUndo() {
+                return this._syncUndo.pop() || null;
+            },
+            /** The notes changed under the steps (a part added, the end trimmed): they no longer fit. */
+            clearSyncUndo() {
+                this._syncUndo = [];
+            },
+            /** What Ctrl+Z takes back next: "audio" (a fragment move), "sync" (the sync points) or null. */
+            newestUndo() {
+                const audio = this._audioUndo[this._audioUndo.length - 1]?.step || 0;
+                const sync = this._syncUndo[this._syncUndo.length - 1]?.step || 0;
+                if (!audio && !sync) return null;
+                return sync > audio ? "sync" : "audio";
             },
 
             getMetaSnapshot() {
@@ -389,7 +413,10 @@ export const projectStore =
                         if (instrument.presets?.length) instrument.presets = normalizePresetList(mapPresetTimes(instrument.presets, move));
                     });
                 }
+                const pairs = scoreTimePairs({ beats: this._beats, beatsOriginal: this._beatsOriginal, instruments: this._instruments });
                 this._instruments.forEach((value, index) => {
+                    const measures = this._instruments[index].measures;
+                    if (Array.isArray(measures)) this._instruments[index].measures = measures.map((time) => mapThroughPairs(pairs, time));
                     this._instruments[index].notes = JSON.parse(JSON.stringify(this._instruments[index].notesOriginal));
                 });
                 this.setBeats(JSON.parse(JSON.stringify(this._beatsOriginal)));
@@ -857,6 +884,7 @@ export const projectStore =
                 this._songKind = null;
                 this._splitSource = null;
                 this._audioUndo = [];
+                this._syncUndo = [];
 
                 if(this.watchLoopComponent) {
                     clearInterval(this.watchLoopComponent);

@@ -1,5 +1,6 @@
 {
   "stemMoves": {
+    "title": "Omitir algunos stems",
     "hint": "La separación puede confundir un instrumento con otro. Marca lo que no está o lo que no necesitas como pista: no tendrá pista propia y su sonido irá donde elijas. Other siempre se queda: marca todo menos la voz para extraer la voz.",
     "no": {
       "drums": "Sin batería",

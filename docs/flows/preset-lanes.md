@@ -38,11 +38,11 @@ The song keeps `presets[].timestamps` (`formats/preset-chain.md`): each time is 
 
 ## Song sections (`src/utils/songSections.js`)
 
-`songSections(instruments)`: the score's section markers (`notes[].section`, `formats/notes-json.md`, from `masterBar.section.text`). The score marks every group of a section's first bar, so a section starts at a marked group whose group before is unmarked or has another name. A part marks only the sections it plays in (a lead that comes in at the chorus has no Intro), so the starts of all parts are merged, and starts within 0.1 s are one bar. The first section starts at 0, the last runs to the end. `isChorusSection`: "chorus" or "refrain", not "pre-chorus" / "post-chorus" (also the preview's chorus finder, `previewAudio.js`). Creep (Songsterr): Intro 0, Verse 1 20.3, Chorus 61.5, Verse 2 82.5, Chorus 124.4, Bridge 145.5, Verse 3 186.7, Chorus 207.3. A song from a score without markers has no sections: the buttons are off.
+`songSections(instruments)`: the score's section markers (`notes[].section`, `formats/notes-json.md`, from `masterBar.section.text`). The score marks every group of a section's first bar, so a section starts at a marked group whose group before is unmarked or has another name. A part marks only the sections it plays in (a lead that comes in at the chorus has no Intro), so the starts of all parts are merged, and starts within 0.1 s are one bar. The first section starts at 0, the last runs to the end. `isChorusSection`: "chorus" or "refrain", not "pre-chorus" / "post-chorus" (also the preview's chorus finder, `previewAudio.js`). Creep (the tab site): Intro 0, Verse 1 20.3, Chorus 61.5, Verse 2 82.5, Chorus 124.4, Bridge 145.5, Verse 3 186.7, Chorus 207.3. A song from a score without markers has no sections: the buttons are off.
 
 ## Sync points
 
-A sync-point move takes the switches with the notes (`mapPresetTimes` with `rescaleTime`; a switch at 0 stays at 0), Clear all sync points brings them back with the notes (`unsyncMap`): `flows/sync-points.md`. The imports' own sync (Songsterr bars, PSARC) does not move them: their switch times are already on the recording.
+A sync-point move takes the switches with the notes (`mapPresetTimes` with `rescaleTime`; a switch at 0 stays at 0), Clear all sync points brings them back with the notes (`unsyncMap`): `flows/sync-points.md`. The imports' own sync (the tab site bars, CDLC) does not move them: their switch times are already on the recording.
 
 ## Verify
 

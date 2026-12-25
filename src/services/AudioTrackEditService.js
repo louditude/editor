@@ -1,6 +1,7 @@
 import { projectStore } from "@/store/project";
 import { STEM_AUDIO_ROLE_ORDER, STEM_ENGINE_NAMES, STEM_VOCALS, resolveStemAudioIndexForInstrument } from "@/constants/stemAudio";
 import { INSTRUMENT_TYPE } from "@/constants/instrumentTypes";
+import { encodeWav } from "@/utils/encodeWav";
 import { moveFragmentChannels } from "@/utils/fragmentMove";
 import { t } from "@/i18n/t";
 
@@ -352,7 +353,7 @@ export async function moveAudioFragment({ from, to, start, end }) {
   const files = [audios[from]?.file, audios[to]?.file];
   if (from === to || files.some((file) => !(file instanceof Blob)) || !(end > start)) return false;
 
-  const { decodeFilesToStereo, encodeWav } = await import("@/utils/previewAudio");
+  const { decodeFilesToStereo } = await import("@/utils/previewAudio");
   const { sampleRate, tracks } = await decodeFilesToStereo(files, { sampleRate: 48000 });
   const moved = moveFragmentChannels(tracks[0], tracks[1], sampleRate, Math.max(0, start), end);
   const named = (file, channels) => {

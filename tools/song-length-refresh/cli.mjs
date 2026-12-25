@@ -5,7 +5,7 @@
  *   node tools/song-length-refresh/cli.mjs [--mods <folder>] [song.sngzip ...] [--apply] [--backup <dir>]
  *                                          [--aliases <file> | --no-aliases] [--ffmpeg <path>] [--min-change <s>]
  *
- * The game ends a song at `seconds`. Songsterr imports wrote the clip's last bar point there instead of the length of
+ * The game ends a song at `seconds`. Earlier imports wrote the clip's last bar point there instead of the length of
  * the recording (It's My Life: 274 s on 224.5 s of audio, ~50 s of silence; most others a few seconds short, the last
  * bar cut). The editor now measures it on every save (src/services/SongLengthService.js); this tool does the same for
  * packages already made: every audio{i}.ogg / .mp3 decoded to the end by ffmpeg, the longest one, millisecond
@@ -31,10 +31,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const UE_ROOT = path.resolve(here, '..', '..', '..');
 const DEFAULT_MODS = path.join(UE_ROOT, 'Mods');
 const ALIASES_NOTE = 'Old song hash (MD5 of the .sngzip) -> new one after a tool rewrote the file '
-  + '(tools/stem-converter, music-editor/tools/sheet-render, music-editor/tools/bend-refresh, '
-  + 'music-editor/tools/preset-refresh, music-editor/tools/psarc-tone-refresh, '
-  + 'music-editor/tools/preset-loudness-refresh, music-editor/tools/song-length-refresh). '
-  + 'Read by USongLibrarySubsystem::ResolveSongHash.';
+  + '(tools/stem-converter, song-editor/tools/sheet-render, song-editor/tools/bend-refresh, '
+  + 'song-editor/tools/preset-refresh, song-editor/tools/preset-loudness-refresh, '
+  + 'song-editor/tools/song-length-refresh). Read by USongLibrarySubsystem::ResolveSongHash.';
 
 const md5 = (bytes) => crypto.createHash('md5').update(bytes).digest('hex');
 const today = () => new Date().toISOString().slice(0, 10);

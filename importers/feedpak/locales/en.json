@@ -1,0 +1,22 @@
+{
+  "feedpakImport": {
+    "partsHeading": "Parts",
+    "useStems": "Use the stems inside the package: {names}",
+    "unread": "Could not be read: {names}.",
+    "guessedBars": "The package says nothing about its beats, so the bars are a guess. Set them with sync points.",
+    "stemsRefused": "The stems in this package are not parts of its full mix, so only the full mix came along.",
+    "import": "Import",
+    "progress": {
+      "reading": "Reading the package",
+      "notation": "Building the notation",
+      "audio": "Reading the recording"
+    },
+    "errors": {
+      "notPack": "This is not a FeedPak song",
+      "damaged": "This package is damaged",
+      "newer": "This package was made for a newer version of the format. Update the importer.",
+      "noParts": "This package has no part to play, so there is nothing to import.",
+      "noSound": "There is no recording in this package"
+    }
+  }
+}

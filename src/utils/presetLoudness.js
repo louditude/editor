@@ -31,13 +31,18 @@ const K_STAGE2 = {
   a: [1.0, -1.99004745483398, 0.99007225036621],
 };
 
-// Direct Form I biquad, in place (a[0] assumed 1).
+/** Far below anything audible (-400 dB); see biquadInPlace. */
+const SILENCE = 1e-20;
+
+// Direct Form I biquad, in place (a[0] assumed 1). In silence the output fades into numbers so small that the
+// processor needs 40 times longer for each: stems are silent for minutes, so those become 0.
 function biquadInPlace(samples, b, a) {
   let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
   const b0 = b[0], b1 = b[1], b2 = b[2], a1 = a[1], a2 = a[2];
   for (let i = 0; i < samples.length; i++) {
     const x0 = samples[i];
-    const y0 = b0 * x0 + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+    let y0 = b0 * x0 + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+    if (y0 < SILENCE && y0 > -SILENCE) y0 = 0;
     x2 = x1; x1 = x0;
     y2 = y1; y1 = y0;
     samples[i] = y0;

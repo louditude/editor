@@ -4,6 +4,7 @@
  */
 import { reactive } from "vue";
 import { EDITION } from "@/platform/edition";
+import { importsThatTake } from "./fileMatch.js";
 import { compareVersions, comparePackages, importerError, isVersion, readPackage } from "./packageFormat.js";
 import { lookUp } from "./repository.js";
 
@@ -139,8 +140,5 @@ export function installedImports() {
   return importerState.items.flatMap((importer) => importer.manifest.imports.map((entry) => ({ ...entry, importer })));
 }
 
-/** The imports that take a file of this name. */
-export function importsForFile(name) {
-  const lower = String(name || "").toLowerCase();
-  return installedImports().filter((entry) => entry.extensions.some((extension) => lower.endsWith(extension)));
-}
+/** The imports that take this file. */
+export const importsForFile = (file) => importsThatTake(installedImports(), file);

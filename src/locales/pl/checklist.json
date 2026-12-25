@@ -39,7 +39,7 @@
       },
       "sync": {
         "title": "Nuty w rytmie",
-        "hint": "Odtwórz utwór z metronomem. Zatrzymaj go na mierze, w której nuty rozjeżdżają się z nagraniem, naciśnij „{addSync}” i przeciągnij zielony znacznik na uderzenie. Zacznij od pierwszej nuty, potem dodawaj punkt wszędzie tam, gdzie nuty znów się rozjeżdżają."
+        "hint": "Odtwórz utwór z metronomem i zatrzymaj się tam, gdzie miary rozjeżdżają się z nagraniem. Chwyć linię miary na przebiegu fali i przeciągnij ją na uderzenie albo naciśnij „{addSync}”: zaznaczy miarę przy kursorze, a Ty przeciągniesz zieloną chorągiewkę. Zacznij od pierwszej nuty, potem rób to samo wszędzie tam, gdzie nuty znów się rozjeżdżają."
       },
       "split": {
         "title": "Rozdziel na instrumenty",

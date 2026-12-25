@@ -8,9 +8,15 @@
     },
     "notices": {
       "pickPartFirst": "Snackbar after Add sync with no part picked. {section} = the PARTS lane caption (lanes.sections.parts, in capitals). \"Part\" = a playable instrument part.",
-      "syncPointBlocked": "Snackbar after dragging a sync point marker past another one; the marker jumped back.",
       "syncPointGap": "Snackbar when a sync point would come too close to another one: a dragged point stops next to it, Add sync adds nothing. {ms} = milliseconds, e.g. 50.",
-      "syncPointZero": "Snackbar after dragging the first (leftmost) sync point too far left: it stopped where the earliest note or lyric reaches 0:00 (the beat grid does not hold it), the start of the audio."
+      "syncPointZero": "Snackbar after dragging the first (leftmost) sync point too far left: it stopped where the earliest note or lyric reaches 0:00 (the beat grid does not hold it), the start of the audio.",
+      "syncPointThere": "Snackbar after Add sync when the beat at the playhead already has a point; that point gets picked.",
+      "syncUndone": "Snackbar after Ctrl+Z took back adding, moving or removing a sync point, or Clear sync."
+    },
+    "syncPoint": {
+      "hint": "Tooltip of a sync point on the waveform (\"it\" = the point). Delete = the keyboard key.",
+      "beatHint": "Tooltip of a beat line on the waveform that can be dragged.",
+      "remove": "Menu item of a right click on a sync point and tooltip of the cross on its flag."
     }
   }
 }

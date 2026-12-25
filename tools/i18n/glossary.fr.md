@@ -5,7 +5,7 @@ Extends the game's glossary `tools/localization/glossary.fr.md` (repo root), whi
 style: "vous", buttons in the infinitive, hints in the vous imperative, sentence case, no gendered form for the user
 ("Continuer ?" instead of "Vous êtes sûr ?"). Typography: no-break space U+00A0 before `: ; ! ? %` and inside « »,
 also between a number and its unit ("30 s", "25 Mo"); apostrophe ’; ellipsis …. Song data (part, section and stem
-names: Lead, Drums, Vocals, Other…), brands and formats (Louditude, Rocksmith, Songsterr, PSARC, .sngzip, MIDI, MP3,
+names: Lead, Drums, Vocals, Other…), brands and formats (Louditude, .sngzip, MIDI, MP3,
 JSON, LUFS, BPM, FFmpeg, yt-dlp, YouTube, GPU, CPU) and key caps (Space) stay as they are.
 
 | English | French | Note |
@@ -31,7 +31,7 @@ JSON, LUFS, BPM, FFmpeg, yt-dlp, YouTube, GPU, CPU) and key caps (Space) stay as
 | Click (metronome volume caption) | Clic | |
 | Playback / player | Lecture / lecteur | "Play / pause" = Lecture / pause |
 | Timestamp / time (in seconds) | Moment | "Temps" is kept for beats and timing modes |
-| Import (noun / verb) | Import / Importer | dialog titles "Import PSARC", "Import Songsterr" |
+| Import (noun / verb) | Import / Importer | |
 | Export / Save / Download | Export / Enregistrer / Télécharger | |
 | Upload (choose a local file) | Charger | |
 | Loudness / loudness curve | loudness / courbe de loudness | audio engineers' word |

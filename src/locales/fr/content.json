@@ -2,15 +2,21 @@
   "content": {
     "clearSync": {
       "title": "Effacer tous les points de synchro ?",
-      "text": "Le point de synchro est supprimé, et les notes, les temps, les paroles calées sur la partition, les blocs de lumière et les changements de preset reviennent là où la partition les plaçait. Action irréversible. | Les {count} points de synchro sont supprimés, et les notes, les temps, les paroles calées sur la partition, les blocs de lumière et les changements de preset reviennent là où la partition les plaçait. Action irréversible.",
+      "text": "Le point de synchro est supprimé, et les notes, les temps, les paroles calées sur la partition, les blocs de lumière et les changements de preset reviennent là où la partition les plaçait. Ctrl+Z (Cmd+Z) l’annule. | Les {count} points de synchro sont supprimés, et les notes, les temps, les paroles calées sur la partition, les blocs de lumière et les changements de preset reviennent là où la partition les plaçait. Ctrl+Z (Cmd+Z) l’annule.",
       "keep": "Le garder | Les garder",
       "confirm": "Effacer la synchro"
     },
     "notices": {
       "pickPartFirst": "Choisissez d’abord une partie : cliquez dessus dans {section}. La synchro aligne ses notes sur l’audio, alors lancez le morceau et écoutez les deux.",
-      "syncPointBlocked": "Un point de synchro ne peut pas dépasser ses voisins : il est revenu en place.",
       "syncPointGap": "Les points de synchro restent à au moins {ms} ms les uns des autres.",
-      "syncPointZero": "Le premier point de synchro s’arrête ici : plus à gauche, une note ou les paroles passeraient avant 0:00."
+      "syncPointZero": "Le premier point de synchro s’arrête ici : plus à gauche, une note ou les paroles passeraient avant 0:00.",
+      "syncPointThere": "Ce temps a déjà un point de synchro.",
+      "syncUndone": "Le dernier changement de synchro est annulé."
+    },
+    "syncPoint": {
+      "hint": "Faites-le glisser sur l’attaque. Suppr ou un clic droit l’enlève.",
+      "beatHint": "Faites glisser ce temps sur l’attaque dans l’audio",
+      "remove": "Supprimer ce point de synchro"
     }
   }
 }

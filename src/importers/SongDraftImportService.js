@@ -2,6 +2,7 @@
  * Builds the project from an importer's song draft (songDraft.js, docs/architecture/importers.md): the recording, the
  * score, the parts, the bars fitted to the recording, lyrics, lights and preview.
  */
+import { toRaw } from "vue";
 import { editorService } from "@/EditorService";
 import { projectStore } from "@/store/project";
 import { scoreService } from "@/services/ScoreService";
@@ -12,7 +13,7 @@ import { draftTimesOnEveryPass, lyricsOnEveryPass, playedBarStarts } from "@/ser
 import { applyCoverColorsToLights, coverToPngDataUrl, findAlbumAndCover } from "@/services/AlbumLookupService";
 import { makeAutoPreview } from "@/services/PreviewService";
 import { processExistingPreviewMp3 } from "@/utils/previewAudio";
-import { refreshSongLength } from "@/services/SongLengthService";
+import { audioFileSeconds, refreshSongLength } from "@/services/SongLengthService";
 import { sheetLyricSyllables } from "@/services/sheet/sheetLyrics";
 import { lightsFromSections } from "@/utils/lights";
 import { songSections } from "@/utils/songSections";
@@ -45,11 +46,19 @@ async function applyCover(cover) {
   }
 }
 
-async function applyPreview(preview, files, seconds) {
+/** Some song files carry the whole song as their preview: the song list plays a clip of 30 s. */
+const MAX_PREVIEW_SECONDS = 60;
+
+/**
+ * The importer's preview, or one of our own. Ours starts at the chorus: without bar times nobody knows yet where that is,
+ * so the save cuts it then.
+ */
+async function applyPreview({ preview, barStarts }, files, seconds) {
   try {
-    const { file } = preview
-      ? await processExistingPreviewMp3(new File([preview], "preview.mp3", { type: preview.type || "audio/mpeg" }))
-      : await makeAutoPreview(files, seconds);
+    const given = preview && new File([preview], "preview.mp3", { type: preview.type || "audio/mpeg" });
+    const isClip = given && (await audioFileSeconds(given)) <= MAX_PREVIEW_SECONDS;
+    if (!isClip && barStarts.length < 2) return;
+    const { file } = isClip ? await processExistingPreviewMp3(given) : await makeAutoPreview(files, seconds);
     projectStore.setPreviewAudio(file);
   } catch (error) {
     console.warn("[importers] preview skipped:", error);
@@ -60,6 +69,18 @@ async function applyPreview(preview, files, seconds) {
 function audioFileName(file, index) {
   const known = { "audio/wav": "wav", "audio/x-wav": "wav", "audio/ogg": "ogg", "audio/flac": "flac", "audio/mp4": "m4a" };
   return `audio${index + 1}.${known[file.type] || "mp3"}`;
+}
+
+/**
+ * A part's times, copied out of the store: the fit goes through every note once per bar, and through the store's proxies
+ * that took seconds.
+ */
+function plainTimes(instrument) {
+  const { notes, measures } = toRaw(instrument);
+  return {
+    ...(Array.isArray(notes) && { notes: toRaw(notes).map((group) => ({ ...toRaw(group), g: toRaw(group).g.map((note) => ({ ...toRaw(note) })) })) }),
+    ...(Array.isArray(measures) && { measures: [...toRaw(measures)] }),
+  };
 }
 
 /** A part's preset changes on every pass of their bars (draftTimesOnEveryPass). */
@@ -77,7 +98,7 @@ export async function importSongDraft(draft, onProgress = () => {}) {
   projectStore.setBeats([]);
   projectStore.setBeatsOriginal([]);
   projectStore.setMultiSyncPoints([]);
-  projectStore.updateMeta({ title: draft.title, artist: draft.artist, album: draft.album, year: draft.year, credits: draft.credits });
+  projectStore.updateMeta({ title: draft.title, artist: draft.artist, album: draft.album, year: draft.year, credits: draft.credits, author: draft.author });
   await applyCover(draft.cover);
   if (draft.findAlbum && !draft.album && !draft.cover) {
     onProgress(t("importers.progress.album"));
@@ -132,7 +153,7 @@ export async function importSongDraft(draft, onProgress = () => {}) {
         trackName: part.name || score.tracks[part.tracks[0]]?.name || "",
         presets: passes ? presetsOnEveryPass(part.presets, passes) : part.presets,
         hz: draft.a4,
-        audioIds: [],
+        audioIds: part.audioIds,
         useLoadedScore: true,
         sheetLyrics,
       });
@@ -148,13 +169,16 @@ export async function importSongDraft(draft, onProgress = () => {}) {
   // Without bar times the score's own tempo stays: music made from the score, or a song the user syncs by hand.
   if (draft.barStarts.length > 1) {
     onProgress(t("importers.progress.bars"));
+    const instruments = projectStore.getInstruments();
+    const plain = instruments.map(plainTimes);
     const { beats, syncPoints } = fitToRecording({
-      beats: projectStore.getBeats(),
-      instruments: projectStore.getInstruments(),
+      beats: projectStore.getBeats().map((bar) => ({ ...toRaw(bar), data: [...toRaw(bar).data] })),
+      instruments: plain,
       originalMeasureStarts: playedBars
         ? playedBarStarts(draft.barStarts, playedBars, projectStore.getBeats().map((bar) => bar.data[0]))
         : draft.barStarts,
     });
+    instruments.forEach((instrument, index) => Object.assign(instrument, plain[index]));
     projectStore.setBeats(beats);
     projectStore.setMultiSyncPoints(syncPoints);
   }
@@ -162,10 +186,9 @@ export async function importSongDraft(draft, onProgress = () => {}) {
   const sections = songSections(projectStore.getInstruments());
   if (sections.length > 1) projectStore.updateMeta({ lights: lightsFromSections(projectStore.getMetaSnapshot().lights, sections) });
 
-  // A preview of our own starts at the chorus: without bar times nobody knows yet where that is. The save cuts it then.
   if (draft.preview || draft.barStarts.length > 1) {
     onProgress(t("importers.progress.preview"));
-    await applyPreview(draft.preview, files, seconds);
+    await applyPreview(draft, files, seconds);
   }
   projectStore.setSongKind(files.length > 1 ? "stems" : "single");
   return { mixFile: files.length === 1 ? files[0] : null, chords };

@@ -38,9 +38,9 @@ const UE_ROOT = path.resolve(here, '..', '..', '..');
 const DEFAULT_MODS = path.join(UE_ROOT, 'Mods');
 const FFMPEG_FALLBACK = 'C:/Program Files (x86)/ffmpeg/bin/ffmpeg.exe';
 const ALIASES_NOTE = 'Old song hash (MD5 of the .sngzip) -> new one after a tool rewrote the file '
-  + '(tools/stem-converter, music-editor/tools/sheet-render, music-editor/tools/bend-refresh, '
-  + 'music-editor/tools/preset-refresh, music-editor/tools/psarc-tone-refresh, '
-  + 'music-editor/tools/preset-loudness-refresh). Read by USongLibrarySubsystem::ResolveSongHash.';
+  + '(tools/stem-converter, song-editor/tools/sheet-render, song-editor/tools/bend-refresh, '
+  + 'song-editor/tools/preset-refresh, song-editor/tools/preset-loudness-refresh). '
+  + 'Read by USongLibrarySubsystem::ResolveSongHash.';
 
 const md5 = (bytes) => crypto.createHash('md5').update(bytes).digest('hex');
 const today = () => new Date().toISOString().slice(0, 10);

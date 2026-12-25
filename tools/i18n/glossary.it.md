@@ -5,7 +5,7 @@ address with "tu", buttons and menu items as short tu imperatives ("Salva", "Imp
 the infinitive ("Salvare come bozza?"), hints as tu imperatives, Title Case → sentence case, no gendered forms for the
 user; quotes «…» (also for the source's “…” and "…"), apostrophe ’, ellipsis …; song = il brano (never "canzone"),
 part = la parte. Song data (part, track, section, tuning and stem names: Lead, Drums, Vocals, Other, Intro, Chorus…),
-note names in letters (A4, C, never La / Do), brands and formats (Louditude, Rocksmith, Songsterr, PSARC, .sngzip,
+note names in letters (A4, C, never La / Do), brands and formats (Louditude, .sngzip,
 Guitar Pro, MusicXML, MP3, JSON, LUFS, FFmpeg, yt-dlp, YouTube, GPU, CPU) and key caps (Space, Shift, Delete, Esc, S)
 stay as they are. Plurals: two forms `one | other` (0 takes other). First version: 2026-11-19 (agent's defaults, not
 yet reviewed by a native speaker).
@@ -38,7 +38,7 @@ yet reviewed by a native speaker).
 | Beat | Movimento (pl. movimenti) | "Beats 1 and 3" = Movimenti 1 e 3; "Notes on the beat" = Note a tempo |
 | Metronome / click (volume caption) | Metronomo / Click | |
 | Play / pause (playback) / player | Riproduci / Pausa / lettore | the editor's Play is playback; the game's "Play a Song" = «Suona un brano» |
-| Import / export | Importa, importazione / esporta, esportazione | dialog titles "Importa PSARC", "Importa da Songsterr" |
+| Import / export | Importa, importazione / esporta, esportazione | |
 | Upload (choose a local file) / Download | Carica / Scarica | |
 | Lyrics / lyrics track / line / syllable | Testo / traccia del testo / riga / sillaba | vocal audio = audio della voce |
 | Time the lines (tap timing) | Cronometra le righe | |
@@ -46,7 +46,7 @@ yet reviewed by a native speaker).
 | Loudness / loudness curve | Loudness (la loudness) / curva di loudness | avg = media; LUFS stays |
 | Offset / shift | Offset / spostamento, sposta | |
 | Timestamp (preset switch time) | Momento | "Activation timestamps" = Momenti di attivazione |
-| Preset / tone / factory preset | Preset (il preset, pl. i preset) / preset di fabbrica | Rocksmith "tones" = preset; "Custom" = Personalizzato |
+| Preset / factory preset | Preset (il preset, pl. i preset) / preset di fabbrica | "Custom" = Personalizzato |
 | Preset lane switch | Cambio di preset | |
 | Bypass | Bypass | |
 | Synth | Synth (il synth) | |

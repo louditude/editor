@@ -1,5 +1,6 @@
 {
   "stemMoves": {
+    "title": "Omettre certains stems",
     "hint": "La séparation peut confondre un instrument avec un autre. Cochez ce qui est absent ou ce dont vous n’avez pas besoin comme piste : il n’aura pas de piste et son son ira là où vous le choisissez. Other reste toujours : cochez tout sauf la voix pour extraire la voix.",
     "no": {
       "drums": "Pas de batterie",

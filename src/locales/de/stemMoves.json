@@ -1,5 +1,6 @@
 {
   "stemMoves": {
+    "title": "Einzelne Stems weglassen",
     "hint": "Die Trennung kann Instrumente verwechseln. Hake an, was nicht vorhanden ist oder was du nicht als eigene Spur brauchst: Es bekommt keine Spur, und sein Klang landet, wo du willst. Other bleibt immer: Hake alles außer Gesang an, um den Gesang herauszulösen.",
     "no": {
       "drums": "Kein Schlagzeug",

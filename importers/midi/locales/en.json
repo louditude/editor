@@ -1,0 +1,16 @@
+{
+  "midiImport.progress.reading": "Reading the MIDI file",
+  "midiImport.progress.building": "Building the song",
+  "midiImport.tracksHeading": "Tracks",
+  "midiImport.tracksNote": "Pick the tracks you want and set their type. Guitar and bass tracks are assigned to strings automatically.",
+  "midiImport.track": "Track",
+  "midiImport.notes": "Notes",
+  "midiImport.type": "Type",
+  "midiImport.piano": "Piano",
+  "midiImport.guitar": "Guitar",
+  "midiImport.bass": "Bass",
+  "midiImport.drums": "Drums",
+  "midiImport.audioHeading": "Audio",
+  "midiImport.audioNote": "MIDI files have no recording. A simple synth plays the notes; drop your own audio file here to use it instead.",
+  "midiImport.import": "Import"
+}

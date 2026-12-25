@@ -2,14 +2,15 @@
 
     python tools/difficulty/train.py <work dir> [--out src/services/difficulty/difficultyModel.js]
 
-<work dir> holds the CSVs made by rs-features.mjs (rs_features.csv) and songsterr-features.mjs
-(ss_rs_features.csv = guitar / bass with Songsterr difficulty, ss_piano_features.csv = piano anchors).
-Needs numpy, pandas, scipy, scikit-learn. See tools/difficulty/README.md.
+<work dir> holds the feature CSVs: rated_features.csv (string instruments with official difficulty
+ratings), community_features.csv (string instruments with community difficulty), piano_features.csv
+(piano anchors at known levels 0..4). The collector tools that produce them live in the importer
+repositories. Needs numpy, pandas, scipy, scikit-learn. See tools/difficulty/README.md.
 
 Model per instrument: value = a + b * (intercept + sum_i w_i * z_i), z_i = (log1p(k_i * x_i) - mu_i) / sd_i,
-ridge with w_i >= 0 (every feature enters in its "more = harder" form). Target = Rocksmith SongDiffHard of
-official arrangements; Songsterr difficulties are rank-mapped onto the Rocksmith distribution and weighted
-SS_WEIGHT; piano anchors (level 0..4) are mapped to the level centres. a, b = linear calibration of the
+ridge with w_i >= 0 (every feature enters in its "more = harder" form). Target = official difficulty
+of rated arrangements; community difficulties are rank-mapped onto the rated distribution and weighted
+COMMUNITY_WEIGHT; piano anchors (level 0..4) are mapped to the level centres. a, b = linear calibration of the
 cross-validated predictions (undoes the ridge shrinkage).
 """
 import argparse, json, os, warnings
@@ -47,7 +48,7 @@ PIANO_FEATS = {
     'tuplet_frac': ('rhythm', 10), 'off8_frac': ('rhythm', 10), 'rhythm_entropy': ('rhythm', 1),
     'unique_measures': ('material', 0.1), 'unique_beats': ('material', 0.1), 'pc_entropy': ('material', 1),
 }
-ALPHA_STRING, ALPHA_PIANO, SS_WEIGHT = 20, 10, 3.0
+ALPHA_STRING, ALPHA_PIANO, COMMUNITY_WEIGHT = 20, 10, 3.0
 
 
 def transform(df, spec):
@@ -99,49 +100,46 @@ def main():
     args = ap.parse_args()
     W = lambda n: os.path.join(args.work, n)
 
-    rs = pd.read_csv(W('rs_features.csv'))
-    rs = rs[rs.official == 1].reset_index(drop=True)
-    # Group CV folds by song, not by file: packs hold many songs and a song can ship in several packs.
-    rs['song'] = rs.artist.str.lower() + '|' + rs.title.str.lower()
-    ss = pd.read_csv(W('ss_rs_features.csv'))
-    ss = ss[(ss.n_onsets >= 30) & ss.ss_diff.notna()].reset_index(drop=True)
-    ss['song'] = 'ss' + ss.songId.astype(str)
-    cuts = np.quantile(rs.y_hard, [0.10, 0.35, 0.65, 0.90])
+    rated = pd.read_csv(W('rated_features.csv'))
+    rated = rated[rated.official == 1].reset_index(drop=True)
+    rated['song'] = rated.artist.str.lower() + '|' + rated.title.str.lower()
+    community = pd.read_csv(W('community_features.csv'))
+    community = community[(community.n_onsets >= 30) & community.community_diff.notna()].reset_index(drop=True)
+    community['song'] = 'c' + community.songId.astype(str)
+    cuts = np.quantile(rated.y_hard, [0.10, 0.35, 0.65, 0.90])
     lvl = lambda v: np.digitize(v, cuts)
-    # The training set sizes go into the header comment, not the model object: the object is part of the
-    # public Light bundle, comments are not (game ADR 0117).
     out, trained = {'version': 1, 'models': {}}, {}
-    report = [f'level cuts (Rocksmith SongDiffHard quantiles 10/35/65/90 %): {np.round(cuts, 3).tolist()}']
+    report = [f'level cuts (official difficulty quantiles 10/35/65/90 %): {np.round(cuts, 3).tolist()}']
 
     for kind in ('guitar', 'bass'):
         spec = dict(STRING_FEATS)
-        a = rs[rs.kind == kind].reset_index(drop=True)
-        b = ss[ss.kind == kind].reset_index(drop=True)
-        b['y'] = quantile_map(b.ss_diff.values, a.y_hard.values)
+        a = rated[rated.kind == kind].reset_index(drop=True)
+        b = community[community.kind == kind].reset_index(drop=True)
+        b['y'] = quantile_map(b.community_diff.values, a.y_hard.values)
         Xa, Xb, ya, yb = transform(a, spec), transform(b, spec), a.y_hard.values, b.y.values
         pa, pb = np.zeros(len(a)), np.zeros(len(b))
         for (tra, tea), (trb, teb) in zip(GroupKFold(5).split(Xa, ya, a.song), GroupKFold(5).split(Xb, yb, b.song)):
             mdl = fit(np.vstack([Xa[tra], Xb[trb]]), np.r_[ya[tra], yb[trb]],
-                      np.r_[np.ones(len(tra)), np.full(len(trb), SS_WEIGHT)], ALPHA_STRING)
+                      np.r_[np.ones(len(tra)), np.full(len(trb), COMMUNITY_WEIGHT)], ALPHA_STRING)
             pa[tea], pb[teb] = predict(mdl, Xa[tea]), predict(mdl, Xb[teb])
         cal = calibration(np.r_[pa, pb], np.r_[ya, yb])
         ca = cal[0] + cal[1] * pa
         la, lp = lvl(ya), lvl(ca)
         report.append(
-            f'{kind}: Rocksmith 5-fold CV (grouped by song) Spearman {spearmanr(ca, ya).statistic:.3f}, MAE {np.abs(ca - ya).mean():.3f}, '
+            f'{kind}: rated 5-fold CV (grouped by song) Spearman {spearmanr(ca, ya).statistic:.3f}, MAE {np.abs(ca - ya).mean():.3f}, '
             f'level exact {np.mean(la == lp):.0%}, within 1 level {np.mean(abs(la - lp) <= 1):.0%} (n={len(a)}); '
-            f'Songsterr held-out Spearman {spearmanr(pb, b.ss_diff).statistic:.3f} (n={len(b)})')
+            f'community held-out Spearman {spearmanr(pb, b.community_diff).statistic:.3f} (n={len(b)})')
         X = np.vstack([Xa, Xb])
-        model = fit(X, np.r_[ya, yb], np.r_[np.ones(len(a)), np.full(len(b), SS_WEIGHT)], ALPHA_STRING)
+        model = fit(X, np.r_[ya, yb], np.r_[np.ones(len(a)), np.full(len(b), COMMUNITY_WEIGHT)], ALPHA_STRING)
         out['models'][kind] = export(spec, model, cal, cuts, Xa)
-        trained[kind] = {'rocksmith': len(a), 'songsterr': len(b)}
+        trained[kind] = {'rated': len(a), 'community': len(b)}
         shares = {}
         for f in out['models'][kind]['features']:
             shares[f['dimension']] = shares.get(f['dimension'], 0) + f['weight']
         tot = sum(shares.values())
         report.append(f'{kind}: weight share ' + ', '.join(f'{k} {v / tot:.0%}' for k, v in sorted(shares.items(), key=lambda x: -x[1])))
 
-    pn = pd.read_csv(W('ss_piano_features.csv')).sort_values('n_onsets', ascending=False).drop_duplicates('qkey').reset_index(drop=True)
+    pn = pd.read_csv(W('piano_features.csv')).sort_values('n_onsets', ascending=False).drop_duplicates('qkey').reset_index(drop=True)
     centres = np.r_[cuts[0] - 0.06, (cuts[:-1] + cuts[1:]) / 2, cuts[-1] + 0.08]
     yp, Xp = centres[pn.label.astype(int).values], transform(pn, PIANO_FEATS)
     pp = np.zeros(len(pn))

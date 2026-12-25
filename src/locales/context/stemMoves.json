@@ -1,5 +1,6 @@
 {
   "stemMoves": {
+    "title": "Heading of a section that opens with a click: \"No drums\", \"No bass\" … for many songs at once.",
     "hint": "Above the \"No drums / No bass / …\" checkboxes. \"Other\" is the English name of the track with the rest of the sound: keep it.",
     "no": {
       "guitar": "Checkbox: the stem separation put something else into the Guitar stem; the song has no guitar.",

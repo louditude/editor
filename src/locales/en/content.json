@@ -2,15 +2,21 @@
   "content": {
     "clearSync": {
       "title": "Clear all sync points?",
-      "text": "The sync point goes, and the notes, beats, score-timed lyrics, light blocks and preset switches move back to where the score put them. This cannot be undone. | All {count} sync points go, and the notes, beats, score-timed lyrics, light blocks and preset switches move back to where the score put them. This cannot be undone.",
+      "text": "The sync point goes, and the notes, beats, score-timed lyrics, light blocks and preset switches move back to where the score put them. Ctrl+Z (Cmd+Z) undoes it. | All {count} sync points go, and the notes, beats, score-timed lyrics, light blocks and preset switches move back to where the score put them. Ctrl+Z (Cmd+Z) undoes it.",
       "keep": "Keep it | Keep them",
       "confirm": "Clear sync"
     },
     "notices": {
       "pickPartFirst": "Pick a part first: click it in {section}. Sync lines its notes up with the audio, so play the song and listen to both.",
-      "syncPointBlocked": "A sync point cannot move past its neighbours: it went back.",
       "syncPointGap": "Sync points stay at least {ms} ms apart.",
-      "syncPointZero": "The first sync point stops here: any further left, a note or lyric would go before 0:00."
+      "syncPointZero": "The first sync point stops here: any further left, a note or lyric would go before 0:00.",
+      "syncPointThere": "This beat already has a sync point.",
+      "syncUndone": "The last sync change is undone."
+    },
+    "syncPoint": {
+      "hint": "Drag it onto the hit. Delete or a right click takes it away.",
+      "beatHint": "Drag this beat onto the hit in the audio",
+      "remove": "Remove this sync point"
     }
   }
 }

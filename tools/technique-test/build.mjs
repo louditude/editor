@@ -8,7 +8,7 @@
  *
  * The note data goes through the same code the editor runs on "Import instrument"
  * (AlphaTab loads the .gp bytes, ScoreDataExtractor builds notes/measures/beats,
- * projectStore builds the manifest). Like tools/psarc-verify, AlphaTab runs through its
+ * projectStore builds the manifest). AlphaTab runs through its
  * headless API (ScoreLoader + MidiFileGenerator -> tickLookup) instead of AlphaTabApi.
  * Headless differences vs the editor: no sheet PNGs (no renderer, so no left/top cursor
  * boxes), no loudness curve, no volumes, no cover.

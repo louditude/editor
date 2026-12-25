@@ -2,15 +2,21 @@
   "content": {
     "clearSync": {
       "title": "要清除所有同步點嗎？",
-      "text": "將移除 {count} 個同步點，音符、拍點、依樂譜計時的歌詞、燈光區塊和音色切換都會移回樂譜原本的位置。此動作無法復原。",
+      "text": "將移除 {count} 個同步點，音符、拍點、依樂譜計時的歌詞、燈光區塊和音色切換都會移回樂譜原本的位置。按 Ctrl+Z（Cmd+Z）可復原。",
       "keep": "保留",
       "confirm": "清除同步"
     },
     "notices": {
       "pickPartFirst": "請先選擇聲部：在「{section}」中按一下它。同步會讓它的音符對準音訊，所以請播放歌曲，同時聆聽兩者。",
-      "syncPointBlocked": "同步點不能越過相鄰的同步點：已退回原位。",
       "syncPointGap": "同步點之間至少相隔 {ms} 毫秒。",
-      "syncPointZero": "第一個同步點停在這裡：再往左，音符或歌詞就會跑到 0:00 之前。"
+      "syncPointZero": "第一個同步點停在這裡：再往左，音符或歌詞就會跑到 0:00 之前。",
+      "syncPointThere": "這一拍上已經有同步點了。",
+      "syncUndone": "已復原上一次同步變更。"
+    },
+    "syncPoint": {
+      "hint": "把它拖到起音處。按 Delete 或右鍵點選可移除。",
+      "beatHint": "把這一拍拖到音訊中的起音處",
+      "remove": "移除此同步點"
     }
   }
 }

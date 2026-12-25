@@ -111,7 +111,9 @@ export async function buildImporter({ folder, define, others = [], outDir = path
   if (privateKey && !home.catalogue) console.warn('importers/home.json has no catalogue: copies of this package lose their updates if the repository goes away');
   source.updates = [home.repository, home.catalogue].filter(Boolean);
   const { main, ...manifest } = source;
-  fs.rmSync(outDir, { recursive: true, force: true });
+  // The folder can be the importer's repository itself (--out): everything goes but its history.
+  const old = fs.existsSync(outDir) ? fs.readdirSync(outDir).filter((entry) => entry !== '.git') : [];
+  for (const entry of old) fs.rmSync(path.join(outDir, entry), { recursive: true, force: true });
   await bundle({
     entry: path.join(folder, main), outDir, filename: main, define: define({ release: Boolean(privateKey) }), others,
     header: `${manifest.name}: third-party notices\n\nThe script ${main} in this repository contains the packages and code below.\n`,
