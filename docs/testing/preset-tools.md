@@ -60,9 +60,9 @@ node --import ./tests/alias-register.mjs tools/preset-refresh/cli.mjs ../Mods --
 From the game root (the tool finds `Mods/` and `Saved/` from its own location, so the working directory does not matter):
 
 ```
-node music-editor/tools/preset-loudness-refresh/cli.mjs                 # dry run over Mods/ (default)
-node music-editor/tools/preset-loudness-refresh/cli.mjs --zones         # + the loudness of every zone
-node music-editor/tools/preset-loudness-refresh/cli.mjs --apply         # write (backup + hash aliases)
+node song-editor/tools/preset-loudness-refresh/cli.mjs                 # dry run over Mods/ (default)
+node song-editor/tools/preset-loudness-refresh/cli.mjs --zones         # + the loudness of every zone
+node song-editor/tools/preset-loudness-refresh/cli.mjs --apply         # write (backup + hash aliases)
 ```
 
 1. **Dry run by default**: prints per song / instrument / preset the value, `(was …)` when it changes, and why a value is missing (`no stem (no audioIds)`, `no block in its zones`, `decode failed`). Default folder: the game's `Mods/` (from the script location; `--mods <folder>` or song paths instead).

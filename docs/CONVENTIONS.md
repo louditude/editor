@@ -17,8 +17,8 @@ This repo follows the **same conventions as the game repo's `Docs/CONVENTIONS.md
 
 ## Editor-specific rules
 
-- **Frontmatter `code:` paths are relative to the music-editor repo root** (`src/store/project.js`, not `music-editor/src/...`). No `assets:` key (no UE assets here).
-- **`last_verified`** = `YYYY-MM-DD @ <short hash>` of **this** repo: `git -C music-editor rev-parse --short HEAD` (not the game repo hash).
+- **Frontmatter `code:` paths are relative to the song-editor repo root** (`src/store/project.js`, not `song-editor/src/...`). No `assets:` key (no UE assets here).
+- **`last_verified`** = `YYYY-MM-DD @ <short hash>` of **this** repo: `git -C song-editor rev-parse --short HEAD` (not the game repo hash).
 - Layout: `overview.md`, `getting-started.md`, `architecture/`, `formats/`, `flows/`, `integration/`, `testing/`, `reference/`. Page types map to the game templates: architecture = System, formats/integration/reference = Reference, flows/testing/getting-started = Workflow.
 - `formats/*` describe files **from the producer side**. Anything the game reads must also be reflected in `integration/game-contract.md` and stay consistent with the game repo's `Docs/Reference/*.md` and its parser (`Source/Louditude/Private/SongData/SongDataParser.cpp`).
 - `docs/effects.json` is code data, not docs. Moving it breaks imports.
@@ -38,7 +38,7 @@ Pure refactors with no behavioral change skip page updates but still get a CHANG
 
 ## Name
 
-The product is **Song Editor**, in full **Louditude Song Editor**, never translated (game ADR 0148). The app takes it from `PRODUCT_NAME` (`src/platform/edition.js`). Identifiers keep their old form: `music-editor/`, `louditude-editor`, `musicEditorShell`.
+The product is **Song Editor**, in full **Louditude Song Editor**, never translated (game ADR 0148). The app takes it from `PRODUCT_NAME` (`src/platform/edition.js`). The directory is `song-editor/`; npm name `louditude-song-editor`; the Electron shell identifier stays `musicEditorShell` (users have settings under that name).
 
 ## Language
 

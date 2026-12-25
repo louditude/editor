@@ -53,7 +53,7 @@ fs.writeFileSync(path.join(home, 'tool.cjs'), `
   }
 `);
 // The tool is also asked for its version: Node answers that itself, before these lines.
-Object.assign(process.env, { TEMP: home, TMP: home, TMPDIR: home, HOME: home, USERPROFILE: home, YTDLP_PATH: tool, MUSIC_EDITOR_STEM_ENGINE_DIR: path.join(home, 'engine') });
+Object.assign(process.env, { TEMP: home, TMP: home, TMPDIR: home, HOME: home, USERPROFILE: home, YTDLP_PATH: tool, SONG_EDITOR_STEM_ENGINE_DIR: path.join(home, 'engine') });
 // FFmpeg only has to be there; it is never started for a download.
 const ffmpeg = path.join(home, process.platform === 'win32' ? 'ffmpeg.exe' : 'ffmpeg');
 const { ensureYouTubeTools } = await import('../src/audioTools/audioTools.js');
@@ -121,7 +121,7 @@ try {
 
   // Our own copy is renewed only when a download fails, and not twice a day.
   const version = await (async () => {
-    const own = path.join(home, '.cache', 'music-editor', 'tools', path.basename(tool) === 'tool.exe' ? 'yt-dlp.exe' : 'yt-dlp');
+    const own = path.join(home, '.cache', 'song-editor', 'tools', path.basename(tool) === 'tool.exe' ? 'yt-dlp.exe' : 'yt-dlp');
     fs.mkdirSync(path.dirname(own), { recursive: true });
     fs.copyFileSync(tool, own);
     fs.utimesSync(own, new Date(0), new Date(0));

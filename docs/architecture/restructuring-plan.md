@@ -32,7 +32,7 @@ The Song Editor repository holds only Louditude's own code. Third-party plugin c
 4. Extend source-tree check
 5. Update documentation
 6. Clean git history (`git-filter-repo`)
-7. Rename `music-editor` → `song-editor`
+7. ~~Rename `music-editor` → `song-editor`~~ done
 8. Publish editor version + npm packages + open-source export
 
 **Phase B** — The next day, after the editor release is live:

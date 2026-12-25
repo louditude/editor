@@ -2,7 +2,7 @@
  * Stem engine on demand (Full edition, Node only: Electron main and the command-line import).
  *
  * Nothing heavy ships with the editor. The first stem split downloads, into
- * ~/.cache/music-editor/stem-engine/:
+ * ~/.cache/song-editor/stem-engine/:
  *   uv (Astral, GitHub release)  -> a managed CPython (python-build-standalone)
  *   -> a venv with the pinned, hash-checked packages of demucs-sidecar/locks/<variant>.txt
  *      (torch from download.pytorch.org on Windows, PyPI on macOS)
@@ -104,7 +104,7 @@ const MIN_COMPUTE_CAPABILITY = 7.5;
 const MIN_NVIDIA_DRIVER = process.platform === 'linux' ? 525.6 : 528.33;
 
 export function engineRoot() {
-  return process.env.MUSIC_EDITOR_STEM_ENGINE_DIR || path.join(os.homedir(), '.cache', 'music-editor', 'stem-engine');
+  return process.env.SONG_EDITOR_STEM_ENGINE_DIR || path.join(os.homedir(), '.cache', 'song-editor', 'stem-engine');
 }
 
 function paths(root = engineRoot()) {
@@ -220,7 +220,7 @@ async function isAppleSilicon() {
  */
 export async function pickVariant() {
   // Tests and support: force a package set (e.g. the CPU one on a machine with an NVIDIA GPU).
-  const forced = process.env.MUSIC_EDITOR_STEM_ENGINE_VARIANT;
+  const forced = process.env.SONG_EDITOR_STEM_ENGINE_VARIANT;
   if (forced && VARIANTS[forced]) return { variant: forced, gpu: null, note: null };
   if ((process.platform === 'win32' || process.platform === 'linux') && process.arch === 'x64') {
     const system = process.platform === 'win32' ? 'win' : 'linux';
@@ -297,7 +297,7 @@ export async function engineStatus(sidecarDir) {
   if (
     picked.variant?.endsWith('-x64-cpu') &&
     !picked.gpu &&
-    !process.env.MUSIC_EDITOR_STEM_ENGINE_VARIANT &&
+    !process.env.SONG_EDITOR_STEM_ENGINE_VARIANT &&
     state?.variant === picked.variant.replace(/-cpu$/, '-cuda') &&
     fs.existsSync(p.venvPython)
   ) {

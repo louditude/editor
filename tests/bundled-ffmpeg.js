@@ -46,7 +46,7 @@ if (process.platform === "darwin") {
   execFileSync("/usr/bin/chflags", ["uchg", tool]);
   const copy = await withoutQuarantine(tool);
   execFileSync("/usr/bin/chflags", ["nouchg", tool]);
-  assert.equal(copy, path.join(folder, ".cache", "music-editor", "tools", "tool"));
+  assert.equal(copy, path.join(folder, ".cache", "song-editor", "tools", "tool"));
   assert.ok(!marked(copy), "the copy must not carry the mark");
   assert.equal(fs.readFileSync(copy, "utf8"), "not a program");
   assert.ok(fs.statSync(copy).mode & 0o100, "the copy must be executable");

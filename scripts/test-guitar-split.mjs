@@ -6,7 +6,7 @@
  *
  *   npm run test:guitar-split
  *
- * Needs the stem engine installed (npm run test:stems installs it; MUSIC_EDITOR_STEM_ENGINE_DIR
+ * Needs the stem engine installed (npm run test:stems installs it; SONG_EDITOR_STEM_ENGINE_DIR
  * picks the folder). Docs: docs/architecture/stem-engine.md, docs/testing/test-scripts.md.
  */
 import fs from 'node:fs';

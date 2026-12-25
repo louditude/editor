@@ -4,7 +4,7 @@ The Python half of the Song Editor's stem separation: splits a song into six ste
 vocals, guitar, piano, other) with BS-RoFormer SW (best quality) or Demucs `htdemucs_6s` (fast).
 
 It is **not** packaged with a Python of its own. The editor installs a managed Python and the
-pinned packages of `locks/` into `~/.cache/music-editor/stem-engine/` on the first split
+pinned packages of `locks/` into `~/.cache/song-editor/stem-engine/` on the first split
 (`src/stemEngine/engine.js`) and runs this package there with `PYTHONPATH` pointing at this
 folder. See `docs/architecture/stem-engine.md`.
 
@@ -22,9 +22,9 @@ folder. See `docs/architecture/stem-engine.md`.
 After the editor (or `npm run test:stems`) has installed the engine:
 
 ```bash
-# Windows: ~/.cache/music-editor/stem-engine/venv/Scripts/python.exe
-PY=~/.cache/music-editor/stem-engine/venv/bin/python
-MODELS=~/.cache/music-editor/stem-engine/models
+# Windows: ~/.cache/song-editor/stem-engine/venv/Scripts/python.exe
+PY=~/.cache/song-editor/stem-engine/venv/bin/python
+MODELS=~/.cache/song-editor/stem-engine/models
 PYTHONPATH=. $PY -m demucs_sidecar info
 PYTHONPATH=. $PY -m demucs_sidecar probe song.mp3 -o out/probe --models-dir $MODELS
 PYTHONPATH=. $PY -m demucs_sidecar separate song.mp3 -o out/stems --model sw --models-dir $MODELS

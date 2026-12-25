@@ -7,9 +7,9 @@ warns about: unreadable tracks, tracks of different lengths, notes after the end
 `docs/flows/export.md`; the field: `docs/formats/sngzip.md`.
 
 ```
-node music-editor/tools/song-length-refresh/cli.mjs                  # dry run over the game's Mods/ (nothing written)
-node music-editor/tools/song-length-refresh/cli.mjs --apply          # write; backup in Saved/ModsBackup/song-length-<date>/
-node music-editor/tools/song-length-refresh/cli.mjs --apply "C:/path/Song v1.sngzip"   # one file, no hash aliases
+node song-editor/tools/song-length-refresh/cli.mjs                  # dry run over the game's Mods/ (nothing written)
+node song-editor/tools/song-length-refresh/cli.mjs --apply          # write; backup in Saved/ModsBackup/song-length-<date>/
+node song-editor/tools/song-length-refresh/cli.mjs --apply "C:/path/Song v1.sngzip"   # one file, no hash aliases
 ```
 
 Options: `--mods <folder>` or song paths (Windows-style paths from Git Bash: `C:/…`, not `/c/…`), `--backup <dir>`,

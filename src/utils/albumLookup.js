@@ -22,7 +22,7 @@
  */
 
 /** MusicBrainz asks for an identifying User-Agent with a way to reach the app. */
-const USER_AGENT = 'louditude-music-editor/1.0 ( https://editor.louditude.com )';
+const USER_AGENT = 'louditude-song-editor/1.0 ( https://editor.louditude.com )';
 
 /** MusicBrainz allows one request per second per client. */
 const MUSICBRAINZ_INTERVAL_MS = 1100;

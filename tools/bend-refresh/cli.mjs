@@ -28,7 +28,7 @@ import { applyBendValues, hasBendSteps } from '../../src/services/bendCurve.js';
 
 const SCORE_FILE_PATTERN = /\.(gp|gp3|gp4|gp5|gpx|xml|musicxml|mxl)$/i;
 const ALIASES_NOTE = 'Old song hash (MD5 of the .sngzip) -> new one after a tool rewrote the file '
-  + '(tools/stem-converter, music-editor/tools/sheet-render, music-editor/tools/bend-refresh). '
+  + '(tools/stem-converter, song-editor/tools/sheet-render, song-editor/tools/bend-refresh). '
   + 'Read by USongLibrarySubsystem::ResolveSongHash.';
 /** Detected score tracks must hold at least this share of the arrangement's notes. */
 const MIN_DETECTED_COVERAGE = 0.9;

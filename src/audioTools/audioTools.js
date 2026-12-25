@@ -44,7 +44,7 @@ const FFMPEG_MISSING = 'FFmpeg is not installed, or not on PATH';
 
 /** Where downloaded helper binaries live when the system has none. */
 export function toolsCacheDir() {
-  return path.join(os.homedir(), '.cache', 'music-editor', 'tools');
+  return path.join(os.homedir(), '.cache', 'song-editor', 'tools');
 }
 
 /**

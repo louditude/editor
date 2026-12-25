@@ -5,9 +5,9 @@ the preset is active) into existing `.sngzip` songs, the same value an editor sa
 (`src/utils/presetLoudness.js`). Full description: `docs/testing/preset-tools.md`; the field: `docs/formats/sngzip.md`.
 
 ```
-node music-editor/tools/preset-loudness-refresh/cli.mjs            # dry run over the game's Mods/ (nothing written)
-node music-editor/tools/preset-loudness-refresh/cli.mjs --zones    # + every zone's loudness
-node music-editor/tools/preset-loudness-refresh/cli.mjs --apply    # write; backup in Saved/ModsBackup/preset-loudness-<date>/
+node song-editor/tools/preset-loudness-refresh/cli.mjs            # dry run over the game's Mods/ (nothing written)
+node song-editor/tools/preset-loudness-refresh/cli.mjs --zones    # + every zone's loudness
+node song-editor/tools/preset-loudness-refresh/cli.mjs --apply    # write; backup in Saved/ModsBackup/preset-loudness-<date>/
 ```
 
 Options: `--mods <folder>` or song paths, `--backup <dir>`, `--aliases <file>` / `--no-aliases` (default

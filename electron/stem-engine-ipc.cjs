@@ -40,9 +40,9 @@ function sidecarDir() {
   return path.join(__dirname, '..', 'demucs-sidecar')
 }
 
-/** Tests: `MUSIC_EDITOR_STEM_AUTO_LIMIT_SECONDS=0` shows the choice dialog on a fast computer too. */
+/** Tests: `SONG_EDITOR_STEM_AUTO_LIMIT_SECONDS=0` shows the choice dialog on a fast computer too. */
 function autoLimitOverride() {
-  const value = process.env.MUSIC_EDITOR_STEM_AUTO_LIMIT_SECONDS;
+  const value = process.env.SONG_EDITOR_STEM_AUTO_LIMIT_SECONDS;
   return value !== undefined && value !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
 }
 

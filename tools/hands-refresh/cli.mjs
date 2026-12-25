@@ -26,7 +26,7 @@ import { assignTrackHands, countHands, finalizeHands, hasBothHands } from '../..
 
 const SCORE_FILE_PATTERN = /\.(gp|gp3|gp4|gp5|gpx|xml|musicxml|mxl)$/i;
 const ALIASES_NOTE = 'Old song hash (MD5 of the .sngzip) -> new one after a tool rewrote the file '
-  + '(tools/stem-converter, music-editor/tools/sheet-render, music-editor/tools/bend-refresh, music-editor/tools/hands-refresh). '
+  + '(tools/stem-converter, song-editor/tools/sheet-render, song-editor/tools/bend-refresh, song-editor/tools/hands-refresh). '
   + 'Read by USongLibrarySubsystem::ResolveSongHash.';
 
 function parseArgs(argv) {

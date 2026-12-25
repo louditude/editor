@@ -2,7 +2,7 @@
 
 ## What this repo is
 
-`music-editor/` is a **separate git repo** nested inside the UE game checkout (`..`). It is the content tool that writes `.sngzip` song packages the game loads from its `Mods/` folder. Vue 3 + Vuetify 3 (Vue CLI 5), AlphaTab for scores, Electron 45 for the desktop (Full) edition, and a stem engine for stem separation (Python side in `demucs-sidecar/`, installed on first use by `src/stemEngine/engine.js`). Git commands must target this repo (`git -C music-editor ...` from the game root). Remotes: **`pi`** (`ssh://pi@192.168.0.130:2222/media/pi/Huge/temp/git/music-editor`, private, complete since 2026-12-25, beside the game's repository) and `origin` (`git@gitlab.com:louditude/editor.git`, an older copy up to 2026-12-12; the owner may delete it, do not push there). History restarted on 2026-10-30 (game ADR 0062): older commit hashes and tags live in a bundle on the owner's Pi, not here.
+`song-editor/` is a **separate git repo** nested inside the UE game checkout (`..`). It is the content tool that writes `.sngzip` song packages the game loads from its `Mods/` folder. Vue 3 + Vuetify 3 (Vue CLI 5), AlphaTab for scores, Electron 45 for the desktop (Full) edition, and a stem engine for stem separation (Python side in `demucs-sidecar/`, installed on first use by `src/stemEngine/engine.js`). Git commands must target this repo (`git -C song-editor ...` from the game root). Remotes: **`origin`** (`https://github.com/louditude/editor.git`, public) and **`pi`** (private, beside the game's repository). History restarted on 2026-10-30 (game ADR 0062): older commit hashes and tags live in a bundle on the owner's Pi, not here.
 
 ## Read first
 
@@ -26,7 +26,7 @@
 
 ## Mandatory rules
 
-- **Docs are part of every change.** In the same task, update every `docs/` page whose `code:` frontmatter covers the files you changed, bump its `last_verified` (`YYYY-MM-DD @ $(git -C music-editor rev-parse --short HEAD)`), and add one line to `docs/CHANGELOG.md`. Format changes the game reads must also update `docs/formats/*` and `docs/integration/game-contract.md`.
+- **Docs are part of every change.** In the same task, update every `docs/` page whose `code:` frontmatter covers the files you changed, bump its `last_verified` (`YYYY-MM-DD @ $(git -C song-editor rev-parse --short HEAD)`), and add one line to `docs/CHANGELOG.md`. Format changes the game reads must also update `docs/formats/*` and `docs/integration/game-contract.md`.
 - **English only**: code comments, console/log messages, UI strings, docs. Translate any Russian/Ukrainian text you touch.
 - **Do not commit or push** unless the user explicitly asks. A release is the owner's ask to commit (game ADR 0050): commit the pending work with a real message, then `publish:editor` commits the version bump and tags it. Never push without being asked.
 - **Legal check before every commit** (owner, 2026-12-24): go through `../Docs/Workflows/LegalCheck.md` with the staged change and say the result in one line; a question stops the commit. Importers, new third-party parts and everything that becomes public are checked by a fresh read-only agent.

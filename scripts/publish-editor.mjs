@@ -15,7 +15,7 @@
  *   … --page-only [--channel test]                      only the download page of the version that is out (landing/)
  *   … --init-keys                                        once: make the signing keys
  *
- * Channel full needs a clean music-editor tree; it bumps the version, commits it
+ * Channel full needs a clean song-editor tree; it bumps the version, commits it
  * ("Editor X: notes") and tags editor-vX. Nothing is pushed. A full release is posted to the
  * game's Discord when ~/.louditude/discord-webhooks.json has a webhook (a failed post only warns).
  * --light-only also needs a clean tree and commits and tags the same way; it posts nothing.
@@ -337,7 +337,7 @@ async function publishLight(args) {
   step('Preflight');
   checkSsh(VPS_HOST, 'the VPS (ssh louditude) is not reachable.');
   const dirty = git('status', '--porcelain');
-  if (dirty) fail(`music-editor has uncommitted changes; commit them first:\n${dirty}`);
+  if (dirty) fail(`song-editor has uncommitted changes; commit them first:\n${dirty}`);
   const pkg = readPkg();
   const version = args.version || bump(pkg.version, args.minor);
   const tag = `editor-v${version}`;
@@ -382,7 +382,7 @@ async function publishLight(args) {
 
   step('Check');
   await verifyLight(version);
-  console.log(`\nPublished Light ${version}: ${LIGHT_URL}\nNot pushed: git -C music-editor push && git -C music-editor push --tags when wanted.`);
+  console.log(`\nPublished Light ${version}: ${LIGHT_URL}\nNot pushed: git -C song-editor push && git -C song-editor push --tags when wanted.`);
 }
 
 async function publish(args) {
@@ -410,7 +410,7 @@ async function publish(args) {
   let version;
   let retry = false;
   if (channel === 'full') {
-    if (dirty) fail(`music-editor has uncommitted changes; commit them first:\n${dirty}`);
+    if (dirty) fail(`song-editor has uncommitted changes; commit them first:\n${dirty}`);
     version = args.version || bump(pkg.version, args.minor);
     const tag = `editor-v${version}`;
     retry = version === pkg.version && git('tag', '--list', tag) === tag && git('rev-list', '-n', '1', tag) === git('rev-parse', 'HEAD');
@@ -535,7 +535,7 @@ async function publish(args) {
   const removed = await pruneHost(host).catch((error) => console.warn(`cleaning up failed, the release is fine: ${error.message}`));
   if (removed) console.log(`${removed.length} old file(s) removed`);
   console.log(`\nPublished ${channel} ${version}.\n  ${downloadPage(channel)}`);
-  if (channel === 'full') console.log(`  ${LIGHT_URL}\nNot pushed: git -C music-editor push && git -C music-editor push --tags when wanted.`);
+  if (channel === 'full') console.log(`  ${LIGHT_URL}\nNot pushed: git -C song-editor push && git -C song-editor push --tags when wanted.`);
   if (channel === 'full' && args.discord) await postToDiscord(version, args.notes, downloadPage());
 }
 

@@ -11,7 +11,7 @@ export const BEST_QUALITY_AUTO_LIMIT_SECONDS = 20 * 60;
 
 /**
  * @param {{ models?: Record<string, { estimateSeconds?: number }> }} probe result of `probe`
- * @param {number} [limitSeconds] tests: 0 always asks (`MUSIC_EDITOR_STEM_AUTO_LIMIT_SECONDS`)
+ * @param {number} [limitSeconds] tests: 0 always asks (`SONG_EDITOR_STEM_AUTO_LIMIT_SECONDS`)
  * @returns {string|null} the model to run without asking, or null when the user chooses
  */
 export function autoStemModel(probe, limitSeconds = BEST_QUALITY_AUTO_LIMIT_SECONDS) {

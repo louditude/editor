@@ -31,7 +31,7 @@ import { sheetLyricSyllables } from '../../src/services/sheet/sheetLyrics.js';
 
 const SCORE_FILE_PATTERN = /\.(gp|gp3|gp4|gp5|gpx|xml|musicxml|mxl)$/i;
 const ALIASES_NOTE = 'Old song hash (MD5 of the .sngzip) -> new one after a tool rewrote the file '
-  + '(tools/stem-converter, music-editor/tools/sheet-render). Read by USongLibrarySubsystem::ResolveSongHash.';
+  + '(tools/stem-converter, song-editor/tools/sheet-render). Read by USongLibrarySubsystem::ResolveSongHash.';
 
 function parseArgs(argv) {
   const options = { inputs: [], backup: null, aliases: null, dryRun: false };

@@ -4,8 +4,8 @@
  *   npm run test:stems                    a 40 s synthesized test signal
  *   npm run test:stems -- path/to/song.mp3
  *
- * Installs into ~/.cache/music-editor/stem-engine (MUSIC_EDITOR_STEM_ENGINE_DIR overrides;
- * MUSIC_EDITOR_STEM_ENGINE_VARIANT forces a package set, e.g. win-x64-cpu).
+ * Installs into ~/.cache/song-editor/stem-engine (SONG_EDITOR_STEM_ENGINE_DIR overrides;
+ * SONG_EDITOR_STEM_ENGINE_VARIANT forces a package set, e.g. win-x64-cpu).
  * Docs: docs/architecture/stem-engine.md, docs/testing/test-scripts.md.
  */
 import fs from 'node:fs';

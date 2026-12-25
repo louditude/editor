@@ -11,7 +11,7 @@ Requires-Dist: torchaudio>=2.2.0
 
 # Demucs sidecar
 
-Small **CLI wrapper** around [Demucs](https://github.com/adefossez/demucs) for the Full (desktop) edition of the music editor: the host app (e.g. Electron) runs this binary next to the UI and passes filesystem paths over IPC.
+Small **CLI wrapper** around [Demucs](https://github.com/adefossez/demucs) for the Full (desktop) edition of the Song Editor: the host app (e.g. Electron) runs this binary next to the UI and passes filesystem paths over IPC.
 
 ## Contract
 

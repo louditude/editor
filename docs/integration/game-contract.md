@@ -39,7 +39,7 @@ This page is the **producer-side** view: what the editor writes and which of it 
 | Preset chain JSON | [`Docs/Reference/PresetChainFormat.md`](../../../Docs/Reference/PresetChainFormat.md) |
 | Editor ↔ game overview | [`Docs/Reference/SongEditorIntegration.md`](../../../Docs/Reference/SongEditorIntegration.md) |
 
-(Links are relative to `music-editor/docs/integration/` inside the game checkout.) If this page and a game-side page disagree, the **game parser code** decides what works; fix both pages.
+(Links are relative to `song-editor/docs/integration/` inside the game checkout.) If this page and a game-side page disagree, the **game parser code** decides what works; fix both pages.
 
 ## Game consumers
 
